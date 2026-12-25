@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T18:36:16.014Z",
+  "generated_at": "2026-12-25T18:50:55.004Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -1819,8 +1819,169 @@
           "title_sanskrit": "निदानस्थानम्",
           "description": "Pathogenesis and clinical diagnosis of surgical and systemic conditions.",
           "chapter_count": 16,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 16,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Vatavyadhinidana",
+              "title_sanskrit": "वातव्याधिनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-01.json",
+              "verse_count": 91,
+              "verification_status": "draft",
+              "sha256": "0cdaf95acacc840af7ce59b33a2172ce6958a87f089e585ccfaa609fa9edf4bc",
+              "bytes": 107363
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Arshonidana",
+              "title_sanskrit": "अर्शोनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-02.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "9481dfccc2b0817dc10851563a05d3c5b9efb188ae6cb2521d3045d269bbe0e6",
+              "bytes": 45287
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Ashmarinidana",
+              "title_sanskrit": "अश्मरीनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-03.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "f70507af322ff455d38dd197dacf5ea4c4b9a4a289f4264ffaac6ed1f9f722bc",
+              "bytes": 40942
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Bhagandaranidana",
+              "title_sanskrit": "भगन्दरनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-04.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "fc6aaea4aa4e5bc3c99eded610caee09ce385d9103aed18b5a91a40aaf6e62b8",
+              "bytes": 25027
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Kushthanidana",
+              "title_sanskrit": "कुष्ठनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-05.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "2223e135314a3915cacbe7aaadc637aeaa65990369127864d55a7cf9da9aa3db",
+              "bytes": 52334
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Pramehanidana",
+              "title_sanskrit": "प्रमेहनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-06.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "9b74761f87b1624807b4f7d48a78cf616ac7199e1a500a7c87d7bef8bc874de4",
+              "bytes": 40742
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Udaranidana",
+              "title_sanskrit": "उदरनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-07.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "6fbcc0559a5407f03a70ca7677287ece57686a072e52648c80560d00a5862328",
+              "bytes": 32731
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Mudhagarbhanidana",
+              "title_sanskrit": "मूढगर्भनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-08.json",
+              "verse_count": 14,
+              "verification_status": "draft",
+              "sha256": "386eee4dd60e56f7d6e4f1c5d21677e71fdacc0d179015a0ea927596a10b561b",
+              "bytes": 24100
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Vidradhinidana",
+              "title_sanskrit": "विद्रधिनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-09.json",
+              "verse_count": 38,
+              "verification_status": "draft",
+              "sha256": "3a0555637f59c11faaa370df499e340d2d3656e084d97e571729764691c9f34c",
+              "bytes": 43296
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Visarpanadistanaroganidana",
+              "title_sanskrit": "विसर्पनाडीस्तनरोगनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-10.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "369b05bba824699ff3f60a1c777136727f1800763015ae935c5e2bd2fd29b077",
+              "bytes": 35894
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "GranthiApacyArbudaGalagandanidana",
+              "title_sanskrit": "ग्रन्थिअपच्यर्बुदगलगण्डनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-11.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "bda7a1f7e82be24603cfbbd1761c919d85f49266cc9282aad0f80281ff8fe20c",
+              "bytes": 39524
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Vriddhyupadamshashlipadanidana",
+              "title_sanskrit": "वृद्ध्युपदंशश्लीपदनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-12.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "5ca68443b18db268529ea20667a06330603ea775d9f15506a7d4ac7dd47aa766",
+              "bytes": 29768
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Kshudraroganidana",
+              "title_sanskrit": "क्षुद्ररोगनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-13.json",
+              "verse_count": 61,
+              "verification_status": "draft",
+              "sha256": "6f1d2eb2b02dfcbb1d093cbc2972df862f822642dabf26812f50f8876a153c58",
+              "bytes": 74226
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Shukadoshanidana",
+              "title_sanskrit": "शूकदोषनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-14.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "a5ed8391d1f1f19667c7fe5e45bebb4694e75abf9c1edaeeee850d615f144550",
+              "bytes": 22486
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Bhagnanidana",
+              "title_sanskrit": "भग्ननिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-15.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "76b27af74e552de46d2069fcfeff980af8ee08c9fab41b1e3f080a100947d9c9",
+              "bytes": 26482
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Mukharoganidana",
+              "title_sanskrit": "मुखरोगनिदानम्",
+              "path": "samhita/sushruta/nidanasthana/chapter-16.json",
+              "verse_count": 66,
+              "verification_status": "draft",
+              "sha256": "6c6b1178619b7c2a7eea2b207363096ff1f8ccc8365f771daa2606f783f5591d",
+              "bytes": 84403
+            }
+          ]
         },
         {
           "id": "sharirasthana",
@@ -1830,8 +1991,109 @@
           "title_sanskrit": "शारीरस्थानम्",
           "description": "Embryology, marma points, vascular networks, and dissection methodology.",
           "chapter_count": 10,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 10,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Sarvabhutachintasharira",
+              "title_sanskrit": "सर्वभूतचिन्ताशारीरम्",
+              "path": "samhita/sushruta/sharirasthana/chapter-01.json",
+              "verse_count": 22,
+              "verification_status": "draft",
+              "sha256": "4376b0135113c9b02bd109afaf35397801266391d44fc36f805fb88907c1ade6",
+              "bytes": 40600
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Shukrashonitashuddhisharira",
+              "title_sanskrit": "शुक्रशोणितशुद्धिशारीरम्",
+              "path": "samhita/sushruta/sharirasthana/chapter-02.json",
+              "verse_count": 58,
+              "verification_status": "draft",
+              "sha256": "91a62f25a0b40fdecf734ff8fcf9845448ec08e7e81f17e44848b0540ac64219",
+              "bytes": 80404
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Garbhavakrantisharira",
+              "title_sanskrit": "गर्भावक्रान्तिशारीरम्",
+              "path": "samhita/sushruta/sharirasthana/chapter-03.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "232b3f9e26be7150ca1f11bafddf0ddd4772fd67de735cbf948c0186474b4258",
+              "bytes": 61733
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Garbhavyakaranasharira",
+              "title_sanskrit": "गर्भव्यकरणं शारीरम्",
+              "path": "samhita/sushruta/sharirasthana/chapter-04.json",
+              "verse_count": 99,
+              "verification_status": "draft",
+              "sha256": "9a756acbcd6a35c6d0f086d0e8022fab507cb6eb302941b7f2b3858d2a97de04",
+              "bytes": 135596
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Sharirasankhyavyakaranasharira",
+              "title_sanskrit": "शरीरसंख्याव्याकरणशारीरम्",
+              "path": "samhita/sushruta/sharirasthana/chapter-05.json",
+              "verse_count": 51,
+              "verification_status": "draft",
+              "sha256": "09bb14b81ad10b032f64b1d5b93562b1f5c7012cbb61198b293ed490c694980f",
+              "bytes": 95035
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Pratyekamarmanirdeshasharira",
+              "title_sanskrit": "प्रत्येकमर्मनिर्देशशारीरम्",
+              "path": "samhita/sushruta/sharirasthana/chapter-06.json",
+              "verse_count": 43,
+              "verification_status": "draft",
+              "sha256": "6056845dd5251fa91d3517c2ead28ed097e309ea3ae0d8596383a34310047dd3",
+              "bytes": 94956
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Siravarnavibhaktisharira",
+              "title_sanskrit": "सिरावर्णविभक्तिशारीरम्",
+              "path": "samhita/sushruta/sharirasthana/chapter-07.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "4ee0541451984242c74fa77d5f0f0f7baf724592aefef1fcf1bc9d1831b701bf",
+              "bytes": 43386
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Siravyadhavidhisharira",
+              "title_sanskrit": "सिराव्यधविधिः शारीरम्",
+              "path": "samhita/sushruta/sharirasthana/chapter-08.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "fb755041a8cff86f8673103bd020f13a866f0b5fc53127e15275a2650bcb29af",
+              "bytes": 60335
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Dhamanivyakaranasharira",
+              "title_sanskrit": "धमनीव्याकरणशारीरम्",
+              "path": "samhita/sushruta/sharirasthana/chapter-09.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "5aef2b16bb3c2094b036432796501cf62f7cc38100c5ba17437f7f0dd667d2fb",
+              "bytes": 37521
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Garbhinivyakaranasharira",
+              "title_sanskrit": "गर्भिणीव्याकरणं शारीरम्",
+              "path": "samhita/sushruta/sharirasthana/chapter-10.json",
+              "verse_count": 70,
+              "verification_status": "draft",
+              "sha256": "5e20f55e571c6213f47154c95fecc403e4e154e757e75324cf2e05a415a6d91b",
+              "bytes": 139826
+            }
+          ]
         },
         {
           "id": "chikitsasthana",

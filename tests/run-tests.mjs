@@ -1323,7 +1323,8 @@ await test('v2.6.1 QA: diacritic-insensitive search, cold-load guards, summary c
   assert.ok((pSrc.match(/window\.scrollTo\(\{ top: 0, behavior: 'instant' \}\);/g) || []).length >= 5, 'quiz navigation should reset scroll on prev/next/palette');
 
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(swSrc.includes("const APP_VERSION = '2.6.1';"));
+  assert.match(swSrc, /const APP_VERSION = '\d+\.\d+\.\d+';/, 'sw.js should declare a semver APP_VERSION');
+  assert.ok(!swSrc.includes("const APP_VERSION = '2.6.0';"), 'APP_VERSION must be bumped past 2.6.0');
   assert.ok(swSrc.includes("cache: 'reload'"), 'SW install should bypass HTTP cache');
   assert.ok(swSrc.includes("cache: 'no-store'"), 'manifests should bypass stale HTTP cache');
   assert.ok(swSrc.includes('pruneSupersededVersionedEntries'), 'SW should prune superseded ?sha= entries');

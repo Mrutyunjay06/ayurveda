@@ -209,8 +209,20 @@ export function validateChapterObject(chapter, context, errors, seenGlobalIds) {
           if ('verification_status' in entry && !TRANSLATION_STATUS_ENUM.has(entry.verification_status)) {
             errors.push(`${tCtx}: invalid verification_status "${entry.verification_status}"`);
           }
+          if ('translation_status' in entry && !TRANSLATION_STATUS_ENUM.has(entry.translation_status)) {
+            errors.push(`${tCtx}: invalid translation_status "${entry.translation_status}"`);
+          }
+          if ('provenance' in entry && !isNonEmptyString(entry.provenance)) {
+            errors.push(`${tCtx}: provenance must be non-empty`);
+          }
+          if ('word_by_word' in entry) {
+            const wbw = entry.word_by_word;
+            if (!Array.isArray(wbw) || !wbw.every((w) => isPlainObject(w) && isNonEmptyString(w.term) && isNonEmptyString(w.gloss) && Object.keys(w).every((k) => ['term', 'gloss'].includes(k)))) {
+              errors.push(`${tCtx}: word_by_word must be an array of {term, gloss} objects`);
+            }
+          }
           for (const k of Object.keys(entry)) {
-            if (!['text', 'source', 'updated_at', 'verification_status'].includes(k)) {
+            if (!['text', 'source', 'updated_at', 'verification_status', 'translation_status', 'provenance', 'word_by_word'].includes(k)) {
               errors.push(`${tCtx}: unexpected field "${k}"`);
             }
           }

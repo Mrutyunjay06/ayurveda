@@ -3,7 +3,7 @@
   "corpus_version": "0.1.0",
   "generated_at": "2026-12-25T08:49:48.110Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
-  "notes": "Brihat Trayi starter structural manifest (v1) + Ashtanga Sangraha optional Phase 2 tab. Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
+  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
     {
       "id": "charaka",
@@ -443,6 +443,45 @@
           "available_chapters": 0,
           "chapters": []
         }
+      ]
+    }
+  ],
+  "tiers": [
+    {
+      "id": "brihat_trayi",
+      "label": "Brihat Trayi",
+      "status": "active",
+      "note": "Active starter corpus (all sample verses remain marked draft pending print verification).",
+      "works": [
+        { "id": "charaka", "title_en": "Charaka Samhita", "status": "active", "phase": 1 },
+        { "id": "sushruta", "title_en": "Sushruta Samhita", "status": "active", "phase": 1 },
+        { "id": "ashtanga-hridaya", "title_en": "Ashtanga Hridaya", "status": "active", "phase": 1 },
+        { "id": "ashtanga-sangraha", "title_en": "Ashtanga Sangraha", "status": "optional", "phase": 2, "note": "Optional Phase 2 tab" }
+      ]
+    },
+    {
+      "id": "laghu_trayi",
+      "label": "Laghu Trayi",
+      "status": "planned",
+      "note": "Planned / Not yet bundled (zero verses staged in PWA).",
+      "works": [
+        { "id": "madhava-nidana", "title_en": "Madhava Nidana", "status": "planned", "note": "Planned / Not yet bundled" },
+        { "id": "bhavaprakasha", "title_en": "Bhavaprakasha", "status": "planned", "note": "Planned / Not yet bundled" },
+        { "id": "sharangdhara", "title_en": "Sharangdhara Samhita", "status": "planned", "note": "Planned / Not yet bundled" }
+      ]
+    },
+    {
+      "id": "other_samhita",
+      "label": "Other Samhitas & Nighantus",
+      "status": "planned",
+      "note": "Planned / Not yet bundled (ingest via staging pipeline once curated).",
+      "works": [
+        { "id": "kashyapa", "title_en": "Kashyapa Samhita", "status": "planned", "note": "Planned / Not yet bundled" },
+        { "id": "bhela", "title_en": "Bhela Samhita", "status": "planned", "note": "Planned / Not yet bundled" },
+        { "id": "harita", "title_en": "Harita Samhita", "status": "planned", "note": "Planned / Not yet bundled" },
+        { "id": "yogaratnakara", "title_en": "Yogaratnakara", "status": "planned", "note": "Planned / Not yet bundled" },
+        { "id": "bhaishajya-ratnavali", "title_en": "Bhaishajya Ratnavali", "status": "planned", "note": "Planned / Not yet bundled" },
+        { "id": "nighantus", "title_en": "Nighantus", "status": "planned", "note": "Planned / Not yet bundled" }
       ]
     }
   ]

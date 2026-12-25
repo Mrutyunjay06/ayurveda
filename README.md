@@ -1,11 +1,14 @@
-# Ayurveda — Brihat Trayi PWA
+# Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
 
-A zero-login, ad-free, offline-capable Progressive Web App designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
+A zero-login, ad-free, offline-capable Progressive Web App designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
 
-## Core Philosophy ("Original Text First")
-- **Brihat Trayi v1**: **Charaka Samhita** (`CS`), **Sushruta Samhita** (`SS`), and **Ashtanga Hridaya** (`AH`), plus **Ashtanga Sangraha** (`AS`) wired as a clearly labeled optional **Phase 2** tab.
-- **No live full-chapter translation in v1**: Focuses on canonical Devanagari text, optional IAST transliteration, *pāda* break toggle, and calm study ergonomics. Every verse includes a future-ready **Translate Shloka (Phase 2)** panel that displays cached entries if present or a local bring-your-own-cache slot.
-- **Zero accounts · Zero ads · Zero trackers**: Bookmarks, study notes, recents, progress, and local translation caches live exclusively in IndexedDB with portable JSON export/import backup.
+## Core Philosophy ("Original Text First" + Tiered Corpus)
+- **Tier 1 — `brihat_trayi` (`active`):** **Charaka Samhita** (`CS`), **Sushruta Samhita** (`SS`), and **Ashtanga Hridaya** (`AH`), plus **Ashtanga Sangraha** (`AS`) wired as an optional **Phase 2** tab. All 21 starter shlokas remain `"draft"` pending print verification.
+- **Tier 2 — `laghu_trayi` (`planned`):** Madhava Nidana, Bhavaprakasha, Sharangdhara Samhita (*Planned / Not yet bundled*).
+- **Tier 3 — `other_samhita` (`planned`):** Kashyapa, Bhela, Harita, Yogaratnakara, Bhaishajya Ratnavali, Nighantus (*Planned / Not yet bundled*).
+- **Exam Prep Engine (AIAPGET / UPSC MO / State PSC):** Shloka-linked Q-Bank, Mistake Bank, SM-2 spaced repetition with confidence inputs & exam-date capping, mock resume via `end_at`, and Backup v3 append-only `review_log`.
+- **No live full-chapter translation in v1:** Focuses on canonical Devanagari text, optional IAST transliteration, *pāda* break toggle, and calm study ergonomics. `AH.SU.1.1.translations.en` stays tagged as a **Phase 2 schema demo**.
+- **Zero accounts · Zero ads · Zero trackers:** Bookmarks, study notes, recents, progress, exam history, mnemonics, `review_log`, and local translation caches live exclusively in IndexedDB (`ayurveda_db` v3) with portable `v1`/`v2`/`v3` JSON export/import backup.
 
 ## Repository Structure
 

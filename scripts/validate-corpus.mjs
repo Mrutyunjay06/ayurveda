@@ -438,6 +438,42 @@ export function validateCorpus({ rootDir = ROOT, strictVerified = false, strictP
     return { ok: false, errors: [...errors, 'manifest.json: granthas must be a non-empty array'], warnings, stats: {} };
   }
 
+  if ('tiers' in manifest) {
+    const VALID_TIER_IDS = new Set(['brihat_trayi', 'laghu_trayi', 'other_samhita']);
+    const VALID_TIER_STATUS = new Set(['active', 'planned']);
+    const VALID_WORK_STATUS = new Set(['active', 'optional', 'planned']);
+    if (!Array.isArray(manifest.tiers) || manifest.tiers.length === 0) {
+      errors.push('manifest.json: tiers must be a non-empty array when present');
+    } else {
+      const seenTiers = new Set();
+      for (const tier of manifest.tiers) {
+        if (!VALID_TIER_IDS.has(tier?.id)) {
+          errors.push(`manifest.json: invalid tier id "${tier?.id}"`);
+        } else if (seenTiers.has(tier.id)) {
+          errors.push(`manifest.json: duplicate tier id "${tier.id}"`);
+        } else {
+          seenTiers.add(tier.id);
+        }
+        if (!isNonEmptyString(tier?.label)) errors.push(`manifest.json: tier "${tier?.id}" missing label`);
+        if (!VALID_TIER_STATUS.has(tier?.status)) {
+          errors.push(`manifest.json: tier "${tier?.id}" invalid status "${tier?.status}"`);
+        }
+        if (!Array.isArray(tier?.works) || tier.works.length === 0) {
+          errors.push(`manifest.json: tier "${tier?.id}" works must be a non-empty array`);
+        } else {
+          for (const w of tier.works) {
+            if (!isNonEmptyString(w?.id) || !isNonEmptyString(w?.title_en)) {
+              errors.push(`manifest.json: tier "${tier?.id}" contains work missing id/title_en`);
+            }
+            if (!VALID_WORK_STATUS.has(w?.status)) {
+              errors.push(`manifest.json: tier "${tier?.id}" work "${w?.id}" invalid status "${w?.status}"`);
+            }
+          }
+        }
+      }
+    }
+  }
+
   const manifestPaths = new Set();
   const seenGlobalIds = new Map();
   const loadedChapterKeys = new Set();

@@ -249,9 +249,9 @@ function renderLibrary(route) {
   appEl.innerHTML = `
     ${renderStatusStrip()}
     <section class="library-hero">
-      <p class="eyebrow">Original Text First · Zero Accounts · Offline Ready</p>
-      <h1 class="page-title">Brihat Trayi</h1>
-      <p class="page-lead">Calm canonical Sanskrit reader for classical Ayurveda. No ads, no trackers, no live machine translation in v1 — study Devanagari, keep local notes, and carry cached chapters offline.</p>
+      <p class="eyebrow">Original Text First · Exam Prep Ready · Offline First</p>
+      <h1 class="page-title">Samhita Reader</h1>
+      <p class="page-lead">Canonical Sanskrit reader and exam-prep engine for classical Ayurveda. <strong>Brihat Trayi</strong> is active (starter drafts); Laghu Trayi and other Samhitas are staged as planned tiers with zero fabricated verses.</p>
       <div class="grantha-switcher" role="tablist" aria-label="Select Samhita">
         ${tabsHtml}
       </div>
@@ -280,6 +280,37 @@ function renderLibrary(route) {
     <section class="sthana-grid" aria-label="Sthanas">
       ${sthanaCardsHtml}
     </section>
+
+    ${
+      Array.isArray(state.manifest.tiers) && state.manifest.tiers.length > 0
+        ? `<section class="section-card" style="margin-top:1.5rem;" aria-label="Samhita Corpus Tiers">
+             <h3>Samhita Corpus Tiers</h3>
+             <p class="muted" style="margin-bottom:0.85rem;">Unpopulated tiers remain clearly marked until curated sources pass staging normalization and human review.</p>
+             <div style="display:grid;gap:0.75rem;">
+               ${state.manifest.tiers
+                 .map((tier) => {
+                   const isActive = tier.status === 'active';
+                   return `<div style="border:1px solid var(--border);border-radius:10px;padding:0.75rem 0.9rem;background:var(--surface);">
+                     <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.35rem;">
+                       <strong style="font-family:var(--font-serif);font-size:0.98rem;">${escapeHtml(tier.label)}</strong>
+                       <span class="badge ${isActive ? 'accent' : 'draft'}">${isActive ? 'Active' : 'Planned / Not yet bundled'}</span>
+                     </div>
+                     <div style="font-size:0.82rem;color:var(--ink-secondary);line-height:1.5;">
+                       ${tier.works
+                         .map((w) =>
+                           w.status === 'optional'
+                             ? `${escapeHtml(w.title_en)} <em>(Phase 2 optional)</em>`
+                             : escapeHtml(w.title_en)
+                         )
+                         .join(' · ')}
+                     </div>
+                   </div>`;
+                 })
+                 .join('')}
+             </div>
+           </section>`
+        : ''
+    }
   `;
 
   wireStatusStrip();

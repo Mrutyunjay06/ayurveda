@@ -576,4 +576,23 @@ await testAsync('mock timer computes strictly from saved end_at timestamp and pe
   assert.equal(await dbMod.loadActiveMockSession(), null);
 });
 
+await testAsync('backup reminder triggers on unbacked data or stale exports (>=7 days)', async () => {
+  installMemoryIndexedDB();
+  const dbMod = await import('../assets/js/db.js');
+  const now = Date.UTC(2026, 11, 25, 0, 0, 0);
+  assert.equal(dbMod.getBackupReminderStatus({ lastBackupAt: null, studyRecordCount: 0, nowMs: now }).needed, false);
+  assert.equal(dbMod.getBackupReminderStatus({ lastBackupAt: null, studyRecordCount: 3, nowMs: now }).reason, 'never');
+  const twoDaysAgo = new Date(now - 2 * 86400000).toISOString();
+  assert.equal(dbMod.getBackupReminderStatus({ lastBackupAt: twoDaysAgo, studyRecordCount: 5, nowMs: now }).needed, false);
+  const eightDaysAgo = new Date(now - 8 * 86400000).toISOString();
+  const stale = dbMod.getBackupReminderStatus({ lastBackupAt: eightDaysAgo, studyRecordCount: 5, nowMs: now });
+  assert.equal(stale.needed, true);
+  assert.equal(stale.reason, 'stale');
+  assert.equal(stale.ageDays, 8);
+
+  const iso = new Date(now).toISOString();
+  await dbMod.markBackupExported(iso);
+  assert.equal((await dbMod.loadSettings()).lastBackupAt, iso);
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

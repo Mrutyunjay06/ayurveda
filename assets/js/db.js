@@ -353,6 +353,7 @@ export const DEFAULT_SETTINGS = {
   examTrack: 'AIAPGET',     // AIAPGET | UPSC | STATE_PSC
   examRulesOverrides: {},   // { UPSC?: {...}, STATE_PSC?: {...} }
   excludeAiAssisted: false,
+  lastBackupAt: null,       // ISO string when user last exported JSON backup
 };
 
 export async function loadSettings() {
@@ -368,6 +369,29 @@ export async function loadSettings() {
 
 export async function saveSetting(key, value) {
   return putOne('settings', { key, value, updated_at: new Date().toISOString() });
+}
+
+export function getBackupReminderStatus({ lastBackupAt, studyRecordCount = 0, nowMs = Date.now(), maxAgeDays = 7 }) {
+  if (studyRecordCount <= 0) {
+    return { needed: false, reason: 'empty', ageDays: null };
+  }
+  if (!lastBackupAt) {
+    return { needed: true, reason: 'never', ageDays: null };
+  }
+  const ts = Date.parse(lastBackupAt);
+  if (Number.isNaN(ts)) {
+    return { needed: true, reason: 'never', ageDays: null };
+  }
+  const ageDays = Math.floor((nowMs - ts) / (24 * 60 * 60 * 1000));
+  return {
+    needed: ageDays >= maxAgeDays,
+    reason: ageDays >= maxAgeDays ? 'stale' : 'recent',
+    ageDays: Math.max(0, ageDays),
+  };
+}
+
+export async function markBackupExported(nowIso = new Date().toISOString()) {
+  return saveSetting('lastBackupAt', nowIso);
 }
 
 export const ACTIVE_MOCK_KEY = 'active_mock_session';

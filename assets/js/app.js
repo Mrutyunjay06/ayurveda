@@ -24,6 +24,8 @@ import {
   importBackup,
   wipeAllLocalData,
   getStorageStats,
+  getBackupReminderStatus,
+  markBackupExported,
   DEFAULT_SETTINGS,
 } from './db.js';
 import {
@@ -1068,14 +1070,57 @@ function renderNotes() {
 async function renderSettings() {
   setActiveNav('settings');
   const stats = await getStorageStats();
+  const studyRecordCount = stats.bookmarks + stats.notes + stats.attempts + stats.mnemonics + stats.translations;
+  const reminder = getBackupReminderStatus({
+    lastBackupAt: state.settings.lastBackupAt,
+    studyRecordCount,
+  });
+
+  let persistState = 'Unsupported';
+  let usageLabel = 'Unavailable';
+  if (navigator.storage?.persisted) {
+    try {
+      persistState = (await navigator.storage.persisted()) ? 'Persistent' : 'Best-effort';
+    } catch {
+      persistState = 'Unknown';
+    }
+  }
+  if (navigator.storage?.estimate) {
+    try {
+      const est = await navigator.storage.estimate();
+      if (typeof est.usage === 'number') {
+        const kb = (est.usage / 1024).toFixed(1);
+        const quotaMb = typeof est.quota === 'number' ? `${Math.round(est.quota / (1024 * 1024))} MB` : '';
+        usageLabel = quotaMb ? `${kb} KB of ~${quotaMb}` : `${kb} KB`;
+      }
+    } catch {
+      usageLabel = 'Unavailable';
+    }
+  }
+
+  const lastBackupText = state.settings.lastBackupAt
+    ? new Date(state.settings.lastBackupAt).toLocaleString()
+    : 'Never exported';
+
+  const reminderHtml = reminder.needed
+    ? `<div class="status-strip offline">
+         <span><span class="status-dot"></span><strong>Backup reminder:</strong> ${
+           reminder.reason === 'never'
+             ? `You have ${studyRecordCount} saved study record(s) with no backup yet.`
+             : `Last backup was ${reminder.ageDays} day(s) ago.`
+         } Export a JSON copy to protect against browser eviction.</span>
+       </div>`
+    : '';
 
   appEl.innerHTML = `
     ${renderStatusStrip()}
     <section class="library-hero">
       <p class="eyebrow">Zero Cloud · Full Ownership</p>
       <h1 class="page-title">Data &amp; Backup</h1>
-      <p class="page-lead">Everything you save — bookmarks, study notes, reading progress, and local Phase 2 translation caches — lives purely in this browser’s IndexedDB.</p>
+      <p class="page-lead">Everything you save — bookmarks, study notes, reading progress, attempts, mnemonics, and local translation caches — lives purely in this browser’s IndexedDB.</p>
     </section>
+
+    ${reminderHtml}
 
     <section class="section-card">
       <h3>Local Library Snapshot</h3>
@@ -1093,8 +1138,21 @@ async function renderSettings() {
     </section>
 
     <section class="section-card">
+      <div class="row-between" style="flex-wrap:wrap;gap:0.5rem;">
+        <h3>Storage Protection</h3>
+        <span class="badge ${persistState === 'Persistent' ? 'accent' : 'draft'}">${escapeHtml(persistState)}</span>
+      </div>
+      <p class="muted">Estimated storage used: <strong>${escapeHtml(usageLabel)}</strong> · Last backup: <strong>${escapeHtml(lastBackupText)}</strong></p>
+      <div class="row">
+        <button type="button" class="btn sm" id="btn-request-persist" ${persistState === 'Persistent' || !navigator.storage?.persist ? 'disabled' : ''}>
+          ${persistState === 'Persistent' ? 'Persistence Granted' : 'Request Persistent Storage'}
+        </button>
+      </div>
+    </section>
+
+    <section class="section-card">
       <h3>JSON Backup &amp; Restore</h3>
-      <p class="muted">Export your entire study library as a portable JSON file (validated against <code>data/schema/backup.schema.json</code>) before clearing Safari data or moving devices.</p>
+      <p class="muted">Export your entire study library as a portable JSON file (uses the system Share Sheet on supported mobile browsers, with direct download fallback) validated against <code>data/schema/backup.schema.json</code>.</p>
       <div class="row">
         <button type="button" class="btn primary" id="btn-export-backup">${ICONS.download} Export JSON Backup</button>
         <label class="btn" style="cursor:pointer;">
@@ -1127,18 +1185,58 @@ async function renderSettings() {
 
   wireStatusStrip();
 
+  document.getElementById('btn-request-persist')?.addEventListener('click', async () => {
+    try {
+      const granted = await navigator.storage.persist();
+      showToast(granted ? 'Persistent storage granted.' : 'Browser kept best-effort storage — keep regular backups.');
+      renderSettings();
+    } catch {
+      showToast('Persistent storage request unavailable on this browser.');
+    }
+  });
+
   document.getElementById('btn-export-backup')?.addEventListener('click', async () => {
     const payload = await exportBackup();
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `ayurveda-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    showToast('Exported JSON backup.');
+    const jsonText = JSON.stringify(payload, null, 2);
+    const filename = `ayurveda-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    const blob = new Blob([jsonText], { type: 'application/json' });
+
+    let shared = false;
+    if (typeof File === 'function' && navigator.share && navigator.canShare) {
+      const file = new File([blob], filename, { type: 'application/json' });
+      if (navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'Ayurveda Study Backup',
+          });
+          shared = true;
+        } catch (err) {
+          if (err?.name === 'AbortError') {
+            showToast('Backup share canceled.');
+            return;
+          }
+          // Fall through to anchor download fallback
+        }
+      }
+    }
+
+    if (!shared) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    const nowIso = new Date().toISOString();
+    await markBackupExported(nowIso);
+    state.settings.lastBackupAt = nowIso;
+    showToast(shared ? 'Shared JSON backup.' : 'Downloaded JSON backup.');
+    renderSettings();
   });
 
   const handleImport = (mode) => async (e) => {

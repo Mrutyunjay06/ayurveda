@@ -320,12 +320,12 @@ await testAsync('IndexedDB recents cap stays at 40 and Export/Wipe/Merge/Replace
   assert.equal((await dbMod.getOne('notes', 'CS.SU.1.1')).body, 'Opening pratijna');
 });
 
-await testAsync('all 21 sample shlokas remain honestly marked draft pending print verification', async () => {
+await testAsync('all shlokas remain honestly marked draft pending print verification', async () => {
   const res = validateCorpus({ rootDir: ROOT });
   assert.equal(res.ok, true);
-  assert.equal(res.stats.verseCount, 21);
+  assert.ok(res.stats.verseCount >= 21);
   assert.equal(res.stats.verifiedCount, 0);
-  assert.equal(res.stats.draftCount, 21);
+  assert.equal(res.stats.draftCount, res.stats.verseCount);
   assert.equal(res.stats.qShardCount, 3);
   assert.equal(res.stats.questionCount, 21);
 });

@@ -305,6 +305,10 @@ export function shuffleList(arr) {
  */
 export function filterQuestions(questions, filters = {}) {
   return questions.filter((q) => {
+    const gov = normalizeQuestionGovernance(q);
+    if (!filters.includeDisputedRetired && (gov.status === 'disputed' || gov.status === 'retired')) {
+      return false;
+    }
     if (filters.examTrack && filters.examTrack !== 'ALL') {
       if (!q.exam_tracks?.includes(filters.examTrack)) return false;
     }
@@ -326,16 +330,19 @@ export function filterQuestions(questions, filters = {}) {
     if (filters.questionType && filters.questionType !== 'ALL' && q.question_type !== filters.questionType) {
       return false;
     }
+    if (filters.language && filters.language !== 'ALL' && gov.language !== filters.language) {
+      return false;
+    }
     if (filters.onlyPyq) {
       if (q.question_type !== 'pyq' && !q.year) return false;
     }
     if (filters.year && filters.year !== 'ALL' && String(q.year || '') !== String(filters.year)) {
       return false;
     }
-    if (filters.excludeAiAssisted && q.verification_status === 'ai_assisted') {
+    if (filters.excludeAiAssisted && gov.origin === 'ai_assisted') {
       return false;
     }
-    if (filters.onlyVerified && q.verification_status !== 'verified') {
+    if (filters.onlyVerified && gov.status !== 'verified') {
       return false;
     }
     if (filters.allowedShlokaRefs && filters.allowedShlokaRefs.size > 0) {
@@ -347,6 +354,34 @@ export function filterQuestions(questions, filters = {}) {
     }
     return true;
   });
+}
+
+/**
+ * Selects mock questions preferring verified -> reviewed -> draft while always
+ * excluding disputed and retired questions. Flags `isUnverifiedPractice` when
+ * any selected item is not yet verified.
+ */
+export function selectMockQuestions(pool, targetCount) {
+  const verified = [];
+  const reviewed = [];
+  const draft = [];
+  for (const q of pool) {
+    const gov = normalizeQuestionGovernance(q);
+    if (gov.status === 'disputed' || gov.status === 'retired') continue;
+    if (gov.status === 'verified') verified.push(q);
+    else if (gov.status === 'reviewed') reviewed.push(q);
+    else draft.push(q);
+  }
+  const ordered = [...shuffleList(verified), ...shuffleList(reviewed), ...shuffleList(draft)];
+  const selected = ordered.slice(0, Math.max(0, targetCount));
+  const verifiedCount = selected.filter((q) => normalizeQuestionGovernance(q).status === 'verified').length;
+  const nonVerifiedCount = selected.length - verifiedCount;
+  return {
+    questions: selected,
+    verifiedCount,
+    nonVerifiedCount,
+    isUnverifiedPractice: nonVerifiedCount > 0 || selected.length === 0,
+  };
 }
 
 export function computeRemainingMs(endAtMs, nowMs = Date.now()) {

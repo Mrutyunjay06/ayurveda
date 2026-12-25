@@ -9,12 +9,14 @@ import {
   EXAM_PRESETS,
   resolveExamPreset,
   snapshotScoringRule,
+  normalizeQuestionGovernance,
   formatMarks,
   scoreAnswer,
   computeSessionSummary,
   computeDailyStreak,
   computeRemainingMs,
   filterQuestions,
+  selectMockQuestions,
   shuffleList,
   formatDuration,
 } from './exam-engine.js';
@@ -629,9 +631,14 @@ export async function renderPracticeHub({
 
   // 5. Timed Mock Test
   document.getElementById('mode-mock')?.addEventListener('click', () => {
+    const previewPool = filterQuestions(questions, {
+      examTrack: presetKey,
+      excludeAiAssisted: settings.excludeAiAssisted,
+    });
+    const previewSel = selectMockQuestions(previewPool.length > 0 ? previewPool : filterQuestions(questions, { excludeAiAssisted: settings.excludeAiAssisted }), preset.defaultCount);
     openSheet(
       `Timed Mock Test · ${preset.label}`,
-      `<p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:0;line-height:1.55;"><strong>${escapeHtml(preset.label)}</strong> scoring: <strong>${formatMarks(preset.correctMarks)}</strong> correct, <strong>${formatMarks(preset.wrongMarks)}</strong> wrong, <strong>${preset.skipMarks}</strong> skipped. ${preset.confirmed ? '' : '<span class="badge draft">Unconfirmed notice</span>'} Includes review-marked palette and post-test skip-vs-guess breakdown.</p>
+      `<p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:0;line-height:1.55;"><strong>${escapeHtml(preset.label)}</strong> scoring: <strong>${formatMarks(preset.correctMarks)}</strong> correct, <strong>${formatMarks(preset.wrongMarks)}</strong> wrong, <strong>${preset.skipMarks}</strong> skipped. ${preset.confirmed ? '' : '<span class="badge draft">Unconfirmed notice</span>'} ${previewSel.isUnverifiedPractice ? '<span class="badge draft">unverified practice</span>' : ''} Prefers verified items and excludes disputed/retired questions.</p>
        <div class="filter-grid">
          <div class="filter-field">
            <label for="mock-count">Target Questions</label>
@@ -659,9 +666,10 @@ export async function renderPracticeHub({
         examTrack: presetKey,
         excludeAiAssisted: settings.excludeAiAssisted,
       });
-      const pool = shuffleList(basePool.length > 0 ? basePool : questions).slice(0, targetN);
-      if (pool.length === 0) {
-        showToast('No questions available for this mock.');
+      const fallbackPool = filterQuestions(questions, { excludeAiAssisted: settings.excludeAiAssisted });
+      const chosen = selectMockQuestions(basePool.length > 0 ? basePool : fallbackPool, targetN);
+      if (chosen.questions.length === 0) {
+        showToast('No eligible questions available for this mock.');
         return;
       }
       closeSheet();
@@ -669,9 +677,10 @@ export async function renderPracticeHub({
         ...launchArgs,
         mode: 'mock',
         preset,
-        questions: pool,
-        title: `${preset.label} Mock (${pool.length} Qs)`,
+        questions: chosen.questions,
+        title: `${preset.label} Mock (${chosen.questions.length} Qs)`,
         timedMinutes: mins,
+        isUnverifiedPractice: chosen.isUnverifiedPractice,
       });
     });
   });
@@ -893,10 +902,13 @@ async function startQuizSession(ctx) {
     }
 
     const summary = computeSessionSummary(session.responses, preset);
+    const hasUnverified =
+      ctx.isUnverifiedPractice ||
+      session.responses.some((resp) => normalizeQuestionGovernance(resp.question).status !== 'verified');
     appEl.innerHTML = `
       <div class="quiz-shell">
         <section class="library-hero">
-          <p class="eyebrow">${escapeHtml(MODE_LABELS[mode] || mode)} · Completed</p>
+          <p class="eyebrow">${escapeHtml(MODE_LABELS[mode] || mode)} · Completed ${hasUnverified ? '· unverified practice' : ''}</p>
           <h1 class="page-title">Score: ${summary.rawScore} / ${summary.maxScore}</h1>
           <p class="page-lead">${escapeHtml(preset.label)} (${formatMarks(preset.correctMarks)} / ${formatMarks(preset.wrongMarks)} / ${preset.skipMarks}) · Accuracy: <strong>${summary.accuracyPct}%</strong> · Avg time: ${summary.avgTimeSec}s/Q</p>
           ${preset.confirmed ? '' : `<p style="font-size:0.78rem;color:var(--ink-muted);margin:0.35rem 0 0;">Rule note: ${escapeHtml(preset.source)}</p>`}
@@ -987,12 +999,18 @@ async function startQuizSession(ctx) {
          </div>`
       : '';
 
+    const gov = normalizeQuestionGovernance(q);
+    const hasUnverifiedInSession =
+      ctx.isUnverifiedPractice ||
+      session.responses.some((resp) => normalizeQuestionGovernance(resp.question).status !== 'verified');
+
     appEl.innerHTML = `
       <div class="quiz-shell">
         <div class="quiz-topbar">
           <div class="row">
             <button type="button" class="btn ghost sm" id="quiz-exit">← Exit</button>
             <span class="mono-code">${escapeHtml(title)}</span>
+            ${isMock && hasUnverifiedInSession ? `<span class="badge draft">unverified practice</span>` : ''}
           </div>
           <div class="row">
             <span class="badge">${session.idx + 1} / ${session.responses.length}</span>
@@ -1008,9 +1026,12 @@ async function startQuizSession(ctx) {
             <div class="row">
               <span class="shloka-ref">${escapeHtml(q.id)}</span>
               <span class="badge">${escapeHtml(q.question_type.replace('_', ' '))}</span>
-              ${q.year ? `<span class="badge">${q.year}</span>` : ''}
+              ${q.year ? `<span class="badge">${q.year}${gov.pyq_kind ? ` · ${escapeHtml(gov.pyq_kind)}` : ''}</span>` : ''}
               ${q.state_psc_tag ? `<span class="badge">${escapeHtml(q.state_psc_tag)}</span>` : ''}
-              <span class="badge ${q.verification_status === 'verified' ? 'accent' : 'draft'}">${escapeHtml(q.verification_status)}</span>
+              ${gov.language === 'hi' ? `<span class="badge">HI</span>` : ''}
+              ${gov.revision > 1 ? `<span class="badge">r${gov.revision}</span>` : ''}
+              <span class="badge ${gov.status === 'verified' ? 'accent' : 'draft'}">${escapeHtml(gov.status)}</span>
+              ${gov.origin === 'ai_assisted' ? `<span class="badge draft">ai_assisted</span>` : ''}
             </div>
             <button type="button" class="btn sm ${r.markedForReview ? 'primary' : ''}" id="btn-mark-review">
               ${r.markedForReview ? 'Marked' : 'Mark Review'}

@@ -808,4 +808,35 @@ await testAsync('Q-Bank governance schema validates new fields and stays backwar
   assert.equal(normLegacyAi.language, 'en');
 });
 
+await testAsync('mock selection excludes disputed/retired, prefers verified->reviewed->draft, and flags unverified practice', async () => {
+  const { filterQuestions, selectMockQuestions } = await import('../assets/js/exam-engine.js');
+  const pool = [
+    { id: 'Q.DRAF', status: 'draft', origin: 'human', exam_tracks: ['AIAPGET'] },
+    { id: 'Q.REV', status: 'reviewed', origin: 'human', exam_tracks: ['AIAPGET'] },
+    { id: 'Q.VER', status: 'verified', origin: 'human', exam_tracks: ['AIAPGET'] },
+    { id: 'Q.DISP', status: 'disputed', origin: 'human', exam_tracks: ['AIAPGET'] },
+    { id: 'Q.RET', status: 'retired', origin: 'human', exam_tracks: ['AIAPGET'] },
+    { id: 'Q.AI', status: 'draft', origin: 'ai_assisted', exam_tracks: ['AIAPGET'] },
+  ];
+
+  const active = filterQuestions(pool, { examTrack: 'AIAPGET' });
+  assert.equal(active.length, 4);
+  assert.equal(active.some((q) => q.status === 'disputed' || q.status === 'retired'), false);
+
+  const noAi = filterQuestions(pool, { examTrack: 'AIAPGET', excludeAiAssisted: true });
+  assert.equal(noAi.length, 3);
+
+  const only1 = selectMockQuestions(pool, 1);
+  assert.equal(only1.questions[0].id, 'Q.VER');
+  assert.equal(only1.isUnverifiedPractice, false);
+
+  const top3 = selectMockQuestions(pool, 3);
+  assert.equal(top3.questions[0].id, 'Q.VER');
+  assert.equal(top3.questions[1].id, 'Q.REV');
+  assert.ok(['Q.DRAF', 'Q.AI'].includes(top3.questions[2].id));
+  assert.equal(top3.isUnverifiedPractice, true);
+  assert.equal(top3.verifiedCount, 1);
+  assert.equal(top3.nonVerifiedCount, 2);
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

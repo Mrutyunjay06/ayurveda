@@ -162,14 +162,15 @@ test('Brihat Trayi manifest contains all 3 canonical treatises + Phase 2 Ashtang
   assert.equal(m.granthas[3].is_brihat_trayi, false);
 });
 
-test('Ashtanga Hridaya sample includes Phase 2 translation schema demo entry', () => {
+test('Ashtanga Hridaya Sutrasthana 1 is a complete draft chapter (sample replaced, batch 58)', () => {
   const ah1 = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'data/samhita/ashtanga-hridaya/sutrasthana/chapter-01.json'), 'utf8')
   );
+  assert.equal(ah1.is_sample_subset, false);
+  assert.ok(ah1.shlokas.length >= 48, 'AH SU.1 should carry the full main sequence');
   const v1 = ah1.shlokas.find((s) => s.id === 'AH.SU.1.1');
-  assert.ok(v1?.translations?.en?.text, 'AH.SU.1.1 should demonstrate translations.en');
-  assert.ok(v1?.translations?.en?.source, 'translations.en.source required');
-  assert.ok(v1?.translations?.en?.updated_at, 'translations.en.updated_at required');
+  assert.ok(v1?.sanskrit_devanagari?.includes('रागादिरोगान्'));
+  assert.equal(v1?.verification_status, 'draft');
 });
 
 async function testAsync(name, fn) {
@@ -1009,7 +1010,7 @@ await testAsync('Backup v3: UUID review_log, idempotent merge, tombstones, SM-2 
   assert.equal((await dbMod.getStorageStats()).reviewLog, 1, 'Active review_log count must exclude tombstone');
 });
 
-await testAsync('all 11 IndexedDB store counters survive reload/round-trip and AH.SU.1.1 stays labeled Phase 2 demo', async () => {
+await testAsync('all 11 IndexedDB store counters survive reload/round-trip and AH.SU.1.1 stays draft', async () => {
   installMemoryIndexedDB();
   const dbMod = await import('../assets/js/db.js');
   await dbMod.wipeAllLocalData();
@@ -1107,14 +1108,14 @@ await testAsync('all 11 IndexedDB store counters survive reload/round-trip and A
     assert.ok(appJs.includes(`>${label}<`), `Missing Settings counter label: ${label}`);
   }
 
-  // Verify AH.SU.1.1.translations.en stays clearly tagged as Phase 2 schema demo & draft
+  // AH.SU.1.1 sample placeholder translation was removed when the complete
+  // chapter landed (batch 58); the verse itself stays draft.
   const ah1 = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'data/samhita/ashtanga-hridaya/sutrasthana/chapter-01.json'), 'utf8')
   );
-  const en = ah1.shlokas.find((s) => s.id === 'AH.SU.1.1')?.translations?.en;
-  assert.equal(en?.verification_status, 'draft');
-  assert.ok(/Phase 2 schema demo/i.test(en?.text || ''));
-  assert.ok(/placeholder|draft/i.test(en?.source || ''));
+  const v1 = ah1.shlokas.find((s) => s.id === 'AH.SU.1.1');
+  assert.equal(v1?.verification_status, 'draft');
+  assert.ok(!/Phase 2 schema demo/i.test(v1?.translations?.en?.text || ''));
 });
 
 await testAsync('PYQ/tika JSON & CSV templates validate cleanly and scoped --strict-verified gates promoted paths', async () => {

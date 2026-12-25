@@ -1156,6 +1156,7 @@ async function renderSettings() {
 
     <section class="section-card">
       <h3>Local Library Snapshot</h3>
+      <p class="muted" style="margin:0 0 0.7rem;font-size:0.78rem;">Counts cover all 11 IndexedDB stores (excluding soft-deleted tombstones) plus Service Worker cached chapters.</p>
       <div class="kv-list">
         <div class="kv-item"><div class="kv-label">Bookmarks</div><div class="kv-val">${stats.bookmarks}</div></div>
         <div class="kv-item"><div class="kv-label">Study Notes</div><div class="kv-val">${stats.notes}</div></div>
@@ -1202,12 +1203,14 @@ async function renderSettings() {
     </section>
 
     <section class="section-card">
-      <h3>iOS Safari · Add to Home Screen</h3>
+      <h3>iOS Safari · Add to Home Screen &amp; Upgrades</h3>
       <p class="muted" style="margin-bottom:0.55rem;"><strong>Important:</strong> On iOS, Safari and the installed Home Screen app keep <strong>separate IndexedDB storage</strong>. Data saved in Safari does not automatically appear inside the Home Screen icon.</p>
       <ol style="margin:0;padding-left:1.25rem;font-size:0.86rem;line-height:1.65;color:var(--ink-secondary);">
-        <li>Tap <strong>Export JSON Backup</strong> above in Safari before installing.</li>
+        <li>Tap <strong>Export JSON Backup</strong> above in Safari before installing or upgrading.</li>
         <li>In Safari, tap <strong>Share → Add to Home Screen → Add</strong>.</li>
-        <li>Open <strong>Ayurveda</strong> from your Home Screen, go to <strong>Data</strong>, and import that backup.</li>
+        <li>Open <strong>Ayurveda</strong> from your Home Screen, go to <strong>Data</strong>, and import that backup (<code>v1</code>/<code>v2</code>/<code>v3</code> supported).</li>
+        <li>Tap <strong>Cache Sthana Offline</strong> before travel, then verify in <strong>Airplane Mode</strong> after force-quitting and reopening.</li>
+        <li>When <code>APP_VERSION</code> bumps in <code>sw.js</code> (e.g. <code>1.1.0 → 1.3.0</code>), only app-shell caches rotate; IndexedDB notes, bookmarks, attempts, mnemonics, and <code>review_log</code> stay intact.</li>
       </ol>
     </section>
 

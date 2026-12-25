@@ -53,6 +53,18 @@ Test on a physical iPhone (iOS Safari) served over **HTTPS** (e.g. GitHub Pages)
 - [ ] **Service Worker Version Busting**:
   - Bump `APP_VERSION` in `sw.js` (e.g. `1.0.0` → `1.0.1`), deploy, relaunch online, and verify the **Update** pill appears and reloads cleanly without losing IndexedDB notes/bookmarks.
 - [ ] **IndexedDB Backup & Restore**:
-  - Create a bookmark, study note, and local Phase 2 translation cache entry.
-  - Go to **Data → Export JSON Backup** and confirm the `.json` file downloads cleanly via Files app.
-  - Wipe local data, import the saved backup (**Merge** or **Replace**), and verify every bookmark, note, and reading preference restores intact.
+  - Create a bookmark, study note, mnemonic, and local Phase 2 translation cache entry.
+  - Go to **Data → Export JSON Backup** and confirm the `.json` file shares/downloads cleanly via Files app.
+  - Wipe local data, import the saved backup (**Merge** or **Replace**), and verify every bookmark, note, mnemonic, `review_log` entry, and reading preference restores intact.
+
+---
+
+## 3. iOS Safari Upgrade Checklist (`1.0.0` / `1.1.0` → `1.3.0`)
+
+- [ ] **Export before upgrading:** In both Safari and the standalone Home Screen app (their IndexedDB storage is **isolated**), export a JSON backup (`v1` or `v2` accepted).
+- [ ] **Deploy & activate `APP_VERSION = '1.3.0'`:** Open online, tap the **Update** pill (or force-quit and reopen), and confirm `ayurveda-shell-v1.3.0` is active without touching sibling origin caches.
+- [ ] **Legacy DB migration:** Confirm any prior `ayurveda_study_db` records copied safely into `ayurveda_db` (v3, 11 stores) before legacy deletion.
+- [ ] **Verify all 11 store counters after reload:** On **Data**, confirm **Bookmarks**, **Study Notes**, **Recent Shlokas**, **Tracked Chapters**, **Local Translations**, **Settings**, **Attempts**, **Active Mistakes**, **SM-2 Due**, **Mnemonics**, and **Review Log** match pre-upgrade counts (excluding soft-deleted tombstones).
+- [ ] **Offline Sthana + Airplane Mode check:** Tap **Cache Sthana Offline**, toggle **Airplane Mode**, force-quit the standalone app, reopen, and verify cached `?sha=` chapter JSONs render without errors.
+- [ ] **Merge idempotency sanity check:** Re-import the exported `v3` backup using **Import (Merge)** twice and confirm **Review Log** count stays identical (zero duplicates).
+

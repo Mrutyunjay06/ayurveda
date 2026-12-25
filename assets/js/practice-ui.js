@@ -13,6 +13,7 @@ import {
   scoreAnswer,
   computeSessionSummary,
   computeDailyStreak,
+  computeRemainingMs,
   filterQuestions,
   shuffleList,
   formatDuration,
@@ -25,6 +26,9 @@ import {
   getDueSrItems,
   saveMnemonic,
   saveSetting,
+  saveActiveMockSession,
+  loadActiveMockSession,
+  clearActiveMockSession,
 } from './db.js';
 import { escapeHtml } from './search.js';
 import { ICONS } from './ui-icons.js';
@@ -44,11 +48,16 @@ const OPT_LETTERS = ['A', 'B', 'C', 'D'];
 let allQuestionsCache = [];
 let qManifestCache = null;
 let timerHandle = null;
+let visibilityCleanup = null;
 
 function stopTimer() {
   if (timerHandle) {
     clearInterval(timerHandle);
     timerHandle = null;
+  }
+  if (visibilityCleanup) {
+    visibilityCleanup();
+    visibilityCleanup = null;
   }
 }
 
@@ -145,11 +154,12 @@ export async function renderPracticeHub({
   }
 
   const { questions, manifest: qManifest } = qData;
-  const [attempts, mistakes, dueSr, mnemonics] = await Promise.all([
+  const [attempts, mistakes, dueSr, mnemonics, activeMock] = await Promise.all([
     getAll('attempt_history'),
     getAll('mistake_bank'),
     getDueSrItems(),
     getAll('mnemonics'),
+    loadActiveMockSession(),
   ]);
 
   const activeMistakes = mistakes.filter((m) => m.status === 'active');
@@ -164,6 +174,21 @@ export async function renderPracticeHub({
     examTrack: presetKey,
     excludeAiAssisted: settings.excludeAiAssisted,
   }).length;
+
+  const resumeBannerHtml = activeMock && Array.isArray(activeMock.responses)
+    ? (() => {
+        const answeredCount = activeMock.responses.filter((r) => r.selectedIndex !== null && r.selectedIndex !== undefined).length;
+        const rem = computeRemainingMs(activeMock.end_at, Date.now());
+        const expired = rem !== null && rem <= 0;
+        return `<div class="status-strip offline" style="flex-wrap:wrap;margin-bottom:1.1rem;">
+          <span><span class="status-dot"></span><strong>In-progress Mock:</strong> ${escapeHtml(activeMock.title || 'Timed Mock')} · ${answeredCount}/${activeMock.responses.length} answered · ${expired ? 'Time expired (ready to score)' : `${formatDuration(rem)} left`}</span>
+          <div class="row">
+            <button type="button" class="btn primary sm" id="btn-resume-mock">${expired ? 'Score Now' : 'Resume Mock'}</button>
+            <button type="button" class="btn ghost sm" id="btn-discard-mock">Discard</button>
+          </div>
+        </div>`;
+      })()
+    : '';
 
   appEl.innerHTML = `
     ${renderStatusStrip()}
@@ -181,6 +206,8 @@ export async function renderPracticeHub({
           .join('')}
       </div>
     </section>
+
+    ${resumeBannerHtml}
 
     <div class="practice-stats">
       <div class="kv-item"><div class="kv-label">Daily Streak</div><div class="kv-val">${streak.streakDays}d</div></div>
@@ -266,6 +293,34 @@ export async function renderPracticeHub({
   `;
 
   wireStatusStrip();
+
+  document.getElementById('btn-resume-mock')?.addEventListener('click', () => {
+    if (!activeMock) return;
+    startQuizSession({
+      appEl,
+      manifest,
+      settings,
+      navigate,
+      openSheet,
+      closeSheet,
+      showToast,
+      renderStatusStrip,
+      wireStatusStrip,
+      mode: 'mock',
+      preset: activeMock.preset || preset,
+      questions: activeMock.responses.map((r) => r.question),
+      title: activeMock.title || 'Timed Mock',
+      timedMinutes: null,
+      resumeState: activeMock,
+    });
+  });
+
+  document.getElementById('btn-discard-mock')?.addEventListener('click', async () => {
+    if (!confirm('Discard the in-progress mock session and its unsaved answers?')) return;
+    await clearActiveMockSession();
+    showToast('Discarded active mock session.');
+    renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
+  });
 
   appEl.querySelectorAll('[data-exam-preset]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -760,40 +815,68 @@ function renderMistakeAndSrView(launchArgs, allQuestions, mistakes, dueSr) {
 async function startQuizSession(ctx) {
   stopTimer();
   window.scrollTo({ top: 0, behavior: 'instant' });
-  const { appEl, questions, mode, preset, title, timedMinutes, navigate, openSheet, closeSheet, showToast } = ctx;
+  const { appEl, questions, mode, preset, title, timedMinutes, resumeState, navigate, openSheet, closeSheet, showToast } = ctx;
   const isMock = mode === 'mock';
+  const nowStart = Date.now();
+  const endAtMs = resumeState?.end_at ?? (timedMinutes ? nowStart + timedMinutes * 60 * 1000 : null);
   const session = {
-    idx: 0,
-    responses: questions.map((q) => ({
-      question: q,
-      selectedIndex: null,
-      markedForReview: false,
-      submitted: false,
-      timeMs: 0,
-    })),
-    qStartMs: Date.now(),
-    remainingMs: timedMinutes ? timedMinutes * 60 * 1000 : null,
-    showPalette: isMock,
+    sessionId: resumeState?.session_id || `M.${nowStart}.${Math.random().toString(36).slice(2, 8)}`,
+    startedAt: resumeState?.started_at || nowStart,
+    endAtMs,
+    idx: resumeState?.idx ?? 0,
+    responses: resumeState?.responses
+      ? resumeState.responses.map((r) => ({ ...r }))
+      : questions.map((q) => ({
+          question: q,
+          selectedIndex: null,
+          markedForReview: false,
+          submitted: false,
+          timeMs: 0,
+        })),
+    qStartMs: nowStart,
+    remainingMs: endAtMs !== null ? computeRemainingMs(endAtMs, nowStart) : null,
+    showPalette: resumeState?.showPalette ?? isMock,
     finished: false,
   };
+
+  const persistMockSession = async () => {
+    if (!isMock || session.finished) return;
+    await saveActiveMockSession({
+      session_id: session.sessionId,
+      mode,
+      title,
+      preset: snapshotScoringRule(preset),
+      started_at: session.startedAt,
+      end_at: session.endAtMs,
+      idx: session.idx,
+      showPalette: session.showPalette,
+      responses: session.responses,
+    });
+  };
+
+  if (isMock && !resumeState) {
+    await persistMockSession();
+  }
 
   const mnemonicsList = await getAll('mnemonics');
   const mnemonicsMap = new Map(mnemonicsList.map((m) => [m.id, m]));
 
   const commitQuestionTime = () => {
     const now = Date.now();
-    session.responses[session.idx].timeMs += now - session.qStartMs;
+    session.responses[session.idx].timeMs += Math.max(0, now - session.qStartMs);
     session.qStartMs = now;
   };
 
   const finishSession = async () => {
+    if (session.finished) return;
     stopTimer();
     window.scrollTo({ top: 0, behavior: 'instant' });
     commitQuestionTime();
     session.finished = true;
 
-    // Record mock answers into IndexedDB when the mock finishes
+    // Record mock answers into IndexedDB when the mock finishes & clear saved session
     if (isMock) {
+      await clearActiveMockSession();
       for (const r of session.responses) {
         const { delta } = scoreAnswer(r.selectedIndex, r.question.correct_index, preset);
         await recordAttempt({
@@ -994,33 +1077,40 @@ async function startQuizSession(ctx) {
       </div>
     `;
 
-    document.getElementById('quiz-exit')?.addEventListener('click', () => {
+    document.getElementById('quiz-exit')?.addEventListener('click', async () => {
+      commitQuestionTime();
+      await persistMockSession();
       stopTimer();
       renderPracticeHub(ctx);
     });
-    document.getElementById('btn-toggle-pal')?.addEventListener('click', () => {
+    document.getElementById('btn-toggle-pal')?.addEventListener('click', async () => {
       session.showPalette = !session.showPalette;
+      await persistMockSession();
       renderCurrent();
     });
     appEl.querySelectorAll('[data-pal]').forEach((b) =>
-      b.addEventListener('click', () => {
+      b.addEventListener('click', async () => {
         commitQuestionTime();
         session.idx = Number(b.dataset.pal);
+        await persistMockSession();
         renderCurrent();
       })
     );
-    document.getElementById('btn-mark-review')?.addEventListener('click', () => {
+    document.getElementById('btn-mark-review')?.addEventListener('click', async () => {
       r.markedForReview = !r.markedForReview;
+      await persistMockSession();
       renderCurrent();
     });
-    document.getElementById('q-prev')?.addEventListener('click', () => {
+    document.getElementById('q-prev')?.addEventListener('click', async () => {
       commitQuestionTime();
       session.idx -= 1;
+      await persistMockSession();
       renderCurrent();
     });
-    document.getElementById('q-next')?.addEventListener('click', () => {
+    document.getElementById('q-next')?.addEventListener('click', async () => {
       commitQuestionTime();
       session.idx += 1;
+      await persistMockSession();
       renderCurrent();
     });
     document.getElementById('q-submit')?.addEventListener('click', finishSession);
@@ -1043,6 +1133,8 @@ async function startQuizSession(ctx) {
             timeMs: r.timeMs,
             markedForReview: r.markedForReview,
           });
+        } else {
+          await persistMockSession();
         }
         renderCurrent();
       });
@@ -1082,15 +1174,30 @@ async function startQuizSession(ctx) {
     );
   };
 
-  if (session.remainingMs !== null) {
-    timerHandle = setInterval(() => {
-      session.remainingMs -= 1000;
+  if (session.endAtMs !== null) {
+    const syncTimer = () => {
+      if (session.finished) return;
+      session.remainingMs = computeRemainingMs(session.endAtMs, Date.now());
       const el = document.getElementById('quiz-timer');
       if (el) el.textContent = formatDuration(session.remainingMs);
       if (session.remainingMs <= 0) {
         finishSession();
       }
-    }, 1000);
+    };
+    const onVis = () => {
+      if (document.visibilityState === 'visible') syncTimer();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('pageshow', syncTimer);
+    visibilityCleanup = () => {
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('pageshow', syncTimer);
+    };
+    timerHandle = setInterval(syncTimer, 500);
+    if (session.remainingMs <= 0) {
+      await finishSession();
+      return;
+    }
   }
 
   renderCurrent();

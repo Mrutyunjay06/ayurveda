@@ -370,6 +370,25 @@ export async function saveSetting(key, value) {
   return putOne('settings', { key, value, updated_at: new Date().toISOString() });
 }
 
+export const ACTIVE_MOCK_KEY = 'active_mock_session';
+
+export async function saveActiveMockSession(sessionState) {
+  return putOne('settings', {
+    key: ACTIVE_MOCK_KEY,
+    value: sessionState,
+    updated_at: new Date().toISOString(),
+  });
+}
+
+export async function loadActiveMockSession() {
+  const row = await getOne('settings', ACTIVE_MOCK_KEY);
+  return row?.value || null;
+}
+
+export async function clearActiveMockSession() {
+  return deleteOne('settings', ACTIVE_MOCK_KEY);
+}
+
 /* ---- JSON Backup Export & Import (v2 with v1 backward compatibility) ---- */
 export async function exportBackup() {
   const data = {};

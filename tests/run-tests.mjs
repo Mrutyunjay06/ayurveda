@@ -546,4 +546,34 @@ await testAsync('per-exam scoring rules handle UPSC -1/3, unconfirmed notice fla
   assert.equal(stored.scoring_rule.wrongMarks, -0.5);
 });
 
+await testAsync('mock timer computes strictly from saved end_at timestamp and persists/clears session', async () => {
+  const engine = await import('../assets/js/exam-engine.js');
+  const start = Date.UTC(2026, 11, 25, 10, 0, 0);
+  const endAt = start + 120 * 60 * 1000;
+  assert.equal(engine.computeRemainingMs(endAt, start), 120 * 60 * 1000);
+  assert.equal(engine.computeRemainingMs(endAt, start + 45 * 60 * 1000), 75 * 60 * 1000);
+  assert.equal(engine.computeRemainingMs(endAt, endAt + 5000), 0);
+
+  installMemoryIndexedDB();
+  const dbMod = await import('../assets/js/db.js');
+  await dbMod.saveActiveMockSession({
+    session_id: 'M.test.1',
+    title: 'AIAPGET Mock',
+    end_at: endAt,
+    idx: 1,
+    responses: [
+      { question: { id: 'Q1', correct_index: 0 }, selectedIndex: 0, markedForReview: true, timeMs: 4200 },
+      { question: { id: 'Q2', correct_index: 1 }, selectedIndex: null, markedForReview: false, timeMs: 1000 },
+    ],
+  });
+  const loaded = await dbMod.loadActiveMockSession();
+  assert.equal(loaded.session_id, 'M.test.1');
+  assert.equal(loaded.end_at, endAt);
+  assert.equal(loaded.responses[0].selectedIndex, 0);
+  assert.equal(loaded.responses[0].markedForReview, true);
+
+  await dbMod.clearActiveMockSession();
+  assert.equal(await dbMod.loadActiveMockSession(), null);
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

@@ -333,6 +333,11 @@ export function filterQuestions(questions, filters = {}) {
   });
 }
 
+export function computeRemainingMs(endAtMs, nowMs = Date.now()) {
+  if (!Number.isFinite(endAtMs)) return null;
+  return Math.max(0, Math.round(endAtMs - nowMs));
+}
+
 export function formatDuration(ms) {
   const totalSec = Math.max(0, Math.floor(ms / 1000));
   const m = Math.floor(totalSec / 60);

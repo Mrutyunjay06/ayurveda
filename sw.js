@@ -4,7 +4,7 @@
    caching (never mixes old shards with a new manifest), and offline fallback.
    ========================================================================== */
 
-const APP_VERSION = '2.6.0';
+const APP_VERSION = '2.6.1';
 const SHELL_CACHE = `ayurveda-shell-v${APP_VERSION}`;
 const CORPUS_CACHE = 'ayurveda-corpus-v1';
 const QBANK_CACHE = 'ayurveda-qbank-v1';
@@ -42,7 +42,16 @@ const APP_SHELL_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.addAll(APP_SHELL_ASSETS))
+    caches.open(SHELL_CACHE).then((cache) =>
+      Promise.all(
+        APP_SHELL_ASSETS.map(async (assetUrl) => {
+          // Bypass HTTP cache on install so new HTML never mixes with stale JS/CSS.
+          const res = await fetch(new Request(assetUrl, { cache: 'reload' }));
+          if (!res.ok) throw new Error(`Failed to precache ${assetUrl} (HTTP ${res.status})`);
+          await cache.put(assetUrl, res);
+        })
+      )
+    )
   );
 });
 
@@ -72,15 +81,35 @@ self.addEventListener('message', (event) => {
   }
 });
 
+async function pruneSupersededVersionedEntries(cache, request) {
+  try {
+    const reqUrl = new URL(request.url);
+    const keys = await cache.keys();
+    await Promise.all(
+      keys
+        .filter((existing) => {
+          const exUrl = new URL(existing.url);
+          return exUrl.origin === reqUrl.origin && exUrl.pathname === reqUrl.pathname && existing.url !== request.url;
+        })
+        .map((staleReq) => cache.delete(staleReq))
+    );
+  } catch {
+    // Non-fatal; keep newly cached versioned shard intact.
+  }
+}
+
 function matchAndFetchVersioned(cacheName, request) {
   return caches.open(cacheName).then(async (cache) => {
     // Exact URL match (including ?sha=<sha256>) ensures atomic manifest+shard pairing
+    // while keeping the full 259-chapter corpus lazy/on-demand.
     const cached = await cache.match(request, { ignoreSearch: false });
     if (cached) return cached;
     try {
       const res = await fetch(request);
       if (res.ok) {
         await cache.put(request, res.clone());
+        // Prune only superseded ?sha= entries for this exact file path
+        pruneSupersededVersionedEntries(cache, request);
       }
       return res;
     } catch {
@@ -119,29 +148,34 @@ self.addEventListener('fetch', (event) => {
   // Only handle same-origin requests below
   if (url.origin !== self.location.origin) return;
 
-  // 2. Navigation requests: network-first, fall back to cached shell then offline.html
+  // 2. Navigation requests: network-first (no-cache), fall back to current SHELL_CACHE
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then((res) => {
+      caches.open(SHELL_CACHE).then(async (shellCache) => {
+        try {
+          const res = await fetch(request, { cache: 'no-cache' });
           if (res.ok) {
-            caches.open(SHELL_CACHE).then((c) => c.put('./index.html', res.clone()));
+            await shellCache.put('./index.html', res.clone());
           }
           return res;
-        })
-        .catch(async () => {
-          return (await caches.match('./index.html')) || (await caches.match('./offline.html'));
-        })
+        } catch {
+          return (
+            (await shellCache.match('./index.html')) ||
+            (await shellCache.match('./offline.html')) ||
+            (await caches.match('./offline.html'))
+          );
+        }
+      })
     );
     return;
   }
 
-  // 3. Manifests (corpus & Q-Bank): network-first with cached fallback
+  // 3. Manifests (corpus & Q-Bank): network-first (no-store) with cached fallback
   if (url.pathname.endsWith('/data/manifest.json') || url.pathname.endsWith('/data/qbank/manifest.json')) {
     event.respondWith(
       caches.open(SHELL_CACHE).then(async (cache) => {
         const cached = await cache.match(request);
-        const networkPromise = fetch(request)
+        const networkPromise = fetch(request, { cache: 'no-store' })
           .then((res) => {
             if (res.ok) cache.put(request, res.clone());
             return res;
@@ -153,7 +187,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 4. Corpus chapter JSONs: strict ?sha=-keyed immutable cache-first
+  // 4. Corpus chapter JSONs: strict ?sha=-keyed immutable cache-first (lazy/on-demand)
   if (url.pathname.includes('/data/samhita/')) {
     event.respondWith(matchAndFetchVersioned(CORPUS_CACHE, request));
     return;
@@ -165,18 +199,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 6. App shell static assets: cache-first
+  // 6. App shell static assets: SHELL_CACHE-scoped cache-first so old versions never mix
   event.respondWith(
-    caches.match(request).then(async (cached) => {
+    caches.open(SHELL_CACHE).then(async (shellCache) => {
+      const cached = await shellCache.match(request);
       if (cached) return cached;
       try {
         const res = await fetch(request);
         if (res.ok) {
-          caches.open(SHELL_CACHE).then((c) => c.put(request, res.clone()));
+          shellCache.put(request, res.clone());
         }
         return res;
       } catch {
-        return caches.match('./offline.html');
+        return (await shellCache.match('./offline.html')) || (await caches.match('./offline.html'));
       }
     })
   );

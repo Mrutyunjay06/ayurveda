@@ -80,6 +80,7 @@ const state = {
 };
 
 let toastTimer = null;
+let activeRenderToken = 0;
 function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add('show');
@@ -221,13 +222,17 @@ function renderLibrary(route) {
         const p = state.progress.get(makeChapterKey(activeGrantha.id, st.id, c.adhyaya));
         return p?.completed;
       }).length;
+      const startedCount = st.chapters.filter((c) => {
+        const p = state.progress.get(makeChapterKey(activeGrantha.id, st.id, c.adhyaya));
+        return !p?.completed && (p?.read_ids?.length || 0) > 0;
+      }).length;
 
       return `<button type="button" class="sthana-card ${hasChapters ? '' : 'empty'}" data-sthana="${escapeHtml(st.id)}" ${hasChapters ? '' : 'aria-disabled="false"'}>
         <div class="sthana-card-top">
           <span class="mono-code">${escapeHtml(activeGrantha.code)}.${escapeHtml(st.code)} · #${st.order}</span>
           ${
             hasChapters
-              ? `<span class="badge accent">${st.available_chapters} sample${st.available_chapters > 1 ? 's' : ''}</span>`
+              ? `<span class="badge accent">${st.available_chapters}/${st.chapter_count} ch</span>`
               : `<span class="badge">Schema ready</span>`
           }
         </div>
@@ -238,7 +243,7 @@ function renderLibrary(route) {
           <span>${st.chapter_count} adhyāyas</span>
           <span>${
             hasChapters
-              ? `${completedCount}/${st.available_chapters} read${cachedCount > 0 ? ` · ${cachedCount} cached` : ''}`
+              ? `${completedCount}/${st.available_chapters} read${startedCount > 0 ? ` · ${startedCount} active` : ''}${cachedCount > 0 ? ` · ${cachedCount} cached` : ''}`
               : 'Drop JSON to enable'
           }</span>
         </div>
@@ -332,6 +337,8 @@ function renderLibrary(route) {
 
 /* ---- View: Sthana (Chapter List + Client-Side Search + Offline Cache) ---- */
 async function renderSthana(granthaId, sthanaId) {
+  const myToken = ++activeRenderToken;
+  const sthanaHash = `#/sthana/${granthaId}/${sthanaId}`;
   setActiveNav('library');
   const grantha = state.manifest.granthas.find((g) => g.id === granthaId);
   const sthana = grantha?.sthanas.find((s) => s.id === sthanaId);
@@ -367,7 +374,7 @@ async function renderSthana(granthaId, sthanaId) {
           </div>
         </div>
         <div class="chapter-progress">
-          <span>${prog?.completed ? 'Done' : `${pct}%`}</span>
+          <span>${prog?.completed ? 'Done' : readCount > 0 ? `${readCount}/${meta.verse_count}` : `${pct}%`}</span>
           <div class="progress-track"><div class="progress-fill" style="width:${prog?.completed ? 100 : pct}%"></div></div>
         </div>
       </button>`);
@@ -408,7 +415,7 @@ async function renderSthana(granthaId, sthanaId) {
       sthana.available_chapters > 0
         ? `<div class="search-bar">
              ${ICONS.search}
-             <input type="search" id="sthana-search" class="search-input" placeholder="Search ${escapeHtml(sthana.title_en)} by ref (${escapeHtml(grantha.code)}.${escapeHtml(sthana.code)}.1.1), Devanagari, or IAST…" autocomplete="off" spellcheck="false" />
+             <input type="search" id="sthana-search" class="search-input" placeholder="Search ${escapeHtml(sthana.title_en)} by ref (${escapeHtml(grantha.code)}.${escapeHtml(sthana.code)}.1.1), Devanagari, or IAST (diacritic-insensitive)…" autocomplete="off" spellcheck="false" />
            </div>
            <div id="search-results" class="search-results" hidden></div>`
         : ''
@@ -424,9 +431,13 @@ async function renderSthana(granthaId, sthanaId) {
     b.addEventListener('click', () => navigate(b.dataset.crumb))
   );
   appEl.querySelectorAll('[data-adhyaya]').forEach((btn) =>
-    btn.addEventListener('click', () =>
-      navigate(`#/read/${grantha.id}/${sthana.id}/${btn.dataset.adhyaya}`)
-    )
+    btn.addEventListener('click', () => {
+      if (btn.dataset.navigating === '1') return;
+      btn.dataset.navigating = '1';
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      navigate(`#/read/${grantha.id}/${sthana.id}/${btn.dataset.adhyaya}`);
+    })
   );
 
   const cacheBtn = document.getElementById('btn-cache-sthana');
@@ -440,7 +451,11 @@ async function renderSthana(granthaId, sthanaId) {
       state.cachedChapters = await getCachedChapterSet();
       span.textContent = `Cached ${result.cached}/${result.total}`;
       showToast(`Saved ${result.cached} chapter(s) for offline reading.`);
-      setTimeout(() => renderSthana(granthaId, sthanaId), 600);
+      setTimeout(() => {
+        if (myToken === activeRenderToken && location.hash === sthanaHash) {
+          renderSthana(granthaId, sthanaId);
+        }
+      }, 600);
     });
   }
 
@@ -448,27 +463,50 @@ async function renderSthana(granthaId, sthanaId) {
   const resultsEl = document.getElementById('search-results');
   if (searchInput && resultsEl) {
     const searchKey = `${grantha.id}/${sthana.id}`;
-    let loadingIndex = false;
+    let indexPromise = null;
+    let searchSeq = 0;
 
-    const ensureIndex = async () => {
+    const ensureIndex = async ({ showProgress = false } = {}) => {
       if (state.currentSthanaSearchKey === searchKey) return;
-      if (loadingIndex) return;
-      loadingIndex = true;
-      const chapters = await loadSthanaChapters(sthana);
-      state.currentSthanaIndex = buildSthanaIndex(chapters);
-      state.currentSthanaSearchKey = searchKey;
-      loadingIndex = false;
+      if (!indexPromise) {
+        indexPromise = (async () => {
+          const total = sthana.chapters.length;
+          if (showProgress) {
+            resultsEl.hidden = false;
+            resultsEl.setAttribute('aria-busy', 'true');
+            resultsEl.innerHTML = `<div class="empty-state" style="padding:1.1rem;"><p>Loading ${total} chapter(s) for search…</p></div>`;
+          }
+          const chapters = await loadSthanaChapters(sthana, {
+            onProgress: (done, count) => {
+              if (myToken !== activeRenderToken || !searchInput.value.trim()) return;
+              resultsEl.hidden = false;
+              resultsEl.setAttribute('aria-busy', 'true');
+              resultsEl.innerHTML = `<div class="empty-state" style="padding:1.1rem;"><p>Indexing ${done}/${count} chapter(s)…</p></div>`;
+            },
+          });
+          if (myToken !== activeRenderToken) return;
+          state.currentSthanaIndex = buildSthanaIndex(chapters);
+          state.currentSthanaSearchKey = searchKey;
+        })().finally(() => {
+          indexPromise = null;
+          resultsEl.removeAttribute('aria-busy');
+        });
+      }
+      await indexPromise;
     };
 
-    searchInput.addEventListener('focus', ensureIndex, { once: true });
-    searchInput.addEventListener('input', async () => {
+    const runSearch = async () => {
+      const seq = ++searchSeq;
       const q = searchInput.value.trim();
       if (!q) {
         resultsEl.hidden = true;
+        resultsEl.removeAttribute('aria-busy');
         resultsEl.innerHTML = '';
         return;
       }
-      await ensureIndex();
+      await ensureIndex({ showProgress: true });
+      if (myToken !== activeRenderToken || seq !== searchSeq) return;
+      if (searchInput.value.trim() !== q) return;
       const hits = searchSthanaIndex(state.currentSthanaIndex, q);
       resultsEl.hidden = false;
       if (hits.length === 0) {
@@ -488,8 +526,24 @@ async function renderSthana(granthaId, sthanaId) {
         )
         .join('');
       resultsEl.querySelectorAll('[data-hit-hash]').forEach((b) =>
-        b.addEventListener('click', () => navigate(b.dataset.hitHash))
+        b.addEventListener('click', () => {
+          if (b.dataset.navigating === '1') return;
+          b.dataset.navigating = '1';
+          b.disabled = true;
+          navigate(b.dataset.hitHash);
+        })
       );
+    };
+
+    searchInput.addEventListener('focus', () => {
+      ensureIndex({ showProgress: false }).catch(() => {});
+    }, { once: true });
+    searchInput.addEventListener('input', () => {
+      runSearch().catch(() => {
+        if (myToken !== activeRenderToken) return;
+        resultsEl.hidden = false;
+        resultsEl.innerHTML = `<div class="empty-state" style="padding:1.1rem;"><p>Search index could not be loaded while offline.</p></div>`;
+      });
     });
   }
 }
@@ -642,6 +696,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
 
 /* ---- View: Reader ---- */
 async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
+  const myToken = ++activeRenderToken;
   setActiveNav('library');
   if (state.intersectionObserver) {
     state.intersectionObserver.disconnect();
@@ -658,16 +713,27 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
     return;
   }
 
+  // Immediate loading feedback so cold-load chapter taps never appear unresponsive.
+  const isAlreadyLoaded = state.currentChapter &&
+    state.currentChapter.grantha === granthaId &&
+    state.currentChapter.sthana === sthanaId &&
+    state.currentChapter.adhyaya === adhyaya;
+  if (!isAlreadyLoaded) {
+    appEl.innerHTML = `<div class="empty-state" aria-busy="true" style="padding:2.4rem 1.2rem;"><h3>Loading ${escapeHtml(chMeta.title_en)}…</h3><p>${escapeHtml(grantha.code)}.${escapeHtml(sthana.code)}.${adhyaya}</p></div>`;
+  }
+
   let chapter;
   try {
     chapter = await loadChapter(chMeta.path, chMeta.sha256);
   } catch (err) {
+    if (myToken !== activeRenderToken) return;
     appEl.innerHTML = `<div class="empty-state"><h3>Unable to load chapter</h3><p>${escapeHtml(err.message)}</p><div style="margin-top:1rem;"><button type="button" class="btn" id="back-st">Back to ${escapeHtml(sthana.title_en)}</button></div></div>`;
     document.getElementById('back-st')?.addEventListener('click', () =>
       navigate(`#/sthana/${grantha.id}/${sthana.id}`)
     );
     return;
   }
+  if (myToken !== activeRenderToken) return;
 
   state.currentChapter = chapter;
   const shlokas = chapter.shlokas || [];
@@ -684,11 +750,13 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
 
   if (currentShloka) {
     await recordRecent(currentShloka, chapter);
-    await markChapterProgress(grantha.id, sthana.id, adhyaya, {
+    const updatedProg = await markChapterProgress(grantha.id, sthana.id, adhyaya, {
       readIds: [currentShloka.id],
       totalVerses: shlokas.length,
     });
+    if (updatedProg?.chapterKey) state.progress.set(updatedProg.chapterKey, updatedProg);
     await hydrateLocalStores();
+    if (myToken !== activeRenderToken) return;
   }
 
   const pKey = makeChapterKey(grantha.id, sthana.id, adhyaya);
@@ -829,9 +897,9 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
     const pKey = makeChapterKey(grantha.id, sthana.id, chapter.adhyaya);
     const already = Boolean(state.progress.get(pKey)?.completed);
     await markChapterProgress(grantha.id, sthana.id, chapter.adhyaya, {
-      readIds: shlokas.map((s) => s.id),
+      readIds: already ? [] : shlokas.map((s) => s.id),
       totalVerses: shlokas.length,
-      completed: !already,
+      forceCompleted: !already,
     });
     await hydrateLocalStores();
     showToast(!already ? 'Chapter marked complete.' : 'Chapter kept in progress.');
@@ -909,7 +977,11 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
                 markChapterProgress(grantha.id, sthana.id, chapter.adhyaya, {
                   readIds: [vid],
                   totalVerses: shlokas.length,
-                });
+                })
+                  .then((updated) => {
+                    if (updated?.chapterKey) state.progress.set(updated.chapterKey, updated);
+                  })
+                  .catch(() => {});
               }
             }
           }
@@ -1529,9 +1601,19 @@ async function boot() {
     if (state.settings.theme === 'system') applySettings();
   });
 
-  window.addEventListener('online', () => {
+  window.addEventListener('online', async () => {
     state.isOffline = false;
-    renderRoute();
+    try {
+      const freshManifest = await loadManifest({ forceRefresh: true });
+      if (freshManifest && freshManifest !== state.manifest) {
+        state.manifest = freshManifest;
+        state.currentSthanaSearchKey = '';
+        state.currentSthanaIndex = [];
+      }
+    } catch {
+      // Keep current manifest if network flap persists
+    }
+    if (parseRoute().view !== 'practice') renderRoute();
   });
   window.addEventListener('offline', () => {
     state.isOffline = true;

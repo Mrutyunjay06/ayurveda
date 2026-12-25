@@ -10,9 +10,10 @@ export function registerServiceWorker({ onUpdateReady } = {}) {
 
   window.addEventListener('load', async () => {
     try {
+      const hadController = Boolean(navigator.serviceWorker.controller);
       const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
 
-      if (reg.waiting && navigator.serviceWorker.controller) {
+      if (reg.waiting && hadController) {
         onUpdateReady?.(reg.waiting);
       }
 
@@ -26,9 +27,17 @@ export function registerServiceWorker({ onUpdateReady } = {}) {
         });
       });
 
+      const checkUpdate = () => {
+        if (navigator.onLine) reg.update().catch(() => {});
+      };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkUpdate();
+      });
+      window.addEventListener('online', checkUpdate);
+
       let refreshing = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (refreshing) return;
+        if (!hadController || refreshing) return;
         refreshing = true;
         window.location.reload();
       });

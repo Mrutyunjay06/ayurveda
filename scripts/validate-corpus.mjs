@@ -1,0 +1,614 @@
+#!/usr/bin/env node
+/**
+ * Zero-dependency strict validator for the Ayurveda shared corpus & Q-Bank:
+ *   1. Validates data/manifest.json structure and grantha/sthana totals.
+ *   2. Validates every chapter JSON under data/samhita/<grantha>/<sthana>/chapter-XX.json
+ *      (including optional exam_tags and high_yield_hooks).
+ *   3. Validates data/qbank/manifest.json and every shard under data/qbank/<exam>/<subject>.json,
+ *      including unique question IDs, 4 options, correct_index bounds, SHA-256 hashes,
+ *      and cross-checking shloka_refs against loaded chapter IDs.
+ *
+ * Usage:
+ *   node scripts/validate-corpus.mjs
+ *   node scripts/validate-corpus.mjs --strict-verified   (fails if any draft/ai_assisted record exists)
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+const VALID_GRANTHAS = new Map([
+  ['charaka', 'CS'],
+  ['sushruta', 'SS'],
+  ['ashtanga-hridaya', 'AH'],
+  ['ashtanga-sangraha', 'AS'],
+]);
+
+const VERIFICATION_ENUM = new Set(['verified', 'draft']);
+const CHAPTER_STATUS_ENUM = new Set(['verified', 'draft', 'mixed']);
+const TRANSLATION_STATUS_ENUM = new Set(['verified', 'draft', 'machine_cached']);
+const Q_VERIFICATION_ENUM = new Set(['verified', 'draft', 'ai_assisted']);
+const Q_SHARD_STATUS_ENUM = new Set(['verified', 'draft', 'mixed', 'ai_assisted']);
+const Q_TRACK_ENUM = new Set(['AIAPGET', 'UPSC', 'STATE_PSC']);
+const Q_TYPE_ENUM = new Set(['direct_ref', 'assertion_reason', 'match_pairs', 'clinical_case', 'pyq']);
+
+const SEMVER_RE = /^\d+\.\d+\.\d+$/;
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+const SHA256_RE = /^[a-f0-9]{64}$/;
+const STHANA_ID_RE = /^[a-z0-9-]+$/;
+const STHANA_CODE_RE = /^[A-Z]{2,3}$/;
+const CHAPTER_FILE_RE = /^chapter-\d{2,3}\.json$/;
+const SHLOKA_ID_RE = /^(CS|SS|AH|AS)\.[A-Z]{2,3}\.\d+\.[A-Za-z0-9-]+$/;
+const QUESTION_ID_RE = /^Q\.[A-Z0-9-]+\.[A-Z0-9.-]+$/;
+
+function isNonEmptyString(v) {
+  return typeof v === 'string' && v.trim().length > 0;
+}
+
+function isPlainObject(v) {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+export function validateChapterObject(chapter, context, errors, seenGlobalIds) {
+  if (!isPlainObject(chapter)) {
+    errors.push(`${context}: root must be an object`);
+    return;
+  }
+
+  const requiredTop = [
+    'schema_version',
+    'grantha',
+    'grantha_code',
+    'sthana',
+    'sthana_code',
+    'adhyaya',
+    'title_en',
+    'title_sanskrit',
+    'source_edition',
+    'verification_status',
+    'shlokas',
+  ];
+  for (const key of requiredTop) {
+    if (!(key in chapter)) errors.push(`${context}: missing required field "${key}"`);
+  }
+
+  const allowedTop = new Set([
+    ...requiredTop,
+    'summary_note',
+    'total_expected_verses',
+    'is_sample_subset',
+    'updated_at',
+  ]);
+  for (const key of Object.keys(chapter)) {
+    if (!allowedTop.has(key)) errors.push(`${context}: unexpected field "${key}"`);
+  }
+
+  if (!SEMVER_RE.test(String(chapter.schema_version || ''))) {
+    errors.push(`${context}: schema_version must be semver (x.y.z)`);
+  }
+  if (!VALID_GRANTHAS.has(chapter.grantha)) {
+    errors.push(`${context}: invalid grantha "${chapter.grantha}"`);
+  } else if (VALID_GRANTHAS.get(chapter.grantha) !== chapter.grantha_code) {
+    errors.push(`${context}: grantha_code "${chapter.grantha_code}" does not match "${chapter.grantha}"`);
+  }
+  if (!STHANA_ID_RE.test(String(chapter.sthana || ''))) {
+    errors.push(`${context}: invalid sthana "${chapter.sthana}"`);
+  }
+  if (!STHANA_CODE_RE.test(String(chapter.sthana_code || ''))) {
+    errors.push(`${context}: invalid sthana_code "${chapter.sthana_code}"`);
+  }
+  if (!Number.isInteger(chapter.adhyaya) || chapter.adhyaya < 1) {
+    errors.push(`${context}: adhyaya must be a positive integer`);
+  }
+  if (!isNonEmptyString(chapter.title_en)) errors.push(`${context}: title_en must be non-empty`);
+  if (!isNonEmptyString(chapter.title_sanskrit)) errors.push(`${context}: title_sanskrit must be non-empty`);
+  if (!isNonEmptyString(chapter.source_edition)) errors.push(`${context}: source_edition must be non-empty`);
+  if (!CHAPTER_STATUS_ENUM.has(chapter.verification_status)) {
+    errors.push(`${context}: invalid verification_status "${chapter.verification_status}"`);
+  }
+  if (!Array.isArray(chapter.shlokas) || chapter.shlokas.length === 0) {
+    errors.push(`${context}: shlokas must be a non-empty array`);
+    return;
+  }
+
+  const requiredShloka = [
+    'id',
+    'grantha',
+    'sthana',
+    'adhyaya',
+    'verse_number',
+    'sanskrit_devanagari',
+    'source_edition',
+    'verification_status',
+  ];
+  const allowedShloka = new Set([
+    ...requiredShloka,
+    'sort_order',
+    'meter',
+    'transliteration',
+    'pada_breaks',
+    'notes',
+    'exam_tags',
+    'high_yield_hooks',
+    'translations',
+  ]);
+
+  const expectedPrefix = `${chapter.grantha_code}.${chapter.sthana_code}.${chapter.adhyaya}.`;
+
+  chapter.shlokas.forEach((s, idx) => {
+    const sCtx = `${context} -> shlokas[${idx}]`;
+    if (!isPlainObject(s)) {
+      errors.push(`${sCtx}: must be an object`);
+      return;
+    }
+    for (const key of requiredShloka) {
+      if (!(key in s)) errors.push(`${sCtx}: missing required field "${key}"`);
+    }
+    for (const key of Object.keys(s)) {
+      if (!allowedShloka.has(key)) errors.push(`${sCtx}: unexpected field "${key}"`);
+    }
+
+    if (!isNonEmptyString(s.id)) {
+      errors.push(`${sCtx}: id must be non-empty`);
+    } else {
+      if (!s.id.startsWith(expectedPrefix)) {
+        errors.push(`${sCtx}: id "${s.id}" must start with "${expectedPrefix}"`);
+      }
+      if (!SHLOKA_ID_RE.test(s.id)) {
+        errors.push(`${sCtx}: id "${s.id}" fails canonical ref pattern`);
+      }
+      if (seenGlobalIds.has(s.id)) {
+        errors.push(`${sCtx}: duplicate shloka id "${s.id}" (also in ${seenGlobalIds.get(s.id)})`);
+      } else {
+        seenGlobalIds.set(s.id, context);
+      }
+    }
+
+    if (s.grantha !== chapter.grantha) errors.push(`${sCtx}: grantha mismatch`);
+    if (s.sthana !== chapter.sthana) errors.push(`${sCtx}: sthana mismatch`);
+    if (s.adhyaya !== chapter.adhyaya) errors.push(`${sCtx}: adhyaya mismatch`);
+    if (!(typeof s.verse_number === 'string' && s.verse_number.trim().length > 0) && !Number.isInteger(s.verse_number)) {
+      errors.push(`${sCtx}: verse_number must be a non-empty string or integer`);
+    }
+    if (!isNonEmptyString(s.sanskrit_devanagari)) {
+      errors.push(`${sCtx}: sanskrit_devanagari must be non-empty`);
+    }
+    if ('transliteration' in s && s.transliteration !== null && typeof s.transliteration !== 'string') {
+      errors.push(`${sCtx}: transliteration must be a string or null`);
+    }
+    if ('pada_breaks' in s && (!Array.isArray(s.pada_breaks) || !s.pada_breaks.every((p) => typeof p === 'string'))) {
+      errors.push(`${sCtx}: pada_breaks must be an array of strings`);
+    }
+    if ('exam_tags' in s && (!Array.isArray(s.exam_tags) || !s.exam_tags.every(isNonEmptyString))) {
+      errors.push(`${sCtx}: exam_tags must be an array of non-empty strings`);
+    }
+    if ('high_yield_hooks' in s && (!Array.isArray(s.high_yield_hooks) || !s.high_yield_hooks.every(isNonEmptyString))) {
+      errors.push(`${sCtx}: high_yield_hooks must be an array of non-empty strings`);
+    }
+    if (!isNonEmptyString(s.source_edition)) errors.push(`${sCtx}: source_edition must be non-empty`);
+    if (!VERIFICATION_ENUM.has(s.verification_status)) {
+      errors.push(`${sCtx}: verification_status must be "verified" or "draft"`);
+    }
+
+    if ('translations' in s) {
+      if (!isPlainObject(s.translations)) {
+        errors.push(`${sCtx}: translations must be an object map`);
+      } else {
+        for (const [lang, entry] of Object.entries(s.translations)) {
+          const tCtx = `${sCtx}.translations["${lang}"]`;
+          if (!isPlainObject(entry)) {
+            errors.push(`${tCtx}: must be an object`);
+            continue;
+          }
+          if (!isNonEmptyString(entry.text)) errors.push(`${tCtx}: text must be non-empty`);
+          if (!isNonEmptyString(entry.source)) errors.push(`${tCtx}: source must be non-empty`);
+          if (!isNonEmptyString(entry.updated_at)) errors.push(`${tCtx}: updated_at must be non-empty`);
+          if ('verification_status' in entry && !TRANSLATION_STATUS_ENUM.has(entry.verification_status)) {
+            errors.push(`${tCtx}: invalid verification_status "${entry.verification_status}"`);
+          }
+          for (const k of Object.keys(entry)) {
+            if (!['text', 'source', 'updated_at', 'verification_status'].includes(k)) {
+              errors.push(`${tCtx}: unexpected field "${k}"`);
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+export function validateQBankShard(shard, context, errors, seenQuestionIds, knownShlokaIds, loadedChapterKeys) {
+  if (!isPlainObject(shard)) {
+    errors.push(`${context}: root must be an object`);
+    return { count: 0, verified: 0, draft: 0, aiAssisted: 0 };
+  }
+
+  const requiredTop = [
+    'schema_version',
+    'exam',
+    'subject',
+    'title',
+    'source_note',
+    'verification_status',
+    'questions',
+  ];
+  const allowedTop = new Set([...requiredTop, 'updated_at']);
+
+  for (const k of requiredTop) {
+    if (!(k in shard)) errors.push(`${context}: missing required field "${k}"`);
+  }
+  for (const k of Object.keys(shard)) {
+    if (!allowedTop.has(k)) errors.push(`${context}: unexpected field "${k}"`);
+  }
+
+  if (!SEMVER_RE.test(String(shard.schema_version || ''))) errors.push(`${context}: invalid schema_version`);
+  if (!STHANA_ID_RE.test(String(shard.exam || ''))) errors.push(`${context}: invalid exam "${shard.exam}"`);
+  if (!STHANA_ID_RE.test(String(shard.subject || ''))) errors.push(`${context}: invalid subject "${shard.subject}"`);
+  if (!isNonEmptyString(shard.title)) errors.push(`${context}: title must be non-empty`);
+  if (!isNonEmptyString(shard.source_note)) errors.push(`${context}: source_note must be non-empty`);
+  if (!Q_SHARD_STATUS_ENUM.has(shard.verification_status)) {
+    errors.push(`${context}: invalid verification_status "${shard.verification_status}"`);
+  }
+  if (!Array.isArray(shard.questions) || shard.questions.length === 0) {
+    errors.push(`${context}: questions must be a non-empty array`);
+    return { count: 0, verified: 0, draft: 0, aiAssisted: 0 };
+  }
+
+  const requiredQ = [
+    'id',
+    'exam_tracks',
+    'grantha',
+    'sthana',
+    'adhyaya',
+    'subject',
+    'question_type',
+    'shloka_refs',
+    'prompt',
+    'options',
+    'correct_index',
+    'explanation',
+    'verification_status',
+  ];
+  const allowedQ = new Set([...requiredQ, 'year', 'state_psc_tag', 'tika_note']);
+
+  let verified = 0;
+  let draft = 0;
+  let aiAssisted = 0;
+
+  shard.questions.forEach((q, idx) => {
+    const qCtx = `${context} -> questions[${idx}]`;
+    if (!isPlainObject(q)) {
+      errors.push(`${qCtx}: must be an object`);
+      return;
+    }
+    for (const k of requiredQ) {
+      if (!(k in q)) errors.push(`${qCtx}: missing required field "${k}"`);
+    }
+    for (const k of Object.keys(q)) {
+      if (!allowedQ.has(k)) errors.push(`${qCtx}: unexpected field "${k}"`);
+    }
+
+    if (!QUESTION_ID_RE.test(String(q.id || ''))) {
+      errors.push(`${qCtx}: id "${q.id}" fails canonical question ID pattern`);
+    } else if (seenQuestionIds.has(q.id)) {
+      errors.push(`${qCtx}: duplicate question id "${q.id}" (also in ${seenQuestionIds.get(q.id)})`);
+    } else {
+      seenQuestionIds.set(q.id, context);
+    }
+
+    if (!Array.isArray(q.exam_tracks) || q.exam_tracks.length === 0 || !q.exam_tracks.every((t) => Q_TRACK_ENUM.has(t))) {
+      errors.push(`${qCtx}: exam_tracks must contain valid values (AIAPGET, UPSC, STATE_PSC)`);
+    }
+    if (!VALID_GRANTHAS.has(q.grantha)) errors.push(`${qCtx}: invalid grantha "${q.grantha}"`);
+    if (!STHANA_ID_RE.test(String(q.sthana || ''))) errors.push(`${qCtx}: invalid sthana "${q.sthana}"`);
+    if (!Number.isInteger(q.adhyaya) || q.adhyaya < 1) errors.push(`${qCtx}: adhyaya must be a positive integer`);
+    if (!isNonEmptyString(q.subject)) errors.push(`${qCtx}: subject must be non-empty`);
+    if (!Q_TYPE_ENUM.has(q.question_type)) errors.push(`${qCtx}: invalid question_type "${q.question_type}"`);
+    if ('year' in q && q.year !== null && (!Number.isInteger(q.year) || q.year < 1980 || q.year > 2100)) {
+      errors.push(`${qCtx}: year must be null or integer 1980..2100`);
+    }
+    if ('state_psc_tag' in q && q.state_psc_tag !== null && !isNonEmptyString(q.state_psc_tag)) {
+      errors.push(`${qCtx}: state_psc_tag must be null or non-empty string`);
+    }
+    if (!isNonEmptyString(q.prompt)) errors.push(`${qCtx}: prompt must be non-empty`);
+    if (!Array.isArray(q.options) || q.options.length !== 4 || !q.options.every(isNonEmptyString)) {
+      errors.push(`${qCtx}: options must be an array of exactly 4 non-empty strings`);
+    }
+    if (!Number.isInteger(q.correct_index) || q.correct_index < 0 || q.correct_index > 3) {
+      errors.push(`${qCtx}: correct_index must be integer 0..3`);
+    }
+    if (!isNonEmptyString(q.explanation)) errors.push(`${qCtx}: explanation must be non-empty`);
+    if ('tika_note' in q && q.tika_note !== null && typeof q.tika_note !== 'string') {
+      errors.push(`${qCtx}: tika_note must be string or null`);
+    }
+
+    if (!Array.isArray(q.shloka_refs)) {
+      errors.push(`${qCtx}: shloka_refs must be an array`);
+    } else {
+      for (const ref of q.shloka_refs) {
+        if (!SHLOKA_ID_RE.test(String(ref))) {
+          errors.push(`${qCtx}: invalid shloka_ref "${ref}"`);
+          continue;
+        }
+        // Cross-check ref existence whenever the target chapter is loaded in the corpus
+        const [gCode, sCode, chNum] = ref.split('.');
+        const chapterKey = `${gCode}.${sCode}.${chNum}`;
+        if (loadedChapterKeys && loadedChapterKeys.has(chapterKey) && knownShlokaIds && !knownShlokaIds.has(ref)) {
+          errors.push(`${qCtx}: shloka_ref "${ref}" not found inside loaded chapter ${chapterKey}`);
+        }
+      }
+    }
+
+    if (!Q_VERIFICATION_ENUM.has(q.verification_status)) {
+      errors.push(`${qCtx}: invalid verification_status "${q.verification_status}"`);
+    } else if (q.verification_status === 'verified') verified += 1;
+    else if (q.verification_status === 'ai_assisted') aiAssisted += 1;
+    else draft += 1;
+  });
+
+  return { count: shard.questions.length, verified, draft, aiAssisted };
+}
+
+export function validateCorpus({ rootDir = ROOT, strictVerified = false } = {}) {
+  const errors = [];
+  const warnings = [];
+  const dataDir = path.join(rootDir, 'data');
+  const manifestPath = path.join(dataDir, 'manifest.json');
+
+  if (!fs.existsSync(manifestPath)) {
+    return { ok: false, errors: ['Missing data/manifest.json'], warnings, stats: {} };
+  }
+
+  let manifest;
+  try {
+    manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  } catch (err) {
+    return { ok: false, errors: [`Invalid JSON in data/manifest.json: ${err.message}`], warnings, stats: {} };
+  }
+
+  for (const key of ['schema_version', 'corpus_version', 'generated_at', 'license', 'granthas']) {
+    if (!(key in manifest)) errors.push(`manifest.json: missing required field "${key}"`);
+  }
+  if (!SEMVER_RE.test(String(manifest.schema_version || ''))) errors.push('manifest.json: invalid schema_version');
+  if (!SEMVER_RE.test(String(manifest.corpus_version || ''))) errors.push('manifest.json: invalid corpus_version');
+  if (!ISO_DATE_RE.test(String(manifest.generated_at || ''))) warnings.push('manifest.json: generated_at should be ISO-8601 UTC');
+  if (!Array.isArray(manifest.granthas) || manifest.granthas.length === 0) {
+    return { ok: false, errors: [...errors, 'manifest.json: granthas must be a non-empty array'], warnings, stats: {} };
+  }
+
+  const manifestPaths = new Set();
+  const seenGlobalIds = new Map();
+  const loadedChapterKeys = new Set();
+  let chapterCount = 0;
+  let verseCount = 0;
+  let draftCount = 0;
+  let verifiedCount = 0;
+
+  for (const grantha of manifest.granthas) {
+    const gCtx = `manifest.granthas["${grantha.id}"]`;
+    if (!VALID_GRANTHAS.has(grantha.id)) {
+      errors.push(`${gCtx}: unsupported grantha id`);
+      continue;
+    }
+    if (VALID_GRANTHAS.get(grantha.id) !== grantha.code) {
+      errors.push(`${gCtx}: code "${grantha.code}" does not match expected "${VALID_GRANTHAS.get(grantha.id)}"`);
+    }
+    if (!Array.isArray(grantha.sthanas) || grantha.sthanas.length === 0) {
+      errors.push(`${gCtx}: sthanas must be a non-empty array`);
+      continue;
+    }
+
+    const sumChapters = grantha.sthanas.reduce((acc, st) => acc + (st.chapter_count || 0), 0);
+    if (sumChapters !== grantha.total_chapters) {
+      errors.push(`${gCtx}: total_chapters (${grantha.total_chapters}) != sum of sthana chapter_counts (${sumChapters})`);
+    }
+
+    const orders = new Set();
+    for (const sthana of grantha.sthanas) {
+      const stCtx = `${gCtx}.sthanas["${sthana.id}"]`;
+      if (orders.has(sthana.order)) errors.push(`${stCtx}: duplicate sthana order ${sthana.order}`);
+      orders.add(sthana.order);
+
+      if (sthana.available_chapters !== sthana.chapters.length) {
+        errors.push(`${stCtx}: available_chapters (${sthana.available_chapters}) != chapters.length (${sthana.chapters.length})`);
+      }
+
+      for (const chMeta of sthana.chapters) {
+        const absPath = path.join(dataDir, chMeta.path);
+        manifestPaths.add(path.normalize(absPath));
+        if (!fs.existsSync(absPath)) {
+          errors.push(`${stCtx}: referenced file missing: data/${chMeta.path}`);
+          continue;
+        }
+        if (!SHA256_RE.test(String(chMeta.sha256 || ''))) {
+          errors.push(`${stCtx}: invalid sha256 for ${chMeta.path}`);
+        } else {
+          const buf = fs.readFileSync(absPath);
+          const actual = crypto.createHash('sha256').update(buf).digest('hex');
+          if (actual !== chMeta.sha256) {
+            errors.push(`${stCtx}: sha256 mismatch for data/${chMeta.path} (run npm run manifest:update)`);
+          }
+          if (typeof chMeta.bytes === 'number' && chMeta.bytes !== buf.length) {
+            errors.push(`${stCtx}: bytes mismatch for data/${chMeta.path}`);
+          }
+        }
+
+        let chJson;
+        try {
+          chJson = JSON.parse(fs.readFileSync(absPath, 'utf8'));
+        } catch (err) {
+          errors.push(`data/${chMeta.path}: invalid JSON (${err.message})`);
+          continue;
+        }
+
+        validateChapterObject(chJson, `data/${chMeta.path}`, errors, seenGlobalIds);
+        loadedChapterKeys.add(`${chJson.grantha_code}.${chJson.sthana_code}.${chJson.adhyaya}`);
+
+        if (chJson.grantha !== grantha.id || chJson.sthana !== sthana.id || chJson.adhyaya !== chMeta.adhyaya) {
+          errors.push(`data/${chMeta.path}: metadata disagrees with manifest entry`);
+        }
+        if (chJson.shlokas?.length !== chMeta.verse_count) {
+          errors.push(`data/${chMeta.path}: verse_count (${chMeta.verse_count}) != actual (${chJson.shlokas?.length})`);
+        }
+
+        chapterCount += 1;
+        for (const s of chJson.shlokas || []) {
+          verseCount += 1;
+          if (s.verification_status === 'verified') verifiedCount += 1;
+          else draftCount += 1;
+        }
+      }
+    }
+  }
+
+  // Check for orphan chapter files on disk not listed in manifest.json
+  const samhitaRoot = path.join(dataDir, 'samhita');
+  if (fs.existsSync(samhitaRoot)) {
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (CHAPTER_FILE_RE.test(entry.name)) {
+          if (!manifestPaths.has(path.normalize(full))) {
+            errors.push(`Unindexed chapter file: ${path.relative(rootDir, full)} (run npm run manifest:update)`);
+          }
+        }
+      }
+    };
+    walk(samhitaRoot);
+  }
+
+  // ---- Q-Bank Manifest & Shards Validation ----
+  let qShardCount = 0;
+  let questionCount = 0;
+  let qVerifiedCount = 0;
+  let qDraftCount = 0;
+  let qAiAssistedCount = 0;
+
+  const qbankDir = path.join(dataDir, 'qbank');
+  const qManifestPath = path.join(qbankDir, 'manifest.json');
+  if (fs.existsSync(qManifestPath)) {
+    let qManifest;
+    try {
+      qManifest = JSON.parse(fs.readFileSync(qManifestPath, 'utf8'));
+    } catch (err) {
+      errors.push(`Invalid JSON in data/qbank/manifest.json: ${err.message}`);
+      qManifest = null;
+    }
+
+    if (qManifest) {
+      for (const k of ['schema_version', 'qbank_version', 'generated_at', 'notes', 'shards']) {
+        if (!(k in qManifest)) errors.push(`qbank/manifest.json: missing required field "${k}"`);
+      }
+      const listedQPaths = new Set();
+      const seenQuestionIds = new Map();
+
+      for (const shardMeta of qManifest.shards || []) {
+        const absPath = path.join(dataDir, shardMeta.path);
+        listedQPaths.add(path.normalize(absPath));
+        if (!fs.existsSync(absPath)) {
+          errors.push(`qbank/manifest.json: missing shard data/${shardMeta.path}`);
+          continue;
+        }
+        const buf = fs.readFileSync(absPath);
+        const actual = crypto.createHash('sha256').update(buf).digest('hex');
+        if (actual !== shardMeta.sha256) {
+          errors.push(`qbank/manifest.json: sha256 mismatch for data/${shardMeta.path} (run npm run manifest:update)`);
+        }
+        if (typeof shardMeta.bytes === 'number' && shardMeta.bytes !== buf.length) {
+          errors.push(`qbank/manifest.json: bytes mismatch for data/${shardMeta.path}`);
+        }
+
+        let shardJson;
+        try {
+          shardJson = JSON.parse(buf.toString('utf8'));
+        } catch (err) {
+          errors.push(`data/${shardMeta.path}: invalid JSON (${err.message})`);
+          continue;
+        }
+
+        const qStats = validateQBankShard(
+          shardJson,
+          `data/${shardMeta.path}`,
+          errors,
+          seenQuestionIds,
+          seenGlobalIds,
+          loadedChapterKeys
+        );
+        if (shardJson.questions?.length !== shardMeta.question_count) {
+          errors.push(`data/${shardMeta.path}: question_count (${shardMeta.question_count}) != actual (${shardJson.questions?.length})`);
+        }
+        qShardCount += 1;
+        questionCount += qStats.count;
+        qVerifiedCount += qStats.verified;
+        qDraftCount += qStats.draft;
+        qAiAssistedCount += qStats.aiAssisted;
+      }
+
+      // Check for unindexed Q-Bank files on disk
+      for (const entry of fs.readdirSync(qbankDir, { withFileTypes: true })) {
+        if (!entry.isDirectory()) continue;
+        const examDir = path.join(qbankDir, entry.name);
+        for (const file of fs.readdirSync(examDir)) {
+          if (file.endsWith('.json')) {
+            const full = path.join(examDir, file);
+            if (!listedQPaths.has(path.normalize(full))) {
+              errors.push(`Unindexed Q-Bank shard: ${path.relative(rootDir, full)} (run npm run manifest:update)`);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  if (strictVerified) {
+    if (draftCount > 0) errors.push(`--strict-verified failed: ${draftCount} shloka(s) remain in "draft" status`);
+    if (qDraftCount + qAiAssistedCount > 0) {
+      errors.push(`--strict-verified failed: ${qDraftCount} draft and ${qAiAssistedCount} ai_assisted question(s) remain`);
+    }
+  } else {
+    if (draftCount > 0) warnings.push(`${draftCount} of ${verseCount} shloka(s) are marked "draft" pending manual edition verification.`);
+    if (qDraftCount > 0 || qAiAssistedCount > 0) {
+      warnings.push(`${questionCount} Q-Bank item(s): ${qVerifiedCount} verified, ${qDraftCount} draft, ${qAiAssistedCount} ai_assisted.`);
+    }
+  }
+
+  return {
+    ok: errors.length === 0,
+    errors,
+    warnings,
+    stats: {
+      chapterCount,
+      verseCount,
+      verifiedCount,
+      draftCount,
+      qShardCount,
+      questionCount,
+      qVerifiedCount,
+      qDraftCount,
+      qAiAssistedCount,
+    },
+  };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const strictVerified = process.argv.includes('--strict-verified');
+  const result = validateCorpus({ strictVerified });
+
+  for (const w of result.warnings) console.warn(`WARN: ${w}`);
+  for (const e of result.errors) console.error(`ERROR: ${e}`);
+
+  if (result.ok) {
+    const s = result.stats;
+    console.log(
+      `PASS: Corpus valid (${s.chapterCount} chapters, ${s.verseCount} shlokas: ${s.verifiedCount} verified, ${s.draftCount} draft) · Q-Bank valid (${s.qShardCount} shards, ${s.questionCount} questions: ${s.qVerifiedCount} verified, ${s.qDraftCount} draft, ${s.qAiAssistedCount} ai_assisted).`
+    );
+    process.exit(0);
+  } else {
+    console.error(`FAIL: ${result.errors.length} validation error(s).`);
+    process.exit(1);
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ayurveda-corpus.local/schema/qbank-manifest.schema.json",
+  "title": "Ayurveda Q-Bank Manifest",
+  "description": "SHA-256 indexed manifest for sharded exam question banks.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "qbank_version",
+    "generated_at",
+    "notes",
+    "shards"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "qbank_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "notes": { "type": "string" },
+    "shards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "exam",
+          "subject",
+          "title",
+          "path",
+          "question_count",
+          "verification_status",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "exam": { "type": "string", "minLength": 1 },
+          "subject": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "pattern": "^qbank/[a-z0-9-]+/[a-z0-9-]+\\.json$" },
+          "question_count": { "type": "integer", "minimum": 0 },
+          "verification_status": { "type": "string", "enum": ["verified", "draft", "mixed", "ai_assisted"] },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

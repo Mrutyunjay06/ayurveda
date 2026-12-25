@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <title>Offline — Ayurveda</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --ink: #1C1917;
+      --muted: #6B6560;
+      --accent: #E86A33;
+      --border: rgba(28, 25, 23, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --ink: #ECEAE6;
+        --muted: #9E9891;
+        --border: rgba(236, 234, 230, 0.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      padding: calc(2rem + env(safe-area-inset-top)) 1.5rem calc(2rem + env(safe-area-inset-bottom));
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Iowan Old Style', Georgia, serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    .card {
+      max-width: 28rem;
+      width: 100%;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      text-align: center;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 500;
+      margin: 0 0 0.75rem;
+    }
+    p {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    a {
+      display: inline-block;
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mono">Offline · Cache Only</div>
+    <h1>This chapter isn’t cached yet</h1>
+    <p>You appear to be offline. Any <em>sthana</em> or chapter you previously opened or saved for offline study remains available in your library.</p>
+    <a href="./index.html">Return to Library</a>
+  </main>
+</body>
+</html>

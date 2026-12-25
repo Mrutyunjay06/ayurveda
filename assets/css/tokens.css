@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Ayurveda Design Tokens
+   Calm editorial discipline inspired by Apple Journal / the-margin.
+   Minimal 3-color palette: Warm Paper (#FAF8F5) / Dark (#121212),
+   High-contrast Ink, and restrained Tangerine-Coral (#E86A33) accent.
+   ========================================================================== */
+
+:root {
+  /* Core 3-color palette (Light: Warm Paper) */
+  --bg: #FAF8F5;
+  --surface: #F3EFE8;
+  --surface-elevated: #FFFFFF;
+  --ink: #1C1917;
+  --ink-secondary: #57524C;
+  --ink-muted: #78716A;
+  --accent: #E86A33;
+  --accent-text: #B84718;
+  --accent-soft: rgba(232, 106, 51, 0.11);
+  --accent-border: rgba(232, 106, 51, 0.32);
+
+  --hairline: rgba(28, 25, 23, 0.09);
+  --hairline-strong: rgba(28, 25, 23, 0.16);
+  --shadow-soft: 0 8px 30px rgba(28, 25, 23, 0.06);
+  --shadow-pill: 0 4px 18px rgba(28, 25, 23, 0.08);
+  --backdrop: rgba(28, 25, 23, 0.34);
+
+  /* Typography Stacks */
+  --font-serif: 'Lora', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
+
+  --font-deva-serif: 'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Mangal', serif;
+  --font-deva-sans: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Nirmala UI', sans-serif;
+  --font-shloka: var(--font-deva-serif);
+
+  /* Dynamic Reading Controls (updated by user preferences) */
+  --shloka-size: 1.48rem;
+  --shloka-line-height: 1.9;
+  --reading-measure: 44rem;
+
+  /* Safe-area & layout */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  --header-height: 58px;
+  --bottom-nav-height: 62px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+/* Explicit Dark Theme or System Dark Theme */
+[data-theme="dark"] {
+  --bg: #121212;
+  --surface: #1A1A1A;
+  --surface-elevated: #222222;
+  --ink: #ECEAE6;
+  --ink-secondary: #B8B2AA;
+  --ink-muted: #8E8880;
+  --accent: #E86A33;
+  --accent-text: #E86A33;
+  --accent-soft: rgba(232, 106, 51, 0.16);
+  --accent-border: rgba(232, 106, 51, 0.42);
+
+  --hairline: rgba(236, 234, 230, 0.10);
+  --hairline-strong: rgba(236, 234, 230, 0.18);
+  --shadow-soft: 0 10px 36px rgba(0, 0, 0, 0.45);
+  --shadow-pill: 0 6px 24px rgba(0, 0, 0, 0.48);
+  --backdrop: rgba(0, 0, 0, 0.64);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121212;
+    --surface: #1A1A1A;
+    --surface-elevated: #222222;
+    --ink: #ECEAE6;
+    --ink-secondary: #B8B2AA;
+    --ink-muted: #8E8880;
+    --accent: #E86A33;
+  --accent-text: #E86A33;
+    --accent-soft: rgba(232, 106, 51, 0.16);
+    --accent-border: rgba(232, 106, 51, 0.42);
+
+    --hairline: rgba(236, 234, 230, 0.10);
+    --hairline-strong: rgba(236, 234, 230, 0.18);
+    --shadow-soft: 0 10px 36px rgba(0, 0, 0, 0.45);
+    --shadow-pill: 0 6px 24px rgba(0, 0, 0, 0.48);
+    --backdrop: rgba(0, 0, 0, 0.64);
+    color-scheme: dark;
+  }
+}
+
+[data-deva-font="sans"] {
+  --font-shloka: var(--font-deva-sans);
+}
+
+[data-deva-font="serif"] {
+  --font-shloka: var(--font-deva-serif);
+}

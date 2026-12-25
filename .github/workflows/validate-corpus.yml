@@ -1,0 +1,33 @@
+name: Validate Corpus & Tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'scripts/**'
+      - 'assets/**'
+      - 'tests/**'
+      - 'index.html'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate corpus JSON schema & SHA-256 checksums
+        run: node scripts/validate-corpus.mjs
+
+      - name: Run automated unit tests
+        run: node tests/run-tests.mjs

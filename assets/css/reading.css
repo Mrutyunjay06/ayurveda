@@ -1,0 +1,425 @@
+/* ==========================================================================
+   Ayurveda Reading Ergonomics & Shloka Typography
+   ========================================================================== */
+
+.reader-shell {
+  max-width: var(--reading-measure);
+  margin: 0 auto;
+}
+
+.reader-header {
+  padding: 0.6rem 0 1.4rem;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 1.4rem;
+  text-align: center;
+}
+
+.reader-title-en {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 4vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.22;
+  margin: 0.25rem 0 0.35rem;
+}
+
+.reader-title-sa {
+  font-family: var(--font-shloka);
+  font-size: 1.2rem;
+  color: var(--ink-secondary);
+  margin: 0 0 0.8rem;
+}
+
+.reader-summary {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 36rem;
+  margin: 0 auto 0.9rem;
+}
+
+.reader-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Sticky Chapter / Verse Pill Bar (full-width frosted strip clears toolbar & cards) */
+.sticky-pill-bar {
+  position: sticky;
+  top: calc(var(--header-height) + var(--safe-top));
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  padding: 0.55rem 0 0.7rem;
+  margin: 0 -0.25rem 0.65rem;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid transparent;
+}
+
+.sticky-verse-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.34rem 0.5rem 0.34rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-pill);
+}
+
+.sticky-ref {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.sticky-ref span {
+  color: var(--accent-text);
+}
+
+.sticky-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--hairline-strong);
+}
+
+.sticky-action {
+  padding: 0.28rem 0.62rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-secondary);
+  transition: background 150ms var(--ease), color 150ms var(--ease);
+}
+
+.sticky-action:hover,
+.sticky-action.active {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* Quick Verse Jump & Reader Mode Toolbar */
+.reader-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  margin-bottom: 1.5rem;
+}
+
+.jump-form {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.jump-select {
+  padding: 0.36rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  min-width: 108px;
+}
+
+/* Shloka Card — Calm Editorial Flow */
+.shloka-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.shloka-card {
+  position: relative;
+  padding: 1.5rem 1.35rem 1.2rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface-elevated);
+  border: 1px solid var(--hairline);
+  transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+  scroll-margin-top: calc(var(--header-height) + var(--safe-top) + 4.5rem);
+}
+
+.shloka-card.focused {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 1px var(--accent-soft), var(--shadow-soft);
+}
+
+.shloka-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.shloka-ref-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.shloka-ref {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--accent-text);
+}
+
+.shloka-meter {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+}
+
+.shloka-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+/* Canonical Devanagari Text */
+.shloka-devanagari {
+  font-family: var(--font-shloka);
+  font-size: var(--shloka-size);
+  line-height: var(--shloka-line-height);
+  color: var(--ink);
+  white-space: pre-line;
+  margin: 0 0 0.85rem;
+  word-break: break-word;
+}
+
+.shloka-padas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  margin: 0 0 0.9rem;
+  padding-left: 0.95rem;
+  border-left: 2px solid var(--accent-border);
+}
+
+.shloka-pada {
+  font-family: var(--font-shloka);
+  font-size: calc(var(--shloka-size) * 0.92);
+  line-height: calc(var(--shloka-line-height) * 0.92);
+  color: var(--ink);
+}
+
+.shloka-translit {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: calc(var(--shloka-size) * 0.68);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  white-space: pre-line;
+  margin: 0.4rem 0 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--hairline);
+}
+
+/* Subtle Scholarly Note */
+.shloka-philology-note {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  margin: 0.45rem 0 0.85rem;
+}
+
+/* Saved User Study Note Preview */
+.user-note-preview {
+  margin: 0.75rem 0 0.25rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.user-note-preview .note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+  margin-bottom: 0.3rem;
+}
+
+/* Phase 2 Translation Slot Panel */
+.translation-slot {
+  margin-top: 0.9rem;
+  border-top: 1px solid var(--hairline);
+  padding-top: 0.75rem;
+}
+
+.translation-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  padding: 0.2rem 0;
+}
+
+.translation-toggle:hover {
+  color: var(--ink);
+}
+
+.translation-panel {
+  margin-top: 0.6rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.translation-panel .tr-source {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.translation-queued {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.shloka-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+}
+
+/* Single-Shloka Focus / Swipe Stepper Mode */
+.single-stage {
+  touch-action: pan-y;
+}
+
+.single-stage .shloka-card {
+  padding: 2rem 1.5rem 1.4rem;
+  min-height: 240px;
+}
+
+.stepper-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.stepper-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+/* Chapter Footer Prev / Next */
+.chapter-nav-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.chapter-nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface-elevated);
+  text-align: left;
+  transition: border-color 160ms var(--ease);
+}
+
+.chapter-nav-card.next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.chapter-nav-card:hover {
+  border-color: var(--accent-border);
+}
+
+.chapter-nav-card .dir {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+.chapter-nav-card .label {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+}
+
+/* Quiet mobile adjustments */
+@media (max-width: 480px) {
+  .shloka-card {
+    padding: 1.25rem 1.05rem 1rem;
+  }
+  .brand-sub {
+    display: none;
+  }
+}
+
+/* Print ergonomics */
+@media print {
+  .topbar, .bottom-nav, .sticky-pill-bar, .sticky-verse-pill, .reader-toolbar, .shloka-actions, .stepper-bar, .chapter-nav-footer {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+    color: #000000;
+    padding: 0;
+  }
+  .shloka-card {
+    break-inside: avoid;
+    border-color: #DDD;
+  }
+}

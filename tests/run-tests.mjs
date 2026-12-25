@@ -1,0 +1,500 @@
+#!/usr/bin/env node
+/**
+ * Zero-dependency verification suite for Ayurveda PWA & shared corpus.
+ * Uses Node's built-in assert module.
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateCorpus, validateChapterObject } from '../scripts/validate-corpus.mjs';
+import { buildSthanaIndex, searchSthanaIndex, highlightMatch } from '../assets/js/search.js';
+import { validateBackupPayload } from '../assets/js/db.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+let passed = 0;
+function test(name, fn) {
+  try {
+    fn();
+    passed += 1;
+    console.log(`  PASS  ${name}`);
+  } catch (err) {
+    console.error(`  FAIL  ${name}`);
+    console.error(`        ${err.message}`);
+    process.exitCode = 1;
+  }
+}
+
+console.log('Running Ayurveda PWA test suite...\n');
+
+test('corpus passes full schema + SHA-256 validation', () => {
+  const res = validateCorpus({ rootDir: ROOT });
+  assert.equal(res.ok, true, res.errors.join('; '));
+  assert.ok(res.stats.chapterCount >= 7, 'Expected at least 7 sample chapters');
+  assert.ok(res.stats.verseCount >= 20, 'Expected at least 20 sample shlokas');
+});
+
+test('validator rejects duplicate shloka IDs and mismatched grantha_code', () => {
+  const errors = [];
+  const seen = new Map();
+  validateChapterObject(
+    {
+      schema_version: '1.0.0',
+      grantha: 'charaka',
+      grantha_code: 'SS', // mismatch
+      sthana: 'sutrasthana',
+      sthana_code: 'SU',
+      adhyaya: 1,
+      title_en: 'Test',
+      title_sanskrit: 'परीक्षा',
+      source_edition: 'Test',
+      verification_status: 'draft',
+      shlokas: [
+        {
+          id: 'CS.SU.1.1',
+          grantha: 'charaka',
+          sthana: 'sutrasthana',
+          adhyaya: 1,
+          verse_number: '1',
+          sanskrit_devanagari: 'अथातः',
+          source_edition: 'Test',
+          verification_status: 'draft',
+        },
+        {
+          id: 'CS.SU.1.1', // duplicate
+          grantha: 'charaka',
+          sthana: 'sutrasthana',
+          adhyaya: 1,
+          verse_number: '1',
+          sanskrit_devanagari: 'अथातः',
+          source_edition: 'Test',
+          verification_status: 'draft',
+        },
+      ],
+    },
+    'unit-test',
+    errors,
+    seen
+  );
+  assert.ok(errors.some((e) => e.includes('grantha_code')), 'Should catch grantha_code mismatch');
+  assert.ok(errors.some((e) => e.includes('duplicate shloka id')), 'Should catch duplicate ID');
+});
+
+test('search index matches canonical ref and Devanagari substrings accurately', () => {
+  const cs1 = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'data/samhita/charaka/sutrasthana/chapter-01.json'), 'utf8')
+  );
+  const idx = buildSthanaIndex([cs1]);
+
+  const refHits = searchSthanaIndex(idx, 'CS.SU.1.41');
+  assert.equal(refHits.length, 1);
+  assert.equal(refHits[0].id, 'CS.SU.1.41');
+
+  const devaHits = searchSthanaIndex(idx, 'आयुर्वेदः');
+  assert.ok(devaHits.length >= 1);
+  assert.equal(devaHits[0].id, 'CS.SU.1.41');
+
+  const iastHits = searchSthanaIndex(idx, 'sāmānyaṃ');
+  assert.ok(iastHits.some((h) => h.id === 'CS.SU.1.44'));
+
+  const hl = highlightMatch('CS.SU.1.41 <script>', 'CS.SU.1.41');
+  assert.ok(hl.includes('<mark>CS.SU.1.41</mark>'));
+  assert.ok(hl.includes('&lt;script&gt;'), 'Must HTML-escape untrusted content');
+});
+
+test('IndexedDB backup validator accepts valid payloads and rejects bad markers', () => {
+  const okRes = validateBackupPayload({
+    app: 'ayurveda-pwa',
+    backup_version: 1,
+    exported_at: '2026-12-25T00:00:00.000Z',
+    data: {
+      bookmarks: [],
+      notes: [],
+      recents: [],
+      progress: [],
+      translations_cache: [],
+      settings: [],
+    },
+  });
+  assert.equal(okRes.ok, true);
+
+  const badRes = validateBackupPayload({ app: 'other-app', backup_version: 99, data: {} });
+  assert.equal(badRes.ok, false);
+  assert.ok(badRes.errors.length >= 2);
+});
+
+test('Service Worker precache list references only existing local files', () => {
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  const match = swSrc.match(/APP_SHELL_ASSETS\s*=\s*\[([\s\S]*?)\];/);
+  assert.ok(match, 'APP_SHELL_ASSETS array not found in sw.js');
+  const assets = [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
+  assert.ok(assets.length >= 12);
+  for (const rel of assets) {
+    if (rel === './') continue;
+    const full = path.join(ROOT, rel.replace(/^\.\//, ''));
+    assert.ok(fs.existsSync(full), `Missing SW precache asset: ${rel}`);
+  }
+});
+
+test('manifest.webmanifest is valid standalone manifest with existing icons', () => {
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
+  assert.equal(m.display, 'standalone');
+  assert.equal(m.start_url, './index.html');
+  assert.equal(m.scope, './');
+  assert.equal(m.background_color, '#FAF8F5');
+  assert.ok(Array.isArray(m.icons) && m.icons.length >= 3);
+  for (const icon of m.icons) {
+    const full = path.join(ROOT, icon.src.replace(/^\.\//, ''));
+    assert.ok(fs.existsSync(full), `Missing manifest icon: ${icon.src}`);
+  }
+});
+
+test('Brihat Trayi manifest contains all 3 canonical treatises + Phase 2 Ashtanga Sangraha', () => {
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manifest.json'), 'utf8'));
+  const ids = m.granthas.map((g) => g.id);
+  assert.deepEqual(ids, ['charaka', 'sushruta', 'ashtanga-hridaya', 'ashtanga-sangraha']);
+  assert.equal(m.granthas[0].total_chapters, 120);
+  assert.equal(m.granthas[1].total_chapters, 186);
+  assert.equal(m.granthas[2].total_chapters, 120);
+  assert.equal(m.granthas[3].phase, 2);
+  assert.equal(m.granthas[3].is_brihat_trayi, false);
+});
+
+test('Ashtanga Hridaya sample includes Phase 2 translation schema demo entry', () => {
+  const ah1 = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'data/samhita/ashtanga-hridaya/sutrasthana/chapter-01.json'), 'utf8')
+  );
+  const v1 = ah1.shlokas.find((s) => s.id === 'AH.SU.1.1');
+  assert.ok(v1?.translations?.en?.text, 'AH.SU.1.1 should demonstrate translations.en');
+  assert.ok(v1?.translations?.en?.source, 'translations.en.source required');
+  assert.ok(v1?.translations?.en?.updated_at, 'translations.en.updated_at required');
+});
+
+async function testAsync(name, fn) {
+  try {
+    await fn();
+    passed += 1;
+    console.log(`  PASS  ${name}`);
+  } catch (err) {
+    console.error(`  FAIL  ${name}`);
+    console.error(`        ${err.message}`);
+    process.exitCode = 1;
+  }
+}
+
+function installMemoryIndexedDB() {
+  const stores = new Map();
+  const keyPaths = new Map();
+  const makeStore = (name) => ({
+    put(val) {
+      stores.get(name).set(val[keyPaths.get(name)], structuredClone(val));
+    },
+    delete(k) {
+      stores.get(name).delete(k);
+    },
+    clear() {
+      stores.get(name).clear();
+    },
+    get(k) {
+      const req = { result: undefined, onsuccess: null, onerror: null };
+      queueMicrotask(() => {
+        req.result = structuredClone(stores.get(name).get(k));
+        req.onsuccess?.();
+      });
+      return req;
+    },
+    getAll() {
+      const req = { result: [], onsuccess: null, onerror: null };
+      queueMicrotask(() => {
+        req.result = [...stores.get(name).values()].map((v) => structuredClone(v));
+        req.onsuccess?.();
+      });
+      return req;
+    },
+  });
+  const db = {
+    objectStoreNames: { contains: (n) => stores.has(n) },
+    createObjectStore(name, { keyPath }) {
+      stores.set(name, new Map());
+      keyPaths.set(name, keyPath);
+      return makeStore(name);
+    },
+    transaction() {
+      const tx = {
+        oncomplete: null,
+        onerror: null,
+        onabort: null,
+        objectStore: (n) => makeStore(n),
+      };
+      queueMicrotask(() => tx.oncomplete?.());
+      return tx;
+    },
+  };
+  globalThis.indexedDB = {
+    open() {
+      const req = { result: db, error: null, onupgradeneeded: null, onsuccess: null, onerror: null };
+      queueMicrotask(() => {
+        if (stores.size === 0) req.onupgradeneeded?.();
+        req.onsuccess?.();
+      });
+      return req;
+    },
+  };
+}
+
+await testAsync('IndexedDB recents cap stays at 40 and Export/Wipe/Merge/Replace round-trip preserves study data', async () => {
+  installMemoryIndexedDB();
+  const dbMod = await import('../assets/js/db.js');
+
+  const baseMs = Date.UTC(2026, 11, 25, 0, 0, 0);
+  const origNow = Date.prototype.toISOString;
+  let tick = 0;
+  Date.prototype.toISOString = function () {
+    return origNow.call(new Date(baseMs + tick++ * 1000));
+  };
+  try {
+    for (let i = 1; i <= 45; i++) {
+      await dbMod.recordRecent(
+        {
+          id: `CS.SU.1.${i}`,
+          grantha: 'charaka',
+          sthana: 'sutrasthana',
+          adhyaya: 1,
+          verse_number: String(i),
+          sanskrit_devanagari: `श्लोकः ${i}`,
+        },
+        { title_en: 'Dirghanjivitiyadhyaya' }
+      );
+    }
+  } finally {
+    Date.prototype.toISOString = origNow;
+  }
+
+  const recents = await dbMod.getAll('recents');
+  assert.equal(recents.length, 40, `Expected recents capped at 40, got ${recents.length}`);
+  assert.equal(recents.some((r) => r.id === 'CS.SU.1.1'), false, 'Oldest recent should be evicted');
+  assert.equal(recents.some((r) => r.id === 'CS.SU.1.45'), true, 'Newest recent should be retained');
+
+  const sampleVerse = {
+    id: 'CS.SU.1.1',
+    grantha: 'charaka',
+    sthana: 'sutrasthana',
+    adhyaya: 1,
+    verse_number: '1',
+    sanskrit_devanagari: 'अथातो दीर्घञ्जीवितीयमध्यायं व्याख्यास्यामः ॥',
+  };
+  await dbMod.toggleBookmark(sampleVerse, { title_en: 'Dirghanjivitiyadhyaya' });
+  await dbMod.saveNote(sampleVerse, { title_en: 'Dirghanjivitiyadhyaya' }, 'Opening pratijna');
+  await dbMod.markChapterProgress('charaka', 'sutrasthana', 1, { readIds: ['CS.SU.1.1'], totalVerses: 6 });
+  await dbMod.saveCachedTranslation('CS.SU.1.1', 'en', { text: 'Local gloss', source: 'BYO test' });
+  await dbMod.saveSetting('theme', 'dark');
+
+  const backup = await dbMod.exportBackup();
+  assert.equal(dbMod.validateBackupPayload(backup).ok, true);
+
+  await dbMod.wipeAllLocalData();
+  assert.equal((await dbMod.getStorageStats()).bookmarks, 0);
+  assert.equal((await dbMod.getStorageStats()).notes, 0);
+
+  // Seed one extra bookmark, then test MERGE retains it alongside restored backup
+  await dbMod.toggleBookmark(
+    { ...sampleVerse, id: 'AH.SU.1.1', grantha: 'ashtanga-hridaya' },
+    { title_en: 'Ayuskamiyadhyaya' }
+  );
+  await dbMod.importBackup(backup, { mode: 'merge' });
+  const mergedStats = await dbMod.getStorageStats();
+  assert.equal(mergedStats.bookmarks, 2, 'Merge import must keep existing bookmark + restored bookmark');
+  assert.equal(mergedStats.notes, 1);
+  assert.equal(mergedStats.recents, 40);
+  assert.equal(mergedStats.translations, 1);
+  assert.equal((await dbMod.loadSettings()).theme, 'dark');
+
+  // Test REPLACE removes the extra bookmark and restores exact backup snapshot
+  await dbMod.importBackup(backup, { mode: 'replace' });
+  const replacedStats = await dbMod.getStorageStats();
+  assert.equal(replacedStats.bookmarks, 1, 'Replace import must clear pre-existing bookmark');
+  assert.equal((await dbMod.getOne('notes', 'CS.SU.1.1')).body, 'Opening pratijna');
+});
+
+await testAsync('all 21 sample shlokas remain honestly marked draft pending print verification', async () => {
+  const res = validateCorpus({ rootDir: ROOT });
+  assert.equal(res.ok, true);
+  assert.equal(res.stats.verseCount, 21);
+  assert.equal(res.stats.verifiedCount, 0);
+  assert.equal(res.stats.draftCount, 21);
+  assert.equal(res.stats.qShardCount, 3);
+  assert.equal(res.stats.questionCount, 21);
+});
+
+await testAsync('Q-Bank validator catches broken shloka_refs and invalid options length', async () => {
+  const { validateQBankShard } = await import('../scripts/validate-corpus.mjs');
+  const errors = [];
+  const seenQ = new Map();
+  const knownShlokas = new Set(['CS.SU.1.41']);
+  const loadedChapters = new Set(['CS.SU.1']);
+  validateQBankShard(
+    {
+      schema_version: '1.0.0',
+      exam: 'aiapget',
+      subject: 'test',
+      title: 'Test Shard',
+      source_note: 'Unit test',
+      verification_status: 'draft',
+      questions: [
+        {
+          id: 'Q.AIAPGET.CS.SU.1.999',
+          exam_tracks: ['AIAPGET'],
+          grantha: 'charaka',
+          sthana: 'sutrasthana',
+          adhyaya: 1,
+          subject: 'test',
+          question_type: 'direct_ref',
+          shloka_refs: ['CS.SU.1.999'],
+          prompt: 'Broken ref test?',
+          options: ['A', 'B', 'C'], // only 3 options
+          correct_index: 4, // out of range
+          explanation: 'Should fail validation',
+          verification_status: 'draft',
+        },
+      ],
+    },
+    'unit-qbank',
+    errors,
+    seenQ,
+    knownShlokas,
+    loadedChapters
+  );
+  assert.ok(errors.some((e) => e.includes('options must be an array of exactly 4')));
+  assert.ok(errors.some((e) => e.includes('correct_index')));
+  assert.ok(errors.some((e) => e.includes('not found inside loaded chapter CS.SU.1')));
+});
+
+await testAsync('exam-engine computes +4/-1 scoring, skip-vs-guess breakdown, SM-2 intervals, and daily streak', async () => {
+  const engine = await import('../assets/js/exam-engine.js');
+  const q1 = { id: 'Q1', correct_index: 1 };
+  const q2 = { id: 'Q2', correct_index: 0 };
+  const q3 = { id: 'Q3', correct_index: 2 };
+
+  const summary = engine.computeSessionSummary([
+    { question: q1, selectedIndex: 1, markedForReview: true, timeMs: 12000 },
+    { question: q2, selectedIndex: 3, markedForReview: true, timeMs: 18000 },
+    { question: q3, selectedIndex: null, markedForReview: false, timeMs: 5000 },
+  ]);
+  assert.equal(summary.correct, 1);
+  assert.equal(summary.wrong, 1);
+  assert.equal(summary.skipped, 1);
+  assert.equal(summary.rawScore, 3); // +4 - 1 + 0
+  assert.equal(summary.maxScore, 12);
+  assert.equal(summary.accuracyPct, 50);
+  assert.equal(summary.negativeLoss, 1);
+  assert.equal(summary.markedCorrect, 1);
+  assert.equal(summary.markedWrong, 1);
+  assert.equal(summary.netGainVsSkip, 3);
+
+  const now = Date.UTC(2026, 11, 25, 12, 0, 0);
+  const r1 = engine.computeNextSm2(null, 4, now);
+  assert.equal(r1.reps, 1);
+  assert.equal(r1.interval_days, 1);
+  const r2 = engine.computeNextSm2(r1, 4, now);
+  assert.equal(r2.reps, 2);
+  assert.equal(r2.interval_days, 6);
+  const r3 = engine.computeNextSm2(r2, 5, now);
+  assert.ok(r3.interval_days >= 14, 'Expected SM-2 third interval >= 14 days');
+  const lapse = engine.computeNextSm2(r3, 1, now);
+  assert.equal(lapse.reps, 0);
+  assert.equal(lapse.interval_days, 1);
+  assert.equal(lapse.lapses, 1);
+
+  const streak = engine.computeDailyStreak(
+    [
+      { attempted_at: new Date(now).toISOString(), selected_index: 1, is_correct: true },
+      { attempted_at: new Date(now - engine.DAY_MS).toISOString(), selected_index: 0, is_correct: false },
+    ],
+    now
+  );
+  assert.equal(streak.streakDays, 2);
+  assert.equal(streak.todayCount, 1);
+  assert.equal(streak.todayAccuracy, 100);
+});
+
+await testAsync('Mistake Bank insertion/mastery, SM-2 queue, mnemonics & v1/v2 backup round-trips', async () => {
+  installMemoryIndexedDB();
+  const dbMod = await import('../assets/js/db.js');
+  await dbMod.wipeAllLocalData();
+
+  const q = {
+    id: 'Q.AIAPGET.CS.SU.1.001',
+    grantha: 'charaka',
+    sthana: 'sutrasthana',
+    adhyaya: 1,
+    subject: 'samhita-siddhanta',
+    shloka_refs: ['CS.SU.1.41'],
+    correct_index: 0,
+  };
+  const pastMs = Date.UTC(2026, 11, 20, 0, 0, 0);
+
+  // Wrong answer -> auto-inserts into mistake_bank as "active" and schedules SM-2 lapse
+  await dbMod.recordAttempt({
+    question: q,
+    selectedIndex: 2,
+    marksDelta: -1,
+    examMode: 'drill',
+    examTrack: 'AIAPGET',
+    timeMs: 9000,
+    nowMs: pastMs,
+  });
+  let m = await dbMod.getOne('mistake_bank', q.id);
+  assert.equal(m.status, 'active');
+  assert.equal(m.wrong_count, 1);
+
+  // Correct retry -> auto-marks "mastered"
+  await dbMod.recordAttempt({
+    question: q,
+    selectedIndex: 0,
+    marksDelta: 4,
+    examMode: 'mistakes',
+    examTrack: 'AIAPGET',
+    timeMs: 6000,
+    nowMs: pastMs + 1000,
+  });
+  m = await dbMod.getOne('mistake_bank', q.id);
+  assert.equal(m.status, 'mastered');
+  assert.equal(m.retry_count, 2);
+
+  const due = await dbMod.getDueSrItems(Date.UTC(2026, 11, 25, 0, 0, 0));
+  assert.equal(due.length, 1);
+
+  await dbMod.saveMnemonic({
+    targetType: 'shloka',
+    targetId: 'CS.SU.1.41',
+    body: 'HA-SD = Hita, Ahita, Sukha, Dukha',
+    comparativeNote: 'Contrast with SS.SU.1.14',
+  });
+
+  const v2Backup = await dbMod.exportBackup();
+  assert.equal(v2Backup.backup_version, 2);
+  assert.equal(dbMod.validateBackupPayload(v2Backup).ok, true);
+
+  await dbMod.wipeAllLocalData();
+  await dbMod.importBackup(v2Backup, { mode: 'replace' });
+  const stats = await dbMod.getStorageStats();
+  assert.equal(stats.attempts, 2);
+  assert.equal(stats.mistakesTotal, 1);
+  assert.equal(stats.srTotal, 1);
+  assert.equal(stats.mnemonics, 1);
+
+  // Backward-compatible v1 backup import check
+  const v1Payload = {
+    app: 'ayurveda-pwa',
+    backup_version: 1,
+    exported_at: '2026-12-25T00:00:00.000Z',
+    data: { bookmarks: [], notes: [], recents: [], progress: [], translations_cache: [], settings: [] },
+  };
+  assert.equal(dbMod.validateBackupPayload(v1Payload).ok, true);
+  await dbMod.importBackup(v1Payload, { mode: 'merge' });
+  assert.equal((await dbMod.getStorageStats()).mnemonics, 1, 'v1 merge import must preserve existing v2 stores');
+});
+
+console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

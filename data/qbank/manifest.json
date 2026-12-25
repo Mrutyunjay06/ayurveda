@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "qbank_version": "0.1.0",
+  "generated_at": "2026-12-25T08:49:48.115Z",
+  "notes": "Starter Q-Bank manifest for AIAPGET, UPSC, and State PSC tracks. SHA-256 checksums and shard counts are maintained by scripts/update-manifest.mjs.",
+  "shards": [
+    {
+      "exam": "aiapget",
+      "subject": "samhita-siddhanta",
+      "title": "AIAPGET · Samhita & Siddhanta (Starter Draft)",
+      "path": "qbank/aiapget/samhita-siddhanta.json",
+      "question_count": 10,
+      "verification_status": "draft",
+      "sha256": "9e5929d2b2cd8cec246e186de2cfb929a25ea1d152b6509a08971a4cf84d84f0",
+      "bytes": 10462
+    },
+    {
+      "exam": "state-psc",
+      "subject": "brihat-trayi-core",
+      "title": "State PSC · Brihat Trayi Core (Starter Draft + AI-Assisted Filter Demo)",
+      "path": "qbank/state-psc/brihat-trayi-core.json",
+      "question_count": 5,
+      "verification_status": "mixed",
+      "sha256": "5290c6ecddcb7e3f90594d93f81c9c2680dc656fa1de41089f87aa250def56ba",
+      "bytes": 4949
+    },
+    {
+      "exam": "upsc",
+      "subject": "swasthavritta-clinical",
+      "title": "UPSC MO · Swasthavritta & Clinical Principles (Starter Draft)",
+      "path": "qbank/upsc/swasthavritta-clinical.json",
+      "question_count": 6,
+      "verification_status": "draft",
+      "sha256": "058d606ad1a0dcfdb135442ad964c94fee155cb3b676f6a08f9c2064c215290f",
+      "bytes": 6185
+    }
+  ]
+}

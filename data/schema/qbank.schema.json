@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ayurveda-corpus.local/schema/qbank.schema.json",
+  "title": "Ayurveda Exam Question Bank Shard",
+  "description": "Sharded Q-Bank JSON for AIAPGET, UPSC, and State PSC linked to canonical shloka_refs.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "exam",
+    "subject",
+    "title",
+    "source_note",
+    "verification_status",
+    "questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "exam": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "subject": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "source_note": { "type": "string", "minLength": 1 },
+    "verification_status": { "type": "string", "enum": ["verified", "draft", "mixed", "ai_assisted"] },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "exam_tracks",
+          "grantha",
+          "sthana",
+          "adhyaya",
+          "subject",
+          "question_type",
+          "shloka_refs",
+          "prompt",
+          "options",
+          "correct_index",
+          "explanation",
+          "verification_status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^Q\\.[A-Z0-9-]+\\.[A-Z0-9.-]+$" },
+          "exam_tracks": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "enum": ["AIAPGET", "UPSC", "STATE_PSC"] }
+          },
+          "grantha": {
+            "type": "string",
+            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha"]
+          },
+          "sthana": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "adhyaya": { "type": "integer", "minimum": 1 },
+          "subject": { "type": "string", "minLength": 1 },
+          "question_type": {
+            "type": "string",
+            "enum": ["direct_ref", "assertion_reason", "match_pairs", "clinical_case", "pyq"]
+          },
+          "year": { "type": ["integer", "null"], "minimum": 1980, "maximum": 2100 },
+          "state_psc_tag": { "type": ["string", "null"] },
+          "shloka_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(CS|SS|AH|AS)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+            }
+          },
+          "prompt": { "type": "string", "minLength": 1 },
+          "options": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "correct_index": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "explanation": { "type": "string", "minLength": 1 },
+          "tika_note": { "type": ["string", "null"] },
+          "verification_status": { "type": "string", "enum": ["verified", "draft", "ai_assisted"] }
+        }
+      }
+    }
+  }
+}

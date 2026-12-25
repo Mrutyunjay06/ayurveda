@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ayurveda-corpus.local/schema/chapter.schema.json",
+  "title": "Ayurveda Samhita Chapter",
+  "description": "Canonical chapter JSON format shared between the PWA and Android Room/SQLite corpus.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "grantha",
+    "grantha_code",
+    "sthana",
+    "sthana_code",
+    "adhyaya",
+    "title_en",
+    "title_sanskrit",
+    "source_edition",
+    "verification_status",
+    "shlokas"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "grantha": {
+      "type": "string",
+      "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha"]
+    },
+    "grantha_code": {
+      "type": "string",
+      "enum": ["CS", "SS", "AH", "AS"]
+    },
+    "sthana": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "sthana_code": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,3}$"
+    },
+    "adhyaya": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title_en": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title_sanskrit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary_note": {
+      "type": "string"
+    },
+    "source_edition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["verified", "draft", "mixed"]
+    },
+    "total_expected_verses": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "is_sample_subset": {
+      "type": "boolean"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "shlokas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "grantha",
+          "sthana",
+          "adhyaya",
+          "verse_number",
+          "sanskrit_devanagari",
+          "source_edition",
+          "verification_status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(CS|SS|AH|AS)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+          },
+          "grantha": {
+            "type": "string",
+            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha"]
+          },
+          "sthana": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "adhyaya": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "verse_number": {
+            "type": ["string", "integer"]
+          },
+          "sort_order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "meter": {
+            "type": "string"
+          },
+          "sanskrit_devanagari": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transliteration": {
+            "type": ["string", "null"]
+          },
+          "pada_breaks": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "source_edition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": ["verified", "draft"]
+          },
+          "notes": {
+            "type": "string"
+          },
+          "exam_tags": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "high_yield_hooks": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "translations": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["text", "source", "updated_at"],
+              "additionalProperties": false,
+              "properties": {
+                "text": { "type": "string", "minLength": 1 },
+                "source": { "type": "string", "minLength": 1 },
+                "updated_at": { "type": "string" },
+                "verification_status": {
+                  "type": "string",
+                  "enum": ["verified", "draft", "machine_cached"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

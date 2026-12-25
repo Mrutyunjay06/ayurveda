@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0.0",
+  "corpus_version": "0.1.0",
+  "generated_at": "2026-12-25T08:49:48.110Z",
+  "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
+  "notes": "Brihat Trayi starter structural manifest (v1) + Ashtanga Sangraha optional Phase 2 tab. Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
+  "granthas": [
+    {
+      "id": "charaka",
+      "code": "CS",
+      "title_en": "Charaka Samhita",
+      "title_sanskrit": "चरकसंहिता",
+      "author": "Agnivesha · Charaka · Dridhabala",
+      "phase": 1,
+      "is_brihat_trayi": true,
+      "description": "Foundational treatise on Kayachikitsa (internal medicine), philosophy of life, diagnostics, and clinical principles.",
+      "total_chapters": 120,
+      "edition_provenance": {
+        "primary_edition": "Charaka Samhita with Chakrapanidatta's Ayurveda Dipika",
+        "secondary_edition": "Vaidya Jadavji Trikamji Acharya (ed.), Chaukhambha reprint",
+        "year": "1941",
+        "publisher": "Nirnaya Sagar Press, Bombay",
+        "verification_note": "Starter sample entries only; verify every verse, variant reading, and numbering against print before marking verified."
+      },
+      "sthanas": [
+        {
+          "id": "sutrasthana",
+          "code": "SU",
+          "order": 1,
+          "title_en": "Sutrasthana",
+          "title_sanskrit": "सूत्रस्थानम्",
+          "description": "Core principles, philosophy, pharmacology, regimen, and therapeutics.",
+          "chapter_count": 30,
+          "available_chapters": 2,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Dirghanjivitiyadhyaya",
+              "title_sanskrit": "दीर्घञ्जीवितीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-01.json",
+              "verse_count": 6,
+              "verification_status": "draft",
+              "sha256": "0282b842cb61a5e022f456ac8c40da38f3f713ac2ce10257ce6f3c756155334a",
+              "bytes": 7533
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Apamargatanduliyadhyaya",
+              "title_sanskrit": "अपामार्गतण्डुलीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-02.json",
+              "verse_count": 3,
+              "verification_status": "draft",
+              "sha256": "6158ac1d9fb016e52810d40d68171a331d36f6963850ea83602aca9f3caadf72",
+              "bytes": 3300
+            }
+          ]
+        },
+        {
+          "id": "nidanasthana",
+          "code": "NI",
+          "order": 2,
+          "title_en": "Nidanasthana",
+          "title_sanskrit": "निदानस्थानम्",
+          "description": "Etiology, prodromal signs, symptoms, and pathogenesis of eight major diseases.",
+          "chapter_count": 8,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "vimanasthana",
+          "code": "VI",
+          "order": 3,
+          "title_en": "Vimanasthana",
+          "title_sanskrit": "विमानस्थानम्",
+          "description": "Specific measurements, clinical assessment, epidemics, and medical ethics.",
+          "chapter_count": 8,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "sharirasthana",
+          "code": "SA",
+          "order": 4,
+          "title_en": "Sharirasthana",
+          "title_sanskrit": "शारीरस्थानम्",
+          "description": "Philosophy of the person, embryology, anatomy, and obstetrics.",
+          "chapter_count": 8,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "indriyasthana",
+          "code": "IN",
+          "order": 5,
+          "title_en": "Indriyasthana",
+          "title_sanskrit": "इन्द्रियस्थानम्",
+          "description": "Prognosis and arishta lakshanas observed through sensory examination.",
+          "chapter_count": 12,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "chikitsasthana",
+          "code": "CI",
+          "order": 6,
+          "title_en": "Chikitsasthana",
+          "title_sanskrit": "चिकित्सास्थानम्",
+          "description": "Rasayana, vajikarana, and comprehensive therapeutics of systemic disorders.",
+          "chapter_count": 30,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "kalpasthana",
+          "code": "KA",
+          "order": 7,
+          "title_en": "Kalpasthana",
+          "title_sanskrit": "कल्पस्थानम्",
+          "description": "Pharmaceutical preparations for emesis (vamana) and purgation (virechana).",
+          "chapter_count": 12,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "siddhisthana",
+          "code": "SI",
+          "order": 8,
+          "title_en": "Siddhisthana",
+          "title_sanskrit": "सिद्धिस्थानम्",
+          "description": "Proper execution and management of complications in Panchakarma.",
+          "chapter_count": 12,
+          "available_chapters": 0,
+          "chapters": []
+        }
+      ]
+    },
+    {
+      "id": "sushruta",
+      "code": "SS",
+      "title_en": "Sushruta Samhita",
+      "title_sanskrit": "सुश्रुतसंहिता",
+      "author": "Sushruta · Nagarjuna (redactor)",
+      "phase": 1,
+      "is_brihat_trayi": true,
+      "description": "Classical compendium of Shalyatantra (surgery), anatomy, instrumentation, wounds, and specialized branches.",
+      "total_chapters": 186,
+      "edition_provenance": {
+        "primary_edition": "Sushruta Samhita with Dalhana's Nibandhasangraha",
+        "secondary_edition": "Vaidya Jadavji Trikamji Acharya & Narayan Ram Acharya (ed.)",
+        "year": "1938",
+        "publisher": "Nirnaya Sagar Press, Bombay",
+        "verification_note": "Starter sample entries only; verify every verse, prose section, and numbering against print before marking verified."
+      },
+      "sthanas": [
+        {
+          "id": "sutrasthana",
+          "code": "SU",
+          "order": 1,
+          "title_en": "Sutrasthana",
+          "title_sanskrit": "सूत्रस्थानम्",
+          "description": "Foundations, surgical instruments, training, wound care, and dosha theory.",
+          "chapter_count": 46,
+          "available_chapters": 2,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Vedotpattiyadhyaya",
+              "title_sanskrit": "वेदोत्पत्तिः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-01.json",
+              "verse_count": 3,
+              "verification_status": "draft",
+              "sha256": "17009580580a76cb045abbb7edca612a43fa52425f2384a6f0ea2e94076ee410",
+              "bytes": 3499
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Shishyopanayaniyadhyaya",
+              "title_sanskrit": "शिष्योपनीयनीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-02.json",
+              "verse_count": 2,
+              "verification_status": "draft",
+              "sha256": "bcb07d49e8948b3b1b7becd471268e6a1a45791e63a75a4086a641fbb70154e6",
+              "bytes": 2079
+            }
+          ]
+        },
+        {
+          "id": "nidanasthana",
+          "code": "NI",
+          "order": 2,
+          "title_en": "Nidanasthana",
+          "title_sanskrit": "निदानस्थानम्",
+          "description": "Pathogenesis and clinical diagnosis of surgical and systemic conditions.",
+          "chapter_count": 16,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "sharirasthana",
+          "code": "SA",
+          "order": 3,
+          "title_en": "Sharirasthana",
+          "title_sanskrit": "शारीरस्थानम्",
+          "description": "Embryology, marma points, vascular networks, and dissection methodology.",
+          "chapter_count": 10,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "chikitsasthana",
+          "code": "CI",
+          "order": 4,
+          "title_en": "Chikitsasthana",
+          "title_sanskrit": "चिकित्सास्थानम्",
+          "description": "Therapeutics, wound healing, fractures, surgical procedures, and Panchakarma.",
+          "chapter_count": 40,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "kalpasthana",
+          "code": "KA",
+          "order": 5,
+          "title_en": "Kalpasthana",
+          "title_sanskrit": "कल्पस्थानम्",
+          "description": "Agadatantra — toxicology, antidotes, and management of poisons.",
+          "chapter_count": 8,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "uttaratantra",
+          "code": "UT",
+          "order": 6,
+          "title_en": "Uttaratantra",
+          "title_sanskrit": "उत्तरतन्त्रम्",
+          "description": "Ophthalmology, ENT, pediatrics, psychiatry, fevers, and systemic appendices.",
+          "chapter_count": 66,
+          "available_chapters": 0,
+          "chapters": []
+        }
+      ]
+    },
+    {
+      "id": "ashtanga-hridaya",
+      "code": "AH",
+      "title_en": "Ashtanga Hridaya",
+      "title_sanskrit": "अष्टाङ्गहृदयम्",
+      "author": "Vagbhata",
+      "phase": 1,
+      "is_brihat_trayi": true,
+      "description": "Lucid poetic synthesis of the eight branches of Ayurveda harmonizing the Charaka and Sushruta lineages.",
+      "total_chapters": 120,
+      "edition_provenance": {
+        "primary_edition": "Ashtanga Hridaya with Arunadatta's Sarvangasundara & Hemadri's Ayurvedarasayana",
+        "secondary_edition": "Pt. Hari Sadashiva Shastri Paradakara (ed.)",
+        "year": "1939",
+        "publisher": "Nirnaya Sagar Press, Bombay",
+        "verification_note": "Starter sample entries only; verify every verse and variant reading against print before marking verified."
+      },
+      "sthanas": [
+        {
+          "id": "sutrasthana",
+          "code": "SU",
+          "order": 1,
+          "title_en": "Sutrasthana",
+          "title_sanskrit": "सूत्रस्थानम्",
+          "description": "Daily/seasonal regimen, dravya, rasa, doshas, and foundational therapeutics.",
+          "chapter_count": 30,
+          "available_chapters": 2,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Ayuskamiyadhyaya",
+              "title_sanskrit": "आयुष्कामीयः अध्यायः",
+              "path": "samhita/ashtanga-hridaya/sutrasthana/chapter-01.json",
+              "verse_count": 4,
+              "verification_status": "draft",
+              "sha256": "07ec23f1cbfcfb958e896b950e6076974fe58d9ab1abfc57c258ecec53f8fec8",
+              "bytes": 6533
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Dinacharyadhyaya",
+              "title_sanskrit": "दिनचर्याः अध्यायः",
+              "path": "samhita/ashtanga-hridaya/sutrasthana/chapter-02.json",
+              "verse_count": 2,
+              "verification_status": "draft",
+              "sha256": "da23f0d81b9f7af94cbad189d040c3976cd5a632d10127a756fd3ec99edd8b09",
+              "bytes": 2815
+            }
+          ]
+        },
+        {
+          "id": "sharirasthana",
+          "code": "SA",
+          "order": 2,
+          "title_en": "Sharirasthana",
+          "title_sanskrit": "शारीरस्थानम्",
+          "description": "Embryology, constitutional prakriti, marma, and prognostic signs.",
+          "chapter_count": 6,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "nidanasthana",
+          "code": "NI",
+          "order": 3,
+          "title_en": "Nidanasthana",
+          "title_sanskrit": "निदानस्थानम्",
+          "description": "Concise diagnosis and pathogenesis of major clinical syndromes.",
+          "chapter_count": 16,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "chikitsasthana",
+          "code": "CI",
+          "order": 4,
+          "title_en": "Chikitsasthana",
+          "title_sanskrit": "चिकित्सास्थानम्",
+          "description": "Integrated medical management across systemic disease groups.",
+          "chapter_count": 22,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "kalpasiddhisthana",
+          "code": "KS",
+          "order": 5,
+          "title_en": "Kalpasiddhisthana",
+          "title_sanskrit": "कल्पसिद्धिस्थानम्",
+          "description": "Panchakarma formulations, basti kalpana, and complication management.",
+          "chapter_count": 6,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "uttarasthana",
+          "code": "UT",
+          "order": 6,
+          "title_en": "Uttarasthana",
+          "title_sanskrit": "उत्तरस्थानम्",
+          "description": "Pediatrics, psychiatry, ENT, eye care, toxicology, rasayana, and vajikarana.",
+          "chapter_count": 40,
+          "available_chapters": 0,
+          "chapters": []
+        }
+      ]
+    },
+    {
+      "id": "ashtanga-sangraha",
+      "code": "AS",
+      "title_en": "Ashtanga Sangraha",
+      "title_sanskrit": "अष्टाङ्गसङ्ग्रहः",
+      "author": "Vriddha Vagbhata",
+      "phase": 2,
+      "is_brihat_trayi": false,
+      "description": "Optional Phase 2 companion text included in the schema to confirm extensibility beyond Brihat Trayi.",
+      "total_chapters": 150,
+      "edition_provenance": {
+        "primary_edition": "Ashtanga Sangraha with Indu's Shashilekha (Phase 2 target)",
+        "secondary_edition": "Shivaprasad Sharma (ed.), Chaukhambha Sanskrit Series",
+        "year": "TBD",
+        "publisher": "Chaukhambha",
+        "verification_note": "Phase 2 optional stub — no canonical verses ingested yet."
+      },
+      "sthanas": [
+        {
+          "id": "sutrasthana",
+          "code": "SU",
+          "order": 1,
+          "title_en": "Sutrasthana",
+          "title_sanskrit": "सूत्रस्थानम्",
+          "description": "Phase 2 placeholder.",
+          "chapter_count": 40,
+          "available_chapters": 1,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Ayuskamiyadhyaya (Phase 2 Stub)",
+              "title_sanskrit": "आयुष्कामीयः अध्यायः (द्वितीय चरण)",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-01.json",
+              "verse_count": 1,
+              "verification_status": "draft",
+              "sha256": "4afc1157cc925a8b9a0b951fe292fcae1f1af0290a6e17752fd487b556e705af",
+              "bytes": 1748
+            }
+          ]
+        },
+        {
+          "id": "sharirasthana",
+          "code": "SA",
+          "order": 2,
+          "title_en": "Sharirasthana",
+          "title_sanskrit": "शारीरस्थानम्",
+          "description": "Phase 2 placeholder.",
+          "chapter_count": 12,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "nidanasthana",
+          "code": "NI",
+          "order": 3,
+          "title_en": "Nidanasthana",
+          "title_sanskrit": "निदानस्थानम्",
+          "description": "Phase 2 placeholder.",
+          "chapter_count": 16,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "chikitsasthana",
+          "code": "CI",
+          "order": 4,
+          "title_en": "Chikitsasthana",
+          "title_sanskrit": "चिकित्सास्थानम्",
+          "description": "Phase 2 placeholder.",
+          "chapter_count": 24,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "kalpasthana",
+          "code": "KA",
+          "order": 5,
+          "title_en": "Kalpasthana",
+          "title_sanskrit": "कल्पस्थानम्",
+          "description": "Phase 2 placeholder.",
+          "chapter_count": 8,
+          "available_chapters": 0,
+          "chapters": []
+        },
+        {
+          "id": "uttarasthana",
+          "code": "UT",
+          "order": 6,
+          "title_en": "Uttarasthana",
+          "title_sanskrit": "उत्तरस्थानम्",
+          "description": "Phase 2 placeholder.",
+          "chapter_count": 50,
+          "available_chapters": 0,
+          "chapters": []
+        }
+      ]
+    }
+  ]
+}

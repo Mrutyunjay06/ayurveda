@@ -1,0 +1,306 @@
+/* ==========================================================================
+   Ayurveda Practice / Exam Engine Styles (Calm Editorial Aesthetic)
+   Preserves the 3-color palette (#FAF8F5 / #121212 / #E86A33) & AA contrast.
+   ========================================================================== */
+
+.practice-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.65rem;
+  margin: 1rem 0 1.4rem;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1.4rem;
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 1.1rem 1.15rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface-elevated);
+  border: 1px solid var(--hairline);
+  transition: border-color 180ms var(--ease), transform 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+
+.mode-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+.mode-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin: 0.45rem 0 0.25rem;
+}
+
+.mode-card p {
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin: 0 0 0.75rem;
+  flex: 1;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.filter-field label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.filter-select {
+  width: 100%;
+  padding: 0.46rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-elevated);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+/* Active Quiz / Mock Test Stage */
+.quiz-shell {
+  max-width: var(--reading-measure);
+  margin: 0 auto;
+}
+
+.quiz-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  margin-bottom: 1.15rem;
+}
+
+.quiz-timer {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--accent-text);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.quiz-card {
+  padding: 1.45rem 1.35rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface-elevated);
+  border: 1px solid var(--hairline);
+  margin-bottom: 1rem;
+}
+
+.quiz-prompt {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.62;
+  white-space: pre-line;
+  margin: 0.7rem 0 1.15rem;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.82rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: 0.92rem;
+  transition: border-color 150ms var(--ease), background 150ms var(--ease);
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.quiz-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.quiz-option.correct {
+  border-color: #2E7D32;
+  background: rgba(46, 125, 50, 0.11);
+}
+
+.quiz-option.wrong {
+  border-color: #B84718;
+  background: rgba(184, 71, 24, 0.11);
+}
+
+.opt-key {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink-secondary);
+}
+
+.quiz-option.selected .opt-key {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.quiz-option.correct .opt-key {
+  border-color: #2E7D32;
+  background: #2E7D32;
+  color: #FFFFFF;
+}
+
+.quiz-option.wrong .opt-key {
+  border-color: #B84718;
+  background: #B84718;
+  color: #FFFFFF;
+}
+
+.quiz-explanation {
+  margin-top: 1.15rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.quiz-tika {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--hairline-strong);
+  color: var(--ink-secondary);
+  font-size: 0.83rem;
+}
+
+.ref-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.sr-rating-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--hairline);
+}
+
+/* Mock Test Question Palette */
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.palette-btn {
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+.palette-btn.current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.palette-btn.answered {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.palette-btn.marked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.palette-btn.answered.marked {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+/* High-yield hooks chip list inside Reader */
+.hy-hooks {
+  margin: 0.5rem 0 0.7rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.hy-hooks ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.hy-hooks li {
+  margin-bottom: 0.18rem;
+}
+
+.mistake-row {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  border: 1px solid var(--hairline);
+  margin-bottom: 0.6rem;
+}

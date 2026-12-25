@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ayurveda-corpus.local/schema/backup.schema.json",
+  "title": "Ayurveda Local Study & Exam Backup",
+  "description": "Schema for IndexedDB JSON export/import backup and restore (v2 adds attempt_history, mistake_bank, sr_queue, and mnemonics while remaining backward-compatible with v1 imports).",
+  "type": "object",
+  "required": [
+    "app",
+    "backup_version",
+    "exported_at",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "app": { "type": "string", "const": "ayurveda-pwa" },
+    "backup_version": { "type": "integer", "enum": [1, 2] },
+    "exported_at": { "type": "string", "format": "date-time" },
+    "data": {
+      "type": "object",
+      "required": [
+        "bookmarks",
+        "notes",
+        "recents",
+        "progress",
+        "translations_cache",
+        "settings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bookmarks": { "type": "array" },
+        "notes": { "type": "array" },
+        "recents": { "type": "array" },
+        "progress": { "type": "array" },
+        "translations_cache": { "type": "array" },
+        "settings": { "type": "array" },
+        "attempt_history": { "type": "array" },
+        "mistake_bank": { "type": "array" },
+        "sr_queue": { "type": "array" },
+        "mnemonics": { "type": "array" }
+      }
+    }
+  }
+}

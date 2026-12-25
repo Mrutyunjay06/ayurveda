@@ -1,0 +1,1000 @@
+/**
+ * Practice / Exam Prep UI Controller (AyurQuest-style)
+ * Supports 5 practice modes, AIAPGET / UPSC / State PSC presets,
+ * Mistake Bank, SM-2 Due for Revision queue, Mnemonics, and deep jumps
+ * back to exact canonical shloka cards inside the Samhita Reader.
+ */
+import { loadAllQuestions, cacheQBankOffline } from './qbank.js';
+import {
+  EXAM_PRESETS,
+  scoreAnswer,
+  computeSessionSummary,
+  computeDailyStreak,
+  filterQuestions,
+  shuffleList,
+  formatDuration,
+} from './exam-engine.js';
+import {
+  getAll,
+  recordAttempt,
+  setMistakeStatus,
+  scheduleSrReview,
+  getDueSrItems,
+  saveMnemonic,
+  saveSetting,
+} from './db.js';
+import { escapeHtml } from './search.js';
+import { ICONS } from './ui-icons.js';
+
+const MODE_LABELS = {
+  micro: 'Chapter Micro-Quiz',
+  drill: 'Topic / Subject Drill',
+  pyq: 'PYQ Set',
+  sprint: 'Daily Sprint',
+  mock: 'Timed Mock Test',
+  mistakes: 'Mistake Bank Review',
+  sr: 'SM-2 Revision Queue',
+};
+
+const OPT_LETTERS = ['A', 'B', 'C', 'D'];
+
+let allQuestionsCache = [];
+let qManifestCache = null;
+let timerHandle = null;
+
+function stopTimer() {
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+  }
+}
+
+export function cleanupPracticeTimer() {
+  stopTimer();
+}
+
+function shlokaRefToHash(ref, manifest) {
+  const [gCode, sCode, adhyayaStr] = ref.split('.');
+  const g = manifest?.granthas?.find((item) => item.code === gCode);
+  const st = g?.sthanas?.find((item) => item.code === sCode);
+  if (!g || !st || !adhyayaStr) return null;
+  return `#/read/${g.id}/${st.id}/${Number.parseInt(adhyayaStr, 10)}/${encodeURIComponent(ref)}`;
+}
+
+async function ensureQuestions() {
+  if (allQuestionsCache.length > 0 && qManifestCache) {
+    return { manifest: qManifestCache, questions: allQuestionsCache };
+  }
+  const loaded = await loadAllQuestions();
+  qManifestCache = loaded.manifest;
+  allQuestionsCache = loaded.questions;
+  return loaded;
+}
+
+export async function getChapterQuestionCount(grantha, sthana, adhyaya, shlokaIds = []) {
+  try {
+    const { questions } = await ensureQuestions();
+    const refSet = new Set(shlokaIds);
+    const hits = filterQuestions(questions, {
+      grantha,
+      sthana,
+      adhyaya,
+      allowedShlokaRefs: refSet.size > 0 ? refSet : undefined,
+    });
+    if (hits.length > 0) return hits.length;
+    return filterQuestions(questions, { grantha, sthana, adhyaya }).length;
+  } catch {
+    return 0;
+  }
+}
+
+export function openMnemonicSheet({ targetType, targetId, label, existing, openSheet, closeSheet, showToast, onSaved }) {
+  openSheet(
+    `Mnemonic · ${targetId}`,
+    `<p style="font-size:0.84rem;color:var(--ink-muted);margin-top:0;">${escapeHtml(label || 'Local study hook saved privately in IndexedDB.')}</p>
+     <label class="control-label" for="mnem-body">Memory Hook / Mnemonic</label>
+     <textarea id="mnem-body" class="note-textarea" style="min-height:92px;margin-bottom:0.75rem;" placeholder="e.g., DH-JI-NI-AN = Dhari, Jivita, Nityaga, Anubandha (CS.SU.1.42)">${escapeHtml(existing?.body || '')}</textarea>
+     <label class="control-label" for="mnem-comp">Comparative Samhita / Tika Note (optional)</label>
+     <textarea id="mnem-comp" class="note-textarea" style="min-height:80px;" placeholder="Contrast Charaka vs Sushruta vs Vagbhata…">${escapeHtml(existing?.comparative_note || '')}</textarea>
+     <div class="row-between" style="margin-top:0.9rem;">
+       ${existing ? '<button type="button" class="btn ghost sm" id="mnem-del">Delete</button>' : '<span></span>'}
+       <button type="button" class="btn primary" id="mnem-save">Save Mnemonic</button>
+     </div>`
+  );
+  document.getElementById('mnem-save')?.addEventListener('click', async () => {
+    await saveMnemonic({
+      targetType,
+      targetId,
+      body: document.getElementById('mnem-body').value,
+      comparativeNote: document.getElementById('mnem-comp').value,
+    });
+    closeSheet();
+    showToast('Mnemonic saved locally.');
+    onSaved?.();
+  });
+  document.getElementById('mnem-del')?.addEventListener('click', async () => {
+    await saveMnemonic({ targetType, targetId, body: '', comparativeNote: '' });
+    closeSheet();
+    showToast('Mnemonic deleted.');
+    onSaved?.();
+  });
+}
+
+/* ---- Practice Hub View ---- */
+export async function renderPracticeHub({
+  appEl,
+  manifest,
+  settings,
+  navigate,
+  openSheet,
+  closeSheet,
+  showToast,
+  renderStatusStrip,
+  wireStatusStrip,
+}) {
+  stopTimer();
+  let qData;
+  try {
+    qData = await ensureQuestions();
+  } catch (err) {
+    appEl.innerHTML = `<div class="empty-state"><h3>Q-Bank failed to load</h3><p>${escapeHtml(err.message)}</p></div>`;
+    return;
+  }
+
+  const { questions, manifest: qManifest } = qData;
+  const [attempts, mistakes, dueSr, mnemonics] = await Promise.all([
+    getAll('attempt_history'),
+    getAll('mistake_bank'),
+    getDueSrItems(),
+    getAll('mnemonics'),
+  ]);
+
+  const activeMistakes = mistakes.filter((m) => m.status === 'active');
+  const streak = computeDailyStreak(attempts);
+  const presetKey = settings.examTrack && EXAM_PRESETS[settings.examTrack] ? settings.examTrack : 'AIAPGET';
+  const preset = EXAM_PRESETS[presetKey];
+
+  const subjects = [...new Set(questions.map((q) => q.subject))].sort();
+  const years = [...new Set(questions.map((q) => q.year).filter(Boolean))].sort((a, b) => b - a);
+  const pscTags = [...new Set(questions.map((q) => q.state_psc_tag).filter(Boolean))].sort();
+  const availPoolCount = filterQuestions(questions, {
+    examTrack: presetKey,
+    excludeAiAssisted: settings.excludeAiAssisted,
+  }).length;
+
+  appEl.innerHTML = `
+    ${renderStatusStrip()}
+    <section class="library-hero">
+      <p class="eyebrow">AyurQuest Engine · Offline-First · Zero Trackers</p>
+      <h1 class="page-title">Practice &amp; Exam Prep</h1>
+      <p class="page-lead">Shloka-linked drills, PYQ filters, daily sprints, timed +4 / −1 mocks, Mistake Bank, and SM-2 spaced repetition — strictly stored in local IndexedDB.</p>
+      <div class="grantha-switcher" role="tablist" aria-label="Select Exam Track">
+        ${Object.values(EXAM_PRESETS)
+          .map(
+            (p) => `<button type="button" class="pill-tab ${p.id === presetKey ? 'active' : ''}" data-exam-preset="${p.id}">
+              <span>${escapeHtml(p.label)}</span>
+            </button>`
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <div class="practice-stats">
+      <div class="kv-item"><div class="kv-label">Daily Streak</div><div class="kv-val">${streak.streakDays}d</div></div>
+      <div class="kv-item"><div class="kv-label">SM-2 Due</div><div class="kv-val">${dueSr.length}</div></div>
+      <div class="kv-item"><div class="kv-label">Active Mistakes</div><div class="kv-val">${activeMistakes.length}</div></div>
+      <div class="kv-item"><div class="kv-label">Today Acc.</div><div class="kv-val">${streak.todayCount > 0 ? `${streak.todayAccuracy}%` : '—'}</div></div>
+    </div>
+
+    <div class="status-strip" style="margin-bottom:1.2rem;">
+      <span><strong>${escapeHtml(preset.label)}</strong> · ${escapeHtml(preset.description)} · ${availPoolCount} starter Qs available</span>
+      <label class="row" style="font-size:0.8rem;cursor:pointer;gap:0.35rem;">
+        <input type="checkbox" id="chk-exclude-ai" ${settings.excludeAiAssisted ? 'checked' : ''} style="accent-color:var(--accent);" />
+        <span>Exclude <code>ai_assisted</code></span>
+      </label>
+    </div>
+
+    <section class="mode-grid" aria-label="Practice modes">
+      <button type="button" class="mode-card" id="mode-micro">
+        <span class="mono-code">01 · READER LINKED</span>
+        <h3>Chapter Micro-Quiz</h3>
+        <p>Instant feedback tied directly to shlokas in Charaka, Sushruta, or Ashtanga Hridaya Sutrasthana.</p>
+        <span class="badge accent">Choose chapter →</span>
+      </button>
+
+      <button type="button" class="mode-card" id="mode-drill">
+        <span class="mono-code">02 · CUSTOM DRILL</span>
+        <h3>Topic / Sthana / Subject</h3>
+        <p>Targeted drills filtered by Samhita, subject, State PSC tag, and verification status.</p>
+        <span class="badge accent">Configure &amp; start →</span>
+      </button>
+
+      <button type="button" class="mode-card" id="mode-pyq">
+        <span class="mono-code">03 · PAST YEARS</span>
+        <h3>PYQ Sets</h3>
+        <p>Filter previous-year style items by exam track and year (${years.length ? `${years[years.length - 1]}–${years[0]}` : 'starter'}).</p>
+        <span class="badge accent">${questions.filter((q) => q.question_type === 'pyq' || q.year).length} tagged Qs →</span>
+      </button>
+
+      <button type="button" class="mode-card" id="mode-sprint">
+        <span class="mono-code">04 · HABIT</span>
+        <h3>Daily Sprint</h3>
+        <p>20 / 30 / 50-question streak builder (caps gracefully to available starter pool).</p>
+        <span class="badge accent">Streak: ${streak.streakDays}d · ${streak.todayCount} today →</span>
+      </button>
+
+      <button type="button" class="mode-card" id="mode-mock">
+        <span class="mono-code">05 · EXAM SIMULATOR</span>
+        <h3>Timed Mock Test</h3>
+        <p>AIAPGET default: 120 Qs / 120 min, +4 / −1 marking, review palette &amp; skip-vs-guess breakdown.</p>
+        <span class="badge accent">+4 / −1 · Timed →</span>
+      </button>
+
+      <button type="button" class="mode-card" id="mode-revision">
+        <span class="mono-code">RETENTION</span>
+        <h3>Mistake Bank &amp; SM-2</h3>
+        <p>Re-attempt negative-marking traps and review spaced-repetition items due today.</p>
+        <span class="badge ${dueSr.length + activeMistakes.length > 0 ? 'accent' : ''}">${activeMistakes.length} mistakes · ${dueSr.length} due →</span>
+      </button>
+    </section>
+
+    <section class="section-card">
+      <div class="row-between" style="flex-wrap:wrap;gap:0.75rem;">
+        <div>
+          <h3>Q-Bank Offline Pack &amp; Mnemonics</h3>
+          <p class="muted" style="margin:0;">Q-Bank v${escapeHtml(qManifest.qbank_version)} · ${qManifest.shards.length} shards · ${questions.length} starter items (draft / ai_assisted) · ${mnemonics.length} saved mnemonics</p>
+        </div>
+        <button type="button" class="btn sm primary" id="btn-cache-qbank">${ICONS.download} Cache Q-Bank Offline</button>
+      </div>
+    </section>
+  `;
+
+  wireStatusStrip();
+
+  appEl.querySelectorAll('[data-exam-preset]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      settings.examTrack = btn.dataset.examPreset;
+      await saveSetting('examTrack', settings.examTrack);
+      renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
+    });
+  });
+
+  document.getElementById('chk-exclude-ai')?.addEventListener('change', async (e) => {
+    settings.excludeAiAssisted = e.target.checked;
+    await saveSetting('excludeAiAssisted', settings.excludeAiAssisted);
+    renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
+  });
+
+  document.getElementById('btn-cache-qbank')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    const res = await cacheQBankOffline();
+    btn.textContent = `Cached ${res.cached}/${res.total}`;
+    showToast(`Cached ${res.cached} Q-Bank shard(s) offline.`);
+  });
+
+  const launchArgs = { appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip };
+
+  // 1. Chapter Micro-Quiz picker
+  document.getElementById('mode-micro')?.addEventListener('click', () => {
+    const opts = [];
+    for (const g of manifest.granthas) {
+      for (const st of g.sthanas) {
+        for (const ch of st.chapters) {
+          const count = filterQuestions(questions, { grantha: g.id, sthana: st.id, adhyaya: ch.adhyaya }).length;
+          if (count > 0) {
+            opts.push({ g, st, ch, count });
+          }
+        }
+      }
+    }
+    openSheet(
+      'Chapter Micro-Quiz',
+      opts
+        .map(
+          (o) => `<button type="button" class="chapter-row" style="width:100%;margin-bottom:0.5rem;" data-micro-pick="${o.g.id}|${o.st.id}|${o.ch.adhyaya}">
+            <span class="chapter-num">${o.g.code}</span>
+            <div class="chapter-info">
+              <div class="chapter-title-en">${escapeHtml(o.ch.title_en)}</div>
+              <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-muted);">${escapeHtml(o.st.title_en)} · Ch. ${o.ch.adhyaya}</div>
+            </div>
+            <span class="badge accent">${o.count} Qs</span>
+          </button>`
+        )
+        .join('')
+    );
+    document.querySelectorAll('[data-micro-pick]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const [gId, sId, ad] = b.dataset.microPick.split('|');
+        closeSheet();
+        const pool = filterQuestions(questions, {
+          grantha: gId,
+          sthana: sId,
+          adhyaya: Number(ad),
+          excludeAiAssisted: settings.excludeAiAssisted,
+        });
+        startQuizSession({
+          ...launchArgs,
+          mode: 'micro',
+          preset,
+          questions: pool,
+          title: `${gId.toUpperCase()} · Ch. ${ad}`,
+          timedMinutes: null,
+        });
+      });
+    });
+  });
+
+  // 2. Topic / Sthana / Subject Drill configurator
+  document.getElementById('mode-drill')?.addEventListener('click', () => {
+    openSheet(
+      'Configure Topic / Subject Drill',
+      `<div class="filter-grid">
+         <div class="filter-field">
+           <label for="f-grantha">Samhita</label>
+           <select id="f-grantha" class="filter-select">
+             <option value="ALL">All Samhitas</option>
+             <option value="charaka">Charaka Samhita</option>
+             <option value="sushruta">Sushruta Samhita</option>
+             <option value="ashtanga-hridaya">Ashtanga Hridaya</option>
+           </select>
+         </div>
+         <div class="filter-field">
+           <label for="f-subject">Subject</label>
+           <select id="f-subject" class="filter-select">
+             <option value="ALL">All Subjects</option>
+             ${subjects.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('')}
+           </select>
+         </div>
+         <div class="filter-field">
+           <label for="f-type">Question Type</label>
+           <select id="f-type" class="filter-select">
+             <option value="ALL">All Types</option>
+             <option value="direct_ref">Direct Ref</option>
+             <option value="assertion_reason">Assertion-Reason</option>
+             <option value="match_pairs">Match Pairs</option>
+             <option value="clinical_case">Clinical Case</option>
+             <option value="pyq">PYQ</option>
+           </select>
+         </div>
+         <div class="filter-field">
+           <label for="f-psc">State PSC Tag</label>
+           <select id="f-psc" class="filter-select">
+             <option value="ALL">Any</option>
+             ${pscTags.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('')}
+           </select>
+         </div>
+       </div>
+       <label class="row" style="font-size:0.86rem;margin:0.5rem 0 1rem;cursor:pointer;">
+         <input type="checkbox" id="f-no-ai" ${settings.excludeAiAssisted ? 'checked' : ''} style="accent-color:var(--accent);" />
+         <span>Exclude <code>ai_assisted</code> items</span>
+       </label>
+       <button type="button" class="btn primary" id="btn-start-drill" style="width:100%;">Start Drill</button>`
+    );
+    document.getElementById('btn-start-drill')?.addEventListener('click', () => {
+      const pool = filterQuestions(questions, {
+        grantha: document.getElementById('f-grantha').value,
+        subject: document.getElementById('f-subject').value,
+        questionType: document.getElementById('f-type').value,
+        statePscTag: document.getElementById('f-psc').value,
+        excludeAiAssisted: document.getElementById('f-no-ai').checked,
+      });
+      if (pool.length === 0) {
+        showToast('No questions match those filters.');
+        return;
+      }
+      closeSheet();
+      startQuizSession({
+        ...launchArgs,
+        mode: 'drill',
+        preset,
+        questions: shuffleList(pool),
+        title: `${preset.label} Drill`,
+        timedMinutes: null,
+      });
+    });
+  });
+
+  // 3. PYQ Sets
+  document.getElementById('mode-pyq')?.addEventListener('click', () => {
+    openSheet(
+      'PYQ Sets (Starter Tagged Drafts)',
+      `<div class="filter-grid">
+         <div class="filter-field">
+           <label for="pyq-track">Exam Track</label>
+           <select id="pyq-track" class="filter-select">
+             <option value="ALL">All Exams</option>
+             <option value="AIAPGET" ${presetKey === 'AIAPGET' ? 'selected' : ''}>AIAPGET</option>
+             <option value="UPSC" ${presetKey === 'UPSC' ? 'selected' : ''}>UPSC MO</option>
+             <option value="STATE_PSC" ${presetKey === 'STATE_PSC' ? 'selected' : ''}>State PSC</option>
+           </select>
+         </div>
+         <div class="filter-field">
+           <label for="pyq-year">Year</label>
+           <select id="pyq-year" class="filter-select">
+             <option value="ALL">All Years</option>
+             ${years.map((y) => `<option value="${y}">${y}</option>`).join('')}
+           </select>
+         </div>
+       </div>
+       <p style="font-size:0.8rem;color:var(--ink-muted);margin:0 0 1rem;">Starter PYQ year tags are marked <code>draft</code> pending official paper verification.</p>
+       <button type="button" class="btn primary" id="btn-start-pyq" style="width:100%;">Start PYQ Set</button>`
+    );
+    document.getElementById('btn-start-pyq')?.addEventListener('click', () => {
+      const pool = filterQuestions(questions, {
+        examTrack: document.getElementById('pyq-track').value,
+        year: document.getElementById('pyq-year').value,
+        onlyPyq: true,
+        excludeAiAssisted: settings.excludeAiAssisted,
+      });
+      if (pool.length === 0) {
+        showToast('No PYQ items match that track/year.');
+        return;
+      }
+      closeSheet();
+      startQuizSession({
+        ...launchArgs,
+        mode: 'pyq',
+        preset,
+        questions: pool,
+        title: 'PYQ Set',
+        timedMinutes: null,
+      });
+    });
+  });
+
+  // 4. Daily Sprint (20–50 Qs)
+  document.getElementById('mode-sprint')?.addEventListener('click', () => {
+    openSheet(
+      'Daily Sprint',
+      `<p style="font-size:0.86rem;color:var(--ink-secondary);margin-top:0;">Build daily accuracy and streak. Starter pool has ${questions.length} items — sprints cap cleanly to available questions.</p>
+       <div class="row">
+         ${[20, 30, 50]
+           .map((n) => `<button type="button" class="btn primary" data-sprint-n="${n}">${n} Questions</button>`)
+           .join('')}
+       </div>`
+    );
+    document.querySelectorAll('[data-sprint-n]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const targetN = Number(b.dataset.sprintN);
+        const filtered = filterQuestions(questions, {
+          excludeAiAssisted: settings.excludeAiAssisted,
+        });
+        const pool = shuffleList(filtered).slice(0, targetN);
+        if (pool.length === 0) {
+          showToast('No questions available in pool.');
+          return;
+        }
+        closeSheet();
+        startQuizSession({
+          ...launchArgs,
+          mode: 'sprint',
+          preset,
+          questions: pool,
+          title: `Daily Sprint (${pool.length}/${targetN})`,
+          timedMinutes: null,
+        });
+      });
+    });
+  });
+
+  // 5. Timed Mock Test
+  document.getElementById('mode-mock')?.addEventListener('click', () => {
+    openSheet(
+      `Timed Mock Test · ${preset.label}`,
+      `<p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:0;line-height:1.55;">Standard <strong>${preset.label}</strong> scoring: <strong>+${preset.correctMarks}</strong> correct, <strong>${preset.wrongMarks}</strong> wrong, <strong>0</strong> skipped. Includes review-marked palette and post-test skip-vs-guess breakdown.</p>
+       <div class="filter-grid">
+         <div class="filter-field">
+           <label for="mock-count">Target Questions</label>
+           <select id="mock-count" class="filter-select">
+             <option value="${preset.defaultCount}" selected>${preset.defaultCount} Qs (Preset default)</option>
+             <option value="20">20 Qs (Quick Mock)</option>
+             <option value="10">10 Qs (Starter Sample)</option>
+           </select>
+         </div>
+         <div class="filter-field">
+           <label for="mock-mins">Duration (Minutes)</label>
+           <select id="mock-mins" class="filter-select">
+             <option value="${preset.durationMin}" selected>${preset.durationMin} min (Preset default)</option>
+             <option value="20">20 min</option>
+             <option value="10">10 min</option>
+           </select>
+         </div>
+       </div>
+       <button type="button" class="btn primary" id="btn-start-mock" style="width:100%;margin-top:0.5rem;">Start Timed Mock</button>`
+    );
+    document.getElementById('btn-start-mock')?.addEventListener('click', () => {
+      const targetN = Number(document.getElementById('mock-count').value);
+      const mins = Number(document.getElementById('mock-mins').value);
+      const basePool = filterQuestions(questions, {
+        examTrack: presetKey,
+        excludeAiAssisted: settings.excludeAiAssisted,
+      });
+      const pool = shuffleList(basePool.length > 0 ? basePool : questions).slice(0, targetN);
+      if (pool.length === 0) {
+        showToast('No questions available for this mock.');
+        return;
+      }
+      closeSheet();
+      startQuizSession({
+        ...launchArgs,
+        mode: 'mock',
+        preset,
+        questions: pool,
+        title: `${preset.label} Mock (${pool.length} Qs)`,
+        timedMinutes: mins,
+      });
+    });
+  });
+
+  // Mistake Bank & SM-2 Due Revision Queue
+  document.getElementById('mode-revision')?.addEventListener('click', () => {
+    renderMistakeAndSrView(launchArgs, questions, mistakes, dueSr);
+  });
+}
+
+export async function launchChapterMicroQuiz(launchArgs, grantha, sthana, adhyaya, shlokaIds = []) {
+  const { questions } = await ensureQuestions();
+  const preset = EXAM_PRESETS[launchArgs.settings.examTrack] || EXAM_PRESETS.AIAPGET;
+  const refSet = new Set(shlokaIds);
+  let pool = filterQuestions(questions, {
+    grantha,
+    sthana,
+    adhyaya,
+    allowedShlokaRefs: refSet.size > 0 ? refSet : undefined,
+    excludeAiAssisted: launchArgs.settings.excludeAiAssisted,
+  });
+  if (pool.length === 0) {
+    pool = filterQuestions(questions, { grantha, sthana, adhyaya });
+  }
+  if (pool.length === 0) {
+    launchArgs.showToast('No Q-Bank questions linked to this chapter yet.');
+    return;
+  }
+  startQuizSession({
+    ...launchArgs,
+    mode: 'micro',
+    preset,
+    questions: pool,
+    title: `Micro-Quiz · Ch. ${adhyaya}`,
+    timedMinutes: null,
+  });
+}
+
+function renderMistakeAndSrView(launchArgs, allQuestions, mistakes, dueSr) {
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  const { appEl, navigate, showToast } = launchArgs;
+  const qMap = new Map(allQuestions.map((q) => [q.id, q]));
+  const active = mistakes.filter((m) => m.status === 'active');
+  const mastered = mistakes.filter((m) => m.status === 'mastered');
+  const preset = EXAM_PRESETS[launchArgs.settings.examTrack] || EXAM_PRESETS.AIAPGET;
+
+  appEl.innerHTML = `
+    <nav class="breadcrumb">
+      <button type="button" id="back-practice">Practice Hub</button>
+      <span>/</span>
+      <span>Mistake Bank &amp; SM-2</span>
+    </nav>
+    <section class="library-hero">
+      <p class="eyebrow">Spaced Repetition &amp; Error Log</p>
+      <h1 class="page-title">Revision Queue</h1>
+      <div class="row" style="margin-top:0.85rem;">
+        <button type="button" class="btn primary sm" id="btn-run-sr" ${dueSr.length === 0 ? 'disabled' : ''}>Review Due SM-2 (${dueSr.length})</button>
+        <button type="button" class="btn sm" id="btn-run-mistakes" ${active.length === 0 ? 'disabled' : ''}>Retry Active Mistakes (${active.length})</button>
+      </div>
+    </section>
+
+    <h2 style="font-family:var(--font-serif);font-size:1.15rem;margin:0 0 0.75rem;">Active Mistakes (${active.length})</h2>
+    ${
+      active.length === 0
+        ? `<div class="empty-state" style="padding:1.6rem;margin-bottom:1.25rem;"><p>No active mistakes yet. Wrong answers during practice land here automatically.</p></div>`
+        : active
+            .map((m) => {
+              const q = qMap.get(m.question_id);
+              return `<div class="mistake-row">
+                <div class="row-between">
+                  <span class="shloka-ref">${escapeHtml(m.question_id)}</span>
+                  <span class="badge accent">Wrong ×${m.wrong_count || 1}</span>
+                </div>
+                <p style="margin:0.4rem 0 0.65rem;font-size:0.9rem;line-height:1.5;">${escapeHtml(q?.prompt || 'Question not in loaded shards')}</p>
+                <div class="row">
+                  <button type="button" class="btn sm" data-mark-mastered="${escapeHtml(m.question_id)}">Mark Mastered</button>
+                  ${(m.shloka_refs || [])
+                    .map((ref) => {
+                      const h = shlokaRefToHash(ref, launchArgs.manifest);
+                      return h ? `<button type="button" class="btn ghost sm" data-jump-ref="${escapeHtml(h)}">Open ${escapeHtml(ref)}</button>` : '';
+                    })
+                    .join('')}
+                </div>
+              </div>`;
+            })
+            .join('')
+    }
+
+    <h2 style="font-family:var(--font-serif);font-size:1.15rem;margin:1.2rem 0 0.75rem;">Mastered (${mastered.length})</h2>
+    ${
+      mastered.length === 0
+        ? `<p style="font-size:0.86rem;color:var(--ink-muted);">Corrected mistakes move here automatically.</p>`
+        : mastered
+            .map(
+              (m) => `<div class="mistake-row" style="opacity:0.8;">
+                <div class="row-between">
+                  <span class="shloka-ref">${escapeHtml(m.question_id)}</span>
+                  <button type="button" class="btn ghost sm" data-mark-active="${escapeHtml(m.question_id)}">Move back to active</button>
+                </div>
+              </div>`
+            )
+            .join('')
+    }
+  `;
+
+  document.getElementById('back-practice')?.addEventListener('click', () => renderPracticeHub(launchArgs));
+  document.getElementById('btn-run-sr')?.addEventListener('click', () => {
+    const ids = new Set(dueSr.map((d) => d.question_id));
+    const pool = allQuestions.filter((q) => ids.has(q.id));
+    if (pool.length === 0) return;
+    startQuizSession({ ...launchArgs, mode: 'sr', preset, questions: pool, title: 'SM-2 Revision', timedMinutes: null });
+  });
+  document.getElementById('btn-run-mistakes')?.addEventListener('click', () => {
+    const ids = new Set(active.map((m) => m.question_id));
+    const pool = allQuestions.filter((q) => ids.has(q.id));
+    if (pool.length === 0) return;
+    startQuizSession({ ...launchArgs, mode: 'mistakes', preset, questions: pool, title: 'Mistake Retry', timedMinutes: null });
+  });
+  appEl.querySelectorAll('[data-mark-mastered]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      await setMistakeStatus(b.dataset.markMastered, 'mastered');
+      showToast('Moved to Mastered.');
+      const next = await getAll('mistake_bank');
+      renderMistakeAndSrView(launchArgs, allQuestions, next, await getDueSrItems());
+    });
+  });
+  appEl.querySelectorAll('[data-mark-active]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      await setMistakeStatus(b.dataset.markActive, 'active');
+      showToast('Moved back to Active Mistakes.');
+      const next = await getAll('mistake_bank');
+      renderMistakeAndSrView(launchArgs, allQuestions, next, await getDueSrItems());
+    });
+  });
+  appEl.querySelectorAll('[data-jump-ref]').forEach((b) => {
+    b.addEventListener('click', () => navigate(b.dataset.jumpRef));
+  });
+}
+
+/* ---- Active Quiz / Mock Test Session ---- */
+async function startQuizSession(ctx) {
+  stopTimer();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  const { appEl, questions, mode, preset, title, timedMinutes, navigate, openSheet, closeSheet, showToast } = ctx;
+  const isMock = mode === 'mock';
+  const session = {
+    idx: 0,
+    responses: questions.map((q) => ({
+      question: q,
+      selectedIndex: null,
+      markedForReview: false,
+      submitted: false,
+      timeMs: 0,
+    })),
+    qStartMs: Date.now(),
+    remainingMs: timedMinutes ? timedMinutes * 60 * 1000 : null,
+    showPalette: isMock,
+    finished: false,
+  };
+
+  const mnemonicsList = await getAll('mnemonics');
+  const mnemonicsMap = new Map(mnemonicsList.map((m) => [m.id, m]));
+
+  const commitQuestionTime = () => {
+    const now = Date.now();
+    session.responses[session.idx].timeMs += now - session.qStartMs;
+    session.qStartMs = now;
+  };
+
+  const finishSession = async () => {
+    stopTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    commitQuestionTime();
+    session.finished = true;
+
+    // Record mock answers into IndexedDB when the mock finishes
+    if (isMock) {
+      for (const r of session.responses) {
+        const { delta } = scoreAnswer(r.selectedIndex, r.question.correct_index, preset);
+        await recordAttempt({
+          question: r.question,
+          selectedIndex: r.selectedIndex,
+          marksDelta: delta,
+          examMode: mode,
+          examTrack: preset.id,
+          timeMs: r.timeMs,
+          markedForReview: r.markedForReview,
+        });
+      }
+    }
+
+    const summary = computeSessionSummary(session.responses, preset);
+    appEl.innerHTML = `
+      <div class="quiz-shell">
+        <section class="library-hero">
+          <p class="eyebrow">${escapeHtml(MODE_LABELS[mode] || mode)} · Completed</p>
+          <h1 class="page-title">Score: ${summary.rawScore} / ${summary.maxScore}</h1>
+          <p class="page-lead">${escapeHtml(preset.label)} (+${preset.correctMarks} / ${preset.wrongMarks} marking) · Accuracy: <strong>${summary.accuracyPct}%</strong> · Avg time: ${summary.avgTimeSec}s/Q</p>
+        </section>
+
+        <div class="practice-stats">
+          <div class="kv-item"><div class="kv-label">Correct</div><div class="kv-val">${summary.correct}</div></div>
+          <div class="kv-item"><div class="kv-label">Wrong (−${summary.negativeLoss})</div><div class="kv-val">${summary.wrong}</div></div>
+          <div class="kv-item"><div class="kv-label">Skipped</div><div class="kv-val">${summary.skipped}</div></div>
+          <div class="kv-item"><div class="kv-label">Net Mark Impact</div><div class="kv-val">${summary.netGainVsSkip >= 0 ? `+${summary.netGainVsSkip}` : summary.netGainVsSkip}</div></div>
+        </div>
+
+        <section class="section-card">
+          <h3>Skip vs. Guess Breakdown (Review-Marked)</h3>
+          <p class="muted" style="margin:0;">Marked for review: <strong>${summary.markedCount}</strong> · Right guesses: <strong>${summary.markedCorrect}</strong> · Wrong guesses: <strong>${summary.markedWrong}</strong>. Wrong answers were added to your local Mistake Bank.</p>
+        </section>
+
+        <div class="row" style="margin-bottom:1.5rem;">
+          <button type="button" class="btn primary" id="sum-hub">Back to Practice</button>
+          ${summary.wrong > 0 ? `<button type="button" class="btn" id="sum-retry">Retry Wrong (${summary.wrong})</button>` : ''}
+        </div>
+
+        <h2 style="font-family:var(--font-serif);font-size:1.2rem;margin-bottom:0.8rem;">Answer Review</h2>
+        ${session.responses
+          .map((r, i) => {
+            const { status, delta } = scoreAnswer(r.selectedIndex, r.question.correct_index, preset);
+            return `<div class="mistake-row">
+              <div class="row-between">
+                <span class="shloka-ref">Q${i + 1} · ${escapeHtml(r.question.id)}</span>
+                <span class="badge ${status === 'correct' ? 'accent' : ''}">${status.toUpperCase()} (${delta >= 0 ? `+${delta}` : delta})</span>
+              </div>
+              <p style="margin:0.45rem 0;font-size:0.9rem;">${escapeHtml(r.question.prompt)}</p>
+              <div style="font-size:0.83rem;color:var(--ink-secondary);margin-bottom:0.35rem;">
+                Correct: <strong>${OPT_LETTERS[r.question.correct_index]}. ${escapeHtml(r.question.options[r.question.correct_index])}</strong>
+                ${r.selectedIndex !== null && r.selectedIndex !== r.question.correct_index ? `<br/>Your answer: ${OPT_LETTERS[r.selectedIndex]}. ${escapeHtml(r.question.options[r.selectedIndex])}` : ''}
+              </div>
+              <div style="font-size:0.82rem;color:var(--ink-muted);">${escapeHtml(r.question.explanation)}</div>
+              <div class="ref-pill-list">
+                ${(r.question.shloka_refs || [])
+                  .map((ref) => {
+                    const h = shlokaRefToHash(ref, ctx.manifest);
+                    return h ? `<button type="button" class="btn ghost sm" data-jump-ref="${escapeHtml(h)}">Jump to ${escapeHtml(ref)}</button>` : '';
+                  })
+                  .join('')}
+              </div>
+            </div>`;
+          })
+          .join('')}
+      </div>
+    `;
+    document.getElementById('sum-hub')?.addEventListener('click', () => renderPracticeHub(ctx));
+    document.getElementById('sum-retry')?.addEventListener('click', () => {
+      const wrongQs = session.responses
+        .filter((r) => r.selectedIndex !== null && r.selectedIndex !== r.question.correct_index)
+        .map((r) => r.question);
+      startQuizSession({ ...ctx, mode: 'mistakes', questions: wrongQs, title: 'Retry Wrong', timedMinutes: null });
+    });
+    appEl.querySelectorAll('[data-jump-ref]').forEach((b) =>
+      b.addEventListener('click', () => navigate(b.dataset.jumpRef))
+    );
+  };
+
+  const renderCurrent = () => {
+    const r = session.responses[session.idx];
+    const q = r.question;
+    const reveal = !isMock && r.submitted;
+    const mnem = mnemonicsMap.get(`question::${q.id}`);
+
+    const paletteHtml = session.showPalette
+      ? `<div class="section-card" style="padding:0.9rem 1rem;">
+           <div class="row-between">
+             <span class="mono-code">QUESTION PALETTE</span>
+             <span style="font-size:0.74rem;color:var(--ink-muted);">Dark = answered · Coral = marked</span>
+           </div>
+           <div class="palette-grid">
+             ${session.responses
+               .map((resp, idx) => {
+                 const cls = [
+                   'palette-btn',
+                   idx === session.idx ? 'current' : '',
+                   resp.selectedIndex !== null ? 'answered' : '',
+                   resp.markedForReview ? 'marked' : '',
+                 ].join(' ');
+                 return `<button type="button" class="${cls}" data-pal="${idx}">${idx + 1}</button>`;
+               })
+               .join('')}
+           </div>
+         </div>`
+      : '';
+
+    appEl.innerHTML = `
+      <div class="quiz-shell">
+        <div class="quiz-topbar">
+          <div class="row">
+            <button type="button" class="btn ghost sm" id="quiz-exit">← Exit</button>
+            <span class="mono-code">${escapeHtml(title)}</span>
+          </div>
+          <div class="row">
+            <span class="badge">${session.idx + 1} / ${session.responses.length}</span>
+            ${session.remainingMs !== null ? `<span class="quiz-timer" id="quiz-timer">${formatDuration(session.remainingMs)}</span>` : ''}
+            ${isMock ? `<button type="button" class="btn sm" id="btn-toggle-pal">${session.showPalette ? 'Hide Grid' : 'Palette'}</button>` : ''}
+          </div>
+        </div>
+
+        ${paletteHtml}
+
+        <article class="quiz-card">
+          <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;">
+            <div class="row">
+              <span class="shloka-ref">${escapeHtml(q.id)}</span>
+              <span class="badge">${escapeHtml(q.question_type.replace('_', ' '))}</span>
+              ${q.year ? `<span class="badge">${q.year}</span>` : ''}
+              ${q.state_psc_tag ? `<span class="badge">${escapeHtml(q.state_psc_tag)}</span>` : ''}
+              <span class="badge ${q.verification_status === 'verified' ? 'accent' : 'draft'}">${escapeHtml(q.verification_status)}</span>
+            </div>
+            <button type="button" class="btn sm ${r.markedForReview ? 'primary' : ''}" id="btn-mark-review">
+              ${r.markedForReview ? 'Marked' : 'Mark Review'}
+            </button>
+          </div>
+
+          <div class="quiz-prompt">${escapeHtml(q.prompt)}</div>
+
+          <div class="quiz-options">
+            ${q.options
+              .map((opt, oi) => {
+                let cls = 'quiz-option';
+                if (reveal) {
+                  if (oi === q.correct_index) cls += ' correct';
+                  else if (oi === r.selectedIndex) cls += ' wrong';
+                } else if (oi === r.selectedIndex) {
+                  cls += ' selected';
+                }
+                return `<button type="button" class="${cls}" data-opt="${oi}" ${reveal ? 'disabled' : ''}>
+                  <span class="opt-key">${OPT_LETTERS[oi]}</span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>`;
+              })
+              .join('')}
+          </div>
+
+          ${
+            reveal
+              ? `<div class="quiz-explanation">
+                   <div><strong>${r.selectedIndex === q.correct_index ? `Correct (+${preset.correctMarks})` : `Incorrect (${preset.wrongMarks})`}</strong> — ${escapeHtml(q.explanation)}</div>
+                   ${q.tika_note ? `<div class="quiz-tika"><strong>Ṭīkā / Verification:</strong> ${escapeHtml(q.tika_note)}</div>` : ''}
+                   <div class="ref-pill-list">
+                     ${(q.shloka_refs || [])
+                       .map((ref) => {
+                         const h = shlokaRefToHash(ref, ctx.manifest);
+                         return h ? `<button type="button" class="btn sm" data-jump-ref="${escapeHtml(h)}">Open ${escapeHtml(ref)}</button>` : `<span class="badge">${escapeHtml(ref)}</span>`;
+                       })
+                       .join('')}
+                     <button type="button" class="btn ghost sm" id="btn-q-mnem">${mnem ? 'Edit Mnemonic' : '+ Mnemonic'}</button>
+                   </div>
+                   <div class="sr-rating-row">
+                     <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-muted);">SM-2 next review:</span>
+                     <button type="button" class="btn sm" data-sr-q="1">Again (1d)</button>
+                     <button type="button" class="btn sm" data-sr-q="3">Hard</button>
+                     <button type="button" class="btn sm" data-sr-q="4">Good</button>
+                     <button type="button" class="btn sm" data-sr-q="5">Easy</button>
+                   </div>
+                 </div>`
+              : ''
+          }
+        </article>
+
+        <div class="row-between">
+          <button type="button" class="btn sm" id="q-prev" ${session.idx <= 0 ? 'disabled' : ''}>${ICONS.chevronLeft} Prev</button>
+          <div class="row">
+            ${
+              session.idx < session.responses.length - 1
+                ? `<button type="button" class="btn primary sm" id="q-next">Next ${ICONS.chevronRight}</button>`
+                : ''
+            }
+            <button type="button" class="btn ${session.idx === session.responses.length - 1 ? 'primary' : ''} sm" id="q-submit">${isMock ? 'Submit Test' : 'Finish Summary'}</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('quiz-exit')?.addEventListener('click', () => {
+      stopTimer();
+      renderPracticeHub(ctx);
+    });
+    document.getElementById('btn-toggle-pal')?.addEventListener('click', () => {
+      session.showPalette = !session.showPalette;
+      renderCurrent();
+    });
+    appEl.querySelectorAll('[data-pal]').forEach((b) =>
+      b.addEventListener('click', () => {
+        commitQuestionTime();
+        session.idx = Number(b.dataset.pal);
+        renderCurrent();
+      })
+    );
+    document.getElementById('btn-mark-review')?.addEventListener('click', () => {
+      r.markedForReview = !r.markedForReview;
+      renderCurrent();
+    });
+    document.getElementById('q-prev')?.addEventListener('click', () => {
+      commitQuestionTime();
+      session.idx -= 1;
+      renderCurrent();
+    });
+    document.getElementById('q-next')?.addEventListener('click', () => {
+      commitQuestionTime();
+      session.idx += 1;
+      renderCurrent();
+    });
+    document.getElementById('q-submit')?.addEventListener('click', finishSession);
+
+    appEl.querySelectorAll('[data-opt]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        commitQuestionTime();
+        const chosen = Number(btn.dataset.opt);
+        r.selectedIndex = chosen;
+        if (!isMock) {
+          r.submitted = true;
+          const { delta } = scoreAnswer(chosen, q.correct_index, preset);
+          await recordAttempt({
+            question: q,
+            selectedIndex: chosen,
+            marksDelta: delta,
+            examMode: mode,
+            examTrack: preset.id,
+            timeMs: r.timeMs,
+            markedForReview: r.markedForReview,
+          });
+        }
+        renderCurrent();
+      });
+    });
+
+    appEl.querySelectorAll('[data-sr-q]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const quality = Number(btn.dataset.srQ);
+        const saved = await scheduleSrReview(q.id, quality);
+        showToast(`Scheduled in ${saved.interval_days} day(s) (SM-2).`);
+      });
+    });
+
+    document.getElementById('btn-q-mnem')?.addEventListener('click', () => {
+      openMnemonicSheet({
+        targetType: 'question',
+        targetId: q.id,
+        label: q.prompt.slice(0, 90),
+        existing: mnemonicsMap.get(`question::${q.id}`),
+        openSheet,
+        closeSheet,
+        showToast,
+        onSaved: async () => {
+          const all = await getAll('mnemonics');
+          mnemonicsMap.clear();
+          all.forEach((m) => mnemonicsMap.set(m.id, m));
+          renderCurrent();
+        },
+      });
+    });
+
+    appEl.querySelectorAll('[data-jump-ref]').forEach((b) =>
+      b.addEventListener('click', () => {
+        stopTimer();
+        navigate(b.dataset.jumpRef);
+      })
+    );
+  };
+
+  if (session.remainingMs !== null) {
+    timerHandle = setInterval(() => {
+      session.remainingMs -= 1000;
+      const el = document.getElementById('quiz-timer');
+      if (el) el.textContent = formatDuration(session.remainingMs);
+      if (session.remainingMs <= 0) {
+        finishSession();
+      }
+    }, 1000);
+  }
+
+  renderCurrent();
+}

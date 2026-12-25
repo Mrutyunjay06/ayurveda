@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "grantha": "ashtanga-sangraha",
+  "grantha_code": "AS",
+  "sthana": "sutrasthana",
+  "sthana_code": "SU",
+  "adhyaya": 1,
+  "title_en": "Ayuskamiyadhyaya (Phase 2 Stub)",
+  "title_sanskrit": "आयुष्कामीयः अध्यायः (द्वितीय चरण)",
+  "summary_note": "Optional Phase 2 Grantha placeholder confirming schema extensibility beyond Brihat Trayi. Replace with curated Ashtanga Sangraha text when Phase 2 begins.",
+  "source_edition": "Phase 2 structural placeholder (e.g., Shivaprasad Sharma ed., Chaukhambha Sanskrit Series) — not yet ingested",
+  "verification_status": "draft",
+  "total_expected_verses": 40,
+  "is_sample_subset": true,
+  "updated_at": "2026-12-25T00:00:00Z",
+  "shlokas": [
+    {
+      "id": "AS.SU.1.1",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "1",
+      "sort_order": 1,
+      "meter": "Placeholder",
+      "sanskrit_devanagari": "अष्टाङ्गसङ्ग्रहः — द्वितीय चरणाय संरक्षितम् (सूत्रस्थानम्, अध्यायः १) ।",
+      "transliteration": "aṣṭāṅgasaṅgrahaḥ — dvitīya caraṇāya saṃrakṣitam (sūtrasthānam, adhyāyaḥ 1) |",
+      "pada_breaks": [
+        "अष्टाङ्गसङ्ग्रहः —",
+        "द्वितीय चरणाय संरक्षितम् ।"
+      ],
+      "source_edition": "Phase 2 structural stub — replace via scripts/import-chapter.mjs",
+      "verification_status": "draft",
+      "notes": "Non-Brihat Trayi optional tab validating schema parity for future expansion."
+    }
+  ]
+}

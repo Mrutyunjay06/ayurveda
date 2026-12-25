@@ -1,0 +1,479 @@
+/**
+ * IndexedDB Local-Only Persistence Layer (v2)
+ * v1 stores (preserved across upgrades):
+ *   bookmarks, notes, recents, progress, translations_cache, settings
+ * v2 Exam Prep stores:
+ *   attempt_history, mistake_bank, sr_queue, mnemonics
+ * Zero accounts, zero servers, zero trackers — full JSON export/import backup.
+ */
+import { computeNextSm2 } from './exam-engine.js';
+
+const DB_NAME = 'ayurveda_study_db';
+const DB_VERSION = 2;
+
+export const V1_STORES = [
+  'bookmarks',
+  'notes',
+  'recents',
+  'progress',
+  'translations_cache',
+  'settings',
+];
+
+export const V2_EXAM_STORES = [
+  'attempt_history',
+  'mistake_bank',
+  'sr_queue',
+  'mnemonics',
+];
+
+export const STORES = [...V1_STORES, ...V2_EXAM_STORES];
+
+let dbPromise = null;
+
+function openDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      // v1 stores (never drop or clear existing data!)
+      if (!db.objectStoreNames.contains('bookmarks')) {
+        db.createObjectStore('bookmarks', { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains('notes')) {
+        db.createObjectStore('notes', { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains('recents')) {
+        db.createObjectStore('recents', { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains('progress')) {
+        db.createObjectStore('progress', { keyPath: 'chapterKey' });
+      }
+      if (!db.objectStoreNames.contains('translations_cache')) {
+        db.createObjectStore('translations_cache', { keyPath: 'cacheKey' });
+      }
+      if (!db.objectStoreNames.contains('settings')) {
+        db.createObjectStore('settings', { keyPath: 'key' });
+      }
+      // v2 exam prep stores
+      if (!db.objectStoreNames.contains('attempt_history')) {
+        db.createObjectStore('attempt_history', { keyPath: 'attempt_id' });
+      }
+      if (!db.objectStoreNames.contains('mistake_bank')) {
+        db.createObjectStore('mistake_bank', { keyPath: 'question_id' });
+      }
+      if (!db.objectStoreNames.contains('sr_queue')) {
+        db.createObjectStore('sr_queue', { keyPath: 'question_id' });
+      }
+      if (!db.objectStoreNames.contains('mnemonics')) {
+        db.createObjectStore('mnemonics', { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  return dbPromise;
+}
+
+function txDone(tx) {
+  return new Promise((resolve, reject) => {
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+}
+
+function reqPromise(req) {
+  return new Promise((resolve, reject) => {
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+export async function getAll(storeName) {
+  const db = await openDB();
+  const tx = db.transaction(storeName, 'readonly');
+  return reqPromise(tx.objectStore(storeName).getAll());
+}
+
+export async function getOne(storeName, key) {
+  const db = await openDB();
+  const tx = db.transaction(storeName, 'readonly');
+  return reqPromise(tx.objectStore(storeName).get(key));
+}
+
+export async function putOne(storeName, value) {
+  const db = await openDB();
+  const tx = db.transaction(storeName, 'readwrite');
+  tx.objectStore(storeName).put(value);
+  await txDone(tx);
+  return value;
+}
+
+export async function deleteOne(storeName, key) {
+  const db = await openDB();
+  const tx = db.transaction(storeName, 'readwrite');
+  tx.objectStore(storeName).delete(key);
+  await txDone(tx);
+}
+
+export async function clearStore(storeName) {
+  const db = await openDB();
+  const tx = db.transaction(storeName, 'readwrite');
+  tx.objectStore(storeName).clear();
+  await txDone(tx);
+}
+
+/* ---- Bookmarks ---- */
+export async function toggleBookmark(shloka, chapterMeta) {
+  const existing = await getOne('bookmarks', shloka.id);
+  if (existing) {
+    await deleteOne('bookmarks', shloka.id);
+    return false;
+  }
+  await putOne('bookmarks', {
+    id: shloka.id,
+    grantha: shloka.grantha,
+    sthana: shloka.sthana,
+    adhyaya: shloka.adhyaya,
+    verse_number: String(shloka.verse_number),
+    title_en: chapterMeta?.title_en || '',
+    excerpt: shloka.sanskrit_devanagari.split('\n')[0].slice(0, 140),
+    created_at: new Date().toISOString(),
+  });
+  return true;
+}
+
+/* ---- Notes ---- */
+export async function saveNote(shloka, chapterMeta, body) {
+  const trimmed = body.trim();
+  if (!trimmed) {
+    await deleteOne('notes', shloka.id);
+    return null;
+  }
+  return putOne('notes', {
+    id: shloka.id,
+    grantha: shloka.grantha,
+    sthana: shloka.sthana,
+    adhyaya: shloka.adhyaya,
+    verse_number: String(shloka.verse_number),
+    title_en: chapterMeta?.title_en || '',
+    excerpt: shloka.sanskrit_devanagari.split('\n')[0].slice(0, 100),
+    body: trimmed,
+    updated_at: new Date().toISOString(),
+  });
+}
+
+/* ---- Recent Shlokas (capped at 40) ---- */
+export async function recordRecent(shloka, chapterMeta) {
+  await putOne('recents', {
+    id: shloka.id,
+    grantha: shloka.grantha,
+    sthana: shloka.sthana,
+    adhyaya: shloka.adhyaya,
+    verse_number: String(shloka.verse_number),
+    title_en: chapterMeta?.title_en || '',
+    excerpt: shloka.sanskrit_devanagari.split('\n')[0].slice(0, 120),
+    viewed_at: new Date().toISOString(),
+  });
+  const all = await getAll('recents');
+  if (all.length > 40) {
+    all.sort((a, b) => b.viewed_at.localeCompare(a.viewed_at));
+    for (const stale of all.slice(40)) {
+      await deleteOne('recents', stale.id);
+    }
+  }
+}
+
+/* ---- Chapter Reading Progress ---- */
+export function makeChapterKey(grantha, sthana, adhyaya) {
+  return `${grantha}/${sthana}/${adhyaya}`;
+}
+
+export async function markChapterProgress(grantha, sthana, adhyaya, { readIds = [], totalVerses = 0, completed = false }) {
+  const chapterKey = makeChapterKey(grantha, sthana, adhyaya);
+  const prev = (await getOne('progress', chapterKey)) || {
+    chapterKey,
+    grantha,
+    sthana,
+    adhyaya,
+    read_ids: [],
+    completed: false,
+  };
+  const merged = new Set([...(prev.read_ids || []), ...readIds]);
+  const updated = {
+    ...prev,
+    read_ids: [...merged],
+    total_verses: totalVerses || prev.total_verses || 0,
+    completed: completed || prev.completed || (totalVerses > 0 && merged.size >= totalVerses),
+    updated_at: new Date().toISOString(),
+  };
+  return putOne('progress', updated);
+}
+
+/* ---- Phase 2 Bring-Your-Own Translation Cache ---- */
+export async function saveCachedTranslation(shlokaId, langCode, { text, source }) {
+  const cacheKey = `${shlokaId}::${langCode}`;
+  return putOne('translations_cache', {
+    cacheKey,
+    shloka_id: shlokaId,
+    lang: langCode,
+    text: text.trim(),
+    source: source.trim() || 'Local BYO cache',
+    updated_at: new Date().toISOString(),
+    verification_status: 'draft',
+  });
+}
+
+/* ---- Exam Prep: Attempt History, Mistake Bank, SM-2 Queue & Mnemonics ---- */
+export async function recordAttempt({
+  question,
+  selectedIndex,
+  marksDelta,
+  examMode,
+  examTrack,
+  timeMs = 0,
+  markedForReview = false,
+  quality = null,
+  nowMs = Date.now(),
+}) {
+  const isSkipped = selectedIndex === null || selectedIndex === undefined;
+  const isCorrect = !isSkipped && selectedIndex === question.correct_index;
+  const attempt_id = `A.${nowMs}.${Math.random().toString(36).slice(2, 8)}`;
+
+  const attempt = await putOne('attempt_history', {
+    attempt_id,
+    question_id: question.id,
+    exam_mode: examMode,
+    exam_track: examTrack,
+    grantha: question.grantha,
+    sthana: question.sthana,
+    adhyaya: question.adhyaya,
+    selected_index: isSkipped ? null : selectedIndex,
+    correct_index: question.correct_index,
+    is_correct: isCorrect,
+    is_skipped: isSkipped,
+    marks_delta: marksDelta,
+    marked_for_review: Boolean(markedForReview),
+    time_ms: Math.max(0, Math.round(timeMs)),
+    attempted_at: new Date(nowMs).toISOString(),
+  });
+
+  // Auto-populate Mistake Bank on wrong answers (negative-marking traps)
+  const existingMistake = await getOne('mistake_bank', question.id);
+  if (!isSkipped && !isCorrect) {
+    await putOne('mistake_bank', {
+      question_id: question.id,
+      grantha: question.grantha,
+      sthana: question.sthana,
+      adhyaya: question.adhyaya,
+      subject: question.subject,
+      shloka_refs: question.shloka_refs || [],
+      status: 'active',
+      retry_count: (existingMistake?.retry_count || 0) + 1,
+      wrong_count: (existingMistake?.wrong_count || 0) + 1,
+      last_selected_index: selectedIndex,
+      last_attempted_at: new Date(nowMs).toISOString(),
+    });
+  } else if (isCorrect && existingMistake) {
+    await putOne('mistake_bank', {
+      ...existingMistake,
+      retry_count: (existingMistake.retry_count || 0) + 1,
+      status: existingMistake.status === 'active' ? 'mastered' : existingMistake.status,
+      last_attempted_at: new Date(nowMs).toISOString(),
+    });
+  }
+
+  // Update SM-2 spaced repetition queue for answered items
+  if (!isSkipped) {
+    const derivedQuality = quality !== null ? quality : isCorrect ? 4 : 1;
+    await scheduleSrReview(question.id, derivedQuality, nowMs);
+  }
+
+  return attempt;
+}
+
+export async function setMistakeStatus(questionId, status) {
+  const existing = await getOne('mistake_bank', questionId);
+  if (!existing) return null;
+  return putOne('mistake_bank', {
+    ...existing,
+    status: status === 'mastered' ? 'mastered' : 'active',
+    last_attempted_at: new Date().toISOString(),
+  });
+}
+
+export async function scheduleSrReview(questionId, quality, nowMs = Date.now()) {
+  const prev = await getOne('sr_queue', questionId);
+  const next = computeNextSm2(prev, quality, nowMs);
+  return putOne('sr_queue', {
+    question_id: questionId,
+    ...next,
+  });
+}
+
+export async function getDueSrItems(nowMs = Date.now()) {
+  const all = await getAll('sr_queue');
+  const nowIso = new Date(nowMs).toISOString();
+  return all
+    .filter((item) => item.due_at <= nowIso)
+    .sort((a, b) => a.due_at.localeCompare(b.due_at));
+}
+
+export async function saveMnemonic({ targetType, targetId, body, comparativeNote = '' }) {
+  const trimmed = body.trim();
+  const id = `${targetType}::${targetId}`;
+  if (!trimmed && !comparativeNote.trim()) {
+    await deleteOne('mnemonics', id);
+    return null;
+  }
+  return putOne('mnemonics', {
+    id,
+    target_type: targetType, // "shloka" | "question"
+    target_id: targetId,
+    body: trimmed,
+    comparative_note: comparativeNote.trim(),
+    updated_at: new Date().toISOString(),
+  });
+}
+
+/* ---- Settings ---- */
+export const DEFAULT_SETTINGS = {
+  theme: 'system',          // system | light | dark
+  devaFont: 'serif',        // serif | sans
+  shlokaSize: 1.48,         // rem
+  lineHeight: 1.9,
+  showTransliteration: false,
+  showPadaBreaks: false,
+  showPhase2Grantha: false,
+  readerMode: 'scroll',     // scroll | single
+  examTrack: 'AIAPGET',     // AIAPGET | UPSC | STATE_PSC
+  excludeAiAssisted: false,
+};
+
+export async function loadSettings() {
+  const rows = await getAll('settings');
+  const map = { ...DEFAULT_SETTINGS };
+  for (const row of rows) {
+    if (row && row.key in DEFAULT_SETTINGS) {
+      map[row.key] = row.value;
+    }
+  }
+  return map;
+}
+
+export async function saveSetting(key, value) {
+  return putOne('settings', { key, value, updated_at: new Date().toISOString() });
+}
+
+/* ---- JSON Backup Export & Import (v2 with v1 backward compatibility) ---- */
+export async function exportBackup() {
+  const data = {};
+  for (const name of STORES) {
+    data[name] = await getAll(name);
+  }
+  return {
+    app: 'ayurveda-pwa',
+    backup_version: 2,
+    exported_at: new Date().toISOString(),
+    data,
+  };
+}
+
+export function validateBackupPayload(payload) {
+  const errors = [];
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return { ok: false, errors: ['Backup file must be a JSON object.'] };
+  }
+  if (payload.app !== 'ayurveda-pwa') {
+    errors.push('Invalid backup "app" marker (expected "ayurveda-pwa").');
+  }
+  if (payload.backup_version !== 1 && payload.backup_version !== 2) {
+    errors.push(`Unsupported backup_version "${payload.backup_version}" (expected 1 or 2).`);
+  }
+  if (!payload.data || typeof payload.data !== 'object') {
+    errors.push('Missing "data" object.');
+  } else {
+    for (const store of V1_STORES) {
+      if (!Array.isArray(payload.data[store])) {
+        errors.push(`data.${store} must be an array.`);
+      }
+    }
+    for (const store of V2_EXAM_STORES) {
+      if (store in payload.data && !Array.isArray(payload.data[store])) {
+        errors.push(`data.${store} must be an array when present.`);
+      }
+    }
+  }
+  return { ok: errors.length === 0, errors };
+}
+
+export async function importBackup(payload, { mode = 'merge' } = {}) {
+  const check = validateBackupPayload(payload);
+  if (!check.ok) {
+    throw new Error(check.errors.join(' '));
+  }
+  const db = await openDB();
+  const tx = db.transaction(STORES, 'readwrite');
+  let count = 0;
+
+  for (const storeName of STORES) {
+    const store = tx.objectStore(storeName);
+    if (mode === 'replace') store.clear();
+    const items = Array.isArray(payload.data[storeName]) ? payload.data[storeName] : [];
+    for (const item of items) {
+      store.put(item);
+      count += 1;
+    }
+  }
+
+  await txDone(tx);
+  return { importedRecords: count, mode };
+}
+
+export async function wipeAllLocalData() {
+  const db = await openDB();
+  const tx = db.transaction(STORES, 'readwrite');
+  for (const name of STORES) {
+    tx.objectStore(name).clear();
+  }
+  await txDone(tx);
+}
+
+export async function getStorageStats() {
+  const [
+    bookmarks,
+    notes,
+    recents,
+    progress,
+    translations,
+    attempts,
+    mistakes,
+    srQueue,
+    mnemonics,
+  ] = await Promise.all([
+    getAll('bookmarks'),
+    getAll('notes'),
+    getAll('recents'),
+    getAll('progress'),
+    getAll('translations_cache'),
+    getAll('attempt_history'),
+    getAll('mistake_bank'),
+    getAll('sr_queue'),
+    getAll('mnemonics'),
+  ]);
+  return {
+    bookmarks: bookmarks.length,
+    notes: notes.length,
+    recents: recents.length,
+    progress: progress.length,
+    translations: translations.length,
+    attempts: attempts.length,
+    mistakesActive: mistakes.filter((m) => m.status === 'active').length,
+    mistakesTotal: mistakes.length,
+    srDue: srQueue.filter((s) => s.due_at <= new Date().toISOString()).length,
+    srTotal: srQueue.length,
+    mnemonics: mnemonics.length,
+  };
+}

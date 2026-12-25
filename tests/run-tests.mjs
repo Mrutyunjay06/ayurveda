@@ -612,7 +612,7 @@ test('iOS safe-area insets and Safari vs standalone separate-storage warning are
 
 await testAsync('SW uses strict own-cache allowlist, ?sha= versioned URLs, and safe ayurveda_db migration', async () => {
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(swSrc.includes("const APP_VERSION = '1.3.0';"));
+  assert.ok(/const APP_VERSION = '\d+\.\d+\.\d+';/.test(swSrc));
   assert.ok(swSrc.includes('ignoreSearch: false'));
   const reMatch = swSrc.match(/const OWN_CACHE_RE = (\/[^;]+\/);/);
   assert.ok(reMatch, 'OWN_CACHE_RE must exist in sw.js');

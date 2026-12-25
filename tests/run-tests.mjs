@@ -1009,4 +1009,112 @@ await testAsync('Backup v3: UUID review_log, idempotent merge, tombstones, SM-2 
   assert.equal((await dbMod.getStorageStats()).reviewLog, 1, 'Active review_log count must exclude tombstone');
 });
 
+await testAsync('all 11 IndexedDB store counters survive reload/round-trip and AH.SU.1.1 stays labeled Phase 2 demo', async () => {
+  installMemoryIndexedDB();
+  const dbMod = await import('../assets/js/db.js');
+  await dbMod.wipeAllLocalData();
+
+  const verse = {
+    id: 'CS.SU.1.1',
+    grantha: 'charaka',
+    sthana: 'sutrasthana',
+    adhyaya: 1,
+    verse_number: '1',
+    sanskrit_devanagari: 'अथातो दीर्घञ्जीवितीयमध्यायं व्याख्यास्यामः ॥',
+  };
+  await dbMod.toggleBookmark(verse, { title_en: 'Dirghanjivitiyadhyaya' });
+  await dbMod.saveNote(verse, { title_en: 'Dirghanjivitiyadhyaya' }, 'Study note');
+  await dbMod.recordRecent(verse, { title_en: 'Dirghanjivitiyadhyaya' });
+  await dbMod.markChapterProgress('charaka', 'sutrasthana', 1, { readIds: ['CS.SU.1.1'], totalVerses: 6 });
+  await dbMod.saveCachedTranslation('CS.SU.1.1', 'en', { text: 'Demo', source: 'BYO' });
+  await dbMod.saveSetting('theme', 'dark');
+  await dbMod.saveMnemonic({ targetType: 'shloka', targetId: 'CS.SU.1.1', body: 'MNEM-1', comparativeNote: '' });
+  await dbMod.recordAttempt({
+    question: {
+      id: 'Q.AUDIT.1',
+      grantha: 'charaka',
+      sthana: 'sutrasthana',
+      adhyaya: 1,
+      subject: 'test',
+      shloka_refs: ['CS.SU.1.1'],
+      correct_index: 0,
+    },
+    selectedIndex: 1,
+    marksDelta: -1,
+    examMode: 'drill',
+    examTrack: 'AIAPGET',
+    nowMs: Date.UTC(2026, 11, 20, 12, 0, 0),
+  });
+
+  const before = await dbMod.getStorageStats();
+  assert.deepEqual(
+    {
+      bookmarks: before.bookmarks,
+      notes: before.notes,
+      recents: before.recents,
+      progress: before.progress,
+      translations: before.translations,
+      settings: before.settings,
+      attempts: before.attempts,
+      mistakesActive: before.mistakesActive,
+      mistakesTotal: before.mistakesTotal,
+      srTotal: before.srTotal,
+      mnemonics: before.mnemonics,
+      reviewLog: before.reviewLog,
+    },
+    {
+      bookmarks: 1,
+      notes: 1,
+      recents: 1,
+      progress: 1,
+      translations: 1,
+      settings: 1,
+      attempts: 1,
+      mistakesActive: 1,
+      mistakesTotal: 1,
+      srTotal: 1,
+      mnemonics: 1,
+      reviewLog: 1,
+    }
+  );
+
+  // Soft-deleting mnemonic must drop active counter to 0 while keeping backup round-trip intact
+  const backup = await dbMod.exportBackup();
+  assert.equal(Object.keys(backup.data).length, 11);
+  await dbMod.wipeAllLocalData();
+  await dbMod.importBackup(backup, { mode: 'replace' });
+  const after = await dbMod.getStorageStats();
+  assert.deepEqual(after, before);
+
+  await dbMod.saveMnemonic({ targetType: 'shloka', targetId: 'CS.SU.1.1', body: '', comparativeNote: '' });
+  assert.equal((await dbMod.getStorageStats()).mnemonics, 0);
+
+  // Verify Settings view exposes all 11 store counters
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  for (const label of [
+    'Bookmarks',
+    'Study Notes',
+    'Recent Shlokas',
+    'Tracked Chapters',
+    'Local Translations',
+    'Settings',
+    'Attempts',
+    'Active Mistakes',
+    'SM-2 Due',
+    'Mnemonics',
+    'Review Log',
+  ]) {
+    assert.ok(appJs.includes(`>${label}<`), `Missing Settings counter label: ${label}`);
+  }
+
+  // Verify AH.SU.1.1.translations.en stays clearly tagged as Phase 2 schema demo & draft
+  const ah1 = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'data/samhita/ashtanga-hridaya/sutrasthana/chapter-01.json'), 'utf8')
+  );
+  const en = ah1.shlokas.find((s) => s.id === 'AH.SU.1.1')?.translations?.en;
+  assert.equal(en?.verification_status, 'draft');
+  assert.ok(/Phase 2 schema demo/i.test(en?.text || ''));
+  assert.ok(/placeholder|draft/i.test(en?.source || ''));
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

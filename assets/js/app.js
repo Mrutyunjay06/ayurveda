@@ -1128,12 +1128,14 @@ async function renderSettings() {
       <div class="kv-list">
         <div class="kv-item"><div class="kv-label">Bookmarks</div><div class="kv-val">${stats.bookmarks}</div></div>
         <div class="kv-item"><div class="kv-label">Study Notes</div><div class="kv-val">${stats.notes}</div></div>
+        <div class="kv-item"><div class="kv-label">Recent Shlokas</div><div class="kv-val">${stats.recents}</div></div>
         <div class="kv-item"><div class="kv-label">Tracked Chapters</div><div class="kv-val">${stats.progress}</div></div>
         <div class="kv-item"><div class="kv-label">Cached Chapters</div><div class="kv-val">${state.cachedChapters.size}</div></div>
         <div class="kv-item"><div class="kv-label">Local Translations</div><div class="kv-val">${stats.translations}</div></div>
+        <div class="kv-item"><div class="kv-label">Settings</div><div class="kv-val">${stats.settings}</div></div>
         <div class="kv-item"><div class="kv-label">Attempts</div><div class="kv-val">${stats.attempts}</div></div>
-        <div class="kv-item"><div class="kv-label">Active Mistakes</div><div class="kv-val">${stats.mistakesActive}</div></div>
-        <div class="kv-item"><div class="kv-label">SM-2 Due</div><div class="kv-val">${stats.srDue}</div></div>
+        <div class="kv-item" title="${stats.mistakesTotal} total mistake records"><div class="kv-label">Active Mistakes</div><div class="kv-val">${stats.mistakesActive}</div></div>
+        <div class="kv-item" title="${stats.srTotal} total SM-2 cards"><div class="kv-label">SM-2 Due</div><div class="kv-val">${stats.srDue}</div></div>
         <div class="kv-item"><div class="kv-label">Mnemonics</div><div class="kv-val">${stats.mnemonics}</div></div>
         <div class="kv-item"><div class="kv-label">Review Log</div><div class="kv-val">${stats.reviewLog}</div></div>
       </div>

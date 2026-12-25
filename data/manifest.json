@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T18:50:55.004Z",
+  "generated_at": "2026-12-25T18:56:11.437Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -2103,8 +2103,409 @@
           "title_sanskrit": "चिकित्सास्थानम्",
           "description": "Therapeutics, wound healing, fractures, surgical procedures, and Panchakarma.",
           "chapter_count": 40,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 40,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Dvivraniyacikitsitam",
+              "title_sanskrit": "द्विव्रणीयचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-01.json",
+              "verse_count": 140,
+              "verification_status": "draft",
+              "sha256": "89a222348bfa3ddccea9500a5981f0009a0a0eb38db105ab22f7f6e05cd64b04",
+              "bytes": 181197
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Sadyocranacikitsitam",
+              "title_sanskrit": "सद्योच्रणचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-02.json",
+              "verse_count": 97,
+              "verification_status": "draft",
+              "sha256": "938f551505585f524e3a67911f9e2c87f7e4fb221c03bb4a8f3a47e410b27394",
+              "bytes": 110754
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Bhagnacikitsitam",
+              "title_sanskrit": "भग्नचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-03.json",
+              "verse_count": 70,
+              "verification_status": "draft",
+              "sha256": "1e198cb2893a35f7e4fb9061cec986c68ff7e061c493a341f16c444561eb0d4e",
+              "bytes": 79329
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Vatavyadhicikitsitam",
+              "title_sanskrit": "वातव्याधिचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-04.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "0599cc846d94d503093b8ba07db84712555742584d84c244f9391143571cdd59",
+              "bytes": 49051
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Mahavatavyadhicikitsitam",
+              "title_sanskrit": "महावातव्याधिचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-05.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "dc1387baf3acbd794319d9f407b82032c019be1c978cf75b978dede90564c479",
+              "bytes": 95371
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Cikitsasthanearsascikitsitam",
+              "title_sanskrit": "चिकित्सास्थानेअर्शश्चिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-06.json",
+              "verse_count": 22,
+              "verification_status": "draft",
+              "sha256": "0f7d97607f1398becb01a89184237e6646f6129be050cc8b998efebb25713a3d",
+              "bytes": 63532
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Cikitsasthaneasmaricikitsitam",
+              "title_sanskrit": "चिकित्सास्थानेअश्मरीचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-07.json",
+              "verse_count": 38,
+              "verification_status": "draft",
+              "sha256": "2985d2423190abf381c20ae7bc4e9fbfda2f82ed459d25b72365ca785580fb0a",
+              "bytes": 59220
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Adhyaya 8",
+              "title_sanskrit": "अध्यायः 8",
+              "path": "samhita/sushruta/chikitsasthana/chapter-08.json",
+              "verse_count": 54,
+              "verification_status": "draft",
+              "sha256": "9faf9a957e2c76a0ced6e5dad6605cf7a81d9f8a82d895b1c0c332568b4102e5",
+              "bytes": 63842
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Kusthacikitsitam",
+              "title_sanskrit": "कुष्ठचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-09.json",
+              "verse_count": 72,
+              "verification_status": "draft",
+              "sha256": "c2ae7281bdc4475e0fcf0a387ee730ccef6aa6a6632c5493e536c495bf10427a",
+              "bytes": 107449
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Mahakusthacikitsitam",
+              "title_sanskrit": "महाकुष्ठचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-10.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "55ec578a4be68cb2ce8a0bace930365f451087caf7b8531c8d79e0419968716c",
+              "bytes": 45056
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Adhyaya 11",
+              "title_sanskrit": "अध्यायः 11",
+              "path": "samhita/sushruta/chikitsasthana/chapter-11.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "2eee1856811b3e49c3bb7f7d44ffcea456f48ef208a4c6cc269332554ad0b0a8",
+              "bytes": 32310
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Pramehapidakacikitsitam",
+              "title_sanskrit": "प्रमेहपिडकाचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-12.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "e70a3a57eae072f10f459b048e0df6b1551732bca0bbc98133b428648364c562",
+              "bytes": 32662
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Madhumehacikitsitam",
+              "title_sanskrit": "मधुमेहचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-13.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "93ecf0fbfd92ed3ad9fc2712f84bce3e0eb5180c7a0785f08325aab7e87ab71d",
+              "bytes": 39833
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Udaracikitsitam",
+              "title_sanskrit": "उदरचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-14.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "516eaab3df5eab13e4795c19924b620b66dbe18f8f0ca6eb0341036bf33e9e85",
+              "bytes": 55401
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Mudhagarbhacikitsitam",
+              "title_sanskrit": "मूढगर्भचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-15.json",
+              "verse_count": 47,
+              "verification_status": "draft",
+              "sha256": "867f392d069de0325bad6bf55a21913e11075d780e4d5cc8b18cba416b1d23dd",
+              "bytes": 60445
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Vidradhicikitsitam",
+              "title_sanskrit": "विद्रधिचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-16.json",
+              "verse_count": 43,
+              "verification_status": "draft",
+              "sha256": "e8d8982b9d4455c927ebd416c9efcd106719c867b415edd2eedf45760a7ab192",
+              "bytes": 48913
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Visarpanadistanarogacikitsitam",
+              "title_sanskrit": "विसर्पनाडीस्तनरोगचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-17.json",
+              "verse_count": 47,
+              "verification_status": "draft",
+              "sha256": "9207d639c59e20b2bf6a633a35e807c414fa74783ca62e6bb4aa154d581bcdb6",
+              "bytes": 62357
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Adhyaya 18",
+              "title_sanskrit": "अध्यायः 18",
+              "path": "samhita/sushruta/chikitsasthana/chapter-18.json",
+              "verse_count": 55,
+              "verification_status": "draft",
+              "sha256": "fdc4f6115efc93a95cf583208f3c45f79766f11c73a27c26e774b4faa7611e42",
+              "bytes": 73204
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Adhyaya 19",
+              "title_sanskrit": "अध्यायः 19",
+              "path": "samhita/sushruta/chikitsasthana/chapter-19.json",
+              "verse_count": 69,
+              "verification_status": "draft",
+              "sha256": "205180ef05d860b3f9ec2981236b2df5910cac6609d07d73e605cd12be27b259",
+              "bytes": 78790
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Ksudrarogacikitsitam",
+              "title_sanskrit": "क्षुद्ररोगचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-20.json",
+              "verse_count": 63,
+              "verification_status": "draft",
+              "sha256": "162a494f115f09b7dc226f668fa45cbf4b3c8fc5ec972137725375d16d854db2",
+              "bytes": 72262
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Adhyaya 21",
+              "title_sanskrit": "अध्यायः 21",
+              "path": "samhita/sushruta/chikitsasthana/chapter-21.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "9e0b47bc09b3d7cde97bbfe61fd1c76e09e19789e5b065e06f2e4af28e487543",
+              "bytes": 20690
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Mukharogacikitsitam",
+              "title_sanskrit": "मुखरोगचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-22.json",
+              "verse_count": 81,
+              "verification_status": "draft",
+              "sha256": "cf934ab9506690735daff0557b462ab0d78bfe15e63a1e439f365c4697d750de",
+              "bytes": 92893
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Sothacikitsitam",
+              "title_sanskrit": "सोथचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-23.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "d47877e73abb7607b7d98806b6275daab2f165495342cfcc59ff705eb3ac8f66",
+              "bytes": 28557
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Cikitsasthaneanagatabadhacikitsitam",
+              "title_sanskrit": "चिकित्सास्थानेअनागताबाधचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-24.json",
+              "verse_count": 133,
+              "verification_status": "draft",
+              "sha256": "f3dabd54f576795f4a75ed30bab389608c80951c324bd647e9b2691f4eec1f73",
+              "bytes": 161858
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Misrakacikitsitam",
+              "title_sanskrit": "मिश्रकचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-25.json",
+              "verse_count": 43,
+              "verification_status": "draft",
+              "sha256": "89c8f8fccea2cba765fef21c50604c9e98432688f96fcf4db29db59bbe6a7f35",
+              "bytes": 53028
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Ksinabaliyavajikaranacikitsitam",
+              "title_sanskrit": "क्षीणबलीयवाजीकरणचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-26.json",
+              "verse_count": 39,
+              "verification_status": "draft",
+              "sha256": "fdab9e8cdd19654a94c5a91913f42a222d6034f35fc91a0b9993e01a1d6a7844",
+              "bytes": 45366
+            },
+            {
+              "adhyaya": 27,
+              "title_en": "Sarvopaghatasamaniyam Rasayanacikitsitam",
+              "title_sanskrit": "सर्वोपघातशमनीयं रसायनचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-27.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "ea693c8e534ec3e4c3b65eb67f6951b3fe4661dea329c466b70dea4e2fc3e6ea",
+              "bytes": 30059
+            },
+            {
+              "adhyaya": 28,
+              "title_en": "Adhyaya 28",
+              "title_sanskrit": "अध्यायः 28",
+              "path": "samhita/sushruta/chikitsasthana/chapter-28.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "ae54bda21647bb40dc2d8e1a471b1e3ec4ea1f7d91dba448fa3822de614726d0",
+              "bytes": 47135
+            },
+            {
+              "adhyaya": 29,
+              "title_en": "Adhyaya 29",
+              "title_sanskrit": "अध्यायः 29",
+              "path": "samhita/sushruta/chikitsasthana/chapter-29.json",
+              "verse_count": 32,
+              "verification_status": "draft",
+              "sha256": "0e21309a4d5d76e4fdb0a5d87ef230eef4af0590375267d22464716327701072",
+              "bytes": 57834
+            },
+            {
+              "adhyaya": 30,
+              "title_en": "Nivrttasamtapiyam Rasayanam",
+              "title_sanskrit": "निवृत्तसंतापीयं रसायनं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-30.json",
+              "verse_count": 40,
+              "verification_status": "draft",
+              "sha256": "e1d5e497f361ae2f63fe1916b3a9c2ed8e735f60feb363b765ac167eab60184c",
+              "bytes": 52043
+            },
+            {
+              "adhyaya": 31,
+              "title_en": "Adhyaya 31",
+              "title_sanskrit": "अध्यायः 31",
+              "path": "samhita/sushruta/chikitsasthana/chapter-31.json",
+              "verse_count": 57,
+              "verification_status": "draft",
+              "sha256": "45e2fa4e268c27aec987dc675feea114875aa93d42353785c1647fb5367917ea",
+              "bytes": 82794
+            },
+            {
+              "adhyaya": 32,
+              "title_en": "Svedavacaraniyam Cikitsitam",
+              "title_sanskrit": "स्वेदावचारणीयं चिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-32.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "02fe8076db7b7f3e434606be28b3fdacbc73a10792df357c1d176bb7b2833ca3",
+              "bytes": 42093
+            },
+            {
+              "adhyaya": 33,
+              "title_en": "Vamanavirecanasadhyopadravacikitsitam",
+              "title_sanskrit": "वमनविरेचनसाध्योपद्रवचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-33.json",
+              "verse_count": 47,
+              "verification_status": "draft",
+              "sha256": "e5875cd4a89ae4052dd2c828902e62ed8d15993a9193769e231e5a5c5c94b192",
+              "bytes": 67993
+            },
+            {
+              "adhyaya": 34,
+              "title_en": "Vamanavirecanavyapaccikitsitam",
+              "title_sanskrit": "वमनविरेचनव्यापच्चिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-34.json",
+              "verse_count": 22,
+              "verification_status": "draft",
+              "sha256": "ac9a9a44ba1e45c8bc1ad8458dcfc98fe57fb369a61d54b1934133cc5a5de812",
+              "bytes": 63234
+            },
+            {
+              "adhyaya": 35,
+              "title_en": "Netrabastipramanapravibhagacikitstitam",
+              "title_sanskrit": "नेत्रबस्तिप्रमाणप्रविभागचिकित्स्तितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-35.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "811a57c15032c15964a99deba9daaba78e750b51f7339d0225c035cbe168204d",
+              "bytes": 55451
+            },
+            {
+              "adhyaya": 36,
+              "title_en": "Netrabastivyapaccikitsitam",
+              "title_sanskrit": "नेत्रबस्तिव्यापच्चिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-36.json",
+              "verse_count": 51,
+              "verification_status": "draft",
+              "sha256": "2ed63d39ff0f5e31d4c7ffd3aabcff3d3aebce044ca36b0922e2ab6428f7edb4",
+              "bytes": 59611
+            },
+            {
+              "adhyaya": 37,
+              "title_en": "Cikitsasthaneanuvasanottarabasticikitsitam",
+              "title_sanskrit": "चिकित्सास्थानेअनुवासनोत्तरबस्तिचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-37.json",
+              "verse_count": 127,
+              "verification_status": "draft",
+              "sha256": "320706f017054a7fb24cd1a8984f7f4cbcbe42c9617a8dc54063d3d9b23afbe8",
+              "bytes": 145032
+            },
+            {
+              "adhyaya": 38,
+              "title_en": "Adhyaya 38",
+              "title_sanskrit": "अध्यायः 38",
+              "path": "samhita/sushruta/chikitsasthana/chapter-38.json",
+              "verse_count": 118,
+              "verification_status": "draft",
+              "sha256": "3dd351d6549c074750b2afb040005c308a58e87c9345d7d90db1db4e14c16b30",
+              "bytes": 140625
+            },
+            {
+              "adhyaya": 39,
+              "title_en": "Adhyaya 39",
+              "title_sanskrit": "अध्यायः 39",
+              "path": "samhita/sushruta/chikitsasthana/chapter-39.json",
+              "verse_count": 39,
+              "verification_status": "draft",
+              "sha256": "b132f3b5d19492eb42e19c615277439b9e90f468ff124e8cf55a1cd67db9ac3f",
+              "bytes": 45200
+            },
+            {
+              "adhyaya": 40,
+              "title_en": "Dhumanasyakavalagrahacikitsitam",
+              "title_sanskrit": "धूमनस्यकवलग्रहचिकित्सितं",
+              "path": "samhita/sushruta/chikitsasthana/chapter-40.json",
+              "verse_count": 71,
+              "verification_status": "draft",
+              "sha256": "a4d6dbedafcb0b8db0e012ea9acbeeceeef9499cd08e564c8add0d2a8eed3216",
+              "bytes": 107938
+            }
+          ]
         },
         {
           "id": "kalpasthana",
@@ -2114,8 +2515,89 @@
           "title_sanskrit": "कल्पस्थानम्",
           "description": "Agadatantra — toxicology, antidotes, and management of poisons.",
           "chapter_count": 8,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 8,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Kalpasthaneannapanaraksakalpo",
+              "title_sanskrit": "कल्पस्थानेअन्नपानरक्षाकल्पो",
+              "path": "samhita/sushruta/kalpasthana/chapter-01.json",
+              "verse_count": 85,
+              "verification_status": "draft",
+              "sha256": "3de02736c99987cb6808311de4de6545b49bcc54b5a83c3dab2049f70a4ea21f",
+              "bytes": 95010
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Sthavaravisavijnaniyo",
+              "title_sanskrit": "स्थावरविषविज्ञानीयो",
+              "path": "samhita/sushruta/kalpasthana/chapter-02.json",
+              "verse_count": 55,
+              "verification_status": "draft",
+              "sha256": "93cb861b1c971c45c8d510d0bc215c39394d6b316922957387b1dae7500504a9",
+              "bytes": 67083
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Jangamavisavijnaniyo",
+              "title_sanskrit": "जङ्गमविषविज्ञानीयो",
+              "path": "samhita/sushruta/kalpasthana/chapter-03.json",
+              "verse_count": 44,
+              "verification_status": "draft",
+              "sha256": "984bc4cf1cd5d000dded5c9962f1264e046f8ad32b8881062119fb2d1c3ae24d",
+              "bytes": 58211
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Sarpadastavisavijnaniyam",
+              "title_sanskrit": "सर्पदष्टविषविज्ञानीयं",
+              "path": "samhita/sushruta/kalpasthana/chapter-04.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "1f2e54a49b1a2b687bc221193b59346216002be269f11002744042028242edfb",
+              "bytes": 79754
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Sarpadastavisacikitsitam",
+              "title_sanskrit": "सर्पदष्टविषचिकित्सितं",
+              "path": "samhita/sushruta/kalpasthana/chapter-05.json",
+              "verse_count": 86,
+              "verification_status": "draft",
+              "sha256": "1c7fda0f497ba1163f677a7d9b1dff80987c4106d99104cff4da20c6e596ef17",
+              "bytes": 104736
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Dundubhisvaniyakalpo",
+              "title_sanskrit": "दुन्दुभिस्वनीयकल्पो",
+              "path": "samhita/sushruta/kalpasthana/chapter-06.json",
+              "verse_count": 32,
+              "verification_status": "draft",
+              "sha256": "48db1a4778716f41f11c0c7ec311195480c51d457a56998c7bbab552f7465b38",
+              "bytes": 40809
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Musikakalpo",
+              "title_sanskrit": "मूषिककल्पो",
+              "path": "samhita/sushruta/kalpasthana/chapter-07.json",
+              "verse_count": 65,
+              "verification_status": "draft",
+              "sha256": "56959ca6c5c8a029e2108d9ca8216c1c84c8e651538c23aa78c26cc9987a1983",
+              "bytes": 75384
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Adhyaya 8",
+              "title_sanskrit": "अध्यायः 8",
+              "path": "samhita/sushruta/kalpasthana/chapter-08.json",
+              "verse_count": 143,
+              "verification_status": "draft",
+              "sha256": "fa60e3028b556cc23cf237a8b5ddc4551bec2e07e612749759a1f0f563713ae3",
+              "bytes": 171830
+            }
+          ]
         },
         {
           "id": "uttaratantra",

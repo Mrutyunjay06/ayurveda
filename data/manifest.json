@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T08:49:48.110Z",
+  "generated_at": "2026-12-25T15:50:59.535Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -31,27 +31,177 @@
           "title_sanskrit": "सूत्रस्थानम्",
           "description": "Core principles, philosophy, pharmacology, regimen, and therapeutics.",
           "chapter_count": 30,
-          "available_chapters": 2,
+          "available_chapters": 17,
           "chapters": [
             {
               "adhyaya": 1,
               "title_en": "Dirghanjivitiyadhyaya",
               "title_sanskrit": "दीर्घञ्जीवितीयः अध्यायः",
               "path": "samhita/charaka/sutrasthana/chapter-01.json",
-              "verse_count": 6,
+              "verse_count": 140,
               "verification_status": "draft",
-              "sha256": "0282b842cb61a5e022f456ac8c40da38f3f713ac2ce10257ce6f3c756155334a",
-              "bytes": 7533
+              "sha256": "b1ce95f44d8e9362d55eca5cf854baff7e48465710fa456bba5c9e4a485fa910",
+              "bytes": 156012
             },
             {
               "adhyaya": 2,
               "title_en": "Apamargatanduliyadhyaya",
               "title_sanskrit": "अपामार्गतण्डुलीयः अध्यायः",
               "path": "samhita/charaka/sutrasthana/chapter-02.json",
-              "verse_count": 3,
+              "verse_count": 36,
               "verification_status": "draft",
-              "sha256": "6158ac1d9fb016e52810d40d68171a331d36f6963850ea83602aca9f3caadf72",
-              "bytes": 3300
+              "sha256": "da9bf923251b5741adbf2371dbaaac44f35397b6be2b474f6b220b088f53a6a1",
+              "bytes": 40754
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Aragvadhiyadhyaya",
+              "title_sanskrit": "आरग्वधीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-03.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "2d16df98e5b8f261f92bea90230df02ffeadb9f50227216d8e444eabd7443cf4",
+              "bytes": 37165
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Shadvirechanashatashritiyadhyaya",
+              "title_sanskrit": "षड्विरेचनशताश्रितीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-04.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "104884544baf7a2f8cf24152d3adacaa82c169ca353ed4b71b96d9debd88c0f6",
+              "bytes": 82168
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Matrashitiyadhyaya",
+              "title_sanskrit": "मात्राशितीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-05.json",
+              "verse_count": 111,
+              "verification_status": "draft",
+              "sha256": "402660a6c383a2d955366b82705aa4795a7d8bc4311592f582bcfc15574c63a9",
+              "bytes": 122831
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Tasyashitiyadhyaya",
+              "title_sanskrit": "तस्याशितीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-06.json",
+              "verse_count": 51,
+              "verification_status": "draft",
+              "sha256": "84e6af8e3dd9a2f1612a1bd308f087c7161049d9ead885616c882651a17ad5af",
+              "bytes": 59976
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Na Vegandharaniyadhyaya",
+              "title_sanskrit": "न वेगान्धारणीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-07.json",
+              "verse_count": 66,
+              "verification_status": "draft",
+              "sha256": "6b37aa079c6c10cbff79576a8d779e3fdd6277098ae3aa0de27677ee5c65d1c2",
+              "bytes": 74336
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Indriyopakramaniyadhyaya",
+              "title_sanskrit": "इन्द्रियोपक्रमणीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-08.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "4da89b4b4975041d7b03ae61f282b50daa7a7add38ddad1956aea21aa815af4e",
+              "bytes": 76259
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Khuddakachatushpadadhyaya",
+              "title_sanskrit": "खुड्डाकचतुष्पादः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-09.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "58e82ed26299a0326b627d236b8431224ab858ebb0be19c977477f9ecbe372f8",
+              "bytes": 33011
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Mahachatushpadadhyaya",
+              "title_sanskrit": "महाचतुष्पादः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-10.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "c3cb454080e86a630c61097009e036a8092e9a467a35ccf16a279270b84403ac",
+              "bytes": 40549
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Tisraishaniyadhyaya",
+              "title_sanskrit": "तिस्रैषणीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-11.json",
+              "verse_count": 65,
+              "verification_status": "draft",
+              "sha256": "07a3796a84e09c93cba728545355c6c0694b1501391f76db9d17a93e4cd5b5ad",
+              "bytes": 110066
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Vatakalakaliyadhyaya",
+              "title_sanskrit": "वातकलाकलीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-12.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "8c5ff7d9bf88e528a59ee17eabe7d1ecb2cee3d855d65974d3f50b53c48e09ce",
+              "bytes": 44873
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Snehadhyaya",
+              "title_sanskrit": "स्नेहाध्यायः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-13.json",
+              "verse_count": 100,
+              "verification_status": "draft",
+              "sha256": "502dd4e7bd9fa7459e15473e0f516175cb31f3c41ef1278f2b3036634fe03447",
+              "bytes": 113179
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Svedadhyaya",
+              "title_sanskrit": "स्वेदाध्यायः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-14.json",
+              "verse_count": 71,
+              "verification_status": "draft",
+              "sha256": "1f598a2686363b40cdf93f841e6c515a2cf1eb90daf2f55aedd059693a54d624",
+              "bytes": 90201
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Upakalpaniyadhyaya",
+              "title_sanskrit": "उपकल्पनीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-15.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "fdc77e27d42b020ddd87af53fde7901a433fe3098d62c9484715fc18471c7f68",
+              "bytes": 63453
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Chikitsaprabhritiyadhyaya",
+              "title_sanskrit": "चिकित्साप्राभृतीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-16.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "22cb591702678e1a1bdd3140ceaa5157d0e64d54923b7f88e9f293d529407e07",
+              "bytes": 44475
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Kiyantahshirasiyadhyaya",
+              "title_sanskrit": "कियन्तःशिरसीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-17.json",
+              "verse_count": 121,
+              "verification_status": "draft",
+              "sha256": "e57fbb8b91c115a88898ea7751dc7613e7407d7b45b53a418d7209f8227178ef",
+              "bytes": 133015
             }
           ]
         },
@@ -453,10 +603,31 @@
       "status": "active",
       "note": "Active starter corpus (all sample verses remain marked draft pending print verification).",
       "works": [
-        { "id": "charaka", "title_en": "Charaka Samhita", "status": "active", "phase": 1 },
-        { "id": "sushruta", "title_en": "Sushruta Samhita", "status": "active", "phase": 1 },
-        { "id": "ashtanga-hridaya", "title_en": "Ashtanga Hridaya", "status": "active", "phase": 1 },
-        { "id": "ashtanga-sangraha", "title_en": "Ashtanga Sangraha", "status": "optional", "phase": 2, "note": "Optional Phase 2 tab" }
+        {
+          "id": "charaka",
+          "title_en": "Charaka Samhita",
+          "status": "active",
+          "phase": 1
+        },
+        {
+          "id": "sushruta",
+          "title_en": "Sushruta Samhita",
+          "status": "active",
+          "phase": 1
+        },
+        {
+          "id": "ashtanga-hridaya",
+          "title_en": "Ashtanga Hridaya",
+          "status": "active",
+          "phase": 1
+        },
+        {
+          "id": "ashtanga-sangraha",
+          "title_en": "Ashtanga Sangraha",
+          "status": "optional",
+          "phase": 2,
+          "note": "Optional Phase 2 tab"
+        }
       ]
     },
     {
@@ -465,9 +636,24 @@
       "status": "planned",
       "note": "Planned / Not yet bundled (zero verses staged in PWA).",
       "works": [
-        { "id": "madhava-nidana", "title_en": "Madhava Nidana", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "bhavaprakasha", "title_en": "Bhavaprakasha", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "sharangdhara", "title_en": "Sharangdhara Samhita", "status": "planned", "note": "Planned / Not yet bundled" }
+        {
+          "id": "madhava-nidana",
+          "title_en": "Madhava Nidana",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "bhavaprakasha",
+          "title_en": "Bhavaprakasha",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "sharangdhara",
+          "title_en": "Sharangdhara Samhita",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        }
       ]
     },
     {
@@ -476,12 +662,42 @@
       "status": "planned",
       "note": "Planned / Not yet bundled (ingest via staging pipeline once curated).",
       "works": [
-        { "id": "kashyapa", "title_en": "Kashyapa Samhita", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "bhela", "title_en": "Bhela Samhita", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "harita", "title_en": "Harita Samhita", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "yogaratnakara", "title_en": "Yogaratnakara", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "bhaishajya-ratnavali", "title_en": "Bhaishajya Ratnavali", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "nighantus", "title_en": "Nighantus", "status": "planned", "note": "Planned / Not yet bundled" }
+        {
+          "id": "kashyapa",
+          "title_en": "Kashyapa Samhita",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "bhela",
+          "title_en": "Bhela Samhita",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "harita",
+          "title_en": "Harita Samhita",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "yogaratnakara",
+          "title_en": "Yogaratnakara",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "bhaishajya-ratnavali",
+          "title_en": "Bhaishajya Ratnavali",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "nighantus",
+          "title_en": "Nighantus",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        }
       ]
     }
   ]

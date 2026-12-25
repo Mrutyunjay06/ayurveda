@@ -1194,4 +1194,85 @@ test('docs/android-corpus-contract.md maintains v3 review_log, scoring_rule_json
   }
 });
 
+test('tiered manifest defines active brihat_trayi and planned laghu_trayi / other_samhita with zero fabricated verses', () => {
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manifest.json'), 'utf8'));
+  assert.ok(Array.isArray(m.tiers), 'manifest.tiers must exist');
+  const byId = new Map(m.tiers.map((t) => [t.id, t]));
+  assert.equal(byId.get('brihat_trayi')?.status, 'active');
+  assert.equal(byId.get('laghu_trayi')?.status, 'planned');
+  assert.equal(byId.get('other_samhita')?.status, 'planned');
+  assert.ok(byId.get('laghu_trayi').note.includes('Planned / Not yet bundled'));
+  assert.ok(byId.get('other_samhita').note.includes('Planned / Not yet bundled'));
+
+  const laghuIds = byId.get('laghu_trayi').works.map((w) => w.id);
+  assert.deepEqual(laghuIds, ['madhava-nidana', 'bhavaprakasha', 'sharangdhara']);
+  const otherIds = byId.get('other_samhita').works.map((w) => w.id);
+  assert.deepEqual(otherIds, ['kashyapa', 'bhela', 'harita', 'yogaratnakara', 'bhaishajya-ratnavali', 'nighantus']);
+  assert.ok(!fs.existsSync(path.join(ROOT, 'data/samhita/madhava-nidana')), 'Planned tier must not contain fabricated verses');
+
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appJs.includes('Samhita Reader'));
+  assert.ok(appJs.includes('Planned / Not yet bundled'));
+  assert.ok(appJs.includes('Cache Sthana Offline') && appJs.includes('APP_VERSION'));
+});
+
+await testAsync('staging-to-draft pipeline normalizes NFC, flags issues, extracts XML stub, forces draft, and protects verified files', async () => {
+  const os = await import('node:os');
+  const {
+    normalizeDevanagariText,
+    extractXmlVersesStub,
+    buildDraftChapter,
+    existingChapterHasVerified,
+  } = await import('../scripts/stage-to-draft.mjs');
+
+  // NFD -> NFC + BOM strip
+  const nfd = '\uFEFF' + 'अथातः'.normalize('NFD') + '  \r\n';
+  assert.equal(normalizeDevanagariText(nfd), 'अथातः'.normalize('NFC'));
+
+  // XML stub extraction
+  const xml = '<text><lg n="1"><l>रागादिरोगान्</l><l>नमोऽस्तु तस्मै ॥</l></lg><verse n="3">आयुः कामयमानेन</verse></text>';
+  const extracted = extractXmlVersesStub(xml);
+  assert.equal(extracted.length, 2);
+  assert.equal(extracted[0].verse_number, '1');
+  assert.equal(extracted[1].verse_number, '3');
+
+  // Force draft status even when input tries to pass "verified" + flag OCR/gap/missing danda
+  const { chapter, flagReport } = buildDraftChapter({
+    rows: [
+      { verse_number: '1', sanskrit_devanagari: 'आयुर्वेदः ?? abc', verification_status: 'verified' },
+      { verse_number: '3', sanskrit_devanagari: 'ाbroken conjunct', verification_status: 'verified' },
+    ],
+    grantha: 'charaka',
+    granthaCode: 'CS',
+    sthana: 'sutrasthana',
+    sthanaCode: 'SU',
+    adhyaya: 3,
+    titleEn: 'Test Stage',
+    titleSanskrit: 'परीक्षा',
+    sourceEdition: 'OCR test',
+  });
+  assert.equal(chapter.verification_status, 'draft');
+  assert.ok(chapter.shlokas.every((s) => s.verification_status === 'draft'));
+  assert.equal(flagReport.length, 2);
+  assert.ok(flagReport[0].warnings.some((w) => w.includes('repeated "?"')));
+  assert.ok(flagReport[0].warnings.some((w) => w.includes('mixed Latin')));
+  assert.ok(flagReport[1].warnings.some((w) => w.includes('numbering gap')));
+  assert.ok(flagReport[1].warnings.some((w) => w.includes('leading combining')));
+
+  // Protect existing verified chapter files from overwrite
+  const tmpFile = path.join(os.tmpdir(), `ayurveda-verified-guard-${Date.now()}.json`);
+  try {
+    fs.writeFileSync(tmpFile, JSON.stringify({ verification_status: 'draft', shlokas: [{ verification_status: 'verified' }] }));
+    assert.equal(existingChapterHasVerified(tmpFile), true);
+  } finally {
+    fs.rmSync(tmpFile, { force: true });
+  }
+
+  // .gitignore and deploy-pages.yml keep raw PDFs/XMLs/staging out of repo & Pages
+  const gi = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8');
+  assert.ok(gi.includes('staging/raw/') && gi.includes('data/**/*.pdf') && gi.includes('data/**/*.xml'));
+  const deployYml = fs.readFileSync(path.join(ROOT, '.github/workflows/deploy-pages.yml'), 'utf8');
+  assert.ok(deployYml.includes('test ! -e _site/staging') && deployYml.includes('test -d _site/data/qbank'));
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

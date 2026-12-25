@@ -1,898 +1,2510 @@
 {
-  "schema_version": "1.0.0",
-  "grantha": "charaka",
-  "grantha_code": "CS",
-  "sthana": "sutrasthana",
-  "sthana_code": "SU",
-  "adhyaya": 6,
-  "title_en": "Tasyashitiyadhyaya",
-  "title_sanskrit": "तस्याशितीयः अध्यायः",
-  "summary_note": "Seasonal regimen (ritucharya): strength and complexion from knowing ritusatmya, the year in six seasons divided into adana kala (shishira, vasanta, grishma) and visarga kala (varsha, sharad, hemanta), effects of each on rasa and bodily strength, then diet and conduct for hemanta and shishira, vasanta, grishma, varsha and sharad (including hamsodaka), closing with okasatmya, satmya relative to place and disease, and a summary verse. Complete verse set 1-51 as draft pending print verification; no translation included.",
-  "source_edition": "Charaka Samhita Online, Tasyashiteeya Adhyaya (Sutra Sthana Ch. 6), https://www.carakasamhitaonline.com//index.php/Tasyashiteeya_Adhyaya and older revision https://www.carakasamhitaonline.com/index.php?title=Tasyashiteeya_Adhyaya&oldid=30249&mobileaction=toggle_view_mobile (for vv.1-5, absent from current-page rendering) — Sanskrit mula transcribed 2026-12-25, cross-checked against caraka.net IAST (https://www.caraka.net/ch/1/6) for verse boundaries/numbering; verse count 51 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/sutrasthana/6/; pending verification against NSP 1941 print edition. Licensing flag: Charaka Samhita Online content is CC BY-NC-SA and repo dataset is CC-BY-SA-4.0; mula is ancient/public-domain and no translation/commentary copied, but re-verify against NSP 1941/SARIT (CC BY-SA 3.0) before public release, as in chapter-03.",
-  "verification_status": "draft",
-  "total_expected_verses": 51,
-  "is_sample_subset": false,
-  "updated_at": "2026-12-25T00:00:00Z",
-  "shlokas": [
-    {
-      "id": "CS.SU.6.1",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "1",
-      "sort_order": 1,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "अथातस्तस्याशितीयमध्यायं व्याख्यास्यामः ॥",
-      "transliteration": "athātastasyāśitīyamadhyāyaṃ vyākhyāsyāmaḥ ||",
-      "pada_breaks": [
-        "अथातस्तस्याशितीयमध्यायं व्याख्यास्यामः ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.2",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "2",
-      "sort_order": 2,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः ॥",
-      "transliteration": "iti ha smāha bhagavānātreyaḥ ||",
-      "pada_breaks": [
-        "इति ह स्माह भगवानात्रेयः ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.3",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "3",
-      "sort_order": 3,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तस्याशिताद्यादाहाराद्बलं वर्णश्च वर्धते ।\nयस्यर्तुसात्म्यं विदितं चेष्टाहारव्यपाश्रयम् ॥",
-      "transliteration": "tasyāśitādyādāhārādbalaṃ varṇaśca vardhate |\nyasyartusātmyaṃ viditaṃ ceṣṭāhāravyapāśrayam ||",
-      "pada_breaks": [
-        "तस्याशिताद्यादाहाराद्बलं वर्णश्च वर्धते ।",
-        "यस्यर्तुसात्म्यं विदितं चेष्टाहारव्यपाश्रयम् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.4",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "4",
-      "sort_order": 4,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इह खलु संवत्सरं षडङ्गमृतुविभागेन विद्यात् ।\nतत्रादित्यस्योदगयनमादानं च त्रीनृतूञ्छिशिरादीन् ग्रीष्मान्तान् व्यवस्येत्, वर्षादीन् पुनर्हेमन्तान्तान् दक्षिणायनं विसर्गं च ॥",
-      "transliteration": "iha khalu saṃvatsaraṃ ṣaḍaṅgamṛtuvibhāgena vidyāt |\ntatrādityasyodagayanamādānaṃ ca trīnṛtūñchiśirādīn grīṣmāntān vyavasyet, varṣādīn punarhemantāntān dakṣiṇāyanaṃ visargaṃ ca ||",
-      "pada_breaks": [
-        "इह खलु संवत्सरं षडङ्गमृतुविभागेन विद्यात् ।",
-        "तत्रादित्यस्योदगयनमादानं च त्रीनृतूञ्छिशिरादीन् ग्रीष्मान्तान् व्यवस्येत्, वर्षादीन् पुनर्हेमन्तान्तान् दक्षिणायनं विसर्गं च ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.5",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "5",
-      "sort_order": 5,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "विसर्गे पुनर्वायवो नातिरूक्षाः प्रवान्ति, इतरे पुनरादाने; सोमश्चाव्याहतबलः शिशिराभिर्भाभिरापूरयञ्जगदाप्याययति शश्वत्, अतो विसर्गः सौम्यः ।\nआदानं पुनराग्नेयं; तावेतावर्कवायू सोमश्च कालस्वभावमार्गपरिगृहीताः कालर्तुरसदोषदेहबलनिर्वृत्तिप्रत्ययभूताः समुपदिश्यन्ते ॥",
-      "transliteration": "visarge punarvāyavo nātirūkṣāḥ pravānti, itare punarādāne; somaścāvyāhatabalaḥ śiśirābhirbhābhirāpūrayañjagadāpyāyayati śaśvat, ato visargaḥ saumyaḥ |\nādānaṃ punarāgneyaṃ; tāvetāvarkavāyū somaśca kālasvabhāvamārgaparigṛhītāḥ kālarturasadoṣadehabalanirvṛttipratyayabhūtāḥ samupadiśyante ||",
-      "pada_breaks": [
-        "विसर्गे पुनर्वायवो नातिरूक्षाः प्रवान्ति, इतरे पुनरादाने; सोमश्चाव्याहतबलः शिशिराभिर्भाभिरापूरयञ्जगदाप्याययति शश्वत्, अतो विसर्गः सौम्यः ।",
-        "आदानं पुनराग्नेयं; तावेतावर्कवायू सोमश्च कालस्वभावमार्गपरिगृहीताः कालर्तुरसदोषदेहबलनिर्वृत्तिप्रत्ययभूताः समुपदिश्यन्ते ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.6",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "6",
-      "sort_order": 6,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र रविर्भाभिराददानो जगतः स्नेहं वायवस्तीव्ररूक्षाश्चोपशोषयन्तः शिशिरवसन्तग्रीष्मेषु यथाक्रमं रौक्ष्यमुत्पादयन्तो रूक्षान् रसांस्तिक्तकषायकटुकांश्चाभिवर्धयन्तो नृणां दौर्बल्यमावहन्ति ॥",
-      "transliteration": "tatra ravirbhābhirādadāno jagataḥ snehaṃ vāyavastīvrarūkṣāścopaśoṣayantaḥ śiśiravasantagrīṣmeṣu yathākramaṃ raukṣyamutpādayanto rūkṣān rasāṃstiktakaṣāyakaṭukāṃścābhivardhayanto nṛṇāṃ daurbalyamāvahanti ||",
-      "pada_breaks": [
-        "तत्र रविर्भाभिराददानो जगतः स्नेहं वायवस्तीव्ररूक्षाश्चोपशोषयन्तः शिशिरवसन्तग्रीष्मेषु यथाक्रमं रौक्ष्यमुत्पादयन्तो रूक्षान् रसांस्तिक्तकषायकटुकांश्चाभिवर्धयन्तो नृणां दौर्बल्यमावहन्ति ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.7",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "7",
-      "sort_order": 7,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "वर्षाशरद्धेमन्तेषु तु दक्षिणाभिमुखेऽर्के कालमार्गमेघवातवर्षाभिहतप्रतापे, शशिनि चाव्याहतबले, माहेन्द्रसलिलप्रशान्तसन्तापे जगति, अरूक्षा रसाः प्रवर्धन्तेऽम्ललवणमधुरा यथाक्रमं तत्र बलमुपचीयते नृणामिति ॥",
-      "transliteration": "varṣāśaraddhemanteṣu tu dakṣiṇābhimukhe'rke kālamārgameghavātavarṣābhihatapratāpe, śaśini cāvyāhatabale, māhendrasalilapraśāntasantāpe jagati, arūkṣā rasāḥ pravardhante'mlalavaṇamadhurā yathākramaṃ tatra balamupacīyate nṛṇāmiti ||",
-      "pada_breaks": [
-        "वर्षाशरद्धेमन्तेषु तु दक्षिणाभिमुखेऽर्के कालमार्गमेघवातवर्षाभिहतप्रतापे, शशिनि चाव्याहतबले, माहेन्द्रसलिलप्रशान्तसन्तापे जगति, अरूक्षा रसाः प्रवर्धन्तेऽम्ललवणमधुरा यथाक्रमं तत्र बलमुपचीयते नृणामिति ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "caraka.net reads dakṣiṇābhimujhe'rke (apparent typo); Charaka Samhita Online reading adopted."
-    },
-    {
-      "id": "CS.SU.6.8",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "8",
-      "sort_order": 8,
-      "meter": "Padya",
-      "sanskrit_devanagari": "आदावन्ते च दौर्बल्यं विसर्गादानयोर्नृणाम् ।\nमध्ये मध्यबलं, त्वन्ते श्रेष्ठमग्रे च निर्दिशेत् ॥",
-      "transliteration": "ādāvante ca daurbalyaṃ visargādānayornṛṇām |\nmadhye madhyabalaṃ, tvante śreṣṭhamagre ca nirdiśet ||",
-      "pada_breaks": [
-        "आदावन्ते च दौर्बल्यं विसर्गादानयोर्नृणाम् ।",
-        "मध्ये मध्यबलं, त्वन्ते श्रेष्ठमग्रे च निर्दिशेत् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "Prefatory 'bhavanti catra' in Charaka Samhita Online ('bhavati catra' at caraka.net) not included in mula text."
-    },
-    {
-      "id": "CS.SU.6.9",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "9",
-      "sort_order": 9,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शीते शीतानिलस्पर्शसंरुद्धो बलिनां बली ।\nपक्ता भवति हेमन्ते मात्राद्रव्यगुरुक्षमः ॥",
-      "transliteration": "śīte śītānilasparśasaṃruddho balināṃ balī |\npaktā bhavati hemante mātrādravyagurukṣamaḥ ||",
-      "pada_breaks": [
-        "शीते शीतानिलस्पर्शसंरुद्धो बलिनां बली ।",
-        "पक्ता भवति हेमन्ते मात्राद्रव्यगुरुक्षमः ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "caraka.net reads saṃrūddho; Charaka Samhita Online saṃruddho adopted."
-    },
-    {
-      "id": "CS.SU.6.10",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "10",
-      "sort_order": 10,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स यदा नेन्धनं युक्तं लभते देहजं तदा ।\nरसं हिनस्त्यतो वायुः शीतः शीते प्रकुप्यति ॥",
-      "transliteration": "sa yadā nendhanaṃ yuktaṃ labhate dehajaṃ tadā |\nrasaṃ hinastyato vāyuḥ śītaḥ śīte prakupyati ||",
-      "pada_breaks": [
-        "स यदा नेन्धनं युक्तं लभते देहजं तदा ।",
-        "रसं हिनस्त्यतो वायुः शीतः शीते प्रकुप्यति ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.11",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "11",
-      "sort_order": 11,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तस्मात्तुषारसमये स्निग्धाम्ललवणान् रसान् ।\nऔदकानूपमांसानां मेद्यानामुपयोजयेत् ॥",
-      "transliteration": "tasmāttuṣārasamaye snigdhāmlalavaṇān rasān |\naudakānūpamāṃsānāṃ medyānāmupayojayet ||",
-      "pada_breaks": [
-        "तस्मात्तुषारसमये स्निग्धाम्ललवणान् रसान् ।",
-        "औदकानूपमांसानां मेद्यानामुपयोजयेत् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.12",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "12",
-      "sort_order": 12,
-      "meter": "Padya",
-      "sanskrit_devanagari": "बिलेशयानां मांसानि प्रसहानां भृतानि च ।\nभक्षयेन्मदिरां शीधुं मधु चानुपिबेन्नरः ॥",
-      "transliteration": "bileśayānāṃ māṃsāni prasahānāṃ bhṛtāni ca |\nbhakṣayenmadirāṃ śīdhuṃ madhu cānupibennaraḥ ||",
-      "pada_breaks": [
-        "बिलेशयानां मांसानि प्रसहानां भृतानि च ।",
-        "भक्षयेन्मदिरां शीधुं मधु चानुपिबेन्नरः ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.13",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "13",
-      "sort_order": 13,
-      "meter": "Padya",
-      "sanskrit_devanagari": "गोरसानिक्षुविकृतीर्वसां तैलं नवौदनम् ।\nहेमन्तेऽभ्यस्यतस्तोयमुष्णं चायुर्न हीयते ॥",
-      "transliteration": "gorasānikṣuvikṛtīrvasāṃ tailaṃ navaudanam |\nhemante'bhyasyatastoyamuṣṇaṃ cāyurna hīyate ||",
-      "pada_breaks": [
-        "गोरसानिक्षुविकृतीर्वसां तैलं नवौदनम् ।",
-        "हेमन्तेऽभ्यस्यतस्तोयमुष्णं चायुर्न हीयते ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.14",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "14",
-      "sort_order": 14,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अभ्यङ्गोत्सादनं मूर्ध्नि तैलं जेन्ताकमातपम् ।\nभजेद्भूमिगृहं चोष्णमुष्णं गर्भगृहं तथा ॥",
-      "transliteration": "abhyaṅgotsādanaṃ mūrdhni tailaṃ jentākamātapam |\nbhajedbhūmigṛhaṃ coṣṇamuṣṇaṃ garbhagṛhaṃ tathā ||",
-      "pada_breaks": [
-        "अभ्यङ्गोत्सादनं मूर्ध्नि तैलं जेन्ताकमातपम् ।",
-        "भजेद्भूमिगृहं चोष्णमुष्णं गर्भगृहं तथा ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.15",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "15",
-      "sort_order": 15,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शीतेषु संवृतं सेव्यं यानं शयनमासनम् ।\nप्रावाराजिनकौषेयप्रवेणीकुथकास्तृतम् ॥",
-      "transliteration": "śīteṣu saṃvṛtaṃ sevyaṃ yānaṃ śayanamāsanam |\nprāvārājinakauṣeyapraveṇīkuthakāstṛtam ||",
-      "pada_breaks": [
-        "शीतेषु संवृतं सेव्यं यानं शयनमासनम् ।",
-        "प्रावाराजिनकौषेयप्रवेणीकुथकास्तृतम् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.16",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "16",
-      "sort_order": 16,
-      "meter": "Padya",
-      "sanskrit_devanagari": "गुरूष्णवासा दिग्धाङ्गो गुरुणाऽगुरुणा सदा ।\nशयने प्रमदां पीनां विशालोपचितस्तनीम् ॥",
-      "transliteration": "gurūṣṇavāsā digdhāṅgo guruṇā'guruṇā sadā |\nśayane pramadāṃ pīnāṃ viśālopacitastanīm ||",
-      "pada_breaks": [
-        "गुरूष्णवासा दिग्धाङ्गो गुरुणाऽगुरुणा सदा ।",
-        "शयने प्रमदां पीनां विशालोपचितस्तनीम् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.17",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "17",
-      "sort_order": 17,
-      "meter": "Padya",
-      "sanskrit_devanagari": "आलिङ्ग्यागुरुदिग्धाङ्गीं सुप्यात् समदमन्मथः ।\nप्रकामं च निषेवेत मैथुनं शिशिरागमे ॥",
-      "transliteration": "āliṅgyāgurudigdhāṅgīṃ supyāt samadamanmathaḥ |\nprakāmaṃ ca niṣeveta maithunaṃ śiśirāgame ||",
-      "pada_breaks": [
-        "आलिङ्ग्यागुरुदिग्धाङ्गीं सुप्यात् समदमन्मथः ।",
-        "प्रकामं च निषेवेत मैथुनं शिशिरागमे ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.18",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "18",
-      "sort_order": 18,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वर्जयेदन्नपानानि वातलानि लघूनि च ।\nप्रवातं प्रमिताहारमुदमन्थं हिमागमे ॥",
-      "transliteration": "varjayedannapānāni vātalāni laghūni ca |\npravātaṃ pramitāhāramudamanthaṃ himāgame ||",
-      "pada_breaks": [
-        "वर्जयेदन्नपानानि वातलानि लघूनि च ।",
-        "प्रवातं प्रमिताहारमुदमन्थं हिमागमे ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.19",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "19",
-      "sort_order": 19,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हेमन्तशिशिरौ तुल्यौ शिशिरेऽल्पं विशेषणम् ।\nरौक्ष्यमादानजं शीतं मेघमारुतवर्षजम् ॥",
-      "transliteration": "hemantaśiśirau tulyau śiśire'lpaṃ viśeṣaṇam |\nraukṣyamādānajaṃ śītaṃ meghamārutavarṣajam ||",
-      "pada_breaks": [
-        "हेमन्तशिशिरौ तुल्यौ शिशिरेऽल्पं विशेषणम् ।",
-        "रौक्ष्यमादानजं शीतं मेघमारुतवर्षजम् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.20",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "20",
-      "sort_order": 20,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तस्माद्धैमन्तिकः सर्वः शिशिरे विधिरिष्यते ।\nनिवातमुष्णं त्वधिकं शिशिरे गृहमाश्रयेत् ॥",
-      "transliteration": "tasmāddhaimantikaḥ sarvaḥ śiśire vidhiriṣyate |\nnivātamuṣṇaṃ tvadhikaṃ śiśire gṛhamāśrayet ||",
-      "pada_breaks": [
-        "तस्माद्धैमन्तिकः सर्वः शिशिरे विधिरिष्यते ।",
-        "निवातमुष्णं त्वधिकं शिशिरे गृहमाश्रयेत् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.21",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "21",
-      "sort_order": 21,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कटुतिक्तकषायाणि वातलानि लघूनि च ।\nवर्जयेदन्नपानानि शिशिरे शीतलानि च ॥",
-      "transliteration": "kaṭutiktakaṣāyāṇi vātalāni laghūni ca |\nvarjayedannapānāni śiśire śītalāni ca ||",
-      "pada_breaks": [
-        "कटुतिक्तकषायाणि वातलानि लघूनि च ।",
-        "वर्जयेदन्नपानानि शिशिरे शीतलानि च ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "Charaka Samhita Online has a stray ']' after this verse; caraka.net reads varajayed (apparent typo). Reading varjayed adopted."
-    },
-    {
-      "id": "CS.SU.6.22",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "22",
-      "sort_order": 22,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वसन्ते निचितः श्लेष्मा दिनकृद्भाभिरीरितः ।\nकायाग्निं बाधते रोगांस्ततः प्रकुरुते बहून् ॥",
-      "transliteration": "vasante nicitaḥ śleṣmā dinakṛdbhābhirīritaḥ |\nkāyāgniṃ bādhate rogāṃstataḥ prakurute bahūn ||",
-      "pada_breaks": [
-        "वसन्ते निचितः श्लेष्मा दिनकृद्भाभिरीरितः ।",
-        "कायाग्निं बाधते रोगांस्ततः प्रकुरुते बहून् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.23",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "23",
-      "sort_order": 23,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तस्माद्वसन्ते कर्माणि वमनादीनि कारयेत् ।\nगुर्वम्लस्निग्धमधुरं दिवास्वप्नं च वर्जयेत् ॥",
-      "transliteration": "tasmādvasante karmāṇi vamanādīni kārayet |\ngurvamlasnigdhamadhuraṃ divāsvapnaṃ ca varjayet ||",
-      "pada_breaks": [
-        "तस्माद्वसन्ते कर्माणि वमनादीनि कारयेत् ।",
-        "गुर्वम्लस्निग्धमधुरं दिवास्वप्नं च वर्जयेत् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "caraka.net reads kāreyet (apparent typo); Charaka Samhita Online kārayet adopted."
-    },
-    {
-      "id": "CS.SU.6.24",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "24",
-      "sort_order": 24,
-      "meter": "Padya",
-      "sanskrit_devanagari": "व्यायामोद्वर्तनं धूमं कवलग्रहमञ्जनम् ।\nसुखाम्बुना शौचविधिं शीलयेत् कुसुमागमे ॥",
-      "transliteration": "vyāyāmodvartanaṃ dhūmaṃ kavalagrahamañjanam |\nsukhāmbunā śaucavidhiṃ śīlayet kusumāgame ||",
-      "pada_breaks": [
-        "व्यायामोद्वर्तनं धूमं कवलग्रहमञ्जनम् ।",
-        "सुखाम्बुना शौचविधिं शीलयेत् कुसुमागमे ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "caraka.net reads śaucāvidhiṃ; Charaka Samhita Online śaucavidhiṃ adopted."
-    },
-    {
-      "id": "CS.SU.6.25",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "25",
-      "sort_order": 25,
-      "meter": "Padya",
-      "sanskrit_devanagari": "चन्दनागुरुदिग्धाङ्गो यवगोधूमभोजनः ।\nशारभं शाशमैणेयं मांसं लावकपिञ्जलम् ॥",
-      "transliteration": "candanāgurudigdhāṅgo yavagodhūmabhojanaḥ |\nśārabhaṃ śāśamaiṇeyaṃ māṃsaṃ lāvakapiñjalam ||",
-      "pada_breaks": [
-        "चन्दनागुरुदिग्धाङ्गो यवगोधूमभोजनः ।",
-        "शारभं शाशमैणेयं मांसं लावकपिञ्जलम् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.26",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "26",
-      "sort_order": 26,
-      "meter": "Padya",
-      "sanskrit_devanagari": "भक्षयेन्निर्गदं सीधुं पिबेन्माध्वीकमेव वा ।\nवसन्तेऽनुभवेत् स्त्रीणां काननानां च यौवनम् ॥",
-      "transliteration": "bhakṣayennirgadaṃ sīdhuṃ pibenmādhvīkameva vā |\nvasante'nubhavet strīṇāṃ kānanānāṃ ca yauvanam ||",
-      "pada_breaks": [
-        "भक्षयेन्निर्गदं सीधुं पिबेन्माध्वीकमेव वा ।",
-        "वसन्तेऽनुभवेत् स्त्रीणां काननानां च यौवनम् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.27",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "27",
-      "sort_order": 27,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मयूखैर्जगतः स्नेहं ग्रीष्मे पेपीयते रविः ।\nस्वादु शीतं द्रवं स्निग्धमन्नपानं तदा हितम् ॥",
-      "transliteration": "mayūkhairjagataḥ snehaṃ grīṣme pepīyate raviḥ |\nsvādu śītaṃ dravaṃ snigdhamannapānaṃ tadā hitam ||",
-      "pada_breaks": [
-        "मयूखैर्जगतः स्नेहं ग्रीष्मे पेपीयते रविः ।",
-        "स्वादु शीतं द्रवं स्निग्धमन्नपानं तदा हितम् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.28",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "28",
-      "sort_order": 28,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शीतं सशर्करं मन्थं जाङ्गलान्मृगपक्षिणः ।\nघृतं पयः सशाल्यन्नं भजन् ग्रीष्मे न सीदति ॥",
-      "transliteration": "śītaṃ saśarkaraṃ manthaṃ jāṅgalānmṛgapakṣiṇaḥ |\nghṛtaṃ payaḥ saśālyannaṃ bhajan grīṣme na sīdati ||",
-      "pada_breaks": [
-        "शीतं सशर्करं मन्थं जाङ्गलान्मृगपक्षिणः ।",
-        "घृतं पयः सशाल्यन्नं भजन् ग्रीष्मे न सीदति ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.29",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "29",
-      "sort_order": 29,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मद्यमल्पं न वा पेयमथवा सुबहूदकम् ।\nलवणाम्लकटूष्णानि व्यायामं च विवर्जयेत् ॥",
-      "transliteration": "madyamalpaṃ na vā peyamathavā subahūdakam |\nlavaṇāmlakaṭūṣṇāni vyāyāmaṃ ca vivarjayet ||",
-      "pada_breaks": [
-        "मद्यमल्पं न वा पेयमथवा सुबहूदकम् ।",
-        "लवणाम्लकटूष्णानि व्यायामं च विवर्जयेत् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "caraka.net reads lavaṇāmlakatūṣṇāni (apparent typo); Charaka Samhita Online lavaṇāmlakaṭūṣṇāni adopted."
-    },
-    {
-      "id": "CS.SU.6.30",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "30",
-      "sort_order": 30,
-      "meter": "Padya",
-      "sanskrit_devanagari": "दिवा शीतगृहे निद्रां निशि चन्द्रांशुशीतले ।\nभजेच्चन्दनदिग्धाङ्गः प्रवाते हर्म्यमस्तके ॥",
-      "transliteration": "divā śītagṛhe nidrāṃ niśi candrāṃśuśītale |\nbhajeccandanadigdhāṅgaḥ pravāte harmyamastake ||",
-      "pada_breaks": [
-        "दिवा शीतगृहे निद्रां निशि चन्द्रांशुशीतले ।",
-        "भजेच्चन्दनदिग्धाङ्गः प्रवाते हर्म्यमस्तके ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "caraka.net second line differs (candrāṃśuśītalaiḥ / sevyamāno bhajedāsyāṃ muktāmaṇivibhūṣitaḥ, duplicating v.31); Charaka Samhita Online reading adopted — verify against NSP 1941."
-    },
-    {
-      "id": "CS.SU.6.31",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "31",
-      "sort_order": 31,
-      "meter": "Padya",
-      "sanskrit_devanagari": "व्यजनैः पाणिसंस्पर्शैश्चन्दनोदकशीतलैः ।\nसेव्यमानो भजेदास्यां मुक्तामणिविभूषितः ॥",
-      "transliteration": "vyajanaiḥ pāṇisaṃsparśaiścandanodakaśītalaiḥ |\nsevyamāno bhajedāsyāṃ muktāmaṇivibhūṣitaḥ ||",
-      "pada_breaks": [
-        "व्यजनैः पाणिसंस्पर्शैश्चन्दनोदकशीतलैः ।",
-        "सेव्यमानो भजेदास्यां मुक्तामणिविभूषितः ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.32",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "32",
-      "sort_order": 32,
-      "meter": "Padya",
-      "sanskrit_devanagari": "काननानि च शीतानि जलानि कुसुमानि च ।\nग्रीष्मकाले निषेवेत मैथुनाद्विरतो नरः ॥",
-      "transliteration": "kānanāni ca śītāni jalāni kusumāni ca |\ngrīṣmakāle niṣeveta maithunādvirato naraḥ ||",
-      "pada_breaks": [
-        "काननानि च शीतानि जलानि कुसुमानि च ।",
-        "ग्रीष्मकाले निषेवेत मैथुनाद्विरतो नरः ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.33",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "33",
-      "sort_order": 33,
-      "meter": "Padya",
-      "sanskrit_devanagari": "आदानदुर्बले देहे पक्ता भवति दुर्बलः ।\nस वर्षास्वनिलादीनां दूषणैर्बाध्यते पुनः ॥",
-      "transliteration": "ādānadurbale dehe paktā bhavati durbalaḥ |\nsa varṣāsvanilādīnāṃ dūṣaṇairbādhyate punaḥ ||",
-      "pada_breaks": [
-        "आदानदुर्बले देहे पक्ता भवति दुर्बलः ।",
-        "स वर्षास्वनिलादीनां दूषणैर्बाध्यते पुनः ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.34",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "34",
-      "sort_order": 34,
-      "meter": "Padya",
-      "sanskrit_devanagari": "भूबाष्पान्मेघनिस्यन्दात् पाकादम्लाज्जलस्य च ।\nवर्षास्वग्निबले क्षीणे कुप्यन्ति पवनादयः ॥",
-      "transliteration": "bhūbāṣpānmeghanisyandāt pākādamlājjalasya ca |\nvarṣāsvagnibale kṣīṇe kupyanti pavanādayaḥ ||",
-      "pada_breaks": [
-        "भूबाष्पान्मेघनिस्यन्दात् पाकादम्लाज्जलस्य च ।",
-        "वर्षास्वग्निबले क्षीणे कुप्यन्ति पवनादयः ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.35",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "35",
-      "sort_order": 35,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तस्मात् साधारणः सर्वो विधिर्वर्षासु शस्यते ।\nउदमन्थं दिवास्वप्नमवश्यायं नदीजलम् ॥",
-      "transliteration": "tasmāt sādhāraṇaḥ sarvo vidhirvarṣāsu śasyate |\nudamanthaṃ divāsvapnamavaśyāyaṃ nadījalam ||",
-      "pada_breaks": [
-        "तस्मात् साधारणः सर्वो विधिर्वर्षासु शस्यते ।",
-        "उदमन्थं दिवास्वप्नमवश्यायं नदीजलम् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "Charaka Samhita Online line is garbled at vidhirvarṣāsu; reading confirmed from its IAST and caraka.net (which reads sarsvo for sarvo, apparent typo)."
-    },
-    {
-      "id": "CS.SU.6.36",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "36",
-      "sort_order": 36,
-      "meter": "Padya",
-      "sanskrit_devanagari": "व्यायाममातपं चैव व्यवायं चात्र वर्जयेत् ।\nपानभोजनसंस्कारान् प्रायः क्षौद्रान्वितान् भजेत् ॥",
-      "transliteration": "vyāyāmamātapaṃ caiva vyavāyaṃ cātra varjayet |\npānabhojanasaṃskārān prāyaḥ kṣaudrānvitān bhajet ||",
-      "pada_breaks": [
-        "व्यायाममातपं चैव व्यवायं चात्र वर्जयेत् ।",
-        "पानभोजनसंस्कारान् प्रायः क्षौद्रान्वितान् भजेत् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.37",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "37",
-      "sort_order": 37,
-      "meter": "Padya",
-      "sanskrit_devanagari": "व्यक्ताम्ललवणस्नेहं वातवर्षाकुलेऽहनि ।\nविशेषशीते भोक्तव्यं वर्षास्वनिलशान्तये ॥",
-      "transliteration": "vyaktāmlalavaṇasnehaṃ vātavarṣākule'hani |\nviśeṣaśīte bhoktavyaṃ varṣāsvanilaśāntaye ||",
-      "pada_breaks": [
-        "व्यक्ताम्ललवणस्नेहं वातवर्षाकुलेऽहनि ।",
-        "विशेषशीते भोक्तव्यं वर्षास्वनिलशान्तये ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "caraka.net reads varṣāsvanalaśāntaye (and vātārṣākule, apparent typo); Charaka Samhita Online anilaśāntaye adopted — verify against NSP 1941."
-    },
-    {
-      "id": "CS.SU.6.38",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "38",
-      "sort_order": 38,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अग्निसंरक्षणवता यवगोधूमशालयः ।\nपुराणा जाङ्गलैर्मांसैर्भोज्या यूषैश्च संस्कृतैः ॥",
-      "transliteration": "agnisaṃrakṣaṇavatā yavagodhūmaśālayaḥ |\npurāṇā jāṅgalairmāṃsairbhojyā yūṣaiśca saṃskṛtaiḥ ||",
-      "pada_breaks": [
-        "अग्निसंरक्षणवता यवगोधूमशालयः ।",
-        "पुराणा जाङ्गलैर्मांसैर्भोज्या यूषैश्च संस्कृतैः ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "caraka.net reads jāṅgalaiarmāṃsair (apparent typo); Charaka Samhita Online reading adopted."
-    },
-    {
-      "id": "CS.SU.6.39",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "39",
-      "sort_order": 39,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पिबेत् क्षौद्रान्वितं चाल्पं माध्वीकारिष्टमम्बु वा ।\nमाहेन्द्रं तप्तशीतं वा कौपं सारसमेव वा ॥",
-      "transliteration": "pibet kṣaudrānvitaṃ cālpaṃ mādhvīkāriṣṭamambu vā |\nmāhendraṃ taptaśītaṃ vā kaupaṃ sārasameva vā ||",
-      "pada_breaks": [
-        "पिबेत् क्षौद्रान्वितं चाल्पं माध्वीकारिष्टमम्बु वा ।",
-        "माहेन्द्रं तप्तशीतं वा कौपं सारसमेव वा ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.40",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "40",
-      "sort_order": 40,
-      "meter": "Padya",
-      "sanskrit_devanagari": "प्रघर्षोद्वर्तनस्नानगन्धमाल्यपरो भवेत् ।\nलघुशुद्धाम्बरः स्थानं भजेदक्लेदि वार्षिकम् ॥",
-      "transliteration": "pragharṣodvartanasnānagandhamālyaparo bhavet |\nlaghuśuddhāmbaraḥ sthānaṃ bhajedakledi vārṣikam ||",
-      "pada_breaks": [
-        "प्रघर्षोद्वर्तनस्नानगन्धमाल्यपरो भवेत् ।",
-        "लघुशुद्धाम्बरः स्थानं भजेदक्लेदि वार्षिकम् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "caraka.net reads laguśuddhāmbaraḥ (apparent typo); Charaka Samhita Online laghu- adopted."
-    },
-    {
-      "id": "CS.SU.6.41",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "41",
-      "sort_order": 41,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वर्षाशीतोचिताङ्गानां सहसैवार्करश्मिभिः ।\nतप्तानामाचितं पित्तं प्रायः शरदि कुप्यति ॥",
-      "transliteration": "varṣāśītocitāṅgānāṃ sahasaivārkaraśmibhiḥ |\ntaptānāmācitaṃ pittaṃ prāyaḥ śaradi kupyati ||",
-      "pada_breaks": [
-        "वर्षाशीतोचिताङ्गानां सहसैवार्करश्मिभिः ।",
-        "तप्तानामाचितं पित्तं प्रायः शरदि कुप्यति ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.42",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "42",
-      "sort_order": 42,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तत्रान्नपानं मधुरं लघु शीतं सतिक्तकम् ।\nपित्तप्रशमनं सेव्यं मात्रया सुप्रकाङ्क्षितैः ॥",
-      "transliteration": "tatrānnapānaṃ madhuraṃ laghu śītaṃ satiktakam |\npittapraśamanaṃ sevyaṃ mātrayā suprakāṅkṣitaiḥ ||",
-      "pada_breaks": [
-        "तत्रान्नपानं मधुरं लघु शीतं सतिक्तकम् ।",
-        "पित्तप्रशमनं सेव्यं मात्रया सुप्रकाङ्क्षितैः ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.43",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "43",
-      "sort_order": 43,
-      "meter": "Padya",
-      "sanskrit_devanagari": "लावान् कपिञ्जलानेणानुरभ्राञ्छरभान् शशान् ।\nशालीन् सयवगोधूमान् सेव्यानाहुर्घनात्यये ॥",
-      "transliteration": "lāvān kapiñjalāneṇānurabhrāñcharabhān śaśān |\nśālīn sayavagodhūmān sevyānāhurghanātyaye ||",
-      "pada_breaks": [
-        "लावान् कपिञ्जलानेणानुरभ्राञ्छरभान् शशान् ।",
-        "शालीन् सयवगोधूमान् सेव्यानाहुर्घनात्यये ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "caraka.net reads śrabhān and dhanātyaye (apparent typos); Charaka Samhita Online reading adopted."
-    },
-    {
-      "id": "CS.SU.6.44",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "44",
-      "sort_order": 44,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तिक्तस्य सर्पिषः पानं विरेको रक्तमोक्षणम् ।\nधाराधरात्यये कार्यमातपस्य च वर्जनम् ॥",
-      "transliteration": "tiktasya sarpiṣaḥ pānaṃ vireko raktamokṣaṇam |\ndhārādharātyaye kāryamātapasya ca varjanam ||",
-      "pada_breaks": [
-        "तिक्तस्य सर्पिषः पानं विरेको रक्तमोक्षणम् ।",
-        "धाराधरात्यये कार्यमातपस्य च वर्जनम् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.45",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "45",
-      "sort_order": 45,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वसां तैलमवश्यायमौदकानूपमामिषम् ।\nक्षारं दधि दिवास्वप्नं प्राग्वातं चात्र वर्जयेत् ॥",
-      "transliteration": "vasāṃ tailamavaśyāyamaudakānūpamāmiṣam |\nkṣāraṃ dadhi divāsvapnaṃ prāgvātaṃ cātra varjayet ||",
-      "pada_breaks": [
-        "वसां तैलमवश्यायमौदकानूपमामिषम् ।",
-        "क्षारं दधि दिवास्वप्नं प्राग्वातं चात्र वर्जयेत् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.46",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "46",
-      "sort_order": 46,
-      "meter": "Padya",
-      "sanskrit_devanagari": "दिवा सूर्यांशुसन्तप्तं निशि चन्द्रांशुशीतलम् ।\nकालेन पक्वं निर्दोषमगस्त्येनाविषीकृतम् ॥",
-      "transliteration": "divā sūryāṃśusantaptaṃ niśi candrāṃśuśītalam |\nkālena pakvaṃ nirdoṣamagastyenāviṣīkṛtam ||",
-      "pada_breaks": [
-        "दिवा सूर्यांशुसन्तप्तं निशि चन्द्रांशुशीतलम् ।",
-        "कालेन पक्वं निर्दोषमगस्त्येनाविषीकृतम् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "caraka.net reads sūryāṃśusaṃtaptaṃ; Charaka Samhita Online santaptaṃ adopted."
-    },
-    {
-      "id": "CS.SU.6.47",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "47",
-      "sort_order": 47,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हंसोदकमिति ख्यातं शारदं विमलं शुचि ।\nस्नानपानावगाहेषु हितमम्बु यथाऽमृतम् ॥",
-      "transliteration": "haṃsodakamiti khyātaṃ śāradaṃ vimalaṃ śuci |\nsnānapānāvagāheṣu hitamambu yathā'mṛtam ||",
-      "pada_breaks": [
-        "हंसोदकमिति ख्यातं शारदं विमलं शुचि ।",
-        "स्नानपानावगाहेषु हितमम्बु यथाऽमृतम् ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.48",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "48",
-      "sort_order": 48,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शारदानि च माल्यानि वासांसि विमलानि च ।\nशरत्काले प्रशस्यन्ते प्रदोषे चेन्दुरश्मयः ॥",
-      "transliteration": "śāradāni ca mālyāni vāsāṃsi vimalāni ca |\nśaratkāle praśasyante pradoṣe cenduraśmayaḥ ||",
-      "pada_breaks": [
-        "शारदानि च माल्यानि वासांसि विमलानि च ।",
-        "शरत्काले प्रशस्यन्ते प्रदोषे चेन्दुरश्मयः ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
-    },
-    {
-      "id": "CS.SU.6.49",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "49",
-      "sort_order": 49,
-      "meter": "Padya",
-      "sanskrit_devanagari": "इत्युक्तमृतुसात्म्यं यच्चेष्टाहारव्यपाश्रयम् ।\nउपशेते यदौचित्यादोकःसात्म्यं तदुच्यते ॥",
-      "transliteration": "ityuktamṛtusātmyaṃ yacceṣṭāhāravyapāśrayam |\nupaśete yadaucityādokaḥsātmyaṃ taducyate ||",
-      "pada_breaks": [
-        "इत्युक्तमृतुसात्म्यं यच्चेष्टाहारव्यपाश्रयम् ।",
-        "उपशेते यदौचित्यादोकःसात्म्यं तदुच्यते ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "caraka.net line is garbled (okaḥsātmyaṃṅ.okasātmyaṃ); Charaka Samhita Online reading adopted."
-    },
-    {
-      "id": "CS.SU.6.50",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "50",
-      "sort_order": 50,
-      "meter": "Padya",
-      "sanskrit_devanagari": "देशानामामयानां च विपरीतगुणं गुणैः ।\nसात्म्यमिच्छन्ति सात्म्यज्ञाश्चेष्टितं चाद्यमेव च ॥",
-      "transliteration": "deśānāmāmayānāṃ ca viparītaguṇaṃ guṇaiḥ |\nsātmyamicchanti sātmyajñāśceṣṭitaṃ cādyameva ca ||",
-      "pada_breaks": [
-        "देशानामामयानां च विपरीतगुणं गुणैः ।",
-        "सात्म्यमिच्छन्ति सात्म्यज्ञाश्चेष्टितं चाद्यमेव च ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "caraka.net reads sātmyajñāśeceṣṭitaṃ (apparent typo); Charaka Samhita Online reading adopted."
-    },
-    {
-      "id": "CS.SU.6.51",
-      "grantha": "charaka",
-      "sthana": "sutrasthana",
-      "adhyaya": 6,
-      "verse_number": "51",
-      "sort_order": 51,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ऋतावृतौ नृभिः सेव्यमसेव्यं यच्च किञ्चन ।\nतस्याशितीये निर्दिष्टं हेतुमत् सात्म्यमेव च ॥",
-      "transliteration": "ṛtāvṛtau nṛbhiḥ sevyamasevyaṃ yacca kiñcana |\ntasyāśitīye nirdiṣṭaṃ hetumat sātmyameva ca ||",
-      "pada_breaks": [
-        "ऋतावृतौ नृभिः सेव्यमसेव्यं यच्च किञ्चन ।",
-        "तस्याशितीये निर्दिष्टं हेतुमत् सात्म्यमेव च ॥"
-      ],
-      "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft",
-      "notes": "Closing summary verse; prefatory 'tatra shlokah' in source not included in mula text. Colophon not included, as in chapter-05."
+ "schema_version": "1.0.0",
+ "grantha": "charaka",
+ "grantha_code": "CS",
+ "sthana": "sutrasthana",
+ "sthana_code": "SU",
+ "adhyaya": 6,
+ "title_en": "Tasyashitiyadhyaya",
+ "title_sanskrit": "तस्याशितीयः अध्यायः",
+ "summary_note": "Seasonal regimen (ritucharya): strength and complexion from knowing ritusatmya, the year in six seasons divided into adana kala (shishira, vasanta, grishma) and visarga kala (varsha, sharad, hemanta), effects of each on rasa and bodily strength, then diet and conduct for hemanta and shishira, vasanta, grishma, varsha and sharad (including hamsodaka), closing with okasatmya, satmya relative to place and disease, and a summary verse. Complete verse set 1-51 as draft pending print verification; English draft translation + sandhi-vigraha word-by-word added 2026-12-25 (batch T4, all verses translation_status draft, unverified).",
+ "source_edition": "Charaka Samhita Online, Tasyashiteeya Adhyaya (Sutra Sthana Ch. 6), https://www.carakasamhitaonline.com//index.php/Tasyashiteeya_Adhyaya and older revision https://www.carakasamhitaonline.com/index.php?title=Tasyashiteeya_Adhyaya&oldid=30249&mobileaction=toggle_view_mobile (for vv.1-5, absent from current-page rendering) — Sanskrit mula transcribed 2026-12-25, cross-checked against caraka.net IAST (https://www.caraka.net/ch/1/6) for verse boundaries/numbering; verse count 51 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/sutrasthana/6/; pending verification against NSP 1941 print edition. Licensing flag: Charaka Samhita Online content is CC BY-NC-SA and repo dataset is CC-BY-SA-4.0; mula is ancient/public-domain and no translation/commentary copied, but re-verify against NSP 1941/SARIT (CC BY-SA 3.0) before public release, as in chapter-03.",
+ "verification_status": "draft",
+ "total_expected_verses": 51,
+ "is_sample_subset": false,
+ "updated_at": "2026-12-25T00:00:00Z",
+ "shlokas": [
+  {
+   "id": "CS.SU.6.1",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "1",
+   "sort_order": 1,
+   "meter": "Gadya (Prose)",
+   "sanskrit_devanagari": "अथातस्तस्याशितीयमध्यायं व्याख्यास्यामः ॥",
+   "transliteration": "athātastasyāśitīyamadhyāyaṃ vyākhyāsyāmaḥ ||",
+   "pada_breaks": [
+    "अथातस्तस्याशितीयमध्यायं व्याख्यास्यामः ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "Now, therefore, we shall expound the chapter called Tasyāśitīya, 'Concerning food taken by him [in season]'.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "atha ataḥ",
+       "gloss": "now therefore"
+      },
+      {
+       "term": "tasya āśitīyam",
+       "gloss": "concerning what is eaten by him (chapter title)"
+      },
+      {
+       "term": "adhyāyam",
+       "gloss": "chapter"
+      },
+      {
+       "term": "vyākhyāsyāmaḥ",
+       "gloss": "we shall expound"
+      }
+     ]
     }
-  ]
+   }
+  },
+  {
+   "id": "CS.SU.6.2",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "2",
+   "sort_order": 2,
+   "meter": "Gadya (Prose)",
+   "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः ॥",
+   "transliteration": "iti ha smāha bhagavānātreyaḥ ||",
+   "pada_breaks": [
+    "इति ह स्माह भगवानात्रेयः ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "Thus indeed said the revered Ātreya.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "iti",
+       "gloss": "thus"
+      },
+      {
+       "term": "ha sma āha",
+       "gloss": "indeed said"
+      },
+      {
+       "term": "bhagavān ātreyaḥ",
+       "gloss": "the revered Ātreya"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.3",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "3",
+   "sort_order": 3,
+   "meter": "Padya",
+   "sanskrit_devanagari": "तस्याशिताद्यादाहाराद्बलं वर्णश्च वर्धते ।\nयस्यर्तुसात्म्यं विदितं चेष्टाहारव्यपाश्रयम् ॥",
+   "transliteration": "tasyāśitādyādāhārādbalaṃ varṇaśca vardhate |\nyasyartusātmyaṃ viditaṃ ceṣṭāhāravyapāśrayam ||",
+   "pada_breaks": [
+    "तस्याशिताद्यादाहाराद्बलं वर्णश्च वर्धते ।",
+    "यस्यर्तुसात्म्यं विदितं चेष्टाहारव्यपाश्रयम् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "For one who knows ṛtu-sātmya — what is wholesome in each season — as it rests on conduct and food, strength and complexion increase from food and the rest, taken [in season].",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "tasya",
+       "gloss": "of him"
+      },
+      {
+       "term": "āśita-ādi-āhārāt",
+       "gloss": "from food and the rest that are taken"
+      },
+      {
+       "term": "balam varṇaḥ ca vardhate",
+       "gloss": "strength and complexion increase"
+      },
+      {
+       "term": "yasya",
+       "gloss": "whose / for whom"
+      },
+      {
+       "term": "ṛtu-sātmyam viditam",
+       "gloss": "seasonal wholesomeness is known"
+      },
+      {
+       "term": "ceṣṭā-āhāra-vyapāśrayam",
+       "gloss": "resting on conduct and food"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.4",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "4",
+   "sort_order": 4,
+   "meter": "Gadya (Prose)",
+   "sanskrit_devanagari": "इह खलु संवत्सरं षडङ्गमृतुविभागेन विद्यात् ।\nतत्रादित्यस्योदगयनमादानं च त्रीनृतूञ्छिशिरादीन् ग्रीष्मान्तान् व्यवस्येत्, वर्षादीन् पुनर्हेमन्तान्तान् दक्षिणायनं विसर्गं च ॥",
+   "transliteration": "iha khalu saṃvatsaraṃ ṣaḍaṅgamṛtuvibhāgena vidyāt |\ntatrādityasyodagayanamādānaṃ ca trīnṛtūñchiśirādīn grīṣmāntān vyavasyet, varṣādīn punarhemantāntān dakṣiṇāyanaṃ visargaṃ ca ||",
+   "pada_breaks": [
+    "इह खलु संवत्सरं षडङ्गमृतुविभागेन विद्यात् ।",
+    "तत्रादित्यस्योदगयनमादानं च त्रीनृतूञ्छिशिरादीन् ग्रीष्मान्तान् व्यवस्येत्, वर्षादीन् पुनर्हेमन्तान्तान् दक्षिणायनं विसर्गं च ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "Here, indeed, one should know the year as six-limbed, by the division into seasons. Among them, one should determine the sun's northward course, the ādāna (taking-away) period, as the three seasons beginning with śiśira and ending with grīṣma; and those beginning with varṣā and ending with hemanta as the southward course and the visarga (letting-go) period.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "iha khalu",
+       "gloss": "here indeed"
+      },
+      {
+       "term": "saṃvatsaram ṣaḍ-aṅgam",
+       "gloss": "the year as six-limbed"
+      },
+      {
+       "term": "ṛtu-vibhāgena vidyāt",
+       "gloss": "one should know by division into seasons"
+      },
+      {
+       "term": "tatra",
+       "gloss": "among them"
+      },
+      {
+       "term": "ādityasya udag-ayanam",
+       "gloss": "the sun's northward course"
+      },
+      {
+       "term": "ādānam ca",
+       "gloss": "and ādāna, the taking-away"
+      },
+      {
+       "term": "trīn ṛtūn",
+       "gloss": "three seasons"
+      },
+      {
+       "term": "śiśira-ādīn grīṣma-antān",
+       "gloss": "beginning with śiśira, ending with grīṣma"
+      },
+      {
+       "term": "vyavasyet",
+       "gloss": "one should determine"
+      },
+      {
+       "term": "varṣa-ādīn hemanta-antān",
+       "gloss": "beginning with varṣā, ending with hemanta"
+      },
+      {
+       "term": "dakṣiṇa-ayanam visargam ca",
+       "gloss": "the southward course and visarga"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.5",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "5",
+   "sort_order": 5,
+   "meter": "Gadya (Prose)",
+   "sanskrit_devanagari": "विसर्गे पुनर्वायवो नातिरूक्षाः प्रवान्ति, इतरे पुनरादाने; सोमश्चाव्याहतबलः शिशिराभिर्भाभिरापूरयञ्जगदाप्याययति शश्वत्, अतो विसर्गः सौम्यः ।\nआदानं पुनराग्नेयं; तावेतावर्कवायू सोमश्च कालस्वभावमार्गपरिगृहीताः कालर्तुरसदोषदेहबलनिर्वृत्तिप्रत्ययभूताः समुपदिश्यन्ते ॥",
+   "transliteration": "visarge punarvāyavo nātirūkṣāḥ pravānti, itare punarādāne; somaścāvyāhatabalaḥ śiśirābhirbhābhirāpūrayañjagadāpyāyayati śaśvat, ato visargaḥ saumyaḥ |\nādānaṃ punarāgneyaṃ; tāvetāvarkavāyū somaśca kālasvabhāvamārgaparigṛhītāḥ kālarturasadoṣadehabalanirvṛttipratyayabhūtāḥ samupadiśyante ||",
+   "pada_breaks": [
+    "विसर्गे पुनर्वायवो नातिरूक्षाः प्रवान्ति, इतरे पुनरादाने; सोमश्चाव्याहतबलः शिशिराभिर्भाभिरापूरयञ्जगदाप्याययति शश्वत्, अतो विसर्गः सौम्यः ।",
+    "आदानं पुनराग्नेयं; तावेतावर्कवायू सोमश्च कालस्वभावमार्गपरिगृहीताः कालर्तुरसदोषदेहबलनिर्वृत्तिप्रत्ययभूताः समुपदिश्यन्ते ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "In visarga, moreover, winds blow not too dry; in ādāna, the opposite. And Soma (the moon), his strength unimpeded, continually gladdening the world, fills it with cool rays; hence visarga is saumya (lunar, gentle). Ādāna, on the other hand, is āgneya (fiery). These two — sun and wind, and Soma — governed by the course of time's own nature, are taught as the causes producing time, season, rasa, doṣa and bodily strength.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "visarge punar",
+       "gloss": "in visarga, moreover"
+      },
+      {
+       "term": "vāyavaḥ na ati-rūkṣāḥ pravānti",
+       "gloss": "winds blow not too dry"
+      },
+      {
+       "term": "itare punar ādāne",
+       "gloss": "the opposite in ādāna"
+      },
+      {
+       "term": "somaḥ ca",
+       "gloss": "and Soma, the moon"
+      },
+      {
+       "term": "avyāhata-balaḥ",
+       "gloss": "whose strength is unimpeded"
+      },
+      {
+       "term": "śiśirābhiḥ bhābhiḥ",
+       "gloss": "with cool rays"
+      },
+      {
+       "term": "āpūrayan jagat",
+       "gloss": "filling the world"
+      },
+      {
+       "term": "āpyāyayati śaśvat",
+       "gloss": "continually gladdens"
+      },
+      {
+       "term": "ataḥ visargaḥ saumyaḥ",
+       "gloss": "hence visarga is saumya"
+      },
+      {
+       "term": "ādānam punar āgneyam",
+       "gloss": "ādāna is āgneya, fiery"
+      },
+      {
+       "term": "tau etau arka-vāyū somaḥ ca",
+       "gloss": "these two, sun-and-wind, and Soma"
+      },
+      {
+       "term": "kāla-svabhāva-mārga-parigṛhītāḥ",
+       "gloss": "governed by the course of time's nature"
+      },
+      {
+       "term": "kāla-ṛtu-rasa-doṣa-deha-bala-nirvṛtti-pratyaya-bhūtāḥ",
+       "gloss": "causes producing time, season, rasa, doṣa, bodily strength"
+      },
+      {
+       "term": "samupadiśyante",
+       "gloss": "are taught"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.6",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "6",
+   "sort_order": 6,
+   "meter": "Gadya (Prose)",
+   "sanskrit_devanagari": "तत्र रविर्भाभिराददानो जगतः स्नेहं वायवस्तीव्ररूक्षाश्चोपशोषयन्तः शिशिरवसन्तग्रीष्मेषु यथाक्रमं रौक्ष्यमुत्पादयन्तो रूक्षान् रसांस्तिक्तकषायकटुकांश्चाभिवर्धयन्तो नृणां दौर्बल्यमावहन्ति ॥",
+   "transliteration": "tatra ravirbhābhirādadāno jagataḥ snehaṃ vāyavastīvrarūkṣāścopaśoṣayantaḥ śiśiravasantagrīṣmeṣu yathākramaṃ raukṣyamutpādayanto rūkṣān rasāṃstiktakaṣāyakaṭukāṃścābhivardhayanto nṛṇāṃ daurbalyamāvahanti ||",
+   "pada_breaks": [
+    "तत्र रविर्भाभिराददानो जगतः स्नेहं वायवस्तीव्ररूक्षाश्चोपशोषयन्तः शिशिरवसन्तग्रीष्मेषु यथाक्रमं रौक्ष्यमुत्पादयन्तो रूक्षान् रसांस्तिक्तकषायकटुकांश्चाभिवर्धयन्तो नृणां दौर्बल्यमावहन्ति ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "There, the sun taking away the world's unctuousness with his rays, and winds, intensely dry, drying it up, in śiśira, vasanta and grīṣma in due order produce dryness, increase the dry rasas — bitter, astringent and pungent — and bring about weakness in men.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "tatra",
+       "gloss": "there"
+      },
+      {
+       "term": "raviḥ bhābhiḥ ādadānaḥ",
+       "gloss": "the sun taking away with rays"
+      },
+      {
+       "term": "jagataḥ sneham",
+       "gloss": "the world's unctuousness"
+      },
+      {
+       "term": "vāyavaḥ tīvra-rūkṣāḥ ca",
+       "gloss": "and intensely dry winds"
+      },
+      {
+       "term": "upaśoṣayantaḥ",
+       "gloss": "drying up"
+      },
+      {
+       "term": "śiśira-vasanta-grīṣmeṣu yathā-kramam",
+       "gloss": "in śiśira, vasanta, grīṣma in order"
+      },
+      {
+       "term": "raukṣyam utpādayantaḥ",
+       "gloss": "producing dryness"
+      },
+      {
+       "term": "rūkṣān rasān",
+       "gloss": "dry rasas"
+      },
+      {
+       "term": "tikta-kaṣāya-kaṭukān ca",
+       "gloss": "bitter, astringent, pungent"
+      },
+      {
+       "term": "abhivardhayantaḥ",
+       "gloss": "increasing"
+      },
+      {
+       "term": "nṛṇām daurbalyam āvahanti",
+       "gloss": "bring weakness in men"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.7",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "7",
+   "sort_order": 7,
+   "meter": "Gadya (Prose)",
+   "sanskrit_devanagari": "वर्षाशरद्धेमन्तेषु तु दक्षिणाभिमुखेऽर्के कालमार्गमेघवातवर्षाभिहतप्रतापे, शशिनि चाव्याहतबले, माहेन्द्रसलिलप्रशान्तसन्तापे जगति, अरूक्षा रसाः प्रवर्धन्तेऽम्ललवणमधुरा यथाक्रमं तत्र बलमुपचीयते नृणामिति ॥",
+   "transliteration": "varṣāśaraddhemanteṣu tu dakṣiṇābhimukhe'rke kālamārgameghavātavarṣābhihatapratāpe, śaśini cāvyāhatabale, māhendrasalilapraśāntasantāpe jagati, arūkṣā rasāḥ pravardhante'mlalavaṇamadhurā yathākramaṃ tatra balamupacīyate nṛṇāmiti ||",
+   "pada_breaks": [
+    "वर्षाशरद्धेमन्तेषु तु दक्षिणाभिमुखेऽर्के कालमार्गमेघवातवर्षाभिहतप्रतापे, शशिनि चाव्याहतबले, माहेन्द्रसलिलप्रशान्तसन्तापे जगति, अरूक्षा रसाः प्रवर्धन्तेऽम्ललवणमधुरा यथाक्रमं तत्र बलमुपचीयते नृणामिति ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "caraka.net reads dakṣiṇābhimujhe'rke (apparent typo); Charaka Samhita Online reading adopted.",
+   "translations": {
+    "en": {
+     "text": "But in varṣā, śarad and hemanta, when the sun faces southward, his heat struck down by time, course, clouds, wind and rain, and the moon is of unimpeded strength, and the world is cooled by Māhendra (rain) water, the non-dry rasas increase — sour, salty and sweet in due order — and there strength accumulates in men.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "varṣā-śarad-hemanteṣu tu",
+       "gloss": "but in varṣā, śarad, hemanta"
+      },
+      {
+       "term": "dakṣiṇa-abhimukhe arke",
+       "gloss": "when the sun faces south"
+      },
+      {
+       "term": "kāla-mārga-megha-vāta-varṣā-abhihata-pratāpe",
+       "gloss": "his heat struck by time, course, cloud, wind, rain"
+      },
+      {
+       "term": "śaśini ca avyāhata-bale",
+       "gloss": "and the moon of unimpeded strength"
+      },
+      {
+       "term": "māhendra-salila-praśānta-santāpe jagati",
+       "gloss": "the world cooled by rain-water"
+      },
+      {
+       "term": "arūkṣāḥ rasāḥ pravardhante",
+       "gloss": "non-dry rasas increase"
+      },
+      {
+       "term": "amla-lavaṇa-madhurāḥ yathā-kramam",
+       "gloss": "sour, salty, sweet in order"
+      },
+      {
+       "term": "tatra balam upacīyate nṛṇām",
+       "gloss": "there strength accumulates in men"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.8",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "8",
+   "sort_order": 8,
+   "meter": "Padya",
+   "sanskrit_devanagari": "आदावन्ते च दौर्बल्यं विसर्गादानयोर्नृणाम् ।\nमध्ये मध्यबलं, त्वन्ते श्रेष्ठमग्रे च निर्दिशेत् ॥",
+   "transliteration": "ādāvante ca daurbalyaṃ visargādānayornṛṇām |\nmadhye madhyabalaṃ, tvante śreṣṭhamagre ca nirdiśet ||",
+   "pada_breaks": [
+    "आदावन्ते च दौर्बल्यं विसर्गादानयोर्नृणाम् ।",
+    "मध्ये मध्यबलं, त्वन्ते श्रेष्ठमग्रे च निर्दिशेत् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "Prefatory 'bhavanti catra' in Charaka Samhita Online ('bhavati catra' at caraka.net) not included in mula text.",
+   "translations": {
+    "en": {
+     "text": "Weakness of men is at the beginning and end of visarga and ādāna; in the middle, moderate strength; at the end [of visarga] and beginning [of ādāna] it should be declared best.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "ādau ante ca daurbalyam",
+       "gloss": "weakness at beginning and end"
+      },
+      {
+       "term": "visarga-ādānyoḥ nṛṇām",
+       "gloss": "of visarga and ādāna, in men"
+      },
+      {
+       "term": "madhye madhya-balam",
+       "gloss": "in the middle, moderate strength"
+      },
+      {
+       "term": "tu ante śreṣṭham agre ca",
+       "gloss": "but at the end and beginning, best"
+      },
+      {
+       "term": "nirdiśet",
+       "gloss": "one should declare"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.9",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "9",
+   "sort_order": 9,
+   "meter": "Padya",
+   "sanskrit_devanagari": "शीते शीतानिलस्पर्शसंरुद्धो बलिनां बली ।\nपक्ता भवति हेमन्ते मात्राद्रव्यगुरुक्षमः ॥",
+   "transliteration": "śīte śītānilasparśasaṃruddho balināṃ balī |\npaktā bhavati hemante mātrādravyagurukṣamaḥ ||",
+   "pada_breaks": [
+    "शीते शीतानिलस्पर्शसंरुद्धो बलिनां बली ।",
+    "पक्ता भवति हेमन्ते मात्राद्रव्यगुरुक्षमः ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "caraka.net reads saṃrūddho; Charaka Samhita Online saṃruddho adopted.",
+   "translations": {
+    "en": {
+     "text": "In the cold season, in hemanta, the digestive fire (paktā) of strong persons, confined by contact with cold wind, becomes strong, capable of [digesting] heavy food in measure and substance.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "śīte",
+       "gloss": "in the cold"
+      },
+      {
+       "term": "śīta-anila-sparśa-saṃruddhaḥ",
+       "gloss": "confined by contact with cold wind"
+      },
+      {
+       "term": "balinām balī paktā",
+       "gloss": "the strong digestive fire of the strong"
+      },
+      {
+       "term": "bhavati hemante",
+       "gloss": "becomes in hemanta"
+      },
+      {
+       "term": "mātrā-dravya-guru-kṣamaḥ",
+       "gloss": "capable of heavy [food] in measure and substance"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.10",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "10",
+   "sort_order": 10,
+   "meter": "Padya",
+   "sanskrit_devanagari": "स यदा नेन्धनं युक्तं लभते देहजं तदा ।\nरसं हिनस्त्यतो वायुः शीतः शीते प्रकुप्यति ॥",
+   "transliteration": "sa yadā nendhanaṃ yuktaṃ labhate dehajaṃ tadā |\nrasaṃ hinastyato vāyuḥ śītaḥ śīte prakupyati ||",
+   "pada_breaks": [
+    "स यदा नेन्धनं युक्तं लभते देहजं तदा ।",
+    "रसं हिनस्त्यतो वायुः शीतः शीते प्रकुप्यति ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "When it does not obtain suitable fuel consisting of the body['s food], then cold vāyu, in the cold season, destroys rasa and becomes aggravated.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "saḥ yadā",
+       "gloss": "when it (the fire)"
+      },
+      {
+       "term": "na indhanam yuktam labhate",
+       "gloss": "does not obtain suitable fuel"
+      },
+      {
+       "term": "deha-jam tadā",
+       "gloss": "consisting of the body, then"
+      },
+      {
+       "term": "rasam hinasti",
+       "gloss": "destroys rasa"
+      },
+      {
+       "term": "ataḥ vāyuḥ śītaḥ",
+       "gloss": "hence cold vāyu"
+      },
+      {
+       "term": "śīte prakupyati",
+       "gloss": "in cold becomes aggravated"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.11",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "11",
+   "sort_order": 11,
+   "meter": "Padya",
+   "sanskrit_devanagari": "तस्मात्तुषारसमये स्निग्धाम्ललवणान् रसान् ।\nऔदकानूपमांसानां मेद्यानामुपयोजयेत् ॥",
+   "transliteration": "tasmāttuṣārasamaye snigdhāmlalavaṇān rasān |\naudakānūpamāṃsānāṃ medyānāmupayojayet ||",
+   "pada_breaks": [
+    "तस्मात्तुषारसमये स्निग्धाम्ललवणान् रसान् ।",
+    "औदकानूपमांसानां मेद्यानामुपयोजयेत् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "Therefore, in the season of frost, one should use unctuous, sour and salty rasas, and the fatty meats of aquatic and marshy (ānūpa) animals.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "tasmāt tuṣāra-samaye",
+       "gloss": "therefore in frost season"
+      },
+      {
+       "term": "snigdha-amla-lavaṇān rasān",
+       "gloss": "unctuous, sour, salty rasas"
+      },
+      {
+       "term": "audaka-ānūpa-māṃsānām medyānām",
+       "gloss": "of fatty aquatic and marshy meats"
+      },
+      {
+       "term": "upayojayet",
+       "gloss": "one should use"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.12",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "12",
+   "sort_order": 12,
+   "meter": "Padya",
+   "sanskrit_devanagari": "बिलेशयानां मांसानि प्रसहानां भृतानि च ।\nभक्षयेन्मदिरां शीधुं मधु चानुपिबेन्नरः ॥",
+   "transliteration": "bileśayānāṃ māṃsāni prasahānāṃ bhṛtāni ca |\nbhakṣayenmadirāṃ śīdhuṃ madhu cānupibennaraḥ ||",
+   "pada_breaks": [
+    "बिलेशयानां मांसानि प्रसहानां भृतानि च ।",
+    "भक्षयेन्मदिरां शीधुं मधु चानुपिबेन्नरः ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "One should eat meats of burrowing animals and of prasaha (predatory) animals, well prepared, and a man should drink after them madira, śīdhu and madhu.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "bile-śayānām māṃsāni",
+       "gloss": "meats of burrow-dwelling animals"
+      },
+      {
+       "term": "prasahānām bhṛtāni ca",
+       "gloss": "and prepared [meats] of prasaha animals"
+      },
+      {
+       "term": "bhakṣayet",
+       "gloss": "one should eat"
+      },
+      {
+       "term": "madirām śīdhuṃ madhu ca",
+       "gloss": "madira, śīdhu and madhu"
+      },
+      {
+       "term": "anupibet naraḥ",
+       "gloss": "a man should drink after"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.13",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "13",
+   "sort_order": 13,
+   "meter": "Padya",
+   "sanskrit_devanagari": "गोरसानिक्षुविकृतीर्वसां तैलं नवौदनम् ।\nहेमन्तेऽभ्यस्यतस्तोयमुष्णं चायुर्न हीयते ॥",
+   "transliteration": "gorasānikṣuvikṛtīrvasāṃ tailaṃ navaudanam |\nhemante'bhyasyatastoyamuṣṇaṃ cāyurna hīyate ||",
+   "pada_breaks": [
+    "गोरसानिक्षुविकृतीर्वसां तैलं नवौदनम् ।",
+    "हेमन्तेऽभ्यस्यतस्तोयमुष्णं चायुर्न हीयते ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "For one who habitually uses in hemanta milk products, sugarcane preparations, fat, oil, new rice, and warm water, life does not diminish.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "go-rasān",
+       "gloss": "milk products"
+      },
+      {
+       "term": "ikṣu-vikṛtīḥ",
+       "gloss": "sugarcane preparations"
+      },
+      {
+       "term": "vasām tailam nava-odanam",
+       "gloss": "fat, oil, new rice"
+      },
+      {
+       "term": "hemante abhyasyataḥ",
+       "gloss": "for one habitually using in hemanta"
+      },
+      {
+       "term": "toyam uṣṇam ca",
+       "gloss": "and warm water"
+      },
+      {
+       "term": "āyuḥ na hīyate",
+       "gloss": "life does not diminish"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.14",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "14",
+   "sort_order": 14,
+   "meter": "Padya",
+   "sanskrit_devanagari": "अभ्यङ्गोत्सादनं मूर्ध्नि तैलं जेन्ताकमातपम् ।\nभजेद्भूमिगृहं चोष्णमुष्णं गर्भगृहं तथा ॥",
+   "transliteration": "abhyaṅgotsādanaṃ mūrdhni tailaṃ jentākamātapam |\nbhajedbhūmigṛhaṃ coṣṇamuṣṇaṃ garbhagṛhaṃ tathā ||",
+   "pada_breaks": [
+    "अभ्यङ्गोत्सादनं मूर्ध्नि तैलं जेन्ताकमातपम् ।",
+    "भजेद्भूमिगृहं चोष्णमुष्णं गर्भगृहं तथा ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "One should resort to oil-massage (abhyaṅga), unction-rubbing (utsādana), oil on the head, jentāka (sweat-chamber), sun [bathing], a warm underground chamber and likewise a warm inner chamber.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "abhyaṅga-utsādanam",
+       "gloss": "oil-massage and unction-rubbing"
+      },
+      {
+       "term": "mūrdhni tailam",
+       "gloss": "oil on the head"
+      },
+      {
+       "term": "jentākam ātapam",
+       "gloss": "jentāka sweat-chamber, sun"
+      },
+      {
+       "term": "bhajet",
+       "gloss": "one should resort to"
+      },
+      {
+       "term": "bhūmi-gṛham ca uṣṇam",
+       "gloss": "and a warm underground chamber"
+      },
+      {
+       "term": "uṣṇam garbha-gṛham tathā",
+       "gloss": "likewise a warm inner chamber"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.15",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "15",
+   "sort_order": 15,
+   "meter": "Padya",
+   "sanskrit_devanagari": "शीतेषु संवृतं सेव्यं यानं शयनमासनम् ।\nप्रावाराजिनकौषेयप्रवेणीकुथकास्तृतम् ॥",
+   "transliteration": "śīteṣu saṃvṛtaṃ sevyaṃ yānaṃ śayanamāsanam |\nprāvārājinakauṣeyapraveṇīkuthakāstṛtam ||",
+   "pada_breaks": [
+    "शीतेषु संवृतं सेव्यं यानं शयनमासनम् ।",
+    "प्रावाराजिनकौषेयप्रवेणीकुथकास्तृतम् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "In cold [seasons], conveyance, bed and seat should be used covered, spread with blankets, skins, silk, praveṇī cloth and thick coverings.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "śīteṣu",
+       "gloss": "in cold seasons"
+      },
+      {
+       "term": "saṃvṛtam sevyam",
+       "gloss": "covered should be used"
+      },
+      {
+       "term": "yānam śayanam āsanam",
+       "gloss": "conveyance, bed, seat"
+      },
+      {
+       "term": "prāvāra-ajina-kauṣeya-praveṇī-kuthaka-āstṛtam",
+       "gloss": "spread with blanket, skin, silk, praveṇī, thick cloth"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.16",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "16",
+   "sort_order": 16,
+   "meter": "Padya",
+   "sanskrit_devanagari": "गुरूष्णवासा दिग्धाङ्गो गुरुणाऽगुरुणा सदा ।\nशयने प्रमदां पीनां विशालोपचितस्तनीम् ॥",
+   "transliteration": "gurūṣṇavāsā digdhāṅgo guruṇā'guruṇā sadā |\nśayane pramadāṃ pīnāṃ viśālopacitastanīm ||",
+   "pada_breaks": [
+    "गुरूष्णवासा दिग्धाङ्गो गुरुणाऽगुरुणा सदा ।",
+    "शयने प्रमदां पीनां विशालोपचितस्तनीम् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "Wearing heavy warm clothes, body smeared thickly with aguru always, [one should embrace] in bed a full-bodied woman with large, well-developed breasts,",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "guru-uṣṇa-vāsāḥ",
+       "gloss": "wearing heavy warm clothes"
+      },
+      {
+       "term": "digdha-aṅgaḥ guruṇā aguruṇā sadā",
+       "gloss": "body smeared thickly with aguru always"
+      },
+      {
+       "term": "śayane",
+       "gloss": "in bed"
+      },
+      {
+       "term": "pramadām pīnām",
+       "gloss": "a full-bodied woman"
+      },
+      {
+       "term": "viśāla-upacita-stanīm",
+       "gloss": "with large, developed breasts"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.17",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "17",
+   "sort_order": 17,
+   "meter": "Padya",
+   "sanskrit_devanagari": "आलिङ्ग्यागुरुदिग्धाङ्गीं सुप्यात् समदमन्मथः ।\nप्रकामं च निषेवेत मैथुनं शिशिरागमे ॥",
+   "transliteration": "āliṅgyāgurudigdhāṅgīṃ supyāt samadamanmathaḥ |\nprakāmaṃ ca niṣeveta maithunaṃ śiśirāgame ||",
+   "pada_breaks": [
+    "आलिङ्ग्यागुरुदिग्धाङ्गीं सुप्यात् समदमन्मथः ।",
+    "प्रकामं च निषेवेत मैथुनं शिशिरागमे ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "embracing [her], her body smeared with aguru, one should sleep, with desire aroused; and one may indulge in sexual intercourse freely at the onset of śiśira.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "āliṅgya",
+       "gloss": "embracing"
+      },
+      {
+       "term": "aguru-digdha-aṅgīm",
+       "gloss": "her body smeared with aguru"
+      },
+      {
+       "term": "supyāt",
+       "gloss": "one should sleep"
+      },
+      {
+       "term": "samada-manmathaḥ",
+       "gloss": "with desire aroused"
+      },
+      {
+       "term": "prakāmam ca niṣeveta maithunam",
+       "gloss": "and may indulge freely in intercourse"
+      },
+      {
+       "term": "śiśira-āgame",
+       "gloss": "at śiśira's onset"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.18",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "18",
+   "sort_order": 18,
+   "meter": "Padya",
+   "sanskrit_devanagari": "वर्जयेदन्नपानानि वातलानि लघूनि च ।\nप्रवातं प्रमिताहारमुदमन्थं हिमागमे ॥",
+   "transliteration": "varjayedannapānāni vātalāni laghūni ca |\npravātaṃ pramitāhāramudamanthaṃ himāgame ||",
+   "pada_breaks": [
+    "वर्जयेदन्नपानानि वातलानि लघूनि च ।",
+    "प्रवातं प्रमिताहारमुदमन्थं हिमागमे ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "One should avoid foods and drinks that increase vāta and are light, exposure to wind, scanty food, and udamantha (parched-grain drink) at the coming of frost.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "varjayet anna-pānāni",
+       "gloss": "one should avoid food and drink"
+      },
+      {
+       "term": "vāta-lāni laghūni ca",
+       "gloss": "vāta-increasing and light"
+      },
+      {
+       "term": "pravātam",
+       "gloss": "exposure to wind"
+      },
+      {
+       "term": "pramita-āhāram",
+       "gloss": "scanty food"
+      },
+      {
+       "term": "udamantham",
+       "gloss": "udamantha drink"
+      },
+      {
+       "term": "hima-āgame",
+       "gloss": "at frost's coming"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.19",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "19",
+   "sort_order": 19,
+   "meter": "Padya",
+   "sanskrit_devanagari": "हेमन्तशिशिरौ तुल्यौ शिशिरेऽल्पं विशेषणम् ।\nरौक्ष्यमादानजं शीतं मेघमारुतवर्षजम् ॥",
+   "transliteration": "hemantaśiśirau tulyau śiśire'lpaṃ viśeṣaṇam |\nraukṣyamādānajaṃ śītaṃ meghamārutavarṣajam ||",
+   "pada_breaks": [
+    "हेमन्तशिशिरौ तुल्यौ शिशिरेऽल्पं विशेषणम् ।",
+    "रौक्ष्यमादानजं शीतं मेघमारुतवर्षजम् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "Hemanta and śiśira are alike; in śiśira there is a slight difference: dryness born of ādāna, and cold born of cloud, wind and rain.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "hemanta-śiśirau tulyau",
+       "gloss": "hemanta and śiśira are alike"
+      },
+      {
+       "term": "śiśire alpam viśeṣaṇam",
+       "gloss": "in śiśira a slight difference"
+      },
+      {
+       "term": "raukṣyam ādāna-jam",
+       "gloss": "dryness born of ādāna"
+      },
+      {
+       "term": "śītam megha-māruta-varṣa-jam",
+       "gloss": "cold born of cloud, wind, rain"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.20",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "20",
+   "sort_order": 20,
+   "meter": "Padya",
+   "sanskrit_devanagari": "तस्माद्धैमन्तिकः सर्वः शिशिरे विधिरिष्यते ।\nनिवातमुष्णं त्वधिकं शिशिरे गृहमाश्रयेत् ॥",
+   "transliteration": "tasmāddhaimantikaḥ sarvaḥ śiśire vidhiriṣyate |\nnivātamuṣṇaṃ tvadhikaṃ śiśire gṛhamāśrayet ||",
+   "pada_breaks": [
+    "तस्माद्धैमन्तिकः सर्वः शिशिरे विधिरिष्यते ।",
+    "निवातमुष्णं त्वधिकं शिशिरे गृहमाश्रयेत् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "Therefore the whole hemanta regimen is prescribed in śiśira; but in śiśira one should resort additionally to a windless, warm house.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "tasmāt haimantikaḥ sarvaḥ",
+       "gloss": "therefore the whole hemanta [regimen]"
+      },
+      {
+       "term": "śiśire vidhiḥ iṣyate",
+       "gloss": "is prescribed in śiśira"
+      },
+      {
+       "term": "nivātam uṣṇam tu adhikam",
+       "gloss": "but additionally windless and warm"
+      },
+      {
+       "term": "śiśire gṛham āśrayet",
+       "gloss": "in śiśira one should resort to a house"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.21",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "21",
+   "sort_order": 21,
+   "meter": "Padya",
+   "sanskrit_devanagari": "कटुतिक्तकषायाणि वातलानि लघूनि च ।\nवर्जयेदन्नपानानि शिशिरे शीतलानि च ॥",
+   "transliteration": "kaṭutiktakaṣāyāṇi vātalāni laghūni ca |\nvarjayedannapānāni śiśire śītalāni ca ||",
+   "pada_breaks": [
+    "कटुतिक्तकषायाणि वातलानि लघूनि च ।",
+    "वर्जयेदन्नपानानि शिशिरे शीतलानि च ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "Charaka Samhita Online has a stray ']' after this verse; caraka.net reads varajayed (apparent typo). Reading varjayed adopted.",
+   "translations": {
+    "en": {
+     "text": "One should avoid in śiśira foods and drinks that are pungent, bitter and astringent, vāta-increasing, light, and cold.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "kaṭu-tikta-kaṣāyāṇi",
+       "gloss": "pungent, bitter, astringent"
+      },
+      {
+       "term": "vāta-lāni laghūni ca",
+       "gloss": "vāta-increasing and light"
+      },
+      {
+       "term": "varjayet anna-pānāni",
+       "gloss": "one should avoid food and drink"
+      },
+      {
+       "term": "śiśire śītalāni ca",
+       "gloss": "in śiśira, and cold"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.22",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "22",
+   "sort_order": 22,
+   "meter": "Padya",
+   "sanskrit_devanagari": "वसन्ते निचितः श्लेष्मा दिनकृद्भाभिरीरितः ।\nकायाग्निं बाधते रोगांस्ततः प्रकुरुते बहून् ॥",
+   "transliteration": "vasante nicitaḥ śleṣmā dinakṛdbhābhirīritaḥ |\nkāyāgniṃ bādhate rogāṃstataḥ prakurute bahūn ||",
+   "pada_breaks": [
+    "वसन्ते निचितः श्लेष्मा दिनकृद्भाभिरीरितः ।",
+    "कायाग्निं बाधते रोगांस्ततः प्रकुरुते बहून् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "In vasanta, kapha accumulated [in winter], stirred by the sun's rays, obstructs the body's fire and thereby produces many diseases.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "vasante nicitaḥ śleṣmā",
+       "gloss": "in vasanta, accumulated kapha"
+      },
+      {
+       "term": "dina-kṛt-bhābhiḥ īritaḥ",
+       "gloss": "stirred by the sun's rays"
+      },
+      {
+       "term": "kāya-agnim bādhate",
+       "gloss": "obstructs the body-fire"
+      },
+      {
+       "term": "rogān tataḥ prakurute bahūn",
+       "gloss": "thereby produces many diseases"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.23",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "23",
+   "sort_order": 23,
+   "meter": "Padya",
+   "sanskrit_devanagari": "तस्माद्वसन्ते कर्माणि वमनादीनि कारयेत् ।\nगुर्वम्लस्निग्धमधुरं दिवास्वप्नं च वर्जयेत् ॥",
+   "transliteration": "tasmādvasante karmāṇi vamanādīni kārayet |\ngurvamlasnigdhamadhuraṃ divāsvapnaṃ ca varjayet ||",
+   "pada_breaks": [
+    "तस्माद्वसन्ते कर्माणि वमनादीनि कारयेत् ।",
+    "गुर्वम्लस्निग्धमधुरं दिवास्वप्नं च वर्जयेत् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "caraka.net reads kāreyet (apparent typo); Charaka Samhita Online kārayet adopted.",
+   "translations": {
+    "en": {
+     "text": "Therefore in vasanta one should have procedures such as vamana performed, and avoid heavy, sour, unctuous and sweet [food], and daytime sleep.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "tasmāt vasante",
+       "gloss": "therefore in vasanta"
+      },
+      {
+       "term": "karmāṇi vamana-ādīni kārayet",
+       "gloss": "one should have vamana etc. procedures done"
+      },
+      {
+       "term": "guru-amla-snigdha-madhuram",
+       "gloss": "heavy, sour, unctuous, sweet"
+      },
+      {
+       "term": "divā-svapnam ca varjayet",
+       "gloss": "and daytime sleep one should avoid"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.24",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "24",
+   "sort_order": 24,
+   "meter": "Padya",
+   "sanskrit_devanagari": "व्यायामोद्वर्तनं धूमं कवलग्रहमञ्जनम् ।\nसुखाम्बुना शौचविधिं शीलयेत् कुसुमागमे ॥",
+   "transliteration": "vyāyāmodvartanaṃ dhūmaṃ kavalagrahamañjanam |\nsukhāmbunā śaucavidhiṃ śīlayet kusumāgame ||",
+   "pada_breaks": [
+    "व्यायामोद्वर्तनं धूमं कवलग्रहमञ्जनम् ।",
+    "सुखाम्बुना शौचविधिं शीलयेत् कुसुमागमे ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "caraka.net reads śaucāvidhiṃ; Charaka Samhita Online śaucavidhiṃ adopted.",
+   "translations": {
+    "en": {
+     "text": "At the coming of flowers (vasanta) one should practise exercise, udvartana (powder-rubbing), smoking (dhūma), holding [liquid] in the mouth (kavala-graha), collyrium, and the cleansing procedure with lukewarm water.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "vyāyāma-udvartanam",
+       "gloss": "exercise and powder-rubbing"
+      },
+      {
+       "term": "dhūmam kavala-graham añjanam",
+       "gloss": "smoking, mouth-holding, collyrium"
+      },
+      {
+       "term": "sukha-ambunā śauca-vidhim",
+       "gloss": "cleansing procedure with lukewarm water"
+      },
+      {
+       "term": "śīlayet kusuma-āgame",
+       "gloss": "one should practise at flowers' coming"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.25",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "25",
+   "sort_order": 25,
+   "meter": "Padya",
+   "sanskrit_devanagari": "चन्दनागुरुदिग्धाङ्गो यवगोधूमभोजनः ।\nशारभं शाशमैणेयं मांसं लावकपिञ्जलम् ॥",
+   "transliteration": "candanāgurudigdhāṅgo yavagodhūmabhojanaḥ |\nśārabhaṃ śāśamaiṇeyaṃ māṃsaṃ lāvakapiñjalam ||",
+   "pada_breaks": [
+    "चन्दनागुरुदिग्धाङ्गो यवगोधूमभोजनः ।",
+    "शारभं शाशमैणेयं मांसं लावकपिञ्जलम् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "Body smeared with sandalwood and aguru, eating barley and wheat, [one should eat] meat of śarabha, hare, eṇa antelope, lāvaka and kapiñjala [partridges],",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "candana-aguru-digdha-aṅgaḥ",
+       "gloss": "body smeared with sandalwood and aguru"
+      },
+      {
+       "term": "yava-godhūma-bhojanaḥ",
+       "gloss": "eating barley and wheat"
+      },
+      {
+       "term": "śārabham śāśam aiṇeyam māṃsam",
+       "gloss": "meat of śarabha, hare, eṇa"
+      },
+      {
+       "term": "lāvaka-kapiñjalam",
+       "gloss": "lāvaka and kapiñjala"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.26",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "26",
+   "sort_order": 26,
+   "meter": "Padya",
+   "sanskrit_devanagari": "भक्षयेन्निर्गदं सीधुं पिबेन्माध्वीकमेव वा ।\nवसन्तेऽनुभवेत् स्त्रीणां काननानां च यौवनम् ॥",
+   "transliteration": "bhakṣayennirgadaṃ sīdhuṃ pibenmādhvīkameva vā |\nvasante'nubhavet strīṇāṃ kānanānāṃ ca yauvanam ||",
+   "pada_breaks": [
+    "भक्षयेन्निर्गदं सीधुं पिबेन्माध्वीकमेव वा ।",
+    "वसन्तेऽनुभवेत् स्त्रीणां काननानां च यौवनम् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "one should eat [such meat] and drink faultless śīdhu or mādhvīka; in vasanta one should experience the youthfulness of women and of groves.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "bhakṣayet",
+       "gloss": "one should eat"
+      },
+      {
+       "term": "nirgadam sīdhuṃ pibet",
+       "gloss": "drink faultless śīdhu"
+      },
+      {
+       "term": "mādhvīkam eva vā",
+       "gloss": "or mādhvīka"
+      },
+      {
+       "term": "vasante anubhavet",
+       "gloss": "in vasanta one should experience"
+      },
+      {
+       "term": "strīṇām kānanānām ca yauvanam",
+       "gloss": "youthfulness of women and groves"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.27",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "27",
+   "sort_order": 27,
+   "meter": "Padya",
+   "sanskrit_devanagari": "मयूखैर्जगतः स्नेहं ग्रीष्मे पेपीयते रविः ।\nस्वादु शीतं द्रवं स्निग्धमन्नपानं तदा हितम् ॥",
+   "transliteration": "mayūkhairjagataḥ snehaṃ grīṣme pepīyate raviḥ |\nsvādu śītaṃ dravaṃ snigdhamannapānaṃ tadā hitam ||",
+   "pada_breaks": [
+    "मयूखैर्जगतः स्नेहं ग्रीष्मे पेपीयते रविः ।",
+    "स्वादु शीतं द्रवं स्निग्धमन्नपानं तदा हितम् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "In grīṣma the sun drinks up the world's unctuousness with his rays; then sweet, cold, liquid and unctuous food and drink are wholesome.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "mayūkhaiḥ jagataḥ sneham",
+       "gloss": "with rays, the world's unctuousness"
+      },
+      {
+       "term": "grīṣme pepīyate raviḥ",
+       "gloss": "in grīṣma the sun drinks up"
+      },
+      {
+       "term": "svādu śītam dravam snigdham",
+       "gloss": "sweet, cold, liquid, unctuous"
+      },
+      {
+       "term": "anna-pānam tadā hitam",
+       "gloss": "food and drink then wholesome"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.28",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "28",
+   "sort_order": 28,
+   "meter": "Padya",
+   "sanskrit_devanagari": "शीतं सशर्करं मन्थं जाङ्गलान्मृगपक्षिणः ।\nघृतं पयः सशाल्यन्नं भजन् ग्रीष्मे न सीदति ॥",
+   "transliteration": "śītaṃ saśarkaraṃ manthaṃ jāṅgalānmṛgapakṣiṇaḥ |\nghṛtaṃ payaḥ saśālyannaṃ bhajan grīṣme na sīdati ||",
+   "pada_breaks": [
+    "शीतं सशर्करं मन्थं जाङ्गलान्मृगपक्षिणः ।",
+    "घृतं पयः सशाल्यन्नं भजन् ग्रीष्मे न सीदति ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "Using cold mantha with sugar, animals and birds of dry land (jāṅgala), ghee, milk and rice-food with śāli, one does not sink down in grīṣma.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "śītam sa-śarkaram mantham",
+       "gloss": "cold mantha with sugar"
+      },
+      {
+       "term": "jāṅgalān mṛga-pakṣiṇaḥ",
+       "gloss": "jāṅgala animals and birds"
+      },
+      {
+       "term": "ghṛtam payaḥ sa-śāli-annam",
+       "gloss": "ghee, milk, food with śāli rice"
+      },
+      {
+       "term": "bhajan grīṣme na sīdati",
+       "gloss": "using, in grīṣma does not sink"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.29",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "29",
+   "sort_order": 29,
+   "meter": "Padya",
+   "sanskrit_devanagari": "मद्यमल्पं न वा पेयमथवा सुबहूदकम् ।\nलवणाम्लकटूष्णानि व्यायामं च विवर्जयेत् ॥",
+   "transliteration": "madyamalpaṃ na vā peyamathavā subahūdakam |\nlavaṇāmlakaṭūṣṇāni vyāyāmaṃ ca vivarjayet ||",
+   "pada_breaks": [
+    "मद्यमल्पं न वा पेयमथवा सुबहूदकम् ।",
+    "लवणाम्लकटूष्णानि व्यायामं च विवर्जयेत् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "caraka.net reads lavaṇāmlakatūṣṇāni (apparent typo); Charaka Samhita Online lavaṇāmlakaṭūṣṇāni adopted.",
+   "translations": {
+    "en": {
+     "text": "Wine should be drunk little or not at all, or with much water; one should avoid salty, sour, pungent and hot [things], and exercise.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "madyam alpam na vā peyam",
+       "gloss": "wine little or not to be drunk"
+      },
+      {
+       "term": "athavā su-bahu-udakam",
+       "gloss": "or with much water"
+      },
+      {
+       "term": "lavaṇa-amla-kaṭu-uṣṇāni",
+       "gloss": "salty, sour, pungent, hot"
+      },
+      {
+       "term": "vyāyāmam ca vivarjayet",
+       "gloss": "and exercise one should avoid"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.30",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "30",
+   "sort_order": 30,
+   "meter": "Padya",
+   "sanskrit_devanagari": "दिवा शीतगृहे निद्रां निशि चन्द्रांशुशीतले ।\nभजेच्चन्दनदिग्धाङ्गः प्रवाते हर्म्यमस्तके ॥",
+   "transliteration": "divā śītagṛhe nidrāṃ niśi candrāṃśuśītale |\nbhajeccandanadigdhāṅgaḥ pravāte harmyamastake ||",
+   "pada_breaks": [
+    "दिवा शीतगृहे निद्रां निशि चन्द्रांशुशीतले ।",
+    "भजेच्चन्दनदिग्धाङ्गः प्रवाते हर्म्यमस्तके ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "caraka.net second line differs (candrāṃśuśītalaiḥ / sevyamāno bhajedāsyāṃ muktāmaṇivibhūṣitaḥ, duplicating v.31); Charaka Samhita Online reading adopted — verify against NSP 1941.",
+   "translations": {
+    "en": {
+     "text": "By day sleep in a cold house, by night on a breezy terrace-top cooled by moonbeams, body smeared with sandalwood, one should resort [to rest].",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "divā śīta-gṛhe nidrām",
+       "gloss": "by day sleep in cold house"
+      },
+      {
+       "term": "niśi candra-aṃśu-śītale",
+       "gloss": "by night, cooled by moonbeams"
+      },
+      {
+       "term": "bhajet candana-digdha-aṅgaḥ",
+       "gloss": "one should resort, body smeared with sandalwood"
+      },
+      {
+       "term": "pravāte harmya-mastake",
+       "gloss": "on a breezy terrace-top"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.31",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "31",
+   "sort_order": 31,
+   "meter": "Padya",
+   "sanskrit_devanagari": "व्यजनैः पाणिसंस्पर्शैश्चन्दनोदकशीतलैः ।\nसेव्यमानो भजेदास्यां मुक्तामणिविभूषितः ॥",
+   "transliteration": "vyajanaiḥ pāṇisaṃsparśaiścandanodakaśītalaiḥ |\nsevyamāno bhajedāsyāṃ muktāmaṇivibhūṣitaḥ ||",
+   "pada_breaks": [
+    "व्यजनैः पाणिसंस्पर्शैश्चन्दनोदकशीतलैः ।",
+    "सेव्यमानो भजेदास्यां मुक्तामणिविभूषितः ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "Attended by fans, by touches of hands, cool with sandalwood water, adorned with pearls and gems, one should sit at ease.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "vyajanaiḥ",
+       "gloss": "by fans"
+      },
+      {
+       "term": "pāṇi-saṃsparśaiḥ",
+       "gloss": "by touches of hands"
+      },
+      {
+       "term": "candana-udaka-śītalaiḥ",
+       "gloss": "cool with sandalwood water"
+      },
+      {
+       "term": "sevyamānaḥ bhajet āsyām",
+       "gloss": "attended, one should sit"
+      },
+      {
+       "term": "muktā-maṇi-vibhūṣitaḥ",
+       "gloss": "adorned with pearls and gems"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.32",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "32",
+   "sort_order": 32,
+   "meter": "Padya",
+   "sanskrit_devanagari": "काननानि च शीतानि जलानि कुसुमानि च ।\nग्रीष्मकाले निषेवेत मैथुनाद्विरतो नरः ॥",
+   "transliteration": "kānanāni ca śītāni jalāni kusumāni ca |\ngrīṣmakāle niṣeveta maithunādvirato naraḥ ||",
+   "pada_breaks": [
+    "काननानि च शीतानि जलानि कुसुमानि च ।",
+    "ग्रीष्मकाले निषेवेत मैथुनाद्विरतो नरः ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "In grīṣma season a man, abstaining from sexual intercourse, should resort to cool groves, waters and flowers.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "kānanāni ca śītāni",
+       "gloss": "and cool groves"
+      },
+      {
+       "term": "jalāni kusumāni ca",
+       "gloss": "waters and flowers"
+      },
+      {
+       "term": "grīṣma-kāle niṣeveta",
+       "gloss": "in grīṣma season should resort to"
+      },
+      {
+       "term": "maithunāt virataḥ naraḥ",
+       "gloss": "a man abstaining from intercourse"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.33",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "33",
+   "sort_order": 33,
+   "meter": "Padya",
+   "sanskrit_devanagari": "आदानदुर्बले देहे पक्ता भवति दुर्बलः ।\nस वर्षास्वनिलादीनां दूषणैर्बाध्यते पुनः ॥",
+   "transliteration": "ādānadurbale dehe paktā bhavati durbalaḥ |\nsa varṣāsvanilādīnāṃ dūṣaṇairbādhyate punaḥ ||",
+   "pada_breaks": [
+    "आदानदुर्बले देहे पक्ता भवति दुर्बलः ।",
+    "स वर्षास्वनिलादीनां दूषणैर्बाध्यते पुनः ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "In a body weakened by ādāna, the digestive fire becomes weak; it is further afflicted in varṣā by the vitiating factors of vāta and the rest.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "ādāna-durbale dehe",
+       "gloss": "in body weakened by ādāna"
+      },
+      {
+       "term": "paktā bhavati durbalaḥ",
+       "gloss": "digestive fire becomes weak"
+      },
+      {
+       "term": "saḥ varṣāsu",
+       "gloss": "it in varṣā"
+      },
+      {
+       "term": "anila-ādīnām dūṣaṇaiḥ",
+       "gloss": "by vitiators of vāta etc."
+      },
+      {
+       "term": "bādhyate punaḥ",
+       "gloss": "is further afflicted"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.34",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "34",
+   "sort_order": 34,
+   "meter": "Padya",
+   "sanskrit_devanagari": "भूबाष्पान्मेघनिस्यन्दात् पाकादम्लाज्जलस्य च ।\nवर्षास्वग्निबले क्षीणे कुप्यन्ति पवनादयः ॥",
+   "transliteration": "bhūbāṣpānmeghanisyandāt pākādamlājjalasya ca |\nvarṣāsvagnibale kṣīṇe kupyanti pavanādayaḥ ||",
+   "pada_breaks": [
+    "भूबाष्पान्मेघनिस्यन्दात् पाकादम्लाज्जलस्य च ।",
+    "वर्षास्वग्निबले क्षीणे कुप्यन्ति पवनादयः ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "From vapour of the earth, from cloud-pouring, and from the sour transformation (pāka) of water, when fire-strength is diminished in varṣā, vāta and the rest become aggravated.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "bhū-bāṣpāt",
+       "gloss": "from earth-vapour"
+      },
+      {
+       "term": "megha-nisyandāt",
+       "gloss": "from cloud-pouring"
+      },
+      {
+       "term": "pākāt amlāt jalasya ca",
+       "gloss": "and from sour transformation of water"
+      },
+      {
+       "term": "varṣāsu agni-bale kṣīṇe",
+       "gloss": "in varṣā, fire-strength diminished"
+      },
+      {
+       "term": "kupyanti pavana-ādayaḥ",
+       "gloss": "vāta etc. become aggravated"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.35",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "35",
+   "sort_order": 35,
+   "meter": "Padya",
+   "sanskrit_devanagari": "तस्मात् साधारणः सर्वो विधिर्वर्षासु शस्यते ।\nउदमन्थं दिवास्वप्नमवश्यायं नदीजलम् ॥",
+   "transliteration": "tasmāt sādhāraṇaḥ sarvo vidhirvarṣāsu śasyate |\nudamanthaṃ divāsvapnamavaśyāyaṃ nadījalam ||",
+   "pada_breaks": [
+    "तस्मात् साधारणः सर्वो विधिर्वर्षासु शस्यते ।",
+    "उदमन्थं दिवास्वप्नमवश्यायं नदीजलम् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "Charaka Samhita Online line is garbled at vidhirvarṣāsu; reading confirmed from its IAST and caraka.net (which reads sarsvo for sarvo, apparent typo).",
+   "translations": {
+    "en": {
+     "text": "Therefore in varṣā the whole moderate (sādhāraṇa) regimen is recommended. Udamantha, daytime sleep, dew, river water,",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "tasmāt sādhāraṇaḥ sarvaḥ vidhiḥ",
+       "gloss": "therefore the whole moderate regimen"
+      },
+      {
+       "term": "varṣāsu śasyate",
+       "gloss": "in varṣā is recommended"
+      },
+      {
+       "term": "udamantham divā-svapnam",
+       "gloss": "udamantha, daytime sleep"
+      },
+      {
+       "term": "avaśyāyam nadī-jalam",
+       "gloss": "dew, river water"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.36",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "36",
+   "sort_order": 36,
+   "meter": "Padya",
+   "sanskrit_devanagari": "व्यायाममातपं चैव व्यवायं चात्र वर्जयेत् ।\nपानभोजनसंस्कारान् प्रायः क्षौद्रान्वितान् भजेत् ॥",
+   "transliteration": "vyāyāmamātapaṃ caiva vyavāyaṃ cātra varjayet |\npānabhojanasaṃskārān prāyaḥ kṣaudrānvitān bhajet ||",
+   "pada_breaks": [
+    "व्यायाममातपं चैव व्यवायं चात्र वर्जयेत् ।",
+    "पानभोजनसंस्कारान् प्रायः क्षौद्रान्वितान् भजेत् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "exercise, sun and sexual intercourse one should avoid here; one should use preparations of drink and food mostly mixed with honey.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "vyāyāmam ātapam ca eva",
+       "gloss": "exercise and sun"
+      },
+      {
+       "term": "vyavāyam ca atra varjayet",
+       "gloss": "and intercourse here avoid"
+      },
+      {
+       "term": "pāna-bhojana-saṃskārān",
+       "gloss": "preparations of drink and food"
+      },
+      {
+       "term": "prāyaḥ kṣaudra-anvitān bhajet",
+       "gloss": "mostly with honey, use"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.37",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "37",
+   "sort_order": 37,
+   "meter": "Padya",
+   "sanskrit_devanagari": "व्यक्ताम्ललवणस्नेहं वातवर्षाकुलेऽहनि ।\nविशेषशीते भोक्तव्यं वर्षास्वनिलशान्तये ॥",
+   "transliteration": "vyaktāmlalavaṇasnehaṃ vātavarṣākule'hani |\nviśeṣaśīte bhoktavyaṃ varṣāsvanilaśāntaye ||",
+   "pada_breaks": [
+    "व्यक्ताम्ललवणस्नेहं वातवर्षाकुलेऽहनि ।",
+    "विशेषशीते भोक्तव्यं वर्षास्वनिलशान्तये ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "caraka.net reads varṣāsvanalaśāntaye (and vātārṣākule, apparent typo); Charaka Samhita Online anilaśāntaye adopted — verify against NSP 1941.",
+   "translations": {
+    "en": {
+     "text": "On a day disturbed by wind and rain, especially cold, food with manifest sour, salty and unctuous [qualities] should be eaten in varṣā for pacification of vāta.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "vyakta-amla-lavaṇa-sneham",
+       "gloss": "with manifest sour, salty, unctuousness"
+      },
+      {
+       "term": "vāta-varṣā-ākule ahani",
+       "gloss": "on day disturbed by wind and rain"
+      },
+      {
+       "term": "viśeṣa-śīte bhoktavyam",
+       "gloss": "especially cold, should be eaten"
+      },
+      {
+       "term": "varṣāsu anila-śāntaye",
+       "gloss": "in varṣā for vāta pacification"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.38",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "38",
+   "sort_order": 38,
+   "meter": "Padya",
+   "sanskrit_devanagari": "अग्निसंरक्षणवता यवगोधूमशालयः ।\nपुराणा जाङ्गलैर्मांसैर्भोज्या यूषैश्च संस्कृतैः ॥",
+   "transliteration": "agnisaṃrakṣaṇavatā yavagodhūmaśālayaḥ |\npurāṇā jāṅgalairmāṃsairbhojyā yūṣaiśca saṃskṛtaiḥ ||",
+   "pada_breaks": [
+    "अग्निसंरक्षणवता यवगोधूमशालयः ।",
+    "पुराणा जाङ्गलैर्मांसैर्भोज्या यूषैश्च संस्कृतैः ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "caraka.net reads jāṅgalaiarmāṃsair (apparent typo); Charaka Samhita Online reading adopted.",
+   "translations": {
+    "en": {
+     "text": "By one protecting the digestive fire, old barley, wheat and śāli should be eaten with jāṅgala meats and with prepared soups (yūṣa).",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "agni-saṃrakṣaṇavatā",
+       "gloss": "by one protecting fire"
+      },
+      {
+       "term": "yava-godhūma-śālayaḥ purāṇāḥ",
+       "gloss": "old barley, wheat, śāli"
+      },
+      {
+       "term": "jāṅgalaiḥ māṃsaiḥ bhojyāḥ",
+       "gloss": "to be eaten with jāṅgala meats"
+      },
+      {
+       "term": "yūṣaiḥ ca saṃskṛtaiḥ",
+       "gloss": "and prepared soups"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.39",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "39",
+   "sort_order": 39,
+   "meter": "Padya",
+   "sanskrit_devanagari": "पिबेत् क्षौद्रान्वितं चाल्पं माध्वीकारिष्टमम्बु वा ।\nमाहेन्द्रं तप्तशीतं वा कौपं सारसमेव वा ॥",
+   "transliteration": "pibet kṣaudrānvitaṃ cālpaṃ mādhvīkāriṣṭamambu vā |\nmāhendraṃ taptaśītaṃ vā kaupaṃ sārasameva vā ||",
+   "pada_breaks": [
+    "पिबेत् क्षौद्रान्वितं चाल्पं माध्वीकारिष्टमम्बु वा ।",
+    "माहेन्द्रं तप्तशीतं वा कौपं सारसमेव वा ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "One should drink a little mādhvīka or ariṣṭa mixed with honey, or water — rain (māhendra) water, boiled-and-cooled, or well water, or lake water.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "pibet kṣaudra-anvitam ca alpam",
+       "gloss": "drink little, mixed with honey"
+      },
+      {
+       "term": "mādhvīka-ariṣṭam ambhu vā",
+       "gloss": "mādhvīka, ariṣṭa, or water"
+      },
+      {
+       "term": "māhendram tapta-śītam vā",
+       "gloss": "rain water or boiled-cooled"
+      },
+      {
+       "term": "kaupam sārasam eva vā",
+       "gloss": "well or lake [water]"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.40",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "40",
+   "sort_order": 40,
+   "meter": "Padya",
+   "sanskrit_devanagari": "प्रघर्षोद्वर्तनस्नानगन्धमाल्यपरो भवेत् ।\nलघुशुद्धाम्बरः स्थानं भजेदक्लेदि वार्षिकम् ॥",
+   "transliteration": "pragharṣodvartanasnānagandhamālyaparo bhavet |\nlaghuśuddhāmbaraḥ sthānaṃ bhajedakledi vārṣikam ||",
+   "pada_breaks": [
+    "प्रघर्षोद्वर्तनस्नानगन्धमाल्यपरो भवेत् ।",
+    "लघुशुद्धाम्बरः स्थानं भजेदक्लेदि वार्षिकम् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "caraka.net reads laguśuddhāmbaraḥ (apparent typo); Charaka Samhita Online laghu- adopted.",
+   "translations": {
+    "en": {
+     "text": "One should be devoted to rubbing (pragharṣa), udvartana, bathing, perfumes and garlands, wear light clean clothes, and resort to a dwelling free from dampness in the rainy season.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "pragharṣa-udvartana-snāna-gandha-mālya-paraḥ bhavet",
+       "gloss": "be devoted to rubbing, udvartana, bath, perfume, garlands"
+      },
+      {
+       "term": "laghu-śuddha-ambaraḥ",
+       "gloss": "wearing light clean clothes"
+      },
+      {
+       "term": "sthānam bhajet akledi vārṣikam",
+       "gloss": "resort to damp-free rainy dwelling"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.41",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "41",
+   "sort_order": 41,
+   "meter": "Padya",
+   "sanskrit_devanagari": "वर्षाशीतोचिताङ्गानां सहसैवार्करश्मिभिः ।\nतप्तानामाचितं पित्तं प्रायः शरदि कुप्यति ॥",
+   "transliteration": "varṣāśītocitāṅgānāṃ sahasaivārkaraśmibhiḥ |\ntaptānāmācitaṃ pittaṃ prāyaḥ śaradi kupyati ||",
+   "pada_breaks": [
+    "वर्षाशीतोचिताङ्गानां सहसैवार्करश्मिभिः ।",
+    "तप्तानामाचितं पित्तं प्रायः शरदि कुप्यति ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "For those whose bodies are accustomed to the cold of varṣā, pitta accumulated [then], suddenly heated by sun-rays, generally becomes aggravated in śarad.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "varṣā-śīta-ucita-aṅgānām",
+       "gloss": "of those accustomed to varṣā cold"
+      },
+      {
+       "term": "sahasā eva arka-raśmibhiḥ taptānām",
+       "gloss": "suddenly heated by sun-rays"
+      },
+      {
+       "term": "ācitam pittam",
+       "gloss": "accumulated pitta"
+      },
+      {
+       "term": "prāyaḥ śaradi kupyati",
+       "gloss": "generally aggravates in śarad"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.42",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "42",
+   "sort_order": 42,
+   "meter": "Padya",
+   "sanskrit_devanagari": "तत्रान्नपानं मधुरं लघु शीतं सतिक्तकम् ।\nपित्तप्रशमनं सेव्यं मात्रया सुप्रकाङ्क्षितैः ॥",
+   "transliteration": "tatrānnapānaṃ madhuraṃ laghu śītaṃ satiktakam |\npittapraśamanaṃ sevyaṃ mātrayā suprakāṅkṣitaiḥ ||",
+   "pada_breaks": [
+    "तत्रान्नपानं मधुरं लघु शीतं सतिक्तकम् ।",
+    "पित्तप्रशमनं सेव्यं मात्रया सुप्रकाङ्क्षितैः ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "There food and drink that are sweet, light, cold, with bitter, and pitta-pacifying should be used in measure by those who desire [food] well.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "tatra anna-pānam",
+       "gloss": "there food and drink"
+      },
+      {
+       "term": "madhuram laghu śītam sa-tiktakam",
+       "gloss": "sweet, light, cold, with bitter"
+      },
+      {
+       "term": "pitta-praśamanam sevyam mātrayā",
+       "gloss": "pitta-pacifying, used in measure"
+      },
+      {
+       "term": "su-prakāṅkṣitaiḥ",
+       "gloss": "by those desiring well"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.43",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "43",
+   "sort_order": 43,
+   "meter": "Padya",
+   "sanskrit_devanagari": "लावान् कपिञ्जलानेणानुरभ्राञ्छरभान् शशान् ।\nशालीन् सयवगोधूमान् सेव्यानाहुर्घनात्यये ॥",
+   "transliteration": "lāvān kapiñjalāneṇānurabhrāñcharabhān śaśān |\nśālīn sayavagodhūmān sevyānāhurghanātyaye ||",
+   "pada_breaks": [
+    "लावान् कपिञ्जलानेणानुरभ्राञ्छरभान् शशान् ।",
+    "शालीन् सयवगोधूमान् सेव्यानाहुर्घनात्यये ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "caraka.net reads śrabhān and dhanātyaye (apparent typos); Charaka Samhita Online reading adopted.",
+   "translations": {
+    "en": {
+     "text": "At the end of clouds (śarad) they declare lāvaka, kapiñjala, eṇa, urabhra (sheep), śarabha and hare, and śāli with barley and wheat, fit to be used.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "lāvān kapiñjalān eṇān",
+       "gloss": "lāvaka, kapiñjala, eṇa"
+      },
+      {
+       "term": "urabhrān śarabhān śaśān",
+       "gloss": "sheep, śarabha, hares"
+      },
+      {
+       "term": "śālīn sa-yava-godhūmān",
+       "gloss": "śāli with barley and wheat"
+      },
+      {
+       "term": "sevyān āhuḥ ghana-atyaye",
+       "gloss": "declare fit to use at clouds' end"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.44",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "44",
+   "sort_order": 44,
+   "meter": "Padya",
+   "sanskrit_devanagari": "तिक्तस्य सर्पिषः पानं विरेको रक्तमोक्षणम् ।\nधाराधरात्यये कार्यमातपस्य च वर्जनम् ॥",
+   "transliteration": "tiktasya sarpiṣaḥ pānaṃ vireko raktamokṣaṇam |\ndhārādharātyaye kāryamātapasya ca varjanam ||",
+   "pada_breaks": [
+    "तिक्तस्य सर्पिषः पानं विरेको रक्तमोक्षणम् ।",
+    "धाराधरात्यये कार्यमातपस्य च वर्जनम् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "Drinking bitter ghee, purgation (vireka) and bloodletting should be done at the end of the rains, and avoidance of sun.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "tiktasya sarpiṣaḥ pānam",
+       "gloss": "drinking bitter ghee"
+      },
+      {
+       "term": "virekaḥ rakta-mokṣaṇam",
+       "gloss": "purgation, bloodletting"
+      },
+      {
+       "term": "dhārā-dhara-atyaye kāryam",
+       "gloss": "to be done at rains' end"
+      },
+      {
+       "term": "ātapasya ca varjanam",
+       "gloss": "and avoidance of sun"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.45",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "45",
+   "sort_order": 45,
+   "meter": "Padya",
+   "sanskrit_devanagari": "वसां तैलमवश्यायमौदकानूपमामिषम् ।\nक्षारं दधि दिवास्वप्नं प्राग्वातं चात्र वर्जयेत् ॥",
+   "transliteration": "vasāṃ tailamavaśyāyamaudakānūpamāmiṣam |\nkṣāraṃ dadhi divāsvapnaṃ prāgvātaṃ cātra varjayet ||",
+   "pada_breaks": [
+    "वसां तैलमवश्यायमौदकानूपमामिषम् ।",
+    "क्षारं दधि दिवास्वप्नं प्राग्वातं चात्र वर्जयेत् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "Fat, oil, dew, aquatic and marshy meat, alkali (kṣāra), curd (dadhi), daytime sleep and east wind one should avoid here.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "vasām tailam avaśyāyam",
+       "gloss": "fat, oil, dew"
+      },
+      {
+       "term": "audaka-ānūpa-āmiṣam",
+       "gloss": "aquatic and marshy meat"
+      },
+      {
+       "term": "kṣāram dadhi divā-svapnam",
+       "gloss": "alkali, curd, daytime sleep"
+      },
+      {
+       "term": "prāg-vātam ca atra varjayet",
+       "gloss": "and east wind here avoid"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.46",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "46",
+   "sort_order": 46,
+   "meter": "Padya",
+   "sanskrit_devanagari": "दिवा सूर्यांशुसन्तप्तं निशि चन्द्रांशुशीतलम् ।\nकालेन पक्वं निर्दोषमगस्त्येनाविषीकृतम् ॥",
+   "transliteration": "divā sūryāṃśusantaptaṃ niśi candrāṃśuśītalam |\nkālena pakvaṃ nirdoṣamagastyenāviṣīkṛtam ||",
+   "pada_breaks": [
+    "दिवा सूर्यांशुसन्तप्तं निशि चन्द्रांशुशीतलम् ।",
+    "कालेन पक्वं निर्दोषमगस्त्येनाविषीकृतम् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "caraka.net reads sūryāṃśusaṃtaptaṃ; Charaka Samhita Online santaptaṃ adopted.",
+   "translations": {
+    "en": {
+     "text": "[Water] heated by day by sun-rays, cooled by night by moonbeams, ripened by time, free of doṣa, rendered non-poisonous by Agastya,",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "divā sūrya-aṃśu-santaptam",
+       "gloss": "by day heated by sun-rays"
+      },
+      {
+       "term": "niśi candra-aṃśu-śītalam",
+       "gloss": "by night cooled by moonbeams"
+      },
+      {
+       "term": "kālena pakvam nirdoṣam",
+       "gloss": "ripened by time, doṣa-free"
+      },
+      {
+       "term": "agastyena aviṣī-kṛtam",
+       "gloss": "made non-poisonous by Agastya"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.47",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "47",
+   "sort_order": 47,
+   "meter": "Padya",
+   "sanskrit_devanagari": "हंसोदकमिति ख्यातं शारदं विमलं शुचि ।\nस्नानपानावगाहेषु हितमम्बु यथाऽमृतम् ॥",
+   "transliteration": "haṃsodakamiti khyātaṃ śāradaṃ vimalaṃ śuci |\nsnānapānāvagāheṣu hitamambu yathā'mṛtam ||",
+   "pada_breaks": [
+    "हंसोदकमिति ख्यातं शारदं विमलं शुचि ।",
+    "स्नानपानावगाहेषु हितमम्बु यथाऽमृतम् ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "is known as haṃsodaka; autumnal, clear and pure water, wholesome in bathing, drinking and immersion, like nectar.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "haṃsa-udakam iti khyātam",
+       "gloss": "known as haṃsodaka"
+      },
+      {
+       "term": "śāradam vimalam śuci",
+       "gloss": "autumnal, clear, pure"
+      },
+      {
+       "term": "snāna-pāna-avagāheṣu hitam",
+       "gloss": "wholesome in bath, drink, immersion"
+      },
+      {
+       "term": "ambhu yathā amṛtam",
+       "gloss": "water like nectar"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.48",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "48",
+   "sort_order": 48,
+   "meter": "Padya",
+   "sanskrit_devanagari": "शारदानि च माल्यानि वासांसि विमलानि च ।\nशरत्काले प्रशस्यन्ते प्रदोषे चेन्दुरश्मयः ॥",
+   "transliteration": "śāradāni ca mālyāni vāsāṃsi vimalāni ca |\nśaratkāle praśasyante pradoṣe cenduraśmayaḥ ||",
+   "pada_breaks": [
+    "शारदानि च माल्यानि वासांसि विमलानि च ।",
+    "शरत्काले प्रशस्यन्ते प्रदोषे चेन्दुरश्मयः ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "translations": {
+    "en": {
+     "text": "Autumnal garlands, clean clothes, and moon-rays in the evening are recommended in śarad season.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "śāradāni ca mālyāni",
+       "gloss": "and autumnal garlands"
+      },
+      {
+       "term": "vāsāṃsi vimalāni ca",
+       "gloss": "and clean clothes"
+      },
+      {
+       "term": "śarat-kāle praśasyante",
+       "gloss": "in śarad are recommended"
+      },
+      {
+       "term": "pradoṣe ca indu-raśmayaḥ",
+       "gloss": "and evening moon-rays"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.49",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "49",
+   "sort_order": 49,
+   "meter": "Padya",
+   "sanskrit_devanagari": "इत्युक्तमृतुसात्म्यं यच्चेष्टाहारव्यपाश्रयम् ।\nउपशेते यदौचित्यादोकःसात्म्यं तदुच्यते ॥",
+   "transliteration": "ityuktamṛtusātmyaṃ yacceṣṭāhāravyapāśrayam |\nupaśete yadaucityādokaḥsātmyaṃ taducyate ||",
+   "pada_breaks": [
+    "इत्युक्तमृतुसात्म्यं यच्चेष्टाहारव्यपाश्रयम् ।",
+    "उपशेते यदौचित्यादोकःसात्म्यं तदुच्यते ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "caraka.net line is garbled (okaḥsātmyaṃṅ.okasātmyaṃ); Charaka Samhita Online reading adopted.",
+   "translations": {
+    "en": {
+     "text": "Thus ṛtu-sātmya resting on conduct and food is stated. That which one resorts to from suitability (aucitya) is called okaḥ-sātmya (habitual wholesomeness).",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "iti uktam ṛtu-sātmyam",
+       "gloss": "thus ṛtu-sātmya stated"
+      },
+      {
+       "term": "yat ceṣṭā-āhāra-vyapāśrayam",
+       "gloss": "which rests on conduct and food"
+      },
+      {
+       "term": "upaśete yat aucityāt",
+       "gloss": "what one resorts to from suitability"
+      },
+      {
+       "term": "okaḥ-sātmyam tat ucyate",
+       "gloss": "that is called okaḥ-sātmya"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.50",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "50",
+   "sort_order": 50,
+   "meter": "Padya",
+   "sanskrit_devanagari": "देशानामामयानां च विपरीतगुणं गुणैः ।\nसात्म्यमिच्छन्ति सात्म्यज्ञाश्चेष्टितं चाद्यमेव च ॥",
+   "transliteration": "deśānāmāmayānāṃ ca viparītaguṇaṃ guṇaiḥ |\nsātmyamicchanti sātmyajñāśceṣṭitaṃ cādyameva ca ||",
+   "pada_breaks": [
+    "देशानामामयानां च विपरीतगुणं गुणैः ।",
+    "सात्म्यमिच्छन्ति सात्म्यज्ञाश्चेष्टितं चाद्यमेव च ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "caraka.net reads sātmyajñāśeceṣṭitaṃ (apparent typo); Charaka Samhita Online reading adopted.",
+   "translations": {
+    "en": {
+     "text": "Knowers of sātmya desire sātmya [consisting of] conduct and the primary [food etc.] having qualities opposite, by their qualities, to [the qualities of] places and diseases.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "deśānām āmayānām ca",
+       "gloss": "of places and diseases"
+      },
+      {
+       "term": "viparīta-guṇam guṇaiḥ",
+       "gloss": "having opposite quality by qualities"
+      },
+      {
+       "term": "sātmyam icchanti sātmya-jñāḥ",
+       "gloss": "knowers of sātmya desire sātmya"
+      },
+      {
+       "term": "ceṣṭitam ca ādyam eva ca",
+       "gloss": "conduct and the primary [food]"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "CS.SU.6.51",
+   "grantha": "charaka",
+   "sthana": "sutrasthana",
+   "adhyaya": 6,
+   "verse_number": "51",
+   "sort_order": 51,
+   "meter": "Padya",
+   "sanskrit_devanagari": "ऋतावृतौ नृभिः सेव्यमसेव्यं यच्च किञ्चन ।\nतस्याशितीये निर्दिष्टं हेतुमत् सात्म्यमेव च ॥",
+   "transliteration": "ṛtāvṛtau nṛbhiḥ sevyamasevyaṃ yacca kiñcana |\ntasyāśitīye nirdiṣṭaṃ hetumat sātmyameva ca ||",
+   "pada_breaks": [
+    "ऋतावृतौ नृभिः सेव्यमसेव्यं यच्च किञ्चन ।",
+    "तस्याशितीये निर्दिष्टं हेतुमत् सात्म्यमेव च ॥"
+   ],
+   "source_edition": "Charaka Samhita Online (Tasyashiteeya Adhyaya) — draft, pending NSP 1941 print verification",
+   "verification_status": "draft",
+   "notes": "Closing summary verse; prefatory 'tatra shlokah' in source not included in mula text. Colophon not included, as in chapter-05.",
+   "translations": {
+    "en": {
+     "text": "What should be used and what should not be used by men in each season, and sātmya with its reasons, are indicated in Tasyāśitīya.",
+     "source": "AI-generated draft translation from mula (batch T4, 2026-12-25) — original, no modern translation copied",
+     "updated_at": "2026-12-25T00:00:00Z",
+     "verification_status": "draft",
+     "translation_status": "draft",
+     "provenance": "AI-generated draft, unverified — generated from mula/pada_breaks in this file with sandhi-vigraha word-by-word; Kaviratna PD not consulted; owner spot-check pending",
+     "word_by_word": [
+      {
+       "term": "ṛtau ṛtau nṛbhiḥ sevyam",
+       "gloss": "in each season to be used by men"
+      },
+      {
+       "term": "asevyam yat ca kiñcana",
+       "gloss": "and whatever not to be used"
+      },
+      {
+       "term": "tasya-āśitīye nirdiṣṭam",
+       "gloss": "indicated in Tasyāśitīya"
+      },
+      {
+       "term": "hetu-mat sātmyaṃ eva ca",
+       "gloss": "and sātmya with reasons"
+      }
+     ]
+    }
+   }
+  }
+ ]
 }

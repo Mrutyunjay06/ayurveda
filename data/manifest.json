@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T16:24:56.902Z",
+  "generated_at": "2026-12-25T16:38:17.721Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -435,8 +435,89 @@
           "title_sanskrit": "विमानस्थानम्",
           "description": "Specific measurements, clinical assessment, epidemics, and medical ethics.",
           "chapter_count": 8,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 8,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Rasavimanadhyaya",
+              "title_sanskrit": "रसविमानः अध्यायः",
+              "path": "samhita/charaka/vimanasthana/chapter-01.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "a15b535009d8cf8f74b15524d6c2c3ce38e06ebd3ad654e1f3f47f40900c2aa6",
+              "bytes": 73104
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Trividhakukshiyavimanadhyaya",
+              "title_sanskrit": "त्रिविधकुक्षीयविमानः अध्यायः",
+              "path": "samhita/charaka/vimanasthana/chapter-02.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "7f92ad20947ad14619cdc6f1ecd88afa4427819b3d134d45c0c1c27beb284d75",
+              "bytes": 44067
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Janapadoddhvansaniyavimanadhyaya",
+              "title_sanskrit": "जनपदोद्ध्वंसनीयविमानः अध्यायः",
+              "path": "samhita/charaka/vimanasthana/chapter-03.json",
+              "verse_count": 52,
+              "verification_status": "draft",
+              "sha256": "b1696664b5d603ac6348576fc3384989e653135c72f699ec2c82ce77030f581a",
+              "bytes": 113596
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Trividharogavisheshavijnaniyavimanadhyaya",
+              "title_sanskrit": "त्रिविधरोगविशेषविज्ञानीयविमानः अध्यायः",
+              "path": "samhita/charaka/vimanasthana/chapter-04.json",
+              "verse_count": 14,
+              "verification_status": "draft",
+              "sha256": "8a7bae3ffdb8d8a88f444b9f7ab1502e1446982bdb85e37f1c0995d3b2366d20",
+              "bytes": 36045
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Srotovimanadhyaya",
+              "title_sanskrit": "स्रोतोविमानः अध्यायः",
+              "path": "samhita/charaka/vimanasthana/chapter-05.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "a1dd99c85bc7bec46232452858b556a54d4a5424a4c21c97f951a080515bf559",
+              "bytes": 57969
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Roganikavimanadhyaya",
+              "title_sanskrit": "रोगानीकविमानः अध्यायः",
+              "path": "samhita/charaka/vimanasthana/chapter-06.json",
+              "verse_count": 22,
+              "verification_status": "draft",
+              "sha256": "1692f0a21146a8d8507917511c76a6f681c8903a3e1a10e5ecc06ed1c32bb669",
+              "bytes": 65016
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Vyadhitarupiyavimanadhyaya",
+              "title_sanskrit": "व्याधितरूपीयविमानः अध्यायः",
+              "path": "samhita/charaka/vimanasthana/chapter-07.json",
+              "verse_count": 32,
+              "verification_status": "draft",
+              "sha256": "2816bae32712306c0e781e83648d7b997dc0eee430cc5fe35d5221d741164784",
+              "bytes": 105844
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Rogabhishagjitiyavimanadhyaya",
+              "title_sanskrit": "रोगभिषग्जितीयविमानः अध्यायः",
+              "path": "samhita/charaka/vimanasthana/chapter-08.json",
+              "verse_count": 157,
+              "verification_status": "draft",
+              "sha256": "226b9ea8e06cc91bcc85fa80f3f9fd638957479eb22676832b77993582c1967f",
+              "bytes": 458081
+            }
+          ]
         },
         {
           "id": "sharirasthana",

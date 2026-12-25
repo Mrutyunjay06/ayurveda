@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T15:46:52.783Z",
+  "generated_at": "2026-12-25T15:48:36.914Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -31,7 +31,7 @@
           "title_sanskrit": "सूत्रस्थानम्",
           "description": "Core principles, philosophy, pharmacology, regimen, and therapeutics.",
           "chapter_count": 30,
-          "available_chapters": 13,
+          "available_chapters": 15,
           "chapters": [
             {
               "adhyaya": 1,
@@ -162,6 +162,26 @@
               "verification_status": "draft",
               "sha256": "502dd4e7bd9fa7459e15473e0f516175cb31f3c41ef1278f2b3036634fe03447",
               "bytes": 113179
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Svedadhyaya",
+              "title_sanskrit": "स्वेदाध्यायः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-14.json",
+              "verse_count": 71,
+              "verification_status": "draft",
+              "sha256": "1f598a2686363b40cdf93f841e6c515a2cf1eb90daf2f55aedd059693a54d624",
+              "bytes": 90201
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Upakalpaniyadhyaya",
+              "title_sanskrit": "उपकल्पनीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-15.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "fdc77e27d42b020ddd87af53fde7901a433fe3098d62c9484715fc18471c7f68",
+              "bytes": 63453
             }
           ]
         },

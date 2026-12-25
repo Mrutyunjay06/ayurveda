@@ -83,3 +83,21 @@ reference-only). Keep provenance + licensing flag in every file.
    editing other chapters), `npm run validate`, `node tests/run-tests.mjs`.
 5. Batch report `CORPUS-BATCH-<n>-REPORT.md`: source URLs, licence,
    per-chapter main/extra counts, flagged readings, what was replaced.
+
+## Sushruta dialect (batch 76, SU.1–6)
+
+SARIT `susrutasamhita.xml` (Yamashita-Muroya, Acharya 1931/1938,
+CC BY-SA 3.0) is primary; eTexts `susrutasamhita-mula.xml`
+(NIIMH-derived) interleaves Dalhana/Haranacandra/Cakrapani glosses
+inline in mula (same flaw as AH) and states no licence in its TEI
+header — cross-check numbering/titles only. SARIT structure:
+`div level1` sthana (first typo'd `leve1`) / `div level2` chapter /
+`ab` units with xml:id `Su.<sthana>.<ch>.<n>`; verse halves are
+separate `Nab`/`Ncd`(/`Nef`) units, prose+verse share one print
+numbering, sub-units `N.0…`, rubrics share the verse's number
+(notes, not counted), `+a/+ā` = avagraha elision, `{O.…}` inline
+editorials, bracketed verses retained+flagged. One record per
+print number. Watch for empty SARIT units shifting ids (SU.6.12
+empty → follow print/eTexts numbering, note mapping) and
+Sharirasthana 11 chapter divs vs manifest 10. Details:
+CORPUS-BATCH-76-REPORT.md.

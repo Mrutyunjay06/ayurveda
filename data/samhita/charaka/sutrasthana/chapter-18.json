@@ -1,0 +1,991 @@
+{
+  "schema_version": "1.0.0",
+  "grantha": "charaka",
+  "grantha_code": "CS",
+  "sthana": "sutrasthana",
+  "sthana_code": "SU",
+  "adhyaya": 18,
+  "title_en": "Trishothiyadhyaya",
+  "title_sanskrit": "त्रिशोथीयः अध्यायः",
+  "summary_note": "Three kinds of swelling (trishothiya), in the Roga tetrad: shotha by dosha and as nija/agantuja, causes and management of exogenous swelling, general and dosha-specific causes and signs of endogenous swelling, sevenfold and other classifications, recognising vata/pitta/kapha/mixed swellings, grave sites and complications, swellings named by site (upajihvika, galashundika, galaganda, galagraha, visarpa, pidaka, tilaka/piplu/vyanga/nilika, shankhaka, karnamula swelling, pliha, gulma, vriddhi, udara, anaha, adhimamsa/arbuda) and rohini, grading of diseases as sadhya/asadhya and mridu/daruna, innumerable disease names and the three things to know before treating, and normal, diminished and increased actions of vata, pitta and kapha. Complete verse set 1-56 as draft pending print verification; no translation included.",
+  "source_edition": "caraka.net, Sutra Sthana Ch. 18 (https://www.caraka.net/ch/1/18, API https://www.caraka.net/api/v1/chapter/1/18) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; Charaka Samhita Online Trishothiya Adhyaya page (https://www.carakasamhitaonline.com//index.php/Trishothiya_Adhyaya) was retrieved this batch as a cached crawl (crawled 2026-12-25 03:58 UTC) and used only to cross-check numbering, verse boundaries and readings (variants noted per-verse; caraka.net readings retained where they differ), while a live fetch of the CSO homepage failed (network error), so no live CSO verification; verse count 56 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/sutrasthana/18/; pending verification against NSP 1941 print edition. Licensing flag: caraka.net and Charaka Samhita Online (CC BY-NC-SA) translations/commentary were NOT copied (mula only, ancient/public-domain); re-verify against NSP 1941/SARIT (CC BY-SA 3.0) before verified status or public release, as in earlier chapters.",
+  "verification_status": "draft",
+  "total_expected_verses": 56,
+  "is_sample_subset": false,
+  "updated_at": "2026-12-25T00:00:00Z",
+  "shlokas": [
+    {
+      "id": "CS.SU.18.1",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "1",
+      "sort_order": 1,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "अथातस्त्रिशोथीयमध्यायं व्याख्यास्यामः ॥",
+      "transliteration": "athātastriśothīyamadhyāyaṃ vyākhyāsyāmaḥ ||",
+      "pada_breaks": [
+        "अथातस्त्रिशोथीयमध्यायं व्याख्यास्यामः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.2",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "2",
+      "sort_order": 2,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः ॥",
+      "transliteration": "iti ha smāha bhagavānātreyaḥ ||",
+      "pada_breaks": [
+        "इति ह स्माह भगवानात्रेयः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.3",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "3",
+      "sort_order": 3,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "त्रयः शोथा भवन्ति वातपित्तश्लेष्मनिमित्ताः ते पुनर्द्विविधा निजागन्तुभेदेन ॥",
+      "transliteration": "trayaḥ śothā bhavanti vātapittaśleṣmanimittāḥ te punardvividhā nijāgantubhedena ||",
+      "pada_breaks": [
+        "त्रयः शोथा भवन्ति वातपित्तश्लेष्मनिमित्ताः ते पुनर्द्विविधा निजागन्तुभेदेन ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.4",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "4",
+      "sort_order": 4,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तत्रागन्तवश्छेदनभेदनक्षणनभञ्जनपिच्छनोत्पेषणप्रहारवधबन्धनवेष्टनव्यधनपीडनादिभिर्वा भल्लातकपुष्पफलरसात्मगुप्ताशूकक्रिमिशूकाहितपत्रलतागुल्मसंस्पर्शनैर्वा स्वेदनपरिसर्पणावमूत्रणैर्वा विषिणां सविषप्राणिसंष्ट्रादन्तविषाणनखनिपातैर्वा सागरविषवातहिमदहनसंस्पर्शनैर्वा शोथाः समुपजायन्ते ॥",
+      "transliteration": "tatrāgantavaśchedanabhedanakṣaṇanabhañjanapicchanotpeṣaṇaprahāravadhabandhanaveṣṭanavyadhanapīḍanādibhirvā bhallātakapuṣpaphalarasātmaguptāśūkakrimiśūkāhitapatralatāgulmasaṃsparśanairvā svedanaparisarpaṇāvamūtraṇairvā viṣiṇāṃ saviṣaprāṇisaṃṣṭrādantaviṣāṇanakhanipātairvā sāgaraviṣavātahimadahanasaṃsparśanairvā śothāḥ samupajāyante ||",
+      "pada_breaks": [
+        "तत्रागन्तवश्छेदनभेदनक्षणनभञ्जनपिच्छनोत्पेषणप्रहारवधबन्धनवेष्टनव्यधनपीडनादिभिर्वा भल्लातकपुष्पफलरसात्मगुप्ताशूकक्रिमिशूकाहितपत्रलतागुल्मसंस्पर्शनैर्वा स्वेदनपरिसर्पणावमूत्रणैर्वा विषिणां सविषप्राणिसंष्ट्रादन्तविषाणनखनिपातैर्वा सागरविषवातहिमदहनसंस्पर्शनैर्वा शोथाः समुपजायन्ते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'saṃṣṭrā-' (संष्ट्रा-) retained as sourced; expected daṃṣṭrā- (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.5",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "5",
+      "sort_order": 5,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "ते पुनर्यथास्वं हेतुव्यञ्ज्नैरादावुपलभ्यन्ते निजव्यञ्जनैकदेशविपरीतैः बन्धमन्त्रागदप्रलेपप्रतापनिर्वापणादिभिश्चोपक्रमैरुपक्रम्यमाणाः प्रशान्तिमापद्यन्ते ॥",
+      "transliteration": "te punaryathāsvaṃ hetuvyañjnairādāvupalabhyante nijavyañjanaikadeśaviparītaiḥ bandhamantrāgadapralepapratāpanirvāpaṇādibhiścopakramairupakramyamāṇāḥ praśāntimāpadyante ||",
+      "pada_breaks": [
+        "ते पुनर्यथास्वं हेतुव्यञ्ज्नैरादावुपलभ्यन्ते निजव्यञ्जनैकदेशविपरीतैः बन्धमन्त्रागदप्रलेपप्रतापनिर्वापणादिभिश्चोपक्रमैरुपक्रम्यमाणाः प्रशान्तिमापद्यन्ते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'hetuvyañjnair' (हेतुव्यञ्ज्नैः) retained as sourced; expected hetuvyañjanair (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.6",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "6",
+      "sort_order": 6,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "निजाः पुनः स्नेहस्वेदवमनविरेचनास्थापनानुवासनशिरोविरेचनानामयथावत्प्रयोगान्मिथ्या संसर्जनाद्वा छर्द्यलसकविसूचिकाश्वासकासातिसारशोषपाण्डुरोगोदरज्वरप्रदरभगन्दरार्शोविक् आरातिकर्शनैर्वा कुष्ठकण्डूपिडकादिभिर्वा छर्दिक्षवथूद्गारशुक्रवातमूत्रपुरीषवेगधारणैर्वा कर्मरोगोपवासाध्वकर्शितस्य वा सहसाअतिगुर्वम्ललवणपिष्टान्नफलशाकरागदधिहरितकमद्यमन्दकविरूढन वशूकशमीधान्यानूपौदकपिशितोपयोगान्मृत्पण्कलोष्टभक्षणाल्लवणातिभक्षणाद्गर्भसापीडनादामगर्भप्रपतनात् प्रजातानां च मिथ्योपचारादुदीर्णदोषत्वाच्च शोफाः प्रादुर्भवन्ति इत्युक्तः सामान्यो हेतुः ॥",
+      "transliteration": "nijāḥ punaḥ snehasvedavamanavirecanāsthāpanānuvāsanaśirovirecanānāmayathāvatprayogānmithyā saṃsarjanādvā chardyalasakavisūcikāśvāsakāsātisāraśoṣapāṇḍurogodarajvarapradarabhagandarārśovik ārātikarśanairvā kuṣṭhakaṇḍūpiḍakādibhirvā chardikṣavathūdgāraśukravātamūtrapurīṣavegadhāraṇairvā karmarogopavāsādhvakarśitasya vā sahasāatigurvamlalavaṇapiṣṭānnaphalaśākarāgadadhiharitakamadyamandakavirūḍhana vaśūkaśamīdhānyānūpaudakapiśitopayogānmṛtpaṇkaloṣṭabhakṣaṇāllavaṇātibhakṣaṇādgarbhasāpīḍanādāmagarbhaprapatanāt prajātānāṃ ca mithyopacārādudīrṇadoṣatvācca śophāḥ prādurbhavanti ityuktaḥ sāmānyo hetuḥ ||",
+      "pada_breaks": [
+        "निजाः पुनः स्नेहस्वेदवमनविरेचनास्थापनानुवासनशिरोविरेचनानामयथावत्प्रयोगान्मिथ्या संसर्जनाद्वा छर्द्यलसकविसूचिकाश्वासकासातिसारशोषपाण्डुरोगोदरज्वरप्रदरभगन्दरार्शोविक् आरातिकर्शनैर्वा कुष्ठकण्डूपिडकादिभिर्वा छर्दिक्षवथूद्गारशुक्रवातमूत्रपुरीषवेगधारणैर्वा कर्मरोगोपवासाध्वकर्शितस्य वा सहसाअतिगुर्वम्ललवणपिष्टान्नफलशाकरागदधिहरितकमद्यमन्दकविरूढन वशूकशमीधान्यानूपौदकपिशितोपयोगान्मृत्पण्कलोष्टभक्षणाल्लवणातिभक्षणाद्गर्भसापीडनादामगर्भप्रपतनात् प्रजातानां च मिथ्योपचारादुदीर्णदोषत्वाच्च शोफाः प्रादुर्भवन्ति इत्युक्तः सामान्यो हेतुः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source readings retained as sourced: broken 'arśovik ārātikarśanair' and 'virūḍhana vaśūka-' (expected arśovikārātikarśanair, virūḍhanavaśūka-), 'mṛtpaṇka-' (expected mṛtpaṅka-), 'garbhasāpīḍanād' (expected garbhasampīḍanād, CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.7",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "7",
+      "sort_order": 7,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": ".-1 अयं त्वत्र विशेषःअसीतरूक्षलघुविशदश्रमोपवासातिकर्शनक्षपणादिभिर्वायुः प्रकुपितस्त्वङ्मांसशोणितादीन्यभिभूय शोफं जनयति स क्षिप्रोत्थानप्रशमो भवति तथा श्यामारुणवर्णः प्रकृतिवऋनो वा चलः स्पन्दनः खरपरुषभिन्नत्वग्रोमा छिद्यत इव भिद्यत इव पीड्यत इव सूचीभिरिव तुद्यत इव पिपीलिकाभिरिव संसृप्यते सर्षपकल्कावलिप्त इव चिमिचिमायते संकुच्यत आयम्यत इवेति वातशोथः; उष्णतीक्ष्णकटुकक्षारलवणाम्लाजीर्णभोजनैरग्न्यातपप्रतापैश्च पित्तं प्रकुपितं त्वङ्मांसशोणितान्यभिह्बूय शोथं जनयति स क्षिप्रोत्थानप्रशमो भवति कृष्णपीतनीलताम्रावभास उष्णो ंर्दुः कपिलताम्ररोमा उष्यते दूयते धूप्यते ऊष्मायते स्विद्यते क्लिद्यते न च स्पर्शमुष्णं च सुषूयत इति पित्तशोथः; गुरुमधुरशीतस्निग्धैरतिस्वप्नाव्यायामादिभिश्च श्लेष्मा प्रकुपितस्त्वङ्मांसशोणितादीन्यभिभूय शोथं जनयति स कृच्छ्रोत्थानप्रशमो भवति पाण्डुश्वेतावभासो गुरुः स्निग्धः श्लक्ष्णः स्थिरः स्त्यानः शुक्लाग्ररोमा स्पर्शोष्णसहश्चेति श्लेष्मशोथः; यथास्वकारणाकृतिसंसर्गाद्द्विदोषजास्त्रयः शोथा भवन्ति यथास्वकारणाकृतिसन्निपातात् सान्निपातिक एकः; एवं सप्तविधो भेदः ॥",
+      "transliteration": ".-1 ayaṃ tvatra viśeṣaḥasītarūkṣalaghuviśadaśramopavāsātikarśanakṣapaṇādibhirvāyuḥ prakupitastvaṅmāṃsaśoṇitādīnyabhibhūya śophaṃ janayati sa kṣiprotthānapraśamo bhavati tathā śyāmāruṇavarṇaḥ prakṛtivaṛno vā calaḥ spandanaḥ kharaparuṣabhinnatvagromā chidyata iva bhidyata iva pīḍyata iva sūcībhiriva tudyata iva pipīlikābhiriva saṃsṛpyate sarṣapakalkāvalipta iva cimicimāyate saṃkucyata āyamyata iveti vātaśothaḥ; uṣṇatīkṣṇakaṭukakṣāralavaṇāmlājīrṇabhojanairagnyātapapratāpaiśca pittaṃ prakupitaṃ tvaṅmāṃsaśoṇitānyabhihbūya śothaṃ janayati sa kṣiprotthānapraśamo bhavati kṛṣṇapītanīlatāmrāvabhāsa uṣṇo ṃrduḥ kapilatāmraromā uṣyate dūyate dhūpyate ūṣmāyate svidyate klidyate na ca sparśamuṣṇaṃ ca suṣūyata iti pittaśothaḥ; gurumadhuraśītasnigdhairatisvapnāvyāyāmādibhiśca śleṣmā prakupitastvaṅmāṃsaśoṇitādīnyabhibhūya śothaṃ janayati sa kṛcchrotthānapraśamo bhavati pāṇḍuśvetāvabhāso guruḥ snigdhaḥ ślakṣṇaḥ sthiraḥ styānaḥ śuklāgraromā sparśoṣṇasahaśceti śleṣmaśothaḥ; yathāsvakāraṇākṛtisaṃsargāddvidoṣajāstrayaḥ śothā bhavanti yathāsvakāraṇākṛtisannipātāt sānnipātika ekaḥ; evaṃ saptavidho bhedaḥ ||",
+      "pada_breaks": [
+        ".-1 अयं त्वत्र विशेषःअसीतरूक्षलघुविशदश्रमोपवासातिकर्शनक्षपणादिभिर्वायुः प्रकुपितस्त्वङ्मांसशोणितादीन्यभिभूय शोफं जनयति स क्षिप्रोत्थानप्रशमो भवति तथा श्यामारुणवर्णः प्रकृतिवऋनो वा चलः स्पन्दनः खरपरुषभिन्नत्वग्रोमा छिद्यत इव भिद्यत इव पीड्यत इव सूचीभिरिव तुद्यत इव पिपीलिकाभिरिव संसृप्यते सर्षपकल्कावलिप्त इव चिमिचिमायते संकुच्यत आयम्यत इवेति वातशोथः; उष्णतीक्ष्णकटुकक्षारलवणाम्लाजीर्णभोजनैरग्न्यातपप्रतापैश्च पित्तं प्रकुपितं त्वङ्मांसशोणितान्यभिह्बूय शोथं जनयति स क्षिप्रोत्थानप्रशमो भवति कृष्णपीतनीलताम्रावभास उष्णो ंर्दुः कपिलताम्ररोमा उष्यते दूयते धूप्यते ऊष्मायते स्विद्यते क्लिद्यते न च स्पर्शमुष्णं च सुषूयत इति पित्तशोथः; गुरुमधुरशीतस्निग्धैरतिस्वप्नाव्यायामादिभिश्च श्लेष्मा प्रकुपितस्त्वङ्मांसशोणितादीन्यभिभूय शोथं जनयति स कृच्छ्रोत्थानप्रशमो भवति पाण्डुश्वेतावभासो गुरुः स्निग्धः श्लक्ष्णः स्थिरः स्त्यानः शुक्लाग्ररोमा स्पर्शोष्णसहश्चेति श्लेष्मशोथः; यथास्वकारणाकृतिसंसर्गाद्द्विदोषजास्त्रयः शोथा भवन्ति यथास्वकारणाकृतिसन्निपातात् सान्निपातिक एकः; एवं सप्तविधो भेदः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Single prose verse containing the vata/pitta/kapha/dvidoshaja/sannipatika sub-sections (numbered (1)-(3) in CSO, not split here). Source readings retained as sourced: leading '.-1' artifact, 'viśeṣaḥasīta-' (expected viśeṣaḥ śīta-), 'prakṛtivaṛno' (प्रकृतिवऋनो, expected prakṛtivarṇo), 'tudyata iva' (expected tudyate, CSO), 'abhihbūya' (expected abhibhūya), 'ṃrduḥ' (ंर्दुः, expected mṛduḥ); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.8",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "8",
+      "sort_order": 8,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "प्रकृतिभिस्ताभिस्ताभिर्भिद्य्मानो द्विविधस्त्रिविधश्चतुर्विधा सप्तविधोअष्टविधश्च शोथ उपलभ्यते पुनश्चैक एवोत्सेधसामान्यात् ॥",
+      "transliteration": "prakṛtibhistābhistābhirbhidymāno dvividhastrividhaścaturvidhā saptavidhoaṣṭavidhaśca śotha upalabhyate punaścaika evotsedhasāmānyāt ||",
+      "pada_breaks": [
+        "प्रकृतिभिस्ताभिस्ताभिर्भिद्य्मानो द्विविधस्त्रिविधश्चतुर्विधा सप्तविधोअष्टविधश्च शोथ उपलभ्यते पुनश्चैक एवोत्सेधसामान्यात् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source readings 'bhidymāno' and 'caturvidhā' retained as sourced; expected bhidyamāno, caturvidhaḥ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.9",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "9",
+      "sort_order": 9,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शूयन्ते यस्य गात्राणि स्वपन्तीव रुजन्ति च ।\nपीडितान्युन्नमान्त्याशु वातशोथा तमादिशेत् ॥",
+      "transliteration": "śūyante yasya gātrāṇi svapantīva rujanti ca |\npīḍitānyunnamāntyāśu vātaśothā tamādiśet ||",
+      "pada_breaks": [
+        "शूयन्ते यस्य गात्राणि स्वपन्तीव रुजन्ति च ।",
+        "पीडितान्युन्नमान्त्याशु वातशोथा तमादिशेत् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Rubric 'bhavanti catra' excluded from verse count. Source readings 'unnamāntyāśu' and 'vātaśothā' retained as sourced; expected unnamantyāśu, vātaśothaṃ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.10",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "10",
+      "sort_order": 10,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यश्चाप्यरुणवर्णाभः शोथो नक्तं प्रणश्यति ।\nस्नेहोष्णमर्दनाभ्यां च प्रणश्येत् स च वातिकः ॥",
+      "transliteration": "yaścāpyaruṇavarṇābhaḥ śotho naktaṃ praṇaśyati |\nsnehoṣṇamardanābhyāṃ ca praṇaśyet sa ca vātikaḥ ||",
+      "pada_breaks": [
+        "यश्चाप्यरुणवर्णाभः शोथो नक्तं प्रणश्यति ।",
+        "स्नेहोष्णमर्दनाभ्यां च प्रणश्येत् स च वातिकः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.11",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "11",
+      "sort_order": 11,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यः पिपासाज्वरार्तस्य दूयतेअथ विदह्यते ।\nस्विद्यति क्लिद्यते गन्धी स पैत्तः श्वयतुः स्मृतः ॥",
+      "transliteration": "yaḥ pipāsājvarārtasya dūyateatha vidahyate |\nsvidyati klidyate gandhī sa paittaḥ śvayatuḥ smṛtaḥ ||",
+      "pada_breaks": [
+        "यः पिपासाज्वरार्तस्य दूयतेअथ विदह्यते ।",
+        "स्विद्यति क्लिद्यते गन्धी स पैत्तः श्वयतुः स्मृतः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'śvayatuḥ' (श्वयतुः) retained as sourced; expected śvayathuḥ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.12",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "12",
+      "sort_order": 12,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यः पीतनेत्रवक्त्रत्वक् पूर्वं मध्यात् प्रशूयते ।\nतनुत्वक् चातिसारी च पितशोथः स उच्यते ॥",
+      "transliteration": "yaḥ pītanetravaktratvak pūrvaṃ madhyāt praśūyate |\ntanutvak cātisārī ca pitaśothaḥ sa ucyate ||",
+      "pada_breaks": [
+        "यः पीतनेत्रवक्त्रत्वक् पूर्वं मध्यात् प्रशूयते ।",
+        "तनुत्वक् चातिसारी च पितशोथः स उच्यते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'pitaśothaḥ' retained as sourced; expected pittaśothaḥ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.13",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "13",
+      "sort_order": 13,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शीतः सक्तगतिर्यस्तु कण्दूमान् पाण्डुरेव च ।\nनिपीडितो नोन्नमति श्वयतुः स कफात्मः ॥",
+      "transliteration": "śītaḥ saktagatiryastu kaṇdūmān pāṇḍureva ca |\nnipīḍito nonnamati śvayatuḥ sa kaphātmaḥ ||",
+      "pada_breaks": [
+        "शीतः सक्तगतिर्यस्तु कण्दूमान् पाण्डुरेव च ।",
+        "निपीडितो नोन्नमति श्वयतुः स कफात्मः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source readings 'kaṇdūmān', 'śvayatuḥ' and 'kaphātmaḥ' retained as sourced; expected kaṇḍūmān, śvayathuḥ, kaphātmakaḥ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.14",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "14",
+      "sort_order": 14,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य शस्त्रकुशच्छिन्नाच्छोणितं न प्रवतते ।\nकृच्छ्रेण पिच्छा स्रवति स चापि कफसंभवः ॥",
+      "transliteration": "yasya śastrakuśacchinnācchoṇitaṃ na pravatate |\nkṛcchreṇa picchā sravati sa cāpi kaphasaṃbhavaḥ ||",
+      "pada_breaks": [
+        "यस्य शस्त्रकुशच्छिन्नाच्छोणितं न प्रवतते ।",
+        "कृच्छ्रेण पिच्छा स्रवति स चापि कफसंभवः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'pravatate' retained as sourced; expected pravartate (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.15",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "15",
+      "sort_order": 15,
+      "meter": "Padya",
+      "sanskrit_devanagari": "निदानाकृतिस्मासर्गाच्छ्वयथुः स्याद्द्विदोषजः ।\nसर्वाकृतिः सन्निपाताच्छोथो व्यामिश्रहेतुजः ॥",
+      "transliteration": "nidānākṛtismāsargācchvayathuḥ syāddvidoṣajaḥ |\nsarvākṛtiḥ sannipātācchotho vyāmiśrahetujaḥ ||",
+      "pada_breaks": [
+        "निदानाकृतिस्मासर्गाच्छ्वयथुः स्याद्द्विदोषजः ।",
+        "सर्वाकृतिः सन्निपाताच्छोथो व्यामिश्रहेतुजः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'nidānākṛtismāsargāc' retained as sourced; expected nidānākṛtisaṃsargāc (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.16",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "16",
+      "sort_order": 16,
+      "meter": "Padya",
+      "sanskrit_devanagari": "य्स्तु पादाभिनिर्वृत्तः शोथः सर्वाङ्गगो भवएत् ।\nजन्तोः स च सुकष्टः स्यात् प्रसृतः स्त्रीमुखाच्च यः ॥",
+      "transliteration": "ystu pādābhinirvṛttaḥ śothaḥ sarvāṅgago bhavaet |\njantoḥ sa ca sukaṣṭaḥ syāt prasṛtaḥ strīmukhācca yaḥ ||",
+      "pada_breaks": [
+        "य्स्तु पादाभिनिर्वृत्तः शोथः सर्वाङ्गगो भवएत् ।",
+        "जन्तोः स च सुकष्टः स्यात् प्रसृतः स्त्रीमुखाच्च यः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source readings 'ystu' (य्स्तु) and 'bhavaet' (भवएत्) retained as sourced; expected yastu, bhavet (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.17",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "17",
+      "sort_order": 17,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यश्चापि गुह्यप्रभवः स्त्रिया वा पुरुषस्य वा ।\nस च कष्टतमो ज्ञेयो यस्य च स्युरुपद्रवाः ॥",
+      "transliteration": "yaścāpi guhyaprabhavaḥ striyā vā puruṣasya vā |\nsa ca kaṣṭatamo jñeyo yasya ca syurupadravāḥ ||",
+      "pada_breaks": [
+        "यश्चापि गुह्यप्रभवः स्त्रिया वा पुरुषस्य वा ।",
+        "स च कष्टतमो ज्ञेयो यस्य च स्युरुपद्रवाः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.18",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "18",
+      "sort_order": 18,
+      "meter": "Padya",
+      "sanskrit_devanagari": "छर्दिः श्वासोअरुचिस्तृष्णा ज्वरोअतीसार एव च ।\nसप्तकोअयं सदौर्बल्यः शोफोपदरवसंग्रहः ॥",
+      "transliteration": "chardiḥ śvāsoarucistṛṣṇā jvaroatīsāra eva ca |\nsaptakoayaṃ sadaurbalyaḥ śophopadaravasaṃgrahaḥ ||",
+      "pada_breaks": [
+        "छर्दिः श्वासोअरुचिस्तृष्णा ज्वरोअतीसार एव च ।",
+        "सप्तकोअयं सदौर्बल्यः शोफोपदरवसंग्रहः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'śophopadarava-' retained as sourced; expected śophopadrava- (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.19",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "19",
+      "sort_order": 19,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य श्लेष्मा प्रकुपितो जिह्वामूलेअवतिष्ठते ।\nआशु संजनयेच्छोथा जायतेअस्योपजिह्विका ॥",
+      "transliteration": "yasya śleṣmā prakupito jihvāmūleavatiṣṭhate |\nāśu saṃjanayecchothā jāyateasyopajihvikā ||",
+      "pada_breaks": [
+        "यस्य श्लेष्मा प्रकुपितो जिह्वामूलेअवतिष्ठते ।",
+        "आशु संजनयेच्छोथा जायतेअस्योपजिह्विका ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'saṃjanayecchothā' retained as sourced; expected sañjanayecchothaṃ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.20",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "20",
+      "sort_order": 20,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य श्लेष्मा प्रकुपितः काकले व्यवतिष्ठते ।\nआशु संजनयेच्छोफं करोति गलशुण्डिकाम् ॥",
+      "transliteration": "yasya śleṣmā prakupitaḥ kākale vyavatiṣṭhate |\nāśu saṃjanayecchophaṃ karoti galaśuṇḍikām ||",
+      "pada_breaks": [
+        "यस्य श्लेष्मा प्रकुपितः काकले व्यवतिष्ठते ।",
+        "आशु संजनयेच्छोफं करोति गलशुण्डिकाम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.21",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "21",
+      "sort_order": 21,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य श्लेष्मा प्रकुपितो गलबाह्येअवतिष्ठते ।\nशनैः संजनयेच्छोफं गलगण्डोअस्य जायते ॥",
+      "transliteration": "yasya śleṣmā prakupito galabāhyeavatiṣṭhate |\nśanaiḥ saṃjanayecchophaṃ galagaṇḍoasya jāyate ||",
+      "pada_breaks": [
+        "यस्य श्लेष्मा प्रकुपितो गलबाह्येअवतिष्ठते ।",
+        "शनैः संजनयेच्छोफं गलगण्डोअस्य जायते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.22",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "22",
+      "sort_order": 22,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य श्लेष्मा प्रकुपितस्तिष्ठत्यन्तर्गले स्थिरः ।\nआशु संजनयेछोफं जायतेअस्य गलग्रहः ॥",
+      "transliteration": "yasya śleṣmā prakupitastiṣṭhatyantargale sthiraḥ |\nāśu saṃjanayechophaṃ jāyateasya galagrahaḥ ||",
+      "pada_breaks": [
+        "यस्य श्लेष्मा प्रकुपितस्तिष्ठत्यन्तर्गले स्थिरः ।",
+        "आशु संजनयेछोफं जायतेअस्य गलग्रहः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'saṃjanayechophaṃ' (संजनयेछोफं) retained as sourced; expected sañjanayecchophaṃ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.23",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "23",
+      "sort_order": 23,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यसय् पित्तं प्रकुपिता सरक्तं त्वचि सर्पपि ।\nशोफं सरागाम् जनयेद्विसर्पस्तस्य जायते ॥",
+      "transliteration": "yasay pittaṃ prakupitā saraktaṃ tvaci sarpapi |\nśophaṃ sarāgām janayedvisarpastasya jāyate ||",
+      "pada_breaks": [
+        "यसय् पित्तं प्रकुपिता सरक्तं त्वचि सर्पपि ।",
+        "शोफं सरागाम् जनयेद्विसर्पस्तस्य जायते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source readings 'yasay' (यसय्), 'prakupitā', 'sarpapi' and 'sarāgām' retained as sourced; expected yasya, prakupitaṃ, sarpati, sarāgaṃ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.24",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "24",
+      "sort_order": 24,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य पित्तं प्रकुपितं त्वचि रक्तेअवतिष्ठते ।\nशोथं सरागं जनयेत् पिडका तस्य जायते ॥",
+      "transliteration": "yasya pittaṃ prakupitaṃ tvaci rakteavatiṣṭhate |\nśothaṃ sarāgaṃ janayet piḍakā tasya jāyate ||",
+      "pada_breaks": [
+        "यस्य पित्तं प्रकुपितं त्वचि रक्तेअवतिष्ठते ।",
+        "शोथं सरागं जनयेत् पिडका तस्य जायते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.25",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "25",
+      "sort_order": 25,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य प्रकुपितं पित्तं शोणितं प्राप्य शुष्यति ।\nतिलका पिप्लवो व्यङ्गा नीलिका तस्य जायते ॥",
+      "transliteration": "yasya prakupitaṃ pittaṃ śoṇitaṃ prāpya śuṣyati |\ntilakā piplavo vyaṅgā nīlikā tasya jāyate ||",
+      "pada_breaks": [
+        "यस्य प्रकुपितं पित्तं शोणितं प्राप्य शुष्यति ।",
+        "तिलका पिप्लवो व्यङ्गा नीलिका तस्य जायते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.26",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "26",
+      "sort_order": 26,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य पित्तं प्रकुपिता शङ्खयोरवतिष्ठते ।\nश्वय्थुः शङ्खको नाम दारुणस्तस्य जायते ॥",
+      "transliteration": "yasya pittaṃ prakupitā śaṅkhayoravatiṣṭhate |\nśvaythuḥ śaṅkhako nāma dāruṇastasya jāyate ||",
+      "pada_breaks": [
+        "यस्य पित्तं प्रकुपिता शङ्खयोरवतिष्ठते ।",
+        "श्वय्थुः शङ्खको नाम दारुणस्तस्य जायते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source readings 'prakupitā' and 'śvaythuḥ' (श्वय्थुः) retained as sourced; expected prakupitaṃ, śvayathuḥ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.27",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "27",
+      "sort_order": 27,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य पित्तं प्रकुपितं कर्णमूलेअवतिष्ठते ।\nज्वरान्ते दुर्जयोअन्ताय शोथस्तस्योपजायते ॥",
+      "transliteration": "yasya pittaṃ prakupitaṃ karṇamūleavatiṣṭhate |\njvarānte durjayoantāya śothastasyopajāyate ||",
+      "pada_breaks": [
+        "यस्य पित्तं प्रकुपितं कर्णमूलेअवतिष्ठते ।",
+        "ज्वरान्ते दुर्जयोअन्ताय शोथस्तस्योपजायते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.28",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "28",
+      "sort_order": 28,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वातः प्लीहानमुद्धूय कुपितो यस्य तिष्ठति ।\nशनिः परितुदन पार्श्वं प्लीहा तस्याभिवर्धते ॥",
+      "transliteration": "vātaḥ plīhānamuddhūya kupito yasya tiṣṭhati |\nśaniḥ paritudana pārśvaṃ plīhā tasyābhivardhate ||",
+      "pada_breaks": [
+        "वातः प्लीहानमुद्धूय कुपितो यस्य तिष्ठति ।",
+        "शनिः परितुदन पार्श्वं प्लीहा तस्याभिवर्धते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source readings 'śaniḥ' and 'paritudana' retained as sourced; expected śanaiḥ, paritudan (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.29",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "29",
+      "sort_order": 29,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य वायुः प्रकुपितो गुल्मस्थानेअवतिष्ठते ।\nशोफं सशूलं जनयन् गुल्मस्तस्योपजायते ॥",
+      "transliteration": "yasya vāyuḥ prakupito gulmasthāneavatiṣṭhate |\nśophaṃ saśūlaṃ janayan gulmastasyopajāyate ||",
+      "pada_breaks": [
+        "यस्य वायुः प्रकुपितो गुल्मस्थानेअवतिष्ठते ।",
+        "शोफं सशूलं जनयन् गुल्मस्तस्योपजायते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.30",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "30",
+      "sort_order": 30,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य वायुः प्रकुपितः शोफशूलकरश्चरन् ।\nवङ्क्षणाद्वृषणौ याति वृद्धिस्तस्योपजायते ॥",
+      "transliteration": "yasya vāyuḥ prakupitaḥ śophaśūlakaraścaran |\nvaṅkṣaṇādvṛṣaṇau yāti vṛddhistasyopajāyate ||",
+      "pada_breaks": [
+        "यस्य वायुः प्रकुपितः शोफशूलकरश्चरन् ।",
+        "वङ्क्षणाद्वृषणौ याति वृद्धिस्तस्योपजायते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.31",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "31",
+      "sort_order": 31,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य वातः प्रकुपितस्त्वङ्मांसान्तरमाश्रितः ।\nशोथं संजनयेत् कुक्षाव्दुअरं तस्य जायते ॥",
+      "transliteration": "yasya vātaḥ prakupitastvaṅmāṃsāntaramāśritaḥ |\nśothaṃ saṃjanayet kukṣāvduaraṃ tasya jāyate ||",
+      "pada_breaks": [
+        "यस्य वातः प्रकुपितस्त्वङ्मांसान्तरमाश्रितः ।",
+        "शोथं संजनयेत् कुक्षाव्दुअरं तस्य जायते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'kukṣāvduaraṃ' (कुक्षाव्दुअरं) retained as sourced; expected kukṣāvudaraṃ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.32",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "32",
+      "sort_order": 32,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य वातः प्रकुपितः कुक्षिमाश्रित्य तिष्ठति ।\nनाधो व्रजति नाप्यूर्ध्वमानाहस्तस्य जायए ॥",
+      "transliteration": "yasya vātaḥ prakupitaḥ kukṣimāśritya tiṣṭhati |\nnādho vrajati nāpyūrdhvamānāhastasya jāyae ||",
+      "pada_breaks": [
+        "यस्य वातः प्रकुपितः कुक्षिमाश्रित्य तिष्ठति ।",
+        "नाधो व्रजति नाप्यूर्ध्वमानाहस्तस्य जायए ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'jāyae' (जायए) retained as sourced; expected jāyate (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.33",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "33",
+      "sort_order": 33,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रोगाश्चोत्सेधसामान्यदधिमांसार्बुदादयः ।\nविशिष्टा नामरूपाभ्यां निर्देश्याः शोथसंग्रहे ॥",
+      "transliteration": "rogāścotsedhasāmānyadadhimāṃsārbudādayaḥ |\nviśiṣṭā nāmarūpābhyāṃ nirdeśyāḥ śothasaṃgrahe ||",
+      "pada_breaks": [
+        "रोगाश्चोत्सेधसामान्यदधिमांसार्बुदादयः ।",
+        "विशिष्टा नामरूपाभ्यां निर्देश्याः शोथसंग्रहे ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.34",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "34",
+      "sort_order": 34,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वातपित्तकफा यस्य युगपत् कुपितास्त्रयः ।\nजिह्वामूलेअवतिष्ठन्ते विदहन्तः समुच्छिरिताः ॥",
+      "transliteration": "vātapittakaphā yasya yugapat kupitāstrayaḥ |\njihvāmūleavatiṣṭhante vidahantaḥ samucchiritāḥ ||",
+      "pada_breaks": [
+        "वातपित्तकफा यस्य युगपत् कुपितास्त्रयः ।",
+        "जिह्वामूलेअवतिष्ठन्ते विदहन्तः समुच्छिरिताः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'samucchiritāḥ' retained as sourced; expected samucchritāḥ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.35",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "35",
+      "sort_order": 35,
+      "meter": "Padya",
+      "sanskrit_devanagari": "जनयन्ति भृशं शोथं वेदनाश्च पृथग्विधाः ।\nतं शीघ्रकारिणं रोगं रोहिणीति विनिर्दिशेत् ॥",
+      "transliteration": "janayanti bhṛśaṃ śothaṃ vedanāśca pṛthagvidhāḥ |\ntaṃ śīghrakāriṇaṃ rogaṃ rohiṇīti vinirdiśet ||",
+      "pada_breaks": [
+        "जनयन्ति भृशं शोथं वेदनाश्च पृथग्विधाः ।",
+        "तं शीघ्रकारिणं रोगं रोहिणीति विनिर्दिशेत् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.36",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "36",
+      "sort_order": 36,
+      "meter": "Padya",
+      "sanskrit_devanagari": "त्रिरात्रं परमं तस्य जन्तोर्भवति जीवितम् ।\nकुशलेन त्वनुक्रान्तः क्षिप्रं संपद्यते सुखी ॥",
+      "transliteration": "trirātraṃ paramaṃ tasya jantorbhavati jīvitam |\nkuśalena tvanukrāntaḥ kṣipraṃ saṃpadyate sukhī ||",
+      "pada_breaks": [
+        "त्रिरात्रं परमं तस्य जन्तोर्भवति जीवितम् ।",
+        "कुशलेन त्वनुक्रान्तः क्षिप्रं संपद्यते सुखी ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.37",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "37",
+      "sort_order": 37,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सन्त��� ह्येवंविधा रोगाः साध्या दारुणसंमताः ।\nये हन्युरनुपक्रान्ता मिथ्याचारेण वा वा पुनः ॥",
+      "transliteration": "santi hyevaṃvidhā rogāḥ sādhyā dāruṇasaṃmatāḥ |\nye hanyuranupakrāntā mithyācāreṇa vā vā punaḥ ||",
+      "pada_breaks": [
+        "सन्त��� ह्येवंविधा रोगाः साध्या दारुणसंमताः ।",
+        "ये हन्युरनुपक्रान्ता मिथ्याचारेण वा वा पुनः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source Devanagari 'sant���' (replacement characters) and doubled 'vā vā' retained as sourced; expected santi, single vā (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.38",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "38",
+      "sort_order": 38,
+      "meter": "Padya",
+      "sanskrit_devanagari": "साध्याश्चाप्यपरे सन्ति व्याधयो मृदुसंमताः ।\nयत्नायत्नकृतं येषु कर्म सिध्यत्यसंशयम् ॥",
+      "transliteration": "sādhyāścāpyapare santi vyādhayo mṛdusaṃmatāḥ |\nyatnāyatnakṛtaṃ yeṣu karma sidhyatyasaṃśayam ||",
+      "pada_breaks": [
+        "साध्याश्चाप्यपरे सन्ति व्याधयो मृदुसंमताः ।",
+        "यत्नायत्नकृतं येषु कर्म सिध्यत्यसंशयम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.39",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "39",
+      "sort_order": 39,
+      "meter": "Padya",
+      "sanskrit_devanagari": "असाध्याश्चापरे सन्ति व्याधयो याप्यसंज्ञिताः ।\nसुसाध्वपि कृतं येषु कर्म यात्राकरं भवेत् ॥",
+      "transliteration": "asādhyāścāpare santi vyādhayo yāpyasaṃjñitāḥ |\nsusādhvapi kṛtaṃ yeṣu karma yātrākaraṃ bhavet ||",
+      "pada_breaks": [
+        "असाध्याश्चापरे सन्ति व्याधयो याप्यसंज्ञिताः ।",
+        "सुसाध्वपि कृतं येषु कर्म यात्राकरं भवेत् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.40",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "40",
+      "sort_order": 40,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सन्ति चाप्यपरे रोगा येष् करेम न सिध्यति ।\nअपि यत्नकृतं वालैर्न तान् विद्वानुपाचरेत् ॥",
+      "transliteration": "santi cāpyapare rogā yeṣ karema na sidhyati |\napi yatnakṛtaṃ vālairna tān vidvānupācaret ||",
+      "pada_breaks": [
+        "सन्ति चाप्यपरे रोगा येष् करेम न सिध्यति ।",
+        "अपि यत्नकृतं वालैर्न तान् विद्वानुपाचरेत् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source readings 'yeṣ karema' (येष् करेम) and 'vālair' retained as sourced; expected yeṣu karma, bālair (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.41",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "41",
+      "sort_order": 41,
+      "meter": "Padya",
+      "sanskrit_devanagari": "साध्याश्चैवाप्यसाध्याश्च व्याधयो द्विविधाः स्मृताः ।\nमृदुदारुणभेदेन ते भवन्ति चतुर्विधाः ॥",
+      "transliteration": "sādhyāścaivāpyasādhyāśca vyādhayo dvividhāḥ smṛtāḥ |\nmṛdudāruṇabhedena te bhavanti caturvidhāḥ ||",
+      "pada_breaks": [
+        "साध्याश्चैवाप्यसाध्याश्च व्याधयो द्विविधाः स्मृताः ।",
+        "मृदुदारुणभेदेन ते भवन्ति चतुर्विधाः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.42",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "42",
+      "sort_order": 42,
+      "meter": "Padya",
+      "sanskrit_devanagari": "त एवापरिसंख्येया भिद्यमाना भवन्ति हि ।\nरुजावर्णसमुत्थानस्थानसंस्थाननामभिः ॥",
+      "transliteration": "ta evāparisaṃkhyeyā bhidyamānā bhavanti hi |\nrujāvarṇasamutthānasthānasaṃsthānanāmabhiḥ ||",
+      "pada_breaks": [
+        "त एवापरिसंख्येया भिद्यमाना भवन्ति हि ।",
+        "रुजावर्णसमुत्थानस्थानसंस्थाननामभिः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.43",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "43",
+      "sort_order": 43,
+      "meter": "Padya",
+      "sanskrit_devanagari": "व्यवस्थाकरणं तेषां यथास्थूलेषु संग्रहः ।\nतथा प्रकृतिसामान्यं विकारेषूपदिश्यते ॥",
+      "transliteration": "vyavasthākaraṇaṃ teṣāṃ yathāsthūleṣu saṃgrahaḥ |\ntathā prakṛtisāmānyaṃ vikāreṣūpadiśyate ||",
+      "pada_breaks": [
+        "व्यवस्थाकरणं तेषां यथास्थूलेषु संग्रहः ।",
+        "तथा प्रकृतिसामान्यं विकारेषूपदिश्यते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.44",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "44",
+      "sort_order": 44,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विकारनामाकुशलो न जिह्रीयात् कदाचन ।\nन हि सर्वविकाराणां नामतोअस्ति ध्रुवा स्थितिः ॥",
+      "transliteration": "vikāranāmākuśalo na jihrīyāt kadācana |\nna hi sarvavikārāṇāṃ nāmatoasti dhruvā sthitiḥ ||",
+      "pada_breaks": [
+        "विकारनामाकुशलो न जिह्रीयात् कदाचन ।",
+        "न हि सर्वविकाराणां नामतोअस्ति ध्रुवा स्थितिः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.45",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "45",
+      "sort_order": 45,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स एव कुपितो दोषः समुत्थानविशेषतः ।\nस्थानान्तरगतश्चैव जनयत्यामयान् बहून् ॥",
+      "transliteration": "sa eva kupito doṣaḥ samutthānaviśeṣataḥ |\nsthānāntaragataścaiva janayatyāmayān bahūn ||",
+      "pada_breaks": [
+        "स एव कुपितो दोषः समुत्थानविशेषतः ।",
+        "स्थानान्तरगतश्चैव जनयत्यामयान् बहून् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.46",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "46",
+      "sort_order": 46,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तस्माद्विकारप्रकृतीरधिष्ठानान्तराणि च ।\nसमुत्थानविशेषांश्च बुद्ध्वा कर्म समाचरेत् ॥",
+      "transliteration": "tasmādvikāraprakṛtīradhiṣṭhānāntarāṇi ca |\nsamutthānaviśeṣāṃśca buddhvā karma samācaret ||",
+      "pada_breaks": [
+        "तस्माद्विकारप्रकृतीरधिष्ठानान्तराणि च ।",
+        "समुत्थानविशेषांश्च बुद्ध्वा कर्म समाचरेत् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.47",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "47",
+      "sort_order": 47,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यो ह्येतस्त्रितयं ज्ञात्वा कर्माण्यारभते भिषक् ।\nज्ञानपूर्वं यथान्यायं स कर्मसु न मुह्यति ॥",
+      "transliteration": "yo hyetastritayaṃ jñātvā karmāṇyārabhate bhiṣak |\njñānapūrvaṃ yathānyāyaṃ sa karmasu na muhyati ||",
+      "pada_breaks": [
+        "यो ह्येतस्त्रितयं ज्ञात्वा कर्माण्यारभते भिषक् ।",
+        "ज्ञानपूर्वं यथान्यायं स कर्मसु न मुह्यति ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'hyetastritayaṃ' retained as sourced; expected hyetattritayaṃ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.48",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "48",
+      "sort_order": 48,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नित्याः प्राणभृतां देहे वातपित्तकफास्त्रयः ।\nविकृताः प्रकृतिस्था वा तान् बुभुत्सेत पण्डितः ॥",
+      "transliteration": "nityāḥ prāṇabhṛtāṃ dehe vātapittakaphāstrayaḥ |\nvikṛtāḥ prakṛtisthā vā tān bubhutseta paṇḍitaḥ ||",
+      "pada_breaks": [
+        "नित्याः प्राणभृतां देहे वातपित्तकफास्त्रयः ।",
+        "विकृताः प्रकृतिस्था वा तान् बुभुत्सेत पण्डितः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.49",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "49",
+      "sort_order": 49,
+      "meter": "Padya",
+      "sanskrit_devanagari": "उत्साहोच्छ्वासनिःश्वासचेष्टा धातुगतिः समा ।\nसमो मोक्षो गतिमतां वायोः कर्माविकारजम् ॥",
+      "transliteration": "utsāhocchvāsaniḥśvāsaceṣṭā dhātugatiḥ samā |\nsamo mokṣo gatimatāṃ vāyoḥ karmāvikārajam ||",
+      "pada_breaks": [
+        "उत्साहोच्छ्वासनिःश्वासचेष्टा धातुगतिः समा ।",
+        "समो मोक्षो गतिमतां वायोः कर्माविकारजम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.50",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "50",
+      "sort_order": 50,
+      "meter": "Padya",
+      "sanskrit_devanagari": "दर्शनं पक्तिरूष्मा च क्षुत्तृष्णा देहमार्दवम् ।\nप्रभा प्रसादो मेधा च पित्तकर्माविकारजम् ॥",
+      "transliteration": "darśanaṃ paktirūṣmā ca kṣuttṛṣṇā dehamārdavam |\nprabhā prasādo medhā ca pittakarmāvikārajam ||",
+      "pada_breaks": [
+        "दर्शनं पक्तिरूष्मा च क्षुत्तृष्णा देहमार्दवम् ।",
+        "प्रभा प्रसादो मेधा च पित्तकर्माविकारजम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.51",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "51",
+      "sort_order": 51,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्नेहो बन्धः स्थिरत्वं च गौर्वं वृषता बलम् ।\nक्षमा धृतिरलोभश्च कफकर्माविकारजम् ॥",
+      "transliteration": "sneho bandhaḥ sthiratvaṃ ca gaurvaṃ vṛṣatā balam |\nkṣamā dhṛtiralobhaśca kaphakarmāvikārajam ||",
+      "pada_breaks": [
+        "स्नेहो बन्धः स्थिरत्वं च गौर्वं वृषता बलम् ।",
+        "क्षमा धृतिरलोभश्च कफकर्माविकारजम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'gaurvaṃ' retained as sourced; expected gauravaṃ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.52",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "52",
+      "sort_order": 52,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वाते पित्ते कफे चैव क्षीणे लक्षणमुच्यते ।\nकर्मणः प्राकृताद्धानिर्वृद्धिर्वाअपि विरोधिनाम् ॥",
+      "transliteration": "vāte pitte kaphe caiva kṣīṇe lakṣaṇamucyate |\nkarmaṇaḥ prākṛtāddhānirvṛddhirvāapi virodhinām ||",
+      "pada_breaks": [
+        "वाते पित्ते कफे चैव क्षीणे लक्षणमुच्यते ।",
+        "कर्मणः प्राकृताद्धानिर्वृद्धिर्वाअपि विरोधिनाम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.18.53",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "53",
+      "sort_order": 53,
+      "meter": "Padya",
+      "sanskrit_devanagari": "दोषप्रकृतिवैशेष्यं नियतं वृद्धिलक्षणम् ।\nदोषाणां प्रकृतिर्हानिर्वृद्धिश्चैवं पक्रीक्ष्यते ॥",
+      "transliteration": "doṣaprakṛtivaiśeṣyaṃ niyataṃ vṛddhilakṣaṇam |\ndoṣāṇāṃ prakṛtirhānirvṛddhiścaivaṃ pakrīkṣyate ||",
+      "pada_breaks": [
+        "दोषप्रकृतिवैशेष्यं नियतं वृद्धिलक्षणम् ।",
+        "दोषाणां प्रकृतिर्हानिर्वृद्धिश्चैवं पक्रीक्ष्यते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'pakrīkṣyate' retained as sourced; expected parīkṣyate (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.54",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "54",
+      "sort_order": 54,
+      "meter": "Padya",
+      "sanskrit_devanagari": "संख्यां निमित्तं रूपाणि शोथानां साध्यतां न च ।\nतेषां तेषां विकाराणां शोथांस्तांस्तांश्च पूर्वजान् ॥",
+      "transliteration": "saṃkhyāṃ nimittaṃ rūpāṇi śothānāṃ sādhyatāṃ na ca |\nteṣāṃ teṣāṃ vikārāṇāṃ śothāṃstāṃstāṃśca pūrvajān ||",
+      "pada_breaks": [
+        "संख्यां निमित्तं रूपाणि शोथानां साध्यतां न च ।",
+        "तेषां तेषां विकाराणां शोथांस्तांस्तांश्च पूर्वजान् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Rubric 'tatra shlokah' excluded from verse count."
+    },
+    {
+      "id": "CS.SU.18.55",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "55",
+      "sort_order": 55,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विधिभेदं विकाराणां त्रिविधा बोध्यसंग्रहम् ।\nप्राकृतं कर्म दोषाणां लक्षणं हानिवृद्धिषु ॥",
+      "transliteration": "vidhibhedaṃ vikārāṇāṃ trividhā bodhyasaṃgraham |\nprākṛtaṃ karma doṣāṇāṃ lakṣaṇaṃ hānivṛddhiṣu ||",
+      "pada_breaks": [
+        "विधिभेदं विकाराणां त्रिविधा बोध्यसंग्रहम् ।",
+        "प्राकृतं कर्म दोषाणां लक्षणं हानिवृद्धिषु ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'trividhā' retained as sourced; expected trividhaṃ (CSO); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.18.56",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "verse_number": "56",
+      "sort_order": 56,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वीतमोहरजोदोषलोभमानमदस्पृहः ।\nव्याख्यातवांस्त्रिशोथीये रोगाध्याये पुनर्वसुः ॥",
+      "transliteration": "vītamoharajodoṣalobhamānamadaspṛhaḥ |\nvyākhyātavāṃstriśothīye rogādhyāye punarvasuḥ ||",
+      "pada_breaks": [
+        "वीतमोहरजोदोषलोभमानमदस्पृहः ।",
+        "व्याख्यातवांस्त्रिशोथीये रोगाध्याये पुनर्वसुः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 18) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Colophon excluded from verse count."
+    }
+  ]
+}

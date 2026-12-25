@@ -402,11 +402,20 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
   return { count: shard.questions.length, verified, draft, aiAssisted };
 }
 
-export function validateCorpus({ rootDir = ROOT, strictVerified = false } = {}) {
+export function validateCorpus({ rootDir = ROOT, strictVerified = false, strictPaths = [] } = {}) {
   const errors = [];
   const warnings = [];
   const dataDir = path.join(rootDir, 'data');
   const manifestPath = path.join(dataDir, 'manifest.json');
+  const normalizeStrictPath = (p) =>
+    String(p || '')
+      .trim()
+      .replace(/^\.\//, '')
+      .replace(/^data\//, '')
+      .replace(/\\/g, '/');
+  const strictPathSet = new Set((strictPaths || []).map(normalizeStrictPath).filter(Boolean));
+  const useScopedStrict = strictVerified && strictPathSet.size > 0;
+  const matchedStrictPaths = new Set();
 
   if (!fs.existsSync(manifestPath)) {
     return { ok: false, errors: ['Missing data/manifest.json'], warnings, stats: {} };
@@ -505,10 +514,18 @@ export function validateCorpus({ rootDir = ROOT, strictVerified = false } = {}) 
         }
 
         chapterCount += 1;
+        const chNormPath = normalizeStrictPath(chMeta.path);
+        const isStrictCh = useScopedStrict && strictPathSet.has(chNormPath);
+        if (isStrictCh) matchedStrictPaths.add(chNormPath);
         for (const s of chJson.shlokas || []) {
           verseCount += 1;
           if (s.verification_status === 'verified') verifiedCount += 1;
-          else draftCount += 1;
+          else {
+            draftCount += 1;
+            if (isStrictCh) {
+              errors.push(`--strict-verified (${chMeta.path}): shloka ${s.id} is "${s.verification_status}" (expected "verified")`);
+            }
+          }
         }
       }
     }
@@ -591,6 +608,15 @@ export function validateCorpus({ rootDir = ROOT, strictVerified = false } = {}) 
         if (shardJson.questions?.length !== shardMeta.question_count) {
           errors.push(`data/${shardMeta.path}: question_count (${shardMeta.question_count}) != actual (${shardJson.questions?.length})`);
         }
+        const shardNormPath = normalizeStrictPath(shardMeta.path);
+        if (useScopedStrict && strictPathSet.has(shardNormPath)) {
+          matchedStrictPaths.add(shardNormPath);
+          if (qStats.draft > 0 || qStats.aiAssisted > 0) {
+            errors.push(
+              `--strict-verified (${shardMeta.path}): ${qStats.draft} non-verified and ${qStats.aiAssisted} ai_assisted question(s) remain`
+            );
+          }
+        }
         qShardCount += 1;
         questionCount += qStats.count;
         qVerifiedCount += qStats.verified;
@@ -614,7 +640,17 @@ export function validateCorpus({ rootDir = ROOT, strictVerified = false } = {}) 
     }
   }
 
-  if (strictVerified) {
+  if (useScopedStrict) {
+    for (const p of strictPathSet) {
+      if (!matchedStrictPaths.has(p)) {
+        errors.push(`--strict-verified: promoted path "${p}" was not found in manifest.json or qbank/manifest.json`);
+      }
+    }
+    if (draftCount > 0) warnings.push(`${draftCount} of ${verseCount} shloka(s) outside strict scope remain "draft".`);
+    if (qDraftCount > 0 || qAiAssistedCount > 0) {
+      warnings.push(`${questionCount} Q-Bank item(s): ${qVerifiedCount} verified, ${qDraftCount} draft, ${qAiAssistedCount} ai_assisted.`);
+    }
+  } else if (strictVerified) {
     if (draftCount > 0) errors.push(`--strict-verified failed: ${draftCount} shloka(s) remain in "draft" status`);
     if (qDraftCount + qAiAssistedCount > 0) {
       errors.push(`--strict-verified failed: ${qDraftCount} draft and ${qAiAssistedCount} ai_assisted question(s) remain`);
@@ -646,7 +682,15 @@ export function validateCorpus({ rootDir = ROOT, strictVerified = false } = {}) 
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const strictVerified = process.argv.includes('--strict-verified');
-  const result = validateCorpus({ strictVerified });
+  const strictPathsArg = process.argv.find((a) => a.startsWith('--strict-paths='));
+  const strictPaths = strictPathsArg
+    ? strictPathsArg
+        .slice('--strict-paths='.length)
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
+  const result = validateCorpus({ strictVerified, strictPaths });
 
   for (const w of result.warnings) console.warn(`WARN: ${w}`);
   for (const e of result.errors) console.error(`ERROR: ${e}`);

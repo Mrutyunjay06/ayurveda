@@ -1117,4 +1117,59 @@ await testAsync('all 11 IndexedDB store counters survive reload/round-trip and A
   assert.ok(/placeholder|draft/i.test(en?.source || ''));
 });
 
+await testAsync('PYQ/tika JSON & CSV templates validate cleanly and scoped --strict-verified gates promoted paths', async () => {
+  const { validateQBankShard, validateCorpus } = await import('../scripts/validate-corpus.mjs');
+  const { parseCsv, csvRowToQuestion } = await import('../scripts/import-qbank.mjs');
+
+  const knownShlokas = new Set(['CS.SU.1.41']);
+  const loadedChapters = new Set(['CS.SU.1']);
+
+  // JSON template validates cleanly as draft
+  const jsonTpl = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/templates/pyq-tika-template.json'), 'utf8'));
+  const jErr = [];
+  validateQBankShard(jsonTpl, 'json-template', jErr, new Map(), knownShlokas, loadedChapters);
+  assert.deepEqual(jErr, [], `JSON template errors: ${jErr.join('; ')}`);
+  assert.equal(jsonTpl.questions[0].status, 'draft');
+
+  // CSV template parses and validates cleanly as draft
+  const csvRaw = fs.readFileSync(path.join(ROOT, 'data/templates/pyq-tika-template.csv'), 'utf8');
+  const rows = parseCsv(csvRaw);
+  assert.equal(rows.length, 1);
+  const cShard = {
+    schema_version: '1.0.0',
+    exam: 'aiapget',
+    subject: 'template-example',
+    title: 'CSV Template',
+    source_note: 'Template only',
+    verification_status: 'draft',
+    questions: rows.map(csvRowToQuestion),
+  };
+  const cErr = [];
+  validateQBankShard(cShard, 'csv-template', cErr, new Map(), knownShlokas, loadedChapters);
+  assert.deepEqual(cErr, [], `CSV template errors: ${cErr.join('; ')}`);
+  assert.deepEqual(cShard.questions[0].shloka_refs, ['CS.SU.1.41']);
+
+  // Scoped --strict-verified catches draft verses inside promoted chapter path
+  const scopedFail = validateCorpus({
+    rootDir: ROOT,
+    strictVerified: true,
+    strictPaths: ['data/samhita/charaka/sutrasthana/chapter-01.json'],
+  });
+  assert.equal(scopedFail.ok, false);
+  assert.ok(scopedFail.errors.some((e) => e.includes('CS.SU.1.1') && e.includes('draft')));
+
+  // Scoped --strict-verified catches unknown promoted paths
+  const unknownPath = validateCorpus({
+    rootDir: ROOT,
+    strictVerified: true,
+    strictPaths: ['data/samhita/charaka/sutrasthana/chapter-99.json'],
+  });
+  assert.equal(unknownPath.ok, false);
+  assert.ok(unknownPath.errors.some((e) => e.includes('not found in manifest.json')));
+
+  // Global --strict-verified still rejects draft corpus & Q-Bank
+  const globalStrict = validateCorpus({ rootDir: ROOT, strictVerified: true });
+  assert.equal(globalStrict.ok, false);
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

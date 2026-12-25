@@ -1,0 +1,2826 @@
+{
+  "schema_version": "1.0.0",
+  "grantha": "charaka",
+  "grantha_code": "CS",
+  "sthana": "sharirasthana",
+  "sthana_code": "SA",
+  "adhyaya": 1,
+  "title_en": "Katidhapurushiyashariradhyaya",
+  "title_sanskrit": "कतिधापुरुषीयशारीरः अध्यायः",
+  "summary_note": "Agnivesha's twenty-three questions on purusha — its divisions by dhatu, why it is the cause, its origin, whether it knows, whether it is eternal, what prakriti and vikara are, and its signs (vv.3-15) — answered in turn. Purusha as the six dhatus (five kha-adi with chetana sixth) and as the twenty-fourfold aggregate of manas, ten indriyas, five arthas and eightfold prakriti (vv.16-17); manas, its sign, atomicity and oneness, its objects and functions, and the rise of buddhi (vv.18-23); the five buddhi- and karma-indriyas, mahabhutas and their gunas, and buddhi arising from contact of atma, indriya, manas and artha (vv.24-35); the conjunction of the twenty-four, endless while joined with rajas and tamas, ceasing with their removal and growth of sattva (vv.36-38); purusha as karta and karana, argued against views denying an enduring agent, with the potter/pitcher and mason/house examples (vv.39-52); the supreme atma beginningless, the rashi-purusha born of moha, iccha, dvesha and karma; atma as knower through clear instruments (vv.53-58); nitya and anitya, avyakta and vyakta, eightfold bhuta-prakriti and sixteen vikaras, kshetra and kshetrajna, evolution from avyakta and dissolution back into it (vv.59-69); signs of the living atma and the body as panchatva when it departs (vv.70-74); manas inactive yet active through the vibhu atma, atma as agent, witness and all-pervading yet knowing only through its own indriya and manas (vv.75-85); how the physician treats past, present and future vedana, and naishthiki chikitsa as treatment without upadha, desire being the root of suffering (vv.86-97); the three causes of duhkha — dhi-dhriti-smriti-vibhramsha (prajnaparadha detailed), kala-parinama including svabhavika and karmaja rogas, and asatmyarthasamyoga of the five indriyas (vv.98-129); the fourfold yoga as cause of sukha and duhkha, trishna, and the seats of vedana (vv.130-136); yoga and moksha, the eight yogic powers, means of liberation and the eight causes of smriti (vv.137-151); final renunciation, the brahma-bhuta atma beyond signs, and the summary verse (vv.152-156).",
+  "source_edition": "caraka.net, Sharira Sthana Ch. 1 (https://www.caraka.net/ch/4/1, API https://www.caraka.net/api/v1/chapter/4/1) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 80 grouped entries resolved into 156 verses (grouped entries split at '//' boundaries; straddle joins at vv.31, 94 and 127; internal splits at vv.91/92, 94/95, 121/122 and 123/124; v.45 and the three-line v.155 joined across source '//' marks; vv.101, 115, 117 and 147 lack a closing '//' in source, final double danda supplied); matching verse count 156 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/sarirasthana/1/ (retrieved 2026-12-25, 'runs to 156 verses'); attached rubric 'tatra ślokaḥ' (v.156) retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration; no colophon entry in the API for this chapter; Charaka Samhita Online Katidhapurusha Sharira page (https://www.carakasamhitaonline.com//index.php/Katidhapurusha_Sharira) cross-checked 2026-12-25 (cached crawl of 2026-12-25) — confirms numbering 1-156 incl. the straddle/split decisions above; no mula copied from CSO; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, so re-verify against NSP 1941/SARIT (CC BY-SA 3.0) and CSO terms before verified status or public release, as in earlier chapters.",
+  "verification_status": "draft",
+  "total_expected_verses": 156,
+  "is_sample_subset": false,
+  "updated_at": "2026-12-25T00:00:00Z",
+  "shlokas": [
+    {
+      "id": "CS.SA.1.1",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "1",
+      "sort_order": 1,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "अथातः कतिधापुरुषीयं शारीरं व्याख्यास्यामः॥",
+      "transliteration": "athātaḥ katidhāpuruṣīyaṃ śārīraṃ vyākhyāsyāmaḥ||",
+      "pada_breaks": [
+        "अथातः कतिधापुरुषीयं शारीरं व्याख्यास्यामः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.2",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "2",
+      "sort_order": 2,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "इति ह स्माह भगवानात्र्यः॥",
+      "transliteration": "iti ha smāha bhagavānātryaḥ||",
+      "pada_breaks": [
+        "इति ह स्माह भगवानात्र्यः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'bhagavānātryaḥ' retained; expected 'bhagavānātreyaḥ' (CSO ātreyaḥ, cross-check only) — verify vs NSP print."
+    },
+    {
+      "id": "CS.SA.1.3",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "3",
+      "sort_order": 3,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कतिधा पुरुषो धीमन् ! धातुभेदेन भिद्यते।\nपुरुषः कारणं कस्मात्, प्रभवः पुरुषस्य कः॥",
+      "transliteration": "katidhā puruṣo dhīman ! dhātubhedena bhidyate|\npuruṣaḥ kāraṇaṃ kasmāt, prabhavaḥ puruṣasya kaḥ||",
+      "pada_breaks": [
+        "कतिधा पुरुषो धीमन् ! धातुभेदेन भिद्यते।",
+        "पुरुषः कारणं कस्मात्, प्रभवः पुरुषस्य कः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.4",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "4",
+      "sort_order": 4,
+      "meter": "Padya",
+      "sanskrit_devanagari": "किमज्ञो ज्ञः, स नित्यः किं किमनित्यो निदर्शितः।\nप्रकृतिः का, विकाराः के, किं लिङ्गं पुरुषस्य च॥",
+      "transliteration": "kimajño jñaḥ, sa nityaḥ kiṃ kimanityo nidarśitaḥ|\nprakṛtiḥ kā, vikārāḥ ke, kiṃ liṅgaṃ puruṣasya ca||",
+      "pada_breaks": [
+        "किमज्ञो ज्ञः, स नित्यः किं किमनित्यो निदर्शितः।",
+        "प्रकृतिः का, विकाराः के, किं लिङ्गं पुरुषस्य च॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.5",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "5",
+      "sort_order": 5,
+      "meter": "Padya",
+      "sanskrit_devanagari": "निष्क्रियं च स्वतन्त्रं च वशिनं सर्वगं विभुम्।\nवदन्त्यात्मानमात्मज्ञाः क्षेत्रज्ञं साक्षिणं तथा॥",
+      "transliteration": "niṣkriyaṃ ca svatantraṃ ca vaśinaṃ sarvagaṃ vibhum|\nvadantyātmānamātmajñāḥ kṣetrajñaṃ sākṣiṇaṃ tathā||",
+      "pada_breaks": [
+        "निष्क्रियं च स्वतन्त्रं च वशिनं सर्वगं विभुम्।",
+        "वदन्त्यात्मानमात्मज्ञाः क्षेत्रज्ञं साक्षिणं तथा॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.6",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "6",
+      "sort_order": 6,
+      "meter": "Padya",
+      "sanskrit_devanagari": "निष्क्रियस्य क्रिया तस्य भगवन् ! विद्यते कथम्।\nस्वतन्त्रश्चेदनिष्टासु कथं योनिषु जायते॥",
+      "transliteration": "niṣkriyasya kriyā tasya bhagavan ! vidyate katham|\nsvatantraścedaniṣṭāsu kathaṃ yoniṣu jāyate||",
+      "pada_breaks": [
+        "निष्क्रियस्य क्रिया तस्य भगवन् ! विद्यते कथम्।",
+        "स्वतन्त्रश्चेदनिष्टासु कथं योनिषु जायते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.7",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "7",
+      "sort_order": 7,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वशी यद्यसुखैः कस्माद्भावैराक्रम्यते बलात्।\nसर्वाः सर्वगतत्वाच्च वेदनाः किं न वेत्ति सः॥",
+      "transliteration": "vaśī yadyasukhaiḥ kasmādbhāvairākramyate balāt|\nsarvāḥ sarvagatatvācca vedanāḥ kiṃ na vetti saḥ||",
+      "pada_breaks": [
+        "वशी यद्यसुखैः कस्माद्भावैराक्रम्यते बलात्।",
+        "सर्वाः सर्वगतत्वाच्च वेदनाः किं न वेत्ति सः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.8",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "8",
+      "sort_order": 8,
+      "meter": "Padya",
+      "sanskrit_devanagari": "न पश्यति विभुः कस्माच्छैलकुड्यतिरस्कृतम्।\nक्षेत्रज्ञः क्षेत्रमथवा किं पूर्वमिति संशयः॥",
+      "transliteration": "na paśyati vibhuḥ kasmācchailakuḍyatiraskṛtam|\nkṣetrajñaḥ kṣetramathavā kiṃ pūrvamiti saṃśayaḥ||",
+      "pada_breaks": [
+        "न पश्यति विभुः कस्माच्छैलकुड्यतिरस्कृतम्।",
+        "क्षेत्रज्ञः क्षेत्रमथवा किं पूर्वमिति संशयः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.9",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "9",
+      "sort_order": 9,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ज्ञेयं क्षेत्रं विना पूर्वं क्षेत्रज्ञः हि न युज्यते।\nक्षेत्रं च यदि पूर्वं स्यात् क्षेत्रज्ञः स्यादशाश्वतः॥",
+      "transliteration": "jñeyaṃ kṣetraṃ vinā pūrvaṃ kṣetrajñaḥ hi na yujyate|\nkṣetraṃ ca yadi pūrvaṃ syāt kṣetrajñaḥ syādaśāśvataḥ||",
+      "pada_breaks": [
+        "ज्ञेयं क्षेत्रं विना पूर्वं क्षेत्रज्ञः हि न युज्यते।",
+        "क्षेत्रं च यदि पूर्वं स्यात् क्षेत्रज्ञः स्यादशाश्वतः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'kṣetrajñaḥ hi' retained; CSO reads 'kṣetrajño hi' (cross-check only)."
+    },
+    {
+      "id": "CS.SA.1.10",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "10",
+      "sort_order": 10,
+      "meter": "Padya",
+      "sanskrit_devanagari": "साक्षिभूतश्च कस्यायं कर्ता ह्यन्यो न विद्यते।\nस्यात् कथं चाविकारस्य विशेषो वेदनाकृतः॥",
+      "transliteration": "sākṣibhūtaśca kasyāyaṃ kartā hyanyo na vidyate|\nsyāt kathaṃ cāvikārasya viśeṣo vedanākṛtaḥ||",
+      "pada_breaks": [
+        "साक्षिभूतश्च कस्यायं कर्ता ह्यन्यो न विद्यते।",
+        "स्यात् कथं चाविकारस्य विशेषो वेदनाकृतः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.11",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "11",
+      "sort_order": 11,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अथ चार्तस्य भगवंस्तिसृणां कां चिकित्सति।\nअतीतां वेदनां वैद्यो वर्तमानां भविष्यतीम्॥",
+      "transliteration": "atha cārtasya bhagavaṃstisṛṇāṃ kāṃ cikitsati|\natītāṃ vedanāṃ vaidyo vartamānāṃ bhaviṣyatīm||",
+      "pada_breaks": [
+        "अथ चार्तस्य भगवंस्तिसृणां कां चिकित्सति।",
+        "अतीतां वेदनां वैद्यो वर्तमानां भविष्यतीम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.12",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "12",
+      "sort_order": 12,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भविष्यन्त्या असंप्राप्तिरतीताया अनागमः।\nसांप्रतिक्या अपि स्थानं नास्त्यर्तेः संशयो ह्यतः॥",
+      "transliteration": "bhaviṣyantyā asaṃprāptiratītāyā anāgamaḥ|\nsāṃpratikyā api sthānaṃ nāstyarteḥ saṃśayo hyataḥ||",
+      "pada_breaks": [
+        "भविष्यन्त्या असंप्राप्तिरतीताया अनागमः।",
+        "सांप्रतिक्या अपि स्थानं नास्त्यर्तेः संशयो ह्यतः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.13",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "13",
+      "sort_order": 13,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कारणं वेदनानां किं,किमधिष्ठानमुच्यते।\nक्व चैता वेदनाः सर्वा निवृत्तिं यान्त्यशेषतः॥",
+      "transliteration": "kāraṇaṃ vedanānāṃ kiṃ,kimadhiṣṭhānamucyate|\nkva caitā vedanāḥ sarvā nivṛttiṃ yāntyaśeṣataḥ||",
+      "pada_breaks": [
+        "कारणं वेदनानां किं,किमधिष्ठानमुच्यते।",
+        "क्व चैता वेदनाः सर्वा निवृत्तिं यान्त्यशेषतः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.14",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "14",
+      "sort_order": 14,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सर्ववित् सर्वसंन्यासी सर्वसंयोगनिःसृतः।\nएकः प्रशान्तो भूतात्मा कैर्लिङ्गैरुपलभ्यते॥",
+      "transliteration": "sarvavit sarvasaṃnyāsī sarvasaṃyoganiḥsṛtaḥ|\nekaḥ praśānto bhūtātmā kairliṅgairupalabhyate||",
+      "pada_breaks": [
+        "सर्ववित् सर्वसंन्यासी सर्वसंयोगनिःसृतः।",
+        "एकः प्रशान्तो भूतात्मा कैर्लिङ्गैरुपलभ्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.15",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "15",
+      "sort_order": 15,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नित्यग्निवेशस्य वचः श्रुत्वा मतिमतां वरः।\nसर्वं यथावत् प्रोवाच प्रशान्तात्मा पुनर्वसुः॥",
+      "transliteration": "nityagniveśasya vacaḥ śrutvā matimatāṃ varaḥ|\nsarvaṃ yathāvat provāca praśāntātmā punarvasuḥ||",
+      "pada_breaks": [
+        "नित्यग्निवेशस्य वचः श्रुत्वा मतिमतां वरः।",
+        "सर्वं यथावत् प्रोवाच प्रशान्तात्मा पुनर्वसुः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'nityagniveśasya' retained; expected 'ityagniveśasya' (CSO ityagniveśasya) — verify vs NSP print."
+    },
+    {
+      "id": "CS.SA.1.16",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "16",
+      "sort_order": 16,
+      "meter": "Padya",
+      "sanskrit_devanagari": "खादयश्चेतनाषष्टा धातवः पुरुषः स्मृतः।\nचेतनाधातुरप्येकः स्मृतः पुरुषसंज्ञकः॥",
+      "transliteration": "khādayaścetanāṣaṣṭā dhātavaḥ puruṣaḥ smṛtaḥ|\ncetanādhāturapyekaḥ smṛtaḥ puruṣasaṃjñakaḥ||",
+      "pada_breaks": [
+        "खादयश्चेतनाषष्टा धातवः पुरुषः स्मृतः।",
+        "चेतनाधातुरप्येकः स्मृतः पुरुषसंज्ञकः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'cetanāṣaṣṭā' retained; CSO reads 'cetanāṣaṣṭhā' (cross-check only)."
+    },
+    {
+      "id": "CS.SA.1.17",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "17",
+      "sort_order": 17,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पुनश्च धातुभेदेन चतुर्विंशतिकः स्मृतः।\nमनो दशेन्द्रियाण्यर्थाः प्रकृतिश्चाष्टधातुकी॥",
+      "transliteration": "punaśca dhātubhedena caturviṃśatikaḥ smṛtaḥ|\nmano daśendriyāṇyarthāḥ prakṛtiścāṣṭadhātukī||",
+      "pada_breaks": [
+        "पुनश्च धातुभेदेन चतुर्विंशतिकः स्मृतः।",
+        "मनो दशेन्द्रियाण्यर्थाः प्रकृतिश्चाष्टधातुकी॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.18",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "18",
+      "sort_order": 18,
+      "meter": "Padya",
+      "sanskrit_devanagari": "लक्षणं मनसो ज्ञानस्याभावो भाव एव च।\nसति ह्यात्मेन्द्रियार्थानां सन्निकर्षे न वर्तते॥",
+      "transliteration": "lakṣaṇaṃ manaso jñānasyābhāvo bhāva eva ca|\nsati hyātmendriyārthānāṃ sannikarṣe na vartate||",
+      "pada_breaks": [
+        "लक्षणं मनसो ज्ञानस्याभावो भाव एव च।",
+        "सति ह्यात्मेन्द्रियार्थानां सन्निकर्षे न वर्तते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.19",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "19",
+      "sort_order": 19,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वैवृत्त्यान्मनसो ज्ञानं सान्निध्यात्तच्च वर्तते।\nअणुत्वमथ चैकत्वं द्वौ गुणौ मनसः स्मृतौ॥",
+      "transliteration": "vaivṛttyānmanaso jñānaṃ sānnidhyāttacca vartate|\naṇutvamatha caikatvaṃ dvau guṇau manasaḥ smṛtau||",
+      "pada_breaks": [
+        "वैवृत्त्यान्मनसो ज्ञानं सान्निध्यात्तच्च वर्तते।",
+        "अणुत्वमथ चैकत्वं द्वौ गुणौ मनसः स्मृतौ॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.20",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "20",
+      "sort_order": 20,
+      "meter": "Padya",
+      "sanskrit_devanagari": "चिन्त्यं विचार्यमूह्यं च ध्येयं संकल्प्यमेव च।\nयत्किंचिन्मनसो ज्ञेयं तत् सर्वं ह्यर्थसंज्ञकम्॥",
+      "transliteration": "cintyaṃ vicāryamūhyaṃ ca dhyeyaṃ saṃkalpyameva ca|\nyatkiṃcinmanaso jñeyaṃ tat sarvaṃ hyarthasaṃjñakam||",
+      "pada_breaks": [
+        "चिन्त्यं विचार्यमूह्यं च ध्येयं संकल्प्यमेव च।",
+        "यत्किंचिन्मनसो ज्ञेयं तत् सर्वं ह्यर्थसंज्ञकम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.21",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "21",
+      "sort_order": 21,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इन्द्रियाभिग्रहः कर्म मनसः स्वस्य निग्रहः।\nऊहो विचारश्च,ततः परं बुद्धिः प्रवर्तते॥",
+      "transliteration": "indriyābhigrahaḥ karma manasaḥ svasya nigrahaḥ|\nūho vicāraśca,tataḥ paraṃ buddhiḥ pravartate||",
+      "pada_breaks": [
+        "इन्द्रियाभिग्रहः कर्म मनसः स्वस्य निग्रहः।",
+        "ऊहो विचारश्च,ततः परं बुद्धिः प्रवर्तते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.22",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "22",
+      "sort_order": 22,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इन्द्रियेणेन्द्रियार्थो हि समनस्केन गृह्यते।\nकल्प्यते मनसा तूर्ध्वं गुणतो दोषतोअथवा॥",
+      "transliteration": "indriyeṇendriyārtho hi samanaskena gṛhyate|\nkalpyate manasā tūrdhvaṃ guṇato doṣatoathavā||",
+      "pada_breaks": [
+        "इन्द्रियेणेन्द्रियार्थो हि समनस्केन गृह्यते।",
+        "कल्प्यते मनसा तूर्ध्वं गुणतो दोषतोअथवा॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'doṣatoathavā' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.23",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "23",
+      "sort_order": 23,
+      "meter": "Padya",
+      "sanskrit_devanagari": "जायते विषये तत्र या बुद्धिर्निश्चयात्मिका।\nव्यवस्यति तया वक्तुं कर्तुं वा बुद्धिपूर्वकम्॥",
+      "transliteration": "jāyate viṣaye tatra yā buddhirniścayātmikā|\nvyavasyati tayā vaktuṃ kartuṃ vā buddhipūrvakam||",
+      "pada_breaks": [
+        "जायते विषये तत्र या बुद्धिर्निश्चयात्मिका।",
+        "व्यवस्यति तया वक्तुं कर्तुं वा बुद्धिपूर्वकम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.24",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "24",
+      "sort_order": 24,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एकैकाधिकयुक्तानि खादीनामिन्द्रियाणि तु।\nपञ्च कर्मानुमेयानि येभ्यो बुद्धिः प्रवर्तते॥",
+      "transliteration": "ekaikādhikayuktāni khādīnāmindriyāṇi tu|\npañca karmānumeyāni yebhyo buddhiḥ pravartate||",
+      "pada_breaks": [
+        "एकैकाधिकयुक्तानि खादीनामिन्द्रियाणि तु।",
+        "पञ्च कर्मानुमेयानि येभ्यो बुद्धिः प्रवर्तते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.25",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "25",
+      "sort_order": 25,
+      "meter": "Padya",
+      "sanskrit_devanagari": "हस्तौ पादौ गुदोपस्थं वागिन्द्रियमथापि च।\nकर्मेन्द्रियाणि पञ्चैव पादौ गमनकर्मणि॥",
+      "transliteration": "hastau pādau gudopasthaṃ vāgindriyamathāpi ca|\nkarmendriyāṇi pañcaiva pādau gamanakarmaṇi||",
+      "pada_breaks": [
+        "हस्तौ पादौ गुदोपस्थं वागिन्द्रियमथापि च।",
+        "कर्मेन्द्रियाणि पञ्चैव पादौ गमनकर्मणि॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.26",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "26",
+      "sort_order": 26,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पायूपस्थं विसर्गार्थं हस्तौ ग्रहणधारणे।\nजिह्वा वागिन्द्रियं वाक् च सत्या ज्योतिस्तमोअनृता॥",
+      "transliteration": "pāyūpasthaṃ visargārthaṃ hastau grahaṇadhāraṇe|\njihvā vāgindriyaṃ vāk ca satyā jyotistamoanṛtā||",
+      "pada_breaks": [
+        "पायूपस्थं विसर्गार्थं हस्तौ ग्रहणधारणे।",
+        "जिह्वा वागिन्द्रियं वाक् च सत्या ज्योतिस्तमोअनृता॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'tamoanṛtā' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.27",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "27",
+      "sort_order": 27,
+      "meter": "Padya",
+      "sanskrit_devanagari": "महाभूतानि खं वायुरग्निरापः क्षितिस्तथा।\nशब्दः स्पर्शश्च रूपं च रसो गन्धश्च तद्गुणाः॥",
+      "transliteration": "mahābhūtāni khaṃ vāyuragnirāpaḥ kṣitistathā|\nśabdaḥ sparśaśca rūpaṃ ca raso gandhaśca tadguṇāḥ||",
+      "pada_breaks": [
+        "महाभूतानि खं वायुरग्निरापः क्षितिस्तथा।",
+        "शब्दः स्पर्शश्च रूपं च रसो गन्धश्च तद्गुणाः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.28",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "28",
+      "sort_order": 28,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तेषामेकगुणः पूर्वो गुणवृद्धिः परे परे।\nपूर्वः पूर्वगुणश्चैव क्रमशो गुणिषु स्मृतः॥",
+      "transliteration": "teṣāmekaguṇaḥ pūrvo guṇavṛddhiḥ pare pare|\npūrvaḥ pūrvaguṇaścaiva kramaśo guṇiṣu smṛtaḥ||",
+      "pada_breaks": [
+        "तेषामेकगुणः पूर्वो गुणवृद्धिः परे परे।",
+        "पूर्वः पूर्वगुणश्चैव क्रमशो गुणिषु स्मृतः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.29",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "29",
+      "sort_order": 29,
+      "meter": "Padya",
+      "sanskrit_devanagari": "खरद्रवचलोष्णत्वं भूजलानिलतेजसाम्।\nआकाशस्याप्रतीघातो दृष्टं लिङ्गं यथाक्रमम्॥",
+      "transliteration": "kharadravacaloṣṇatvaṃ bhūjalānilatejasām|\nākāśasyāpratīghāto dṛṣṭaṃ liṅgaṃ yathākramam||",
+      "pada_breaks": [
+        "खरद्रवचलोष्णत्वं भूजलानिलतेजसाम्।",
+        "आकाशस्याप्रतीघातो दृष्टं लिङ्गं यथाक्रमम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.30",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "30",
+      "sort_order": 30,
+      "meter": "Padya",
+      "sanskrit_devanagari": "लक्षणं सर्वमेवैतत् स्पर्शनेन्द्रियगोचरम्।\nस्पर्शनेन्द्रियविज्ञेयः स्पर्शो हि सविपर्ययः॥",
+      "transliteration": "lakṣaṇaṃ sarvamevaitat sparśanendriyagocaram|\nsparśanendriyavijñeyaḥ sparśo hi saviparyayaḥ||",
+      "pada_breaks": [
+        "लक्षणं सर्वमेवैतत् स्पर्शनेन्द्रियगोचरम्।",
+        "स्पर्शनेन्द्रियविज्ञेयः स्पर्शो हि सविपर्ययः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.31",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "31",
+      "sort_order": 31,
+      "meter": "Padya",
+      "sanskrit_devanagari": "गुणाः शरीरे गुणिनां निर्दिष्टाश्चिह्नमेव च।\nअर्थाः शब्दादयो ज्ञेया गोचरा विषया गुणाः॥",
+      "transliteration": "guṇāḥ śarīre guṇināṃ nirdiṣṭāścihnameva ca|\narthāḥ śabdādayo jñeyā gocarā viṣayā guṇāḥ||",
+      "pada_breaks": [
+        "गुणाः शरीरे गुणिनां निर्दिष्टाश्चिह्नमेव च।",
+        "अर्थाः शब्दादयो ज्ञेया गोचरा विषया गुणाः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Straddle join: first half 'guṇāḥ śarīre guṇināṃ nirdiṣṭāścihnameva ca/' ends grouped entry 29-30 in source, second half is entry 31; joined as v.31 per SARIT/CSO numbering."
+    },
+    {
+      "id": "CS.SA.1.32",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "32",
+      "sort_order": 32,
+      "meter": "Padya",
+      "sanskrit_devanagari": "या यदिन्द्रियमाश्रित्य जन्तोर्बुद्धिः प्रवर्तते।\nयाति सा तेन निर्देशं मनसा च मनोभवा॥",
+      "transliteration": "yā yadindriyamāśritya jantorbuddhiḥ pravartate|\nyāti sā tena nirdeśaṃ manasā ca manobhavā||",
+      "pada_breaks": [
+        "या यदिन्द्रियमाश्रित्य जन्तोर्बुद्धिः प्रवर्तते।",
+        "याति सा तेन निर्देशं मनसा च मनोभवा॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.33",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "33",
+      "sort_order": 33,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भेदात् कार्येन्द्रियार्थानां बह्व्यो वै बुद्धयः स्मृताः।\nआत्मेन्द्रियमनोर्थानाम्-नेकैका सन्निकर्षजा॥",
+      "transliteration": "bhedāt kāryendriyārthānāṃ bahvyo vai buddhayaḥ smṛtāḥ|\nātmendriyamanorthānām-nekaikā sannikarṣajā||",
+      "pada_breaks": [
+        "भेदात् कार्येन्द्रियार्थानां बह्व्यो वै बुद्धयः स्मृताः।",
+        "आत्मेन्द्रियमनोर्थानाम्-नेकैका सन्निकर्षजा॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source hyphen spacing 'ām-nekaikā' (ātmendriyamanorthānām-nekaikā) retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.34",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "34",
+      "sort_order": 34,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अङ्गुल्यङ्गुष्ठतलजस्तन्त्रीवीणानखोद्भवः।\nदृष्टः शब्दो यथा बुद्धिर्दृष्टा संयोगजा तथा॥",
+      "transliteration": "aṅgulyaṅguṣṭhatalajastantrīvīṇānakhodbhavaḥ|\ndṛṣṭaḥ śabdo yathā buddhirdṛṣṭā saṃyogajā tathā||",
+      "pada_breaks": [
+        "अङ्गुल्यङ्गुष्ठतलजस्तन्त्रीवीणानखोद्भवः।",
+        "दृष्टः शब्दो यथा बुद्धिर्दृष्टा संयोगजा तथा॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.35",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "35",
+      "sort_order": 35,
+      "meter": "Padya",
+      "sanskrit_devanagari": "बुद्धीन्द्रियमनोर्थानां विद्याद्योगधरं परम्।\nचतुर्विंशतिको ह्येष राशिः पुरुषसंज्ञकः॥",
+      "transliteration": "buddhīndriyamanorthānāṃ vidyādyogadharaṃ param|\ncaturviṃśatiko hyeṣa rāśiḥ puruṣasaṃjñakaḥ||",
+      "pada_breaks": [
+        "बुद्धीन्द्रियमनोर्थानां विद्याद्योगधरं परम्।",
+        "चतुर्विंशतिको ह्येष राशिः पुरुषसंज्ञकः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.36",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "36",
+      "sort_order": 36,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रजस्तमोभ्यां युक्तस्य संयोगोअयमनन्तवान्।\nताभ्यां निराकृताभ्यां तु सत्त्ववृद्ध्या निर्वर्तते॥",
+      "transliteration": "rajastamobhyāṃ yuktasya saṃyogoayamanantavān|\ntābhyāṃ nirākṛtābhyāṃ tu sattvavṛddhyā nirvartate||",
+      "pada_breaks": [
+        "रजस्तमोभ्यां युक्तस्य संयोगोअयमनन्तवान्।",
+        "ताभ्यां निराकृताभ्यां तु सत्त्ववृद्ध्या निर्वर्तते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'saṃyogoayamanantavān' without avagraha and 'nirvartate' retained; CSO reads saṃyogo'yam and nivartate (cross-check only) — verify vs NSP print."
+    },
+    {
+      "id": "CS.SA.1.37",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "37",
+      "sort_order": 37,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अत्र कर्म फलं चात्र ज्ञानं चात्र प्रतिष्ठितम्।\nअत्र मोहः सुखं दुःखं जीवितं मरणं स्वता॥",
+      "transliteration": "atra karma phalaṃ cātra jñānaṃ cātra pratiṣṭhitam|\natra mohaḥ sukhaṃ duḥkhaṃ jīvitaṃ maraṇaṃ svatā||",
+      "pada_breaks": [
+        "अत्र कर्म फलं चात्र ज्ञानं चात्र प्रतिष्ठितम्।",
+        "अत्र मोहः सुखं दुःखं जीवितं मरणं स्वता॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'nevaṃ' retained; expected 'naivaṃ' — verify vs NSP print."
+    },
+    {
+      "id": "CS.SA.1.38",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "38",
+      "sort_order": 38,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नेवं यो वेद तत्त्वेन स वेद प्रलयोदयौ।\nपारंपर्यं चिकित्सां च ज्ञातव्यं यच्च किंचन॥",
+      "transliteration": "nevaṃ yo veda tattvena sa veda pralayodayau|\npāraṃparyaṃ cikitsāṃ ca jñātavyaṃ yacca kiṃcana||",
+      "pada_breaks": [
+        "नेवं यो वेद तत्त्वेन स वेद प्रलयोदयौ।",
+        "पारंपर्यं चिकित्सां च ज्ञातव्यं यच्च किंचन॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.39",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "39",
+      "sort_order": 39,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भास्तमः सत्यमनृतं वेदाः कर्म शुभाशुभम्।\nन स्युः कर्ता च बोद्धा च पुरुषो न भवेद्यदि॥",
+      "transliteration": "bhāstamaḥ satyamanṛtaṃ vedāḥ karma śubhāśubham|\nna syuḥ kartā ca boddhā ca puruṣo na bhavedyadi||",
+      "pada_breaks": [
+        "भास्तमः सत्यमनृतं वेदाः कर्म शुभाशुभम्।",
+        "न स्युः कर्ता च बोद्धा च पुरुषो न भवेद्यदि॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.40",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "40",
+      "sort_order": 40,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नाश्रयो न सुखं नार्तिर्न गतिर्नागतिर्न वाक्।\nन विज्ञानं न शास्त्राणि न जन्म मरणं न च॥",
+      "transliteration": "nāśrayo na sukhaṃ nārtirna gatirnāgatirna vāk|\nna vijñānaṃ na śāstrāṇi na janma maraṇaṃ na ca||",
+      "pada_breaks": [
+        "नाश्रयो न सुखं नार्तिर्न गतिर्नागतिर्न वाक्।",
+        "न विज्ञानं न शास्त्राणि न जन्म मरणं न च॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.41",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "41",
+      "sort_order": 41,
+      "meter": "Padya",
+      "sanskrit_devanagari": "न बन्धो न च मोक्षः स्यात् पुरुषो न भवेद्यदि।\nकारणं पुरुषस्तस्मात् कारणज्ञैरुदाहृतः॥",
+      "transliteration": "na bandho na ca mokṣaḥ syāt puruṣo na bhavedyadi|\nkāraṇaṃ puruṣastasmāt kāraṇajñairudāhṛtaḥ||",
+      "pada_breaks": [
+        "न बन्धो न च मोक्षः स्यात् पुरुषो न भवेद्यदि।",
+        "कारणं पुरुषस्तस्मात् कारणज्ञैरुदाहृतः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.42",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "42",
+      "sort_order": 42,
+      "meter": "Padya",
+      "sanskrit_devanagari": "न चेत् कारणमात्मा स्याद्-भादयः स्युरहेतुकाः।\nन चैषु संभवेज् ज्ञानं न च तैः स्यात् प्रयोजनम्॥",
+      "transliteration": "na cet kāraṇamātmā syād-bhādayaḥ syurahetukāḥ|\nna caiṣu saṃbhavej jñānaṃ na ca taiḥ syāt prayojanam||",
+      "pada_breaks": [
+        "न चेत् कारणमात्मा स्याद्-भादयः स्युरहेतुकाः।",
+        "न चैषु संभवेज् ज्ञानं न च तैः स्यात् प्रयोजनम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'bhādayaḥ' retained; expected 'khādayaḥ' (CSO khādayaḥ) — verify vs NSP print."
+    },
+    {
+      "id": "CS.SA.1.43",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "43",
+      "sort_order": 43,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कृतं मृद्दण्डचक्रैश्च कुम्भकारादृते घटम्।\nकृतं मृत्तृणकाष्ठैश्च गृहकाराद्विना गृहम्॥",
+      "transliteration": "kṛtaṃ mṛddaṇḍacakraiśca kumbhakārādṛte ghaṭam|\nkṛtaṃ mṛttṛṇakāṣṭhaiśca gṛhakārādvinā gṛham||",
+      "pada_breaks": [
+        "कृतं मृद्दण्डचक्रैश्च कुम्भकारादृते घटम्।",
+        "कृतं मृत्तृणकाष्ठैश्च गृहकाराद्विना गृहम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.44",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "44",
+      "sort_order": 44,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यो वदेत् स वदेद्देहं संभूय करणैः कृतम्।\nविना कर्तारमज्ञानाद्युक्त्यागमबहिष्कृतः॥",
+      "transliteration": "yo vadet sa vadeddehaṃ saṃbhūya karaṇaiḥ kṛtam|\nvinā kartāramajñānādyuktyāgamabahiṣkṛtaḥ||",
+      "pada_breaks": [
+        "यो वदेत् स वदेद्देहं संभूय करणैः कृतम्।",
+        "विना कर्तारमज्ञानाद्युक्त्यागमबहिष्कृतः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.45",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "45",
+      "sort_order": 45,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कारणं पुरुषः सर्वैः प्रमाणैरुपलभ्यते।\nयेभ्यः प्रमेयं सर्वेभ्य आगमेभ्यः प्रमीयते॥",
+      "transliteration": "kāraṇaṃ puruṣaḥ sarvaiḥ pramāṇairupalabhyate|\nyebhyaḥ prameyaṃ sarvebhya āgamebhyaḥ pramīyate||",
+      "pada_breaks": [
+        "कारणं पुरुषः सर्वैः प्रमाणैरुपलभ्यते।",
+        "येभ्यः प्रमेयं सर्वेभ्य आगमेभ्यः प्रमीयते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source places '//' after the first line; the two lines are one verse (CSO ||45||), joined here as v.45."
+    },
+    {
+      "id": "CS.SA.1.46",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "46",
+      "sort_order": 46,
+      "meter": "Padya",
+      "sanskrit_devanagari": "न ते तत्सदृशास्त्वन्ये पारंपर्यसमुत्थिताः।\nसारूप्याद्ये त एवेति निर्दिश्यन्ते नवा नवाः॥",
+      "transliteration": "na te tatsadṛśāstvanye pāraṃparyasamutthitāḥ|\nsārūpyādye ta eveti nirdiśyante navā navāḥ||",
+      "pada_breaks": [
+        "न ते तत्सदृशास्त्वन्ये पारंपर्यसमुत्थिताः।",
+        "सारूप्याद्ये त एवेति निर्दिश्यन्ते नवा नवाः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.47",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "47",
+      "sort_order": 47,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भावास्तेषां समुदयो निरीशः सत्त्वसंज्ञकः।\nकर्ता भोक्ता न स पुमानिति केचिद्व्यवस्थिताः॥",
+      "transliteration": "bhāvāsteṣāṃ samudayo nirīśaḥ sattvasaṃjñakaḥ|\nkartā bhoktā na sa pumāniti kecidvyavasthitāḥ||",
+      "pada_breaks": [
+        "भावास्तेषां समुदयो निरीशः सत्त्वसंज्ञकः।",
+        "कर्ता भोक्ता न स पुमानिति केचिद्व्यवस्थिताः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.48",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "48",
+      "sort_order": 48,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तेषामन्यैः कृतस्यान्ये भावा भावैर्नवाः फलम्।\nभुञ्जते सदृशाः प्राप्तं यैरात्मा नोपदिश्यते॥",
+      "transliteration": "teṣāmanyaiḥ kṛtasyānye bhāvā bhāvairnavāḥ phalam|\nbhuñjate sadṛśāḥ prāptaṃ yairātmā nopadiśyate||",
+      "pada_breaks": [
+        "तेषामन्यैः कृतस्यान्ये भावा भावैर्नवाः फलम्।",
+        "भुञ्जते सदृशाः प्राप्तं यैरात्मा नोपदिश्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.49",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "49",
+      "sort_order": 49,
+      "meter": "Padya",
+      "sanskrit_devanagari": "करणान्यान्यता दृष्टा कर्तुः कर्ता स एव तु।\nकर्ता हि करणैर्युक्तः कारणं सर्वकर्मणाम्॥",
+      "transliteration": "karaṇānyānyatā dṛṣṭā kartuḥ kartā sa eva tu|\nkartā hi karaṇairyuktaḥ kāraṇaṃ sarvakarmaṇām||",
+      "pada_breaks": [
+        "करणान्यान्यता दृष्टा कर्तुः कर्ता स एव तु।",
+        "कर्ता हि करणैर्युक्तः कारणं सर्वकर्मणाम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.50",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "50",
+      "sort_order": 50,
+      "meter": "Padya",
+      "sanskrit_devanagari": "निमेषकालाद्भावानां कालः शीघ्रतरोअत्यये।\nभग्नानां न्न पुनर्भावः कृतं नान्यमुपैति च॥",
+      "transliteration": "nimeṣakālādbhāvānāṃ kālaḥ śīghrataroatyaye|\nbhagnānāṃ nna punarbhāvaḥ kṛtaṃ nānyamupaiti ca||",
+      "pada_breaks": [
+        "निमेषकालाद्भावानां कालः शीघ्रतरोअत्यये।",
+        "भग्नानां न्न पुनर्भावः कृतं नान्यमुपैति च॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'bhagnānāṃ nna' retained; expected 'bhagnānāṃ na' — verify vs NSP print."
+    },
+    {
+      "id": "CS.SA.1.51",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "51",
+      "sort_order": 51,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मतं तत्त्वविदामेतद्यस्मात्तस्मात् स कारणम्।\nक्रियोपभोगे भूतानां नित्यः पुरुषसंज्ञकः॥",
+      "transliteration": "mataṃ tattvavidāmetadyasmāttasmāt sa kāraṇam|\nkriyopabhoge bhūtānāṃ nityaḥ puruṣasaṃjñakaḥ||",
+      "pada_breaks": [
+        "मतं तत्त्वविदामेतद्यस्मात्तस्मात् स कारणम्।",
+        "क्रियोपभोगे भूतानां नित्यः पुरुषसंज्ञकः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.52",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "52",
+      "sort_order": 52,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अहङ्कारः फलं कर्म देहान्तरगतिः स्मृतिः।\nविद्यते सति भूतानां कारणे देहमन्तरा॥",
+      "transliteration": "ahaṅkāraḥ phalaṃ karma dehāntaragatiḥ smṛtiḥ|\nvidyate sati bhūtānāṃ kāraṇe dehamantarā||",
+      "pada_breaks": [
+        "अहङ्कारः फलं कर्म देहान्तरगतिः स्मृतिः।",
+        "विद्यते सति भूतानां कारणे देहमन्तरा॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.53",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "53",
+      "sort_order": 53,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्रभवो न ह्यनादित्वाद्विद्यते परमात्मनः।\nपुरुषो राशिसंज्ञस्तु मोहेच्छाद्वेषकर्मजः॥",
+      "transliteration": "prabhavo na hyanāditvādvidyate paramātmanaḥ|\npuruṣo rāśisaṃjñastu mohecchādveṣakarmajaḥ||",
+      "pada_breaks": [
+        "प्रभवो न ह्यनादित्वाद्विद्यते परमात्मनः।",
+        "पुरुषो राशिसंज्ञस्तु मोहेच्छाद्वेषकर्मजः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.54",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "54",
+      "sort_order": 54,
+      "meter": "Padya",
+      "sanskrit_devanagari": "आत्मा ज्ञः करणैर्योगाज् ज्ञानं त्वस्य प्रवर्तते।\nकरणानामवैमल्यादयोगाद्वा न वर्तते॥",
+      "transliteration": "ātmā jñaḥ karaṇairyogāj jñānaṃ tvasya pravartate|\nkaraṇānāmavaimalyādayogādvā na vartate||",
+      "pada_breaks": [
+        "आत्मा ज्ञः करणैर्योगाज् ज्ञानं त्वस्य प्रवर्तते।",
+        "करणानामवैमल्यादयोगाद्वा न वर्तते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.55",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "55",
+      "sort_order": 55,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पश्यतोअपि यथाआदर्शे संक्लिष्टे नास्ति दर्शनम्।\nतत्त्वं जले वा कलुषे चेतस्युपहते तथा॥",
+      "transliteration": "paśyatoapi yathāādarśe saṃkliṣṭe nāsti darśanam|\ntattvaṃ jale vā kaluṣe cetasyupahate tathā||",
+      "pada_breaks": [
+        "पश्यतोअपि यथाआदर्शे संक्लिष्टे नास्ति दर्शनम्।",
+        "तत्त्वं जले वा कलुषे चेतस्युपहते तथा॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'paśyatoapi' and 'yathāādarśe' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.56",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "56",
+      "sort_order": 56,
+      "meter": "Padya",
+      "sanskrit_devanagari": "करणानि मनो बुद्धिर्बुद्धिकर्मेन्द्रियाणि च।\nकर्तुः संयोगजं कर्म वेदना बुद्धिरेव च॥",
+      "transliteration": "karaṇāni mano buddhirbuddhikarmendriyāṇi ca|\nkartuḥ saṃyogajaṃ karma vedanā buddhireva ca||",
+      "pada_breaks": [
+        "करणानि मनो बुद्धिर्बुद्धिकर्मेन्द्रियाणि च।",
+        "कर्तुः संयोगजं कर्म वेदना बुद्धिरेव च॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.57",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "57",
+      "sort_order": 57,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नैकः प्रवर्तते कर्तुं भूतात्मा नाश्नुते फलम्।\nसंयोगाद्वर्तते सर्वं तमृते नास्ति किञ्चन॥",
+      "transliteration": "naikaḥ pravartate kartuṃ bhūtātmā nāśnute phalam|\nsaṃyogādvartate sarvaṃ tamṛte nāsti kiñcana||",
+      "pada_breaks": [
+        "नैकः प्रवर्तते कर्तुं भूतात्मा नाश्नुते फलम्।",
+        "संयोगाद्वर्तते सर्वं तमृते नास्ति किञ्चन॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.58",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "58",
+      "sort_order": 58,
+      "meter": "Padya",
+      "sanskrit_devanagari": "न ह्येको वर्तते भावो वर्तते नाप्यहेतुकः।\nशीघ्रगत्वात्-स्वभावात्त्वभावो न व्यतिवर्तते॥",
+      "transliteration": "na hyeko vartate bhāvo vartate nāpyahetukaḥ|\nśīghragatvāt-svabhāvāttvabhāvo na vyativartate||",
+      "pada_breaks": [
+        "न ह्येको वर्तते भावो वर्तते नाप्यहेतुकः।",
+        "शीघ्रगत्वात्-स्वभावात्त्वभावो न व्यतिवर्तते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source hyphen 'śīghragatvāt-svabhāvāttvabhāvo' retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.59",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "59",
+      "sort_order": 59,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अनादिः पुरुषो नित्यो विपरीतस्तु हेतुजः।\nसदकारणवन्नित्यं दृष्टं हेतुजमन्यथा॥",
+      "transliteration": "anādiḥ puruṣo nityo viparītastu hetujaḥ|\nsadakāraṇavannityaṃ dṛṣṭaṃ hetujamanyathā||",
+      "pada_breaks": [
+        "अनादिः पुरुषो नित्यो विपरीतस्तु हेतुजः।",
+        "सदकारणवन्नित्यं दृष्टं हेतुजमन्यथा॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.60",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "60",
+      "sort_order": 60,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तदेव भावादग्राह्यं न्नित्यत्व न कुतश्चन।\nभावाज्ज्ञेयं तदव्यक्तमचिन्त्यं व्यक्तमन्यथा॥",
+      "transliteration": "tadeva bhāvādagrāhyaṃ nnityatva na kutaścana|\nbhāvājjñeyaṃ tadavyaktamacintyaṃ vyaktamanyathā||",
+      "pada_breaks": [
+        "तदेव भावादग्राह्यं न्नित्यत्व न कुतश्चन।",
+        "भावाज्ज्ञेयं तदव्यक्तमचिन्त्यं व्यक्तमन्यथा॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'nnityatva' retained; expected 'nityatvaṃ' (CSO nityatva) — verify vs NSP print."
+    },
+    {
+      "id": "CS.SA.1.61",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "61",
+      "sort_order": 61,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अव्यक्तमात्मा क्षेत्रज्ञः शाश्वतो विभुरव्ययः।\nतस्माद्यदन्यत्तद्व्यक्तं, वक्ष्यते चापरं द्वयम्॥",
+      "transliteration": "avyaktamātmā kṣetrajñaḥ śāśvato vibhuravyayaḥ|\ntasmādyadanyattadvyaktaṃ, vakṣyate cāparaṃ dvayam||",
+      "pada_breaks": [
+        "अव्यक्तमात्मा क्षेत्रज्ञः शाश्वतो विभुरव्ययः।",
+        "तस्माद्यदन्यत्तद्व्यक्तं, वक्ष्यते चापरं द्वयम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.62",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "62",
+      "sort_order": 62,
+      "meter": "Padya",
+      "sanskrit_devanagari": "व्यक्तमैन्द्रियकं चैव गृह्यते तद्यदिन्द्रियैः।\nअतोअन्यत् पुनरव्यक्तं लिङ्गग्राह्यमतीन्द्रियम्॥",
+      "transliteration": "vyaktamaindriyakaṃ caiva gṛhyate tadyadindriyaiḥ|\natoanyat punaravyaktaṃ liṅgagrāhyamatīndriyam||",
+      "pada_breaks": [
+        "व्यक्तमैन्द्रियकं चैव गृह्यते तद्यदिन्द्रियैः।",
+        "अतोअन्यत् पुनरव्यक्तं लिङ्गग्राह्यमतीन्द्रियम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'atoanyat' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.63",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "63",
+      "sort_order": 63,
+      "meter": "Padya",
+      "sanskrit_devanagari": "खादीनि बुद्धिरव्यक्तमहङ्कारस्तथाअष्टमः।\nभूतप्रकृतिरुद्दिष्टा विकाराश्चैव षोडश॥",
+      "transliteration": "khādīni buddhiravyaktamahaṅkārastathāaṣṭamaḥ|\nbhūtaprakṛtiruddiṣṭā vikārāścaiva ṣoḍaśa||",
+      "pada_breaks": [
+        "खादीनि बुद्धिरव्यक्तमहङ्कारस्तथाअष्टमः।",
+        "भूतप्रकृतिरुद्दिष्टा विकाराश्चैव षोडश॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'tathāaṣṭamaḥ' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.64",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "64",
+      "sort_order": 64,
+      "meter": "Padya",
+      "sanskrit_devanagari": "बुद्धीन्द्रियाणि पञ्चैव पञ्च कर्मेन्द्रियाणि च।\nसमनस्काश्च पञ्चार्था विकारा इति संज्ञिताः॥",
+      "transliteration": "buddhīndriyāṇi pañcaiva pañca karmendriyāṇi ca|\nsamanaskāśca pañcārthā vikārā iti saṃjñitāḥ||",
+      "pada_breaks": [
+        "बुद्धीन्द्रियाणि पञ्चैव पञ्च कर्मेन्द्रियाणि च।",
+        "समनस्काश्च पञ्चार्था विकारा इति संज्ञिताः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.65",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "65",
+      "sort_order": 65,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इति क्षेत्रं समुद्दिष्टं सर्वमव्यक्तवर्जितम्।\nअव्यक्तमस्य क्षेत्रस्य क्षेत्रज्ञमृषयो विदुः॥",
+      "transliteration": "iti kṣetraṃ samuddiṣṭaṃ sarvamavyaktavarjitam|\navyaktamasya kṣetrasya kṣetrajñamṛṣayo viduḥ||",
+      "pada_breaks": [
+        "इति क्षेत्रं समुद्दिष्टं सर्वमव्यक्तवर्जितम्।",
+        "अव्यक्तमस्य क्षेत्रस्य क्षेत्रज्ञमृषयो विदुः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.66",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "66",
+      "sort_order": 66,
+      "meter": "Padya",
+      "sanskrit_devanagari": "जायते बुद्धिरव्यक्ताद्बुद्ध्याअहमिति मन्यते।\nपरं खादीन्यहङ्कारादुत्पद्यन्ते यथाक्रमम्॥",
+      "transliteration": "jāyate buddhiravyaktādbuddhyāahamiti manyate|\nparaṃ khādīnyahaṅkārādutpadyante yathākramam||",
+      "pada_breaks": [
+        "जायते बुद्धिरव्यक्ताद्बुद्ध्याअहमिति मन्यते।",
+        "परं खादीन्यहङ्कारादुत्पद्यन्ते यथाक्रमम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'buddhyāahamiti' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.67",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "67",
+      "sort_order": 67,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ततः संपूर्णसर्वाङ्गो जातोअभ्युदित उच्यते।\nपुरुषः प्रलये चेष्टैः पुनर्भावैर्वियुज्यते॥",
+      "transliteration": "tataḥ saṃpūrṇasarvāṅgo jātoabhyudita ucyate|\npuruṣaḥ pralaye ceṣṭaiḥ punarbhāvairviyujyate||",
+      "pada_breaks": [
+        "ततः संपूर्णसर्वाङ्गो जातोअभ्युदित उच्यते।",
+        "पुरुषः प्रलये चेष्टैः पुनर्भावैर्वियुज्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Grouped entry 67-69 split at '//' boundaries; v.67 is 'tataḥ saṃpūrṇasarvāṅgo jātoabhyudita ucyate/ puruṣaḥ pralaye ceṣṭaiḥ punarbhāvairviyujyate' (CSO ||67||). Source 'jātoabhyudita' without avagraha retained."
+    },
+    {
+      "id": "CS.SA.1.68",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "68",
+      "sort_order": 68,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अव्यक्ताद्व्यक्ततां याति व्यक्तादव्यक्ततां पुनः।\nरजस्तमोभ्यामाविष्टश्चक्रवत् परिवर्तते॥",
+      "transliteration": "avyaktādvyaktatāṃ yāti vyaktādavyaktatāṃ punaḥ|\nrajastamobhyāmāviṣṭaścakravat parivartate||",
+      "pada_breaks": [
+        "अव्यक्ताद्व्यक्ततां याति व्यक्तादव्यक्ततां पुनः।",
+        "रजस्तमोभ्यामाविष्टश्चक्रवत् परिवर्तते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.69",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "69",
+      "sort_order": 69,
+      "meter": "Padya",
+      "sanskrit_devanagari": "येषां द्वन्द्वे परा सक्तिरहङ्कारपराश्च ये।\nउदयप्रलयौ तेषां न तेषां ये त्वतोअन्यथा॥",
+      "transliteration": "yeṣāṃ dvandve parā saktirahaṅkāraparāśca ye|\nudayapralayau teṣāṃ na teṣāṃ ye tvatoanyathā||",
+      "pada_breaks": [
+        "येषां द्वन्द्वे परा सक्तिरहङ्कारपराश्च ये।",
+        "उदयप्रलयौ तेषां न तेषां ये त्वतोअन्यथा॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'tvatoanyathā' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.70",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "70",
+      "sort_order": 70,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्राणापानौ निमेषाद्या जीवनं मनसो गतिः।\nइन्द्रियान्तरसंचारः प्रेरणं धारणं च यत्॥",
+      "transliteration": "prāṇāpānau nimeṣādyā jīvanaṃ manaso gatiḥ|\nindriyāntarasaṃcāraḥ preraṇaṃ dhāraṇaṃ ca yat||",
+      "pada_breaks": [
+        "प्राणापानौ निमेषाद्या जीवनं मनसो गतिः।",
+        "इन्द्रियान्तरसंचारः प्रेरणं धारणं च यत्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.71",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "71",
+      "sort_order": 71,
+      "meter": "Padya",
+      "sanskrit_devanagari": "देशान्तरगतिः स्वप्ने पञ्चत्वग्रहणं तथा।\nदृष्टस्य दक्षिणेनाक्ष्णा सव्येनावगमस्तथा॥",
+      "transliteration": "deśāntaragatiḥ svapne pañcatvagrahaṇaṃ tathā|\ndṛṣṭasya dakṣiṇenākṣṇā savyenāvagamastathā||",
+      "pada_breaks": [
+        "देशान्तरगतिः स्वप्ने पञ्चत्वग्रहणं तथा।",
+        "दृष्टस्य दक्षिणेनाक्ष्णा सव्येनावगमस्तथा॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.72",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "72",
+      "sort_order": 72,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इच्छा द्वेषः सुखं दुःखं प्रयत्नश्चेतना धृतिः।\nबुद्धिः स्मृतिरहङ्कारो लिङ्गानि परमात्मनः॥",
+      "transliteration": "icchā dveṣaḥ sukhaṃ duḥkhaṃ prayatnaścetanā dhṛtiḥ|\nbuddhiḥ smṛtirahaṅkāro liṅgāni paramātmanaḥ||",
+      "pada_breaks": [
+        "इच्छा द्वेषः सुखं दुःखं प्रयत्नश्चेतना धृतिः।",
+        "बुद्धिः स्मृतिरहङ्कारो लिङ्गानि परमात्मनः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.73",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "73",
+      "sort_order": 73,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्मात् समुपलभ्यन्ते लिङ्गान्येतानि जीवतः।\nन मृतस्यात्मलिङ्गानि तस्मादाहुर्महर्षयः॥",
+      "transliteration": "yasmāt samupalabhyante liṅgānyetāni jīvataḥ|\nna mṛtasyātmaliṅgāni tasmādāhurmaharṣayaḥ||",
+      "pada_breaks": [
+        "यस्मात् समुपलभ्यन्ते लिङ्गान्येतानि जीवतः।",
+        "न मृतस्यात्मलिङ्गानि तस्मादाहुर्महर्षयः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.74",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "74",
+      "sort_order": 74,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शरीरं हि गते तस्मिञ् शून्यागारमचेतनम्।\nपञ्चभूतावशेषत्वात् पञ्चत्वंगतमुच्यते॥",
+      "transliteration": "śarīraṃ hi gate tasmiñ śūnyāgāramacetanam|\npañcabhūtāvaśeṣatvāt pañcatvaṃgatamucyate||",
+      "pada_breaks": [
+        "शरीरं हि गते तस्मिञ् शून्यागारमचेतनम्।",
+        "पञ्चभूतावशेषत्वात् पञ्चत्वंगतमुच्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source spacing 'pañcatvaṃgatamucyate' retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.75",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "75",
+      "sort_order": 75,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अचेतनं क्रियावच्च मनश्चेतयिता परः।\nयुक्तस्य मनसा तस्य निर्दिश्यन्ते विभोः क्रियाः॥",
+      "transliteration": "acetanaṃ kriyāvacca manaścetayitā paraḥ|\nyuktasya manasā tasya nirdiśyante vibhoḥ kriyāḥ||",
+      "pada_breaks": [
+        "अचेतनं क्रियावच्च मनश्चेतयिता परः।",
+        "युक्तस्य मनसा तस्य निर्दिश्यन्ते विभोः क्रियाः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.76",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "76",
+      "sort_order": 76,
+      "meter": "Padya",
+      "sanskrit_devanagari": "चेतनावान् यतश्चात्मा ततः कर्ता निरुच्यते।\nअचेतनत्वाच्च मनः क्रियावदपि नोच्यते॥",
+      "transliteration": "cetanāvān yataścātmā tataḥ kartā nirucyate|\nacetanatvācca manaḥ kriyāvadapi nocyate||",
+      "pada_breaks": [
+        "चेतनावान् यतश्चात्मा ततः कर्ता निरुच्यते।",
+        "अचेतनत्वाच्च मनः क्रियावदपि नोच्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.77",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "77",
+      "sort_order": 77,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यथास्वेनात्मनाआत्मानं सर्वः सर्वासु योनिषु।\nप्राणैस्तन्त्रयते प्राणी नह्यन्योअस्त्यस्य तन्त्रकः॥",
+      "transliteration": "yathāsvenātmanāātmānaṃ sarvaḥ sarvāsu yoniṣu|\nprāṇaistantrayate prāṇī nahyanyoastyasya tantrakaḥ||",
+      "pada_breaks": [
+        "यथास्वेनात्मनाआत्मानं सर्वः सर्वासु योनिषु।",
+        "प्राणैस्तन्त्रयते प्राणी नह्यन्योअस्त्यस्य तन्त्रकः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'yathāsvenātmanāātmānaṃ' and 'nahyanyoastyasya' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.78",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "78",
+      "sort_order": 78,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वशी तत् कुरुते कर्म यत् कृत्वा फलमश्नुते।\nवशी चेतः समाधत्ते वशी सर्वं निरस्यति॥",
+      "transliteration": "vaśī tat kurute karma yat kṛtvā phalamaśnute|\nvaśī cetaḥ samādhatte vaśī sarvaṃ nirasyati||",
+      "pada_breaks": [
+        "वशी तत् कुरुते कर्म यत् कृत्वा फलमश्नुते।",
+        "वशी चेतः समाधत्ते वशी सर्वं निरस्यति॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.79",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "79",
+      "sort_order": 79,
+      "meter": "Padya",
+      "sanskrit_devanagari": "देही सर्वगतोअप्यात्मा स्वे स्वे संस्पर्शनेन्द्रिये।\nसर्वाः सर्वाश्रयस्थास्तु नात्माअतो वेत्ति वेदनाः॥",
+      "transliteration": "dehī sarvagatoapyātmā sve sve saṃsparśanendriye|\nsarvāḥ sarvāśrayasthāstu nātmāato vetti vedanāḥ||",
+      "pada_breaks": [
+        "देही सर्वगतोअप्यात्मा स्वे स्वे संस्पर्शनेन्द्रिये।",
+        "सर्वाः सर्वाश्रयस्थास्तु नात्माअतो वेत्ति वेदनाः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'sarvagatoapyātmā' and 'nātmāato' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.80",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "80",
+      "sort_order": 80,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विभुत्वमत एवास्य यस्मात् सर्वगतो महान्।\nमनसश्च समाधानात् पश्यत्यात्मा तिरस्कृतम्॥",
+      "transliteration": "vibhutvamata evāsya yasmāt sarvagato mahān|\nmanasaśca samādhānāt paśyatyātmā tiraskṛtam||",
+      "pada_breaks": [
+        "विभुत्वमत एवास्य यस्मात् सर्वगतो महान्।",
+        "मनसश्च समाधानात् पश्यत्यात्मा तिरस्कृतम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.81",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "81",
+      "sort_order": 81,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नित्यानुबन्धं मनसा देहकर्मानुपातिना।\nसर्वयोनिगतं विद्यादेकयोनावपि स्थितम्॥",
+      "transliteration": "nityānubandhaṃ manasā dehakarmānupātinā|\nsarvayonigataṃ vidyādekayonāvapi sthitam||",
+      "pada_breaks": [
+        "नित्यानुबन्धं मनसा देहकर्मानुपातिना।",
+        "सर्वयोनिगतं विद्यादेकयोनावपि स्थितम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.82",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "82",
+      "sort_order": 82,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नादिर्नास्त्यात्मनः क्षेत्रपारंपर्यमनादिकम्।\nअतस्तयोरनादित्वात् किं पूर्वमिति नोच्यते॥",
+      "transliteration": "nādirnāstyātmanaḥ kṣetrapāraṃparyamanādikam|\natastayoranāditvāt kiṃ pūrvamiti nocyate||",
+      "pada_breaks": [
+        "नादिर्नास्त्यात्मनः क्षेत्रपारंपर्यमनादिकम्।",
+        "अतस्तयोरनादित्वात् किं पूर्वमिति नोच्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'nādirnāstyātmanaḥ' retained as sourced (expected nādir nāsty ātmanaḥ) — verify vs NSP print."
+    },
+    {
+      "id": "CS.SA.1.83",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "83",
+      "sort_order": 83,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ज्ञः साक्षीत्युच्यते नाज्ञः साक्षी त्वात्मा यतः स्मृतः।\nसर्वे भावा हि सर्वेषां भूतानामात्मसाक्षिकाः॥",
+      "transliteration": "jñaḥ sākṣītyucyate nājñaḥ sākṣī tvātmā yataḥ smṛtaḥ|\nsarve bhāvā hi sarveṣāṃ bhūtānāmātmasākṣikāḥ||",
+      "pada_breaks": [
+        "ज्ञः साक्षीत्युच्यते नाज्ञः साक्षी त्वात्मा यतः स्मृतः।",
+        "सर्वे भावा हि सर्वेषां भूतानामात्मसाक्षिकाः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.84",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "84",
+      "sort_order": 84,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नैकः कदाचिद्भूतात्मा लक्षणैरुपलभ्यते।\nविशेषोअनुपलभ्यस्य तस्य नैकस्य विद्यते॥",
+      "transliteration": "naikaḥ kadācidbhūtātmā lakṣaṇairupalabhyate|\nviśeṣoanupalabhyasya tasya naikasya vidyate||",
+      "pada_breaks": [
+        "नैकः कदाचिद्भूतात्मा लक्षणैरुपलभ्यते।",
+        "विशेषोअनुपलभ्यस्य तस्य नैकस्य विद्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'viśeṣoanupalabhyasya' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.85",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "85",
+      "sort_order": 85,
+      "meter": "Padya",
+      "sanskrit_devanagari": "संयोगपुरुषस्येष्टो विशेषो वेदनाकृतः।\nवेदना यत्र नियता विशेषस्तत्र तत्कृतः॥",
+      "transliteration": "saṃyogapuruṣasyeṣṭo viśeṣo vedanākṛtaḥ|\nvedanā yatra niyatā viśeṣastatra tatkṛtaḥ||",
+      "pada_breaks": [
+        "संयोगपुरुषस्येष्टो विशेषो वेदनाकृतः।",
+        "वेदना यत्र नियता विशेषस्तत्र तत्कृतः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.86",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "86",
+      "sort_order": 86,
+      "meter": "Padya",
+      "sanskrit_devanagari": "चिकित्सति भिषक् सर्वास्त्रिकाला वेदना इति।\nयया युक्त्या वदन्त्येके सा युक्तिरुपधार्यताम्॥",
+      "transliteration": "cikitsati bhiṣak sarvāstrikālā vedanā iti|\nyayā yuktyā vadantyeke sā yuktirupadhāryatām||",
+      "pada_breaks": [
+        "चिकित्सति भिषक् सर्वास्त्रिकाला वेदना इति।",
+        "यया युक्त्या वदन्त्येके सा युक्तिरुपधार्यताम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.87",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "87",
+      "sort_order": 87,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पुनस्तच्छिरसः शूलं ज्वरः स पुनरागतः।\nपुनः स कासो बलवांश्छर्दिः सा पुनरागता॥",
+      "transliteration": "punastacchirasaḥ śūlaṃ jvaraḥ sa punarāgataḥ|\npunaḥ sa kāso balavāṃśchardiḥ sā punarāgatā||",
+      "pada_breaks": [
+        "पुनस्तच्छिरसः शूलं ज्वरः स पुनरागतः।",
+        "पुनः स कासो बलवांश्छर्दिः सा पुनरागता॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.88",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "88",
+      "sort_order": 88,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एभिः प्रसिद्धवचनैरतीतागमनं मतम्।\nकालश्चायमतीतानामर्तीनां पुनरागतः॥",
+      "transliteration": "ebhiḥ prasiddhavacanairatītāgamanaṃ matam|\nkālaścāyamatītānāmartīnāṃ punarāgataḥ||",
+      "pada_breaks": [
+        "एभिः प्रसिद्धवचनैरतीतागमनं मतम्।",
+        "कालश्चायमतीतानामर्तीनां पुनरागतः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.89",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "89",
+      "sort_order": 89,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तमर्तिकालमुद्दिश्य भेषजं यत् प्रयुज्यते।\nअतीतानां प्रशमनं वेदनानां तदुच्यते॥",
+      "transliteration": "tamartikālamuddiśya bheṣajaṃ yat prayujyate|\natītānāṃ praśamanaṃ vedanānāṃ taducyate||",
+      "pada_breaks": [
+        "तमर्तिकालमुद्दिश्य भेषजं यत् प्रयुज्यते।",
+        "अतीतानां प्रशमनं वेदनानां तदुच्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.90",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "90",
+      "sort_order": 90,
+      "meter": "Padya",
+      "sanskrit_devanagari": "आपस्ताः पुनरागुर्मा याभिः शस्यं पुरा हतम्।\nयथा प्रक्रियते सेतुः प्रतिकर्म तथाआश्रये॥",
+      "transliteration": "āpastāḥ punarāgurmā yābhiḥ śasyaṃ purā hatam|\nyathā prakriyate setuḥ pratikarma tathāāśraye||",
+      "pada_breaks": [
+        "आपस्ताः पुनरागुर्मा याभिः शस्यं पुरा हतम्।",
+        "यथा प्रक्रियते सेतुः प्रतिकर्म तथाआश्रये॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'tathāāśraye' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.91",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "91",
+      "sort_order": 91,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पूर्वरूपं विकाराणां दृष्ट्वा प्रादुर्भविष्यताम्।\nया क्रिया क्रियते सा च वेदनां हन्त्यनागताम्॥",
+      "transliteration": "pūrvarūpaṃ vikārāṇāṃ dṛṣṭvā prādurbhaviṣyatām|\nyā kriyā kriyate sā ca vedanāṃ hantyanāgatām||",
+      "pada_breaks": [
+        "पूर्वरूपं विकाराणां दृष्ट्वा प्रादुर्भविष्यताम्।",
+        "या क्रिया क्रियते सा च वेदनां हन्त्यनागताम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Grouped entry 86-93: vv.91 and 92 run together in one '//' segment in source (no verse-end after 'hantyanāgatām'); split here at 'pāraṃparyānubandhastu' per CSO numbering (||91||, ||92||)."
+    },
+    {
+      "id": "CS.SA.1.92",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "92",
+      "sort_order": 92,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पारंपर्यानुबन्धस्तु दुःखानां विनिवर्तते।\nसुखहेतूपचारेण सुखं चापि प्रवर्तते॥",
+      "transliteration": "pāraṃparyānubandhastu duḥkhānāṃ vinivartate|\nsukhahetūpacāreṇa sukhaṃ cāpi pravartate||",
+      "pada_breaks": [
+        "पारंपर्यानुबन्धस्तु दुःखानां विनिवर्तते।",
+        "सुखहेतूपचारेण सुखं चापि प्रवर्तते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "See v.91 note on the 91/92 split. Source 'pāraṃparyānubandhastu' retained; CSO reads 'pāramparyānabandhastu' (cross-check only) — verify vs NSP print."
+    },
+    {
+      "id": "CS.SA.1.93",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "93",
+      "sort_order": 93,
+      "meter": "Padya",
+      "sanskrit_devanagari": "न समा यान्ति वैषम्यं विषमाः समतां न च।\nहेतुभिः सदृशा नित्यं जायन्ते देहधातवः॥",
+      "transliteration": "na samā yānti vaiṣamyaṃ viṣamāḥ samatāṃ na ca|\nhetubhiḥ sadṛśā nityaṃ jāyante dehadhātavaḥ||",
+      "pada_breaks": [
+        "न समा यान्ति वैषम्यं विषमाः समतां न च।",
+        "हेतुभिः सदृशा नित्यं जायन्ते देहधातवः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.94",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "94",
+      "sort_order": 94,
+      "meter": "Padya",
+      "sanskrit_devanagari": "युक्तिमेतां पुरस्कृत्य त्रिकालां वेदनां भिषक्।\nहन्तीत्युक्तं चिकित्सा तु नैष्ठिकी या विनोपधाम्॥",
+      "transliteration": "yuktimetāṃ puraskṛtya trikālāṃ vedanāṃ bhiṣak|\nhantītyuktaṃ cikitsā tu naiṣṭhikī yā vinopadhām||",
+      "pada_breaks": [
+        "युक्तिमेतां पुरस्कृत्य त्रिकालां वेदनां भिषक्।",
+        "हन्तीत्युक्तं चिकित्सा तु नैष्ठिकी या विनोपधाम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Straddle join: first half 'yuktimetāṃ puraskṛtya trikālāṃ vedanāṃ bhiṣak/ hantītyuktaṃ' ends grouped entry 86-93, second half 'cikitsā tu naiṣṭhikī yā vinopadhām' begins grouped entry 94-97 (where it runs into v.95 in one segment, split here at 'upadhā hi'); joined as v.94 per CSO numbering (||94||)."
+    },
+    {
+      "id": "CS.SA.1.95",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "95",
+      "sort_order": 95,
+      "meter": "Padya",
+      "sanskrit_devanagari": "उपधा हि परो हेतुर्दुःखदुःखाश्रयप्रदः।\nत्यागः सर्वोपधानां च सर्वदुःखव्यपोहकः॥",
+      "transliteration": "upadhā hi paro heturduḥkhaduḥkhāśrayapradaḥ|\ntyāgaḥ sarvopadhānāṃ ca sarvaduḥkhavyapohakaḥ||",
+      "pada_breaks": [
+        "उपधा हि परो हेतुर्दुःखदुःखाश्रयप्रदः।",
+        "त्यागः सर्वोपधानां च सर्वदुःखव्यपोहकः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "See v.94 note: v.95 split from the first segment of grouped entry 94-97 at 'upadhā hi paro hetuḥ'."
+    },
+    {
+      "id": "CS.SA.1.96",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "96",
+      "sort_order": 96,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कोषकारो यथा ह्यंशूनुपादत्ते वधप्रदान्।\nउपादत्ते तथाअर्थेभ्यस्तृष्णामज्ञः सदाआतुरः॥",
+      "transliteration": "koṣakāro yathā hyaṃśūnupādatte vadhapradān|\nupādatte tathāarthebhyastṛṣṇāmajñaḥ sadāāturaḥ||",
+      "pada_breaks": [
+        "कोषकारो यथा ह्यंशूनुपादत्ते वधप्रदान्।",
+        "उपादत्ते तथाअर्थेभ्यस्तृष्णामज्ञः सदाआतुरः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'tathāarthebhyas-' and 'sadāāturaḥ' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.97",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "97",
+      "sort_order": 97,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्त्वग्निकल्पानर्थाञ् ज्ञो ज्ञात्वा तेभ्यो निवर्तते।\nअनारम्भादसंयोगात्तं दुःखं नोपतिष्ठते॥",
+      "transliteration": "yastvagnikalpānarthāñ jño jñātvā tebhyo nivartate|\nanārambhādasaṃyogāttaṃ duḥkhaṃ nopatiṣṭhate||",
+      "pada_breaks": [
+        "यस्त्वग्निकल्पानर्थाञ् ज्ञो ज्ञात्वा तेभ्यो निवर्तते।",
+        "अनारम्भादसंयोगात्तं दुःखं नोपतिष्ठते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.98",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "98",
+      "sort_order": 98,
+      "meter": "Padya",
+      "sanskrit_devanagari": "धीधृतिस्मृतिविभ्रंशः संप्राप्तिः कालकर्मणाम्।\nअसात्म्यार्थागमश्चेति ज्ञातव्या दुःखहेतवः॥",
+      "transliteration": "dhīdhṛtismṛtivibhraṃśaḥ saṃprāptiḥ kālakarmaṇām|\nasātmyārthāgamaśceti jñātavyā duḥkhahetavaḥ||",
+      "pada_breaks": [
+        "धीधृतिस्मृतिविभ्रंशः संप्राप्तिः कालकर्मणाम्।",
+        "असात्म्यार्थागमश्चेति ज्ञातव्या दुःखहेतवः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.99",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "99",
+      "sort_order": 99,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विषमाभिनिवेशो यो नित्यानित्ये हिताहिते।\nज्ञेयः स बुद्धिविभ्रंशः समं बुद्धिर्हि पश्यति॥",
+      "transliteration": "viṣamābhiniveśo yo nityānitye hitāhite|\njñeyaḥ sa buddhivibhraṃśaḥ samaṃ buddhirhi paśyati||",
+      "pada_breaks": [
+        "विषमाभिनिवेशो यो नित्यानित्ये हिताहिते।",
+        "ज्ञेयः स बुद्धिविभ्रंशः समं बुद्धिर्हि पश्यति॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.100",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "100",
+      "sort_order": 100,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विषयप्रवणं सत्त्वं धृतिभ्रंशान्न शक्यते।\nनियन्तुमहितादर्थाद्धृतिर्हि नियमात्मिका॥",
+      "transliteration": "viṣayapravaṇaṃ sattvaṃ dhṛtibhraṃśānna śakyate|\nniyantumahitādarthāddhṛtirhi niyamātmikā||",
+      "pada_breaks": [
+        "विषयप्रवणं सत्त्वं धृतिभ्रंशान्न शक्यते।",
+        "नियन्तुमहितादर्थाद्धृतिर्हि नियमात्मिका॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.101",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "101",
+      "sort_order": 101,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तत्त्वज्ञाने स्मृतिर्यस्य रजोमोहावृतात्मनः।\nभ्रश्यते स स्मृतिभ्रंशः स्मर्तव्यं हि स्मृतौ स्थितम्॥",
+      "transliteration": "tattvajñāne smṛtiryasya rajomohāvṛtātmanaḥ|\nbhraśyate sa smṛtibhraṃśaḥ smartavyaṃ hi smṛtau sthitam||",
+      "pada_breaks": [
+        "तत्त्वज्ञाने स्मृतिर्यस्य रजोमोहावृतात्मनः।",
+        "भ्रश्यते स स्मृतिभ्रंशः स्मर्तव्यं हि स्मृतौ स्थितम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source entry has no closing '//'; final double danda supplied here, numbering per SARIT/CSO (||101||)."
+    },
+    {
+      "id": "CS.SA.1.102",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "102",
+      "sort_order": 102,
+      "meter": "Padya",
+      "sanskrit_devanagari": "धीधृतिस्मृतिविभ्रष्टः कर्म यत् कुरुतेअशुभम्।\nप्रज्ञापराधं तं विद्यात् सर्वदोषप्रकोपणम्॥",
+      "transliteration": "dhīdhṛtismṛtivibhraṣṭaḥ karma yat kuruteaśubham|\nprajñāparādhaṃ taṃ vidyāt sarvadoṣaprakopaṇam||",
+      "pada_breaks": [
+        "धीधृतिस्मृतिविभ्रष्टः कर्म यत् कुरुतेअशुभम्।",
+        "प्रज्ञापराधं तं विद्यात् सर्वदोषप्रकोपणम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'kuruteaśubham' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.103",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "103",
+      "sort_order": 103,
+      "meter": "Padya",
+      "sanskrit_devanagari": "उदीरणं गतिमतामुदीर्णानां च निग्रहः।\nसेवनं साहसानां च नारीणां चातिसेवनम्॥",
+      "transliteration": "udīraṇaṃ gatimatāmudīrṇānāṃ ca nigrahaḥ|\nsevanaṃ sāhasānāṃ ca nārīṇāṃ cātisevanam||",
+      "pada_breaks": [
+        "उदीरणं गतिमतामुदीर्णानां च निग्रहः।",
+        "सेवनं साहसानां च नारीणां चातिसेवनम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.104",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "104",
+      "sort_order": 104,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कर्मकालातिपातश्च मिथ्यारम्भश्च कर्मणाम्।\nविनयाचारलोपश्च पूज्यानां चाभिधर्षणम्॥",
+      "transliteration": "karmakālātipātaśca mithyārambhaśca karmaṇām|\nvinayācāralopaśca pūjyānāṃ cābhidharṣaṇam||",
+      "pada_breaks": [
+        "कर्मकालातिपातश्च मिथ्यारम्भश्च कर्मणाम्।",
+        "विनयाचारलोपश्च पूज्यानां चाभिधर्षणम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.105",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "105",
+      "sort_order": 105,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ज्ञातानां स्वयमर्थानामहितानां निषेवणम्।\nपरमौन्मादिकानां च प्रत्ययानां निषेवणम्॥",
+      "transliteration": "jñātānāṃ svayamarthānāmahitānāṃ niṣevaṇam|\nparamaunmādikānāṃ ca pratyayānāṃ niṣevaṇam||",
+      "pada_breaks": [
+        "ज्ञातानां स्वयमर्थानामहितानां निषेवणम्।",
+        "परमौन्मादिकानां च प्रत्ययानां निषेवणम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.106",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "106",
+      "sort_order": 106,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अकालादेशसंचारौ मैत्री संक्लिष्टकर्मभिः।\nइन्द्रियोपक्रमोक्तस्य सद्वृत्तस्य च वर्जनम्॥",
+      "transliteration": "akālādeśasaṃcārau maitrī saṃkliṣṭakarmabhiḥ|\nindriyopakramoktasya sadvṛttasya ca varjanam||",
+      "pada_breaks": [
+        "अकालादेशसंचारौ मैत्री संक्लिष्टकर्मभिः।",
+        "इन्द्रियोपक्रमोक्तस्य सद्वृत्तस्य च वर्जनम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.107",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "107",
+      "sort_order": 107,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ईर्ष्यामानभयक्रोधलोभमोहमदभ्रमाः।\nतज्जं वा कर्म यत् क्लिष्टं क्लिष्टं यद्देहकर्म च॥",
+      "transliteration": "īrṣyāmānabhayakrodhalobhamohamadabhramāḥ|\ntajjaṃ vā karma yat kliṣṭaṃ kliṣṭaṃ yaddehakarma ca||",
+      "pada_breaks": [
+        "ईर्ष्यामानभयक्रोधलोभमोहमदभ्रमाः।",
+        "तज्जं वा कर्म यत् क्लिष्टं क्लिष्टं यद्देहकर्म च॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.108",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "108",
+      "sort_order": 108,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यच्चान्यदीदृशं कर्म रजोमोहसमुत्थितम्।\nप्रज्ञापराधं तं शिष्टा ब्रुवते व्याधिकारणम्॥",
+      "transliteration": "yaccānyadīdṛśaṃ karma rajomohasamutthitam|\nprajñāparādhaṃ taṃ śiṣṭā bruvate vyādhikāraṇam||",
+      "pada_breaks": [
+        "यच्चान्यदीदृशं कर्म रजोमोहसमुत्थितम्।",
+        "प्रज्ञापराधं तं शिष्टा ब्रुवते व्याधिकारणम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.109",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "109",
+      "sort_order": 109,
+      "meter": "Padya",
+      "sanskrit_devanagari": "बुद्ध्या विषमविज्ञानं विषमं च प्रवर्तनम्।\nप्रज्ञापराधं जानीयान्मनसो गोचरं हि तत्॥",
+      "transliteration": "buddhyā viṣamavijñānaṃ viṣamaṃ ca pravartanam|\nprajñāparādhaṃ jānīyānmanaso gocaraṃ hi tat||",
+      "pada_breaks": [
+        "बुद्ध्या विषमविज्ञानं विषमं च प्रवर्तनम्।",
+        "प्रज्ञापराधं जानीयान्मनसो गोचरं हि तत्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.110",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "110",
+      "sort_order": 110,
+      "meter": "Padya",
+      "sanskrit_devanagari": "निर्दिष्टा कालसंप्राप्तिर्व्याधीनां व्याधिसंग्रहे।\nचयप्रकोपप्रशमाः पित्तादीनां यथा पुरा॥",
+      "transliteration": "nirdiṣṭā kālasaṃprāptirvyādhīnāṃ vyādhisaṃgrahe|\ncayaprakopapraśamāḥ pittādīnāṃ yathā purā||",
+      "pada_breaks": [
+        "निर्दिष्टा कालसंप्राप्तिर्व्याधीनां व्याधिसंग्रहे।",
+        "चयप्रकोपप्रशमाः पित्तादीनां यथा पुरा॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.111",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "111",
+      "sort_order": 111,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मिथ्यातिहीनलिङ्गाश्च वर्षान्ता रोगहेतवः।\nजीर्णभुक्तप्रजीर्णान्नकालाकालस्थितिश्च या॥",
+      "transliteration": "mithyātihīnaliṅgāśca varṣāntā rogahetavaḥ|\njīrṇabhuktaprajīrṇānnakālākālasthitiśca yā||",
+      "pada_breaks": [
+        "मिथ्यातिहीनलिङ्गाश्च वर्षान्ता रोगहेतवः।",
+        "जीर्णभुक्तप्रजीर्णान्नकालाकालस्थितिश्च या॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.112",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "112",
+      "sort_order": 112,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पूर्वमध्यापराह्णाश्च रात्र्या यामास्त्रयश्च ये।\nएषु कालेषु नियता ये रोगास्ते च कालजाः॥",
+      "transliteration": "pūrvamadhyāparāhṇāśca rātryā yāmāstrayaśca ye|\neṣu kāleṣu niyatā ye rogāste ca kālajāḥ||",
+      "pada_breaks": [
+        "पूर्वमध्यापराह्णाश्च रात्र्या यामास्त्रयश्च ये।",
+        "एषु कालेषु नियता ये रोगास्ते च कालजाः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.113",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "113",
+      "sort_order": 113,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अन्येद्युष्को द्व्यहग्राही तृतीयकचतुर्थकौ।\nस्वे स्वे काले प्रवर्तन्ते काले ह्येषां बलागमः॥",
+      "transliteration": "anyedyuṣko dvyahagrāhī tṛtīyakacaturthakau|\nsve sve kāle pravartante kāle hyeṣāṃ balāgamaḥ||",
+      "pada_breaks": [
+        "अन्येद्युष्को द्व्यहग्राही तृतीयकचतुर्थकौ।",
+        "स्वे स्वे काले प्रवर्तन्ते काले ह्येषां बलागमः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.114",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "114",
+      "sort_order": 114,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एते चान्ये च ये केचित् कालजा विविधा गदाः।\nअनागते चिकित्स्यास्ते बलकालौ विजानता॥",
+      "transliteration": "ete cānye ca ye kecit kālajā vividhā gadāḥ|\nanāgate cikitsyāste balakālau vijānatā||",
+      "pada_breaks": [
+        "एते चान्ये च ये केचित् कालजा विविधा गदाः।",
+        "अनागते चिकित्स्यास्ते बलकालौ विजानता॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.115",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "115",
+      "sort_order": 115,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कालस्य परिणामेन जरामृत्युनिमित्तजाः।\nरोगाः स्वाभाविका दृष्टाः स्वभावो निष्प्रतिक्रियः॥",
+      "transliteration": "kālasya pariṇāmena jarāmṛtyunimittajāḥ|\nrogāḥ svābhāvikā dṛṣṭāḥ svabhāvo niṣpratikriyaḥ||",
+      "pada_breaks": [
+        "कालस्य परिणामेन जरामृत्युनिमित्तजाः।",
+        "रोगाः स्वाभाविका दृष्टाः स्वभावो निष्प्रतिक्रियः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source entry has no closing '//'; final double danda supplied here, numbering per SARIT/CSO (||115||)."
+    },
+    {
+      "id": "CS.SA.1.116",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "116",
+      "sort_order": 116,
+      "meter": "Padya",
+      "sanskrit_devanagari": "निर्दिष्टं दैवशब्देन कर्म यत् पौर्वदेहिकम्।\nहेतुस्तदपि कालेन रोगाणामुपलभ्यते॥",
+      "transliteration": "nirdiṣṭaṃ daivaśabdena karma yat paurvadehikam|\nhetustadapi kālena rogāṇāmupalabhyate||",
+      "pada_breaks": [
+        "निर्दिष्टं दैवशब्देन कर्म यत् पौर्वदेहिकम्।",
+        "हेतुस्तदपि कालेन रोगाणामुपलभ्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.117",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "117",
+      "sort_order": 117,
+      "meter": "Padya",
+      "sanskrit_devanagari": "न हि कर्म महत् किञ्चित् फलं यस्य न भुज्यते।\nक्रियाघ्नाः कर्मजा रोगाः प्रशमं यान्ति तत्क्षयात्॥",
+      "transliteration": "na hi karma mahat kiñcit phalaṃ yasya na bhujyate|\nkriyāghnāḥ karmajā rogāḥ praśamaṃ yānti tatkṣayāt||",
+      "pada_breaks": [
+        "न हि कर्म महत् किञ्चित् फलं यस्य न भुज्यते।",
+        "क्रियाघ्नाः कर्मजा रोगाः प्रशमं यान्ति तत्क्षयात्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source entry has no closing '//'; final double danda supplied here, numbering per SARIT/CSO (||117||)."
+    },
+    {
+      "id": "CS.SA.1.118",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "118",
+      "sort_order": 118,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अत्युग्रशब्दश्रवणाच्छ्रवणात् सर्वशो न च।\nशब्दानां चातिहीनानां भवन्ति श्रवणाज्जडाः॥",
+      "transliteration": "atyugraśabdaśravaṇācchravaṇāt sarvaśo na ca|\nśabdānāṃ cātihīnānāṃ bhavanti śravaṇājjaḍāḥ||",
+      "pada_breaks": [
+        "अत्युग्रशब्दश्रवणाच्छ्रवणात् सर्वशो न च।",
+        "शब्दानां चातिहीनानां भवन्ति श्रवणाज्जडाः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Grouped entry 118-126 split at '//' boundaries with internal splits at vv.121/122 and 123/124 (see those notes); source spacing 'na ca /' retained in substance."
+    },
+    {
+      "id": "CS.SA.1.119",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "119",
+      "sort_order": 119,
+      "meter": "Padya",
+      "sanskrit_devanagari": "परुषोद्भीषणाशस्ताप्रियव्यसनसूचकैः।\nशब्दैः श्रवणसंयोगो मिथ्यासंयोग उच्यते॥",
+      "transliteration": "paruṣodbhīṣaṇāśastāpriyavyasanasūcakaiḥ|\nśabdaiḥ śravaṇasaṃyogo mithyāsaṃyoga ucyate||",
+      "pada_breaks": [
+        "परुषोद्भीषणाशस्ताप्रियव्यसनसूचकैः।",
+        "शब्दैः श्रवणसंयोगो मिथ्यासंयोग उच्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.120",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "120",
+      "sort_order": 120,
+      "meter": "Padya",
+      "sanskrit_devanagari": "असंस्पर्शोअतिसंस्पर्शो हीनसंस्पर्श एव च।\nस्पृश्यानां संग्रहेणोक्तः स्पर्शनेन्द्रियबाधकः॥",
+      "transliteration": "asaṃsparśoatisaṃsparśo hīnasaṃsparśa eva ca|\nspṛśyānāṃ saṃgraheṇoktaḥ sparśanendriyabādhakaḥ||",
+      "pada_breaks": [
+        "असंस्पर्शोअतिसंस्पर्शो हीनसंस्पर्श एव च।",
+        "स्पृश्यानां संग्रहेणोक्तः स्पर्शनेन्द्रियबाधकः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'asaṃsparśoatisaṃsparśo' without avagraha retained as sourced (CSO asaṃsparśo'tisaṃsparśo)."
+    },
+    {
+      "id": "CS.SA.1.121",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "121",
+      "sort_order": 121,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यो भूतविषवातानामकालेनागतश्च यः।\nस्नेहशीतोष्णसंस्पर्शो मिथ्यायोगः स उच्यते॥",
+      "transliteration": "yo bhūtaviṣavātānāmakālenāgataśca yaḥ|\nsnehaśītoṣṇasaṃsparśo mithyāyogaḥ sa ucyate||",
+      "pada_breaks": [
+        "यो भूतविषवातानामकालेनागतश्च यः।",
+        "स्नेहशीतोष्णसंस्पर्शो मिथ्यायोगः स उच्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Vv.121 and 122 run together in one '//' segment in source (no verse-end after 'mithyāyogaḥ sa ucyate'); split here at 'rūpāṇāṃ bhāsvatāṃ' per CSO numbering (||121||, ||122||)."
+    },
+    {
+      "id": "CS.SA.1.122",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "122",
+      "sort_order": 122,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रूपाणां भास्वतां दृष्टिर्विनश्यत्यतिदर्शनात्।\nदर्शनाच्चातिसूक्ष्माणां सर्वशश्चाप्यदर्शनात्॥",
+      "transliteration": "rūpāṇāṃ bhāsvatāṃ dṛṣṭirvinaśyatyatidarśanāt|\ndarśanāccātisūkṣmāṇāṃ sarvaśaścāpyadarśanāt||",
+      "pada_breaks": [
+        "रूपाणां भास्वतां दृष्टिर्विनश्यत्यतिदर्शनात्।",
+        "दर्शनाच्चातिसूक्ष्माणां सर्वशश्चाप्यदर्शनात्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "See v.121 note on the 121/122 split."
+    },
+    {
+      "id": "CS.SA.1.123",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "123",
+      "sort_order": 123,
+      "meter": "Padya",
+      "sanskrit_devanagari": "द्विष्टभैरवबीभत्सदूरातिश्लिष्टदर्शनात्।\nतामसानां च रूपाणां मिथ्यासंयोग उच्यते॥",
+      "transliteration": "dviṣṭabhairavabībhatsadūrātiśliṣṭadarśanāt|\ntāmasānāṃ ca rūpāṇāṃ mithyāsaṃyoga ucyate||",
+      "pada_breaks": [
+        "द्विष्टभैरवबीभत्सदूरातिश्लिष्टदर्शनात्।",
+        "तामसानां च रूपाणां मिथ्यासंयोग उच्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Vv.123 and 124 run together in one '//' segment in source (no verse-end after 'mithyāsaṃyoga ucyate'); split here at 'atyādānamanādānam' per CSO numbering (||123||, ||124||)."
+    },
+    {
+      "id": "CS.SA.1.124",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "124",
+      "sort_order": 124,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अत्यादानमनादानमोकसात्म्यादिभिश्च यत्।\nरसानां विषमादानमल्पादानं च दूषणम्॥",
+      "transliteration": "atyādānamanādānamokasātmyādibhiśca yat|\nrasānāṃ viṣamādānamalpādānaṃ ca dūṣaṇam||",
+      "pada_breaks": [
+        "अत्यादानमनादानमोकसात्म्यादिभिश्च यत्।",
+        "रसानां विषमादानमल्पादानं च दूषणम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "See v.123 note on the 123/124 split."
+    },
+    {
+      "id": "CS.SA.1.125",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "125",
+      "sort_order": 125,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अतिमृद्वतितीक्ष्णानां गन्धानामुपसेवनम्।\nअसेवनं सर्वशश्च घ्राणेन्द्रियविनाशनम्॥",
+      "transliteration": "atimṛdvatitīkṣṇānāṃ gandhānāmupasevanam|\nasevanaṃ sarvaśaśca ghrāṇendriyavināśanam||",
+      "pada_breaks": [
+        "अतिमृद्वतितीक्ष्णानां गन्धानामुपसेवनम्।",
+        "असेवनं सर्वशश्च घ्राणेन्द्रियविनाशनम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.126",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "126",
+      "sort_order": 126,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पूतिभूतविषद्विष्टा गन्धा ये चाप्यनार्तवाः।\nतैर्गन्धैर्घ्राणसंयोगो मिथ्यायोगः स उच्यते॥",
+      "transliteration": "pūtibhūtaviṣadviṣṭā gandhā ye cāpyanārtavāḥ|\ntairgandhairghrāṇasaṃyogo mithyāyogaḥ sa ucyate||",
+      "pada_breaks": [
+        "पूतिभूतविषद्विष्टा गन्धा ये चाप्यनार्तवाः।",
+        "तैर्गन्धैर्घ्राणसंयोगो मिथ्यायोगः स उच्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.127",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "127",
+      "sort_order": 127,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इत्यसात्म्यार्थसंयोगस्त्रिविधो दोषकोपनः।\nअसात्म्यमिति तद्विद्याद्यन्न याति सहात्मताम्॥",
+      "transliteration": "ityasātmyārthasaṃyogastrividho doṣakopanaḥ|\nasātmyamiti tadvidyādyanna yāti sahātmatām||",
+      "pada_breaks": [
+        "इत्यसात्म्यार्थसंयोगस्त्रिविधो दोषकोपनः।",
+        "असात्म्यमिति तद्विद्याद्यन्न याति सहात्मताम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Straddle join: first half 'ityasātmyārthasaṃyogastrividho doṣakopanaḥ/' ends grouped entry 118-126 in source, second half is entry 127; joined as v.127 per CSO numbering (||127||)."
+    },
+    {
+      "id": "CS.SA.1.128",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "128",
+      "sort_order": 128,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मिथ्यातिहीनयोगेभ्यो यो व्याधिरुपजायते।\nशब्दादीनां स विज्ञेयो व्याधिरैन्द्रियको बुधैः॥",
+      "transliteration": "mithyātihīnayogebhyo yo vyādhirupajāyate|\nśabdādīnāṃ sa vijñeyo vyādhiraindriyako budhaiḥ||",
+      "pada_breaks": [
+        "मिथ्यातिहीनयोगेभ्यो यो व्याधिरुपजायते।",
+        "शब्दादीनां स विज्ञेयो व्याधिरैन्द्रियको बुधैः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.129",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "129",
+      "sort_order": 129,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वेदनानामशान्तानामित्येते हेतवः स्मृताः।\nसुखहेतुः समस्त्वेकः समयोगः सुदुर्लभः॥",
+      "transliteration": "vedanānāmaśāntānāmityete hetavaḥ smṛtāḥ|\nsukhahetuḥ samastvekaḥ samayogaḥ sudurlabhaḥ||",
+      "pada_breaks": [
+        "वेदनानामशान्तानामित्येते हेतवः स्मृताः।",
+        "सुखहेतुः समस्त्वेकः समयोगः सुदुर्लभः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.130",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "130",
+      "sort_order": 130,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नेन्द्रियाणि न चैवार्थाः सुखदुःखस्य हेतवः।\nहेतुस्तु सुखदुःखस्य योगो दृष्टश्चतुर्विधः॥",
+      "transliteration": "nendriyāṇi na caivārthāḥ sukhaduḥkhasya hetavaḥ|\nhetustu sukhaduḥkhasya yogo dṛṣṭaścaturvidhaḥ||",
+      "pada_breaks": [
+        "नेन्द्रियाणि न चैवार्थाः सुखदुःखस्य हेतवः।",
+        "हेतुस्तु सुखदुःखस्य योगो दृष्टश्चतुर्विधः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'yogo nna ca' in v.131 (see there); this verse retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.131",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "131",
+      "sort_order": 131,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सन्तीन्द्रियाणि सन्त्यर्था योगो न्न च न चास्ति रुक्।\nन सुखं, कारणं तस्माद्योग एव चतुर्विधः॥",
+      "transliteration": "santīndriyāṇi santyarthā yogo nna ca na cāsti ruk|\nna sukhaṃ, kāraṇaṃ tasmādyoga eva caturvidhaḥ||",
+      "pada_breaks": [
+        "सन्तीन्द्रियाणि सन्त्यर्था योगो न्न च न चास्ति रुक्।",
+        "न सुखं, कारणं तस्माद्योग एव चतुर्विधः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'yogo nna ca na cāsti ruk' retained; expected 'yogo na ca' (CSO yogo na ca) — verify vs NSP print."
+    },
+    {
+      "id": "CS.SA.1.132",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "132",
+      "sort_order": 132,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नात्मेन्द्रियं मनो बुद्धिं गोचरं कर्म वा विना।\nसुखदुःखं, यथा यच्च बोद्धव्यं तत्तथोच्यते॥",
+      "transliteration": "nātmendriyaṃ mano buddhiṃ gocaraṃ karma vā vinā|\nsukhaduḥkhaṃ, yathā yacca boddhavyaṃ tattathocyate||",
+      "pada_breaks": [
+        "नात्मेन्द्रियं मनो बुद्धिं गोचरं कर्म वा विना।",
+        "सुखदुःखं, यथा यच्च बोद्धव्यं तत्तथोच्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.133",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "133",
+      "sort_order": 133,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्पर्शनेन्द्रियसंस्पर्शः स्पर्शो मानस एव च।\nद्विविधः सुखदुःखानां वेदनानां प्रवर्तकः॥",
+      "transliteration": "sparśanendriyasaṃsparśaḥ sparśo mānasa eva ca|\ndvividhaḥ sukhaduḥkhānāṃ vedanānāṃ pravartakaḥ||",
+      "pada_breaks": [
+        "स्पर्शनेन्द्रियसंस्पर्शः स्पर्शो मानस एव च।",
+        "द्विविधः सुखदुःखानां वेदनानां प्रवर्तकः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.134",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "134",
+      "sort_order": 134,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इच्छाद्वेषात्मिका तृष्णा सुखदुःखात् प्रवर्तते।\nतृष्णा च सुखदुःखानां कारणं पुनरुच्यते॥",
+      "transliteration": "icchādveṣātmikā tṛṣṇā sukhaduḥkhāt pravartate|\ntṛṣṇā ca sukhaduḥkhānāṃ kāraṇaṃ punarucyate||",
+      "pada_breaks": [
+        "इच्छाद्वेषात्मिका तृष्णा सुखदुःखात् प्रवर्तते।",
+        "तृष्णा च सुखदुःखानां कारणं पुनरुच्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.135",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "135",
+      "sort_order": 135,
+      "meter": "Padya",
+      "sanskrit_devanagari": "उपादत्ते हि सा भावान् वेदनाश्रयसंज्ञकान्।\nस्पृश्यते नानुपादाने नास्पृष्टो वेत्ति वेदनाः॥",
+      "transliteration": "upādatte hi sā bhāvān vedanāśrayasaṃjñakān|\nspṛśyate nānupādāne nāspṛṣṭo vetti vedanāḥ||",
+      "pada_breaks": [
+        "उपादत्ते हि सा भावान् वेदनाश्रयसंज्ञकान्।",
+        "स्पृश्यते नानुपादाने नास्पृष्टो वेत्ति वेदनाः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.136",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "136",
+      "sort_order": 136,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वेदनानामधिष्ठानं मनो देहश्च सेन्द्रियः।\nकेशलोमनखाग्रान्नमलद्रवगुणैर्विना॥",
+      "transliteration": "vedanānāmadhiṣṭhānaṃ mano dehaśca sendriyaḥ|\nkeśalomanakhāgrānnamaladravaguṇairvinā||",
+      "pada_breaks": [
+        "वेदनानामधिष्ठानं मनो देहश्च सेन्द्रियः।",
+        "केशलोमनखाग्रान्नमलद्रवगुणैर्विना॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.137",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "137",
+      "sort_order": 137,
+      "meter": "Padya",
+      "sanskrit_devanagari": "योगे मोक्षे च सर्वासां वेदनानामवर्तनम्।\nमोक्षे निवृत्तिर्निःशेषा योगो मोक्षप्रवर्तकः॥",
+      "transliteration": "yoge mokṣe ca sarvāsāṃ vedanānāmavartanam|\nmokṣe nivṛttirniḥśeṣā yogo mokṣapravartakaḥ||",
+      "pada_breaks": [
+        "योगे मोक्षे च सर्वासां वेदनानामवर्तनम्।",
+        "मोक्षे निवृत्तिर्निःशेषा योगो मोक्षप्रवर्तकः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.138",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "138",
+      "sort_order": 138,
+      "meter": "Padya",
+      "sanskrit_devanagari": "आत्मेन्द्रियमनोर्थानां सन्निकर्षात् प्रवर्तते।\nसुखदुःखमनारम्भादात्मस्थे मनसि स्थिरे॥",
+      "transliteration": "ātmendriyamanorthānāṃ sannikarṣāt pravartate|\nsukhaduḥkhamanārambhādātmasthe manasi sthire||",
+      "pada_breaks": [
+        "आत्मेन्द्रियमनोर्थानां सन्निकर्षात् प्रवर्तते।",
+        "सुखदुःखमनारम्भादात्मस्थे मनसि स्थिरे॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.139",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "139",
+      "sort_order": 139,
+      "meter": "Padya",
+      "sanskrit_devanagari": "निवर्तते तदुभयं वशित्वं चोपजायते।\nसशरीरस्य योगज्ञास्तं योगमृषयो विदुः॥",
+      "transliteration": "nivartate tadubhayaṃ vaśitvaṃ copajāyate|\nsaśarīrasya yogajñāstaṃ yogamṛṣayo viduḥ||",
+      "pada_breaks": [
+        "निवर्तते तदुभयं वशित्वं चोपजायते।",
+        "सशरीरस्य योगज्ञास्तं योगमृषयो विदुः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.140",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "140",
+      "sort_order": 140,
+      "meter": "Padya",
+      "sanskrit_devanagari": "आवेशश्चेतसो ज्ञानमर्थानां छन्दतः क्रिया।\nदृष्टिः श्रोत्रं स्मृतिः कान्तिरिष्टतश्चाप्यदर्शनम्॥",
+      "transliteration": "āveśaścetaso jñānamarthānāṃ chandataḥ kriyā|\ndṛṣṭiḥ śrotraṃ smṛtiḥ kāntiriṣṭataścāpyadarśanam||",
+      "pada_breaks": [
+        "आवेशश्चेतसो ज्ञानमर्थानां छन्दतः क्रिया।",
+        "दृष्टिः श्रोत्रं स्मृतिः कान्तिरिष्टतश्चाप्यदर्शनम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.141",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "141",
+      "sort_order": 141,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इत्यष्टविधमाख्यातं योगिनां बलमैश्वरम्।\nशुद्धसत्त्वसमाधानात्तत् सर्वमुपजायते॥",
+      "transliteration": "ityaṣṭavidhamākhyātaṃ yogināṃ balamaiśvaram|\nśuddhasattvasamādhānāttat sarvamupajāyate||",
+      "pada_breaks": [
+        "इत्यष्टविधमाख्यातं योगिनां बलमैश्वरम्।",
+        "शुद्धसत्त्वसमाधानात्तत् सर्वमुपजायते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.142",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "142",
+      "sort_order": 142,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मोक्षो रजस्तमोअभावात् बलवत्कर्मसंक्षयात्।\nवियोगः सर्वसंयोगैरपुनर्भव उच्यते॥",
+      "transliteration": "mokṣo rajastamoabhāvāt balavatkarmasaṃkṣayāt|\nviyogaḥ sarvasaṃyogairapunarbhava ucyate||",
+      "pada_breaks": [
+        "मोक्षो रजस्तमोअभावात् बलवत्कर्मसंक्षयात्।",
+        "वियोगः सर्वसंयोगैरपुनर्भव उच्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'rajastamoabhāvāt' without avagraha retained as sourced."
+    },
+    {
+      "id": "CS.SA.1.143",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "143",
+      "sort_order": 143,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सतामुपासनं सम्यगसतां परिवर्जनम्।\nव्रतचर्योपवासौ च नियमाश्च पृथग्विधाः॥",
+      "transliteration": "satāmupāsanaṃ samyagasatāṃ parivarjanam|\nvratacaryopavāsau ca niyamāśca pṛthagvidhāḥ||",
+      "pada_breaks": [
+        "सतामुपासनं सम्यगसतां परिवर्जनम्।",
+        "व्रतचर्योपवासौ च नियमाश्च पृथग्विधाः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.144",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "144",
+      "sort_order": 144,
+      "meter": "Padya",
+      "sanskrit_devanagari": "धारणं दर्मशास्त्राणां विज्ञानं विजने रतिः।\nविषयेष्वरतिर्मोक्षे व्यवसायः परा धृतिः॥",
+      "transliteration": "dhāraṇaṃ darmaśāstrāṇāṃ vijñānaṃ vijane ratiḥ|\nviṣayeṣvaratirmokṣe vyavasāyaḥ parā dhṛtiḥ||",
+      "pada_breaks": [
+        "धारणं दर्मशास्त्राणां विज्ञानं विजने रतिः।",
+        "विषयेष्वरतिर्मोक्षे व्यवसायः परा धृतिः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'darmaśāstrāṇāṃ' retained; expected 'dharmaśāstrāṇāṃ' — verify vs NSP print."
+    },
+    {
+      "id": "CS.SA.1.145",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "145",
+      "sort_order": 145,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कर्मणामसमारम्भः कृतानां च परिक्षयः।\nन्नैष्क्रम्यमनहङ्कारः संयोगे भयदर्शनम्॥",
+      "transliteration": "karmaṇāmasamārambhaḥ kṛtānāṃ ca parikṣayaḥ|\nnnaiṣkramyamanahaṅkāraḥ saṃyoge bhayadarśanam||",
+      "pada_breaks": [
+        "कर्मणामसमारम्भः कृतानां च परिक्षयः।",
+        "न्नैष्क्रम्यमनहङ्कारः संयोगे भयदर्शनम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'nnaiṣkramyam' retained; expected 'naiṣkramyam' — verify vs NSP print."
+    },
+    {
+      "id": "CS.SA.1.146",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "146",
+      "sort_order": 146,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मनोबुद्धिसमाधानमर्थतत्त्वपरीक्षणम्।\nतत्त्वस्मृतेरुपस्थानात् सर्वमेतत् प्रवर्तते॥",
+      "transliteration": "manobuddhisamādhānamarthatattvaparīkṣaṇam|\ntattvasmṛterupasthānāt sarvametat pravartate||",
+      "pada_breaks": [
+        "मनोबुद्धिसमाधानमर्थतत्त्वपरीक्षणम्।",
+        "तत्त्वस्मृतेरुपस्थानात् सर्वमेतत् प्रवर्तते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.147",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "147",
+      "sort_order": 147,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्मृतिः सत्सेवनाद्यैश्च धृत्यन्तैरुपजायते।\nस्मृत्वा स्वभावं भावानां स्मरन् दुःखात् प्रमुच्यते॥",
+      "transliteration": "smṛtiḥ satsevanādyaiśca dhṛtyantairupajāyate|\nsmṛtvā svabhāvaṃ bhāvānāṃ smaran duḥkhāt pramucyate||",
+      "pada_breaks": [
+        "स्मृतिः सत्सेवनाद्यैश्च धृत्यन्तैरुपजायते।",
+        "स्मृत्वा स्वभावं भावानां स्मरन् दुःखात् प्रमुच्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source entry has no closing '//'; final double danda supplied here, numbering per SARIT/CSO."
+    },
+    {
+      "id": "CS.SA.1.148",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "148",
+      "sort_order": 148,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वक्ष्यन्ते कारणान्यष्टौ स्मृतिर्यैरुपजायते।\nनिमित्तरूपग्रहणात् सादृश्यात् सविपर्ययात्॥",
+      "transliteration": "vakṣyante kāraṇānyaṣṭau smṛtiryairupajāyate|\nnimittarūpagrahaṇāt sādṛśyāt saviparyayāt||",
+      "pada_breaks": [
+        "वक्ष्यन्ते कारणान्यष्टौ स्मृतिर्यैरुपजायते।",
+        "निमित्तरूपग्रहणात् सादृश्यात् सविपर्ययात्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.149",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "149",
+      "sort_order": 149,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सत्त्वानुबन्धादभ्यासाज्ज्ञानयोगात् पुनः श्रुतात्।\nदृष्टश्रुतानुभूतानां स्मरणात् स्मृतिरुच्यते॥",
+      "transliteration": "sattvānubandhādabhyāsājjñānayogāt punaḥ śrutāt|\ndṛṣṭaśrutānubhūtānāṃ smaraṇāt smṛtirucyate||",
+      "pada_breaks": [
+        "सत्त्वानुबन्धादभ्यासाज्ज्ञानयोगात् पुनः श्रुतात्।",
+        "दृष्टश्रुतानुभूतानां स्मरणात् स्मृतिरुच्यते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.150",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "150",
+      "sort_order": 150,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एतत्तदेकमयनं मुक्तैर्मोक्षस्य दर्शितम्।\nतत्त्वस्मृतिबलं, येन गता न पुनरागताः॥",
+      "transliteration": "etattadekamayanaṃ muktairmokṣasya darśitam|\ntattvasmṛtibalaṃ, yena gatā na punarāgatāḥ||",
+      "pada_breaks": [
+        "एतत्तदेकमयनं मुक्तैर्मोक्षस्य दर्शितम्।",
+        "तत्त्वस्मृतिबलं, येन गता न पुनरागताः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.151",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "151",
+      "sort_order": 151,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अयनं पुनराख्यातमेतद्योगस्य योगिभिः।\nसंख्यातधर्मैः सांख्यैश्च मुक्तैर्मोक्षस्य चायनम्॥",
+      "transliteration": "ayanaṃ punarākhyātametadyogasya yogibhiḥ|\nsaṃkhyātadharmaiḥ sāṃkhyaiśca muktairmokṣasya cāyanam||",
+      "pada_breaks": [
+        "अयनं पुनराख्यातमेतद्योगस्य योगिभिः।",
+        "संख्यातधर्मैः सांख्यैश्च मुक्तैर्मोक्षस्य चायनम्॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.152",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "152",
+      "sort_order": 152,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सर्वं कारणवद्दुःखमस्वं चानित्यमेव च।\nन चात्मकृतकं तद्धि तत्र चोत्पद्यते स्वता॥",
+      "transliteration": "sarvaṃ kāraṇavadduḥkhamasvaṃ cānityameva ca|\nna cātmakṛtakaṃ taddhi tatra cotpadyate svatā||",
+      "pada_breaks": [
+        "सर्वं कारणवद्दुःखमस्वं चानित्यमेव च।",
+        "न चात्मकृतकं तद्धि तत्र चोत्पद्यते स्वता॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.153",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "153",
+      "sort_order": 153,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यावन्नोत्पद्यते सत्या बुद्धिर्नैतदहं यया।\nनैतन्ममेति विज्ञाय ज्ञः सर्वमतिवर्तते॥",
+      "transliteration": "yāvannotpadyate satyā buddhirnaitadahaṃ yayā|\nnaitanmameti vijñāya jñaḥ sarvamativartate||",
+      "pada_breaks": [
+        "यावन्नोत्पद्यते सत्या बुद्धिर्नैतदहं यया।",
+        "नैतन्ममेति विज्ञाय ज्ञः सर्वमतिवर्तते॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.154",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "154",
+      "sort_order": 154,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तस्मिंश्चरमसंन्यासे समूलाः सर्ववेदनाः।\nससंज्ञाज्ञानविज्ञाना निवृत्तिं यान्त्यशेषतः॥",
+      "transliteration": "tasmiṃścaramasaṃnyāse samūlāḥ sarvavedanāḥ|\nsasaṃjñājñānavijñānā nivṛttiṃ yāntyaśeṣataḥ||",
+      "pada_breaks": [
+        "तस्मिंश्चरमसंन्यासे समूलाः सर्ववेदनाः।",
+        "ससंज्ञाज्ञानविज्ञाना निवृत्तिं यान्त्यशेषतः॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.SA.1.155",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "155",
+      "sort_order": 155,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अतः परं ब्रह्मभूतो भूतात्मा नोपलभ्यते।\nनिःसृतः सर्वभावेभ्यश्चिह्नं यस्य न विद्यते।\n(गतिर्ब्रह्मविदां ब्रह्म तच्चाक्षरमलक्षणम्)(ब्य् गङ्गाधर एद्.)।\nज्ञानं ब्रह्मविदां चात्र नाज्ञस्तज्ज्ञातुमर्हति॥",
+      "transliteration": "ataḥ paraṃ brahmabhūto bhūtātmā nopalabhyate|\nniḥsṛtaḥ sarvabhāvebhyaścihnaṃ yasya na vidyate|\n(gatirbrahmavidāṃ brahma taccākṣaramalakṣaṇam)(by gaṅgādhara ed.)|\njñānaṃ brahmavidāṃ cātra nājñastajjñātumarhati||",
+      "pada_breaks": [
+        "अतः परं ब्रह्मभूतो भूतात्मा नोपलभ्यते।",
+        "निःसृतः सर्वभावेभ्यश्चिह्नं यस्य न विद्यते।",
+        "(गतिर्ब्रह्मविदां ब्रह्म तच्चाक्षरमलक्षणम्)(ब्य् गङ्गाधर एद्.)।",
+        "ज्ञानं ब्रह्मविदां चात्र नाज्ञस्तज्ज्ञातुमर्हति॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Three-line verse as in source/CSO: the middle line is parenthetical in source — '(gatirbrahmavidāṃ brahma taccākṣaramalakṣaṇam)(by gaṅgādhara ed.)' — retained verbatim incl. the editorial tag; CSO prints the line without the tag and omits it from its transliteration. Source places '//' after the second line; joined as one v.155 per SARIT/CSO numbering. Verify vs NSP print."
+    },
+    {
+      "id": "CS.SA.1.156",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "verse_number": "156",
+      "sort_order": 156,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तत्र श्लोकः ---  प्रश्नाः पुरुषमाश्रित्य त्रयोविंशतिरुत्तमाः।\nकतिधापुरुषीयेअस्मिन्निर्णीतास्तत्त्वदर्शिना॥",
+      "transliteration": "praśnāḥ puruṣamāśritya trayoviṃśatiruttamāḥ|\nkatidhāpuruṣīyeasminnirṇītāstattvadarśinā||",
+      "pada_breaks": [
+        "तत्र श्लोकः ---  प्रश्नाः पुरुषमाश्रित्य त्रयोविंशतिरुत्तमाः।",
+        "कतिधापुरुषीयेअस्मिन्निर्णीतास्तत्त्वदर्शिना॥"
+      ],
+      "source_edition": "caraka.net (Sharira Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Rubric 'tatra ślokaḥ' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration, following earlier convention. Source 'katidhāpuruṣīyeasmin' without avagraha retained. No colophon entry in caraka.net API for this chapter; CSO page likewise ends with this summary verse."
+    }
+  ]
+}

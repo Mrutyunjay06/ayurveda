@@ -6,7 +6,7 @@
  *   attempt_history, mistake_bank, sr_queue, mnemonics
  * Zero accounts, zero servers, zero trackers — full JSON export/import backup.
  */
-import { computeNextSm2 } from './exam-engine.js';
+import { computeNextSm2, deriveSm2Quality, computeAnswerKeySig } from './exam-engine.js';
 
 export const DB_NAME = 'ayurveda_db';
 export const LEGACY_DB_NAME = 'ayurveda_study_db';
@@ -348,6 +348,8 @@ export async function recordAttempt({
   timeMs = 0,
   markedForReview = false,
   quality = null,
+  confidence = 'normal',
+  examDate = null,
   nowMs = Date.now(),
 }) {
   const isSkipped = selectedIndex === null || selectedIndex === undefined;
@@ -400,8 +402,10 @@ export async function recordAttempt({
 
   // Update SM-2 spaced repetition queue for answered items
   if (!isSkipped) {
-    const derivedQuality = quality !== null ? quality : isCorrect ? 4 : 1;
-    await scheduleSrReview(question.id, derivedQuality, nowMs);
+    const derivedQuality =
+      quality !== null ? quality : deriveSm2Quality({ isCorrect, confidence });
+    const answerKeySig = computeAnswerKeySig(question);
+    await scheduleSrReview(question.id, derivedQuality, nowMs, { answerKeySig, examDate });
   }
 
   return attempt;
@@ -417,9 +421,9 @@ export async function setMistakeStatus(questionId, status) {
   });
 }
 
-export async function scheduleSrReview(questionId, quality, nowMs = Date.now()) {
+export async function scheduleSrReview(questionId, quality, nowMs = Date.now(), options = {}) {
   const prev = await getOne('sr_queue', questionId);
-  const next = computeNextSm2(prev, quality, nowMs);
+  const next = computeNextSm2(prev, quality, nowMs, options);
   return putOne('sr_queue', {
     question_id: questionId,
     ...next,
@@ -464,6 +468,7 @@ export const DEFAULT_SETTINGS = {
   examTrack: 'AIAPGET',     // AIAPGET | UPSC | STATE_PSC
   examRulesOverrides: {},   // { UPSC?: {...}, STATE_PSC?: {...} }
   excludeAiAssisted: false,
+  examDate: null,           // YYYY-MM-DD local target exam date for SM-2 cap
   lastBackupAt: null,       // ISO string when user last exported JSON backup
 };
 

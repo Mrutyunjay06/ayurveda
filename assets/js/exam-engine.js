@@ -210,25 +210,83 @@ export function computeSessionSummary(responses, preset = EXAM_PRESETS.AIAPGET) 
 }
 
 /**
- * Lightweight SM-2 Spaced Repetition Scheduler.
- * Quality scale (0..5):
- *   1 = Again / Wrong (resets reps to 0, schedules next day)
- *   3 = Hard / Correct with hesitation
- *   4 = Good / Standard correct recall
- *   5 = Easy / Instant recall
+ * Format an epoch ms timestamp as a LOCAL calendar day key (YYYY-MM-DD).
  */
-export function computeNextSm2(prevEntry, quality, nowMs = Date.now()) {
+export function toLocalDayKey(ms = Date.now()) {
+  const d = new Date(ms);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+/**
+ * Parse a YYYY-MM-DD local exam date string into local end-of-day epoch ms.
+ */
+function parseLocalExamDateEndMs(examDateStr) {
+  if (!examDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(String(examDateStr))) return null;
+  const [y, m, d] = String(examDateStr).split('-').map(Number);
+  const end = new Date(y, m - 1, d, 23, 59, 59, 999);
+  return Number.isNaN(end.getTime()) ? null : end.getTime();
+}
+
+/**
+ * Exact confidence -> SM-2 quality mapping:
+ *   wrong                  => 2
+ *   correct guess          => 3
+ *   correct                => 4
+ *   correct, fast and sure => 5
+ */
+export function deriveSm2Quality({ isCorrect, confidence = 'normal' }) {
+  if (!isCorrect) return 2;
+  if (confidence === 'guess') return 3;
+  if (confidence === 'fast_sure') return 5;
+  return 4;
+}
+
+/**
+ * Lightweight answer-key signature used to reset SM-2 cards if an answer key changes.
+ */
+export function computeAnswerKeySig(question) {
+  const idx = question?.correct_index ?? 0;
+  const rev = Number.isInteger(question?.revision) && question.revision >= 1 ? question.revision : 1;
+  return `k:${idx}:r${rev}`;
+}
+
+/**
+ * SM-2 Spaced Repetition Scheduler with:
+ *   - Local calendar day (`last_rep_day`)
+ *   - Same-day retries never increment `reps`
+ *   - Changed `answerKeySig` resets card state
+ *   - Optional `examDate` (YYYY-MM-DD) caps `due_at`
+ */
+export function computeNextSm2(prevEntry, quality, nowMs = Date.now(), options = {}) {
   const q = Math.max(0, Math.min(5, Math.round(quality)));
-  let reps = prevEntry?.reps ?? 0;
-  let intervalDays = prevEntry?.interval_days ?? 0;
-  let ease = prevEntry?.ease_factor ?? 2.5;
-  let lapses = prevEntry?.lapses ?? 0;
+  const todayKey = toLocalDayKey(nowMs);
+  const incomingSig = options.answerKeySig ?? prevEntry?.answer_key_sig ?? null;
+
+  const keyChanged =
+    Boolean(prevEntry?.answer_key_sig) &&
+    Boolean(incomingSig) &&
+    prevEntry.answer_key_sig !== incomingSig;
+
+  const base = keyChanged ? null : prevEntry;
+  let reps = base?.reps ?? 0;
+  let intervalDays = base?.interval_days ?? 0;
+  let ease = base?.ease_factor ?? 2.5;
+  let lapses = base?.lapses ?? 0;
+  const sameDayRetry = Boolean(base?.last_rep_day) && base.last_rep_day === todayKey;
 
   if (q < 3) {
     reps = 0;
     intervalDays = 1;
     lapses += 1;
     ease = Math.max(1.3, Number((ease - 0.2).toFixed(2)));
+  } else if (sameDayRetry) {
+    // Same-day retry does not inflate repetitions; keep existing interval >= 1 and gently update ease
+    intervalDays = Math.max(1, intervalDays || 1);
+    const delta = 0.1 - (5 - q) * (0.08 + (5 - q) * 0.02);
+    ease = Math.max(1.3, Number((ease + delta).toFixed(2)));
   } else {
     if (reps === 0) intervalDays = 1;
     else if (reps === 1) intervalDays = 6;
@@ -238,35 +296,47 @@ export function computeNextSm2(prevEntry, quality, nowMs = Date.now()) {
     ease = Math.max(1.3, Number((ease + delta).toFixed(2)));
   }
 
+  let dueMs = nowMs + intervalDays * DAY_MS;
+  let cappedToExamDate = false;
+  const examEndMs = parseLocalExamDateEndMs(options.examDate);
+  if (examEndMs !== null && examEndMs >= nowMs && dueMs > examEndMs) {
+    dueMs = examEndMs;
+    intervalDays = Math.max(0, Math.floor((examEndMs - nowMs) / DAY_MS));
+    cappedToExamDate = true;
+  }
+
   return {
     reps,
     interval_days: intervalDays,
     ease_factor: ease,
     lapses,
     last_quality: q,
+    last_rep_day: todayKey,
+    answer_key_sig: incomingSig,
+    key_reset: keyChanged,
+    capped_to_exam_date: cappedToExamDate,
     last_reviewed_at: new Date(nowMs).toISOString(),
-    due_at: new Date(nowMs + intervalDays * DAY_MS).toISOString(),
+    due_at: new Date(dueMs).toISOString(),
   };
 }
 
 /**
- * Compute consecutive daily study/sprint streak from attempt_history timestamps.
+ * Compute consecutive daily study/sprint streak using LOCAL calendar days.
  */
 export function computeDailyStreak(attempts, nowMs = Date.now()) {
   if (!Array.isArray(attempts) || attempts.length === 0) {
     return { streakDays: 0, todayCount: 0, todayAccuracy: 0 };
   }
 
-  const dayKey = (ms) => new Date(ms).toISOString().slice(0, 10);
   const days = new Set();
-  const todayStr = dayKey(nowMs);
+  const todayStr = toLocalDayKey(nowMs);
   let todayCount = 0;
   let todayCorrect = 0;
 
   for (const a of attempts) {
     const ts = Date.parse(a.attempted_at || '');
     if (Number.isNaN(ts)) continue;
-    const d = dayKey(ts);
+    const d = toLocalDayKey(ts);
     days.add(d);
     if (d === todayStr && a.selected_index !== null && a.selected_index !== undefined) {
       todayCount += 1;
@@ -276,7 +346,7 @@ export function computeDailyStreak(attempts, nowMs = Date.now()) {
 
   let streakDays = 0;
   let cursor = days.has(todayStr) ? nowMs : nowMs - DAY_MS;
-  while (days.has(dayKey(cursor))) {
+  while (days.has(toLocalDayKey(cursor))) {
     streakDays += 1;
     cursor -= DAY_MS;
   }

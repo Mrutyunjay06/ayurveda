@@ -399,12 +399,12 @@ await testAsync('exam-engine computes +4/-1 scoring, skip-vs-guess breakdown, SM
   const r1 = engine.computeNextSm2(null, 4, now);
   assert.equal(r1.reps, 1);
   assert.equal(r1.interval_days, 1);
-  const r2 = engine.computeNextSm2(r1, 4, now);
+  const r2 = engine.computeNextSm2(r1, 4, now + engine.DAY_MS);
   assert.equal(r2.reps, 2);
   assert.equal(r2.interval_days, 6);
-  const r3 = engine.computeNextSm2(r2, 5, now);
+  const r3 = engine.computeNextSm2(r2, 5, now + 7 * engine.DAY_MS);
   assert.ok(r3.interval_days >= 14, 'Expected SM-2 third interval >= 14 days');
-  const lapse = engine.computeNextSm2(r3, 1, now);
+  const lapse = engine.computeNextSm2(r3, 2, now + 22 * engine.DAY_MS);
   assert.equal(lapse.reps, 0);
   assert.equal(lapse.interval_days, 1);
   assert.equal(lapse.lapses, 1);
@@ -837,6 +837,60 @@ await testAsync('mock selection excludes disputed/retired, prefers verified->rev
   assert.equal(top3.isUnverifiedPractice, true);
   assert.equal(top3.verifiedCount, 1);
   assert.equal(top3.nonVerifiedCount, 2);
+});
+
+await testAsync('SM-2 confidence mapping, same-day retry guard, exam-date cap, local day, and answer-key reset', async () => {
+  const {
+    deriveSm2Quality,
+    computeAnswerKeySig,
+    computeNextSm2,
+    toLocalDayKey,
+    DAY_MS,
+  } = await import('../assets/js/exam-engine.js');
+
+  assert.equal(deriveSm2Quality({ isCorrect: false, confidence: 'fast_sure' }), 2);
+  assert.equal(deriveSm2Quality({ isCorrect: false, confidence: 'guess' }), 2);
+  assert.equal(deriveSm2Quality({ isCorrect: true, confidence: 'guess' }), 3);
+  assert.equal(deriveSm2Quality({ isCorrect: true, confidence: 'normal' }), 4);
+  assert.equal(deriveSm2Quality({ isCorrect: true, confidence: 'fast_sure' }), 5);
+
+  const localDay = new Date(2026, 11, 25, 10, 0, 0);
+  const t0 = localDay.getTime();
+  assert.equal(toLocalDayKey(t0), '2026-12-25');
+
+  const sigV1 = computeAnswerKeySig({ correct_index: 1, revision: 1 });
+  const sigV2 = computeAnswerKeySig({ correct_index: 2, revision: 2 });
+  assert.notEqual(sigV1, sigV2);
+
+  // First review on day 0
+  const first = computeNextSm2(null, 4, t0, { answerKeySig: sigV1 });
+  assert.equal(first.reps, 1);
+  assert.equal(first.last_rep_day, '2026-12-25');
+
+  // Same-day retry does NOT increment reps
+  const sameDay = computeNextSm2(first, 5, t0 + 2 * 60 * 60 * 1000, { answerKeySig: sigV1 });
+  assert.equal(sameDay.reps, 1, 'Same-day retry must not inflate reps');
+
+  // Next day increments reps and sets interval to 6 days
+  const nextDay = computeNextSm2(sameDay, 4, t0 + DAY_MS, { answerKeySig: sigV1 });
+  assert.equal(nextDay.reps, 2);
+  assert.equal(nextDay.interval_days, 6);
+
+  // Exam date cap trims interval to target date
+  const capped = computeNextSm2(nextDay, 5, t0 + 7 * DAY_MS, {
+    answerKeySig: sigV1,
+    examDate: '2027-01-05',
+  });
+  assert.equal(capped.capped_to_exam_date, true);
+  assert.equal(toLocalDayKey(Date.parse(capped.due_at)), '2027-01-05');
+
+  // Changed answer key resets card state cleanly
+  const reset = computeNextSm2(capped, 4, t0 + 8 * DAY_MS, { answerKeySig: sigV2 });
+  assert.equal(reset.key_reset, true);
+  assert.equal(reset.reps, 1);
+  assert.equal(reset.interval_days, 1);
+  assert.equal(reset.lapses, 0);
+  assert.equal(reset.answer_key_sig, sigV2);
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

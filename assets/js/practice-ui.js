@@ -19,6 +19,8 @@ import {
   selectMockQuestions,
   shuffleList,
   formatDuration,
+  computeAnswerKeySig,
+  deriveSm2Quality,
 } from './exam-engine.js';
 import {
   getAll,
@@ -230,8 +232,12 @@ export async function renderPracticeHub({
           Source: ${escapeHtml(preset.source)}${preset.year ? ` (${preset.year})` : ''}
         </div>
       </div>
-      <div class="row" style="gap:0.6rem;">
+      <div class="row" style="gap:0.6rem;flex-wrap:wrap;">
         ${preset.editable ? `<button type="button" class="btn sm" id="btn-edit-rules">Edit Rules</button>` : ''}
+        <label class="row" style="font-size:0.8rem;gap:0.35rem;" title="SM-2 review intervals cap at this local date">
+          <span style="color:var(--ink-muted);">Exam Date</span>
+          <input type="date" id="inp-exam-date" class="filter-select" style="width:auto;padding:0.22rem 0.45rem;font-size:0.78rem;" value="${escapeHtml(settings.examDate || '')}" />
+        </label>
         <label class="row" style="font-size:0.8rem;cursor:pointer;gap:0.35rem;">
           <input type="checkbox" id="chk-exclude-ai" ${settings.excludeAiAssisted ? 'checked' : ''} style="accent-color:var(--accent);" />
           <span>Exclude <code>ai_assisted</code></span>
@@ -330,6 +336,12 @@ export async function renderPracticeHub({
       await saveSetting('examTrack', settings.examTrack);
       renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
     });
+  });
+
+  document.getElementById('inp-exam-date')?.addEventListener('change', async (e) => {
+    settings.examDate = e.target.value || null;
+    await saveSetting('examDate', settings.examDate);
+    showToast(settings.examDate ? `SM-2 intervals capped at ${settings.examDate}.` : 'Cleared target exam date cap.');
   });
 
   document.getElementById('chk-exclude-ai')?.addEventListener('change', async (e) => {
@@ -897,6 +909,7 @@ async function startQuizSession(ctx) {
           scoringRule: snapshotScoringRule(preset),
           timeMs: r.timeMs,
           markedForReview: r.markedForReview,
+          examDate: ctx.settings?.examDate || null,
         });
       }
     }
@@ -1040,6 +1053,21 @@ async function startQuizSession(ctx) {
 
           <div class="quiz-prompt">${escapeHtml(q.prompt)}</div>
 
+          ${
+            !isMock && !reveal
+              ? `<div class="row" style="gap:0.4rem;flex-wrap:wrap;margin-bottom:0.75rem;" role="group" aria-label="Confidence before answering">
+                   <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-muted);">Confidence:</span>
+                   ${[
+                     { id: 'guess', label: 'Guess' },
+                     { id: 'normal', label: 'Normal' },
+                     { id: 'fast_sure', label: 'Fast & sure' },
+                   ]
+                     .map((c) => `<button type="button" class="btn sm ${(r.confidence || 'normal') === c.id ? 'primary' : ''}" data-conf="${c.id}">${c.label}</button>`)
+                     .join('')}
+                 </div>`
+              : ''
+          }
+
           <div class="quiz-options">
             ${q.options
               .map((opt, oi) => {
@@ -1073,11 +1101,11 @@ async function startQuizSession(ctx) {
                      <button type="button" class="btn ghost sm" id="btn-q-mnem">${mnem ? 'Edit Mnemonic' : '+ Mnemonic'}</button>
                    </div>
                    <div class="sr-rating-row">
-                     <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-muted);">SM-2 next review:</span>
-                     <button type="button" class="btn sm" data-sr-q="1">Again (1d)</button>
-                     <button type="button" class="btn sm" data-sr-q="3">Hard</button>
-                     <button type="button" class="btn sm" data-sr-q="4">Good</button>
-                     <button type="button" class="btn sm" data-sr-q="5">Easy</button>
+                     <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-muted);">SM-2 confidence:</span>
+                     <button type="button" class="btn sm" data-sr-q="2">Wrong (2)</button>
+                     <button type="button" class="btn sm" data-sr-q="3">Correct guess (3)</button>
+                     <button type="button" class="btn sm" data-sr-q="4">Correct (4)</button>
+                     <button type="button" class="btn sm" data-sr-q="5">Fast &amp; sure (5)</button>
                    </div>
                  </div>`
               : ''
@@ -1136,6 +1164,13 @@ async function startQuizSession(ctx) {
     });
     document.getElementById('q-submit')?.addEventListener('click', finishSession);
 
+    appEl.querySelectorAll('[data-conf]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        r.confidence = btn.dataset.conf;
+        renderCurrent();
+      });
+    });
+
     appEl.querySelectorAll('[data-opt]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         commitQuestionTime();
@@ -1144,6 +1179,7 @@ async function startQuizSession(ctx) {
         if (!isMock) {
           r.submitted = true;
           const { delta } = scoreAnswer(chosen, q.correct_index, preset);
+          const isCorrect = chosen === q.correct_index;
           await recordAttempt({
             question: q,
             selectedIndex: chosen,
@@ -1153,6 +1189,9 @@ async function startQuizSession(ctx) {
             scoringRule: snapshotScoringRule(preset),
             timeMs: r.timeMs,
             markedForReview: r.markedForReview,
+            confidence: r.confidence || 'normal',
+            quality: deriveSm2Quality({ isCorrect, confidence: r.confidence || 'normal' }),
+            examDate: ctx.settings?.examDate || null,
           });
         } else {
           await persistMockSession();
@@ -1164,8 +1203,12 @@ async function startQuizSession(ctx) {
     appEl.querySelectorAll('[data-sr-q]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const quality = Number(btn.dataset.srQ);
-        const saved = await scheduleSrReview(q.id, quality);
-        showToast(`Scheduled in ${saved.interval_days} day(s) (SM-2).`);
+        const saved = await scheduleSrReview(q.id, quality, Date.now(), {
+          answerKeySig: computeAnswerKeySig(q),
+          examDate: ctx.settings?.examDate || null,
+        });
+        const extra = saved.capped_to_exam_date ? ' (capped to exam date)' : saved.key_reset ? ' (reset: key changed)' : '';
+        showToast(`Scheduled in ${saved.interval_days} day(s) (SM-2)${extra}.`);
       });
     });
 

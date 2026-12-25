@@ -80,7 +80,15 @@
           "correct_index": { "type": "integer", "minimum": 0, "maximum": 3 },
           "explanation": { "type": "string", "minLength": 1 },
           "tika_note": { "type": ["string", "null"] },
-          "verification_status": { "type": "string", "enum": ["verified", "draft", "ai_assisted"] }
+          "verification_status": { "type": "string", "enum": ["verified", "draft", "ai_assisted"] },
+          "revision": { "type": "integer", "minimum": 1 },
+          "origin": { "type": "string", "enum": ["human", "ai_assisted"] },
+          "status": { "type": "string", "enum": ["draft", "reviewed", "verified", "disputed", "retired"] },
+          "reviewer": { "type": ["string", "null"] },
+          "reviewed_at": { "type": ["string", "null"] },
+          "source_ref": { "type": ["string", "null"] },
+          "language": { "type": "string", "enum": ["en", "hi"] },
+          "pyq_kind": { "type": ["string", "null"], "enum": ["official", "recalled", null] }
         }
       }
     }

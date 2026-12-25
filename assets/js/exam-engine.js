@@ -117,6 +117,22 @@ export function snapshotScoringRule(preset) {
   };
 }
 
+export function normalizeQuestionGovernance(q) {
+  const legacyStatus = q?.verification_status || 'draft';
+  const origin = q?.origin || (legacyStatus === 'ai_assisted' ? 'ai_assisted' : 'human');
+  const status = q?.status || (legacyStatus === 'ai_assisted' ? 'draft' : legacyStatus);
+  return {
+    revision: Number.isInteger(q?.revision) && q.revision >= 1 ? q.revision : 1,
+    origin,
+    status,
+    reviewer: q?.reviewer ?? null,
+    reviewed_at: q?.reviewed_at ?? null,
+    source_ref: q?.source_ref ?? null,
+    language: q?.language === 'hi' ? 'hi' : 'en',
+    pyq_kind: q?.pyq_kind === 'official' || q?.pyq_kind === 'recalled' ? q.pyq_kind : null,
+  };
+}
+
 export const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**

@@ -734,4 +734,78 @@ test('accessibility: dark ink #1C1917 on #E86A33 meets WCAG AA (>=4.5:1) with no
   }
 });
 
+await testAsync('Q-Bank governance schema validates new fields and stays backward-compatible with legacy records', async () => {
+  const { validateQBankShard } = await import('../scripts/validate-corpus.mjs');
+  const { normalizeQuestionGovernance } = await import('../assets/js/exam-engine.js');
+
+  const errors = [];
+  const seen = new Map();
+  validateQBankShard(
+    {
+      schema_version: '1.0.0',
+      exam: 'aiapget',
+      subject: 'gov-test',
+      title: 'Governance Test',
+      source_note: 'Unit test',
+      verification_status: 'draft',
+      questions: [
+        {
+          id: 'Q.TEST.GOV.1',
+          exam_tracks: ['AIAPGET'],
+          grantha: 'charaka',
+          sthana: 'sutrasthana',
+          adhyaya: 1,
+          subject: 'gov-test',
+          question_type: 'pyq',
+          year: 2023,
+          shloka_refs: [],
+          prompt: 'Valid governed question?',
+          options: ['A', 'B', 'C', 'D'],
+          correct_index: 0,
+          explanation: 'Test explanation',
+          verification_status: 'draft',
+          revision: 2,
+          origin: 'human',
+          status: 'reviewed',
+          reviewer: 'Dr. Test',
+          reviewed_at: '2026-12-25T00:00:00Z',
+          source_ref: 'NSP 1941 p.12',
+          language: 'hi',
+          pyq_kind: 'recalled',
+        },
+        {
+          id: 'Q.TEST.GOV.2',
+          exam_tracks: ['AIAPGET'],
+          grantha: 'charaka',
+          sthana: 'sutrasthana',
+          adhyaya: 1,
+          subject: 'gov-test',
+          question_type: 'direct_ref',
+          shloka_refs: [],
+          prompt: 'Unreviewed verified rejected?',
+          options: ['A', 'B', 'C', 'D'],
+          correct_index: 0,
+          explanation: 'Should reject verified without reviewer/reviewed_at',
+          verification_status: 'verified',
+          status: 'verified',
+          pyq_kind: 'invalid_kind',
+        },
+      ],
+    },
+    'gov-test',
+    errors,
+    seen,
+    new Set(),
+    new Set()
+  );
+  assert.ok(errors.some((e) => e.includes('requires non-empty reviewer and reviewed_at')));
+  assert.ok(errors.some((e) => e.includes('invalid pyq_kind')));
+
+  const normLegacyAi = normalizeQuestionGovernance({ verification_status: 'ai_assisted' });
+  assert.equal(normLegacyAi.origin, 'ai_assisted');
+  assert.equal(normLegacyAi.status, 'draft');
+  assert.equal(normLegacyAi.revision, 1);
+  assert.equal(normLegacyAi.language, 'en');
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

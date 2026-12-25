@@ -272,7 +272,24 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
     'explanation',
     'verification_status',
   ];
-  const allowedQ = new Set([...requiredQ, 'year', 'state_psc_tag', 'tika_note']);
+  const allowedQ = new Set([
+    ...requiredQ,
+    'year',
+    'state_psc_tag',
+    'tika_note',
+    'revision',
+    'origin',
+    'status',
+    'reviewer',
+    'reviewed_at',
+    'source_ref',
+    'language',
+    'pyq_kind',
+  ]);
+  const Q_ORIGIN_ENUM = new Set(['human', 'ai_assisted']);
+  const Q_GOV_STATUS_ENUM = new Set(['draft', 'reviewed', 'verified', 'disputed', 'retired']);
+  const Q_LANG_ENUM = new Set(['en', 'hi']);
+  const Q_PYQ_KIND_ENUM = new Set(['official', 'recalled']);
 
   let verified = 0;
   let draft = 0;
@@ -325,6 +342,35 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
       errors.push(`${qCtx}: tika_note must be string or null`);
     }
 
+    // Governance fields (backward-compatible: optional on legacy v1/v2 shards)
+    if ('revision' in q && (!Number.isInteger(q.revision) || q.revision < 1)) {
+      errors.push(`${qCtx}: revision must be an integer >= 1`);
+    }
+    if ('origin' in q && !Q_ORIGIN_ENUM.has(q.origin)) {
+      errors.push(`${qCtx}: invalid origin "${q.origin}" (expected human | ai_assisted)`);
+    }
+    if ('status' in q && !Q_GOV_STATUS_ENUM.has(q.status)) {
+      errors.push(`${qCtx}: invalid status "${q.status}" (expected draft | reviewed | verified | disputed | retired)`);
+    }
+    if ('reviewer' in q && q.reviewer !== null && !isNonEmptyString(q.reviewer)) {
+      errors.push(`${qCtx}: reviewer must be null or non-empty string`);
+    }
+    if ('reviewed_at' in q && q.reviewed_at !== null && !isNonEmptyString(q.reviewed_at)) {
+      errors.push(`${qCtx}: reviewed_at must be null or non-empty ISO date string`);
+    }
+    if ('source_ref' in q && q.source_ref !== null && !isNonEmptyString(q.source_ref)) {
+      errors.push(`${qCtx}: source_ref must be null or non-empty string`);
+    }
+    if ('language' in q && !Q_LANG_ENUM.has(q.language)) {
+      errors.push(`${qCtx}: invalid language "${q.language}" (expected en | hi)`);
+    }
+    if ('pyq_kind' in q && q.pyq_kind !== null && !Q_PYQ_KIND_ENUM.has(q.pyq_kind)) {
+      errors.push(`${qCtx}: invalid pyq_kind "${q.pyq_kind}" (expected official | recalled | null)`);
+    }
+    if (q.status === 'verified' && (!isNonEmptyString(q.reviewer) || !isNonEmptyString(q.reviewed_at))) {
+      errors.push(`${qCtx}: status "verified" requires non-empty reviewer and reviewed_at`);
+    }
+
     if (!Array.isArray(q.shloka_refs)) {
       errors.push(`${qCtx}: shloka_refs must be an array`);
     } else {
@@ -342,10 +388,14 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
       }
     }
 
+    const effectiveStatus = q.status || (q.verification_status === 'ai_assisted' ? 'draft' : q.verification_status);
+    const effectiveOrigin = q.origin || (q.verification_status === 'ai_assisted' ? 'ai_assisted' : 'human');
+
     if (!Q_VERIFICATION_ENUM.has(q.verification_status)) {
       errors.push(`${qCtx}: invalid verification_status "${q.verification_status}"`);
-    } else if (q.verification_status === 'verified') verified += 1;
-    else if (q.verification_status === 'ai_assisted') aiAssisted += 1;
+    }
+    if (effectiveOrigin === 'ai_assisted') aiAssisted += 1;
+    if (effectiveStatus === 'verified') verified += 1;
     else draft += 1;
   });
 

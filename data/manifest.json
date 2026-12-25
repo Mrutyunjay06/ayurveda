@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T08:49:48.110Z",
+  "generated_at": "2026-12-25T15:31:12.825Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -31,7 +31,7 @@
           "title_sanskrit": "सूत्रस्थानम्",
           "description": "Core principles, philosophy, pharmacology, regimen, and therapeutics.",
           "chapter_count": 30,
-          "available_chapters": 2,
+          "available_chapters": 3,
           "chapters": [
             {
               "adhyaya": 1,
@@ -52,6 +52,16 @@
               "verification_status": "draft",
               "sha256": "6158ac1d9fb016e52810d40d68171a331d36f6963850ea83602aca9f3caadf72",
               "bytes": 3300
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Aragvadhiyadhyaya",
+              "title_sanskrit": "आरग्वधीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-03.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "2d16df98e5b8f261f92bea90230df02ffeadb9f50227216d8e444eabd7443cf4",
+              "bytes": 37165
             }
           ]
         },
@@ -453,10 +463,31 @@
       "status": "active",
       "note": "Active starter corpus (all sample verses remain marked draft pending print verification).",
       "works": [
-        { "id": "charaka", "title_en": "Charaka Samhita", "status": "active", "phase": 1 },
-        { "id": "sushruta", "title_en": "Sushruta Samhita", "status": "active", "phase": 1 },
-        { "id": "ashtanga-hridaya", "title_en": "Ashtanga Hridaya", "status": "active", "phase": 1 },
-        { "id": "ashtanga-sangraha", "title_en": "Ashtanga Sangraha", "status": "optional", "phase": 2, "note": "Optional Phase 2 tab" }
+        {
+          "id": "charaka",
+          "title_en": "Charaka Samhita",
+          "status": "active",
+          "phase": 1
+        },
+        {
+          "id": "sushruta",
+          "title_en": "Sushruta Samhita",
+          "status": "active",
+          "phase": 1
+        },
+        {
+          "id": "ashtanga-hridaya",
+          "title_en": "Ashtanga Hridaya",
+          "status": "active",
+          "phase": 1
+        },
+        {
+          "id": "ashtanga-sangraha",
+          "title_en": "Ashtanga Sangraha",
+          "status": "optional",
+          "phase": 2,
+          "note": "Optional Phase 2 tab"
+        }
       ]
     },
     {
@@ -465,9 +496,24 @@
       "status": "planned",
       "note": "Planned / Not yet bundled (zero verses staged in PWA).",
       "works": [
-        { "id": "madhava-nidana", "title_en": "Madhava Nidana", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "bhavaprakasha", "title_en": "Bhavaprakasha", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "sharangdhara", "title_en": "Sharangdhara Samhita", "status": "planned", "note": "Planned / Not yet bundled" }
+        {
+          "id": "madhava-nidana",
+          "title_en": "Madhava Nidana",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "bhavaprakasha",
+          "title_en": "Bhavaprakasha",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "sharangdhara",
+          "title_en": "Sharangdhara Samhita",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        }
       ]
     },
     {
@@ -476,12 +522,42 @@
       "status": "planned",
       "note": "Planned / Not yet bundled (ingest via staging pipeline once curated).",
       "works": [
-        { "id": "kashyapa", "title_en": "Kashyapa Samhita", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "bhela", "title_en": "Bhela Samhita", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "harita", "title_en": "Harita Samhita", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "yogaratnakara", "title_en": "Yogaratnakara", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "bhaishajya-ratnavali", "title_en": "Bhaishajya Ratnavali", "status": "planned", "note": "Planned / Not yet bundled" },
-        { "id": "nighantus", "title_en": "Nighantus", "status": "planned", "note": "Planned / Not yet bundled" }
+        {
+          "id": "kashyapa",
+          "title_en": "Kashyapa Samhita",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "bhela",
+          "title_en": "Bhela Samhita",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "harita",
+          "title_en": "Harita Samhita",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "yogaratnakara",
+          "title_en": "Yogaratnakara",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "bhaishajya-ratnavali",
+          "title_en": "Bhaishajya Ratnavali",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        },
+        {
+          "id": "nighantus",
+          "title_en": "Nighantus",
+          "status": "planned",
+          "note": "Planned / Not yet bundled"
+        }
       ]
     }
   ]

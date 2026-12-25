@@ -707,4 +707,31 @@ await testAsync('SW uses strict own-cache allowlist, ?sha= versioned URLs, and s
   assert.deepEqual(deleted, ['ayurveda_study_db']);
 });
 
+test('accessibility: dark ink #1C1917 on #E86A33 meets WCAG AA (>=4.5:1) with no white-on-accent rules', () => {
+  const relLum = (hex) => {
+    const n = parseInt(hex.slice(1), 16);
+    const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  };
+  const ratio = (a, b) => {
+    const la = relLum(a);
+    const lb = relLum(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  };
+  assert.ok(ratio('#1C1917', '#E86A33') >= 4.5, 'Dark ink on #E86A33 must pass AA');
+  assert.ok(ratio('#B84718', '#FAF8F5') >= 4.5, 'Light --accent-text on #FAF8F5 must pass AA');
+  assert.ok(ratio('#E86A33', '#121212') >= 4.5, 'Dark --accent-text on #121212 must pass AA');
+
+  for (const rel of ['assets/css/app.css', 'assets/css/practice.css', 'assets/css/reading.css', 'offline.html']) {
+    const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const blocks = [...src.matchAll(/\{[^}]*background:\s*var\(--accent\)[^}]*\}/g)].map((m) => m[0]);
+    for (const block of blocks) {
+      assert.equal(/color:\s*#fff/i.test(block), false, `Found white text on --accent in ${rel}: ${block}`);
+    }
+  }
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

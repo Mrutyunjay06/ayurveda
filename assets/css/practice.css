@@ -185,7 +185,7 @@
 .quiz-option.selected .opt-key {
   border-color: var(--accent);
   background: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-ink);
 }
 
 .quiz-option.correct .opt-key {
@@ -272,7 +272,7 @@
 
 .palette-btn.answered.marked {
   background: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-ink);
   border-color: var(--accent);
 }
 

@@ -271,7 +271,7 @@ a {
 .pill-tab.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-ink);
 }
 
 .pill-tab .phase-tag {
@@ -286,8 +286,8 @@ a {
 }
 
 .pill-tab.active .phase-tag {
-  background: rgba(255, 255, 255, 0.22);
-  color: #FFFFFF;
+  background: rgba(28, 25, 23, 0.14);
+  color: var(--accent-ink);
 }
 
 /* ---- Grantha Summary Card ---- */
@@ -493,7 +493,7 @@ a {
 .btn.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-ink);
 }
 
 .btn.primary:hover {

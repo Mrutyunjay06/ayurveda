@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T16:38:17.721Z",
+  "generated_at": "2026-12-25T16:47:31.874Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -527,8 +527,89 @@
           "title_sanskrit": "शारीरस्थानम्",
           "description": "Philosophy of the person, embryology, anatomy, and obstetrics.",
           "chapter_count": 8,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 8,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Katidhapurushiyashariradhyaya",
+              "title_sanskrit": "कतिधापुरुषीयशारीरः अध्यायः",
+              "path": "samhita/charaka/sharirasthana/chapter-01.json",
+              "verse_count": 156,
+              "verification_status": "draft",
+              "sha256": "5f14a2a38f281c2319cb0badef901daabd78b67a2c7a086101e8475aac3cb86c",
+              "bytes": 176416
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Atulyagotriyashariradhyaya",
+              "title_sanskrit": "अतुल्यगोत्रीयशारीरः अध्यायः",
+              "path": "samhita/charaka/sharirasthana/chapter-02.json",
+              "verse_count": 48,
+              "verification_status": "draft",
+              "sha256": "07f612a93ebcb4f37f31616214bf974e29f6921f382ee1502cc2a66e14a51549",
+              "bytes": 66100
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Khuddikagarbhavakrantishariradhyaya",
+              "title_sanskrit": "खुड्डीकागर्भावक्रान्तिशारीरः अध्यायः",
+              "path": "samhita/charaka/sharirasthana/chapter-03.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "df66d082295bec46bf6611c73b70bc539acce548c251ce978b600faf56297152",
+              "bytes": 85164
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Mahatigarbhavakrantishariradhyaya",
+              "title_sanskrit": "महतीगर्भावक्रान्तिशारीरः अध्यायः",
+              "path": "samhita/charaka/sharirasthana/chapter-04.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "ffb10740a94de619e0b06b4480b03eb9c76b982af660cf930163b7115fbc6b4b",
+              "bytes": 101278
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Purushavichayashariradhyaya",
+              "title_sanskrit": "पुरुषविचयशारीरः अध्यायः",
+              "path": "samhita/charaka/sharirasthana/chapter-05.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "2c54f1f791a4737f4ace6c7c906e419b94fda8d67c9a6776ca18796a03ecbf43",
+              "bytes": 60193
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Shariravichayashariradhyaya",
+              "title_sanskrit": "शरीरविचयशारीरः अध्यायः",
+              "path": "samhita/charaka/sharirasthana/chapter-06.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "3d315baea291e9d0078bc0d24f891512d93403f7456fd943f30835cc328651a5",
+              "bytes": 80157
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Sharirasankhyashariradhyaya",
+              "title_sanskrit": "शरीरसंख्याशारीरः अध्यायः",
+              "path": "samhita/charaka/sharirasthana/chapter-07.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "d577651e639a9f00c73ef93d20eb329a3563c2aafbc0c3fe21f5408af8fbb85a",
+              "bytes": 46507
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Jatisutriyashariradhyaya",
+              "title_sanskrit": "जातिसूत्रीयशारीरः अध्यायः",
+              "path": "samhita/charaka/sharirasthana/chapter-08.json",
+              "verse_count": 69,
+              "verification_status": "draft",
+              "sha256": "1e22d8eee7014fe0273cb507a81156f011a7a408cfe657ed1533b49eada2ddaf",
+              "bytes": 240090
+            }
+          ]
         },
         {
           "id": "indriyasthana",

@@ -7,7 +7,7 @@
   "adhyaya": 23,
   "title_en": "Santarpaniyadhyaya",
   "title_sanskrit": "संतर्पणीयः अध्यायः",
-  "summary_note": "Diseases of over-nourishment (santarpana) and under-nourishment (apatarpana) in the Yojana tetrad: how santarpana arises from unctuous, sweet, heavy and slimy food, new grains and wines, meats, dairy and flour preparations with inactivity and day sleep; the resulting disorders (prameha, pidaka, kotha, kandu, pandu, jvara, kushtha, mutrakrichra, sthaulya etc.); their apatarpana treatment — ullekhana, vireka, raktamokshana, vyayama, upavasa, dhuma, svedana, triphala-aragvadha and other decoctions, udvartana, compound powders and mantha preparations, and regimen; then apatarpana-born disorders (kshaya of deha-agni-bala-varna-ojas-shukra-mamsa, jvara, kasa, shula, unmada, vata disorders) and their santarpana management, gradual repletion of the chronically emaciated, and specific tarpana mantha recipes for fever, cough, emaciation, dysuria, thirst and urdhvavata. Complete verse set 1-40 as draft pending print verification; no translation included.",
+  "summary_note": "Diseases of over-nourishment (santarpana) and under-nourishment (apatarpana) in the Yojana tetrad: how santarpana arises from unctuous, sweet, heavy and slimy food, new grains and wines, meats, dairy and flour preparations with inactivity and day sleep; the resulting disorders (prameha, pidaka, kotha, kandu, pandu, jvara, kushtha, mutrakrichra, sthaulya etc.); their apatarpana treatment — ullekhana, vireka, raktamokshana, vyayama, upavasa, dhuma, svedana, triphala-aragvadha and other decoctions, udvartana, compound powders and mantha preparations, and regimen; then apatarpana-born disorders (kshaya of deha-agni-bala-varna-ojas-shukra-mamsa, jvara, kasa, shula, unmada, vata disorders) and their santarpana management, gradual repletion of the chronically emaciated, and specific tarpana mantha recipes for fever, cough, emaciation, dysuria, thirst and urdhvavata. Complete verse set 1-40 as draft pending print verification; English draft translation with sandhi-vigraha word-by-word added (T11, draft-flagged).",
   "source_edition": "caraka.net, Sutra Sthana Ch. 23 (https://www.caraka.net/ch/1/23, API https://www.caraka.net/api/v1/chapter/1/23) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; Charaka Samhita Online Santarpaniya page retrieved live 2026-12-25 (https://www.carakasamhitaonline.com/index.php?title=Santarpaniya_Adhyaya), used as mula cross-check; verse count 40 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/sutrasthana/23/; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, so re-verify against NSP 1941/SARIT (CC BY-SA 3.0) and CSO terms before verified status or public release, as in earlier chapters.",
   "verification_status": "draft",
   "total_expected_verses": 40,
@@ -29,7 +29,43 @@
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "CSO title reading 'santarpaniya' (सन्तर्पणीय) vs caraka.net 'saṃtarpaṇīya' (संतर्पणीय); caraka.net retained."
+      "notes": "CSO title reading 'santarpaniya' (सन्तर्पणीय) vs caraka.net 'saṃtarpaṇīya' (संतर्पणीय); caraka.net retained.",
+      "translations": {
+        "en": {
+          "text": "Now, therefore, we shall explain the chapter on santarpaṇīya [that which pertains to over-nourishment].",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "now",
+              "term": "atha"
+            },
+            {
+              "gloss": "therefore, from here",
+              "term": "ataḥ"
+            },
+            {
+              "gloss": "over-nourishment, satiating nourishment",
+              "term": "santarpaṇa"
+            },
+            {
+              "gloss": "pertaining to santarpaṇa",
+              "term": "santarpaṇīya"
+            },
+            {
+              "gloss": "chapter (accusative)",
+              "term": "adhyāyam"
+            },
+            {
+              "gloss": "we shall explain",
+              "term": "vyākhyāsyāmaḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.2",
@@ -45,7 +81,43 @@
         "इति ह स्माह भगवानात्रेयः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "Thus indeed spoke the revered Ātreya.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "thus",
+              "term": "iti"
+            },
+            {
+              "gloss": "indeed (emphatic particle)",
+              "term": "ha"
+            },
+            {
+              "gloss": "particle giving past sense to the verb",
+              "term": "sma"
+            },
+            {
+              "gloss": "spoke, said",
+              "term": "āha"
+            },
+            {
+              "gloss": "the revered one",
+              "term": "bhagavān"
+            },
+            {
+              "gloss": "Ātreya",
+              "term": "ātreyaḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.3",
@@ -62,7 +134,59 @@
         "नवान्नैर्नवमद्यैश्च मांसैश्चानूपवारिजैः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "One who over-nourishes himself with unctuous, sweet, heavy and slimy [foods], with new grains and new wines, and with meats of marshy-land and aquatic [animals] —",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "over-nourishes, satiates",
+              "term": "santarpayati"
+            },
+            {
+              "gloss": "who",
+              "term": "yaḥ"
+            },
+            {
+              "gloss": "with unctuous [things]",
+              "term": "snigdhaiḥ"
+            },
+            {
+              "gloss": "with sweet [things]",
+              "term": "madhuraiḥ"
+            },
+            {
+              "gloss": "with heavy and slimy [things]",
+              "term": "guru-picchilaiḥ"
+            },
+            {
+              "gloss": "with new grains/foods",
+              "term": "nava-annaiḥ"
+            },
+            {
+              "gloss": "with new wines",
+              "term": "nava-madyaiḥ"
+            },
+            {
+              "gloss": "and",
+              "term": "ca"
+            },
+            {
+              "gloss": "with meats",
+              "term": "māṃsaiḥ"
+            },
+            {
+              "gloss": "of marshy-land and aquatic [animals]",
+              "term": "ānūpa-vārijaiḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.4",
@@ -79,7 +203,55 @@
         "चेष्टाद्वेषी दिवास्वप्नशय्यासनसुखे रतः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "with cow-products, with foods made with guḍa and with flour preparations, in excessive measure, hating exertion and devoted to the comfort of day-sleep, bed and seat —",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "with cow-products (milk and the like)",
+              "term": "go-rasaiḥ"
+            },
+            {
+              "gloss": "with preparations made with guḍa (jaggery)",
+              "term": "gauḍikaiḥ"
+            },
+            {
+              "gloss": "with foods",
+              "term": "annaiḥ"
+            },
+            {
+              "gloss": "with flour preparations",
+              "term": "paiṣṭikaiḥ"
+            },
+            {
+              "gloss": "in excessive measure",
+              "term": "ati-mātraśaḥ"
+            },
+            {
+              "gloss": "hating exertion/activity",
+              "term": "ceṣṭā-dveṣī"
+            },
+            {
+              "gloss": "day-sleep",
+              "term": "divā-svapna"
+            },
+            {
+              "gloss": "in the comfort of bed and seat",
+              "term": "śayyā-āsana-sukhe"
+            },
+            {
+              "gloss": "devoted, delighting",
+              "term": "rataḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.5",
@@ -96,7 +268,59 @@
         "प्रमेहपिडकाकोठकण्डूपाण्ड्वामयज्वराः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "for him diseases born of santarpaṇa as their cause arise: prameha, piḍakā, koṭha, kaṇḍū, pāṇḍvāmaya and jvara —",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "diseases",
+              "term": "rogāḥ"
+            },
+            {
+              "gloss": "for him, of him",
+              "term": "tasya"
+            },
+            {
+              "gloss": "arise",
+              "term": "upajāyante"
+            },
+            {
+              "gloss": "born with santarpaṇa as cause",
+              "term": "santarpaṇa-nimitta-jāḥ"
+            },
+            {
+              "gloss": "prameha (urinary disorder)",
+              "term": "prameha"
+            },
+            {
+              "gloss": "piḍakā (boil/eruption)",
+              "term": "piḍakā"
+            },
+            {
+              "gloss": "koṭha (raised skin eruption)",
+              "term": "koṭha"
+            },
+            {
+              "gloss": "kaṇḍū (itching)",
+              "term": "kaṇḍū"
+            },
+            {
+              "gloss": "pāṇḍvāmaya (pallor disorder)",
+              "term": "pāṇḍvāmaya"
+            },
+            {
+              "gloss": "jvara (fever)",
+              "term": "jvarāḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.6",
@@ -113,7 +337,59 @@
         "तन्द्रा क्लैब्यमतिस्थौल्यमालस्यं गुरुगात्रता ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "kuṣṭha, disorders of āma, mūtrakṛcchra, arocaka, tandrā, klaibya, excessive sthaulya, ālasya and heaviness of the body —",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "kuṣṭha (skin disorders)",
+              "term": "kuṣṭhāni"
+            },
+            {
+              "gloss": "disorders/vitiations of āma",
+              "term": "āma-pradoṣāḥ"
+            },
+            {
+              "gloss": "and",
+              "term": "ca"
+            },
+            {
+              "gloss": "mūtrakṛcchra (difficult urination)",
+              "term": "mūtrakṛcchram"
+            },
+            {
+              "gloss": "arocaka (loss of relish for food)",
+              "term": "arocakaḥ"
+            },
+            {
+              "gloss": "tandrā (drowsiness)",
+              "term": "tandrā"
+            },
+            {
+              "gloss": "klaibya (impotence)",
+              "term": "klaibyam"
+            },
+            {
+              "gloss": "excessive sthaulya (corpulence)",
+              "term": "ati-sthaulyam"
+            },
+            {
+              "gloss": "ālasya (lassitude)",
+              "term": "ālasyam"
+            },
+            {
+              "gloss": "heaviness of the body",
+              "term": "guru-gātratā"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.7",
@@ -130,7 +406,59 @@
         "शोफाश्चैवंविधाश्चान्ये शीघ्रमप्रतिकुर्वतः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "coating of the channels of the senses, confusion of buddhi, pramīlaka, śopha, and other [diseases] of this kind, in one who does not promptly counteract [them].",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "of the channels of the senses",
+              "term": "indriya-srotasām"
+            },
+            {
+              "gloss": "coating, smearing",
+              "term": "lepaḥ"
+            },
+            {
+              "gloss": "of buddhi (intellect)",
+              "term": "buddheḥ"
+            },
+            {
+              "gloss": "confusion, delusion",
+              "term": "mohaḥ"
+            },
+            {
+              "gloss": "pramīlaka (drowsy closing of the eyes)",
+              "term": "pramīlakaḥ"
+            },
+            {
+              "gloss": "śopha (swellings)",
+              "term": "śophāḥ"
+            },
+            {
+              "gloss": "of this kind",
+              "term": "evaṃ-vidhāḥ"
+            },
+            {
+              "gloss": "other [diseases]",
+              "term": "anye"
+            },
+            {
+              "gloss": "promptly",
+              "term": "śīghram"
+            },
+            {
+              "gloss": "of one who does not counteract",
+              "term": "apratikurvataḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.8",
@@ -147,7 +475,55 @@
         "व्यायामश्चोपवासश्च धूमाश्च स्वेदनानि च ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "There, ullekhana is commended, vireka, raktamokṣaṇa, vyāyāma, upavāsa, dhūma and svedana.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "commended, prescribed",
+              "term": "śastam"
+            },
+            {
+              "gloss": "ullekhana (bringing up/evacuation upward)",
+              "term": "ullekhanaṃ"
+            },
+            {
+              "gloss": "there, in that condition",
+              "term": "tatra"
+            },
+            {
+              "gloss": "vireka (purgation)",
+              "term": "virekaḥ"
+            },
+            {
+              "gloss": "raktamokṣaṇa (letting of blood)",
+              "term": "rakta-mokṣaṇam"
+            },
+            {
+              "gloss": "vyāyāma (exercise)",
+              "term": "vyāyāmaḥ"
+            },
+            {
+              "gloss": "upavāsa (fasting)",
+              "term": "upavāsaḥ"
+            },
+            {
+              "gloss": "dhūma (medicated smoke)",
+              "term": "dhūmāḥ"
+            },
+            {
+              "gloss": "svedana (sudation procedures)",
+              "term": "svedanāni"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.9",
@@ -164,7 +540,51 @@
         "चूर्णप्रदेहा ये चोक्ताः कण्डूकोठविनाशनाः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "the eating of abhayā with honey, mostly the use of dry food, and the powder-pastes that are stated to destroy kaṇḍū and koṭha.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "with honey",
+              "term": "sa-kṣaudraḥ"
+            },
+            {
+              "gloss": "eating of abhayā",
+              "term": "abhayā-prāśaḥ"
+            },
+            {
+              "gloss": "mostly, generally",
+              "term": "prāyaḥ"
+            },
+            {
+              "gloss": "use of dry food",
+              "term": "rūkṣa-anna-sevanam"
+            },
+            {
+              "gloss": "powder-pastes",
+              "term": "cūrṇa-pradehāḥ"
+            },
+            {
+              "gloss": "which",
+              "term": "ye"
+            },
+            {
+              "gloss": "are stated",
+              "term": "uktāḥ"
+            },
+            {
+              "gloss": "destroying kaṇḍū and koṭha",
+              "term": "kaṇḍū-koṭha-vināśanāḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.10",
@@ -181,7 +601,63 @@
         "मुस्तं समदनं निम्बं जलेनोत्क्वथितं पिबेत् ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "One should drink triphalā, āragvadha, pāṭhā, saptaparṇa together with vatsaka, musta together with madana, and nimba, boiled in water.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "triphalā",
+              "term": "triphalā"
+            },
+            {
+              "gloss": "āragvadha",
+              "term": "āragvadham"
+            },
+            {
+              "gloss": "pāṭhā",
+              "term": "pāṭhām"
+            },
+            {
+              "gloss": "saptaparṇa",
+              "term": "saptaparṇam"
+            },
+            {
+              "gloss": "together with vatsaka",
+              "term": "sa-vatsakam"
+            },
+            {
+              "gloss": "musta",
+              "term": "mustam"
+            },
+            {
+              "gloss": "together with madana",
+              "term": "sa-madanam"
+            },
+            {
+              "gloss": "nimba",
+              "term": "nimbam"
+            },
+            {
+              "gloss": "in/with water",
+              "term": "jalena"
+            },
+            {
+              "gloss": "boiled up",
+              "term": "utkvathitam"
+            },
+            {
+              "gloss": "one should drink",
+              "term": "pibet"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.11",
@@ -198,7 +674,51 @@
         "मात्राकालप्रयुक्तेन संतर्पणसमुत्थिताः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "By that, used according to measure and time, prameha and the rest arising from santarpaṇa certainly go to destruction for one who practises [it] regularly.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "by that [decoction]",
+              "term": "tena"
+            },
+            {
+              "gloss": "prameha and the rest",
+              "term": "meha-ādayaḥ"
+            },
+            {
+              "gloss": "go",
+              "term": "yānti"
+            },
+            {
+              "gloss": "to destruction",
+              "term": "nāśam"
+            },
+            {
+              "gloss": "for one practising regularly",
+              "term": "abhyasyataḥ"
+            },
+            {
+              "gloss": "certainly",
+              "term": "dhruvam"
+            },
+            {
+              "gloss": "used according to measure and time",
+              "term": "mātrā-kāla-prayuktena"
+            },
+            {
+              "gloss": "arisen from santarpaṇa",
+              "term": "santarpaṇa-samutthitāḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.12",
@@ -215,7 +735,67 @@
         "श्वदंष्ट्रा खदिरो निम्बो हरिद्रे त्वक्च वत्सकात् ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "Musta, āragvadha, pāṭhā, triphalā, devadāru, śvadamṣṭrā, khadira, nimba, the two haridrā, and bark from vatsaka —",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "musta",
+              "term": "mustam"
+            },
+            {
+              "gloss": "āragvadha",
+              "term": "āragvadhaḥ"
+            },
+            {
+              "gloss": "pāṭhā",
+              "term": "pāṭhā"
+            },
+            {
+              "gloss": "triphalā",
+              "term": "triphalā"
+            },
+            {
+              "gloss": "devadāru",
+              "term": "devadāru"
+            },
+            {
+              "gloss": "and",
+              "term": "ca"
+            },
+            {
+              "gloss": "śvadamṣṭrā",
+              "term": "śvadamṣṭrā"
+            },
+            {
+              "gloss": "khadira",
+              "term": "khadiraḥ"
+            },
+            {
+              "gloss": "nimba",
+              "term": "nimbaḥ"
+            },
+            {
+              "gloss": "the two haridrā (dual)",
+              "term": "haridre"
+            },
+            {
+              "gloss": "bark",
+              "term": "tvak"
+            },
+            {
+              "gloss": "from vatsaka",
+              "term": "vatsakāt"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.13",
@@ -232,7 +812,55 @@
         "संतर्पणकृतैः सर्वैर्व्याधिभिः संप्रमुच्यते ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "a man drinking the rasa of these morning after morning, according to doṣa, is freed from all diseases made by santarpaṇa.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "rasa (liquid extract/decoction)",
+              "term": "rasam"
+            },
+            {
+              "gloss": "of these",
+              "term": "eṣām"
+            },
+            {
+              "gloss": "according to doṣa",
+              "term": "yathā-doṣam"
+            },
+            {
+              "gloss": "morning after morning",
+              "term": "prātaḥ prātaḥ"
+            },
+            {
+              "gloss": "drinking",
+              "term": "piban"
+            },
+            {
+              "gloss": "a man",
+              "term": "naraḥ"
+            },
+            {
+              "gloss": "made by santarpaṇa",
+              "term": "santarpaṇa-kṛtaiḥ"
+            },
+            {
+              "gloss": "from all diseases",
+              "term": "sarvaiḥ vyādhibhiḥ"
+            },
+            {
+              "gloss": "is freed",
+              "term": "saṃpramucyate"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.14",
@@ -249,7 +877,59 @@
         "त्वग्दोषाः प्रशमं यान्ति तथा स्नेहोपसंहितैः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "And by these same [drugs] used in applications of udvartana, udgharṣa and snāna, skin-disorders go to pacification, and likewise when combined with sneha.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "by these [drugs]",
+              "term": "ebhiḥ"
+            },
+            {
+              "gloss": "and",
+              "term": "ca"
+            },
+            {
+              "gloss": "udvartana (rubbing with powder/paste)",
+              "term": "udvartana"
+            },
+            {
+              "gloss": "udgharṣa (friction, rubbing)",
+              "term": "udgharṣa"
+            },
+            {
+              "gloss": "snāna (bathing)",
+              "term": "snāna"
+            },
+            {
+              "gloss": "used in applications of [these]",
+              "term": "yoga-upayojitaiḥ"
+            },
+            {
+              "gloss": "skin-disorders",
+              "term": "tvag-doṣāḥ"
+            },
+            {
+              "gloss": "go to pacification",
+              "term": "praśamam yānti"
+            },
+            {
+              "gloss": "likewise",
+              "term": "tathā"
+            },
+            {
+              "gloss": "combined with sneha (unctuous substance)",
+              "term": "sneha-upasaṃhitaiḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.15",
@@ -266,7 +946,63 @@
         "वृषकैले श्वदंष्ट्रा च खराह्वा चाश्मभेदकः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "Kuṣṭha, gomedaka, hiṅgu, krauñcāsthi, tryūṣaṇa, vacā, vṛṣaka and elā, śvadamṣṭrā, kharāhvā and aśmabhedaka —",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "kuṣṭha (the drug)",
+              "term": "kuṣṭham"
+            },
+            {
+              "gloss": "gomedaka",
+              "term": "gomedakaḥ"
+            },
+            {
+              "gloss": "hiṅgu",
+              "term": "hiṅgu"
+            },
+            {
+              "gloss": "krauñcāsthi (bone of krauñca)",
+              "term": "krauñcāsthi"
+            },
+            {
+              "gloss": "tryūṣaṇa",
+              "term": "tryūṣaṇam"
+            },
+            {
+              "gloss": "vacā",
+              "term": "vacā"
+            },
+            {
+              "gloss": "vṛṣaka",
+              "term": "vṛṣaka"
+            },
+            {
+              "gloss": "elā",
+              "term": "elā"
+            },
+            {
+              "gloss": "śvadamṣṭrā",
+              "term": "śvadamṣṭrā"
+            },
+            {
+              "gloss": "kharāhvā",
+              "term": "kharāhvā"
+            },
+            {
+              "gloss": "aśmabhedaka",
+              "term": "aśmabhedakaḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.16",
@@ -283,7 +1019,59 @@
         "मूत्रकृच्छ्रं प्रमेहं च पीतमेतद्व्यपोहति ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "this, drunk with takra, with dadhi-maṇḍa, or with the sour rasa of badara, removes mūtrakṛcchra and prameha.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "with takra (buttermilk)",
+              "term": "takreṇa"
+            },
+            {
+              "gloss": "with dadhi-maṇḍa (supernatant of curd)",
+              "term": "dadhi-maṇḍena"
+            },
+            {
+              "gloss": "with the sour rasa (juice) of badara",
+              "term": "badara-amla-rasena"
+            },
+            {
+              "gloss": "or",
+              "term": "vā"
+            },
+            {
+              "gloss": "mūtrakṛcchra",
+              "term": "mūtrakṛcchram"
+            },
+            {
+              "gloss": "prameha",
+              "term": "prameham"
+            },
+            {
+              "gloss": "and",
+              "term": "ca"
+            },
+            {
+              "gloss": "drunk",
+              "term": "pītam"
+            },
+            {
+              "gloss": "this [preparation]",
+              "term": "etat"
+            },
+            {
+              "gloss": "removes, dispels",
+              "term": "vyapohati"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.17",
@@ -300,7 +1088,55 @@
         "अरिष्टानां प्रयोगैश्च यान्ति मेहादयः शमम् ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "And by applications of takra and abhayā, and likewise of triphalā, and by applications of ariṣṭa, prameha and the rest go to pacification.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "by applications of takra and abhayā",
+              "term": "takra-abhayā-prayogaiḥ"
+            },
+            {
+              "gloss": "and",
+              "term": "ca"
+            },
+            {
+              "gloss": "of triphalā",
+              "term": "triphalāyāḥ"
+            },
+            {
+              "gloss": "and likewise",
+              "term": "tathā eva"
+            },
+            {
+              "gloss": "of ariṣṭa preparations",
+              "term": "ariṣṭānām"
+            },
+            {
+              "gloss": "by applications",
+              "term": "prayogaiḥ"
+            },
+            {
+              "gloss": "go",
+              "term": "yānti"
+            },
+            {
+              "gloss": "prameha and the rest",
+              "term": "meha-ādayaḥ"
+            },
+            {
+              "gloss": "to pacification",
+              "term": "śamam"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.18",
@@ -317,7 +1153,59 @@
         "मन्थोअयं सक्तवस्तैलं हितो लोहोदकाप्लुतः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "Tryūṣaṇa, triphalā, honey, krimighna, ajamodaka — this mantha, [with] saktu and taila, is beneficial, flooded with loha-udaka.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "tryūṣaṇa",
+              "term": "tryūṣaṇam"
+            },
+            {
+              "gloss": "triphalā",
+              "term": "triphalā"
+            },
+            {
+              "gloss": "honey",
+              "term": "kṣaudram"
+            },
+            {
+              "gloss": "krimighna",
+              "term": "krimighnam"
+            },
+            {
+              "gloss": "ajamodaka",
+              "term": "ajamodakaḥ"
+            },
+            {
+              "gloss": "this mantha (churned drink)",
+              "term": "manthaḥ ayam"
+            },
+            {
+              "gloss": "saktu (roasted-grain flour)",
+              "term": "saktavaḥ"
+            },
+            {
+              "gloss": "taila (oil)",
+              "term": "tailam"
+            },
+            {
+              "gloss": "beneficial",
+              "term": "hitaḥ"
+            },
+            {
+              "gloss": "flooded/immersed with loha-udaka (iron-water)",
+              "term": "loha-udaka-āplutaḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.19",
@@ -334,7 +1222,59 @@
         "बृहत्यौ द्वे हरिद्रे द्वे पाठामतिविषां स्थिराम् ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "Vyoṣa, viḍaṅga, śigru, triphalā, kaṭurohiṇī, the two bṛhatī, the two haridrā, pāṭhā, ativiṣā, sthirā —",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "vyoṣa",
+              "term": "vyoṣam"
+            },
+            {
+              "gloss": "viḍaṅga",
+              "term": "viḍaṅgam"
+            },
+            {
+              "gloss": "śigru (plural)",
+              "term": "śigrūṇi"
+            },
+            {
+              "gloss": "triphalā",
+              "term": "triphalām"
+            },
+            {
+              "gloss": "kaṭurohiṇī",
+              "term": "kaṭurohiṇīm"
+            },
+            {
+              "gloss": "the two bṛhatī",
+              "term": "bṛhatyau dve"
+            },
+            {
+              "gloss": "the two haridrā",
+              "term": "haridre dve"
+            },
+            {
+              "gloss": "pāṭhā",
+              "term": "pāṭhām"
+            },
+            {
+              "gloss": "ativiṣā",
+              "term": "ativiṣām"
+            },
+            {
+              "gloss": "sthirā",
+              "term": "sthirām"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.20",
@@ -351,7 +1291,63 @@
         "सौवर्चलमजाजीं च हपुषां चेति चूर्णयेत् ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "hiṅgu, roots of kebuka, yavānī, dhānya, citraka, sauvarcala, ajājī and hapuṣā — these one should powder.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "hiṅgu",
+              "term": "hiṅgu"
+            },
+            {
+              "gloss": "roots of kebuka",
+              "term": "kebuka-mūlāni"
+            },
+            {
+              "gloss": "yavānī",
+              "term": "yavānī"
+            },
+            {
+              "gloss": "dhānya",
+              "term": "dhānya"
+            },
+            {
+              "gloss": "citraka (plural)",
+              "term": "citrakān"
+            },
+            {
+              "gloss": "sauvarcala",
+              "term": "sauvarcalam"
+            },
+            {
+              "gloss": "ajājī",
+              "term": "ajājīm"
+            },
+            {
+              "gloss": "hapuṣā",
+              "term": "hapuṣām"
+            },
+            {
+              "gloss": "and",
+              "term": "ca"
+            },
+            {
+              "gloss": "these [listed]",
+              "term": "iti"
+            },
+            {
+              "gloss": "one should powder",
+              "term": "cūrṇayet"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.21",
@@ -368,7 +1364,67 @@
         "सक्तूनां षोडशगुणो भागः संतर्पणं पिबेत् ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "The parts of the powder, taila, ghṛta and honey should be equal in measure; the part of saktu sixteenfold. One should drink [this] santarpaṇa.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "powder",
+              "term": "cūrṇa"
+            },
+            {
+              "gloss": "taila (oil)",
+              "term": "taila"
+            },
+            {
+              "gloss": "ghṛta",
+              "term": "ghṛta"
+            },
+            {
+              "gloss": "honey",
+              "term": "kṣaudra"
+            },
+            {
+              "gloss": "parts",
+              "term": "bhāgāḥ"
+            },
+            {
+              "gloss": "should be",
+              "term": "syuḥ"
+            },
+            {
+              "gloss": "in measure",
+              "term": "mānataḥ"
+            },
+            {
+              "gloss": "equal",
+              "term": "samāḥ"
+            },
+            {
+              "gloss": "of saktu",
+              "term": "saktūnām"
+            },
+            {
+              "gloss": "a sixteenfold part",
+              "term": "ṣoḍaśa-guṇaḥ bhāgaḥ"
+            },
+            {
+              "gloss": "[this] santarpaṇa (preparation)",
+              "term": "santarpaṇam"
+            },
+            {
+              "gloss": "one should drink",
+              "term": "pibet"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.22",
@@ -385,7 +1441,59 @@
         "प्रमेहा मूढवाताश्च कुष्ठान्यर्शांसि कामलाः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "By the use of this, diseases arisen from santarpaṇa subside: prameha, mūḍhavāta, kuṣṭha, arśas, kāmalā —",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "by the use of this",
+              "term": "prayogāt asya"
+            },
+            {
+              "gloss": "subside",
+              "term": "śāmyanti"
+            },
+            {
+              "gloss": "diseases",
+              "term": "rogāḥ"
+            },
+            {
+              "gloss": "arisen from santarpaṇa",
+              "term": "santarpaṇa-utthitāḥ"
+            },
+            {
+              "gloss": "prameha",
+              "term": "pramehāḥ"
+            },
+            {
+              "gloss": "mūḍhavāta (obstructed vāta)",
+              "term": "mūḍha-vātāḥ"
+            },
+            {
+              "gloss": "and",
+              "term": "ca"
+            },
+            {
+              "gloss": "kuṣṭha",
+              "term": "kuṣṭhāni"
+            },
+            {
+              "gloss": "arśas (piles)",
+              "term": "arśāṃsi"
+            },
+            {
+              "gloss": "kāmalā",
+              "term": "kāmalāḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.23",
@@ -402,7 +1510,59 @@
         "हृद्रोगो राजयक्ष्मा च कासः श्वासो गलग्रहः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "plīhā, pāṇḍvāmaya, śopha, mūtrakṛcchra, arocaka, hṛdroga, rājayakṣmā, kāsa, śvāsa, galagraha —",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "plīhā (spleen disorder)",
+              "term": "plīhā"
+            },
+            {
+              "gloss": "pāṇḍvāmaya",
+              "term": "pāṇḍvāmayaḥ"
+            },
+            {
+              "gloss": "śopha",
+              "term": "śophaḥ"
+            },
+            {
+              "gloss": "mūtrakṛcchra",
+              "term": "mūtrakṛcchram"
+            },
+            {
+              "gloss": "arocaka",
+              "term": "arocakaḥ"
+            },
+            {
+              "gloss": "hṛdroga (heart disorder)",
+              "term": "hṛd-rogaḥ"
+            },
+            {
+              "gloss": "rājayakṣmā",
+              "term": "rājayakṣmā"
+            },
+            {
+              "gloss": "kāsa (cough)",
+              "term": "kāsaḥ"
+            },
+            {
+              "gloss": "śvāsa (breathlessness)",
+              "term": "śvāsaḥ"
+            },
+            {
+              "gloss": "galagraha (seizure/obstruction of the throat)",
+              "term": "gala-grahaḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.24",
@@ -419,7 +1579,63 @@
         "नराणां दीप्यते चाग्निः स्मृतिर्बुद्धिश्च वर्धते ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "krimi, grahaṇī-disorders, śvaitya and excessive sthaulya; and men's agni is kindled, and smṛti and buddhi increase.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "krimi (worms)",
+              "term": "krimayaḥ"
+            },
+            {
+              "gloss": "grahaṇī-disorders",
+              "term": "grahaṇī-doṣāḥ"
+            },
+            {
+              "gloss": "śvaitya (whiteness of skin)",
+              "term": "śvaityam"
+            },
+            {
+              "gloss": "excessive sthaulya",
+              "term": "sthaulyam atīva"
+            },
+            {
+              "gloss": "and",
+              "term": "ca"
+            },
+            {
+              "gloss": "of men",
+              "term": "narāṇām"
+            },
+            {
+              "gloss": "is kindled",
+              "term": "dīpyate"
+            },
+            {
+              "gloss": "agni (digestive fire)",
+              "term": "agniḥ"
+            },
+            {
+              "gloss": "smṛti (memory)",
+              "term": "smṛtiḥ"
+            },
+            {
+              "gloss": "buddhi (intellect)",
+              "term": "buddhiḥ"
+            },
+            {
+              "gloss": "increases",
+              "term": "vardhate"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.25",
@@ -436,7 +1652,51 @@
         "संतर्पणकृतैर्दोषैः स्थौल्यं मुक्त्वा विमुच्यते ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "One who exercises regularly, eats [only] after [the previous food] is digested, and whose food is barley and wheat, is freed from the doṣa made by santarpaṇa, except for sthaulya.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "exercising regularly",
+              "term": "vyāyāma-nityaḥ"
+            },
+            {
+              "gloss": "eating after [previous food] is digested",
+              "term": "jīrṇāśī"
+            },
+            {
+              "gloss": "whose food is barley and wheat",
+              "term": "yava-godhūma-bhojanaḥ"
+            },
+            {
+              "gloss": "made by santarpaṇa",
+              "term": "santarpaṇa-kṛtaiḥ"
+            },
+            {
+              "gloss": "from the doṣa",
+              "term": "doṣaiḥ"
+            },
+            {
+              "gloss": "sthaulya",
+              "term": "sthaulyam"
+            },
+            {
+              "gloss": "excepting, leaving aside",
+              "term": "muktvā"
+            },
+            {
+              "gloss": "is freed",
+              "term": "vimucyate"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.26",
@@ -453,7 +1713,55 @@
         "वक्ष्यन्ते सौषधाश्चोर्ध्वमपतर्पणजा गदाः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "Apatarpaṇa as medicine for those arisen from santarpaṇa has been stated; henceforth the diseases born of apatarpaṇa, together with their medicine, will be stated.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "has been stated",
+              "term": "uktam"
+            },
+            {
+              "gloss": "for those arisen from santarpaṇa",
+              "term": "santarpaṇa-utthānām"
+            },
+            {
+              "gloss": "apatarpaṇa (depleting regimen)",
+              "term": "apatarpaṇam"
+            },
+            {
+              "gloss": "as medicine",
+              "term": "auṣadham"
+            },
+            {
+              "gloss": "will be stated",
+              "term": "vakṣyante"
+            },
+            {
+              "gloss": "together with their medicine",
+              "term": "sa-auṣadhāḥ"
+            },
+            {
+              "gloss": "henceforth",
+              "term": "ūrdhvam"
+            },
+            {
+              "gloss": "born of apatarpaṇa",
+              "term": "apatarpaṇa-jāḥ"
+            },
+            {
+              "gloss": "diseases",
+              "term": "gadāḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.27",
@@ -470,7 +1778,67 @@
         "ज्वरः कासानुबन्धश्च पार्श्वशूलमरोचकः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "Wasting of body, agni, bala, varṇa, ojas, śukra and māṃsa, jvara, persistent kāsa, pain in the sides and arocaka —",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "body",
+              "term": "deha"
+            },
+            {
+              "gloss": "agni",
+              "term": "agni"
+            },
+            {
+              "gloss": "bala (strength)",
+              "term": "bala"
+            },
+            {
+              "gloss": "varṇa (complexion)",
+              "term": "varṇa"
+            },
+            {
+              "gloss": "ojas",
+              "term": "ojas"
+            },
+            {
+              "gloss": "śukra",
+              "term": "śukra"
+            },
+            {
+              "gloss": "māṃsa (flesh)",
+              "term": "māṃsa"
+            },
+            {
+              "gloss": "wasting, depletion",
+              "term": "parikṣayaḥ"
+            },
+            {
+              "gloss": "jvara",
+              "term": "jvaraḥ"
+            },
+            {
+              "gloss": "persistent/following kāsa",
+              "term": "kāsa-anubandhaḥ"
+            },
+            {
+              "gloss": "pain in the sides",
+              "term": "pārśva-śūlam"
+            },
+            {
+              "gloss": "arocaka",
+              "term": "arocakaḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.28",
@@ -487,7 +1855,55 @@
         "विण्मूत्रसंग्रहः शूलं जङ्घोरुत्रिकसंश्रयम् ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "weakness of hearing, unmāda, pralāpa, pain in the heart, retention of faeces and urine, pain seated in the legs, thighs and trika —",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "weakness of hearing",
+              "term": "śrotra-daurbalyam"
+            },
+            {
+              "gloss": "unmāda (insanity)",
+              "term": "unmādaḥ"
+            },
+            {
+              "gloss": "pralāpa (incoherent speech)",
+              "term": "pralāpaḥ"
+            },
+            {
+              "gloss": "pain in the heart",
+              "term": "hṛdaya-vyathā"
+            },
+            {
+              "gloss": "retention of faeces and urine",
+              "term": "viṇ-mūtra-saṃgrahaḥ"
+            },
+            {
+              "gloss": "pain",
+              "term": "śūlam"
+            },
+            {
+              "gloss": "legs/shanks",
+              "term": "jaṅghā"
+            },
+            {
+              "gloss": "thighs",
+              "term": "ūru"
+            },
+            {
+              "gloss": "seated in the trika (sacral region)",
+              "term": "trika-saṃśrayam"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.29",
@@ -504,7 +1920,63 @@
         "ऊर्ध्ववातादयः सर्वे जायन्ते तेअपतर्पणात् ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "splitting [pain] of the joints, bones and junctions, and whatever other vāta-born diseases there are, ūrdhvavāta and the rest — all these arise from apatarpaṇa.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "joints/finger-joints",
+              "term": "parva"
+            },
+            {
+              "gloss": "bones",
+              "term": "asthi"
+            },
+            {
+              "gloss": "junctions",
+              "term": "sandhi"
+            },
+            {
+              "gloss": "splitting [pain]",
+              "term": "bhedaḥ"
+            },
+            {
+              "gloss": "and whatever other",
+              "term": "ye ca anye"
+            },
+            {
+              "gloss": "vāta-born diseases",
+              "term": "vāta-jāḥ gadāḥ"
+            },
+            {
+              "gloss": "ūrdhvavāta and the rest",
+              "term": "ūrdhva-vāta-ādayaḥ"
+            },
+            {
+              "gloss": "all",
+              "term": "sarve"
+            },
+            {
+              "gloss": "arise",
+              "term": "jāyante"
+            },
+            {
+              "gloss": "these",
+              "term": "te"
+            },
+            {
+              "gloss": "from apatarpaṇa",
+              "term": "apatarpaṇāt"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.30",
@@ -521,7 +1993,67 @@
         "यत्तदात्वे समर्थं स्यादभ्यासे वा तदिष्यते ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "For them, santarpaṇa is again declared by those who know it to be the medicine; what is capable [of acting] at once, or [what acts] in continued practice, that is desired.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "for them",
+              "term": "teṣām"
+            },
+            {
+              "gloss": "santarpaṇa",
+              "term": "santarpaṇam"
+            },
+            {
+              "gloss": "by those who know it",
+              "term": "tad-jñaiḥ"
+            },
+            {
+              "gloss": "again, in turn",
+              "term": "punaḥ"
+            },
+            {
+              "gloss": "declared",
+              "term": "ākhyātam"
+            },
+            {
+              "gloss": "medicine",
+              "term": "auṣadham"
+            },
+            {
+              "gloss": "what",
+              "term": "yat"
+            },
+            {
+              "gloss": "at once, immediately",
+              "term": "tadātve"
+            },
+            {
+              "gloss": "is capable [of acting]",
+              "term": "samartham syāt"
+            },
+            {
+              "gloss": "in continued practice",
+              "term": "abhyāse"
+            },
+            {
+              "gloss": "or",
+              "term": "vā"
+            },
+            {
+              "gloss": "that is desired",
+              "term": "tad iṣyate"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.31",
@@ -538,7 +2070,63 @@
         "नर्ते संतर्पणाभ्यासाच्चिरक्षीणस्तु पुष्यति ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "For one recently emaciated is indeed replenished at once by tarpaṇa, but one long emaciated does not thrive except by habitual santarpaṇa.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "recently emaciated",
+              "term": "sadyaḥ-kṣīṇaḥ"
+            },
+            {
+              "gloss": "for, indeed",
+              "term": "hi"
+            },
+            {
+              "gloss": "at once",
+              "term": "sadyaḥ"
+            },
+            {
+              "gloss": "indeed",
+              "term": "vai"
+            },
+            {
+              "gloss": "by tarpaṇa (nourishing regimen)",
+              "term": "tarpaṇena"
+            },
+            {
+              "gloss": "is replenished, built up",
+              "term": "upacīyate"
+            },
+            {
+              "gloss": "not except, only by",
+              "term": "na ṛte"
+            },
+            {
+              "gloss": "habitual santarpaṇa",
+              "term": "santarpaṇa-abhyāsāt"
+            },
+            {
+              "gloss": "long emaciated",
+              "term": "cira-kṣīṇaḥ"
+            },
+            {
+              "gloss": "but",
+              "term": "tu"
+            },
+            {
+              "gloss": "thrives, is nourished",
+              "term": "puṣyati"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.32",
@@ -555,7 +2143,63 @@
         "कार्यमत्वरमाणेन भेषजं चिरदुर्बले ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "In one long weakened, treatment should be done without haste, by one who follows [the state of] body, agni, doṣa, medicine, measure and time.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "body",
+              "term": "deha"
+            },
+            {
+              "gloss": "agni",
+              "term": "agni"
+            },
+            {
+              "gloss": "doṣa",
+              "term": "doṣa"
+            },
+            {
+              "gloss": "medicine",
+              "term": "bhaiṣajya"
+            },
+            {
+              "gloss": "measure, dose",
+              "term": "mātrā"
+            },
+            {
+              "gloss": "time",
+              "term": "kāla"
+            },
+            {
+              "gloss": "by one who follows [these]",
+              "term": "anuvartinā"
+            },
+            {
+              "gloss": "should be done",
+              "term": "kāryam"
+            },
+            {
+              "gloss": "without haste",
+              "term": "atvaramāṇena"
+            },
+            {
+              "gloss": "treatment/medicine",
+              "term": "bheṣajam"
+            },
+            {
+              "gloss": "in one long weakened",
+              "term": "cira-durbale"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.33",
@@ -572,7 +2216,63 @@
         "स्नानानि बस्तयोअभ्यङ्गास्तर्पणाश्च ये ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "For him, meat-rasa, milks and ghṛta are beneficial, [and] baths, basti, abhyaṅga, and whatever tarpaṇa [preparations] there are.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "beneficial",
+              "term": "hitāḥ"
+            },
+            {
+              "gloss": "meat-rasa (meat soups)",
+              "term": "māṃsa-rasāḥ"
+            },
+            {
+              "gloss": "for him",
+              "term": "tasmai"
+            },
+            {
+              "gloss": "milks",
+              "term": "payāṃsi"
+            },
+            {
+              "gloss": "and",
+              "term": "ca"
+            },
+            {
+              "gloss": "ghṛta preparations",
+              "term": "ghṛtāni"
+            },
+            {
+              "gloss": "baths",
+              "term": "snānāni"
+            },
+            {
+              "gloss": "basti (enemata)",
+              "term": "bastayaḥ"
+            },
+            {
+              "gloss": "abhyaṅga (oil massage)",
+              "term": "abhyaṅgāḥ"
+            },
+            {
+              "gloss": "tarpaṇa preparations",
+              "term": "tarpaṇāḥ"
+            },
+            {
+              "gloss": "whatever there are",
+              "term": "ye"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.34",
@@ -589,7 +2289,51 @@
         "तृष्यतामूर्ध्ववातानां वक्ष्यन्ते तर्पणा हिताः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "Beneficial tarpaṇa [preparations] will be stated for those afflicted with jvara and kāsa, for the emaciated, for those with mūtrakṛcchra, for the thirsty and for those with ūrdhvavāta.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "for those afflicted with jvara and kāsa",
+              "term": "jvara-kāsa-prasaktānām"
+            },
+            {
+              "gloss": "for the emaciated",
+              "term": "kṛśānām"
+            },
+            {
+              "gloss": "for those with mūtrakṛcchra",
+              "term": "mūtrakṛcchriṇām"
+            },
+            {
+              "gloss": "for the thirsty",
+              "term": "tṛṣyatām"
+            },
+            {
+              "gloss": "for those with ūrdhvavāta",
+              "term": "ūrdhva-vātānām"
+            },
+            {
+              "gloss": "will be stated",
+              "term": "vakṣyante"
+            },
+            {
+              "gloss": "tarpaṇa preparations",
+              "term": "tarpaṇāḥ"
+            },
+            {
+              "gloss": "beneficial",
+              "term": "hitāḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.35",
@@ -606,7 +2350,63 @@
         "सक्तुद्विगुणितो वृष्यस्तेषां मन्थः प्रशस्यते ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "With śarkarā, pippalī, taila, ghṛta and honey in equal parts, and saktu doubled, the vṛṣya mantha is commended for them.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "śarkarā (sugar)",
+              "term": "śarkarā"
+            },
+            {
+              "gloss": "pippalī",
+              "term": "pippalī"
+            },
+            {
+              "gloss": "taila (oil)",
+              "term": "taila"
+            },
+            {
+              "gloss": "ghṛta",
+              "term": "ghṛta"
+            },
+            {
+              "gloss": "with honey (instrumental plural of the list)",
+              "term": "kṣaudraiḥ"
+            },
+            {
+              "gloss": "in equal parts",
+              "term": "sama-aṃśakaiḥ"
+            },
+            {
+              "gloss": "with saktu doubled",
+              "term": "saktu-dviguṇitaḥ"
+            },
+            {
+              "gloss": "vṛṣya (aphrodisiac, virility-promoting)",
+              "term": "vṛṣyaḥ"
+            },
+            {
+              "gloss": "for them",
+              "term": "teṣām"
+            },
+            {
+              "gloss": "mantha",
+              "term": "manthaḥ"
+            },
+            {
+              "gloss": "is commended",
+              "term": "praśasyate"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.36",
@@ -623,7 +2423,63 @@
         "पिबेन्मारुतविण्मूत्रकफपित्तानुलोमनम् ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "Saktu, madirā, honey and śarkarā: this tarpaṇa one should drink, [as it is] anulomana of māruta, faeces, urine, kapha and pitta.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "saktu",
+              "term": "saktavaḥ"
+            },
+            {
+              "gloss": "madirā (wine)",
+              "term": "madirā"
+            },
+            {
+              "gloss": "honey",
+              "term": "kṣaudram"
+            },
+            {
+              "gloss": "śarkarā",
+              "term": "śarkarā"
+            },
+            {
+              "gloss": "and — this [is]",
+              "term": "ca iti"
+            },
+            {
+              "gloss": "tarpaṇa",
+              "term": "tarpaṇam"
+            },
+            {
+              "gloss": "one should drink",
+              "term": "pibet"
+            },
+            {
+              "gloss": "māruta (vāta)",
+              "term": "māruta"
+            },
+            {
+              "gloss": "faeces and urine",
+              "term": "viṇ-mūtra"
+            },
+            {
+              "gloss": "kapha and pitta",
+              "term": "kapha-pitta"
+            },
+            {
+              "gloss": "anulomana (promoting normal downward movement)",
+              "term": "anulomanam"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.37",
@@ -640,7 +2496,55 @@
         "तर्पणं मूत्रकृच्छ्रघ्नमुदावर्तहरं पिबेत् ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "Phaṇita, saktu, sarpi, dadhi-maṇḍa and sour kāñjika: one should drink [this] tarpaṇa, destroying mūtrakṛcchra and removing udāvarta.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "phaṇita (thickened cane juice)",
+              "term": "phaṇitam"
+            },
+            {
+              "gloss": "saktu",
+              "term": "saktavaḥ"
+            },
+            {
+              "gloss": "sarpi (ghṛta)",
+              "term": "sarpiḥ"
+            },
+            {
+              "gloss": "dadhi-maṇḍa",
+              "term": "dadhi-maṇḍaḥ"
+            },
+            {
+              "gloss": "sour kāñjika",
+              "term": "amla-kāñjikam"
+            },
+            {
+              "gloss": "tarpaṇa",
+              "term": "tarpaṇam"
+            },
+            {
+              "gloss": "destroying mūtrakṛcchra",
+              "term": "mūtrakṛcchra-ghnam"
+            },
+            {
+              "gloss": "removing udāvarta",
+              "term": "udāvarta-haram"
+            },
+            {
+              "gloss": "one should drink",
+              "term": "pibet"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.38",
@@ -657,7 +2561,59 @@
         "परूषकैः सामलकैर्युक्तो मद्यविकारनुत् ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "A mantha joined with kharjūra, mṛdvīkā, vṛkṣāmla, amlīkā, dāḍima, parūṣaka and āmalaka removes disorders from madya.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "mantha",
+              "term": "manthaḥ"
+            },
+            {
+              "gloss": "kharjūra",
+              "term": "kharjūra"
+            },
+            {
+              "gloss": "mṛdvīkā",
+              "term": "mṛdvīkā"
+            },
+            {
+              "gloss": "vṛkṣāmla",
+              "term": "vṛkṣāmla"
+            },
+            {
+              "gloss": "amlīkā",
+              "term": "amlīkā"
+            },
+            {
+              "gloss": "with dāḍima (instrumental plural of the list)",
+              "term": "dāḍimaiḥ"
+            },
+            {
+              "gloss": "with parūṣaka",
+              "term": "parūṣakaiḥ"
+            },
+            {
+              "gloss": "together with āmalaka",
+              "term": "sa-āmalakaiḥ"
+            },
+            {
+              "gloss": "joined",
+              "term": "yuktaḥ"
+            },
+            {
+              "gloss": "removing disorders from madya (wine)",
+              "term": "madya-vikāra-nut"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.39",
@@ -674,7 +2630,59 @@
         "सद्यः संतर्पणो मन्थः स्थैर्यवर्णबलप्रदः ॥"
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "translations": {
+        "en": {
+          "text": "Sweet, sour, made with water, with sneha or indeed dry, a mantha is at once santarpaṇa, giving stability, varṇa and bala.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "sweet",
+              "term": "svāduḥ"
+            },
+            {
+              "gloss": "sour",
+              "term": "amlaḥ"
+            },
+            {
+              "gloss": "made with water",
+              "term": "jala-kṛtaḥ"
+            },
+            {
+              "gloss": "with sneha",
+              "term": "sa-snehaḥ"
+            },
+            {
+              "gloss": "dry",
+              "term": "rūkṣaḥ"
+            },
+            {
+              "gloss": "or indeed",
+              "term": "eva vā"
+            },
+            {
+              "gloss": "at once",
+              "term": "sadyaḥ"
+            },
+            {
+              "gloss": "santarpaṇa (nourishing)",
+              "term": "santarpaṇaḥ"
+            },
+            {
+              "gloss": "mantha",
+              "term": "manthaḥ"
+            },
+            {
+              "gloss": "giving stability, varṇa and bala",
+              "term": "sthairya-varṇa-bala-pradaḥ"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "CS.SU.23.40",
@@ -692,7 +2700,51 @@
       ],
       "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Rubric 'tatra ślokaḥ' excluded and stripped. Colophon excluded from verse count."
+      "notes": "Rubric 'tatra ślokaḥ' excluded and stripped. Colophon excluded from verse count.",
+      "translations": {
+        "en": {
+          "text": "The diseases arisen from santarpaṇa and the diseases from apatarpaṇa — these, together with their medicine, have been proclaimed in the chapter on santarpaṇīya.",
+          "source": "AI-generated draft (T11)",
+          "updated_at": "2026-12-25",
+          "verification_status": "draft",
+          "translation_status": "draft",
+          "provenance": "AI-generated draft translation (batch T11), unverified — owner spot-check pending. Original from mula/pada_breaks only; no modern translation consulted.",
+          "word_by_word": [
+            {
+              "gloss": "arisen from santarpaṇa",
+              "term": "santarpaṇa-utthāḥ"
+            },
+            {
+              "gloss": "the diseases which",
+              "term": "ye rogāḥ"
+            },
+            {
+              "gloss": "and the diseases which",
+              "term": "rogāḥ ye ca"
+            },
+            {
+              "gloss": "from apatarpaṇa",
+              "term": "apatarpaṇāt"
+            },
+            {
+              "gloss": "in the chapter on santarpaṇīya",
+              "term": "santarpaṇīye adhyāye"
+            },
+            {
+              "gloss": "these",
+              "term": "te"
+            },
+            {
+              "gloss": "together with their medicine",
+              "term": "sa-auṣadhāḥ"
+            },
+            {
+              "gloss": "have been proclaimed",
+              "term": "parikīrtitāḥ"
+            }
+          ]
+        }
+      }
     }
   ]
 }

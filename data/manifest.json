@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T16:06:30.459Z",
+  "generated_at": "2026-12-25T16:15:39.801Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -31,7 +31,7 @@
           "title_sanskrit": "सूत्रस्थानम्",
           "description": "Core principles, philosophy, pharmacology, regimen, and therapeutics.",
           "chapter_count": 30,
-          "available_chapters": 25,
+          "available_chapters": 30,
           "chapters": [
             {
               "adhyaya": 1,
@@ -282,6 +282,56 @@
               "verification_status": "draft",
               "sha256": "e3f1ae46b90d0287153c30d787a975e6d1214f2e89211266d7e90ba26e47ea18",
               "bytes": 111795
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Atreyabhadrakapiyadhyaya",
+              "title_sanskrit": "आत्रेयभद्रकाप्यीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-26.json",
+              "verse_count": 113,
+              "verification_status": "draft",
+              "sha256": "281cda8bbeae6a633ec31961932669ffad4f3f6f2c307124302e99f2aa4e15a7",
+              "bytes": 185762
+            },
+            {
+              "adhyaya": 27,
+              "title_en": "Annapana Vidhiyadhyaya",
+              "title_sanskrit": "अन्नपानविधिः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-27.json",
+              "verse_count": 352,
+              "verification_status": "draft",
+              "sha256": "36eabcc64030cb4eb02934c6fd4773283c981b4e7fcae2f7b4d94a0d297e597c",
+              "bytes": 389924
+            },
+            {
+              "adhyaya": 28,
+              "title_en": "Vividhashitapitiyadhyaya",
+              "title_sanskrit": "विविधाशितपीतीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-28.json",
+              "verse_count": 48,
+              "verification_status": "draft",
+              "sha256": "38fb45cee447cb787901ce97ff5ab4b00794226511b5c3f1c0972421c3495ec1",
+              "bytes": 75884
+            },
+            {
+              "adhyaya": 29,
+              "title_en": "Dashapranayataniyadhyaya",
+              "title_sanskrit": "दशप्राणायतनीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-29.json",
+              "verse_count": 14,
+              "verification_status": "draft",
+              "sha256": "ecf9dc794f897f8b74c3d1b29213af6c546b53e1df03d663d11e3046b29e56e7",
+              "bytes": 43763
+            },
+            {
+              "adhyaya": 30,
+              "title_en": "Arthadashamahamuliyadhyaya",
+              "title_sanskrit": "अर्थेदशमहामूलीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-30.json",
+              "verse_count": 89,
+              "verification_status": "draft",
+              "sha256": "29774f158a71c29454f20739aca02e655eec09ce99dba867bbc4ba13998b5943",
+              "bytes": 123046
             }
           ]
         },

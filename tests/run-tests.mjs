@@ -1212,8 +1212,8 @@ test('tiered manifest defines active brihat_trayi and planned laghu_trayi / othe
   assert.ok(!fs.existsSync(path.join(ROOT, 'data/samhita/madhava-nidana')), 'Planned tier must not contain fabricated verses');
 
   const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
-  assert.ok(appJs.includes('Samhita Reader'));
-  assert.ok(appJs.includes('Planned / Not yet bundled'));
+  assert.ok(appJs.includes('आयुर्वेदोऽमृतानाम्'));
+  assert.ok(appJs.includes('About &amp; planned texts') && appJs.includes('Planned'));
   assert.ok(appJs.includes('Cache Sthana Offline') && appJs.includes('APP_VERSION'));
 });
 
@@ -1333,6 +1333,84 @@ await test('v2.6.1 QA: diacritic-insensitive search, cold-load guards, summary c
   const regSrc = fs.readFileSync(path.join(ROOT, 'assets/js/sw-register.js'), 'utf8');
   assert.ok(regSrc.includes('hadController'), 'sw-register should avoid surprise reload on first install');
   assert.ok(regSrc.includes('reg.update()'), 'sw-register should check for updates on visibility/online');
+});
+
+await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृतानाम् header, minimal UI drawers, and guarded CS.SU.2.15 migration', async () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.ok(!html.includes('brand-sub'), 'topbar should not show Samhita & Exam pill');
+  assert.ok(html.includes('<title>Ayurveda</title>'));
+
+  const appSrc = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appSrc.includes('आयुर्वेदोऽमृतानाम्'), 'Library hero must display locked Sanskrit tagline');
+  assert.ok(!appSrc.includes('Original Text First · Exam Prep Ready'), 'launch eyebrow blurb should be removed');
+  assert.ok(appSrc.includes('verse-info-details'), 'per-verse attribution should live in collapsible Source drawer');
+  assert.ok(appSrc.includes('About &amp; planned texts'), 'planned tiers should live inside collapsible drawer');
+
+  const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+  assert.ok(!pSrc.includes('AyurQuest Engine'), 'Practice hero should remove internal engine eyebrow');
+  assert.ok(!pSrc.includes('strictly stored in local IndexedDB'), 'Practice hero should remove IndexedDB jargon');
+
+  const dbMod = await import('../assets/js/db.js');
+  assert.equal(dbMod.isLegacyPre240Backup({ backup_version: 1 }), true);
+  assert.equal(dbMod.isLegacyPre240Backup({ backup_version: 2, app_version: '1.3.0' }), true);
+  assert.equal(dbMod.isLegacyPre240Backup({ backup_version: 3, app_version: '2.3.9' }), true);
+  assert.equal(dbMod.isLegacyPre240Backup({ backup_version: 3, app_version: '2.4.0' }), false);
+  assert.equal(dbMod.isLegacyPre240Backup({ backup_version: 3, app_version: '2.5.0' }), false);
+  assert.equal(dbMod.isLegacyPre240Backup({ backup_version: 3, app_version: '2.7.1' }), false);
+
+  await dbMod.wipeAllLocalData();
+
+  // 1) Pre-2.4.0 legacy backup migrates CS.SU.2.15 -> CS.SU.2.16
+  await dbMod.importBackup(
+    {
+      app: 'ayurveda-pwa',
+      backup_version: 1,
+      exported_at: '2026-12-20T00:00:00.000Z',
+      data: {
+        bookmarks: [{ id: 'CS.SU.2.15', grantha: 'charaka', sthana: 'sutrasthana', adhyaya: 2, verse_number: '15', title_en: 'Apamarga', excerpt: 'mātrā', created_at: '2026-12-20T00:00:00.000Z' }],
+        notes: [{ id: 'CS.SU.2.15', grantha: 'charaka', sthana: 'sutrasthana', adhyaya: 2, verse_number: '15', body: 'legacy yukti note', updated_at: '2026-12-20T00:00:00.000Z' }],
+        recents: [],
+        progress: [],
+        translations_cache: [],
+        settings: [],
+      },
+    },
+    { mode: 'replace' }
+  );
+  assert.equal(await dbMod.getOne('bookmarks', 'CS.SU.2.15'), undefined);
+  assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.16'))?.verse_number, '16');
+  assert.equal((await dbMod.getOne('notes', 'CS.SU.2.16'))?.body, 'legacy yukti note');
+
+  // 2) v2.4.0+ / v2.7.1 backup preserves real CS.SU.2.15 (pañcakarmāṇi) untouched
+  await dbMod.importBackup(
+    {
+      app: 'ayurveda-pwa',
+      app_version: '2.7.1',
+      backup_version: 3,
+      exported_at: '2026-12-25T10:00:00.000Z',
+      data: {
+        bookmarks: [{ id: 'CS.SU.2.15', grantha: 'charaka', sthana: 'sutrasthana', adhyaya: 2, verse_number: '15', title_en: 'Apamarga', excerpt: 'pañcakarmāṇi', created_at: '2026-12-25T10:00:00.000Z' }],
+        notes: [{ id: 'CS.SU.2.15', grantha: 'charaka', sthana: 'sutrasthana', adhyaya: 2, verse_number: '15', body: 'real 2.15 note', updated_at: '2026-12-25T10:00:00.000Z' }],
+        recents: [],
+        progress: [],
+        translations_cache: [],
+        settings: [],
+      },
+    },
+    { mode: 'replace' }
+  );
+  assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
+  assert.equal((await dbMod.getOne('notes', 'CS.SU.2.15'))?.body, 'real 2.15 note');
+  assert.equal(await dbMod.getOne('bookmarks', 'CS.SU.2.16'), undefined);
+
+  // 3) Unscoped migrateVerseIdsInDb() is a safe no-op on modern DBs
+  const noopRes = await dbMod.migrateVerseIdsInDb();
+  assert.equal(noopRes.skipped, true);
+  assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
+
+  // 4) exportBackup stamps app_version >= 2.4.0
+  const exp = await dbMod.exportBackup();
+  assert.equal(exp.app_version, '2.7.1');
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

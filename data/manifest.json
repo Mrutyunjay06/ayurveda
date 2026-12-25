@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T17:00:34.313Z",
+  "generated_at": "2026-12-25T17:12:17.278Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -751,8 +751,159 @@
           "title_sanskrit": "चिकित्सास्थानम्",
           "description": "Rasayana, vajikarana, and comprehensive therapeutics of systemic disorders.",
           "chapter_count": 30,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 15,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Rasayanadhyaya",
+              "title_sanskrit": "रसायनाध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-01.json",
+              "verse_count": 234,
+              "verification_status": "draft",
+              "sha256": "c6b0ec63cff3b90732b848032309a0676f44d74507a2b0d1aad432ee5a2044a3",
+              "bytes": 339627
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Vajikaranadhyaya",
+              "title_sanskrit": "वाजीकरणाध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-02.json",
+              "verse_count": 169,
+              "verification_status": "draft",
+              "sha256": "f3ec283cd19b2a60e2c7a321fc018c56a5b5cc004d62d272d339493be13fa767",
+              "bytes": 219860
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Jvarachikitsitadhyaya",
+              "title_sanskrit": "ज्वरचिकित्सिताध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-03.json",
+              "verse_count": 346,
+              "verification_status": "draft",
+              "sha256": "21939d9a385f61b95ea19efa2e34a04799e7ee1b42f47836cc8f3aeee4e45079",
+              "bytes": 412958
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Raktapittachikitsitadhyaya",
+              "title_sanskrit": "रक्तपित्तचिकित्सिताध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-04.json",
+              "verse_count": 111,
+              "verification_status": "draft",
+              "sha256": "a0e697c3d17b7e84498a81199facad3d31da1403411733fb1efec306640a022c",
+              "bytes": 139041
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Gulmachikitsitadhyaya",
+              "title_sanskrit": "गुल्मचिकित्सिताध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-05.json",
+              "verse_count": 189,
+              "verification_status": "draft",
+              "sha256": "4e54c5a28de76e87fa5dd8472d6c0fe6d32d6dbbfb230dc19e11b1149edf1bed",
+              "bytes": 225825
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Pramehachikitsitadhyaya",
+              "title_sanskrit": "प्रमेहचिकित्सिताध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-06.json",
+              "verse_count": 61,
+              "verification_status": "draft",
+              "sha256": "891e99b7e15a5b387e3a422220bbdb05057dceb1a21a2bef67ee353c14da8f00",
+              "bytes": 84043
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Kushthachikitsitadhyaya",
+              "title_sanskrit": "कुष्ठचिकित्सिताध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-07.json",
+              "verse_count": 180,
+              "verification_status": "draft",
+              "sha256": "b205b1ea922e0cf92b405103905404cef6f63c5aa7276179c58fab2073121c0e",
+              "bytes": 216259
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Rajayakshmachikitsitadhyaya",
+              "title_sanskrit": "राजयक्ष्मचिकित्सिताध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-08.json",
+              "verse_count": 191,
+              "verification_status": "draft",
+              "sha256": "cbe64cb193ea3490e8d5bf4ea8dc3ea8a50f88e5a771f297643f94f69c003b4d",
+              "bytes": 216946
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Unmadachikitsitadhyaya",
+              "title_sanskrit": "उन्मादचिकित्सिताध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-09.json",
+              "verse_count": 98,
+              "verification_status": "draft",
+              "sha256": "586347eac41fff4cb0692c98245d8c86512718962bc283af8bde2d710e541b2a",
+              "bytes": 132997
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Apasmarachikitsitadhyaya",
+              "title_sanskrit": "अपस्मारचिकित्सिताध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-10.json",
+              "verse_count": 68,
+              "verification_status": "draft",
+              "sha256": "4739a3e846fccebf9988cbb20f877b808977790ae12b3fc3952c4501c6937ed3",
+              "bytes": 78630
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Kshatakshinachikitsitadhyaya",
+              "title_sanskrit": "क्षतक्षीणचिकित्सिताध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-11.json",
+              "verse_count": 97,
+              "verification_status": "draft",
+              "sha256": "e8b2a225a7f7e2d14bfcc6c201a3eae82ac4e180b4157dd9730487c39305ed3f",
+              "bytes": 117653
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Shvayathuchikitsitadhyaya",
+              "title_sanskrit": "श्वयथुचिकित्सिताध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-12.json",
+              "verse_count": 103,
+              "verification_status": "draft",
+              "sha256": "ef18885e9cae5e1bc9653f7c16e84fd50289de8be3adff81ffd92b715a779fdf",
+              "bytes": 147157
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Udarachikitsitadhyaya",
+              "title_sanskrit": "उदरचिकित्सिताध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-13.json",
+              "verse_count": 196,
+              "verification_status": "draft",
+              "sha256": "fa5beb2b25881f65c80626f2e769025cdb4db6147df9cccb0f5f225c6ca09dc0",
+              "bytes": 243591
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Arshaschikitsitadhyaya",
+              "title_sanskrit": "अर्शश्चिकित्सिताध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-14.json",
+              "verse_count": 255,
+              "verification_status": "draft",
+              "sha256": "44d7c8a18050a5a814a9663d32376a7155c0fc9111eafd284962fbc38147b062",
+              "bytes": 322412
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Grahanidoshachikitsitadhyaya",
+              "title_sanskrit": "ग्रहणीदोषचिकित्सिताध्यायः",
+              "path": "samhita/charaka/chikitsasthana/chapter-15.json",
+              "verse_count": 249,
+              "verification_status": "draft",
+              "sha256": "21cc9f2986e36c97298abb1d468862f410cec7e65aaa5f815db38bdff3d03802",
+              "bytes": 291903
+            }
+          ]
         },
         {
           "id": "kalpasthana",

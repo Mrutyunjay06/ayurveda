@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T17:29:57.105Z",
+  "generated_at": "2026-12-25T17:37:16.458Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -170,8 +170,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-14.json",
               "verse_count": 71,
               "verification_status": "draft",
-              "sha256": "1f598a2686363b40cdf93f841e6c515a2cf1eb90daf2f55aedd059693a54d624",
-              "bytes": 90201
+              "sha256": "43dc46d7f95c747eae744869b7bb76ac2ba9d194b4c1919286338000e86e6525",
+              "bytes": 196820
             },
             {
               "adhyaya": 15,
@@ -180,8 +180,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-15.json",
               "verse_count": 25,
               "verification_status": "draft",
-              "sha256": "fdc77e27d42b020ddd87af53fde7901a433fe3098d62c9484715fc18471c7f68",
-              "bytes": 63453
+              "sha256": "91b83192eecb8fb921c9c84283ef5215470f8bc4202d5184e3a4e5a1ebee1ec3",
+              "bytes": 122087
             },
             {
               "adhyaya": 16,
@@ -190,8 +190,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-16.json",
               "verse_count": 41,
               "verification_status": "draft",
-              "sha256": "22cb591702678e1a1bdd3140ceaa5157d0e64d54923b7f88e9f293d529407e07",
-              "bytes": 44475
+              "sha256": "ef32ad12cf18858bb2c800bae90cf772ea3a47c1e59edef6cfbad3cf462ca3d2",
+              "bytes": 122033
             },
             {
               "adhyaya": 17,
@@ -200,8 +200,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-17.json",
               "verse_count": 121,
               "verification_status": "draft",
-              "sha256": "e57fbb8b91c115a88898ea7751dc7613e7407d7b45b53a418d7209f8227178ef",
-              "bytes": 133015
+              "sha256": "df46cfa8d6e7a5ced2715b8877f0fcb38088cd9471b75d609cdd24c2be24fd72",
+              "bytes": 332348
             },
             {
               "adhyaya": 18,
@@ -210,8 +210,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-18.json",
               "verse_count": 56,
               "verification_status": "draft",
-              "sha256": "5b2cbd19ef668ea1807dd6ff703e725645b63f966740bce1ec29d83927ef49e8",
-              "bytes": 76573
+              "sha256": "599089a1ca15fe276699d22e7b83faf6a94e194dc48700b555953bb24b392386",
+              "bytes": 177018
             },
             {
               "adhyaya": 19,
@@ -220,8 +220,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-19.json",
               "verse_count": 9,
               "verification_status": "draft",
-              "sha256": "5b6166f5764a71ea83504f36e85c8535eae8146bba9ef4c1cd55a01a87c07dc4",
-              "bytes": 40633
+              "sha256": "a7babe1485742533556423e319f643606b72cbc98a2232a7090901e0f3610cf7",
+              "bytes": 82118
             },
             {
               "adhyaya": 20,
@@ -230,8 +230,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-20.json",
               "verse_count": 25,
               "verification_status": "draft",
-              "sha256": "8909b4cecdb1f0a1a6f4495f2c28e0dcc1b7fa8b89ac708643df5025b400a4e4",
-              "bytes": 68200
+              "sha256": "f42bca9b1d2ffabc9a87a7c81e2a91a2139fd372a4e3e1bb026e0826e65f0c46",
+              "bytes": 139018
             },
             {
               "adhyaya": 21,
@@ -240,8 +240,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-21.json",
               "verse_count": 62,
               "verification_status": "draft",
-              "sha256": "f9d92fca7814b9bdc7d30b2f7423d24071597c14626a5621cb3027eb73d5cddf",
-              "bytes": 79030
+              "sha256": "9c523d0783952fbfbdd2fc23999a51eede9ef32b4d878a6ecd1d3bd67e7abffc",
+              "bytes": 163891
             },
             {
               "adhyaya": 22,
@@ -1063,8 +1063,129 @@
           "title_sanskrit": "कल्पस्थानम्",
           "description": "Pharmaceutical preparations for emesis (vamana) and purgation (virechana).",
           "chapter_count": 12,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 12,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Madanakalpadhyaya",
+              "title_sanskrit": "मदनकल्पाध्यायः",
+              "path": "samhita/charaka/kalpasthana/chapter-01.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "0686be2ac39bdeb963e23f478e4c00ce868c37ba41f55a2658e16fdd6ecd3572",
+              "bytes": 72021
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Jimutakakalpadhyaya",
+              "title_sanskrit": "जीमूतककल्पाध्यायः",
+              "path": "samhita/charaka/kalpasthana/chapter-02.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "f73259cb21ca1b6df1a62e8b582c1a587cfdae3b452d234b223ab112e8135b97",
+              "bytes": 18782
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Ikshvakukalpadhyaya",
+              "title_sanskrit": "इक्ष्वाकुकल्पाध्यायः",
+              "path": "samhita/charaka/kalpasthana/chapter-03.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "e31e43b6dfe67f1cf7c96aa21a7f6472a1fc34fc04d660388e29bf3a1b05ad80",
+              "bytes": 26630
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Dhamargavakalpadhyaya",
+              "title_sanskrit": "धामार्गवकल्पाध्यायः",
+              "path": "samhita/charaka/kalpasthana/chapter-04.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "cb463f5a34e3e351f86098bb695aad5a031f0d32ff7c0e9eaf146fe178fffefb",
+              "bytes": 22960
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Vatsakakalpadhyaya",
+              "title_sanskrit": "वत्सककल्पाध्यायः",
+              "path": "samhita/charaka/kalpasthana/chapter-05.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "fbe12d3d9172f52632442d1b81004314c7000fa8e3fbcbb31a081050d92c641b",
+              "bytes": 14689
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Kritavedhanakalpadhyaya",
+              "title_sanskrit": "कृतवेधनकल्पाध्यायः",
+              "path": "samhita/charaka/kalpasthana/chapter-06.json",
+              "verse_count": 14,
+              "verification_status": "draft",
+              "sha256": "0f89cc232bb0972fc8583b19cd8ddb2da6939b00b49115b916955b09836b1f8c",
+              "bytes": 16729
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Shyamatrivritkalpadhyaya",
+              "title_sanskrit": "श्यामात्रिवृत्कल्पाध्यायः",
+              "path": "samhita/charaka/kalpasthana/chapter-07.json",
+              "verse_count": 80,
+              "verification_status": "draft",
+              "sha256": "6967f8882a7fe94d5104181a1da8e2b71b5f0c10b6cb0719290ff136a4909d7d",
+              "bytes": 93691
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Chaturangulakalpadhyaya",
+              "title_sanskrit": "चतुरङ्गुलकल्पाध्यायः",
+              "path": "samhita/charaka/kalpasthana/chapter-08.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "1fe160b3fe1095b404f512335f0530bd0e0848a8e939a1ffe4afbbedf5c920ba",
+              "bytes": 22098
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Tilvakakalpadhyaya",
+              "title_sanskrit": "तिल्वककल्पाध्यायः",
+              "path": "samhita/charaka/kalpasthana/chapter-09.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "23cb1a3d7aa387b33dde13d6a6ee72e4464d0181130c4221ad09074748385504",
+              "bytes": 22157
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Sudhakalpadhyaya",
+              "title_sanskrit": "सुधाकल्पाध्यायः",
+              "path": "samhita/charaka/kalpasthana/chapter-10.json",
+              "verse_count": 22,
+              "verification_status": "draft",
+              "sha256": "9dfcf39ebbf8462809cd841ff49027892c6bd441b16db3ab8d18020595c97f34",
+              "bytes": 26787
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Saptalashankhinikalpadhyaya",
+              "title_sanskrit": "सप्तलाशङ्खिनीकल्पाध्यायः",
+              "path": "samhita/charaka/kalpasthana/chapter-11.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "dd630d9839f3ac80b06441002259dafd381468fa3fe13e4768eadc2b8873021e",
+              "bytes": 23827
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Dantidravantikalpadhyaya",
+              "title_sanskrit": "दन्तीद्रवन्तीकल्पाध्यायः",
+              "path": "samhita/charaka/kalpasthana/chapter-12.json",
+              "verse_count": 107,
+              "verification_status": "draft",
+              "sha256": "43a8aa0592859d3ae29523f5d818c2c18e7cc82f8af454fc32bbc3322b52ebba",
+              "bytes": 129033
+            }
+          ]
         },
         {
           "id": "siddhisthana",

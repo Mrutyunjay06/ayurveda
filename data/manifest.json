@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T15:40:07.143Z",
+  "generated_at": "2026-12-25T15:42:03.213Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -31,7 +31,7 @@
           "title_sanskrit": "सूत्रस्थानम्",
           "description": "Core principles, philosophy, pharmacology, regimen, and therapeutics.",
           "chapter_count": 30,
-          "available_chapters": 7,
+          "available_chapters": 9,
           "chapters": [
             {
               "adhyaya": 1,
@@ -102,6 +102,26 @@
               "verification_status": "draft",
               "sha256": "6b37aa079c6c10cbff79576a8d779e3fdd6277098ae3aa0de27677ee5c65d1c2",
               "bytes": 74336
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Indriyopakramaniyadhyaya",
+              "title_sanskrit": "इन्द्रियोपक्रमणीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-08.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "4da89b4b4975041d7b03ae61f282b50daa7a7add38ddad1956aea21aa815af4e",
+              "bytes": 76259
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Khuddakachatushpadadhyaya",
+              "title_sanskrit": "खुड्डाकचतुष्पादः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-09.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "58e82ed26299a0326b627d236b8431224ab858ebb0be19c977477f9ecbe372f8",
+              "bytes": 33011
             }
           ]
         },

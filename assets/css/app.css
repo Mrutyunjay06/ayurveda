@@ -806,7 +806,7 @@ mark {
   border-top-right-radius: 24px;
   border: 1px solid var(--hairline);
   border-bottom: none;
-  padding: 0.85rem 1.25rem calc(1.5rem + var(--safe-bottom));
+  padding: 0.85rem max(1.25rem, var(--safe-right)) calc(1.5rem + var(--safe-bottom)) max(1.25rem, var(--safe-left));
   box-shadow: var(--shadow-soft);
   transform: translateY(24px);
   transition: transform 240ms var(--ease);

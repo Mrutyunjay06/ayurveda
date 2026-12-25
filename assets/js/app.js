@@ -1167,6 +1167,16 @@ async function renderSettings() {
     </section>
 
     <section class="section-card">
+      <h3>iOS Safari · Add to Home Screen</h3>
+      <p class="muted" style="margin-bottom:0.55rem;"><strong>Important:</strong> On iOS, Safari and the installed Home Screen app keep <strong>separate IndexedDB storage</strong>. Data saved in Safari does not automatically appear inside the Home Screen icon.</p>
+      <ol style="margin:0;padding-left:1.25rem;font-size:0.86rem;line-height:1.65;color:var(--ink-secondary);">
+        <li>Tap <strong>Export JSON Backup</strong> above in Safari before installing.</li>
+        <li>In Safari, tap <strong>Share → Add to Home Screen → Add</strong>.</li>
+        <li>Open <strong>Ayurveda</strong> from your Home Screen, go to <strong>Data</strong>, and import that backup.</li>
+      </ol>
+    </section>
+
+    <section class="section-card">
       <h3>Offline Corpus &amp; Reading Controls</h3>
       <p class="muted">Corpus manifest v${escapeHtml(state.manifest.corpus_version)} · Schema v${escapeHtml(state.manifest.schema_version)}</p>
       <div class="row">

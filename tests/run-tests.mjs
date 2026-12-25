@@ -595,4 +595,17 @@ await testAsync('backup reminder triggers on unbacked data or stale exports (>=7
   assert.equal((await dbMod.loadSettings()).lastBackupAt, iso);
 });
 
+test('iOS safe-area insets and Safari vs standalone separate-storage warning are present', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const tokens = fs.readFileSync(path.join(ROOT, 'assets/css/tokens.css'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'assets/css/app.css'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(html.includes('viewport-fit=cover'));
+  assert.ok(tokens.includes('env(safe-area-inset-top'));
+  assert.ok(tokens.includes('env(safe-area-inset-bottom'));
+  assert.ok(appCss.includes('var(--safe-left)') && appCss.includes('var(--safe-right)'));
+  assert.ok(appJs.includes('separate IndexedDB storage'));
+  assert.ok(appJs.includes('Add to Home Screen'));
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

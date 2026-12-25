@@ -1,0 +1,2639 @@
+{
+  "schema_version": "1.0.0",
+  "grantha": "charaka",
+  "grantha_code": "CS",
+  "sthana": "chikitsasthana",
+  "sthana_code": "CI",
+  "adhyaya": 21,
+  "title_en": "Visarpachikitsitadhyaya",
+  "title_sanskrit": "विसर्पचिकiत्सिताध्यायः",
+  "summary_note": "Visarpa Chikitsa: nirukti and sevenfold classification (vataja, pittaja, kaphaja, vatapittaja/agneya, kaphapittaja/kardama, vatakaphaja/granthi, sannipataja), sapta dushya, nidana, ashraya (bahya/abhyantara/ubhaya) and gurulaghava, upadrava and sadhyasadhyata; dosha-wise rupa (incl. prose descriptions); samanya chikitsa (langhana, ullekhana, tikta sevana, virechana, raktamokshana), kashaya/ghrta yogas, bahya kriya (pradeha/pralepa vidhi), annapana and varjya, dosha-pradhana and granthi-visarpa chikitsa, raktamokshana pradhanya; summary verses (tatra shlokah).",
+  "source_edition": "caraka.net, Chikitsa Sthana Ch. 21 (https://www.caraka.net/ch/6/21, API https://www.caraka.net/api/v1/chapter/6/21) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 32 grouped entries resolved into 146 verses with boundaries/numbering cross-checked against SARIT TEI e-text of NSP 1941 per-verse records via vedicsamhita.in /ayurveda/caraka/6/21 (146 records, retrieved 2026-12-25); caraka.net token stream aligned to SARIT boundaries; triple-slash splits at vv.68/98 rejoined per SARIT; iti granthivisarpacikitsa rubric retained parenthetically at v.138, uncounted; 22 verses carry notes (SARIT-divergence, mostly avagraha spacing, caraka.net retained; rubrics/supply); summary rubric retained in Devanagari with ---, stripped from transliteration, uncounted; meter from SARIT prose/verse class (Gadya vv.1, 2, 30, 32, 34, 36, 38, 39, 40, 41, 42, 144; generic Padya otherwise, not individually scanned); CSO cross-check not performed this batch, live re-check queued; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, SARIT is CC BY-SA 3.0, so re-verify against NSP 1941/SARIT and CSO terms before verified status or public release, as in earlier chapters.",
+  "verification_status": "draft",
+  "total_expected_verses": 146,
+  "is_sample_subset": false,
+  "updated_at": "2026-12-25T00:00:00Z",
+  "shlokas": [
+    {
+      "id": "CS.CI.21.1",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "1",
+      "sort_order": 1,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "अथातो विसर्पचिकित्सितं व्याख्यास्यामः॥",
+      "transliteration": "athāto visarpacikitsitaṃ vyākhyāsyāmaḥ//",
+      "pada_breaks": [
+        "अथातो विसर्पचिकित्सितं व्याख्यास्यामः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.2",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "2",
+      "sort_order": 2,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः॥",
+      "transliteration": "iti ha smāha bhagavānātreyaḥ//",
+      "pada_breaks": [
+        "इति ह स्माह भगवानात्रेयः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.3",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "3",
+      "sort_order": 3,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कैलासे किन्नराकीर्णे बहुप्रस्रवणौषधे। पादपैर्विविधैः स्निग्धैर्नित्यं कुसुमसंपदा॥",
+      "transliteration": "kailāse kinnarākīrṇe bahuprasravaṇauṣadhe/ pādapairvividhaiḥ snigdhairnityaṃ kusumasaṃpadā//",
+      "pada_breaks": [
+        "कैलासे किन्नराकीर्णे बहुप्रस्रवणौषधे।",
+        "पादपैर्विविधैः स्निग्धैर्नित्यं कुसुमसंपदा॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.4",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "4",
+      "sort_order": 4,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वमद्भिर्मधुरान् गन्धान् सर्वतः स्वभ्यलङ्कृते। विहरन्तं जितात्मानमात्रेयमृषिवन्दितम्॥",
+      "transliteration": "vamadbhirmadhurān gandhān sarvataḥ svabhyalaṅkṛte/ viharantaṃ jitātmānamātreyamṛṣivanditam//",
+      "pada_breaks": [
+        "वमद्भिर्मधुरान् गन्धान् सर्वतः स्वभ्यलङ्कृते।",
+        "विहरन्तं जितात्मानमात्रेयमृषिवन्दितम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.5",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "5",
+      "sort_order": 5,
+      "meter": "Padya",
+      "sanskrit_devanagari": "महर्षिभिः परिवृतं सर्वभूतहिते रसम्। अग्निवेशो गुरुं काले विनयादिदमुक्तवान्॥",
+      "transliteration": "maharṣibhiḥ parivṛtaṃ sarvabhūtahite rasam/ agniveśo guruṃ kāle vinayādidamuktavān//",
+      "pada_breaks": [
+        "महर्षिभिः परिवृतं सर्वभूतहिते रसम्।",
+        "अग्निवेशो गुरुं काले विनयादिदमुक्तवान्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.6",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "6",
+      "sort_order": 6,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भगवन्! दारुणं रोगमाशीविषविषोपमम्। विसर्पन्तं शरीरेषु देहिनामुपलक्सये॥",
+      "transliteration": "bhagavan! dāruṇaṃ rogamāśīviṣaviṣopamam/ visarpantaṃ śarīreṣu dehināmupalaksaye//",
+      "pada_breaks": [
+        "भगवन्! दारुणं रोगमाशीविषविषोपमम्।",
+        "विसर्पन्तं शरीरेषु देहिनामुपलक्सये॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.7",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "7",
+      "sort_order": 7,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सहसैव नरास्तेन परीताः शीघ्रकारिणा। विनश्यन्त्यनुपक्रान्तास्तत्र नः संशयो महान्॥",
+      "transliteration": "sahasaiva narāstena parītāḥ śīghrakāriṇā/ vinaśyantyanupakrāntāstatra naḥ saṃśayo mahān//",
+      "pada_breaks": [
+        "सहसैव नरास्तेन परीताः शीघ्रकारिणा।",
+        "विनश्यन्त्यनुपक्रान्तास्तत्र नः संशयो महान्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.8",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "8",
+      "sort_order": 8,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स नाम्ना केन विज्ञेयः संज्ञितः केन हेतुना। कतिभेदः कियद्धातुः किंनिदानः किमाश्रयः॥",
+      "transliteration": "sa nāmnā kena vijñeyaḥ saṃjñitaḥ kena hetunā/ katibhedaḥ kiyaddhātuḥ kiṃnidānaḥ kimāśrayaḥ//",
+      "pada_breaks": [
+        "स नाम्ना केन विज्ञेयः संज्ञितः केन हेतुना।",
+        "कतिभेदः कियद्धातुः किंनिदानः किमाश्रयः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.9",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "9",
+      "sort_order": 9,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सुखसाध्यः कृच्छ्रसाध्यो ज्ञेयो यश्चानुपक्रमः। कथं कैर्लक्षणैः किं च भगवन्! तस्य भेषजम्॥",
+      "transliteration": "sukhasādhyaḥ kṛcchrasādhyo jñeyo yaścānupakramaḥ/ kathaṃ kairlakṣaṇaiḥ kiṃ ca bhagavan! tasya bheṣajam//",
+      "pada_breaks": [
+        "सुखसाध्यः कृच्छ्रसाध्यो ज्ञेयो यश्चानुपक्रमः।",
+        "कथं कैर्लक्षणैः किं च भगवन्! तस्य भेषजम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.10",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "10",
+      "sort_order": 10,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तदग्निवेशस्य वचः श्रुत्वाआत्रेयः पुनर्वसुः। यथावदखिलं सर्वं प्रोवाच मुनिसत्तमः॥",
+      "transliteration": "tadagniveśasya vacaḥ śrutvāātreyaḥ punarvasuḥ/ yathāvadakhilaṃ sarvaṃ provāca munisattamaḥ//",
+      "pada_breaks": [
+        "तदग्निवेशस्य वचः श्रुत्वाआत्रेयः पुनर्वसुः।",
+        "यथावदखिलं सर्वं प्रोवाच मुनिसत्तमः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): śrutvāātreyaḥ vs SARIT śrutvā++ātreyaḥ."
+    },
+    {
+      "id": "CS.CI.21.11",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "11",
+      "sort_order": 11,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विविधं सर्पति यतो विसर्पस्तेन स स्मृतः। परिसर्पोअथवा नाम्ना सर्वतः परिसर्पणात्॥",
+      "transliteration": "vividhaṃ sarpati yato visarpastena sa smṛtaḥ/ parisarpoathavā nāmnā sarvataḥ parisarpaṇāt//",
+      "pada_breaks": [
+        "विविधं सर्पति यतो विसर्पस्तेन स स्मृतः।",
+        "परिसर्पोअथवा नाम्ना सर्वतः परिसर्पणात्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): parisarpoathavā vs SARIT parisarpo 'thavā."
+    },
+    {
+      "id": "CS.CI.21.12",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "12",
+      "sort_order": 12,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स च सप्तविधो दोषैर्विज्ञेयः सप्तधातुकः। पृथक् त्रयस्त्रिभिश्चैको विसर्पो द्वन्द्वजास्त्रयः॥",
+      "transliteration": "sa ca saptavidho doṣairvijñeyaḥ saptadhātukaḥ/ pṛthak trayastribhiścaiko visarpo dvandvajāstrayaḥ//",
+      "pada_breaks": [
+        "स च सप्तविधो दोषैर्विज्ञेयः सप्तधातुकः।",
+        "पृथक् त्रयस्त्रिभिश्चैको विसर्पो द्वन्द्वजास्त्रयः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.13",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "13",
+      "sort_order": 13,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वातिकः पैत्तिकश्चैव कफजः सान्निपातिकः। चत्वार एते विसर्पा वक्ष्यन्ते द्वन्द्वजास्त्रयः॥",
+      "transliteration": "vātikaḥ paittikaścaiva kaphajaḥ sānnipātikaḥ/ catvāra ete visarpā vakṣyante dvandvajāstrayaḥ//",
+      "pada_breaks": [
+        "वातिकः पैत्तिकश्चैव कफजः सान्निपातिकः।",
+        "चत्वार एते विसर्पा वक्ष्यन्ते द्वन्द्वजास्त्रयः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.14",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "14",
+      "sort_order": 14,
+      "meter": "Padya",
+      "sanskrit_devanagari": "आग्नेयो वातपित्ताभ्यां ग्रन्थ्याख्यः कफवातजः। यस्तु कर्दमको घोरः स पित्तकफसंभवः॥",
+      "transliteration": "āgneyo vātapittābhyāṃ granthyākhyaḥ kaphavātajaḥ/ yastu kardamako ghoraḥ sa pittakaphasaṃbhavaḥ//",
+      "pada_breaks": [
+        "आग्नेयो वातपित्ताभ्यां ग्रन्थ्याख्यः कफवातजः।",
+        "यस्तु कर्दमको घोरः स पित्तकफसंभवः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.15",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "15",
+      "sort_order": 15,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रक्तं लसीका त्वङ्नांसं दूष्यं दोषास्त्रयो मलाः। विसर्पाणां समुत्पत्तौ विज्ञेयाः सप्त धातवः॥",
+      "transliteration": "raktaṃ lasīkā tvaṅnāṃsaṃ dūṣyaṃ doṣāstrayo malāḥ/ visarpāṇāṃ samutpattau vijñeyāḥ sapta dhātavaḥ//",
+      "pada_breaks": [
+        "रक्तं लसीका त्वङ्नांसं दूष्यं दोषास्त्रयो मलाः।",
+        "विसर्पाणां समुत्पत्तौ विज्ञेयाः सप्त धातवः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.16",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "16",
+      "sort_order": 16,
+      "meter": "Padya",
+      "sanskrit_devanagari": "लवणाम्लकटूष्णानां रसानामतिसेवनात्। दध्यम्लमस्तुशुक्तानां सुरासौवीरकस्य च॥",
+      "transliteration": "lavaṇāmlakaṭūṣṇānāṃ rasānāmatisevanāt/ dadhyamlamastuśuktānāṃ surāsauvīrakasya ca//",
+      "pada_breaks": [
+        "लवणाम्लकटूष्णानां रसानामतिसेवनात्।",
+        "दध्यम्लमस्तुशुक्तानां सुरासौवीरकस्य च॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.17",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "17",
+      "sort_order": 17,
+      "meter": "Padya",
+      "sanskrit_devanagari": "व्यापन्नबहुमद्योष्णरागषाडवसेवनात्। शाकानां हरितानां च सेवनाच्च विदाहिनाम्॥",
+      "transliteration": "vyāpannabahumadyoṣṇarāgaṣāḍavasevanāt/ śākānāṃ haritānāṃ ca sevanācca vidāhinām//",
+      "pada_breaks": [
+        "व्यापन्नबहुमद्योष्णरागषाडवसेवनात्।",
+        "शाकानां हरितानां च सेवनाच्च विदाहिनाम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.18",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "18",
+      "sort_order": 18,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कूर्चिकानां किलाटानां सेवनान्मन्दकस्य च। दध्नः शाण्डाकिपूर्वाणामासुतानां च सेवनात्॥",
+      "transliteration": "kūrcikānāṃ kilāṭānāṃ sevanānmandakasya ca/ dadhnaḥ śāṇḍākipūrvāṇāmāsutānāṃ ca sevanāt//",
+      "pada_breaks": [
+        "कूर्चिकानां किलाटानां सेवनान्मन्दकस्य च।",
+        "दध्नः शाण्डाकिपूर्वाणामासुतानां च सेवनात्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.19",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "19",
+      "sort_order": 19,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तिलमाषकुलत्थानां तैलानां पैष्टिकस्य च। ग्राम्यानूपौदकानां च मांसानां लशुनस्य च॥",
+      "transliteration": "tilamāṣakulatthānāṃ tailānāṃ paiṣṭikasya ca/ grāmyānūpaudakānāṃ ca māṃsānāṃ laśunasya ca//",
+      "pada_breaks": [
+        "तिलमाषकुलत्थानां तैलानां पैष्टिकस्य च।",
+        "ग्राम्यानूपौदकानां च मांसानां लशुनस्य च॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.20",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "20",
+      "sort_order": 20,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्रक्लिन्नानामसात्म्यानां विरुद्धानां च सेवनात्। अत्यादानाद्दिवास्वप्नादजीर्णाध्यशनात् क्षतात्॥",
+      "transliteration": "praklinnānāmasātmyānāṃ viruddhānāṃ ca sevanāt/ atyādānāddivāsvapnādajīrṇādhyaśanāt kṣatāt//",
+      "pada_breaks": [
+        "प्रक्लिन्नानामसात्म्यानां विरुद्धानां च सेवनात्।",
+        "अत्यादानाद्दिवास्वप्नादजीर्णाध्यशनात् क्षतात्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.21",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "21",
+      "sort_order": 21,
+      "meter": "Padya",
+      "sanskrit_devanagari": "क्षतबन्धप्रपतनाद्धर्मकर्मातिसेवनात्। विषवाताग्निदोषाच्च विसर्पाणां समुद्भवः॥",
+      "transliteration": "kṣatabandhaprapatanāddharmakarmātisevanāt/ viṣavātāgnidoṣācca visarpāṇāṃ samudbhavaḥ//",
+      "pada_breaks": [
+        "क्षतबन्धप्रपतनाद्धर्मकर्मातिसेवनात्।",
+        "विषवाताग्निदोषाच्च विसर्पाणां समुद्भवः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.22",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "22",
+      "sort_order": 22,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एतैर्निदानैर्व्यामिश्रैः कुपिता मारुतादयः। दूष्यान् संदूष्य रक्तादीन् विसर्पन्त्यहिताशिनाम्॥",
+      "transliteration": "etairnidānairvyāmiśraiḥ kupitā mārutādayaḥ/ dūṣyān saṃdūṣya raktādīn visarpantyahitāśinām//",
+      "pada_breaks": [
+        "एतैर्निदानैर्व्यामिश्रैः कुपिता मारुतादयः।",
+        "दूष्यान् संदूष्य रक्तादीन् विसर्पन्त्यहिताशिनाम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.23",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "23",
+      "sort_order": 23,
+      "meter": "Padya",
+      "sanskrit_devanagari": "बहिःश्रितः श्रितश्चान्तस्तथा चोभयसंश्रितः। विसर्पो बलमेतेषां ज्ञेयं गुरु यथोत्तरम्॥",
+      "transliteration": "bahiḥśritaḥ śritaścāntastathā cobhayasaṃśritaḥ/ visarpo balameteṣāṃ jñeyaṃ guru yathottaram//",
+      "pada_breaks": [
+        "बहिःश्रितः श्रितश्चान्तस्तथा चोभयसंश्रितः।",
+        "विसर्पो बलमेतेषां ज्ञेयं गुरु यथोत्तरम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.24",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "24",
+      "sort_order": 24,
+      "meter": "Padya",
+      "sanskrit_devanagari": "बहिर्मार्गाश्रितं साध्यमसाध्यमुभयाश्रितम्। विसर्पं दारुणं विद्यात् सुकृच्छ्रं त्वन्तराश्रयम्॥",
+      "transliteration": "bahirmārgāśritaṃ sādhyamasādhyamubhayāśritam/ visarpaṃ dāruṇaṃ vidyāt sukṛcchraṃ tvantarāśrayam//",
+      "pada_breaks": [
+        "बहिर्मार्गाश्रितं साध्यमसाध्यमुभयाश्रितम्।",
+        "विसर्पं दारुणं विद्यात् सुकृच्छ्रं त्वन्तराश्रयम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.25",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "25",
+      "sort_order": 25,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अन्तःप्रकुपिता दोषा विसर्पन्त्यन्तराश्रये। बहिर्बहिःप्रकुपिताः सर्वत्रोभयसंश्रिताः॥",
+      "transliteration": "antaḥprakupitā doṣā visarpantyantarāśraye/ bahirbahiḥprakupitāḥ sarvatrobhayasaṃśritāḥ//",
+      "pada_breaks": [
+        "अन्तःप्रकुपिता दोषा विसर्पन्त्यन्तराश्रये।",
+        "बहिर्बहिःप्रकुपिताः सर्वत्रोभयसंश्रिताः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.26",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "26",
+      "sort_order": 26,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मर्मोपघातात् संमोहादयनानां विघट्टनात्। तूष्णातियोगाद्वेगानां विषमाणां प्रवर्तनात्॥",
+      "transliteration": "marmopaghātāt saṃmohādayanānāṃ vighaṭṭanāt/ tūṣṇātiyogādvegānāṃ viṣamāṇāṃ pravartanāt//",
+      "pada_breaks": [
+        "मर्मोपघातात् संमोहादयनानां विघट्टनात्।",
+        "तूष्णातियोगाद्वेगानां विषमाणां प्रवर्तनात्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.27",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "27",
+      "sort_order": 27,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विद्याद्विसर्पमन्तर्जमाशु चाग्निबलक्षयात्। अतो विपर्ययाद्बाह्यमन्यैर्विद्यात् स्वलक्षणैः॥",
+      "transliteration": "vidyādvisarpamantarjamāśu cāgnibalakṣayāt/ ato viparyayādbāhyamanyairvidyāt svalakṣaṇaiḥ//",
+      "pada_breaks": [
+        "विद्याद्विसर्पमन्तर्जमाशु चाग्निबलक्षयात्।",
+        "अतो विपर्ययाद्बाह्यमन्यैर्विद्यात् स्वलक्षणैः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.28",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "28",
+      "sort_order": 28,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य सर्वाणि लिङ्गानि बलवद्यस्य कारणम्। यस्य चोपद्रवाः कष्टा मर्मगो यश्च हन्ति सः॥",
+      "transliteration": "yasya sarvāṇi liṅgāni balavadyasya kāraṇam/ yasya copadravāḥ kaṣṭā marmago yaśca hanti saḥ//",
+      "pada_breaks": [
+        "यस्य सर्वाणि लिङ्गानि बलवद्यस्य कारणम्।",
+        "यस्य चोपद्रवाः कष्टा मर्मगो यश्च हन्ति सः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.29",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "29",
+      "sort_order": 29,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रूक्षोष्णैः केवलो वायुः पूरणैर्वा समावृतः। प्रदुष्टो दूषयन् दूष्यान् विसर्पति यथाबलम्॥",
+      "transliteration": "rūkṣoṣṇaiḥ kevalo vāyuḥ pūraṇairvā samāvṛtaḥ/ praduṣṭo dūṣayan dūṣyān visarpati yathābalam//",
+      "pada_breaks": [
+        "रूक्षोष्णैः केवलो वायुः पूरणैर्वा समावृतः।",
+        "प्रदुष्टो दूषयन् दूष्यान् विसर्पति यथाबलम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.30",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "30",
+      "sort_order": 30,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तस्य रूपाणि --- भ्रमदवथुपिपासानिस्तोदशूलाङ्गमर्दोद्वेष्टनकम्पज्वरतमककासास्थिसंधिभेदविश्लेषणवेपनारोचकाविपाकाश्चक्षुषोराकुलत्वमस्रागमनं पिपीलिकासंचार इव चाङ्गेषु, यस्मिंश्चावकाशे विसर्पो विसर्पति सोअवकाशः श्यावारुणाभासः श्वयथुमान् निस्तोदभेदशूलायामसंकोचहर्षस्फुरणैरतिमात्रं प्रपीड्यते, अनुपक्रान्तश्चोपचीयते शीघ्रभेदैः स्फोटकैस्तनुभिररुणाभैः श्यावैर्वा तनुविशदारुणाल्पास्रावैः, विबद्धवातमूत्रपुरीषश्च भवति, निदानोक्तानि चास्य नोपशेरते विपरीतानि चोपशेरत इति वातविसर्पः॥",
+      "transliteration": "tasya rūpāṇi --- bhramadavathupipāsānistodaśūlāṅgamardodveṣṭanakampajvaratamakakāsāsthisaṃdhibhedaviśleṣaṇavepanārocakāvipākāścakṣuṣorākulatvamasrāgamanaṃ pipīlikāsaṃcāra iva cāṅgeṣu, yasmiṃścāvakāśe visarpo visarpati soavakāśaḥ śyāvāruṇābhāsaḥ śvayathumān nistodabhedaśūlāyāmasaṃkocaharṣasphuraṇairatimātraṃ prapīḍyate, anupakrāntaścopacīyate śīghrabhedaiḥ sphoṭakaistanubhiraruṇābhaiḥ śyāvairvā tanuviśadāruṇālpāsrāvaiḥ, vibaddhavātamūtrapurīṣaśca bhavati, nidānoktāni cāsya nopaśerate viparītāni copaśerata iti vātavisarpaḥ//",
+      "pada_breaks": [
+        "तस्य रूपाणि --- भ्रमदवथुपिपासानिस्तोदशूलाङ्गमर्दोद्वेष्टनकम्पज्वरतमककासास्थिसंधिभेदविश्लेषणवेपनारोचकाविपाकाश्चक्षुषोराकुलत्वमस्रागमनं पिपीलिकासंचार इव चाङ्गेषु, यस्मिंश्चावकाशे विसर्पो विसर्पति सोअवकाशः श्यावारुणाभासः श्वयथुमान् निस्तोदभेदशूलायामसंकोचहर्षस्फुरणैरतिमात्रं प्रपीड्यते, अनुपक्रान्तश्चोपचीयते शीघ्रभेदैः स्फोटकैस्तनुभिररुणाभैः श्यावैर्वा तनुविशदारुणाल्पास्रावैः, विबद्धवातमूत्रपुरीषश्च भवति, निदानोक्तानि चास्य नोपशेरते विपरीतानि चोपशेरत इति वातविसर्पः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): soavakāśaḥ vs SARIT so 'vakāśaḥ."
+    },
+    {
+      "id": "CS.CI.21.31",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "31",
+      "sort_order": 31,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पित्तमुष्णोपचारेण विदाह्यम्लाशनैश्चितम्। दूष्यान् संदूष्य धमनीः पूरयन् वै विसर्पति॥",
+      "transliteration": "pittamuṣṇopacāreṇa vidāhyamlāśanaiścitam/ dūṣyān saṃdūṣya dhamanīḥ pūrayan vai visarpati//",
+      "pada_breaks": [
+        "पित्तमुष्णोपचारेण विदाह्यम्लाशनैश्चितम्।",
+        "दूष्यान् संदूष्य धमनीः पूरयन् वै विसर्पति॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.32",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "32",
+      "sort_order": 32,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तस्य रूपाणि---ज्वरस्तृष्णा मूर्च्छा मोहश्छर्दिररोचकोअङ्गभेदः स्वेदोअतिमात्रमन्तर्दाहः प्रलापः शिरोरुक् चक्षुषोराकुलत्वमस्वप्नमरतिर्भ्रमः शीतवातवारितर्षोअतिमात्रं हरितहारिद्रनेत्रमूत्रवर्चस्त्वं हरितहारिद्ररूपदर्शनं च, यस्मिंश्चावकाशे विसर्पोअनुसर्पति सोअवकाशस्ताम्रहरितहारिद्रनीलकृष्णरक्तानां वर्णानामन्यतमं पुष्यति, सोत्सेधैश्चातिमात्रं दाहसंभेदनपरीतैः स्फोटकैरुपचीयते तुल्यवर्णास्रावैश्चिरपाकैश्च, निदानोक्तानि चास्य नोपशेरते विपरीतानि चोपशेरति इति पित्तविसर्पः॥",
+      "transliteration": "tasya rūpāṇi---jvarastṛṣṇā mūrcchā mohaśchardirarocakoaṅgabhedaḥ svedoatimātramantardāhaḥ pralāpaḥ śiroruk cakṣuṣorākulatvamasvapnamaratirbhramaḥ śītavātavāritarṣoatimātraṃ haritahāridranetramūtravarcastvaṃ haritahāridrarūpadarśanaṃ ca, yasmiṃścāvakāśe visarpoanusarpati soavakāśastāmraharitahāridranīlakṛṣṇaraktānāṃ varṇānāmanyatamaṃ puṣyati, sotsedhaiścātimātraṃ dāhasaṃbhedanaparītaiḥ sphoṭakairupacīyate tulyavarṇāsrāvaiścirapākaiśca, nidānoktāni cāsya nopaśerate viparītāni copaśerati iti pittavisarpaḥ//",
+      "pada_breaks": [
+        "तस्य रूपाणि---ज्वरस्तृष्णा मूर्च्छा मोहश्छर्दिररोचकोअङ्गभेदः स्वेदोअतिमात्रमन्तर्दाहः प्रलापः शिरोरुक् चक्षुषोराकुलत्वमस्वप्नमरतिर्भ्रमः शीतवातवारितर्षोअतिमात्रं हरितहारिद्रनेत्रमूत्रवर्चस्त्वं हरितहारिद्ररूपदर्शनं च, यस्मिंश्चावकाशे विसर्पोअनुसर्पति सोअवकाशस्ताम्रहरितहारिद्रनीलकृष्णरक्तानां वर्णानामन्यतमं पुष्यति, सोत्सेधैश्चातिमात्रं दाहसंभेदनपरीतैः स्फोटकैरुपचीयते तुल्यवर्णास्रावैश्चिरपाकैश्च, निदानोक्तानि चास्य नोपशेरते विपरीतानि चोपशेरति इति पित्तविसर्पः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): mohaśchardirarocakoaṅgabhedaḥ svedoatimātramantardāhaḥ vs SARIT mohaśchardirarocako 'ṅgabhedaḥ svedo 'timātramantardāhaḥ; śītavātavāritarṣoatimātraṃ vs SARIT śītavātavāritarṣo 'timātraṃ; visarpoanusarpati soavakāśastāmraharitahāridranīlakṛṣṇaraktānāṃ vs SARIT visarpo 'nusarpati so 'vakāśastāmraharitahāridranīlakṛṣṇaraktānāṃ."
+    },
+    {
+      "id": "CS.CI.21.33",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "33",
+      "sort_order": 33,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्वाद्वम्ललवणस्निग्धगुर्वन्नस्वप्नसंचितः। कफः संदूषयन् दूष्यान् कृच्छ्रमङ्गे विसर्पति॥",
+      "transliteration": "svādvamlalavaṇasnigdhagurvannasvapnasaṃcitaḥ/ kaphaḥ saṃdūṣayan dūṣyān kṛcchramaṅge visarpati//",
+      "pada_breaks": [
+        "स्वाद्वम्ललवणस्निग्धगुर्वन्नस्वप्नसंचितः।",
+        "कफः संदूषयन् दूष्यान् कृच्छ्रमङ्गे विसर्पति॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.34",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "34",
+      "sort_order": 34,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तस्य रूपाणि---शीतकः शीतज्वरो गौरवं निद्रा तन्द्राअरोचको मधुरास्यत्वमास्योपलेपो निष्ठीविका छर्दिरालस्यं स्तैमित्यमग्निनाशो दौर्बल्यं च, यस्मिंश्चावकाशे विसर्पोअनुसर्पति सोअवकाशः श्वयथुमान् पाण्डुर्नातिरक्तः स्नेहसुप्तिस्तम्भगौरवैरन्वितोअल्पवेदनः कृच्छ्रपाकैश्चिरकारिभिर्बहुलत्वगुपलेपैः स्फोटैः श्वेतपाण्डुभिरनुबध्यते, प्रभिन्नस्तु श्वेतं पिच्छिलं तन्तुमद्घनमनुबद्धं स्निग्धमास्रावं स्रवति, ऊर्ध्वं च गुरुभिः स्थिरैर्जालावततैः स्निग्धैर्बहुलत्वगुपलेपैर्व्रणैरनुबध्यतेअनुषङ्गी च भवति, श्वेतनखनयनवदनत्वङ्मूत्रवर्चस्त्वं, निदानोक्तानि चास्य नोपशेरते विपरीतानि चोपशेरत इति श्लेष्मविसर्पः॥",
+      "transliteration": "tasya rūpāṇi---śītakaḥ śītajvaro gauravaṃ nidrā tandrāarocako madhurāsyatvamāsyopalepo niṣṭhīvikā chardirālasyaṃ staimityamagnināśo daurbalyaṃ ca, yasmiṃścāvakāśe visarpoanusarpati soavakāśaḥ śvayathumān pāṇḍurnātiraktaḥ snehasuptistambhagauravairanvitoalpavedanaḥ kṛcchrapākaiścirakāribhirbahulatvagupalepaiḥ sphoṭaiḥ śvetapāṇḍubhiranubadhyate, prabhinnastu śvetaṃ picchilaṃ tantumadghanamanubaddhaṃ snigdhamāsrāvaṃ sravati, ūrdhvaṃ ca gurubhiḥ sthirairjālāvatataiḥ snigdhairbahulatvagupalepairvraṇairanubadhyateanuṣaṅgī ca bhavati, śvetanakhanayanavadanatvaṅmūtravarcastvaṃ, nidānoktāni cāsya nopaśerate viparītāni copaśerata iti śleṣmavisarpaḥ//",
+      "pada_breaks": [
+        "तस्य रूपाणि---शीतकः शीतज्वरो गौरवं निद्रा तन्द्राअरोचको मधुरास्यत्वमास्योपलेपो निष्ठीविका छर्दिरालस्यं स्तैमित्यमग्निनाशो दौर्बल्यं च, यस्मिंश्चावकाशे विसर्पोअनुसर्पति सोअवकाशः श्वयथुमान् पाण्डुर्नातिरक्तः स्नेहसुप्तिस्तम्भगौरवैरन्वितोअल्पवेदनः कृच्छ्रपाकैश्चिरकारिभिर्बहुलत्वगुपलेपैः स्फोटैः श्वेतपाण्डुभिरनुबध्यते, प्रभिन्नस्तु श्वेतं पिच्छिलं तन्तुमद्घनमनुबद्धं स्निग्धमास्रावं स्रवति, ऊर्ध्वं च गुरुभिः स्थिरैर्जालावततैः स्निग्धैर्बहुलत्वगुपलेपैर्व्रणैरनुबध्यतेअनुषङ्गी च भवति, श्वेतनखनयनवदनत्वङ्मूत्रवर्चस्त्वं, निदानोक्तानि चास्य नोपशेरते विपरीतानि चोपशेरत इति श्लेष्मविसर्पः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): tandrāarocako vs SARIT tandrā 'rocako; visarpoanusarpati soavakāśaḥ vs SARIT visarpo 'nusarpati so 'vakāśaḥ; snehasuptistambhagauravairanvitoalpavedanaḥ vs SARIT snehasuptistambhagauravairanvito 'lpavedanaḥ; snigdhairbahulatvagupalepairvraṇairanubadhyateanuṣaṅgī vs SARIT snigdhairbahulatvagupalepairvraṇairanubadhyate 'nuṣaṅgī."
+    },
+    {
+      "id": "CS.CI.21.35",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "35",
+      "sort_order": 35,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वातपित्तं प्रकुपितमतिमात्रं स्वहेतुभिः। परस्परं लब्धबलं दहद्गात्रं विसर्पति॥",
+      "transliteration": "vātapittaṃ prakupitamatimātraṃ svahetubhiḥ/ parasparaṃ labdhabalaṃ dahadgātraṃ visarpati//",
+      "pada_breaks": [
+        "वातपित्तं प्रकुपितमतिमात्रं स्वहेतुभिः।",
+        "परस्परं लब्धबलं दहद्गात्रं विसर्पति॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.36",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "36",
+      "sort_order": 36,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तदुपतापादातुरः सर्वशरीरमङ्गारैरिवाकीर्यमाणं मन्यते, छर्द्यतीसारमूर्च्छादाहमोहज्वरतमकारोचकास्थिसंधिभेदतृष्णाविपाकाङ्गभेदादिभिश्चाभिभूयते, यं यं चावकाशं विसर्पोअनुसर्पति सोअवकाशः शान्ताङ्गारप्रकाशोअतिरक्तो वा भवति, अग्निदग्धप्रकारैश्च स्फोटैरुपचीयते, स शीघ्रगत्वादाश्वेव मर्मानुसारी भवति, मर्मणि चोपतप्ते पवनोअतिबलो भिनत्त्यङ्गान्यतिमात्रं प्रमोहयति संज्ञां, हिक्काश्वासौ जनयति, नाशयति निद्रां, स नष्टनिद्रः प्रमूढसंज्ञो व्यथितचेता न क्वचन सुखमुपलभते, अरतिपरीतः स्थानादासनाच्छय्यां क्रान्तुमिच्छति, क्लिष्टभूयिष्टश्चाशु निद्रां भजति, दुर्बलो दुःखप्रबोधश्च भवति; तमेवंविधमग्निविसर्पपरीतमचिकित्स्यं विद्यात्॥",
+      "transliteration": "tadupatāpādāturaḥ sarvaśarīramaṅgārairivākīryamāṇaṃ manyate, chardyatīsāramūrcchādāhamohajvaratamakārocakāsthisaṃdhibhedatṛṣṇāvipākāṅgabhedādibhiścābhibhūyate, yaṃ yaṃ cāvakāśaṃ visarpoanusarpati soavakāśaḥ śāntāṅgāraprakāśoatirakto vā bhavati, agnidagdhaprakāraiśca sphoṭairupacīyate, sa śīghragatvādāśveva marmānusārī bhavati, marmaṇi copatapte pavanoatibalo bhinattyaṅgānyatimātraṃ pramohayati saṃjñāṃ, hikkāśvāsau janayati, nāśayati nidrāṃ, sa naṣṭanidraḥ pramūḍhasaṃjño vyathitacetā na kvacana sukhamupalabhate, aratiparītaḥ sthānādāsanācchayyāṃ krāntumicchati, kliṣṭabhūyiṣṭaścāśu nidrāṃ bhajati, durbalo duḥkhaprabodhaśca bhavati; tamevaṃvidhamagnivisarpaparītamacikitsyaṃ vidyāt//",
+      "pada_breaks": [
+        "तदुपतापादातुरः सर्वशरीरमङ्गारैरिवाकीर्यमाणं मन्यते, छर्द्यतीसारमूर्च्छादाहमोहज्वरतमकारोचकास्थिसंधिभेदतृष्णाविपाकाङ्गभेदादिभिश्चाभिभूयते, यं यं चावकाशं विसर्पोअनुसर्पति सोअवकाशः शान्ताङ्गारप्रकाशोअतिरक्तो वा भवति, अग्निदग्धप्रकारैश्च स्फोटैरुपचीयते, स शीघ्रगत्वादाश्वेव मर्मानुसारी भवति, मर्मणि चोपतप्ते पवनोअतिबलो भिनत्त्यङ्गान्यतिमात्रं प्रमोहयति संज्ञां, हिक्काश्वासौ जनयति, नाशयति निद्रां, स नष्टनिद्रः प्रमूढसंज्ञो व्यथितचेता न क्वचन सुखमुपलभते, अरतिपरीतः स्थानादासनाच्छय्यां क्रान्तुमिच्छति, क्लिष्टभूयिष्टश्चाशु निद्रां भजति, दुर्बलो दुःखप्रबोधश्च भवति; तमेवंविधमग्निविसर्पपरीतमचिकित्स्यं विद्यात्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): visarpoanusarpati soavakāśaḥ śāntāṅgāraprakāśoatirakto vs SARIT visarpo 'nusarpati so 'vakāśaḥ śāntāṅgāraprakāśo 'tirakto; pavanoatibalo vs SARIT pavano 'tibalo."
+    },
+    {
+      "id": "CS.CI.21.37",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "37",
+      "sort_order": 37,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कफपित्तं प्रकुपित्तं बलवत् स्वेन हेतुना। विसर्पत्येकदेशे तु प्रक्लेदयति देहिनम्॥",
+      "transliteration": "kaphapittaṃ prakupittaṃ balavat svena hetunā/ visarpatyekadeśe tu prakledayati dehinam//",
+      "pada_breaks": [
+        "कफपित्तं प्रकुपित्तं बलवत् स्वेन हेतुना।",
+        "विसर्पत्येकदेशे तु प्रक्लेदयति देहिनम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.38",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "38",
+      "sort_order": 38,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तद्विकाराः---शीतज्वरः शिरोगुरुत्वं दाहः स्तैमित्यमङ्गावसदनं निद्रा तन्द्रा मोहोअन्नद्वेषः प्रलापोअग्निनाशो दौर्बल्यमस्थिभेदो मूर्च्छा पिपासा स्रोतसां प्रलेपो जाड्यमिन्द्रियाणां प्रायोपवेशनमङ्गविक्षेपोअङ्गमर्दोअरतिरौत्सुक्यं चोपजायते, प्रायश्चामाशये विसर्पत्यलसक एकदेशग्राही च, यस्मिंश्चावकाशे विसर्पो विसर्पति सोअवकाशो रक्तपीतपाण्डुपिडकावकीर्ण इव मेचकाभः कालो मलिनः स्निधो बहूष्मा गुरुः स्तिमितवेदनः श्वयथुमान् गम्भीरपाको निरास्रावः शीघ्रक्लेदः स्विन्नक्लिन्नपूतिमांसत्वक् केअमेणाल्परुक् परामृष्टोअवदीर्यते कर्दम इवावपीडितोअन्तरं प्रयच्छत्युपक्लिन्नपूतिमांसत्यागी सिरास्नायुसंदर्शी कुणपगन्धी च भवति संज्ञास्मृतिहन्ता च; तं कर्दमविसर्पपरीतमचिकित्स्यं विद्यात्॥",
+      "transliteration": "tadvikārāḥ---śītajvaraḥ śirogurutvaṃ dāhaḥ staimityamaṅgāvasadanaṃ nidrā tandrā mohoannadveṣaḥ pralāpoagnināśo daurbalyamasthibhedo mūrcchā pipāsā srotasāṃ pralepo jāḍyamindriyāṇāṃ prāyopaveśanamaṅgavikṣepoaṅgamardoaratirautsukyaṃ copajāyate, prāyaścāmāśaye visarpatyalasaka ekadeśagrāhī ca, yasmiṃścāvakāśe visarpo visarpati soavakāśo raktapītapāṇḍupiḍakāvakīrṇa iva mecakābhaḥ kālo malinaḥ snidho bahūṣmā guruḥ stimitavedanaḥ śvayathumān gambhīrapāko nirāsrāvaḥ śīghrakledaḥ svinnaklinnapūtimāṃsatvak keameṇālparuk parāmṛṣṭoavadīryate kardama ivāvapīḍitoantaraṃ prayacchatyupaklinnapūtimāṃsatyāgī sirāsnāyusaṃdarśī kuṇapagandhī ca bhavati saṃjñāsmṛtihantā ca; taṃ kardamavisarpaparītamacikitsyaṃ vidyāt//",
+      "pada_breaks": [
+        "तद्विकाराः---शीतज्वरः शिरोगुरुत्वं दाहः स्तैमित्यमङ्गावसदनं निद्रा तन्द्रा मोहोअन्नद्वेषः प्रलापोअग्निनाशो दौर्बल्यमस्थिभेदो मूर्च्छा पिपासा स्रोतसां प्रलेपो जाड्यमिन्द्रियाणां प्रायोपवेशनमङ्गविक्षेपोअङ्गमर्दोअरतिरौत्सुक्यं चोपजायते, प्रायश्चामाशये विसर्पत्यलसक एकदेशग्राही च, यस्मिंश्चावकाशे विसर्पो विसर्पति सोअवकाशो रक्तपीतपाण्डुपिडकावकीर्ण इव मेचकाभः कालो मलिनः स्निधो बहूष्मा गुरुः स्तिमितवेदनः श्वयथुमान् गम्भीरपाको निरास्रावः शीघ्रक्लेदः स्विन्नक्लिन्नपूतिमांसत्वक् केअमेणाल्परुक् परामृष्टोअवदीर्यते कर्दम इवावपीडितोअन्तरं प्रयच्छत्युपक्लिन्नपूतिमांसत्यागी सिरास्नायुसंदर्शी कुणपगन्धी च भवति संज्ञास्मृतिहन्ता च; तं कर्दमविसर्पपरीतमचिकित्स्यं विद्यात्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): mohoannadveṣaḥ pralāpoagnināśo vs SARIT moho 'nnadveṣaḥ pralāpo 'gnināśo; prāyopaveśanamaṅgavikṣepoaṅgamardoaratirautsukyaṃ vs SARIT prāyopaveśanamaṅgavikṣepo 'ṅgamardo 'ratirautsukyaṃ; soavakāśo vs SARIT so 'vakāśo; parāmṛṣṭoavadīryate vs SARIT parāmṛṣṭo 'vadīryate."
+    },
+    {
+      "id": "CS.CI.21.39",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "39",
+      "sort_order": 39,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "स्थिरगुरुकठिनमधुरशीतस्निग्धान्नपानाभिष्यन्दिसेविनामव्यायामादिसेविनामप्रतिकर्मशीलानां श्लेष्मा वायुश्च प्रकोपमापद्यते, तावुभौ दुष्टप्रवृद्धावतिबलौ प्रदूष्य दूष्यान् विसर्पाय कल्पेते; तत्र वायुः श्लेष्मणा विबद्धमार्गस्तमेव श्लेष्माणमनेकधा भिन्दन् क्रमेण ग्रन्थिमालां कृच्छ्रपाकसाध्यां कफाशये संजनयति, उत्सन्नरक्तस्य वा प्रदूष्य रक्तं सिरास्नायुमांसत्वगाश्रितं ग्रन्थीनां मालां कुरुते तीव्ररुजानां स्थूलानामणूनां वा दीर्घवृत्तरक्तानां, तदुपतापाज्ज्वरातिसारकासहिक्काश्वासशोषप्रमोहवैवर्ण्यारोचकाविपाकप्रसेकच्छर्दिर्मूर्च्छङ्गभङ्गनिद्रारतिसदनाद्याः प्रादुर्भवन्त्युपद्रवाः; स एतैरुपद्रुतः सर्वकर्मणां विषयमतिपतितो विवर्जनीयो भवतीति ग्रन्थिविसर्पः॥",
+      "transliteration": "sthiragurukaṭhinamadhuraśītasnigdhānnapānābhiṣyandisevināmavyāyāmādisevināmapratikarmaśīlānāṃ śleṣmā vāyuśca prakopamāpadyate, tāvubhau duṣṭapravṛddhāvatibalau pradūṣya dūṣyān visarpāya kalpete; tatra vāyuḥ śleṣmaṇā vibaddhamārgastameva śleṣmāṇamanekadhā bhindan krameṇa granthimālāṃ kṛcchrapākasādhyāṃ kaphāśaye saṃjanayati, utsannaraktasya vā pradūṣya raktaṃ sirāsnāyumāṃsatvagāśritaṃ granthīnāṃ mālāṃ kurute tīvrarujānāṃ sthūlānāmaṇūnāṃ vā dīrghavṛttaraktānāṃ, tadupatāpājjvarātisārakāsahikkāśvāsaśoṣapramohavaivarṇyārocakāvipākaprasekacchardirmūrcchaṅgabhaṅganidrāratisadanādyāḥ prādurbhavantyupadravāḥ; sa etairupadrutaḥ sarvakarmaṇāṃ viṣayamatipatito vivarjanīyo bhavatīti granthivisarpaḥ//",
+      "pada_breaks": [
+        "स्थिरगुरुकठिनमधुरशीतस्निग्धान्नपानाभिष्यन्दिसेविनामव्यायामादिसेविनामप्रतिकर्मशीलानां श्लेष्मा वायुश्च प्रकोपमापद्यते, तावुभौ दुष्टप्रवृद्धावतिबलौ प्रदूष्य दूष्यान् विसर्पाय कल्पेते; तत्र वायुः श्लेष्मणा विबद्धमार्गस्तमेव श्लेष्माणमनेकधा भिन्दन् क्रमेण ग्रन्थिमालां कृच्छ्रपाकसाध्यां कफाशये संजनयति, उत्सन्नरक्तस्य वा प्रदूष्य रक्तं सिरास्नायुमांसत्वगाश्रितं ग्रन्थीनां मालां कुरुते तीव्ररुजानां स्थूलानामणूनां वा दीर्घवृत्तरक्तानां, तदुपतापाज्ज्वरातिसारकासहिक्काश्वासशोषप्रमोहवैवर्ण्यारोचकाविपाकप्रसेकच्छर्दिर्मूर्च्छङ्गभङ्गनिद्रारतिसदनाद्याः प्रादुर्भवन्त्युपद्रवाः; स एतैरुपद्रुतः सर्वकर्मणां विषयमतिपतितो विवर्जनीयो भवतीति ग्रन्थिविसर्पः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.40",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "40",
+      "sort_order": 40,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "उपद्रवस्तु खलु रोगोत्तरकालजो रोगाश्रयो रोग एव स्थूलोअणुर्वा, रोगात् पश्चाज्जायत इत्युपद्रवसंज्ञः। तत्र प्रधानो व्याधिः, व्याधेर्गुणभूत उपद्रवः, तस्य प्रायः प्रधानप्रशमे प्रशमो भवति। स तु पीडाकरतरो भवति पश्चादुत्पद्यमानो व्याधिपरिक्लिष्टशरीरत्वात्; तस्मादुपद्रवं त्वरमाणोअभिबाधेत॥",
+      "transliteration": "upadravastu khalu rogottarakālajo rogāśrayo roga eva sthūloaṇurvā, rogāt paścājjāyata ityupadravasaṃjñaḥ/ tatra pradhāno vyādhiḥ, vyādherguṇabhūta upadravaḥ, tasya prāyaḥ pradhānapraśame praśamo bhavati/ sa tu pīḍākarataro bhavati paścādutpadyamāno vyādhiparikliṣṭaśarīratvāt; tasmādupadravaṃ tvaramāṇoabhibādheta//",
+      "pada_breaks": [
+        "उपद्रवस्तु खलु रोगोत्तरकालजो रोगाश्रयो रोग एव स्थूलोअणुर्वा, रोगात् पश्चाज्जायत इत्युपद्रवसंज्ञः।",
+        "तत्र प्रधानो व्याधिः, व्याधेर्गुणभूत उपद्रवः, तस्य प्रायः प्रधानप्रशमे प्रशमो भवति।",
+        "स तु पीडाकरतरो भवति पश्चादुत्पद्यमानो व्याधिपरिक्लिष्टशरीरत्वात्; तस्मादुपद्रवं त्वरमाणोअभिबाधेत॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): sthūloaṇurvā, vs SARIT sthūlo 'ṇurvā,; tvaramāṇoabhibādheta vs SARIT tvaramāṇo 'bhibādheta."
+    },
+    {
+      "id": "CS.CI.21.41",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "41",
+      "sort_order": 41,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "सर्वायतनसमुत्थं सर्वलिङ्गव्यापिनं सर्वधात्वनुसारिणमाशुकारिणं महात्ययिकमिति सन्निपातविसर्पमचिकित्स्यं विद्यात्॥",
+      "transliteration": "sarvāyatanasamutthaṃ sarvaliṅgavyāpinaṃ sarvadhātvanusāriṇamāśukāriṇaṃ mahātyayikamiti sannipātavisarpamacikitsyaṃ vidyāt//",
+      "pada_breaks": [
+        "सर्वायतनसमुत्थं सर्वलिङ्गव्यापिनं सर्वधात्वनुसारिणमाशुकारिणं महात्ययिकमिति सन्निपातविसर्पमचिकित्स्यं विद्यात्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.42",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "42",
+      "sort_order": 42,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तत्र वातपित्तश्लेष्मनिमित्ता विसर्पास्त्रयः साध्याभवन्ति; अग्निकर्दमाख्यौ पुनरनुपसृष्टे मर्मणि अनुपगते वा सिरास्नायुमांसक्लेदे साधारणक्रियाभिरुभाअवेवाभ्यस्यमानौ प्रशान्तिमापद्येयाताम्, अनादरोपक्रान्तः पुनस्तयोरन्यतरो हन्याद्देहमाश्वेवाशीविषवत्; तथा ग्रन्थिविसर्पमजातोपद्रवमारभेत चिकित्सितुम्, उपद्रवोपद्रुतं त्वेनं परिहरेत्; सन्निपातजं तु सर्वधात्वनुसारित्वादाशुकारित्वाद्विरुद्धोपक्रमत्वाच्चासाध्यं विद्यात्॥",
+      "transliteration": "tatra vātapittaśleṣmanimittā visarpāstrayaḥ sādhyābhavanti; agnikardamākhyau punaranupasṛṣṭe marmaṇi anupagate vā sirāsnāyumāṃsaklede sādhāraṇakriyābhirubhāavevābhyasyamānau praśāntimāpadyeyātām, anādaropakrāntaḥ punastayoranyataro hanyāddehamāśvevāśīviṣavat; tathā granthivisarpamajātopadravamārabheta cikitsitum, upadravopadrutaṃ tvenaṃ pariharet; sannipātajaṃ tu sarvadhātvanusāritvādāśukāritvādviruddhopakramatvāccāsādhyaṃ vidyāt//",
+      "pada_breaks": [
+        "तत्र वातपित्तश्लेष्मनिमित्ता विसर्पास्त्रयः साध्याभवन्ति; अग्निकर्दमाख्यौ पुनरनुपसृष्टे मर्मणि अनुपगते वा सिरास्नायुमांसक्लेदे साधारणक्रियाभिरुभाअवेवाभ्यस्यमानौ प्रशान्तिमापद्येयाताम्, अनादरोपक्रान्तः पुनस्तयोरन्यतरो हन्याद्देहमाश्वेवाशीविषवत्; तथा ग्रन्थिविसर्पमजातोपद्रवमारभेत चिकित्सितुम्, उपद्रवोपद्रुतं त्वेनं परिहरेत्; सन्निपातजं तु सर्वधात्वनुसारित्वादाशुकारित्वाद्विरुद्धोपक्रमत्वाच्चासाध्यं विद्यात्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.43",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "43",
+      "sort_order": 43,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तत्र साध्यानां साधनमनुव्याख्यास्यामः॥",
+      "transliteration": "tatra sādhyānāṃ sādhanamanuvyākhyāsyāmaḥ//",
+      "pada_breaks": [
+        "तत्र साध्यानां साधनमनुव्याख्यास्यामः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.44",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "44",
+      "sort_order": 44,
+      "meter": "Padya",
+      "sanskrit_devanagari": "लङ्घनोल्लेखने शस्ते तिक्तकानां च सेवनम्। कफस्थानगते सामे रूक्षशीतैः प्रलेपयेत्॥",
+      "transliteration": "laṅghanollekhane śaste tiktakānāṃ ca sevanam/ kaphasthānagate sāme rūkṣaśītaiḥ pralepayet//",
+      "pada_breaks": [
+        "लङ्घनोल्लेखने शस्ते तिक्तकानां च सेवनम्।",
+        "कफस्थानगते सामे रूक्षशीतैः प्रलेपयेत्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.45",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "45",
+      "sort_order": 45,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पित्तस्थानगतेअप्येतत् सामे कुर्याच्छिकित्सितम्। शोणितस्यावसेकं च विरेकं च विशेषतः॥",
+      "transliteration": "pittasthānagateapyetat sāme kuryācchikitsitam/ śoṇitasyāvasekaṃ ca virekaṃ ca viśeṣataḥ//",
+      "pada_breaks": [
+        "पित्तस्थानगतेअप्येतत् सामे कुर्याच्छिकित्सितम्।",
+        "शोणितस्यावसेकं च विरेकं च विशेषतः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): pittasthānagateapyetat vs SARIT pittasthānagate 'pyetat."
+    },
+    {
+      "id": "CS.CI.21.46",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "46",
+      "sort_order": 46,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मारुताशयसंभूतेप्यादितः स्याद्विरूक्षणम्। रक्तपित्तान्वयेअप्यादौ स्नेहनं न हितं मतम्॥",
+      "transliteration": "mārutāśayasaṃbhūtepyāditaḥ syādvirūkṣaṇam/ raktapittānvayeapyādau snehanaṃ na hitaṃ matam//",
+      "pada_breaks": [
+        "मारुताशयसंभूतेप्यादितः स्याद्विरूक्षणम्।",
+        "रक्तपित्तान्वयेअप्यादौ स्नेहनं न हितं मतम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): mārutāśayasaṃbhūtepyāditaḥ vs SARIT mārutāśayasaṃbhūte+pyāditaḥ; raktapittānvayeapyādau vs SARIT raktapittānvaye 'pyādau."
+    },
+    {
+      "id": "CS.CI.21.47",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "47",
+      "sort_order": 47,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वातोल्बणे तिक्तघृतं पैत्तिके च प्रशस्यते। लघुदोषे, महादोषे पैत्तिके स्याद्विरेचनम्॥",
+      "transliteration": "vātolbaṇe tiktaghṛtaṃ paittike ca praśasyate/ laghudoṣe, mahādoṣe paittike syādvirecanam//",
+      "pada_breaks": [
+        "वातोल्बणे तिक्तघृतं पैत्तिके च प्रशस्यते।",
+        "लघुदोषे, महादोषे पैत्तिके स्याद्विरेचनम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.48",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "48",
+      "sort_order": 48,
+      "meter": "Padya",
+      "sanskrit_devanagari": "न घृतं बहुदोषाय देयं यन्न विरेचयेत्। तेन दोषो ह्युपष्टब्धस्त्वङ्मांसरुधिरं पचेत्॥",
+      "transliteration": "na ghṛtaṃ bahudoṣāya deyaṃ yanna virecayet/ tena doṣo hyupaṣṭabdhastvaṅmāṃsarudhiraṃ pacet//",
+      "pada_breaks": [
+        "न घृतं बहुदोषाय देयं यन्न विरेचयेत्।",
+        "तेन दोषो ह्युपष्टब्धस्त्वङ्मांसरुधिरं पचेत्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.49",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "49",
+      "sort_order": 49,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तस्माद्विरेकमेवादौ शस्तं विद्याद्विसर्पिणः। रुधिरस्यावसेकं च तद्ध्यस्याश्रयसंज्ञितम्॥",
+      "transliteration": "tasmādvirekamevādau śastaṃ vidyādvisarpiṇaḥ/ rudhirasyāvasekaṃ ca taddhyasyāśrayasaṃjñitam//",
+      "pada_breaks": [
+        "तस्माद्विरेकमेवादौ शस्तं विद्याद्विसर्पिणः।",
+        "रुधिरस्यावसेकं च तद्ध्यस्याश्रयसंज्ञितम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.50",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "50",
+      "sort_order": 50,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इति वीसर्पनुत् प्रोक्तं समासेन चिकित्सितम्। एतदेव पुनः सर्वं व्यासतः संप्रवक्ष्यते॥",
+      "transliteration": "iti vīsarpanut proktaṃ samāsena cikitsitam/ etadeva punaḥ sarvaṃ vyāsataḥ saṃpravakṣyate//",
+      "pada_breaks": [
+        "इति वीसर्पनुत् प्रोक्तं समासेन चिकित्सितम्।",
+        "एतदेव पुनः सर्वं व्यासतः संप्रवक्ष्यते॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.51",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "51",
+      "sort_order": 51,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मदनं मधुकं निम्बं वत्सकस्य फलानि च। वमनं संप्रदातव्यं विसर्पे कफपित्तजे॥",
+      "transliteration": "madanaṃ madhukaṃ nimbaṃ vatsakasya phalāni ca/ vamanaṃ saṃpradātavyaṃ visarpe kaphapittaje//",
+      "pada_breaks": [
+        "मदनं मधुकं निम्बं वत्सकस्य फलानि च।",
+        "वमनं संप्रदातव्यं विसर्पे कफपित्तजे॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.52",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "52",
+      "sort_order": 52,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पटोलपिचुमर्दाभ्यां पिप्पल्या मदनेन च। विसर्पे वमनं शस्तं तथा चेन्द्रयवैः सह॥",
+      "transliteration": "paṭolapicumardābhyāṃ pippalyā madanena ca/ visarpe vamanaṃ śastaṃ tathā cendrayavaiḥ saha//",
+      "pada_breaks": [
+        "पटोलपिचुमर्दाभ्यां पिप्पल्या मदनेन च।",
+        "विसर्पे वमनं शस्तं तथा चेन्द्रयवैः सह॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.53",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "53",
+      "sort_order": 53,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यांश्च योगान् प्रवक्ष्यामि कल्पेषु कफपित्तिनाम्। विसर्पिणां प्रयोज्यास्ते दोषनिर्हरणाः शिवाः॥",
+      "transliteration": "yāṃśca yogān pravakṣyāmi kalpeṣu kaphapittinām/ visarpiṇāṃ prayojyāste doṣanirharaṇāḥ śivāḥ//",
+      "pada_breaks": [
+        "यांश्च योगान् प्रवक्ष्यामि कल्पेषु कफपित्तिनाम्।",
+        "विसर्पिणां प्रयोज्यास्ते दोषनिर्हरणाः शिवाः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.54",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "54",
+      "sort_order": 54,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मुस्तनिम्बपटोलानां चन्दनोत्पलयोरपि। सारिवामलकोशीरमुस्तानां वा विचक्षणः॥",
+      "transliteration": "mustanimbapaṭolānāṃ candanotpalayorapi/ sārivāmalakośīramustānāṃ vā vicakṣaṇaḥ//",
+      "pada_breaks": [
+        "मुस्तनिम्बपटोलानां चन्दनोत्पलयोरपि।",
+        "सारिवामलकोशीरमुस्तानां वा विचक्षणः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.55",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "55",
+      "sort_order": 55,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कषायान् पाययेद्वैद्यः सिद्धान् वीसर्पनाशनान्। किराततिक्तकं लोध्रं चन्दनं सदुरालभम्॥",
+      "transliteration": "kaṣāyān pāyayedvaidyaḥ siddhān vīsarpanāśanān/ kirātatiktakaṃ lodhraṃ candanaṃ sadurālabham//",
+      "pada_breaks": [
+        "कषायान् पाययेद्वैद्यः सिद्धान् वीसर्पनाशनान्।",
+        "किराततिक्तकं लोध्रं चन्दनं सदुरालभम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.56",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "56",
+      "sort_order": 56,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नागरं पद्मकिञ्जल्कमुत्पलं सबिभीतकम्। मधुकं नागपुष्पं च दद्याद्वीसर्पशान्तये॥",
+      "transliteration": "nāgaraṃ padmakiñjalkamutpalaṃ sabibhītakam/ madhukaṃ nāgapuṣpaṃ ca dadyādvīsarpaśāntaye//",
+      "pada_breaks": [
+        "नागरं पद्मकिञ्जल्कमुत्पलं सबिभीतकम्।",
+        "मधुकं नागपुष्पं च दद्याद्वीसर्पशान्तये॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.57",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "57",
+      "sort_order": 57,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्रपौण्डरीकं मधुकं पद्मकिञ्जल्कमुत्पलम्। नागपुष्पं च लोध्रं च तेनैव विधिना पिबेत्॥",
+      "transliteration": "prapauṇḍarīkaṃ madhukaṃ padmakiñjalkamutpalam/ nāgapuṣpaṃ ca lodhraṃ ca tenaiva vidhinā pibet//",
+      "pada_breaks": [
+        "प्रपौण्डरीकं मधुकं पद्मकिञ्जल्कमुत्पलम्।",
+        "नागपुष्पं च लोध्रं च तेनैव विधिना पिबेत्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.58",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "58",
+      "sort_order": 58,
+      "meter": "Padya",
+      "sanskrit_devanagari": "द्राक्षां पर्पटकं शुण्ठीं गुडूचीं धन्वयासकम्। निशापर्युषितं दद्यात्तृष्णावीसर्पशान्तये॥",
+      "transliteration": "drākṣāṃ parpaṭakaṃ śuṇṭhīṃ guḍūcīṃ dhanvayāsakam/ niśāparyuṣitaṃ dadyāttṛṣṇāvīsarpaśāntaye//",
+      "pada_breaks": [
+        "द्राक्षां पर्पटकं शुण्ठीं गुडूचीं धन्वयासकम्।",
+        "निशापर्युषितं दद्यात्तृष्णावीसर्पशान्तये॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.59",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "59",
+      "sort_order": 59,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पटोलं पिचुमर्दं च दार्वीं कटुकरोहिणीम्। यष्ट्याह्वां त्रायमाणां च दद्याद्वीसर्पशान्तये॥",
+      "transliteration": "paṭolaṃ picumardaṃ ca dārvīṃ kaṭukarohiṇīm/ yaṣṭyāhvāṃ trāyamāṇāṃ ca dadyādvīsarpaśāntaye//",
+      "pada_breaks": [
+        "पटोलं पिचुमर्दं च दार्वीं कटुकरोहिणीम्।",
+        "यष्ट्याह्वां त्रायमाणां च दद्याद्वीसर्पशान्तये॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.60",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "60",
+      "sort_order": 60,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पटोलादिकषायं वा पिबेत्त्रिफलया सह। मसूरविदलैर्युक्तं घृतमिश्रं प्रदापयेत्॥",
+      "transliteration": "paṭolādikaṣāyaṃ vā pibettriphalayā saha/ masūravidalairyuktaṃ ghṛtamiśraṃ pradāpayet//",
+      "pada_breaks": [
+        "पटोलादिकषायं वा पिबेत्त्रिफलया सह।",
+        "मसूरविदलैर्युक्तं घृतमिश्रं प्रदापयेत्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.61",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "61",
+      "sort_order": 61,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पटोलपत्रमुद्गानां रसमामलकस्य च। पाययेत घृतोन्मिश्रं नरं वीसर्पपीडितम्॥",
+      "transliteration": "paṭolapatramudgānāṃ rasamāmalakasya ca/ pāyayeta ghṛtonmiśraṃ naraṃ vīsarpapīḍitam//",
+      "pada_breaks": [
+        "पटोलपत्रमुद्गानां रसमामलकस्य च।",
+        "पाययेत घृतोन्मिश्रं नरं वीसर्पपीडितम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.62",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "62",
+      "sort_order": 62,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यच्च सर्पिर्महातिक्तं पित्तकुष्ठनिबर्हणम्। निर्दिष्टं तदपि प्राज्ञो दद्याद्वीसर्पशान्तये॥",
+      "transliteration": "yacca sarpirmahātiktaṃ pittakuṣṭhanibarhaṇam/ nirdiṣṭaṃ tadapi prājño dadyādvīsarpaśāntaye//",
+      "pada_breaks": [
+        "यच्च सर्पिर्महातिक्तं पित्तकुष्ठनिबर्हणम्।",
+        "निर्दिष्टं तदपि प्राज्ञो दद्याद्वीसर्पशान्तये॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.63",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "63",
+      "sort_order": 63,
+      "meter": "Padya",
+      "sanskrit_devanagari": "त्रायमाणाघृतं सिद्धं गौल्मिके यदुदाहृतम्। विसर्पाणां प्रशान्त्यर्थं दद्यात्तदपि बुद्धिमान्॥",
+      "transliteration": "trāyamāṇāghṛtaṃ siddhaṃ gaulmike yadudāhṛtam/ visarpāṇāṃ praśāntyarthaṃ dadyāttadapi buddhimān//",
+      "pada_breaks": [
+        "त्रायमाणाघृतं सिद्धं गौल्मिके यदुदाहृतम्।",
+        "विसर्पाणां प्रशान्त्यर्थं दद्यात्तदपि बुद्धिमान्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.64",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "64",
+      "sort_order": 64,
+      "meter": "Padya",
+      "sanskrit_devanagari": "त्रिवृच्चूर्णं समालोड्य सार्पिषा पयसाअपि वा। घर्माम्बुना वा संयोज्य मृद्वीकानां रसेन वा॥",
+      "transliteration": "trivṛccūrṇaṃ samāloḍya sārpiṣā payasāapi vā/ gharmāmbunā vā saṃyojya mṛdvīkānāṃ rasena vā//",
+      "pada_breaks": [
+        "त्रिवृच्चूर्णं समालोड्य सार्पिषा पयसाअपि वा।",
+        "घर्माम्बुना वा संयोज्य मृद्वीकानां रसेन वा॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): payasāapi vs SARIT payasā 'pi."
+    },
+    {
+      "id": "CS.CI.21.65",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "65",
+      "sort_order": 65,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विरेकार्थं प्रयोक्तव्यं सिद्धं वीसर्पनाशनम्। त्रायमाणाशृतं वाअपि पयो दद्याद्विरेचनम्॥",
+      "transliteration": "virekārthaṃ prayoktavyaṃ siddhaṃ vīsarpanāśanam/ trāyamāṇāśṛtaṃ vāapi payo dadyādvirecanam//",
+      "pada_breaks": [
+        "विरेकार्थं प्रयोक्तव्यं सिद्धं वीसर्पनाशनम्।",
+        "त्रायमाणाशृतं वाअपि पयो दद्याद्विरेचनम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): vāapi vs SARIT vā 'pi."
+    },
+    {
+      "id": "CS.CI.21.66",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "66",
+      "sort_order": 66,
+      "meter": "Padya",
+      "sanskrit_devanagari": "त्रिफलारससंयुक्तं सर्पिर्स्त्रिवृतया सह। प्रयोक्तव्यं विरेकार्थं विसर्पज्वरनाशनम्॥",
+      "transliteration": "triphalārasasaṃyuktaṃ sarpirstrivṛtayā saha/ prayoktavyaṃ virekārthaṃ visarpajvaranāśanam//",
+      "pada_breaks": [
+        "त्रिफलारससंयुक्तं सर्पिर्स्त्रिवृतया सह।",
+        "प्रयोक्तव्यं विरेकार्थं विसर्पज्वरनाशनम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.67",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "67",
+      "sort_order": 67,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रसमामलकानां वा घृतमिश्रं प्रदापयेत्। स एव गुरुकोष्ठाय त्रिवृच्चूर्णयुतो हितः॥",
+      "transliteration": "rasamāmalakānāṃ vā ghṛtamiśraṃ pradāpayet/ sa eva gurukoṣṭhāya trivṛccūrṇayuto hitaḥ//",
+      "pada_breaks": [
+        "रसमामलकानां वा घृतमिश्रं प्रदापयेत्।",
+        "स एव गुरुकोष्ठाय त्रिवृच्चूर्णयुतो हितः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.68",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "68",
+      "sort_order": 68,
+      "meter": "Padya",
+      "sanskrit_devanagari": "दोषे कोष्ठगते भूय एतत् कुर्याच्चिकित्सितम्। शाख्यादुष्टे तु रुधिरे रक्तमेवादितो हरेत्॥",
+      "transliteration": "doṣe koṣṭhagate bhūya etat kuryāccikitsitam/ śākhyāduṣṭe tu rudhire raktamevādito haret//",
+      "pada_breaks": [
+        "दोषे कोष्ठगते भूय एतत् कुर्याच्चिकित्सितम्।",
+        "शाख्यादुष्टे तु रुधिरे रक्तमेवादितो हरेत्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Caraka.net splits this verse at a triple-slash (///) after cikitsitam; halves rejoined per SARIT numbering."
+    },
+    {
+      "id": "CS.CI.21.69",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "69",
+      "sort_order": 69,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भिषग्वातान्वितं रक्तं विषाणेन विनिर्हरेत्। पित्तान्वितं जलौकोभिः, कफान्वितमलाबुधिः॥",
+      "transliteration": "bhiṣagvātānvitaṃ raktaṃ viṣāṇena vinirharet/ pittānvitaṃ jalaukobhiḥ, kaphānvitamalābudhiḥ//",
+      "pada_breaks": [
+        "भिषग्वातान्वितं रक्तं विषाणेन विनिर्हरेत्।",
+        "पित्तान्वितं जलौकोभिः, कफान्वितमलाबुधिः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.70",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "70",
+      "sort_order": 70,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यथासन्नं विकारस्य व्यधयेदाशु वा सिराम्। त्वङ्मांसस्नायुसंक्लेदो रक्तक्लेदाद्धि जायते॥",
+      "transliteration": "yathāsannaṃ vikārasya vyadhayedāśu vā sirām/ tvaṅmāṃsasnāyusaṃkledo raktakledāddhi jāyate//",
+      "pada_breaks": [
+        "यथासन्नं विकारस्य व्यधयेदाशु वा सिराम्।",
+        "त्वङ्मांसस्नायुसंक्लेदो रक्तक्लेदाद्धि जायते॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.71",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "71",
+      "sort_order": 71,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अन्तःशरीरे संशुद्धे दोषे त्वङ्मांसंश्रिते। आदितो वाअल्पदोषाणां क्रिया बाह्या प्रवक्ष्यते॥",
+      "transliteration": "antaḥśarīre saṃśuddhe doṣe tvaṅmāṃsaṃśrite/ ādito vāalpadoṣāṇāṃ kriyā bāhyā pravakṣyate//",
+      "pada_breaks": [
+        "अन्तःशरीरे संशुद्धे दोषे त्वङ्मांसंश्रिते।",
+        "आदितो वाअल्पदोषाणां क्रिया बाह्या प्रवक्ष्यते॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): vāalpadoṣāṇāṃ vs SARIT vā 'lpadoṣāṇāṃ."
+    },
+    {
+      "id": "CS.CI.21.72",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "72",
+      "sort_order": 72,
+      "meter": "Padya",
+      "sanskrit_devanagari": "उदुम्बरत्वङ्मधुकं पद्मकिञ्जल्कमुत्पलम्। नागपुष्पं प्रियङ्गुश्च प्रदेहः सघृतो हितः॥",
+      "transliteration": "udumbaratvaṅmadhukaṃ padmakiñjalkamutpalam/ nāgapuṣpaṃ priyaṅguśca pradehaḥ saghṛto hitaḥ//",
+      "pada_breaks": [
+        "उदुम्बरत्वङ्मधुकं पद्मकिञ्जल्कमुत्पलम्।",
+        "नागपुष्पं प्रियङ्गुश्च प्रदेहः सघृतो हितः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.73",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "73",
+      "sort_order": 73,
+      "meter": "Padya",
+      "sanskrit_devanagari": "न्यग्रोधपादास्तरुणाः कदलीगर्भसंयुताः। बिसग्रन्थिश्च लेपः स्याच्छतधौतघृताप्लुतः॥",
+      "transliteration": "nyagrodhapādāstaruṇāḥ kadalīgarbhasaṃyutāḥ/ bisagranthiśca lepaḥ syācchatadhautaghṛtāplutaḥ//",
+      "pada_breaks": [
+        "न्यग्रोधपादास्तरुणाः कदलीगर्भसंयुताः।",
+        "बिसग्रन्थिश्च लेपः स्याच्छतधौतघृताप्लुतः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.74",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "74",
+      "sort_order": 74,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कालीयं मधुकं हेम वन्यं चन्दनपद्मकौ। एला मृणालं फलिनी प्रलेपः स्याद्घृताप्लुतः॥",
+      "transliteration": "kālīyaṃ madhukaṃ hema vanyaṃ candanapadmakau/ elā mṛṇālaṃ phalinī pralepaḥ syādghṛtāplutaḥ//",
+      "pada_breaks": [
+        "कालीयं मधुकं हेम वन्यं चन्दनपद्मकौ।",
+        "एला मृणालं फलिनी प्रलेपः स्याद्घृताप्लुतः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.75",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "75",
+      "sort_order": 75,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शाद्वलं च मृणालं च शङ्खं चन्दनमुत्पलम्। वेतसस्य च मूलानि प्रदेहः स्यात् सतण्डुलः॥",
+      "transliteration": "śādvalaṃ ca mṛṇālaṃ ca śaṅkhaṃ candanamutpalam/ vetasasya ca mūlāni pradehaḥ syāt sataṇḍulaḥ//",
+      "pada_breaks": [
+        "शाद्वलं च मृणालं च शङ्खं चन्दनमुत्पलम्।",
+        "वेतसस्य च मूलानि प्रदेहः स्यात् सतण्डुलः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.76",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "76",
+      "sort_order": 76,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सारिवा पद्मकिञ्जल्कमुशीरं नीलमुत्पलम्। मञ्जिष्ठा चन्दनं लोध्रमभया च प्रलेपनम्॥",
+      "transliteration": "sārivā padmakiñjalkamuśīraṃ nīlamutpalam/ mañjiṣṭhā candanaṃ lodhramabhayā ca pralepanam//",
+      "pada_breaks": [
+        "सारिवा पद्मकिञ्जल्कमुशीरं नीलमुत्पलम्।",
+        "मञ्जिष्ठा चन्दनं लोध्रमभया च प्रलेपनम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.77",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "77",
+      "sort_order": 77,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नलदं च हरेणुश्च लोध्रं मधुकपद्मकौ। दूर्वा सर्जरसश्चैव सघृतं स्यात् प्रलेपनम्॥",
+      "transliteration": "naladaṃ ca hareṇuśca lodhraṃ madhukapadmakau/ dūrvā sarjarasaścaiva saghṛtaṃ syāt pralepanam//",
+      "pada_breaks": [
+        "नलदं च हरेणुश्च लोध्रं मधुकपद्मकौ।",
+        "दूर्वा सर्जरसश्चैव सघृतं स्यात् प्रलेपनम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.78",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "78",
+      "sort_order": 78,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यावकाः सक्तवश्चैव सर्पिषा सह योजिताः। प्रदेहो मधुकं वीरा सघृता यवसक्तवः॥",
+      "transliteration": "yāvakāḥ saktavaścaiva sarpiṣā saha yojitāḥ/ pradeho madhukaṃ vīrā saghṛtā yavasaktavaḥ//",
+      "pada_breaks": [
+        "यावकाः सक्तवश्चैव सर्पिषा सह योजिताः।",
+        "प्रदेहो मधुकं वीरा सघृता यवसक्तवः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.79",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "79",
+      "sort_order": 79,
+      "meter": "Padya",
+      "sanskrit_devanagari": "बलामुत्पलशालूकं वीरामगुरुचन्दनम्। कुर्यादालेपनं वैद्यो मृणालं च बिसान्वितम्॥",
+      "transliteration": "balāmutpalaśālūkaṃ vīrāmagurucandanam/ kuryādālepanaṃ vaidyo mṛṇālaṃ ca bisānvitam//",
+      "pada_breaks": [
+        "बलामुत्पलशालूकं वीरामगुरुचन्दनम्।",
+        "कुर्यादालेपनं वैद्यो मृणालं च बिसान्वितम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.80",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "80",
+      "sort_order": 80,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यवचूर्णं समधुकं सघृतं च प्रलेपनम्। हरेणवो मसूराश्च सगुद्गाः श्वेतशालयः॥",
+      "transliteration": "yavacūrṇaṃ samadhukaṃ saghṛtaṃ ca pralepanam/ hareṇavo masūrāśca sagudgāḥ śvetaśālayaḥ//",
+      "pada_breaks": [
+        "यवचूर्णं समधुकं सघृतं च प्रलेपनम्।",
+        "हरेणवो मसूराश्च सगुद्गाः श्वेतशालयः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.81",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "81",
+      "sort_order": 81,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पृथक् पृथक् प्रदेहाः स्युः सर्वे वा सर्पिषा सह। पद्मिनीकर्दमः शीतो मौक्तिकं पिष्टमेव वा॥",
+      "transliteration": "pṛthak pṛthak pradehāḥ syuḥ sarve vā sarpiṣā saha/ padminīkardamaḥ śīto mauktikaṃ piṣṭameva vā//",
+      "pada_breaks": [
+        "पृथक् पृथक् प्रदेहाः स्युः सर्वे वा सर्पिषा सह।",
+        "पद्मिनीकर्दमः शीतो मौक्तिकं पिष्टमेव वा॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.82",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "82",
+      "sort_order": 82,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शङ्खः प्रवालः शुक्तिर्वा गैरिकं वा घृताप्लुतम्। (पृह्तगेते प्रदेहाश्च हिता ज्ञेया विसर्पिणाम्।) प्रपौण्डरीकं मधुकं बला शालूकमुत्पलम्॥",
+      "transliteration": "śaṅkhaḥ pravālaḥ śuktirvā gairikaṃ vā ghṛtāplutam/ (pṛhtagete pradehāśca hitā jñeyā visarpiṇām/) prapauṇḍarīkaṃ madhukaṃ balā śālūkamutpalam//",
+      "pada_breaks": [
+        "शङ्खः प्रवालः शुक्तिर्वा गैरिकं वा घृताप्लुतम्।",
+        "(पृह्तगेते प्रदेहाश्च हिता ज्ञेया विसर्पिणाम्।",
+        ") प्रपौण्डरीकं मधुकं बला शालूकमुत्पलम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.83",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "83",
+      "sort_order": 83,
+      "meter": "Padya",
+      "sanskrit_devanagari": "न्यग्रोधपत्रदुग्धीके सघृतं स्यात् प्रलेपनम्। बिसानि च मृणालं च सघृताश्च कशेरुकाः॥",
+      "transliteration": "nyagrodhapatradugdhīke saghṛtaṃ syāt pralepanam/ bisāni ca mṛṇālaṃ ca saghṛtāśca kaśerukāḥ//",
+      "pada_breaks": [
+        "न्यग्रोधपत्रदुग्धीके सघृतं स्यात् प्रलेपनम्।",
+        "बिसानि च मृणालं च सघृताश्च कशेरुकाः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.84",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "84",
+      "sort_order": 84,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शतावरीविदार्योश्च कन्दौ धौतघृताप्लुतौ। शैवालं नलमूलानि गोजिह्वा वृषकर्णिका॥",
+      "transliteration": "śatāvarīvidāryośca kandau dhautaghṛtāplutau/ śaivālaṃ nalamūlāni gojihvā vṛṣakarṇikā//",
+      "pada_breaks": [
+        "शतावरीविदार्योश्च कन्दौ धौतघृताप्लुतौ।",
+        "शैवालं नलमूलानि गोजिह्वा वृषकर्णिका॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.85",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "85",
+      "sort_order": 85,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इन्द्राणिशाकं सघृतं शिरीषत्वग्बलाघृतम्। न्यग्रोधोदुम्बरप्लक्षवेतसाश्वत्थपल्लवैः॥",
+      "transliteration": "indrāṇiśākaṃ saghṛtaṃ śirīṣatvagbalāghṛtam/ nyagrodhodumbaraplakṣavetasāśvatthapallavaiḥ//",
+      "pada_breaks": [
+        "इन्द्राणिशाकं सघृतं शिरीषत्वग्बलाघृतम्।",
+        "न्यग्रोधोदुम्बरप्लक्षवेतसाश्वत्थपल्लवैः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.86",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "86",
+      "sort_order": 86,
+      "meter": "Padya",
+      "sanskrit_devanagari": "त्वक्कल्कैर्बहुसर्पिर्भिः शीतैरालेपनं हितम्। प्रदेहाः सर्व एवैते वातपित्तोल्बणे शुभाः॥",
+      "transliteration": "tvakkalkairbahusarpirbhiḥ śītairālepanaṃ hitam/ pradehāḥ sarva evaite vātapittolbaṇe śubhāḥ//",
+      "pada_breaks": [
+        "त्वक्कल्कैर्बहुसर्पिर्भिः शीतैरालेपनं हितम्।",
+        "प्रदेहाः सर्व एवैते वातपित्तोल्बणे शुभाः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.87",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "87",
+      "sort_order": 87,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सकफे तु प्रवक्ष्यामि प्रदेहानपरान् हितान्। त्रिफलां पद्मकोशीरं समङ्गां करवीरकम्॥",
+      "transliteration": "sakaphe tu pravakṣyāmi pradehānaparān hitān/ triphalāṃ padmakośīraṃ samaṅgāṃ karavīrakam//",
+      "pada_breaks": [
+        "सकफे तु प्रवक्ष्यामि प्रदेहानपरान् हितान्।",
+        "त्रिफलां पद्मकोशीरं समङ्गां करवीरकम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.88",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "88",
+      "sort_order": 88,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नलमूलान्यनन्तां च प्रदेहमुपकल्पयेत्। खदिरं सप्तपर्णं च मुस्तमारग्वधं धवम्॥",
+      "transliteration": "nalamūlānyanantāṃ ca pradehamupakalpayet/ khadiraṃ saptaparṇaṃ ca mustamāragvadhaṃ dhavam//",
+      "pada_breaks": [
+        "नलमूलान्यनन्तां च प्रदेहमुपकल्पयेत्।",
+        "खदिरं सप्तपर्णं च मुस्तमारग्वधं धवम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.89",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "89",
+      "sort_order": 89,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कुरण्टकं देवदारु दद्यादालेपनं भिषक्। आरग्वधस्य पत्राणि त्वचं श्लेष्मातकस्य च॥",
+      "transliteration": "kuraṇṭakaṃ devadāru dadyādālepanaṃ bhiṣak/ āragvadhasya patrāṇi tvacaṃ śleṣmātakasya ca//",
+      "pada_breaks": [
+        "कुरण्टकं देवदारु दद्यादालेपनं भिषक्।",
+        "आरग्वधस्य पत्राणि त्वचं श्लेष्मातकस्य च॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.90",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "90",
+      "sort_order": 90,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इन्द्राणिशाकं काकाह्वां शिरीषकुसुमानि च। शौवालं नलमूलानि वीरां गन्धप्रियङ्गुकाम्॥",
+      "transliteration": "indrāṇiśākaṃ kākāhvāṃ śirīṣakusumāni ca/ śauvālaṃ nalamūlāni vīrāṃ gandhapriyaṅgukām//",
+      "pada_breaks": [
+        "इन्द्राणिशाकं काकाह्वां शिरीषकुसुमानि च।",
+        "शौवालं नलमूलानि वीरां गन्धप्रियङ्गुकाम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.91",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "91",
+      "sort_order": 91,
+      "meter": "Padya",
+      "sanskrit_devanagari": "त्रिफलां मधुकं वीरां शिरीषकुसुर्मानि च। प्रपौण्डरीकं ह्रीबेरं दार्वीत्वङ्मधुकं बलाम्॥",
+      "transliteration": "triphalāṃ madhukaṃ vīrāṃ śirīṣakusurmāni ca/ prapauṇḍarīkaṃ hrīberaṃ dārvītvaṅmadhukaṃ balām//",
+      "pada_breaks": [
+        "त्रिफलां मधुकं वीरां शिरीषकुसुर्मानि च।",
+        "प्रपौण्डरीकं ह्रीबेरं दार्वीत्वङ्मधुकं बलाम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.92",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "92",
+      "sort_order": 92,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पृथगालेपनं कुर्याद्द्वन्द्वशः सर्वशोअपि वा। प्रदेहाः सर्व एवैते देयाः स्वल्पघृताप्लुताः॥",
+      "transliteration": "pṛthagālepanaṃ kuryāddvandvaśaḥ sarvaśoapi vā/ pradehāḥ sarva evaite deyāḥ svalpaghṛtāplutāḥ//",
+      "pada_breaks": [
+        "पृथगालेपनं कुर्याद्द्वन्द्वशः सर्वशोअपि वा।",
+        "प्रदेहाः सर्व एवैते देयाः स्वल्पघृताप्लुताः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): sarvaśoapi vs SARIT sarvaśo 'pi."
+    },
+    {
+      "id": "CS.CI.21.93",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "93",
+      "sort_order": 93,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वातपित्तोल्बणे ये तु प्रदेहास्ते घृताधिकाः। घृतेन शतधौतेन प्रदिग्यात् केवलेन वा॥",
+      "transliteration": "vātapittolbaṇe ye tu pradehāste ghṛtādhikāḥ/ ghṛtena śatadhautena pradigyāt kevalena vā//",
+      "pada_breaks": [
+        "वातपित्तोल्बणे ये तु प्रदेहास्ते घृताधिकाः।",
+        "घृतेन शतधौतेन प्रदिग्यात् केवलेन वा॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.94",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "94",
+      "sort_order": 94,
+      "meter": "Padya",
+      "sanskrit_devanagari": "घृतमण्डेन शीतेन पयसा मधुकाम्बुना। पञ्चवल्ककषायेण सेचयेच्छीतलेन वा॥",
+      "transliteration": "ghṛtamaṇḍena śītena payasā madhukāmbunā/ pañcavalkakaṣāyeṇa secayecchītalena vā//",
+      "pada_breaks": [
+        "घृतमण्डेन शीतेन पयसा मधुकाम्बुना।",
+        "पञ्चवल्ककषायेण सेचयेच्छीतलेन वा॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.95",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "95",
+      "sort_order": 95,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वातासृक्पित्तबहुलं विसर्पं बहुशो भिषक्। सेचनास्ते प्रदेहा ये त एव घृतसाधनाः॥",
+      "transliteration": "vātāsṛkpittabahulaṃ visarpaṃ bahuśo bhiṣak/ secanāste pradehā ye ta eva ghṛtasādhanāḥ//",
+      "pada_breaks": [
+        "वातासृक्पित्तबहुलं विसर्पं बहुशो भिषक्।",
+        "सेचनास्ते प्रदेहा ये त एव घृतसाधनाः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.96",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "96",
+      "sort_order": 96,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ते चूर्णयोगा वीसर्पव्रणानामवचूर्णनाः। दूर्वास्वरससिद्धं च घृतं स्याद्व्रणरोपणम्॥",
+      "transliteration": "te cūrṇayogā vīsarpavraṇānāmavacūrṇanāḥ/ dūrvāsvarasasiddhaṃ ca ghṛtaṃ syādvraṇaropaṇam//",
+      "pada_breaks": [
+        "ते चूर्णयोगा वीसर्पव्रणानामवचूर्णनाः।",
+        "दूर्वास्वरससिद्धं च घृतं स्याद्व्रणरोपणम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.97",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "97",
+      "sort_order": 97,
+      "meter": "Padya",
+      "sanskrit_devanagari": "दार्वीत्वङ्मधुकं लोध्रं केशरं चावचूर्णनम्। पटोलः पिचुमर्दश्च त्रिफला मधुकोत्पले॥",
+      "transliteration": "dārvītvaṅmadhukaṃ lodhraṃ keśaraṃ cāvacūrṇanam/ paṭolaḥ picumardaśca triphalā madhukotpale//",
+      "pada_breaks": [
+        "दार्वीत्वङ्मधुकं लोध्रं केशरं चावचूर्णनम्।",
+        "पटोलः पिचुमर्दश्च त्रिफला मधुकोत्पले॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.98",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "98",
+      "sort_order": 98,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एतत् प्रक्षालनं सर्पिर्व्रणचूर्णं प्रलेपनम्। प्रदेहाः सर्व एवैते कर्तव्याः संप्रसादनाः॥",
+      "transliteration": "etat prakṣālanaṃ sarpirvraṇacūrṇaṃ pralepanam/ pradehāḥ sarva evaite kartavyāḥ saṃprasādanāḥ//",
+      "pada_breaks": [
+        "एतत् प्रक्षालनं सर्पिर्व्रणचूर्णं प्रलेपनम्।",
+        "प्रदेहाः सर्व एवैते कर्तव्याः संप्रसादनाः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Caraka.net splits this verse at a triple-slash (///) after pralepanam; halves rejoined per SARIT numbering."
+    },
+    {
+      "id": "CS.CI.21.99",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "99",
+      "sort_order": 99,
+      "meter": "Padya",
+      "sanskrit_devanagari": "क्षणे क्षणे प्रयोक्तव्याः पूर्वमुद्धृत्य लेपनम्। अधावनोद्धृते पूर्वे प्रदेहा बहुशोअघनाः॥",
+      "transliteration": "kṣaṇe kṣaṇe prayoktavyāḥ pūrvamuddhṛtya lepanam/ adhāvanoddhṛte pūrve pradehā bahuśoaghanāḥ//",
+      "pada_breaks": [
+        "क्षणे क्षणे प्रयोक्तव्याः पूर्वमुद्धृत्य लेपनम्।",
+        "अधावनोद्धृते पूर्वे प्रदेहा बहुशोअघनाः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): bahuśoaghanāḥ vs SARIT bahuśo 'ghanāḥ."
+    },
+    {
+      "id": "CS.CI.21.100",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "100",
+      "sort_order": 100,
+      "meter": "Padya",
+      "sanskrit_devanagari": "देयाः प्रदेहाः कफजे पर्याधानोद्दृते घनाः। त्रिभागाङ्गुष्ठमात्रः स्यात् प्रलेपः कल्कपेषितः॥",
+      "transliteration": "deyāḥ pradehāḥ kaphaje paryādhānoddṛte ghanāḥ/ tribhāgāṅguṣṭhamātraḥ syāt pralepaḥ kalkapeṣitaḥ//",
+      "pada_breaks": [
+        "देयाः प्रदेहाः कफजे पर्याधानोद्दृते घनाः।",
+        "त्रिभागाङ्गुष्ठमात्रः स्यात् प्रलेपः कल्कपेषितः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.101",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "101",
+      "sort_order": 101,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नातिस्निग्धो न रूक्षश्च न पिण्डो न द्रवः समः। न च पर्युषितं लेपं कदाचिदवचारयेत्॥",
+      "transliteration": "nātisnigdho na rūkṣaśca na piṇḍo na dravaḥ samaḥ/ na ca paryuṣitaṃ lepaṃ kadācidavacārayet//",
+      "pada_breaks": [
+        "नातिस्निग्धो न रूक्षश्च न पिण्डो न द्रवः समः।",
+        "न च पर्युषितं लेपं कदाचिदवचारयेत्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.102",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "102",
+      "sort_order": 102,
+      "meter": "Padya",
+      "sanskrit_devanagari": "न च तेनैव लेपेन पुनर्जातु प्रलेपयेत्। क्लेदवीसर्पशूलानि सोष्णाभावात् प्रवर्तयेत्॥",
+      "transliteration": "na ca tenaiva lepena punarjātu pralepayet/ kledavīsarpaśūlāni soṣṇābhāvāt pravartayet//",
+      "pada_breaks": [
+        "न च तेनैव लेपेन पुनर्जातु प्रलेपयेत्।",
+        "क्लेदवीसर्पशूलानि सोष्णाभावात् प्रवर्तयेत्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.103",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "103",
+      "sort_order": 103,
+      "meter": "Padya",
+      "sanskrit_devanagari": "लेपो ह्युपरि पट्टस्य कृतः स्वेदयति व्रणम्। स्वेदजाः पिडकास्तस्य कण्डूश्चैवोपजायते॥",
+      "transliteration": "lepo hyupari paṭṭasya kṛtaḥ svedayati vraṇam/ svedajāḥ piḍakāstasya kaṇḍūścaivopajāyate//",
+      "pada_breaks": [
+        "लेपो ह्युपरि पट्टस्य कृतः स्वेदयति व्रणम्।",
+        "स्वेदजाः पिडकास्तस्य कण्डूश्चैवोपजायते॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.104",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "104",
+      "sort_order": 104,
+      "meter": "Padya",
+      "sanskrit_devanagari": "उपर्युपरि लेपस्य लेपो यद्यवचार्यते। तानेव दोषाञ्जनयेत् पट्टस्योपरि यान् कृतः॥",
+      "transliteration": "uparyupari lepasya lepo yadyavacāryate/ tāneva doṣāñjanayet paṭṭasyopari yān kṛtaḥ//",
+      "pada_breaks": [
+        "उपर्युपरि लेपस्य लेपो यद्यवचार्यते।",
+        "तानेव दोषाञ्जनयेत् पट्टस्योपरि यान् कृतः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.105",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "105",
+      "sort_order": 105,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अतिस्निग्धोअतिद्रवश्च लेपो यद्यवचार्यते। त्वचि न श्लिष्यते सम्यङ्न दोषं शमयत्यपि॥",
+      "transliteration": "atisnigdhoatidravaśca lepo yadyavacāryate/ tvaci na śliṣyate samyaṅna doṣaṃ śamayatyapi//",
+      "pada_breaks": [
+        "अतिस्निग्धोअतिद्रवश्च लेपो यद्यवचार्यते।",
+        "त्वचि न श्लिष्यते सम्यङ्न दोषं शमयत्यपि॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): atisnigdhoatidravaśca vs SARIT atisnigdho 'tidravaśca."
+    },
+    {
+      "id": "CS.CI.21.106",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "106",
+      "sort_order": 106,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तन्वालिप्तं न कुर्वीत संशुष्को ह्यापुटायते। न चौषधिरसो व्याधिं प्राप्नोत्यपि च शुष्यति॥",
+      "transliteration": "tanvāliptaṃ na kurvīta saṃśuṣko hyāpuṭāyate/ na cauṣadhiraso vyādhiṃ prāpnotyapi ca śuṣyati//",
+      "pada_breaks": [
+        "तन्वालिप्तं न कुर्वीत संशुष्को ह्यापुटायते।",
+        "न चौषधिरसो व्याधिं प्राप्नोत्यपि च शुष्यति॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.107",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "107",
+      "sort_order": 107,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तन्वालिप्तेन ये दोषास्तानेव जनयेद्भृशम्। संशुष्कः पीडयेद्व्याधिं निःस्नेहो ह्यवचारितः॥",
+      "transliteration": "tanvāliptena ye doṣāstāneva janayedbhṛśam/ saṃśuṣkaḥ pīḍayedvyādhiṃ niḥsneho hyavacāritaḥ//",
+      "pada_breaks": [
+        "तन्वालिप्तेन ये दोषास्तानेव जनयेद्भृशम्।",
+        "संशुष्कः पीडयेद्व्याधिं निःस्नेहो ह्यवचारितः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.108",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "108",
+      "sort_order": 108,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अन्नपानानि वक्ष्यामि विसर्पाणां निवृत्तये। लङ्घितेभ्यो हितो मन्थो रूक्षः सक्षौद्रशर्करः॥",
+      "transliteration": "annapānāni vakṣyāmi visarpāṇāṃ nivṛttaye/ laṅghitebhyo hito mantho rūkṣaḥ sakṣaudraśarkaraḥ//",
+      "pada_breaks": [
+        "अन्नपानानि वक्ष्यामि विसर्पाणां निवृत्तये।",
+        "लङ्घितेभ्यो हितो मन्थो रूक्षः सक्षौद्रशर्करः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.109",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "109",
+      "sort_order": 109,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मधुरः किंचिदम्लो वा दाडिमामलकान्वितः। सपरूषकमृद्वीकः सखर्जूरः शृताम्बुना॥",
+      "transliteration": "madhuraḥ kiṃcidamlo vā dāḍimāmalakānvitaḥ/ saparūṣakamṛdvīkaḥ sakharjūraḥ śṛtāmbunā//",
+      "pada_breaks": [
+        "मधुरः किंचिदम्लो वा दाडिमामलकान्वितः।",
+        "सपरूषकमृद्वीकः सखर्जूरः शृताम्बुना॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.110",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "110",
+      "sort_order": 110,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तर्पणैर्यवशालीनां सस्नेहा चावलेहिका। जीर्णे पुराणशालीनां यूषैर्भुञ्जीत भोजनम्॥",
+      "transliteration": "tarpaṇairyavaśālīnāṃ sasnehā cāvalehikā/ jīrṇe purāṇaśālīnāṃ yūṣairbhuñjīta bhojanam//",
+      "pada_breaks": [
+        "तर्पणैर्यवशालीनां सस्नेहा चावलेहिका।",
+        "जीर्णे पुराणशालीनां यूषैर्भुञ्जीत भोजनम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.111",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "111",
+      "sort_order": 111,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मुद्गान्मसूरांशणकान् यूषार्ह्तमुपकल्पयेत्। अनम्लान् दाडिमाम्लान् वा पटोलामलकैः सह॥",
+      "transliteration": "mudgānmasūrāṃśaṇakān yūṣārhtamupakalpayet/ anamlān dāḍimāmlān vā paṭolāmalakaiḥ saha//",
+      "pada_breaks": [
+        "मुद्गान्मसूरांशणकान् यूषार्ह्तमुपकल्पयेत्।",
+        "अनम्लान् दाडिमाम्लान् वा पटोलामलकैः सह॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.112",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "112",
+      "sort_order": 112,
+      "meter": "Padya",
+      "sanskrit_devanagari": "जाङ्गलानां च मांसानां रसांस्तस्योपकल्पयेत्। रूक्षान् परूषकद्राक्षादाडिमामलकान्वितान्॥",
+      "transliteration": "jāṅgalānāṃ ca māṃsānāṃ rasāṃstasyopakalpayet/ rūkṣān parūṣakadrākṣādāḍimāmalakānvitān//",
+      "pada_breaks": [
+        "जाङ्गलानां च मांसानां रसांस्तस्योपकल्पयेत्।",
+        "रूक्षान् परूषकद्राक्षादाडिमामलकान्वितान्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.113",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "113",
+      "sort_order": 113,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रक्ताः श्वेता महाह्वाश्च शालयः षष्टिकैः सह। भोजनार्थे प्रशस्यन्ते पुराणाः सुपरिस्रुताः॥",
+      "transliteration": "raktāḥ śvetā mahāhvāśca śālayaḥ ṣaṣṭikaiḥ saha/ bhojanārthe praśasyante purāṇāḥ suparisrutāḥ//",
+      "pada_breaks": [
+        "रक्ताः श्वेता महाह्वाश्च शालयः षष्टिकैः सह।",
+        "भोजनार्थे प्रशस्यन्ते पुराणाः सुपरिस्रुताः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.114",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "114",
+      "sort_order": 114,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यवगोधूमशालीनां सात्म्यान्येव प्रदापयेत्। येषां नात्युचितः शालिर्नरा ये च कफाधिकाः॥",
+      "transliteration": "yavagodhūmaśālīnāṃ sātmyānyeva pradāpayet/ yeṣāṃ nātyucitaḥ śālirnarā ye ca kaphādhikāḥ//",
+      "pada_breaks": [
+        "यवगोधूमशालीनां सात्म्यान्येव प्रदापयेत्।",
+        "येषां नात्युचितः शालिर्नरा ये च कफाधिकाः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.115",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "115",
+      "sort_order": 115,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विदाहीन्यन्नपानानि विरुद्धं स्वपनं दिवा। क्रोधव्यायामसूर्याग्निप्रवातांश्च विवर्जयेत्॥",
+      "transliteration": "vidāhīnyannapānāni viruddhaṃ svapanaṃ divā/ krodhavyāyāmasūryāgnipravātāṃśca vivarjayet//",
+      "pada_breaks": [
+        "विदाहीन्यन्नपानानि विरुद्धं स्वपनं दिवा।",
+        "क्रोधव्यायामसूर्याग्निप्रवातांश्च विवर्जयेत्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.116",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "116",
+      "sort_order": 116,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कुर्याच्चिकित्सितादस्माच्छीतप्रायाणि पैत्तिके। रूक्षप्रायाणि कफजे स्नैहिकान्यनिलात्मके॥",
+      "transliteration": "kuryāccikitsitādasmācchītaprāyāṇi paittike/ rūkṣaprāyāṇi kaphaje snaihikānyanilātmake//",
+      "pada_breaks": [
+        "कुर्याच्चिकित्सितादस्माच्छीतप्रायाणि पैत्तिके।",
+        "रूक्षप्रायाणि कफजे स्नैहिकान्यनिलात्मके॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.117",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "117",
+      "sort_order": 117,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वातपित्तप्रशमनमग्निवीसर्पणे हितम्। कफपित्तप्रशमनं प्रायः कर्दमसंज्ञिते॥",
+      "transliteration": "vātapittapraśamanamagnivīsarpaṇe hitam/ kaphapittapraśamanaṃ prāyaḥ kardamasaṃjñite//",
+      "pada_breaks": [
+        "वातपित्तप्रशमनमग्निवीसर्पणे हितम्।",
+        "कफपित्तप्रशमनं प्रायः कर्दमसंज्ञिते॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.118",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "118",
+      "sort_order": 118,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रक्तपित्तोत्तरं दृष्ट्वा ग्रन्थिवीसर्पमादितः। रूक्षणैर्लङ्घनैः सेकैः प्रदेहैः पाञ्चवल्कलैः॥",
+      "transliteration": "raktapittottaraṃ dṛṣṭvā granthivīsarpamāditaḥ/ rūkṣaṇairlaṅghanaiḥ sekaiḥ pradehaiḥ pāñcavalkalaiḥ//",
+      "pada_breaks": [
+        "रक्तपित्तोत्तरं दृष्ट्वा ग्रन्थिवीसर्पमादितः।",
+        "रूक्षणैर्लङ्घनैः सेकैः प्रदेहैः पाञ्चवल्कलैः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.119",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "119",
+      "sort_order": 119,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सिरामोक्षैर्जलौकोभिर्वमनैः सविरेचनैः। घृतैः कषायतिक्तैश्च कालज्ञः समुपाचरेत्॥",
+      "transliteration": "sirāmokṣairjalaukobhirvamanaiḥ savirecanaiḥ/ ghṛtaiḥ kaṣāyatiktaiśca kālajñaḥ samupācaret//",
+      "pada_breaks": [
+        "सिरामोक्षैर्जलौकोभिर्वमनैः सविरेचनैः।",
+        "घृतैः कषायतिक्तैश्च कालज्ञः समुपाचरेत्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.120",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "120",
+      "sort_order": 120,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ऊर्ध्वं चाधश्च शुद्धाय रक्ते चाप्यवसेचिते। वातश्लेष्महरं कर्म ग्रन्थिवीसर्पिणे हितम्॥",
+      "transliteration": "ūrdhvaṃ cādhaśca śuddhāya rakte cāpyavasecite/ vātaśleṣmaharaṃ karma granthivīsarpiṇe hitam//",
+      "pada_breaks": [
+        "ऊर्ध्वं चाधश्च शुद्धाय रक्ते चाप्यवसेचिते।",
+        "वातश्लेष्महरं कर्म ग्रन्थिवीसर्पिणे हितम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.121",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "121",
+      "sort_order": 121,
+      "meter": "Padya",
+      "sanskrit_devanagari": "उत्कारिकाभिरुष्णाभिरुपनाहः प्रशस्यते। स्निग्धाभिर्वेशवारैर्वा ग्रन्थिवीसर्पशूलिनाम्॥",
+      "transliteration": "utkārikābhiruṣṇābhirupanāhaḥ praśasyate/ snigdhābhirveśavārairvā granthivīsarpaśūlinām//",
+      "pada_breaks": [
+        "उत्कारिकाभिरुष्णाभिरुपनाहः प्रशस्यते।",
+        "स्निग्धाभिर्वेशवारैर्वा ग्रन्थिवीसर्पशूलिनाम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.122",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "122",
+      "sort_order": 122,
+      "meter": "Padya",
+      "sanskrit_devanagari": "दशमूलोपसिद्धेन तैलेनोष्णेन सेचयेत्। कुष्ठतैलेन चोष्णेन पाक्यक्षारयुतेन च॥",
+      "transliteration": "daśamūlopasiddhena tailenoṣṇena secayet/ kuṣṭhatailena coṣṇena pākyakṣārayutena ca//",
+      "pada_breaks": [
+        "दशमूलोपसिद्धेन तैलेनोष्णेन सेचयेत्।",
+        "कुष्ठतैलेन चोष्णेन पाक्यक्षारयुतेन च॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.123",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "123",
+      "sort_order": 123,
+      "meter": "Padya",
+      "sanskrit_devanagari": "गोमूत्रैः पत्रनिर्यूहैरुष्णैर्वा परिषेचयेत्। सुखोष्णया प्रदिह्याद्वा पिष्टया चाश्वगन्धया॥",
+      "transliteration": "gomūtraiḥ patraniryūhairuṣṇairvā pariṣecayet/ sukhoṣṇayā pradihyādvā piṣṭayā cāśvagandhayā//",
+      "pada_breaks": [
+        "गोमूत्रैः पत्रनिर्यूहैरुष्णैर्वा परिषेचयेत्।",
+        "सुखोष्णया प्रदिह्याद्वा पिष्टया चाश्वगन्धया॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.124",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "124",
+      "sort_order": 124,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शुष्कमूलककल्केन नक्तमालत्वचाअपि वा। बिभीतकत्वचां वाअपि कल्केनोष्णेन लेपयेत्॥",
+      "transliteration": "śuṣkamūlakakalkena naktamālatvacāapi vā/ bibhītakatvacāṃ vāapi kalkenoṣṇena lepayet//",
+      "pada_breaks": [
+        "शुष्कमूलककल्केन नक्तमालत्वचाअपि वा।",
+        "बिभीतकत्वचां वाअपि कल्केनोष्णेन लेपयेत्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): naktamālatvacāapi vs SARIT naktamālatvacā 'pi; vāapi vs SARIT vā 'pi."
+    },
+    {
+      "id": "CS.CI.21.125",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "125",
+      "sort_order": 125,
+      "meter": "Padya",
+      "sanskrit_devanagari": "बलां नागबलां पथ्यां भूर्जग्रन्थिं बिभीतकम्। वंशपत्राण्यग्निमन्थं कुर्याद्ग्रन्थिप्रलेपनम्॥",
+      "transliteration": "balāṃ nāgabalāṃ pathyāṃ bhūrjagranthiṃ bibhītakam/ vaṃśapatrāṇyagnimanthaṃ kuryādgranthipralepanam//",
+      "pada_breaks": [
+        "बलां नागबलां पथ्यां भूर्जग्रन्थिं बिभीतकम्।",
+        "वंशपत्राण्यग्निमन्थं कुर्याद्ग्रन्थिप्रलेपनम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.126",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "126",
+      "sort_order": 126,
+      "meter": "Padya",
+      "sanskrit_devanagari": "दन्ती चित्रकमूलत्वक् सुधार्कपयसी गुडः। भल्लातकास्थि कासीसं लेपो भिन्द्याच्छिलामपि॥",
+      "transliteration": "dantī citrakamūlatvak sudhārkapayasī guḍaḥ/ bhallātakāsthi kāsīsaṃ lepo bhindyācchilāmapi//",
+      "pada_breaks": [
+        "दन्ती चित्रकमूलत्वक् सुधार्कपयसी गुडः।",
+        "भल्लातकास्थि कासीसं लेपो भिन्द्याच्छिलामपि॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.127",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "127",
+      "sort_order": 127,
+      "meter": "Padya",
+      "sanskrit_devanagari": "बहिर्मार्गस्थितं ग्रन्थिं किं पुनः कफसंभवम्। दीर्घकालस्थितं ग्रन्थिं भिन्द्याद्वा भेषजैरिमैः॥",
+      "transliteration": "bahirmārgasthitaṃ granthiṃ kiṃ punaḥ kaphasaṃbhavam/ dīrghakālasthitaṃ granthiṃ bhindyādvā bheṣajairimaiḥ//",
+      "pada_breaks": [
+        "बहिर्मार्गस्थितं ग्रन्थिं किं पुनः कफसंभवम्।",
+        "दीर्घकालस्थितं ग्रन्थिं भिन्द्याद्वा भेषजैरिमैः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.128",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "128",
+      "sort_order": 128,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मूलकानां कुलत्थानां यूषैः सक्षारदाडिमैः। गोधूमान्नैर्यवान्नैर्वा ससीधुमधुशर्करैः॥",
+      "transliteration": "mūlakānāṃ kulatthānāṃ yūṣaiḥ sakṣāradāḍimaiḥ/ godhūmānnairyavānnairvā sasīdhumadhuśarkaraiḥ//",
+      "pada_breaks": [
+        "मूलकानां कुलत्थानां यूषैः सक्षारदाडिमैः।",
+        "गोधूमान्नैर्यवान्नैर्वा ससीधुमधुशर्करैः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.129",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "129",
+      "sort_order": 129,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सक्षौद्रैर्वारुणीमण्डैर्मातुलुङ्गरसान्वितैः। त्रिफलायाः प्रयोगैश्च पिप्पलीक्षौद्रसंयुतैः॥",
+      "transliteration": "sakṣaudrairvāruṇīmaṇḍairmātuluṅgarasānvitaiḥ/ triphalāyāḥ prayogaiśca pippalīkṣaudrasaṃyutaiḥ//",
+      "pada_breaks": [
+        "सक्षौद्रैर्वारुणीमण्डैर्मातुलुङ्गरसान्वितैः।",
+        "त्रिफलायाः प्रयोगैश्च पिप्पलीक्षौद्रसंयुतैः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.130",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "130",
+      "sort_order": 130,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मुस्तभल्लातशक्तूनां प्रयोगैर्माक्षिकस्य च। देवदारुगुडूच्योश्च प्रयोगैर्गिरिजस्य च॥",
+      "transliteration": "mustabhallātaśaktūnāṃ prayogairmākṣikasya ca/ devadāruguḍūcyośca prayogairgirijasya ca//",
+      "pada_breaks": [
+        "मुस्तभल्लातशक्तूनां प्रयोगैर्माक्षिकस्य च।",
+        "देवदारुगुडूच्योश्च प्रयोगैर्गिरिजस्य च॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.131",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "131",
+      "sort_order": 131,
+      "meter": "Padya",
+      "sanskrit_devanagari": "धूमैर्विरेकैः शिरसः पूर्वोक्तैर्गुल्मभेदनैः। अयोलवणपाषाणहेमताम्रप्रपीडनैः॥",
+      "transliteration": "dhūmairvirekaiḥ śirasaḥ pūrvoktairgulmabhedanaiḥ/ ayolavaṇapāṣāṇahematāmraprapīḍanaiḥ//",
+      "pada_breaks": [
+        "धूमैर्विरेकैः शिरसः पूर्वोक्तैर्गुल्मभेदनैः।",
+        "अयोलवणपाषाणहेमताम्रप्रपीडनैः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.132",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "132",
+      "sort_order": 132,
+      "meter": "Padya",
+      "sanskrit_devanagari": "आभिः क्रियाभिः सिद्धाभिर्विविधाभिर्बली स्थिरः। ग्रन्थिः पाषाणकठिनो यदा नैवोपशाम्यति॥",
+      "transliteration": "ābhiḥ kriyābhiḥ siddhābhirvividhābhirbalī sthiraḥ/ granthiḥ pāṣāṇakaṭhino yadā naivopaśāmyati//",
+      "pada_breaks": [
+        "आभिः क्रियाभिः सिद्धाभिर्विविधाभिर्बली स्थिरः।",
+        "ग्रन्थिः पाषाणकठिनो यदा नैवोपशाम्यति॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.133",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "133",
+      "sort_order": 133,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अथास्य दाहः क्षारेण शरैर्हेम्नाअथ वा हितः। पाकिभिः पाचयित्वा वा पाटयित्वा समुद्धरेत्॥",
+      "transliteration": "athāsya dāhaḥ kṣāreṇa śarairhemnāatha vā hitaḥ/ pākibhiḥ pācayitvā vā pāṭayitvā samuddharet//",
+      "pada_breaks": [
+        "अथास्य दाहः क्षारेण शरैर्हेम्नाअथ वा हितः।",
+        "पाकिभिः पाचयित्वा वा पाटयित्वा समुद्धरेत्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): śarairhemnāatha vs SARIT śarairhemnā 'tha."
+    },
+    {
+      "id": "CS.CI.21.134",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "134",
+      "sort_order": 134,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मोक्षयेद्बहुशश्चास्य रक्तमुत्क्लेशमागतम्। पुनश्चापहृते रक्ते वातश्लेष्मजिदौषधम्॥",
+      "transliteration": "mokṣayedbahuśaścāsya raktamutkleśamāgatam/ punaścāpahṛte rakte vātaśleṣmajidauṣadham//",
+      "pada_breaks": [
+        "मोक्षयेद्बहुशश्चास्य रक्तमुत्क्लेशमागतम्।",
+        "पुनश्चापहृते रक्ते वातश्लेष्मजिदौषधम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.135",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "135",
+      "sort_order": 135,
+      "meter": "Padya",
+      "sanskrit_devanagari": "धूमो विरेकः शिरसः स्वेदनं परिमर्दनम्। अप्रशाम्यति दोषे च पाचनं वा प्रशस्यते॥",
+      "transliteration": "dhūmo virekaḥ śirasaḥ svedanaṃ parimardanam/ apraśāmyati doṣe ca pācanaṃ vā praśasyate//",
+      "pada_breaks": [
+        "धूमो विरेकः शिरसः स्वेदनं परिमर्दनम्।",
+        "अप्रशाम्यति दोषे च पाचनं वा प्रशस्यते॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.136",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "136",
+      "sort_order": 136,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्रक्लिन्नं दाहपाकाभ्यां भिषक् शोधनरोपणैः। बाह्यैश्चाभ्यन्तरैश्चैव व्रणवत् समुपाचरेत्॥",
+      "transliteration": "praklinnaṃ dāhapākābhyāṃ bhiṣak śodhanaropaṇaiḥ/ bāhyaiścābhyantaraiścaiva vraṇavat samupācaret//",
+      "pada_breaks": [
+        "प्रक्लिन्नं दाहपाकाभ्यां भिषक् शोधनरोपणैः।",
+        "बाह्यैश्चाभ्यन्तरैश्चैव व्रणवत् समुपाचरेत्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.137",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "137",
+      "sort_order": 137,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कम्पिल्लकं विडङ्गानि दार्वीं कारञ्जकं फलम्। पिष्ट्वा तैलं विपक्तव्यं ग्रन्थिव्रणचिकित्सितम्॥",
+      "transliteration": "kampillakaṃ viḍaṅgāni dārvīṃ kārañjakaṃ phalam/ piṣṭvā tailaṃ vipaktavyaṃ granthivraṇacikitsitam//",
+      "pada_breaks": [
+        "कम्पिल्लकं विडङ्गानि दार्वीं कारञ्जकं फलम्।",
+        "पिष्ट्वा तैलं विपक्तव्यं ग्रन्थिव्रणचिकित्सितम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.138",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "138",
+      "sort_order": 138,
+      "meter": "Padya",
+      "sanskrit_devanagari": "द्विव्रणीयोपदिष्टेन कर्मणा चाप्युपाचरेत्। देशकालविभागज्ञो व्रणान् वीसर्पजान् बुधः॥ (इति ग्रन्थिविसर्पचिकित्सा)।",
+      "transliteration": "dvivraṇīyopadiṣṭena karmaṇā cāpyupācaret/ deśakālavibhāgajño vraṇān vīsarpajān budhaḥ// (iti granthivisarpacikitsā/)",
+      "pada_breaks": [
+        "द्विव्रणीयोपदिष्टेन कर्मणा चाप्युपाचरेत्।",
+        "देशकालविभागज्ञो व्रणान् वीसर्पजान् बुधः॥",
+        "(इति ग्रन्थिविसर्पचिकित्सा।",
+        ")"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Iti rubric (iti granthivisarpacikitsā) retained in parentheses at verse end, uncounted, per SARIT numbering."
+    },
+    {
+      "id": "CS.CI.21.139",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "139",
+      "sort_order": 139,
+      "meter": "Padya",
+      "sanskrit_devanagari": "य एव विधिरुद्दिष्टो ग्रन्थीनां विनिवृत्तये। स एव गलगण्डानां कफजानां निवृत्तये॥",
+      "transliteration": "ya eva vidhiruddiṣṭo granthīnāṃ vinivṛttaye/ sa eva galagaṇḍānāṃ kaphajānāṃ nivṛttaye//",
+      "pada_breaks": [
+        "य एव विधिरुद्दिष्टो ग्रन्थीनां विनिवृत्तये।",
+        "स एव गलगण्डानां कफजानां निवृत्तये॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.140",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "140",
+      "sort_order": 140,
+      "meter": "Padya",
+      "sanskrit_devanagari": "गलगण्डास्तु वातोत्था ये कफानुगता नृणाम्। घृतक्षीरकषायाणामभ्यासान्न भवन्ति ते॥",
+      "transliteration": "galagaṇḍāstu vātotthā ye kaphānugatā nṛṇām/ ghṛtakṣīrakaṣāyāṇāmabhyāsānna bhavanti te//",
+      "pada_breaks": [
+        "गलगण्डास्तु वातोत्था ये कफानुगता नृणाम्।",
+        "घृतक्षीरकषायाणामभ्यासान्न भवन्ति ते॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.141",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "141",
+      "sort_order": 141,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यानीहोक्तानि कर्माणि विसर्पाणां निवृत्तये। एकतस्तानि सर्वाणि रक्तमोक्षणमेकतः॥",
+      "transliteration": "yānīhoktāni karmāṇi visarpāṇāṃ nivṛttaye/ ekatastāni sarvāṇi raktamokṣaṇamekataḥ//",
+      "pada_breaks": [
+        "यानीहोक्तानि कर्माणि विसर्पाणां निवृत्तये।",
+        "एकतस्तानि सर्वाणि रक्तमोक्षणमेकतः॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.142",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "142",
+      "sort_order": 142,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विसर्पो न ह्यसंसृष्टो रक्तपित्तेन जायते। तस्मात् साधारणं सर्वमुक्तमेतच्चिकित्सितम्॥",
+      "transliteration": "visarpo na hyasaṃsṛṣṭo raktapittena jāyate/ tasmāt sādhāraṇaṃ sarvamuktametaccikitsitam//",
+      "pada_breaks": [
+        "विसर्पो न ह्यसंसृष्टो रक्तपित्तेन जायते।",
+        "तस्मात् साधारणं सर्वमुक्तमेतच्चिकित्सितम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.143",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "143",
+      "sort_order": 143,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विशेषो दोषवैषम्यान्न च नोक्तः समासतः। समासव्यासनिर्दिष्टां क्रियां विद्वानुपाचरेत्॥",
+      "transliteration": "viśeṣo doṣavaiṣamyānna ca noktaḥ samāsataḥ/ samāsavyāsanirdiṣṭāṃ kriyāṃ vidvānupācaret//",
+      "pada_breaks": [
+        "विशेषो दोषवैषम्यान्न च नोक्तः समासतः।",
+        "समासव्यासनिर्दिष्टां क्रियां विद्वानुपाचरेत्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.144",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "144",
+      "sort_order": 144,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तत्र श्लोकाः--- निरुक्तं नामभेदाश्च दोषा दूष्याणि हेतवः। आश्रयो मार्गतश्चैव विसर्पगुरुलाघवम्॥",
+      "transliteration": "niruktaṃ nāmabhedāśca doṣā dūṣyāṇi hetavaḥ/ āśrayo mārgataścaiva visarpagurulāghavam//",
+      "pada_breaks": [
+        "तत्र श्लोकाः--- निरुक्तं नामभेदाश्च दोषा दूष्याणि हेतवः।",
+        "आश्रयो मार्गतश्चैव विसर्पगुरुलाघवम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Summary rubric tatra ślokāḥ retained in Devanagari with ---, stripped from transliteration, uncounted."
+    },
+    {
+      "id": "CS.CI.21.145",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "145",
+      "sort_order": 145,
+      "meter": "Padya",
+      "sanskrit_devanagari": "लिङ्गान्युपद्रवा ये च यल्लक्षण उपद्रवः। साध्यत्वं, न च, साध्यानां साधनं च यथाक्रमम्॥",
+      "transliteration": "liṅgānyupadravā ye ca yallakṣaṇa upadravaḥ/ sādhyatvaṃ, na ca, sādhyānāṃ sādhanaṃ ca yathākramam//",
+      "pada_breaks": [
+        "लिङ्गान्युपद्रवा ये च यल्लक्षण उपद्रवः।",
+        "साध्यत्वं, न च, साध्यानां साधनं च यथाक्रमम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.CI.21.146",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "verse_number": "146",
+      "sort_order": 146,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इति पिप्रक्षवे सिद्धिमग्निवेशाय धीमते। पुनर्वसुरुवाचेदं विसर्पाणां चिकित्सितम्॥",
+      "transliteration": "iti piprakṣave siddhimagniveśāya dhīmate/ punarvasuruvācedaṃ visarpāṇāṃ cikitsitam//",
+      "pada_breaks": [
+        "इति पिप्रक्षवे सिद्धिमग्निवेशाय धीमते।",
+        "पुनर्वसुरुवाचेदं विसर्पाणां चिकित्सितम्॥"
+      ],
+      "source_edition": "caraka.net (Chikitsa Sthana Ch. 21), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    }
+  ]
+}

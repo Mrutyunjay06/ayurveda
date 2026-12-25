@@ -25,11 +25,21 @@
     },
     "grantha": {
       "type": "string",
-      "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha"]
+      "enum": [
+        "charaka",
+        "sushruta",
+        "ashtanga-hridaya",
+        "ashtanga-sangraha"
+      ]
     },
     "grantha_code": {
       "type": "string",
-      "enum": ["CS", "SS", "AH", "AS"]
+      "enum": [
+        "CS",
+        "SS",
+        "AH",
+        "AS"
+      ]
     },
     "sthana": {
       "type": "string",
@@ -60,7 +70,11 @@
     },
     "verification_status": {
       "type": "string",
-      "enum": ["verified", "draft", "mixed"]
+      "enum": [
+        "verified",
+        "draft",
+        "mixed"
+      ]
     },
     "total_expected_verses": {
       "type": "integer",
@@ -96,7 +110,12 @@
           },
           "grantha": {
             "type": "string",
-            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha"]
+            "enum": [
+              "charaka",
+              "sushruta",
+              "ashtanga-hridaya",
+              "ashtanga-sangraha"
+            ]
           },
           "sthana": {
             "type": "string",
@@ -107,7 +126,10 @@
             "minimum": 1
           },
           "verse_number": {
-            "type": ["string", "integer"]
+            "type": [
+              "string",
+              "integer"
+            ]
           },
           "sort_order": {
             "type": "integer",
@@ -121,11 +143,16 @@
             "minLength": 1
           },
           "transliteration": {
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "pada_breaks": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": {
+              "type": "string"
+            }
           },
           "source_edition": {
             "type": "string",
@@ -133,32 +160,90 @@
           },
           "verification_status": {
             "type": "string",
-            "enum": ["verified", "draft"]
+            "enum": [
+              "verified",
+              "draft"
+            ]
           },
           "notes": {
             "type": "string"
           },
           "exam_tags": {
             "type": "array",
-            "items": { "type": "string", "minLength": 1 }
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           },
           "high_yield_hooks": {
             "type": "array",
-            "items": { "type": "string", "minLength": 1 }
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           },
           "translations": {
             "type": "object",
             "additionalProperties": {
               "type": "object",
-              "required": ["text", "source", "updated_at"],
+              "required": [
+                "text",
+                "source",
+                "updated_at"
+              ],
               "additionalProperties": false,
               "properties": {
-                "text": { "type": "string", "minLength": 1 },
-                "source": { "type": "string", "minLength": 1 },
-                "updated_at": { "type": "string" },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "updated_at": {
+                  "type": "string"
+                },
                 "verification_status": {
                   "type": "string",
-                  "enum": ["verified", "draft", "machine_cached"]
+                  "enum": [
+                    "verified",
+                    "draft",
+                    "machine_cached"
+                  ]
+                },
+                "translation_status": {
+                  "type": "string",
+                  "enum": [
+                    "verified",
+                    "draft",
+                    "machine_cached"
+                  ]
+                },
+                "provenance": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "word_by_word": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "term",
+                      "gloss"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "term": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "gloss": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
                 }
               }
             }

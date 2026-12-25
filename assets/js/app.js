@@ -550,7 +550,8 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
           return `<div>
             <span class="badge accent" style="margin-bottom:0.4rem;">${escapeHtml(lang.toUpperCase())} · ${escapeHtml(e.verification_status || 'cached')}</span>
             <div>${escapeHtml(e.text)}</div>
-            <div class="tr-source">Source: ${escapeHtml(e.source)}</div>
+            ${Array.isArray(e.word_by_word) && e.word_by_word.length ? `<div class="tr-word-by-word" style="margin-top:0.5rem;font-size:0.85rem;">${e.word_by_word.map((w) => `<div><em>${escapeHtml(w.term)}</em> — ${escapeHtml(w.gloss)}</div>`).join('')}</div>` : ''}
+            <div class="tr-source">Source: ${escapeHtml(e.source)}${e.provenance ? ` · ${escapeHtml(e.provenance)}` : ''}</div>
           </div>`;
         })
         .join('<hr style="border:none;border-top:1px solid var(--hairline);margin:0.75rem 0;">')

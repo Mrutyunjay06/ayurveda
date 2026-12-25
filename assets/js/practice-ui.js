@@ -933,12 +933,12 @@ async function startQuizSession(ctx) {
           <div class="kv-item"><div class="kv-label">Correct</div><div class="kv-val">${summary.correct}</div></div>
           <div class="kv-item"><div class="kv-label">Wrong (−${summary.negativeLoss})</div><div class="kv-val">${summary.wrong}</div></div>
           <div class="kv-item"><div class="kv-label">Skipped</div><div class="kv-val">${summary.skipped}</div></div>
-          <div class="kv-item"><div class="kv-label">Net Mark Impact</div><div class="kv-val">${summary.netGainVsSkip >= 0 ? `+${summary.netGainVsSkip}` : summary.netGainVsSkip}</div></div>
+          <div class="kv-item" title="Net marks from review-marked guesses only, compared to skipping (0 if none marked)"><div class="kv-label">Marked Guess Impact</div><div class="kv-val">${summary.markedCount > 0 ? (summary.netGainVsSkip >= 0 ? `+${summary.netGainVsSkip}` : summary.netGainVsSkip) : '—'}</div></div>
         </div>
 
         <section class="section-card">
           <h3>Skip vs. Guess Breakdown (Review-Marked)</h3>
-          <p class="muted" style="margin:0;">Marked for review: <strong>${summary.markedCount}</strong> · Right guesses: <strong>${summary.markedCorrect}</strong> · Wrong guesses: <strong>${summary.markedWrong}</strong>. Wrong answers were added to your local Mistake Bank.</p>
+          <p class="muted" style="margin:0;">Total score: <strong>${summary.rawScore}</strong> (${summary.correct}×${formatMarks(preset.correctMarks)} + ${summary.wrong}×${formatMarks(preset.wrongMarks)} + ${summary.skipped}×${preset.skipMarks}). Marked for review: <strong>${summary.markedCount}</strong> · Right guesses: <strong>${summary.markedCorrect}</strong> · Wrong guesses: <strong>${summary.markedWrong}</strong>${summary.markedCount > 0 ? ` · Guess impact vs. skip: <strong>${summary.netGainVsSkip >= 0 ? `+${summary.netGainVsSkip}` : summary.netGainVsSkip}</strong>` : ''}. Wrong answers were added to your local Mistake Bank.</p>
         </section>
 
         <div class="row" style="margin-bottom:1.5rem;">
@@ -1145,6 +1145,7 @@ async function startQuizSession(ctx) {
         session.idx = Number(b.dataset.pal);
         await persistMockSession();
         renderCurrent();
+        window.scrollTo({ top: 0, behavior: 'instant' });
       })
     );
     document.getElementById('btn-mark-review')?.addEventListener('click', async () => {
@@ -1157,12 +1158,14 @@ async function startQuizSession(ctx) {
       session.idx -= 1;
       await persistMockSession();
       renderCurrent();
+      window.scrollTo({ top: 0, behavior: 'instant' });
     });
     document.getElementById('q-next')?.addEventListener('click', async () => {
       commitQuestionTime();
       session.idx += 1;
       await persistMockSession();
       renderCurrent();
+      window.scrollTo({ top: 0, behavior: 'instant' });
     });
     document.getElementById('q-submit')?.addEventListener('click', finishSession);
 

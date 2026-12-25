@@ -1276,4 +1276,62 @@ await testAsync('staging-to-draft pipeline normalizes NFC, flags issues, extract
   assert.ok(deployYml.includes('test ! -e _site/staging') && deployYml.includes('test -d _site/data/qbank'));
 });
 
+await test('v2.6.1 QA: diacritic-insensitive search, cold-load guards, summary clarity, scroll reset, and SW hardening', async () => {
+  const { buildSthanaIndex, searchSthanaIndex, highlightMatch, foldDiacritics } = await import('../assets/js/search.js');
+  assert.equal(foldDiacritics('dīrghañjīvitīya'), 'dirghanjivitiya');
+  assert.equal(foldDiacritics('suśruta'), 'susruta');
+  assert.equal(foldDiacritics('आयुर्वेदः'), 'आयुर्वेदः');
+
+  const idx = buildSthanaIndex([
+    {
+      title_en: 'Dīrghañjīvitīya Adhyāya',
+      title_sanskrit: 'दीर्घञ्जीवितीय अध्यायः',
+      shlokas: [
+        {
+          id: 'CS.SU.1.1',
+          grantha: 'charaka',
+          sthana: 'sutrasthana',
+          adhyaya: 1,
+          verse_number: '1',
+          sanskrit_devanagari: 'अथातो दीर्घञ्जीवितीयमध्यायं व्याख्यास्यामः।',
+          transliteration: 'athāto dīrghañjīvitīyam adhyāyaṃ vyākhyāsyāmaḥ',
+          notes: 'Suśruta parallel <check>',
+        },
+      ],
+    },
+  ]);
+
+  assert.equal(searchSthanaIndex(idx, 'dirgha').length, 1);
+  assert.equal(searchSthanaIndex(idx, 'dirghanjivitiya').length, 1);
+  assert.equal(searchSthanaIndex(idx, 'susruta').length, 1);
+  assert.equal(searchSthanaIndex(idx, 'आयुर्वेदः').length, 0);
+  assert.equal(searchSthanaIndex(idx, 'दीर्घञ्जीवितीय').length, 1);
+  assert.equal(highlightMatch('athāto dīrghañjīvitīyam', 'dirgha'), 'athāto <mark>dīrgha</mark>ñjīvitīyam');
+  assert.ok(!highlightMatch('<script>alert(1)</script> dīrgha', 'dirgha').includes('<script>'));
+
+  const appSrc = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appSrc.includes('activeRenderToken'), 'app.js should guard async cold-load renders');
+  assert.ok(appSrc.includes('indexPromise'), 'sthana search should serialize cold-load indexing');
+  assert.ok(appSrc.includes('Indexing ${done}/${count} chapter(s)…'), 'search should show progress while indexing');
+  assert.ok(appSrc.includes('forceCompleted: !already'), 'Mark Chapter Read toggle should support unmarking');
+  assert.ok(appSrc.includes('state.progress.set(updated.chapterKey, updated)'), 'scroll observer should sync in-memory progress');
+  assert.ok(appSrc.includes("readCount > 0 ? `${readCount}/${meta.verse_count}`"), 'chapter row should show live verse read count');
+
+  const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+  assert.ok(!pSrc.includes('Net Mark Impact'), 'contradictory Net Mark Impact label must be replaced');
+  assert.ok(pSrc.includes('Marked Guess Impact'), 'summary should label review-marked guess impact clearly');
+  assert.ok((pSrc.match(/window\.scrollTo\(\{ top: 0, behavior: 'instant' \}\);/g) || []).length >= 5, 'quiz navigation should reset scroll on prev/next/palette');
+
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.ok(swSrc.includes("const APP_VERSION = '2.6.1';"));
+  assert.ok(swSrc.includes("cache: 'reload'"), 'SW install should bypass HTTP cache');
+  assert.ok(swSrc.includes("cache: 'no-store'"), 'manifests should bypass stale HTTP cache');
+  assert.ok(swSrc.includes('pruneSupersededVersionedEntries'), 'SW should prune superseded ?sha= entries');
+  assert.ok(!swSrc.includes('cache.addAll(urls)'), 'SW must keep corpus caching lazy (not precache all 259 chapters)');
+
+  const regSrc = fs.readFileSync(path.join(ROOT, 'assets/js/sw-register.js'), 'utf8');
+  assert.ok(regSrc.includes('hadController'), 'sw-register should avoid surprise reload on first install');
+  assert.ok(regSrc.includes('reg.update()'), 'sw-register should check for updates on visibility/online');
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

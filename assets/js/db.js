@@ -363,7 +363,7 @@ export function makeChapterKey(grantha, sthana, adhyaya) {
   return `${grantha}/${sthana}/${adhyaya}`;
 }
 
-export async function markChapterProgress(grantha, sthana, adhyaya, { readIds = [], totalVerses = 0, completed = false }) {
+export async function markChapterProgress(grantha, sthana, adhyaya, { readIds = [], totalVerses = 0, completed = false, forceCompleted = null }) {
   const chapterKey = makeChapterKey(grantha, sthana, adhyaya);
   const prev = (await getOne('progress', chapterKey)) || {
     chapterKey,
@@ -378,7 +378,10 @@ export async function markChapterProgress(grantha, sthana, adhyaya, { readIds = 
     ...prev,
     read_ids: [...merged],
     total_verses: totalVerses || prev.total_verses || 0,
-    completed: completed || prev.completed || (totalVerses > 0 && merged.size >= totalVerses),
+    completed:
+      typeof forceCompleted === 'boolean'
+        ? forceCompleted
+        : completed || prev.completed || (totalVerses > 0 && merged.size >= totalVerses),
     updated_at: new Date().toISOString(),
   };
   return putOne('progress', updated);

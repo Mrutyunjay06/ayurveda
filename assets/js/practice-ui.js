@@ -199,9 +199,7 @@ export async function renderPracticeHub({
   appEl.innerHTML = `
     ${renderStatusStrip()}
     <section class="library-hero">
-      <p class="eyebrow">AyurQuest Engine · Offline-First · Zero Trackers</p>
-      <h1 class="page-title">Practice &amp; Exam Prep</h1>
-      <p class="page-lead">Shloka-linked drills, PYQ filters, daily sprints, timed mocks, Mistake Bank, and SM-2 spaced repetition — strictly stored in local IndexedDB.</p>
+      <h1 class="page-title">Practice</h1>
       <div class="grantha-switcher" role="tablist" aria-label="Select Exam Track">
         ${Object.values(EXAM_PRESETS)
           .map(
@@ -216,90 +214,92 @@ export async function renderPracticeHub({
     ${resumeBannerHtml}
 
     <div class="practice-stats">
-      <div class="kv-item"><div class="kv-label">Daily Streak</div><div class="kv-val">${streak.streakDays}d</div></div>
-      <div class="kv-item"><div class="kv-label">SM-2 Due</div><div class="kv-val">${dueSr.length}</div></div>
-      <div class="kv-item"><div class="kv-label">Active Mistakes</div><div class="kv-val">${activeMistakes.length}</div></div>
-      <div class="kv-item"><div class="kv-label">Today Acc.</div><div class="kv-val">${streak.todayCount > 0 ? `${streak.todayAccuracy}%` : '—'}</div></div>
+      <div class="kv-item"><div class="kv-label">Streak</div><div class="kv-val">${streak.streakDays}d</div></div>
+      <div class="kv-item"><div class="kv-label">Due</div><div class="kv-val">${dueSr.length}</div></div>
+      <div class="kv-item"><div class="kv-label">Mistakes</div><div class="kv-val">${activeMistakes.length}</div></div>
+      <div class="kv-item"><div class="kv-label">Today</div><div class="kv-val">${streak.todayCount > 0 ? `${streak.todayAccuracy}%` : '—'}</div></div>
     </div>
 
-    <div class="status-strip" style="margin-bottom:1.2rem;flex-wrap:wrap;">
-      <div>
-        <div class="row" style="gap:0.4rem;">
-          <strong>${escapeHtml(preset.label)}</strong>
-          <span>· ${formatMarks(preset.correctMarks)} / ${formatMarks(preset.wrongMarks)} / ${preset.skipMarks} (${preset.defaultCount} Qs · ${preset.durationMin} min)</span>
-          <span class="badge ${preset.confirmed ? 'accent' : 'draft'}">${preset.confirmed ? 'Confirmed' : 'Unconfirmed'}</span>
-          <span class="badge">${availPoolCount} starter Qs</span>
+    <details class="info-details" style="margin:0 0 1.2rem;">
+      <summary>
+        <span>${escapeHtml(preset.label)} · ${formatMarks(preset.correctMarks)} / ${formatMarks(preset.wrongMarks)} / ${preset.skipMarks} (${preset.defaultCount} Qs · ${preset.durationMin} min)</span>
+        <span class="badge ${preset.confirmed ? 'accent' : 'draft'}">${preset.confirmed ? 'Confirmed' : 'Draft rule'}</span>
+      </summary>
+      <div class="info-details-body">
+        <div class="row" style="gap:0.4rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+          <span class="badge">${availPoolCount} available Qs</span>
+          <span style="font-size:0.78rem;color:var(--ink-muted);">Source: ${escapeHtml(preset.source)}${preset.year ? ` (${preset.year})` : ''}</span>
         </div>
-        <div style="font-size:0.76rem;color:var(--ink-muted);margin-top:0.25rem;">
-          Source: ${escapeHtml(preset.source)}${preset.year ? ` (${preset.year})` : ''}
+        <div class="row" style="gap:0.6rem;flex-wrap:wrap;">
+          ${preset.editable ? `<button type="button" class="btn sm" id="btn-edit-rules">Edit Rules</button>` : ''}
+          <label class="row" style="font-size:0.8rem;gap:0.35rem;" title="Spaced-repetition review intervals cap at this local date">
+            <span style="color:var(--ink-muted);">Exam Date</span>
+            <input type="date" id="inp-exam-date" class="filter-select" style="width:auto;padding:0.22rem 0.45rem;font-size:0.78rem;" value="${escapeHtml(settings.examDate || '')}" />
+          </label>
+          <label class="row" style="font-size:0.8rem;cursor:pointer;gap:0.35rem;">
+            <input type="checkbox" id="chk-exclude-ai" ${settings.excludeAiAssisted ? 'checked' : ''} style="accent-color:var(--accent);" />
+            <span>Exclude AI-assisted drafts</span>
+          </label>
         </div>
       </div>
-      <div class="row" style="gap:0.6rem;flex-wrap:wrap;">
-        ${preset.editable ? `<button type="button" class="btn sm" id="btn-edit-rules">Edit Rules</button>` : ''}
-        <label class="row" style="font-size:0.8rem;gap:0.35rem;" title="SM-2 review intervals cap at this local date">
-          <span style="color:var(--ink-muted);">Exam Date</span>
-          <input type="date" id="inp-exam-date" class="filter-select" style="width:auto;padding:0.22rem 0.45rem;font-size:0.78rem;" value="${escapeHtml(settings.examDate || '')}" />
-        </label>
-        <label class="row" style="font-size:0.8rem;cursor:pointer;gap:0.35rem;">
-          <input type="checkbox" id="chk-exclude-ai" ${settings.excludeAiAssisted ? 'checked' : ''} style="accent-color:var(--accent);" />
-          <span>Exclude <code>ai_assisted</code></span>
-        </label>
-      </div>
-    </div>
+    </details>
 
     <section class="mode-grid" aria-label="Practice modes">
       <button type="button" class="mode-card" id="mode-micro">
-        <span class="mono-code">01 · READER LINKED</span>
-        <h3>Chapter Micro-Quiz</h3>
-        <p>Instant feedback tied directly to shlokas in Charaka, Sushruta, or Ashtanga Hridaya Sutrasthana.</p>
+        <span class="mono-code">01</span>
+        <h3>Chapter Quiz</h3>
+        <p>Short quizzes linked directly to chapters you read.</p>
         <span class="badge accent">Choose chapter →</span>
       </button>
 
       <button type="button" class="mode-card" id="mode-drill">
-        <span class="mono-code">02 · CUSTOM DRILL</span>
-        <h3>Topic / Sthana / Subject</h3>
-        <p>Targeted drills filtered by Samhita, subject, State PSC tag, and verification status.</p>
-        <span class="badge accent">Configure &amp; start →</span>
+        <span class="mono-code">02</span>
+        <h3>Topic Drill</h3>
+        <p>Practice by treatise, subject, or review status.</p>
+        <span class="badge accent">Configure →</span>
       </button>
 
       <button type="button" class="mode-card" id="mode-pyq">
-        <span class="mono-code">03 · PAST YEARS</span>
-        <h3>PYQ Sets</h3>
-        <p>Filter previous-year style items by exam track and year (${years.length ? `${years[years.length - 1]}–${years[0]}` : 'starter'}).</p>
-        <span class="badge accent">${questions.filter((q) => q.question_type === 'pyq' || q.year).length} tagged Qs →</span>
+        <span class="mono-code">03</span>
+        <h3>Past Papers</h3>
+        <p>Filter questions by exam track and year (${years.length ? `${years[years.length - 1]}–${years[0]}` : 'draft set'}).</p>
+        <span class="badge accent">${questions.filter((q) => q.question_type === 'pyq' || q.year).length} items →</span>
       </button>
 
       <button type="button" class="mode-card" id="mode-sprint">
-        <span class="mono-code">04 · HABIT</span>
+        <span class="mono-code">04</span>
         <h3>Daily Sprint</h3>
-        <p>20 / 30 / 50-question streak builder (caps gracefully to available starter pool).</p>
-        <span class="badge accent">Streak: ${streak.streakDays}d · ${streak.todayCount} today →</span>
+        <p>Quick 20–50 question session to build your streak.</p>
+        <span class="badge accent">${streak.todayCount} today →</span>
       </button>
 
       <button type="button" class="mode-card" id="mode-mock">
-        <span class="mono-code">05 · EXAM SIMULATOR</span>
-        <h3>Timed Mock Test</h3>
-        <p>AIAPGET default: 120 Qs / 120 min, +4 / −1 marking, review palette &amp; skip-vs-guess breakdown.</p>
-        <span class="badge accent">+4 / −1 · Timed →</span>
+        <span class="mono-code">05</span>
+        <h3>Timed Mock</h3>
+        <p>Full timed exam simulation with review palette.</p>
+        <span class="badge accent">${formatMarks(preset.correctMarks)} / ${formatMarks(preset.wrongMarks)} →</span>
       </button>
 
       <button type="button" class="mode-card" id="mode-revision">
-        <span class="mono-code">RETENTION</span>
-        <h3>Mistake Bank &amp; SM-2</h3>
-        <p>Re-attempt negative-marking traps and review spaced-repetition items due today.</p>
+        <span class="mono-code">06</span>
+        <h3>Review &amp; Mistakes</h3>
+        <p>Revisit missed questions and items due for review.</p>
         <span class="badge ${dueSr.length + activeMistakes.length > 0 ? 'accent' : ''}">${activeMistakes.length} mistakes · ${dueSr.length} due →</span>
       </button>
     </section>
 
-    <section class="section-card">
-      <div class="row-between" style="flex-wrap:wrap;gap:0.75rem;">
-        <div>
-          <h3>Q-Bank Offline Pack &amp; Mnemonics</h3>
-          <p class="muted" style="margin:0;">Q-Bank v${escapeHtml(qManifest.qbank_version)} · ${qManifest.shards.length} shards · ${questions.length} starter items (draft / ai_assisted) · ${activeMnemonics.length} saved mnemonics</p>
+    <details class="info-details" style="margin-top:1.2rem;">
+      <summary>
+        <span>Offline question pack</span>
+        <span class="badge">${questions.length} draft · ${activeMnemonics.length} mnemonics</span>
+      </summary>
+      <div class="info-details-body">
+        <div class="row-between" style="flex-wrap:wrap;gap:0.75rem;">
+          <p class="muted" style="margin:0;">Pack v${escapeHtml(qManifest.qbank_version)} · ${qManifest.shards.length} files · ${questions.length} questions (draft / AI-assisted)</p>
+          <button type="button" class="btn sm primary" id="btn-cache-qbank">${ICONS.download} Cache Q-Bank Offline</button>
         </div>
-        <button type="button" class="btn sm primary" id="btn-cache-qbank">${ICONS.download} Cache Q-Bank Offline</button>
       </div>
-    </section>
+    </details>
   `;
 
   wireStatusStrip();

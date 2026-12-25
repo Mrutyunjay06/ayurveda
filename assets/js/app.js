@@ -233,7 +233,7 @@ function renderLibrary(route) {
           ${
             hasChapters
               ? `<span class="badge accent">${st.available_chapters}/${st.chapter_count} ch</span>`
-              : `<span class="badge">Schema ready</span>`
+              : `<span class="badge">Coming soon</span>`
           }
         </div>
         <h3 class="sthana-title">${escapeHtml(st.title_en)}</h3>
@@ -244,7 +244,7 @@ function renderLibrary(route) {
           <span>${
             hasChapters
               ? `${completedCount}/${st.available_chapters} read${startedCount > 0 ? ` · ${startedCount} active` : ''}${cachedCount > 0 ? ` · ${cachedCount} cached` : ''}`
-              : 'Drop JSON to enable'
+              : 'Not yet added'
           }</span>
         </div>
       </button>`;
@@ -254,9 +254,8 @@ function renderLibrary(route) {
   appEl.innerHTML = `
     ${renderStatusStrip()}
     <section class="library-hero">
-      <p class="eyebrow">Original Text First · Exam Prep Ready · Offline First</p>
-      <h1 class="page-title">Samhita Reader</h1>
-      <p class="page-lead">Canonical Sanskrit reader and exam-prep engine for classical Ayurveda. <strong>Brihat Trayi</strong> is active (starter drafts); Laghu Trayi and other Samhitas are staged as planned tiers with zero fabricated verses.</p>
+      <h1 class="page-title" style="margin-bottom:0.15rem;">Ayurveda</h1>
+      <p class="brand-tagline" lang="sa">आयुर्वेदोऽमृतानाम्</p>
       <div class="grantha-switcher" role="tablist" aria-label="Select Samhita">
         ${tabsHtml}
       </div>
@@ -268,7 +267,7 @@ function renderLibrary(route) {
       <div>
         <p class="grantha-sanskrit">${escapeHtml(activeGrantha.title_sanskrit)}</p>
         <h2>${escapeHtml(activeGrantha.title_en)}</h2>
-        <p class="grantha-author">${escapeHtml(activeGrantha.author)} · ${activeGrantha.total_chapters} adhyāyas</p>
+        <p class="grantha-author">${escapeHtml(activeGrantha.author)}</p>
       </div>
       <div class="edition-chip" title="${escapeHtml(activeGrantha.edition_provenance.verification_note)}">
         <span>${escapeHtml(activeGrantha.edition_provenance.publisher || 'Edition')}</span>
@@ -276,44 +275,48 @@ function renderLibrary(route) {
       </div>
     </section>
 
-    ${
-      activeGrantha.phase === 2
-        ? `<div class="status-strip"><span><strong>Phase 2 Optional Tab:</strong> Ashtanga Sangraha is wired into the shared manifest and Room schema so additional treatises drop in cleanly without UI changes.</span></div>`
-        : ''
-    }
-
     <section class="sthana-grid" aria-label="Sthanas">
       ${sthanaCardsHtml}
     </section>
 
     ${
-      Array.isArray(state.manifest.tiers) && state.manifest.tiers.length > 0
-        ? `<section class="section-card" style="margin-top:1.5rem;" aria-label="Samhita Corpus Tiers">
-             <h3>Samhita Corpus Tiers</h3>
-             <p class="muted" style="margin-bottom:0.85rem;">Unpopulated tiers remain clearly marked until curated sources pass staging normalization and human review.</p>
-             <div style="display:grid;gap:0.75rem;">
-               ${state.manifest.tiers
-                 .map((tier) => {
-                   const isActive = tier.status === 'active';
-                   return `<div style="border:1px solid var(--border);border-radius:10px;padding:0.75rem 0.9rem;background:var(--surface);">
-                     <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.35rem;">
-                       <strong style="font-family:var(--font-serif);font-size:0.98rem;">${escapeHtml(tier.label)}</strong>
-                       <span class="badge ${isActive ? 'accent' : 'draft'}">${isActive ? 'Active' : 'Planned / Not yet bundled'}</span>
-                     </div>
-                     <div style="font-size:0.82rem;color:var(--ink-secondary);line-height:1.5;">
-                       ${tier.works
-                         .map((w) =>
-                           w.status === 'optional'
-                             ? `${escapeHtml(w.title_en)} <em>(Phase 2 optional)</em>`
-                             : escapeHtml(w.title_en)
-                         )
-                         .join(' · ')}
-                     </div>
-                   </div>`;
-                 })
-                 .join('')}
+      (activeGrantha.phase === 2 || (Array.isArray(state.manifest.tiers) && state.manifest.tiers.length > 0))
+        ? `<details class="info-details" style="margin-top:1.5rem;" aria-label="About and planned texts">
+             <summary>About &amp; planned texts</summary>
+             <div class="info-details-body">
+               ${
+                 activeGrantha.phase === 2
+                   ? `<p style="margin:0 0 0.7rem;"><strong>Phase 2 optional:</strong> Ashtanga Sangraha is staged in the manifest and will grow chapter by chapter.</p>`
+                   : ''
+               }
+               ${
+                 Array.isArray(state.manifest.tiers) && state.manifest.tiers.length > 0
+                   ? `<div style="display:grid;gap:0.6rem;">
+                        ${state.manifest.tiers
+                          .map((tier) => {
+                            const isActive = tier.status === 'active';
+                            return `<div style="border:1px solid var(--hairline);border-radius:10px;padding:0.65rem 0.85rem;background:var(--bg);">
+                              <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.25rem;">
+                                <strong style="font-family:var(--font-serif);font-size:0.94rem;">${escapeHtml(tier.label)}</strong>
+                                <span class="badge ${isActive ? 'accent' : 'draft'}">${isActive ? 'Active' : 'Planned'}</span>
+                              </div>
+                              <div style="font-size:0.8rem;color:var(--ink-secondary);line-height:1.5;">
+                                ${tier.works
+                                  .map((w) =>
+                                    w.status === 'optional'
+                                      ? `${escapeHtml(w.title_en)} <em>(optional)</em>`
+                                      : escapeHtml(w.title_en)
+                                  )
+                                  .join(' · ')}
+                              </div>
+                            </div>`;
+                          })
+                          .join('')}
+                      </div>`
+                   : ''
+               }
              </div>
-           </section>`
+           </details>`
         : ''
     }
   `;
@@ -638,12 +641,15 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
        </div>`
     : '';
 
+  const statusLabel = shloka.verification_status === 'verified' ? 'Verified' : 'Draft';
+  const hasInfo = Boolean(shloka.source_edition || shloka.notes);
+
   return `<article class="shloka-card ${isFocused ? 'focused' : ''}" id="verse-${escapeHtml(shloka.id)}" data-verse-id="${escapeHtml(shloka.id)}">
     <div class="shloka-card-head">
       <div class="shloka-ref-group">
         <span class="shloka-ref">${escapeHtml(shloka.id)}</span>
         ${shloka.meter ? `<span class="shloka-meter">· ${escapeHtml(shloka.meter)}</span>` : ''}
-        <span class="badge ${shloka.verification_status === 'verified' ? 'accent' : 'draft'}">${escapeHtml(shloka.verification_status)}</span>
+        <span class="badge ${shloka.verification_status === 'verified' ? 'accent' : 'draft'}">${statusLabel}</span>
         ${examTagsHtml}
       </div>
       <div class="shloka-actions">
@@ -661,14 +667,13 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
 
     ${textBlock}
     ${translitBlock}
-    ${shloka.notes ? `<p class="shloka-philology-note">${escapeHtml(shloka.notes)}</p>` : ''}
     ${hooksHtml}
     ${noteBlock}
     ${mnemonicBlock}
 
     <div class="translation-slot">
       <button type="button" class="translation-toggle" data-action="toggle-tr" data-id="${escapeHtml(shloka.id)}" aria-expanded="${trOpen}">
-        <span>Translate Shloka (Phase 2) ${trLangs.length ? `· ${trLangs.length} cached` : '· not cached'}</span>
+        <span>Translation ${trLangs.length ? `· ${trLangs.length} saved` : ''}</span>
         <span>${trOpen ? 'Hide' : 'Show'}</span>
       </button>
       ${
@@ -685,7 +690,17 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
     </div>
 
     <div class="shloka-foot">
-      <span>${escapeHtml(shloka.source_edition)}</span>
+      ${
+        hasInfo
+          ? `<details class="verse-info-details">
+               <summary>Source${shloka.notes ? ' &amp; notes' : ''}</summary>
+               <div class="verse-info-body">
+                 ${shloka.notes ? `<div style="margin-bottom:${shloka.source_edition ? '0.35rem' : '0'};">${escapeHtml(shloka.notes)}</div>` : ''}
+                 ${shloka.source_edition ? `<div>${escapeHtml(shloka.source_edition)}</div>` : ''}
+               </div>
+             </details>`
+          : `<span></span>`
+      }
       <span class="row" style="gap:0.5rem;">
         <button type="button" class="btn ghost sm" data-action="mnemonic" data-id="${escapeHtml(shloka.id)}" style="padding:0.15rem 0.45rem;font-size:0.68rem;">${mnemonic ? 'Mnemonic' : '+ Mnemonic'}</button>
         <span>Adhyāya ${chapter.adhyaya} · v.${escapeHtml(String(shloka.verse_number))}</span>
@@ -796,15 +811,25 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
         <p class="eyebrow">${escapeHtml(grantha.code)}.${escapeHtml(sthana.code)}.${adhyaya}</p>
         <h1 class="reader-title-en">${escapeHtml(chapter.title_en)}</h1>
         <p class="reader-title-sa" lang="sa">${escapeHtml(chapter.title_sanskrit)}</p>
-        ${chapter.summary_note ? `<p class="reader-summary">${escapeHtml(chapter.summary_note)}</p>` : ''}
         <div class="reader-meta-row">
-          <span class="badge ${chapter.verification_status === 'verified' ? 'accent' : 'draft'}">${escapeHtml(chapter.verification_status)}</span>
-          ${chapter.is_sample_subset ? `<span class="badge">Sample subset (${shlokas.length}${chapter.total_expected_verses ? ` of ~${chapter.total_expected_verses}` : ''})</span>` : `<span class="badge">${shlokas.length} shlokas</span>`}
+          <span class="badge ${chapter.verification_status === 'verified' ? 'accent' : 'draft'}">${chapter.verification_status === 'verified' ? 'Verified' : 'Draft'}</span>
+          ${chapter.is_sample_subset ? `<span class="badge">Subset (${shlokas.length}${chapter.total_expected_verses ? ` of ~${chapter.total_expected_verses}` : ''})</span>` : `<span class="badge">${shlokas.length} shlokas</span>`}
           <button type="button" class="btn sm ${prog?.completed ? 'primary' : ''}" id="btn-mark-complete">
             ${prog?.completed ? `${ICONS.check} Completed` : 'Mark Chapter Read'}
           </button>
-          <button type="button" class="btn sm" id="btn-chapter-quiz">Chapter Micro-Quiz</button>
+          <button type="button" class="btn sm" id="btn-chapter-quiz">Chapter Quiz</button>
         </div>
+        ${
+          chapter.summary_note || chapter.source_edition
+            ? `<details class="info-details" style="margin-top:0.8rem;">
+                 <summary>Chapter info &amp; source</summary>
+                 <div class="info-details-body">
+                   ${chapter.summary_note ? `<p style="margin:0 0 ${chapter.source_edition ? '0.5rem' : '0'};">${escapeHtml(chapter.summary_note)}</p>` : ''}
+                   ${chapter.source_edition ? `<p style="margin:0;color:var(--ink-muted);font-size:0.78rem;">${escapeHtml(chapter.source_edition)}</p>` : ''}
+                 </div>
+               </details>`
+            : ''
+        }
       </header>
 
       <div class="reader-toolbar">
@@ -1283,7 +1308,7 @@ async function renderSettings() {
         <li>In Safari, tap <strong>Share → Add to Home Screen → Add</strong>.</li>
         <li>Open <strong>Ayurveda</strong> from your Home Screen, go to <strong>Data</strong>, and import that backup (<code>v1</code>/<code>v2</code>/<code>v3</code> supported).</li>
         <li>Tap <strong>Cache Sthana Offline</strong> before travel, then verify in <strong>Airplane Mode</strong> after force-quitting and reopening.</li>
-        <li>When <code>APP_VERSION</code> bumps in <code>sw.js</code> (e.g. <code>1.1.0 → 1.3.0</code>), only app-shell caches rotate; IndexedDB notes, bookmarks, attempts, mnemonics, and <code>review_log</code> stay intact.</li>
+        <li>When <code>APP_VERSION</code> bumps in <code>sw.js</code> (e.g. <code>2.6.0 → 2.7.1</code>), only app-shell caches rotate; IndexedDB notes, bookmarks, attempts, mnemonics, and <code>review_log</code> stay intact.</li>
       </ol>
     </section>
 

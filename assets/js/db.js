@@ -696,6 +696,134 @@ function pickNewerRecord(existing, incoming, { tombstoneWinsTie = true } = {}) {
 
 const LWW_TOMBSTONE_STORES = new Set(['bookmarks', 'notes', 'mnemonics', 'review_log']);
 
+export const APP_VERSION = '2.7.1';
+
+/**
+ * Compare two dotted numeric semver strings (e.g. "2.3.9" vs "2.4.0").
+ * Returns -1 if a < b, 0 if equal, 1 if a > b, or null if unparseable.
+ */
+function compareSemver(a, b) {
+  const pa = String(a || '').trim().replace(/^v/i, '').split('.').map((n) => Number.parseInt(n, 10));
+  const pb = String(b || '').trim().replace(/^v/i, '').split('.').map((n) => Number.parseInt(n, 10));
+  if (pa.length < 2 || pb.length < 2 || pa.some(Number.isNaN) || pb.some(Number.isNaN)) return null;
+  for (let i = 0; i < 3; i++) {
+    const va = pa[i] || 0;
+    const vb = pb[i] || 0;
+    if (va < vb) return -1;
+    if (va > vb) return 1;
+  }
+  return 0;
+}
+
+/**
+ * True ONLY for legacy backups produced before v2.4.0 (when CS.SU.2.15 held
+ * mātrākālāśrayā yuktiḥ instead of the real pañcakarmāṇi verse).
+ */
+export function isLegacyPre240Backup(payload) {
+  if (!payload || typeof payload !== 'object') return false;
+  if (!payload.app_version) return true;
+  const cmp = compareSemver(payload.app_version, '2.4.0');
+  return cmp !== null && cmp < 0;
+}
+
+export const VERSE_ID_MIGRATIONS = Object.freeze({
+  'CS.SU.2.15': 'CS.SU.2.16',
+});
+
+export function migrateVerseId(id) {
+  return (id && VERSE_ID_MIGRATIONS[id]) || id;
+}
+
+export function migrateStoreRecord(storeName, item) {
+  if (!item || typeof item !== 'object') return item;
+  if (storeName === 'bookmarks' || storeName === 'notes' || storeName === 'recents') {
+    const nextId = migrateVerseId(item.id);
+    if (nextId !== item.id) {
+      return { ...item, id: nextId, verse_number: nextId.split('.').pop() };
+    }
+    return item;
+  }
+  if (storeName === 'progress' && Array.isArray(item.read_ids)) {
+    const mapped = [...new Set(item.read_ids.map(migrateVerseId))];
+    const changed = mapped.length !== item.read_ids.length || mapped.some((v, i) => v !== item.read_ids[i]);
+    return changed ? { ...item, read_ids: mapped } : item;
+  }
+  if (storeName === 'translations_cache') {
+    const nextShlokaId = migrateVerseId(item.shloka_id);
+    if (nextShlokaId !== item.shloka_id) {
+      const lang = item.lang || 'en';
+      return { ...item, shloka_id: nextShlokaId, cacheKey: `${nextShlokaId}::${lang}` };
+    }
+    return item;
+  }
+  if (storeName === 'mistake_bank' && Array.isArray(item.shloka_refs)) {
+    const mapped = [...new Set(item.shloka_refs.map(migrateVerseId))];
+    const changed = mapped.length !== item.shloka_refs.length || mapped.some((v, i) => v !== item.shloka_refs[i]);
+    return changed ? { ...item, shloka_refs: mapped } : item;
+  }
+  if (storeName === 'mnemonics' && item.target_type === 'shloka') {
+    const nextTargetId = migrateVerseId(item.target_id);
+    if (nextTargetId !== item.target_id) {
+      return { ...item, target_id: nextTargetId, id: `shloka::${nextTargetId}` };
+    }
+    return item;
+  }
+  return item;
+}
+
+const VERSE_MIGRATION_STORES = ['bookmarks', 'notes', 'recents', 'progress', 'translations_cache', 'mistake_bank', 'mnemonics'];
+
+/**
+ * Guarded migration: ONLY rewrites CS.SU.2.15 -> CS.SU.2.16 when explicitly
+ * told the source DB/backup is pre-2.4.0. On v2.4.0+/v2.5.0+/v2.7.0+ (where
+ * CS.SU.2.15 is a real verse), this is a safe no-op.
+ */
+export async function migrateVerseIdsInDb(targetDb = null, { sourceAppVersion = null } = {}) {
+  const isLegacy =
+    sourceAppVersion === 'legacy' ||
+    (typeof sourceAppVersion === 'string' && compareSemver(sourceAppVersion, '2.4.0') === -1);
+  if (!isLegacy) return { migrated: 0, skipped: true };
+
+  const db = targetDb || (await openDB());
+  const activeStores = VERSE_MIGRATION_STORES.filter((s) => db.objectStoreNames.contains(s));
+  if (activeStores.length === 0) return { migrated: 0, skipped: false };
+
+  const rTx = db.transaction(activeStores, 'readonly');
+  const snapshots = await Promise.all(
+    activeStores.map(async (storeName) => ({
+      storeName,
+      rows: await reqPromise(rTx.objectStore(storeName).getAll()),
+    }))
+  );
+
+  const ops = [];
+  for (const { storeName, rows } of snapshots) {
+    const kp = STORE_KEY_PATHS[storeName];
+    const byKey = new Map(rows.map((r) => [r[kp], r]));
+    for (const row of rows) {
+      const oldKey = row[kp];
+      const next = migrateStoreRecord(storeName, row);
+      if (next === row) continue;
+      const newKey = next[kp];
+      const winner = pickNewerRecord(byKey.get(newKey), next, {
+        tombstoneWinsTie: LWW_TOMBSTONE_STORES.has(storeName),
+      });
+      byKey.set(newKey, winner);
+      ops.push({ storeName, oldKey, newKey, winner });
+    }
+  }
+  if (ops.length === 0) return { migrated: 0, skipped: false };
+
+  const wTx = db.transaction(activeStores, 'readwrite');
+  for (const { storeName, oldKey, newKey, winner } of ops) {
+    const store = wTx.objectStore(storeName);
+    store.put(winner);
+    if (newKey !== oldKey) store.delete(oldKey);
+  }
+  await txDone(wTx);
+  return { migrated: ops.length, skipped: false };
+}
+
 export async function exportBackup() {
   const data = {};
   for (const name of STORES) {
@@ -703,6 +831,7 @@ export async function exportBackup() {
   }
   return {
     app: 'ayurveda-pwa',
+    app_version: APP_VERSION,
     backup_version: 3,
     exported_at: new Date().toISOString(),
     data,
@@ -743,6 +872,9 @@ export async function importBackup(payload, { mode = 'merge', examDate = null } 
     throw new Error(check.errors.join(' '));
   }
 
+  // Only migrate CS.SU.2.15 -> CS.SU.2.16 for pre-2.4.0 legacy backups.
+  const applyLegacyVerseMigration = isLegacyPre240Backup(payload);
+
   // Snapshot existing state before write transaction for deterministic LWW merge + SM-2 rebuild
   const existingMaps = {};
   if (mode === 'merge') {
@@ -765,8 +897,10 @@ export async function importBackup(payload, { mode = 'merge', examDate = null } 
     const targetMap = new Map(existingMaps[storeName]);
     const incomingItems = Array.isArray(payload.data[storeName]) ? payload.data[storeName] : [];
 
-    for (const item of incomingItems) {
-      if (!item || item[kp] === undefined || item[kp] === null) continue;
+    for (const rawItem of incomingItems) {
+      if (!rawItem || typeof rawItem !== 'object') continue;
+      const item = applyLegacyVerseMigration ? migrateStoreRecord(storeName, rawItem) : rawItem;
+      if (item[kp] === undefined || item[kp] === null) continue;
       const key = item[kp];
       if (LWW_TOMBSTONE_STORES.has(storeName)) {
         const winner = pickNewerRecord(targetMap.get(key), item, { tombstoneWinsTie: true });

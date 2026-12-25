@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T15:48:36.914Z",
+  "generated_at": "2026-12-25T15:50:59.535Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -31,7 +31,7 @@
           "title_sanskrit": "सूत्रस्थानम्",
           "description": "Core principles, philosophy, pharmacology, regimen, and therapeutics.",
           "chapter_count": 30,
-          "available_chapters": 15,
+          "available_chapters": 17,
           "chapters": [
             {
               "adhyaya": 1,
@@ -182,6 +182,26 @@
               "verification_status": "draft",
               "sha256": "fdc77e27d42b020ddd87af53fde7901a433fe3098d62c9484715fc18471c7f68",
               "bytes": 63453
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Chikitsaprabhritiyadhyaya",
+              "title_sanskrit": "चिकित्साप्राभृतीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-16.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "22cb591702678e1a1bdd3140ceaa5157d0e64d54923b7f88e9f293d529407e07",
+              "bytes": 44475
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Kiyantahshirasiyadhyaya",
+              "title_sanskrit": "कियन्तःशिरसीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-17.json",
+              "verse_count": 121,
+              "verification_status": "draft",
+              "sha256": "e57fbb8b91c115a88898ea7751dc7613e7407d7b45b53a418d7209f8227178ef",
+              "bytes": 133015
             }
           ]
         },

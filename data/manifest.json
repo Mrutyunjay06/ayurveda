@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T18:21:14.224Z",
+  "generated_at": "2026-12-25T18:36:16.014Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -1347,7 +1347,7 @@
           "title_sanskrit": "सूत्रस्थानम्",
           "description": "Foundations, surgical instruments, training, wound care, and dosha theory.",
           "chapter_count": 46,
-          "available_chapters": 18,
+          "available_chapters": 46,
           "chapters": [
             {
               "adhyaya": 1,
@@ -1528,6 +1528,286 @@
               "verification_status": "draft",
               "sha256": "a0f6c2b00cd5dbc3b7d5f0e391639f1596a67e38a601b44d86f50ccb0fdd218b",
               "bytes": 62075
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Vranitopasaniyadhyaya",
+              "title_sanskrit": "व्रणितोपासनीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-19.json",
+              "verse_count": 37,
+              "verification_status": "draft",
+              "sha256": "4f11fdcf5bb7abe7aef3b65d80035847fa6175344f74019801c62b53aa512dbe",
+              "bytes": 45382
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Hitahitiyadhyaya",
+              "title_sanskrit": "हिताहितीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-20.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "89f2d29bb80d8168aadd2f82f78b6129d5038a4e6f2cb5f0e6f3cba40bf62d2d",
+              "bytes": 47369
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Vranaprashnadhyaya",
+              "title_sanskrit": "व्रणप्रश्नः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-21.json",
+              "verse_count": 40,
+              "verification_status": "draft",
+              "sha256": "5c2687a8e4a79c9422e1533eb6d79954bfbf82236c23fe87f8fd08c0771c6bec",
+              "bytes": 71726
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Vranasravavijnaniyadhyaya",
+              "title_sanskrit": "व्रणास्रावविज्ञानीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-22.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "5d477e71be0f08cef21fba9ad1b09c64b0cdb4088fde12f289f0f3040ad54266",
+              "bytes": 29897
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Krityakrityavidhyadhyaya",
+              "title_sanskrit": "कृत्याकृत्यविधिः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-23.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "248d8c15a0555a9e696be92ee0bc4905686f6d682e205b0a7f4a8443c2275bae",
+              "bytes": 33334
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Vyadhisamuddeshiyadhyaya",
+              "title_sanskrit": "व्याधिसमुद्देशीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-24.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "6a6869a00d60dda1ec8780f5f84ca5b578a48d24a0b4c4ddbb0bb5a4158ae832",
+              "bytes": 32933
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Ashtavidhashastrakarmiyadhyaya",
+              "title_sanskrit": "अष्टविधशस्त्रकर्मीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-25.json",
+              "verse_count": 46,
+              "verification_status": "draft",
+              "sha256": "224575112868b24fc19571cc96e64776b0bb377657e45c8c9dd9125f892905e7",
+              "bytes": 55265
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Pranashtashalyavijnaniyadhyaya",
+              "title_sanskrit": "प्रनष्टशल्यविज्ञानीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-26.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "f9434b20530f3d36cfc019f0e856291d2121eba4b819a22b2357d6d4ef0e8395",
+              "bytes": 40236
+            },
+            {
+              "adhyaya": 27,
+              "title_en": "Shalyapanayaniyadhyaya",
+              "title_sanskrit": "शल्यापनयनीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-27.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "a4bb13d6a8abee0ff9421f24a0ef6fc945d51e6cbd36122c9a5e45af1b89c9c2",
+              "bytes": 40113
+            },
+            {
+              "adhyaya": 28,
+              "title_en": "Viparitaviparitavranavijnaniyadhyaya",
+              "title_sanskrit": "विपरीताविपरीतव्रणविज्ञानीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-28.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "f9fead9621f6995cac4b115081f0fec52c60e84ee323fb64e39eb267e4e47b05",
+              "bytes": 24947
+            },
+            {
+              "adhyaya": 29,
+              "title_en": "Viparitaviparitasvapnanidarshaniyadhyaya",
+              "title_sanskrit": "विपरीताविपरीतस्वप्ननिदर्शनीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-29.json",
+              "verse_count": 81,
+              "verification_status": "draft",
+              "sha256": "26f1ee1f867c89e8987fb3e152273723c6fc3babbb05a97ad217cb75df128d18",
+              "bytes": 93280
+            },
+            {
+              "adhyaya": 30,
+              "title_en": "Panchendriyarthavipratipattyadhyaya",
+              "title_sanskrit": "पञ्चेन्द्रियार्थविप्रतिपत्तिः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-30.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "942582718a49bff4a01fb3439ad3cf63f3302da8d18286593e5c33c216dccf4b",
+              "bytes": 26928
+            },
+            {
+              "adhyaya": 31,
+              "title_en": "Chayavipratipattyadhyaya",
+              "title_sanskrit": "छायाविप्रतिपत्तिः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-31.json",
+              "verse_count": 32,
+              "verification_status": "draft",
+              "sha256": "21d200f59b5f4a018834a8fe76e6551f17e6d8dd1b91add3a08982bed1a607a8",
+              "bytes": 36956
+            },
+            {
+              "adhyaya": 32,
+              "title_en": "Svabhavavipratipattyadhyaya",
+              "title_sanskrit": "स्वभावविप्रतिपत्तिः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-32.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "24d1cffed6e7d5e9941df2c81c4f75c2fd9a1b6f7938c88390d81bb2e8c4df19",
+              "bytes": 20644
+            },
+            {
+              "adhyaya": 33,
+              "title_en": "Avaraniyadhyaya",
+              "title_sanskrit": "अवारणीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-33.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "825c195389834c38eef7ec92346d2ab1534b771714a6377d7e176aae59bb13a5",
+              "bytes": 29989
+            },
+            {
+              "adhyaya": 34,
+              "title_en": "Yuktaseniyadhyaya",
+              "title_sanskrit": "युक्तसेनीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-34.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "400b29450b7dfbefc3314e144fbd18c246b05789187f3a7ac7bba3434c45721f",
+              "bytes": 28081
+            },
+            {
+              "adhyaya": 35,
+              "title_en": "Aturopakramaniyadhyaya",
+              "title_sanskrit": "आतुरोपक्रमणीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-35.json",
+              "verse_count": 50,
+              "verification_status": "draft",
+              "sha256": "2273c5e1c9da4bea82944a141b3d73c6eb9a60aaa92ed464bb729c54c3912571",
+              "bytes": 84779
+            },
+            {
+              "adhyaya": 36,
+              "title_en": "Bhumipravibhagiyadhyaya",
+              "title_sanskrit": "भूमिप्रविभागीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-36.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "1a7e3a195a4a46f5a70809f83213abd9aa031db86f91d27047eca63be3c097c8",
+              "bytes": 25934
+            },
+            {
+              "adhyaya": 37,
+              "title_en": "Mishrakadhyaya",
+              "title_sanskrit": "मिश्रकाध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-37.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "aaab4a5f2eda0b35f3d770de9894d4f3eaba20c33f1faae6cabd77b24635580b",
+              "bytes": 38872
+            },
+            {
+              "adhyaya": 38,
+              "title_en": "Dravyasangrahaniyadhyaya",
+              "title_sanskrit": "द्रव्यसंग्रहणीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-38.json",
+              "verse_count": 82,
+              "verification_status": "draft",
+              "sha256": "1677161326e49d2ced68e95a0dda8a39d3beba4612c75711876a12d4cc4b4666",
+              "bytes": 91967
+            },
+            {
+              "adhyaya": 39,
+              "title_en": "Samshodhanasamshamaniyadhyaya",
+              "title_sanskrit": "संशोधनसंशमनीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-39.json",
+              "verse_count": 14,
+              "verification_status": "draft",
+              "sha256": "15396d4ad85c69b7c7fb6c11c4ef8bee9d514e159e183fa74a5be85b807c18a0",
+              "bytes": 28608
+            },
+            {
+              "adhyaya": 40,
+              "title_en": "Dravyarasagunaviryavipakavijnaniyadhyaya",
+              "title_sanskrit": "द्रव्यरसगुणवीर्यविपाकविज्ञानीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-40.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "4590655e2a2c0329e93b8214e7e4d48795ee1b2ff186f13a25f563afb340e5d1",
+              "bytes": 43211
+            },
+            {
+              "adhyaya": 41,
+              "title_en": "Dravyavisheshavijnaniyadhyaya",
+              "title_sanskrit": "द्रव्यविशेषविज्ञानीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-41.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "29a29d93f0348b39d0fb5456f1ab987e7e098a723753609e898349dd47ebef18",
+              "bytes": 27878
+            },
+            {
+              "adhyaya": 42,
+              "title_en": "Rasavisheshavijnaniyadhyaya",
+              "title_sanskrit": "रसविशेषविज्ञानीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-42.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "76f240ddcbc339fbf77bdba0648da2e275a250024b935fa609c20df9429649d8",
+              "bytes": 47394
+            },
+            {
+              "adhyaya": 43,
+              "title_en": "Vamanadravyavikalpavijnaniyadhyaya",
+              "title_sanskrit": "वमनद्रव्यविकल्पविज्ञानीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-43.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "1ae29bd14c1be5218a7c6024fa83b6546054d23b5be9d1d905ba71e6f7ce2157",
+              "bytes": 25054
+            },
+            {
+              "adhyaya": 44,
+              "title_en": "Virecanadravyavikalpavijnaniyadhyaya",
+              "title_sanskrit": "विरेचनद्रव्यविकल्पविज्ञानीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-44.json",
+              "verse_count": 91,
+              "verification_status": "draft",
+              "sha256": "2f1a96e9b6c37e7684e9d1f6f9f8fb2d3c18131b761a750b31f7c89b27e96e05",
+              "bytes": 107354
+            },
+            {
+              "adhyaya": 45,
+              "title_en": "Dravadravyavijnaniyadhyaya",
+              "title_sanskrit": "द्रवद्रव्यविज्ञानीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-45.json",
+              "verse_count": 229,
+              "verification_status": "draft",
+              "sha256": "4a512a00f47729964031942b7987eb20a117284c8ea65243d723231bb1295551",
+              "bytes": 288580
+            },
+            {
+              "adhyaya": 46,
+              "title_en": "Annapanavidhyadhyaya",
+              "title_sanskrit": "अन्नपानविधिः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-46.json",
+              "verse_count": 530,
+              "verification_status": "draft",
+              "sha256": "c1ac1934f4c8dc45ac1849592062aebefc078a63661e5e966e716916ab37c6b9",
+              "bytes": 628363
             }
           ]
         },

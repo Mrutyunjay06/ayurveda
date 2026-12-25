@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ayurveda-corpus.local/schema/backup.schema.json",
   "title": "Ayurveda Local Study & Exam Backup",
-  "description": "Schema for IndexedDB JSON export/import backup and restore (v2 adds attempt_history, mistake_bank, sr_queue, and mnemonics while remaining backward-compatible with v1 imports).",
+  "description": "Schema for IndexedDB JSON export/import backup and restore (v3 adds append-only review_log with UUIDs, updated_at, and soft-delete tombstones while remaining backward-compatible with v1/v2 imports).",
   "type": "object",
   "required": [
     "app",
@@ -13,7 +13,7 @@
   "additionalProperties": false,
   "properties": {
     "app": { "type": "string", "const": "ayurveda-pwa" },
-    "backup_version": { "type": "integer", "enum": [1, 2] },
+    "backup_version": { "type": "integer", "enum": [1, 2, 3] },
     "exported_at": { "type": "string", "format": "date-time" },
     "data": {
       "type": "object",
@@ -36,7 +36,8 @@
         "attempt_history": { "type": "array" },
         "mistake_bank": { "type": "array" },
         "sr_queue": { "type": "array" },
-        "mnemonics": { "type": "array" }
+        "mnemonics": { "type": "array" },
+        "review_log": { "type": "array" }
       }
     }
   }

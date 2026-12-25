@@ -475,12 +475,12 @@ await testAsync('Mistake Bank insertion/mastery, SM-2 queue, mnemonics & v1/v2 b
     comparativeNote: 'Contrast with SS.SU.1.14',
   });
 
-  const v2Backup = await dbMod.exportBackup();
-  assert.equal(v2Backup.backup_version, 2);
-  assert.equal(dbMod.validateBackupPayload(v2Backup).ok, true);
+  const v3Backup = await dbMod.exportBackup();
+  assert.equal(v3Backup.backup_version, 3);
+  assert.equal(dbMod.validateBackupPayload(v3Backup).ok, true);
 
   await dbMod.wipeAllLocalData();
-  await dbMod.importBackup(v2Backup, { mode: 'replace' });
+  await dbMod.importBackup(v3Backup, { mode: 'replace' });
   const stats = await dbMod.getStorageStats();
   assert.equal(stats.attempts, 2);
   assert.equal(stats.mistakesTotal, 1);
@@ -612,7 +612,7 @@ test('iOS safe-area insets and Safari vs standalone separate-storage warning are
 
 await testAsync('SW uses strict own-cache allowlist, ?sha= versioned URLs, and safe ayurveda_db migration', async () => {
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(swSrc.includes("const APP_VERSION = '1.2.0';"));
+  assert.ok(swSrc.includes("const APP_VERSION = '1.3.0';"));
   assert.ok(swSrc.includes('ignoreSearch: false'));
   const reMatch = swSrc.match(/const OWN_CACHE_RE = (\/[^;]+\/);/);
   assert.ok(reMatch, 'OWN_CACHE_RE must exist in sw.js');
@@ -891,6 +891,122 @@ await testAsync('SM-2 confidence mapping, same-day retry guard, exam-date cap, l
   assert.equal(reset.interval_days, 1);
   assert.equal(reset.lapses, 0);
   assert.equal(reset.answer_key_sig, sigV2);
+});
+
+await testAsync('Backup v3: UUID review_log, idempotent merge, tombstones, SM-2 rebuild, and legacy v1/v2 imports', async () => {
+  installMemoryIndexedDB();
+  const dbMod = await import('../assets/js/db.js');
+  const engine = await import('../assets/js/exam-engine.js');
+  await dbMod.wipeAllLocalData();
+
+  const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  assert.ok(uuidRe.test(dbMod.makeUuid()), 'makeUuid must return UUID v4');
+
+  const q = {
+    id: 'Q.TEST.V3.1',
+    grantha: 'charaka',
+    sthana: 'sutrasthana',
+    adhyaya: 1,
+    subject: 'samhita-siddhanta',
+    shloka_refs: ['CS.SU.1.41'],
+    correct_index: 0,
+    revision: 1,
+  };
+  const baseMs = Date.UTC(2026, 11, 10, 10, 0, 0);
+  await dbMod.recordAttempt({
+    question: q,
+    selectedIndex: 0,
+    marksDelta: 4,
+    examMode: 'drill',
+    examTrack: 'AIAPGET',
+    confidence: 'normal',
+    nowMs: baseMs,
+  });
+  await dbMod.recordAttempt({
+    question: q,
+    selectedIndex: 0,
+    marksDelta: 4,
+    examMode: 'drill',
+    examTrack: 'AIAPGET',
+    confidence: 'fast_sure',
+    nowMs: baseMs + engine.DAY_MS,
+  });
+
+  const logs = await dbMod.getAll('review_log');
+  assert.equal(logs.length, 2);
+  assert.ok(logs.every((ev) => uuidRe.test(ev.event_id)), 'review_log event_id must be UUID v4');
+
+  const shloka = {
+    id: 'CS.SU.1.41',
+    grantha: 'charaka',
+    sthana: 'sutrasthana',
+    adhyaya: 1,
+    verse_number: '41',
+    sanskrit_devanagari: 'हिताहितं सुखं दुःखम्',
+  };
+  await dbMod.toggleBookmark(shloka, { title_en: 'Dirgha' });
+  const exported = await dbMod.exportBackup();
+  assert.equal(exported.backup_version, 3);
+  assert.equal(exported.data.review_log.length, 2);
+
+  // Simulate stale/corrupted sr_queue inside backup — import MUST deterministically rebuild from review_log
+  const tampered = structuredClone(exported);
+  tampered.data.sr_queue = [{ question_id: q.id, reps: 99, interval_days: 999, ease_factor: 9.9, due_at: '2099-01-01T00:00:00.000Z' }];
+
+  // Repeated merge imports must be idempotent (zero duplicate events)
+  await dbMod.importBackup(tampered, { mode: 'merge' });
+  await dbMod.importBackup(tampered, { mode: 'merge' });
+  assert.equal((await dbMod.getAll('review_log')).length, 2, 'Idempotent merge must not duplicate review_log events');
+  const rebuilt = await dbMod.getOne('sr_queue', q.id);
+  assert.equal(rebuilt.reps, 2, 'SM-2 reps must rebuild deterministically from review_log');
+  assert.equal(rebuilt.interval_days, 6, 'SM-2 interval_days must rebuild deterministically from review_log');
+
+  // Tombstone beats older non-deleted bookmark (no resurrection on merge)
+  const deletedNow = await dbMod.toggleBookmark(shloka, { title_en: 'Dirgha' });
+  assert.equal(deletedNow, false);
+  const bmTomb = await dbMod.getOne('bookmarks', shloka.id);
+  assert.equal(bmTomb.deleted, true);
+
+  // Re-importing older exported backup (where bookmark was active) must NOT resurrect it
+  await dbMod.importBackup(exported, { mode: 'merge' });
+  assert.equal((await dbMod.getOne('bookmarks', shloka.id)).deleted, true, 'Tombstone must prevent resurrection');
+  assert.equal((await dbMod.getStorageStats()).bookmarks, 0);
+
+  // Tombstone winning tie test on review_log event
+  const tieEvent = structuredClone(logs[0]);
+  tieEvent.deleted = true;
+  const tiePayload = {
+    ...exported,
+    data: { ...exported.data, review_log: [tieEvent] },
+  };
+  await dbMod.importBackup(tiePayload, { mode: 'merge' });
+  assert.equal((await dbMod.getOne('review_log', tieEvent.event_id)).deleted, true, 'Tombstone must win equal-timestamp tie');
+  assert.equal((await dbMod.getOne('sr_queue', q.id)).reps, 1, 'Deleting first review event must rebuild reps to 1');
+
+  // Legacy v2 backup containing an sr_queue row with NO review_log events must be preserved
+  const v2Legacy = {
+    app: 'ayurveda-pwa',
+    backup_version: 2,
+    exported_at: '2026-12-01T00:00:00.000Z',
+    data: {
+      bookmarks: [],
+      notes: [],
+      recents: [],
+      progress: [],
+      translations_cache: [],
+      settings: [],
+      attempt_history: [],
+      mistake_bank: [],
+      sr_queue: [
+        { question_id: 'Q.LEGACY.ONLY', reps: 3, interval_days: 15, ease_factor: 2.5, due_at: '2026-12-30T00:00:00.000Z' },
+      ],
+      mnemonics: [],
+    },
+  };
+  assert.equal(dbMod.validateBackupPayload(v2Legacy).ok, true);
+  await dbMod.importBackup(v2Legacy, { mode: 'merge' });
+  assert.equal((await dbMod.getOne('sr_queue', 'Q.LEGACY.ONLY')).reps, 3, 'Legacy v2 sr_queue without review_log must survive');
+  assert.equal((await dbMod.getStorageStats()).reviewLog, 1, 'Active review_log count must exclude tombstone');
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

@@ -33,6 +33,7 @@ import {
   saveActiveMockSession,
   loadActiveMockSession,
   clearActiveMockSession,
+  isActiveRecord,
 } from './db.js';
 import { escapeHtml } from './search.js';
 import { ICONS } from './ui-icons.js';
@@ -167,6 +168,7 @@ export async function renderPracticeHub({
   ]);
 
   const activeMistakes = mistakes.filter((m) => m.status === 'active');
+  const activeMnemonics = mnemonics.filter(isActiveRecord);
   const streak = computeDailyStreak(attempts);
   const presetKey = settings.examTrack && EXAM_PRESETS[settings.examTrack] ? settings.examTrack : 'AIAPGET';
   const preset = resolveExamPreset(presetKey, settings.examRulesOverrides);
@@ -293,7 +295,7 @@ export async function renderPracticeHub({
       <div class="row-between" style="flex-wrap:wrap;gap:0.75rem;">
         <div>
           <h3>Q-Bank Offline Pack &amp; Mnemonics</h3>
-          <p class="muted" style="margin:0;">Q-Bank v${escapeHtml(qManifest.qbank_version)} · ${qManifest.shards.length} shards · ${questions.length} starter items (draft / ai_assisted) · ${mnemonics.length} saved mnemonics</p>
+          <p class="muted" style="margin:0;">Q-Bank v${escapeHtml(qManifest.qbank_version)} · ${qManifest.shards.length} shards · ${questions.length} starter items (draft / ai_assisted) · ${activeMnemonics.length} saved mnemonics</p>
         </div>
         <button type="button" class="btn sm primary" id="btn-cache-qbank">${ICONS.download} Cache Q-Bank Offline</button>
       </div>
@@ -879,7 +881,7 @@ async function startQuizSession(ctx) {
     await persistMockSession();
   }
 
-  const mnemonicsList = await getAll('mnemonics');
+  const mnemonicsList = (await getAll('mnemonics')).filter(isActiveRecord);
   const mnemonicsMap = new Map(mnemonicsList.map((m) => [m.id, m]));
 
   const commitQuestionTime = () => {
@@ -1222,7 +1224,7 @@ async function startQuizSession(ctx) {
         closeSheet,
         showToast,
         onSaved: async () => {
-          const all = await getAll('mnemonics');
+          const all = (await getAll('mnemonics')).filter(isActiveRecord);
           mnemonicsMap.clear();
           all.forEach((m) => mnemonicsMap.set(m.id, m));
           renderCurrent();

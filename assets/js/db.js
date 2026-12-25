@@ -1,17 +1,24 @@
 /**
- * IndexedDB Local-Only Persistence Layer (v2)
+ * IndexedDB Local-Only Persistence Layer (v3)
  * v1 stores (preserved across upgrades):
  *   bookmarks, notes, recents, progress, translations_cache, settings
  * v2 Exam Prep stores:
  *   attempt_history, mistake_bank, sr_queue, mnemonics
+ * v3 Append-only Sync / Rebuild store:
+ *   review_log (UUID event_id, updated_at, soft-delete tombstones)
  * Zero accounts, zero servers, zero trackers — full JSON export/import backup.
  */
-import { computeNextSm2, deriveSm2Quality, computeAnswerKeySig } from './exam-engine.js';
+import {
+  computeNextSm2,
+  deriveSm2Quality,
+  computeAnswerKeySig,
+  rebuildSrQueueFromReviewLog,
+} from './exam-engine.js';
 
 export const DB_NAME = 'ayurveda_db';
 export const LEGACY_DB_NAME = 'ayurveda_study_db';
 const MIGRATION_MARKER_KEY = 'migrated_from_ayurveda_study_db';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 export const V1_STORES = [
   'bookmarks',
@@ -29,7 +36,40 @@ export const V2_EXAM_STORES = [
   'mnemonics',
 ];
 
-export const STORES = [...V1_STORES, ...V2_EXAM_STORES];
+export const V3_LOG_STORES = [
+  'review_log',
+];
+
+export const STORES = [...V1_STORES, ...V2_EXAM_STORES, ...V3_LOG_STORES];
+
+export function makeUuid() {
+  if (typeof globalThis.crypto?.randomUUID === 'function') {
+    return globalThis.crypto.randomUUID();
+  }
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
+export function isActiveRecord(item) {
+  return Boolean(item) && item.deleted !== true;
+}
+
+const STORE_KEY_PATHS = {
+  bookmarks: 'id',
+  notes: 'id',
+  recents: 'id',
+  progress: 'chapterKey',
+  translations_cache: 'cacheKey',
+  settings: 'key',
+  attempt_history: 'attempt_id',
+  mistake_bank: 'question_id',
+  sr_queue: 'question_id',
+  mnemonics: 'id',
+  review_log: 'event_id',
+};
 
 let dbPromise = null;
 
@@ -65,6 +105,10 @@ function ensureStores(db) {
   }
   if (!db.objectStoreNames.contains('mnemonics')) {
     db.createObjectStore('mnemonics', { keyPath: 'id' });
+  }
+  // v3 append-only review log store
+  if (!db.objectStoreNames.contains('review_log')) {
+    db.createObjectStore('review_log', { keyPath: 'event_id' });
   }
 }
 
@@ -239,8 +283,13 @@ export async function clearStore(storeName) {
 /* ---- Bookmarks ---- */
 export async function toggleBookmark(shloka, chapterMeta) {
   const existing = await getOne('bookmarks', shloka.id);
-  if (existing) {
-    await deleteOne('bookmarks', shloka.id);
+  const nowIso = new Date().toISOString();
+  if (existing && !existing.deleted) {
+    await putOne('bookmarks', {
+      ...existing,
+      deleted: true,
+      updated_at: nowIso,
+    });
     return false;
   }
   await putOne('bookmarks', {
@@ -251,7 +300,9 @@ export async function toggleBookmark(shloka, chapterMeta) {
     verse_number: String(shloka.verse_number),
     title_en: chapterMeta?.title_en || '',
     excerpt: shloka.sanskrit_devanagari.split('\n')[0].slice(0, 140),
-    created_at: new Date().toISOString(),
+    created_at: existing?.created_at || nowIso,
+    updated_at: nowIso,
+    deleted: false,
   });
   return true;
 }
@@ -259,8 +310,17 @@ export async function toggleBookmark(shloka, chapterMeta) {
 /* ---- Notes ---- */
 export async function saveNote(shloka, chapterMeta, body) {
   const trimmed = body.trim();
+  const nowIso = new Date().toISOString();
+  const existing = await getOne('notes', shloka.id);
   if (!trimmed) {
-    await deleteOne('notes', shloka.id);
+    if (existing) {
+      await putOne('notes', {
+        ...existing,
+        body: '',
+        deleted: true,
+        updated_at: nowIso,
+      });
+    }
     return null;
   }
   return putOne('notes', {
@@ -272,7 +332,8 @@ export async function saveNote(shloka, chapterMeta, body) {
     title_en: chapterMeta?.title_en || '',
     excerpt: shloka.sanskrit_devanagari.split('\n')[0].slice(0, 100),
     body: trimmed,
-    updated_at: new Date().toISOString(),
+    updated_at: nowIso,
+    deleted: false,
   });
 }
 
@@ -337,6 +398,36 @@ export async function saveCachedTranslation(shlokaId, langCode, { text, source }
   });
 }
 
+export async function appendReviewLogEvent({
+  questionId,
+  answerKeySig = null,
+  quality,
+  confidence = 'normal',
+  isCorrect = null,
+  examTrack = null,
+  examMode = 'manual',
+  marksDelta = null,
+  scoringRule = null,
+  nowMs = Date.now(),
+}) {
+  const iso = new Date(nowMs).toISOString();
+  return putOne('review_log', {
+    event_id: makeUuid(),
+    question_id: questionId,
+    answer_key_sig: answerKeySig,
+    quality: Math.max(0, Math.min(5, Math.round(quality))),
+    confidence,
+    is_correct: isCorrect,
+    exam_track: examTrack,
+    exam_mode: examMode,
+    marks_delta: marksDelta !== null && marksDelta !== undefined ? Number(Number(marksDelta).toFixed(2)) : null,
+    scoring_rule: scoringRule || null,
+    reviewed_at: iso,
+    updated_at: iso,
+    deleted: false,
+  });
+}
+
 /* ---- Exam Prep: Attempt History, Mistake Bank, SM-2 Queue & Mnemonics ---- */
 export async function recordAttempt({
   question,
@@ -354,7 +445,8 @@ export async function recordAttempt({
 }) {
   const isSkipped = selectedIndex === null || selectedIndex === undefined;
   const isCorrect = !isSkipped && selectedIndex === question.correct_index;
-  const attempt_id = `A.${nowMs}.${Math.random().toString(36).slice(2, 8)}`;
+  const attempt_id = makeUuid();
+  const iso = new Date(nowMs).toISOString();
 
   const attempt = await putOne('attempt_history', {
     attempt_id,
@@ -372,7 +464,8 @@ export async function recordAttempt({
     marks_delta: Number(Number(marksDelta).toFixed(2)),
     marked_for_review: Boolean(markedForReview),
     time_ms: Math.max(0, Math.round(timeMs)),
-    attempted_at: new Date(nowMs).toISOString(),
+    attempted_at: iso,
+    updated_at: iso,
   });
 
   // Auto-populate Mistake Bank on wrong answers (negative-marking traps)
@@ -389,23 +482,41 @@ export async function recordAttempt({
       retry_count: (existingMistake?.retry_count || 0) + 1,
       wrong_count: (existingMistake?.wrong_count || 0) + 1,
       last_selected_index: selectedIndex,
-      last_attempted_at: new Date(nowMs).toISOString(),
+      last_attempted_at: iso,
+      updated_at: iso,
     });
   } else if (isCorrect && existingMistake) {
     await putOne('mistake_bank', {
       ...existingMistake,
       retry_count: (existingMistake.retry_count || 0) + 1,
       status: existingMistake.status === 'active' ? 'mastered' : existingMistake.status,
-      last_attempted_at: new Date(nowMs).toISOString(),
+      last_attempted_at: iso,
+      updated_at: iso,
     });
   }
 
-  // Update SM-2 spaced repetition queue for answered items
+  // Update SM-2 spaced repetition queue & append to immutable review_log
   if (!isSkipped) {
     const derivedQuality =
       quality !== null ? quality : deriveSm2Quality({ isCorrect, confidence });
     const answerKeySig = computeAnswerKeySig(question);
-    await scheduleSrReview(question.id, derivedQuality, nowMs, { answerKeySig, examDate });
+    await appendReviewLogEvent({
+      questionId: question.id,
+      answerKeySig,
+      quality: derivedQuality,
+      confidence,
+      isCorrect,
+      examTrack,
+      examMode,
+      marksDelta,
+      scoringRule,
+      nowMs,
+    });
+    await scheduleSrReview(question.id, derivedQuality, nowMs, {
+      answerKeySig,
+      examDate,
+      skipLog: true,
+    });
   }
 
   return attempt;
@@ -414,14 +525,27 @@ export async function recordAttempt({
 export async function setMistakeStatus(questionId, status) {
   const existing = await getOne('mistake_bank', questionId);
   if (!existing) return null;
+  const iso = new Date().toISOString();
   return putOne('mistake_bank', {
     ...existing,
     status: status === 'mastered' ? 'mastered' : 'active',
-    last_attempted_at: new Date().toISOString(),
+    last_attempted_at: iso,
+    updated_at: iso,
   });
 }
 
 export async function scheduleSrReview(questionId, quality, nowMs = Date.now(), options = {}) {
+  if (!options.skipLog) {
+    await appendReviewLogEvent({
+      questionId,
+      answerKeySig: options.answerKeySig || null,
+      quality,
+      confidence: options.confidence || (quality <= 2 ? 'wrong' : quality === 3 ? 'guess' : quality === 5 ? 'fast_sure' : 'normal'),
+      isCorrect: quality >= 3,
+      examMode: options.examMode || 'manual',
+      nowMs,
+    });
+  }
   const prev = await getOne('sr_queue', questionId);
   const next = computeNextSm2(prev, quality, nowMs, options);
   return putOne('sr_queue', {
@@ -441,8 +565,18 @@ export async function getDueSrItems(nowMs = Date.now()) {
 export async function saveMnemonic({ targetType, targetId, body, comparativeNote = '' }) {
   const trimmed = body.trim();
   const id = `${targetType}::${targetId}`;
+  const nowIso = new Date().toISOString();
+  const existing = await getOne('mnemonics', id);
   if (!trimmed && !comparativeNote.trim()) {
-    await deleteOne('mnemonics', id);
+    if (existing) {
+      await putOne('mnemonics', {
+        ...existing,
+        body: '',
+        comparative_note: '',
+        deleted: true,
+        updated_at: nowIso,
+      });
+    }
     return null;
   }
   return putOne('mnemonics', {
@@ -451,7 +585,8 @@ export async function saveMnemonic({ targetType, targetId, body, comparativeNote
     target_id: targetId,
     body: trimmed,
     comparative_note: comparativeNote.trim(),
-    updated_at: new Date().toISOString(),
+    updated_at: nowIso,
+    deleted: false,
   });
 }
 
@@ -529,7 +664,35 @@ export async function clearActiveMockSession() {
   return deleteOne('settings', ACTIVE_MOCK_KEY);
 }
 
-/* ---- JSON Backup Export & Import (v2 with v1 backward compatibility) ---- */
+/* ---- JSON Backup Export & Import (v3 with v1/v2 backward compatibility) ---- */
+function recordTimestampMs(item) {
+  if (!item || typeof item !== 'object') return 0;
+  const raw =
+    item.updated_at ||
+    item.reviewed_at ||
+    item.last_attempted_at ||
+    item.created_at ||
+    item.viewed_at ||
+    '';
+  const parsed = Date.parse(raw);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+function pickNewerRecord(existing, incoming, { tombstoneWinsTie = true } = {}) {
+  if (!existing) return incoming;
+  const existingTs = recordTimestampMs(existing);
+  const incomingTs = recordTimestampMs(incoming);
+  if (incomingTs > existingTs) return incoming;
+  if (incomingTs < existingTs) return existing;
+  if (tombstoneWinsTie) {
+    if (Boolean(incoming.deleted) && !existing.deleted) return incoming;
+    if (Boolean(existing.deleted) && !incoming.deleted) return existing;
+  }
+  return incoming;
+}
+
+const LWW_TOMBSTONE_STORES = new Set(['bookmarks', 'notes', 'mnemonics', 'review_log']);
+
 export async function exportBackup() {
   const data = {};
   for (const name of STORES) {
@@ -537,7 +700,7 @@ export async function exportBackup() {
   }
   return {
     app: 'ayurveda-pwa',
-    backup_version: 2,
+    backup_version: 3,
     exported_at: new Date().toISOString(),
     data,
   };
@@ -551,8 +714,8 @@ export function validateBackupPayload(payload) {
   if (payload.app !== 'ayurveda-pwa') {
     errors.push('Invalid backup "app" marker (expected "ayurveda-pwa").');
   }
-  if (payload.backup_version !== 1 && payload.backup_version !== 2) {
-    errors.push(`Unsupported backup_version "${payload.backup_version}" (expected 1 or 2).`);
+  if (![1, 2, 3].includes(payload.backup_version)) {
+    errors.push(`Unsupported backup_version "${payload.backup_version}" (expected 1, 2, or 3).`);
   }
   if (!payload.data || typeof payload.data !== 'object') {
     errors.push('Missing "data" object.');
@@ -562,7 +725,7 @@ export function validateBackupPayload(payload) {
         errors.push(`data.${store} must be an array.`);
       }
     }
-    for (const store of V2_EXAM_STORES) {
+    for (const store of [...V2_EXAM_STORES, ...V3_LOG_STORES]) {
       if (store in payload.data && !Array.isArray(payload.data[store])) {
         errors.push(`data.${store} must be an array when present.`);
       }
@@ -571,27 +734,79 @@ export function validateBackupPayload(payload) {
   return { ok: errors.length === 0, errors };
 }
 
-export async function importBackup(payload, { mode = 'merge' } = {}) {
+export async function importBackup(payload, { mode = 'merge', examDate = null } = {}) {
   const check = validateBackupPayload(payload);
   if (!check.ok) {
     throw new Error(check.errors.join(' '));
   }
-  const db = await openDB();
-  const tx = db.transaction(STORES, 'readwrite');
-  let count = 0;
 
-  for (const storeName of STORES) {
-    const store = tx.objectStore(storeName);
-    if (mode === 'replace') store.clear();
-    const items = Array.isArray(payload.data[storeName]) ? payload.data[storeName] : [];
-    for (const item of items) {
-      store.put(item);
-      count += 1;
-    }
+  // Snapshot existing state before write transaction for deterministic LWW merge + SM-2 rebuild
+  const existingMaps = {};
+  if (mode === 'merge') {
+    await Promise.all(
+      STORES.map(async (storeName) => {
+        const kp = STORE_KEY_PATHS[storeName];
+        const rows = await getAll(storeName);
+        existingMaps[storeName] = new Map(rows.map((r) => [r[kp], r]));
+      })
+    );
+  } else {
+    for (const storeName of STORES) existingMaps[storeName] = new Map();
   }
 
+  const nextMaps = {};
+  let importedRecords = 0;
+
+  for (const storeName of STORES) {
+    const kp = STORE_KEY_PATHS[storeName];
+    const targetMap = new Map(existingMaps[storeName]);
+    const incomingItems = Array.isArray(payload.data[storeName]) ? payload.data[storeName] : [];
+
+    for (const item of incomingItems) {
+      if (!item || item[kp] === undefined || item[kp] === null) continue;
+      const key = item[kp];
+      if (LWW_TOMBSTONE_STORES.has(storeName)) {
+        const winner = pickNewerRecord(targetMap.get(key), item, { tombstoneWinsTie: true });
+        targetMap.set(key, winner);
+      } else {
+        targetMap.set(key, item);
+      }
+      importedRecords += 1;
+    }
+    nextMaps[storeName] = targetMap;
+  }
+
+  // Determine effective examDate from options or merged settings
+  const mergedExamDate =
+    examDate !== null && examDate !== undefined
+      ? examDate
+      : nextMaps.settings.get('examDate')?.value || null;
+
+  // Rebuild SM-2 sr_queue deterministically from append-only review_log
+  // (preserves legacy v1/v2 sr_queue rows whose question_id has no review_log events)
+  const mergedLog = [...nextMaps.review_log.values()];
+  const rebuiltRows = rebuildSrQueueFromReviewLog(mergedLog, { examDate: mergedExamDate });
+  for (const row of rebuiltRows) {
+    nextMaps.sr_queue.set(row.question_id, row);
+  }
+
+  const db = await openDB();
+  const tx = db.transaction(STORES, 'readwrite');
+  for (const storeName of STORES) {
+    const store = tx.objectStore(storeName);
+    store.clear();
+    for (const val of nextMaps[storeName].values()) {
+      store.put(val);
+    }
+  }
   await txDone(tx);
-  return { importedRecords: count, mode };
+
+  return {
+    importedRecords,
+    mode,
+    rebuiltSrCount: rebuiltRows.length,
+    reviewLogCount: mergedLog.length,
+  };
 }
 
 export async function wipeAllLocalData() {
@@ -614,6 +829,7 @@ export async function getStorageStats() {
     mistakes,
     srQueue,
     mnemonics,
+    reviewLog,
   ] = await Promise.all([
     getAll('bookmarks'),
     getAll('notes'),
@@ -624,18 +840,21 @@ export async function getStorageStats() {
     getAll('mistake_bank'),
     getAll('sr_queue'),
     getAll('mnemonics'),
+    getAll('review_log'),
   ]);
+  const nowIso = new Date().toISOString();
   return {
-    bookmarks: bookmarks.length,
-    notes: notes.length,
+    bookmarks: bookmarks.filter(isActiveRecord).length,
+    notes: notes.filter(isActiveRecord).length,
     recents: recents.length,
     progress: progress.length,
     translations: translations.length,
     attempts: attempts.length,
     mistakesActive: mistakes.filter((m) => m.status === 'active').length,
     mistakesTotal: mistakes.length,
-    srDue: srQueue.filter((s) => s.due_at <= new Date().toISOString()).length,
+    srDue: srQueue.filter((s) => s.due_at <= nowIso).length,
     srTotal: srQueue.length,
-    mnemonics: mnemonics.length,
+    mnemonics: mnemonics.filter(isActiveRecord).length,
+    reviewLog: reviewLog.filter(isActiveRecord).length,
   };
 }

@@ -321,6 +321,61 @@ export function computeNextSm2(prevEntry, quality, nowMs = Date.now(), options =
 }
 
 /**
+ * Deterministically rebuild SM-2 sr_queue state from an append-only review_log.
+ * - Deduplicates by `event_id` (newest `updated_at` wins; tombstone wins ties)
+ * - Drops soft-deleted (`deleted: true`) events
+ * - Replays events chronologically per `question_id` using each event's `answer_key_sig`
+ */
+export function rebuildSrQueueFromReviewLog(events, { examDate = null } = {}) {
+  if (!Array.isArray(events) || events.length === 0) return [];
+
+  const byId = new Map();
+  for (const ev of events) {
+    if (!ev || !ev.event_id) continue;
+    const prev = byId.get(ev.event_id);
+    if (!prev) {
+      byId.set(ev.event_id, ev);
+      continue;
+    }
+    const prevTs = Date.parse(prev.updated_at || prev.reviewed_at || '') || 0;
+    const curTs = Date.parse(ev.updated_at || ev.reviewed_at || '') || 0;
+    if (curTs > prevTs || (curTs === prevTs && Boolean(ev.deleted) && !prev.deleted)) {
+      byId.set(ev.event_id, ev);
+    }
+  }
+
+  const byQuestion = new Map();
+  for (const ev of byId.values()) {
+    if (ev.deleted === true || !ev.question_id) continue;
+    if (!byQuestion.has(ev.question_id)) byQuestion.set(ev.question_id, []);
+    byQuestion.get(ev.question_id).push(ev);
+  }
+
+  const rebuilt = [];
+  for (const [questionId, list] of byQuestion.entries()) {
+    list.sort((a, b) => {
+      const ta = Date.parse(a.reviewed_at || a.updated_at || '') || 0;
+      const tb = Date.parse(b.reviewed_at || b.updated_at || '') || 0;
+      if (ta !== tb) return ta - tb;
+      return String(a.event_id).localeCompare(String(b.event_id));
+    });
+    let state = null;
+    for (const ev of list) {
+      const reviewedMs = Date.parse(ev.reviewed_at || ev.updated_at || '') || Date.now();
+      const q = Number.isFinite(ev.quality) ? ev.quality : ev.is_correct ? 4 : 2;
+      state = computeNextSm2(state, q, reviewedMs, {
+        answerKeySig: ev.answer_key_sig || null,
+        examDate,
+      });
+    }
+    if (state) {
+      rebuilt.push({ question_id: questionId, ...state });
+    }
+  }
+  return rebuilt;
+}
+
+/**
  * Compute consecutive daily study/sprint streak using LOCAL calendar days.
  */
 export function computeDailyStreak(attempts, nowMs = Date.now()) {

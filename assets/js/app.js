@@ -24,6 +24,7 @@ import {
   importBackup,
   wipeAllLocalData,
   getStorageStats,
+  isActiveRecord,
   getBackupReminderStatus,
   markBackupExported,
   DEFAULT_SETTINGS,
@@ -113,12 +114,12 @@ async function hydrateLocalStores() {
     getAll('mnemonics'),
     getCachedChapterSet(),
   ]);
-  state.bookmarks = new Map(bookmarks.map((b) => [b.id, b]));
-  state.notes = new Map(notes.map((n) => [n.id, n]));
+  state.bookmarks = new Map(bookmarks.filter(isActiveRecord).map((b) => [b.id, b]));
+  state.notes = new Map(notes.filter(isActiveRecord).map((n) => [n.id, n]));
   state.recents = recents.sort((a, b) => b.viewed_at.localeCompare(a.viewed_at));
   state.progress = new Map(progress.map((p) => [p.chapterKey, p]));
   state.translationsCache = new Map(trCache.map((t) => [t.cacheKey, t]));
-  state.mnemonics = new Map(mnemonics.map((m) => [m.id, m]));
+  state.mnemonics = new Map(mnemonics.filter(isActiveRecord).map((m) => [m.id, m]));
   state.cachedChapters = cachedChapters;
 }
 
@@ -1134,6 +1135,7 @@ async function renderSettings() {
         <div class="kv-item"><div class="kv-label">Active Mistakes</div><div class="kv-val">${stats.mistakesActive}</div></div>
         <div class="kv-item"><div class="kv-label">SM-2 Due</div><div class="kv-val">${stats.srDue}</div></div>
         <div class="kv-item"><div class="kv-label">Mnemonics</div><div class="kv-val">${stats.mnemonics}</div></div>
+        <div class="kv-item"><div class="kv-label">Review Log</div><div class="kv-val">${stats.reviewLog}</div></div>
       </div>
     </section>
 

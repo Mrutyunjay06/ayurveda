@@ -435,7 +435,8 @@ export function filterQuestions(questions, filters = {}) {
       return false;
     }
     if (filters.examTrack && filters.examTrack !== 'ALL') {
-      if (!q.exam_tracks?.includes(filters.examTrack)) return false;
+      const inOcc = Array.isArray(q.pyq_occurrences) && q.pyq_occurrences.some((o) => o?.exam === filters.examTrack);
+      if (!q.exam_tracks?.includes(filters.examTrack) && !inOcc) return false;
     }
     if (filters.grantha && filters.grantha !== 'ALL' && q.grantha !== filters.grantha) {
       return false;
@@ -459,10 +460,14 @@ export function filterQuestions(questions, filters = {}) {
       return false;
     }
     if (filters.onlyPyq) {
-      if (q.question_type !== 'pyq' && !q.year) return false;
+      const hasOcc = Array.isArray(q.pyq_occurrences) && q.pyq_occurrences.length > 0;
+      if (q.question_type !== 'pyq' && !q.year && !hasOcc) return false;
     }
-    if (filters.year && filters.year !== 'ALL' && String(q.year || '') !== String(filters.year)) {
-      return false;
+    if (filters.year && filters.year !== 'ALL') {
+      const yStr = String(filters.year);
+      const matchLegacy = String(q.year || '') === yStr;
+      const matchOcc = Array.isArray(q.pyq_occurrences) && q.pyq_occurrences.some((o) => String(o?.year || '') === yStr);
+      if (!matchLegacy && !matchOcc) return false;
     }
     if (filters.excludeAiAssisted && gov.origin === 'ai_assisted') {
       return false;

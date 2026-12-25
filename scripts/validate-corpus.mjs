@@ -297,11 +297,13 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
     'source_ref',
     'language',
     'pyq_kind',
+    'pyq_occurrences',
   ]);
   const Q_ORIGIN_ENUM = new Set(['human', 'ai_assisted']);
   const Q_GOV_STATUS_ENUM = new Set(['draft', 'reviewed', 'verified', 'disputed', 'retired']);
   const Q_LANG_ENUM = new Set(['en', 'hi']);
   const Q_PYQ_KIND_ENUM = new Set(['official', 'recalled']);
+  const Q_OCC_ALLOWED = new Set(['exam', 'year', 'paper', 'q_no', 'kind', 'source_ref']);
 
   let verified = 0;
   let draft = 0;
@@ -331,9 +333,20 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
     if (!Array.isArray(q.exam_tracks) || q.exam_tracks.length === 0 || !q.exam_tracks.every((t) => Q_TRACK_ENUM.has(t))) {
       errors.push(`${qCtx}: exam_tracks must contain valid values (AIAPGET, UPSC, STATE_PSC)`);
     }
-    if (!VALID_GRANTHAS.has(q.grantha)) errors.push(`${qCtx}: invalid grantha "${q.grantha}"`);
-    if (!STHANA_ID_RE.test(String(q.sthana || ''))) errors.push(`${qCtx}: invalid sthana "${q.sthana}"`);
-    if (!Number.isInteger(q.adhyaya) || q.adhyaya < 1) errors.push(`${qCtx}: adhyaya must be a positive integer`);
+    const isNonSamhita = q.grantha === null || q.grantha === 'modern';
+    if (!isNonSamhita && !VALID_GRANTHAS.has(q.grantha)) {
+      errors.push(`${qCtx}: invalid grantha "${q.grantha}" (expected classical treatise, "modern", or null)`);
+    }
+    if (q.sthana !== null && !STHANA_ID_RE.test(String(q.sthana || ''))) {
+      errors.push(`${qCtx}: invalid sthana "${q.sthana}"`);
+    } else if (!isNonSamhita && q.sthana === null) {
+      errors.push(`${qCtx}: sthana is required for classical grantha "${q.grantha}"`);
+    }
+    if (q.adhyaya !== null && (!Number.isInteger(q.adhyaya) || q.adhyaya < 1)) {
+      errors.push(`${qCtx}: adhyaya must be null or a positive integer`);
+    } else if (!isNonSamhita && q.adhyaya === null) {
+      errors.push(`${qCtx}: adhyaya is required for classical grantha "${q.grantha}"`);
+    }
     if (!isNonEmptyString(q.subject)) errors.push(`${qCtx}: subject must be non-empty`);
     if (!Q_TYPE_ENUM.has(q.question_type)) errors.push(`${qCtx}: invalid question_type "${q.question_type}"`);
     if ('year' in q && q.year !== null && (!Number.isInteger(q.year) || q.year < 1980 || q.year > 2100)) {
@@ -378,6 +391,34 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
     }
     if ('pyq_kind' in q && q.pyq_kind !== null && !Q_PYQ_KIND_ENUM.has(q.pyq_kind)) {
       errors.push(`${qCtx}: invalid pyq_kind "${q.pyq_kind}" (expected official | recalled | null)`);
+    }
+    if ('pyq_occurrences' in q) {
+      if (!Array.isArray(q.pyq_occurrences)) {
+        errors.push(`${qCtx}: pyq_occurrences must be an array`);
+      } else {
+        q.pyq_occurrences.forEach((occ, oi) => {
+          const oCtx = `${qCtx}.pyq_occurrences[${oi}]`;
+          if (!isPlainObject(occ)) {
+            errors.push(`${oCtx}: must be an object`);
+            return;
+          }
+          for (const ok of Object.keys(occ)) {
+            if (!Q_OCC_ALLOWED.has(ok)) errors.push(`${oCtx}: unexpected field "${ok}"`);
+          }
+          if (!Q_TRACK_ENUM.has(occ.exam)) {
+            errors.push(`${oCtx}: invalid exam "${occ.exam}" (expected AIAPGET | UPSC | STATE_PSC)`);
+          }
+          if (!Number.isInteger(occ.year) || occ.year < 1980 || occ.year > 2100) {
+            errors.push(`${oCtx}: year must be integer 1980..2100`);
+          }
+          if (!Q_PYQ_KIND_ENUM.has(occ.kind)) {
+            errors.push(`${oCtx}: invalid kind "${occ.kind}" (expected official | recalled)`);
+          }
+          if ('source_ref' in occ && occ.source_ref !== null && !isNonEmptyString(occ.source_ref)) {
+            errors.push(`${oCtx}: source_ref must be null or non-empty string`);
+          }
+        });
+      }
     }
     if (q.status === 'verified' && (!isNonEmptyString(q.reviewer) || !isNonEmptyString(q.reviewed_at))) {
       errors.push(`${qCtx}: status "verified" requires non-empty reviewer and reviewed_at`);

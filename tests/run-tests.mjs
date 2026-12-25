@@ -15,9 +15,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 let passed = 0;
-function test(name, fn) {
+async function test(name, fn) {
   try {
-    fn();
+    await fn();
     passed += 1;
     console.log(`  PASS  ${name}`);
   } catch (err) {
@@ -1411,6 +1411,92 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   // 4) exportBackup stamps app_version >= 2.4.0
   const exp = await dbMod.exportBackup();
   assert.equal(exp.app_version, '2.7.1');
+});
+
+await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
+  const schema = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/schema/qbank.schema.json'), 'utf8'));
+  const qp = schema.properties.questions.items.properties;
+  assert.ok(qp.grantha.enum.includes('modern') && qp.grantha.enum.includes(null));
+  assert.deepEqual(qp.sthana.type, ['string', 'null']);
+  assert.deepEqual(qp.adhyaya.type, ['integer', 'null']);
+  assert.ok(qp.pyq_occurrences && qp.pyq_occurrences.type === 'array');
+
+  const { validateQBankShard } = await import('../scripts/validate-corpus.mjs');
+  const validModern = {
+    schema_version: '1.0.0',
+    exam: 'aiapget',
+    subject: 'psm-modern',
+    title: 'Modern PYQ Test',
+    source_note: 'unit test',
+    verification_status: 'draft',
+    questions: [
+      {
+        id: 'Q.AIAPGET.2021.TEST01',
+        exam_tracks: ['AIAPGET'],
+        grantha: 'modern',
+        sthana: null,
+        adhyaya: null,
+        subject: 'PSM / Modern Medicine',
+        question_type: 'pyq',
+        year: 2021,
+        shloka_refs: [],
+        prompt: 'Synthetic test question for schema validation only.',
+        options: ['A', 'B', 'C', 'D'],
+        correct_index: 0,
+        explanation: 'Schema test rationale.',
+        verification_status: 'draft',
+        origin: 'human',
+        status: 'draft',
+        pyq_occurrences: [
+          { exam: 'AIAPGET', year: 2021, paper: 'AIAPGET-2021', q_no: 1, kind: 'official', source_ref: 'https://nta.ac.in' },
+          { exam: 'UPSC', year: 2024, kind: 'official', source_ref: 'https://upsc.gov.in' },
+        ],
+      },
+      {
+        id: 'Q.AIAPGET.2021.DROP01',
+        exam_tracks: ['AIAPGET'],
+        grantha: null,
+        sthana: null,
+        adhyaya: null,
+        subject: 'PSM / Modern Medicine',
+        question_type: 'pyq',
+        year: 2021,
+        shloka_refs: [],
+        prompt: 'Synthetic dropped question.',
+        options: ['A', 'B', 'C', 'D'],
+        correct_index: 1,
+        explanation: 'Dropped by conducting body.',
+        verification_status: 'draft',
+        status: 'disputed',
+      },
+    ],
+  };
+  const errsOk = [];
+  validateQBankShard(validModern, 'test-modern', errsOk, new Map(), new Set(), new Set());
+  assert.equal(errsOk.length, 0, errsOk.join('; '));
+
+  // Invalid classical grantha with null sthana must fail
+  const badClassical = JSON.parse(JSON.stringify(validModern));
+  badClassical.questions = [{ ...badClassical.questions[0], id: 'Q.AIAPGET.2021.BAD01', grantha: 'charaka', sthana: null, adhyaya: null }];
+  const errsBad1 = [];
+  validateQBankShard(badClassical, 'test-bad-classical', errsBad1, new Map(), new Set(), new Set());
+  assert.ok(errsBad1.some((e) => e.includes('sthana is required')), errsBad1.join('; '));
+
+  // Invalid pyq_occurrences kind must fail
+  const badOcc = JSON.parse(JSON.stringify(validModern));
+  badOcc.questions = [{ ...badOcc.questions[0], id: 'Q.AIAPGET.2021.BAD02', pyq_occurrences: [{ exam: 'AIAPGET', year: 2021, kind: 'rumor' }] }];
+  const errsBad2 = [];
+  validateQBankShard(badOcc, 'test-bad-occ', errsBad2, new Map(), new Set(), new Set());
+  assert.ok(errsBad2.some((e) => e.includes('invalid kind')), errsBad2.join('; '));
+
+  // filterQuestions matches pyq_occurrences[] and excludes disputed/retired by default
+  const { filterQuestions, selectMockQuestions } = await import('../assets/js/exam-engine.js');
+  const pool = validModern.questions;
+  assert.equal(filterQuestions(pool, { onlyPyq: true, year: 2024 }).length, 1);
+  assert.equal(filterQuestions(pool, { examTrack: 'UPSC' }).length, 1);
+  assert.equal(filterQuestions(pool, {}).length, 1, 'disputed question must be excluded by default');
+  assert.equal(filterQuestions(pool, { includeDisputedRetired: true }).length, 2);
+  assert.equal(selectMockQuestions(pool, 5).questions.length, 1, 'mock selection must exclude disputed');
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

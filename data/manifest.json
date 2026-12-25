@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T18:17:14.699Z",
+  "generated_at": "2026-12-25T18:21:14.224Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -780,8 +780,8 @@
               "path": "samhita/charaka/chikitsasthana/chapter-03.json",
               "verse_count": 346,
               "verification_status": "draft",
-              "sha256": "21939d9a385f61b95ea19efa2e34a04799e7ee1b42f47836cc8f3aeee4e45079",
-              "bytes": 412958
+              "sha256": "f9f4f4633880cd959b037b9ea6ee8f9ad185bfca2af707ab1606f15e9f062377",
+              "bytes": 856084
             },
             {
               "adhyaya": 4,
@@ -790,8 +790,8 @@
               "path": "samhita/charaka/chikitsasthana/chapter-04.json",
               "verse_count": 111,
               "verification_status": "draft",
-              "sha256": "a0e697c3d17b7e84498a81199facad3d31da1403411733fb1efec306640a022c",
-              "bytes": 139041
+              "sha256": "d9d3a9cbdefc356b5f52244f6538a11c2b87505c0d826d797f37a6479b713dc8",
+              "bytes": 288908
             },
             {
               "adhyaya": 5,
@@ -1347,7 +1347,7 @@
           "title_sanskrit": "सूत्रस्थानम्",
           "description": "Foundations, surgical instruments, training, wound care, and dosha theory.",
           "chapter_count": 46,
-          "available_chapters": 6,
+          "available_chapters": 18,
           "chapters": [
             {
               "adhyaya": 1,
@@ -1408,6 +1408,126 @@
               "verification_status": "draft",
               "sha256": "d04cba81daa460577aabca7c50e1a4667118f7a21b5eb3e5ece600c42e599d2d",
               "bytes": 59157
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Yantravidhyadhyaya",
+              "title_sanskrit": "यन्त्रविधिः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-07.json",
+              "verse_count": 22,
+              "verification_status": "draft",
+              "sha256": "3fbfb2164882614e0b02501f2f07043d0a9ed54a567300092d3755d0b3aaf42b",
+              "bytes": 36421
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Shastravacaraniyadhyaya",
+              "title_sanskrit": "शस्त्रावचारणीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-08.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "bdab7083d243eeb453285ef549ad5c9f42a4f17a2737479f6148b760b1c8f296",
+              "bytes": 31338
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Yogyasutriyaadhyaya",
+              "title_sanskrit": "योग्यासूत्रीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-09.json",
+              "verse_count": 6,
+              "verification_status": "draft",
+              "sha256": "ecbbcab45a12d9bb2871a596b48642c2183647e2e802f777fbdc6200d8f53d5e",
+              "bytes": 12605
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Vishikhanupraveshaniyadhyaya",
+              "title_sanskrit": "विशिखानुप्रवेशनीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-10.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "f7fd6195cc879f38ad383f346281cc0d4baab50407f7848d17bc3d4569f48298",
+              "bytes": 18814
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Ksharapakavidhyadhyaya",
+              "title_sanskrit": "क्षारपाकविधिः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-11.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "6b7c31b1d8ffddcc8a528506cf110b4d5d825f3724847cc50d3216e4a59b34a4",
+              "bytes": 48489
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Agnikarmavidhyadhyaya",
+              "title_sanskrit": "अग्निकर्मविधिः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-12.json",
+              "verse_count": 39,
+              "verification_status": "draft",
+              "sha256": "49080783d1438e154005fe5b03166a07871ac9ac7627aa2b9ea15ff806023aef",
+              "bytes": 53661
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Jalaukavacaraniyadhyaya",
+              "title_sanskrit": "जलौकावचारणीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-13.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "e8dc1ad0d4532cbff66636ff3655d62e4482a44dd24565395502c23d4d8bc096",
+              "bytes": 40872
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Shonitavarnaniyadhyaya",
+              "title_sanskrit": "शोणितवर्णनीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-14.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "e811ae4607a1c8c8fd3634239b4c36958a106aba0642e924e136cd49d15a82f2",
+              "bytes": 63552
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Doshadhatumalakshayavriddhivijnaniyadhyaya",
+              "title_sanskrit": "दोषधातुमलक्षयवृद्धिविज्ञानीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-15.json",
+              "verse_count": 43,
+              "verification_status": "draft",
+              "sha256": "c81efa7a4ae03b86098c818a4ab0be750d270102912d52c249468911563e840f",
+              "bytes": 75051
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Karnavyadhabandhavidhyadhyaya",
+              "title_sanskrit": "कर्णव्यधबन्धविधिः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-16.json",
+              "verse_count": 52,
+              "verification_status": "draft",
+              "sha256": "a73f484dbce0c86c802984d68624ea9d30775fd98643cc9978f6894c81548d5d",
+              "bytes": 83323
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Amapakvaishaniyadhyaya",
+              "title_sanskrit": "आमपक्वैषणीयः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-17.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "73b8ce7a0942c8a4bb26510bc378a252e5c2f44ca2b2380c80d69d655c0ffbbe",
+              "bytes": 35258
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Vranalepanabandhavidhyadhyaya",
+              "title_sanskrit": "व्रणालेपनबन्धविधिः अध्यायः",
+              "path": "samhita/sushruta/sutrasthana/chapter-18.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "a0f6c2b00cd5dbc3b7d5f0e391639f1596a67e38a601b44d86f50ccb0fdd218b",
+              "bytes": 62075
             }
           ]
         },

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T18:57:14.080Z",
+  "generated_at": "2026-12-25T18:59:30.413Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -4591,17 +4591,407 @@
           "title_sanskrit": "सूत्रस्थानम्",
           "description": "Phase 2 placeholder.",
           "chapter_count": 40,
-          "available_chapters": 1,
+          "available_chapters": 40,
           "chapters": [
             {
               "adhyaya": 1,
-              "title_en": "Ayuskamiyadhyaya (Phase 2 Stub)",
-              "title_sanskrit": "आयुष्कामीयः अध्यायः (द्वितीय चरण)",
+              "title_en": "Prathamadhyayah",
+              "title_sanskrit": "प्रथमाध्यायः",
               "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-01.json",
-              "verse_count": 1,
+              "verse_count": 64,
               "verification_status": "draft",
-              "sha256": "4afc1157cc925a8b9a0b951fe292fcae1f1af0290a6e17752fd487b556e705af",
-              "bytes": 1748
+              "sha256": "b9024450b3f459beb28e6a81068aaa014cab72da1ea570778f6e84fff7aadc88",
+              "bytes": 70600
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Dvitiyo Dhyayah",
+              "title_sanskrit": "द्वितीयोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-02.json",
+              "verse_count": 38,
+              "verification_status": "draft",
+              "sha256": "15877cf7aaf5ebb43994fe38138e0998e56a9d773a374b65eaae7bab9f1edd50",
+              "bytes": 42251
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Trtiyo Dhyayah",
+              "title_sanskrit": "तृतीयोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-03.json",
+              "verse_count": 127,
+              "verification_status": "draft",
+              "sha256": "85b26a5e5dc216f0da3b01a90dfbaf8e11cb561239e472b92f3d049a3bbc0730",
+              "bytes": 140057
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Caturtho Dhyayah",
+              "title_sanskrit": "चतुर्थोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-04.json",
+              "verse_count": 64,
+              "verification_status": "draft",
+              "sha256": "9f01ccb5ee115a3ae5bfb32024f664beece3924c445b3280ce3934853ad1516b",
+              "bytes": 74196
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Pancamo Dhyayah",
+              "title_sanskrit": "पञ्चमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-05.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "f5c4861d55a192edd7259eae11cba1abf116c909fe1f2160f23f3846721b5d27",
+              "bytes": 50409
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Sastho Dhyayah",
+              "title_sanskrit": "षष्ठोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-06.json",
+              "verse_count": 144,
+              "verification_status": "draft",
+              "sha256": "b32aa39acf1f7863e4e49ab88105209a1b0b1f5ca4bf7e955fa3d5eb920c3e2d",
+              "bytes": 157637
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Saptamo Dhyayah",
+              "title_sanskrit": "सप्तमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-07.json",
+              "verse_count": 261,
+              "verification_status": "draft",
+              "sha256": "00760711db4c23ee48b3141ea38be96466c7c914d0dfcd78e0254a69bfdb3372",
+              "bytes": 284078
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Athastamo Dhyayah",
+              "title_sanskrit": "अथाष्टमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-08.json",
+              "verse_count": 115,
+              "verification_status": "draft",
+              "sha256": "e11fac0eaf4a1dbcb02bf0dd4bfc36e2130ca5f09138cfbdb583848102128bd5",
+              "bytes": 178185
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Navamo Dhyayah",
+              "title_sanskrit": "नवमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-09.json",
+              "verse_count": 119,
+              "verification_status": "draft",
+              "sha256": "e7a0e068c567130549bd39f11c38af5cbe6ff66ab065ee36e251620bc32ce0dc",
+              "bytes": 148045
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Atha Dasamo Dhyayah",
+              "title_sanskrit": "अथ दशमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-10.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "ac9a13f0127d1e745fb053ba10ce70f305d8098e19e76e01aa598ca2c4bcd0c4",
+              "bytes": 71191
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Athaikadaso Dhyayah",
+              "title_sanskrit": "अथैकादशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-11.json",
+              "verse_count": 47,
+              "verification_status": "draft",
+              "sha256": "372437570af428ec531e6d2ed11b4161d3756720bd95e7aeed5928e17eb0f6e7",
+              "bytes": 71539
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Atha Dvadaso Dhyayah",
+              "title_sanskrit": "अथ द्वादशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-12.json",
+              "verse_count": 92,
+              "verification_status": "draft",
+              "sha256": "aadc83155b7c8109e542a54cca9dab7917e39457b230bc937db8f31a51a3a596",
+              "bytes": 114532
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Atha Trayodaso Dhyayah",
+              "title_sanskrit": "अथ त्रयोदशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-13.json",
+              "verse_count": 5,
+              "verification_status": "draft",
+              "sha256": "7a7c5d4053254eb13b88dd5bebcb1d7378d30506677f92876bf85c372bbc9cc8",
+              "bytes": 42544
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Atha Caturdaso Dhyayah",
+              "title_sanskrit": "अथ चतुर्दशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-14.json",
+              "verse_count": 8,
+              "verification_status": "draft",
+              "sha256": "31c3a5ff99d85da1a5bdfbbdab8eab60bd76162b339c58e5886e5b88824a8f06",
+              "bytes": 33543
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Atha Pancadaso Dhyayah",
+              "title_sanskrit": "अथ पञ्चदशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-15.json",
+              "verse_count": 47,
+              "verification_status": "draft",
+              "sha256": "bd3abbf4180f9c8720b657456ac4c741b92bc7b6e6651b28f3189aa751496952",
+              "bytes": 58195
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Atha Sodaso Dhyayah",
+              "title_sanskrit": "अथ षोडशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-16.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "0bc16d8c0619953777f644e23b4e8ba68aa3f853ac9b8ad828e6c51928b6be9a",
+              "bytes": 51010
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Atha Saptadaso Dhyayah",
+              "title_sanskrit": "अथ सप्तदशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-17.json",
+              "verse_count": 60,
+              "verification_status": "draft",
+              "sha256": "fea907fabe921c4ec6b4ce85373a3e70c9f6e0f63f6ce09841708940acf1f168",
+              "bytes": 77351
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Atha Astadaso Dhyayah",
+              "title_sanskrit": "अथ अष्टादशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-18.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "cc44194787cf9c9dfce493a92bbd9a103bcf9de3a4531f702fd30d2eb54a18e8",
+              "bytes": 61036
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Atha Ekonavimso Dhyayah",
+              "title_sanskrit": "अथ एकोनविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-19.json",
+              "verse_count": 38,
+              "verification_status": "draft",
+              "sha256": "c7ecac900809b4513ee9bc2ff9b76534bb25e54a5bca0c3c4f4a3d2152fed9ba",
+              "bytes": 71250
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Atha Vimso Dhyayah",
+              "title_sanskrit": "अथ विंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-20.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "ffec43c9c88518fa6369809e7793ed1d8f5e3754f0d41f59798ccff3ec375f2f",
+              "bytes": 73106
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Atha Ekavimso Dhyayah",
+              "title_sanskrit": "अथ एकविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-21.json",
+              "verse_count": 44,
+              "verification_status": "draft",
+              "sha256": "4fe14a78bf7f13a4a2d3b6ac03a7dfbfecc0ebe7a5273a7e5fe77317021c0f75",
+              "bytes": 68201
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Atha Dvavimso Dhyayah",
+              "title_sanskrit": "अथ द्वाविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-22.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "ff1ca8621739e79a9bc859804ffd357089c765e2844e0e6b85373d9fea636bd2",
+              "bytes": 63092
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Atha Trayovimso Dhyayah",
+              "title_sanskrit": "अथ त्रयोविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-23.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "520d806b752ad04b1add5744f4ab3c7abcd44b286148a2f2f28d06d0d4bb3ac9",
+              "bytes": 72355
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Atha Caturvimso Dhyayah",
+              "title_sanskrit": "अथ चतुर्विंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-24.json",
+              "verse_count": 61,
+              "verification_status": "draft",
+              "sha256": "ef58c59a8b6a5b63709312813348f88f3aeedb75651e6e8c711141dde6a0ac48",
+              "bytes": 72203
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Atha Pancavimso Dhyayah",
+              "title_sanskrit": "अथ पञ्चविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-25.json",
+              "verse_count": 72,
+              "verification_status": "draft",
+              "sha256": "5f2d01e5259febe2bc4847b59aef2e7680617455c42777c06cc937112f1bf8e1",
+              "bytes": 85014
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Atha Sadvimso Dhyayah",
+              "title_sanskrit": "अथ षड्विंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-26.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "e0b9131762a3328d6b56e32e1708b58b24cb37f20aa42bb18c2c1b3c3e7cb1cf",
+              "bytes": 65637
+            },
+            {
+              "adhyaya": 27,
+              "title_en": "Atha Saptavimso Dhyayah",
+              "title_sanskrit": "अथ सप्तविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-27.json",
+              "verse_count": 61,
+              "verification_status": "draft",
+              "sha256": "9b898479a6b6a8b5d0df2a9f81cc52d5720d8a2217bbb0a6fea207a84d764ab0",
+              "bytes": 120788
+            },
+            {
+              "adhyaya": 28,
+              "title_en": "Athastavimso Dhyayah",
+              "title_sanskrit": "अथाष्टविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-28.json",
+              "verse_count": 80,
+              "verification_status": "draft",
+              "sha256": "9532b11e36cecf358f28aed31fb1112614be7191a483c7c6d3660856a2332115",
+              "bytes": 139301
+            },
+            {
+              "adhyaya": 29,
+              "title_en": "Atha Ekonatrimso Dhyayah",
+              "title_sanskrit": "अथ एकोनत्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-29.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "6075e2ae08da53590fbc7e7806e4827570da697113b8db8753fd12233e04ba92",
+              "bytes": 69418
+            },
+            {
+              "adhyaya": 30,
+              "title_en": "Atha Trimso Dhyayah",
+              "title_sanskrit": "अथ त्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-30.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "7ba9889bb3af56163c18ec585dc3a7f187d39dc5ee070e9661cb363da291cfd3",
+              "bytes": 35010
+            },
+            {
+              "adhyaya": 31,
+              "title_en": "Atha Ekatrimso Dhyayah",
+              "title_sanskrit": "अथ एकत्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-31.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "8065b80cfd422916f32a5d62413eb96bb59a742ea1092c40e3a30fc26cd41b2c",
+              "bytes": 38685
+            },
+            {
+              "adhyaya": 32,
+              "title_en": "Atha Dvatrimso Dhyayah",
+              "title_sanskrit": "अथ द्वात्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-32.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "884236458f7f0b3f9d8959ba0e8d44247ff34a7445b86e6227ef4a6c7c7b67de",
+              "bytes": 42122
+            },
+            {
+              "adhyaya": 33,
+              "title_en": "Atha Trayatrimso Dhyayah",
+              "title_sanskrit": "अथ त्रयत्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-33.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "d141d531b4df38cb7c0a8e786530d327d18030c5dfe899b3023b950cc16a77c8",
+              "bytes": 26317
+            },
+            {
+              "adhyaya": 34,
+              "title_en": "Atha Catustrimso Dhyayah",
+              "title_sanskrit": "अथ चतुस्त्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-34.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "cb40a809882e8f4e5b7e7447c5fd7ae371000938264932f227bd525f1cc84ede",
+              "bytes": 89617
+            },
+            {
+              "adhyaya": 35,
+              "title_en": "Atha Pancatrimso Dhyayah",
+              "title_sanskrit": "अथ पञ्चत्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-35.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "6a52baaa4145541753f9ae45b9d20800a77a47e0eac18f1b07ab262f44833bd6",
+              "bytes": 28627
+            },
+            {
+              "adhyaya": 36,
+              "title_en": "Atha Sattrimso Dhyayah",
+              "title_sanskrit": "अथ षट्त्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-36.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "fa913a0a61e335f9bcf9704e31024ef534cd99b7e3676f5ec8b0ddffc5d41f40",
+              "bytes": 70780
+            },
+            {
+              "adhyaya": 37,
+              "title_en": "Atha Saptatrimso Dhyayah",
+              "title_sanskrit": "अथ सप्तत्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-37.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "49d43bdf4b94d1f3c2e84ecda23be140bfc2c9fa9410bc2826bc76017c6edbeb",
+              "bytes": 61615
+            },
+            {
+              "adhyaya": 38,
+              "title_en": "Athastatrimso Dhyayah",
+              "title_sanskrit": "अथाष्टत्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-38.json",
+              "verse_count": 59,
+              "verification_status": "draft",
+              "sha256": "92e3c7777bf9d5188d7bb0bb9b3cd274581dab97f637499c63b3e9493a58f26e",
+              "bytes": 93154
+            },
+            {
+              "adhyaya": 39,
+              "title_en": "Athaikonacatvarimso Dhyayah",
+              "title_sanskrit": "अथैकोनचत्वारिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-39.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "71f8fafc9049cfccda580048794931575d48f5a67137e4f4b153ec095b4a58de",
+              "bytes": 47442
+            },
+            {
+              "adhyaya": 40,
+              "title_en": "Atha Catvarimso Dhyayah",
+              "title_sanskrit": "अथ चत्वारिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sutrasthana/chapter-40.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "9aa304a2d03683748cb44e98190d030a2e3bceb540eaaba467d511e287e6f58e",
+              "bytes": 30446
             }
           ]
         },
@@ -4613,8 +5003,129 @@
           "title_sanskrit": "शारीरस्थानम्",
           "description": "Phase 2 placeholder.",
           "chapter_count": 12,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 12,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Adhyaya 1",
+              "title_sanskrit": "अध्यायः 1",
+              "path": "samhita/ashtanga-sangraha/sharirasthana/chapter-01.json",
+              "verse_count": 44,
+              "verification_status": "draft",
+              "sha256": "fd613f01176c9046c917b9da0f1331a9b556602be576ed6aa2f111656213b43c",
+              "bytes": 93108
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Atha Dvitiyo Dhyayah",
+              "title_sanskrit": "अथ द्वितीयोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sharirasthana/chapter-02.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "751143baf8a9a38ae2226c3be4d81351b2beeb7618b7edd87b932c3dce8bd819",
+              "bytes": 85473
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Atha Trtiyo Dhyayah",
+              "title_sanskrit": "अथ तृतीयोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sharirasthana/chapter-03.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "4d12d9c53fe2ca498b691b46c66bb4cc331faf124a99e309d2e6230674a1798b",
+              "bytes": 82008
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Atha Caturtho Dhyayah",
+              "title_sanskrit": "अथ चतुर्थोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sharirasthana/chapter-04.json",
+              "verse_count": 59,
+              "verification_status": "draft",
+              "sha256": "b5c99bd7a2c8c7723b18db3b280882ec5eedef475f9157aa399aa4b4291c58f2",
+              "bytes": 103692
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Atha Pancamo Dhyayah",
+              "title_sanskrit": "अथ पञ्चमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sharirasthana/chapter-05.json",
+              "verse_count": 68,
+              "verification_status": "draft",
+              "sha256": "57819b4e87c7a507b086160b354d706d25cb25f7a931e4ef27e4ba7b6380917d",
+              "bytes": 120456
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Atha Sastho Dhyayah",
+              "title_sanskrit": "अथ षष्ठोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sharirasthana/chapter-06.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "034165dd914c6036ddd520399ea6d4e80860e127803be1bce11dfd406c04e862",
+              "bytes": 84917
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Atha Saptamo Dhyayah",
+              "title_sanskrit": "अथ सप्तमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sharirasthana/chapter-07.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "1110b7fb4531fe0791c58ee75bead60c7fde4be049d3841f9f99189b7d035511",
+              "bytes": 62117
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Athastamo Dhyayah",
+              "title_sanskrit": "अथाष्टमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sharirasthana/chapter-08.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "4dfde4204529c0530a2c38406fd2ae788470857f7e04b2969429b585c4e613dc",
+              "bytes": 80244
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Atha Navamo Dhyayah",
+              "title_sanskrit": "अथ नवमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sharirasthana/chapter-09.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "b43fe1f99394fce61e6412f254fd27d28c0f5473ff542a22ce6c1163edd5983e",
+              "bytes": 40492
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Atha Dasamo Dhyayah",
+              "title_sanskrit": "अथ दशमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sharirasthana/chapter-10.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "0fce9574234da2fc5478a6ba31291ec4a1a530ae1fffbd646e771aa7392450b9",
+              "bytes": 38890
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Athaikadaso Dhyayah",
+              "title_sanskrit": "अथैकादशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sharirasthana/chapter-11.json",
+              "verse_count": 64,
+              "verification_status": "draft",
+              "sha256": "4e6d7f4ea3a1228a312835e3d098e7d48eea1049f2ea2e78113130c24f9a05b9",
+              "bytes": 73616
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Atha Dvadaso Dhyayah",
+              "title_sanskrit": "अथ द्वादशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/sharirasthana/chapter-12.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "043265ec8e612f5367c9dbc7ab5cec1614b6351ff6f77858aa791b8be5eebe62",
+              "bytes": 64914
+            }
+          ]
         },
         {
           "id": "nidanasthana",
@@ -4624,8 +5135,169 @@
           "title_sanskrit": "निदानस्थानम्",
           "description": "Phase 2 placeholder.",
           "chapter_count": 16,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 16,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Adhyaya 1",
+              "title_sanskrit": "अध्यायः 1",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-01.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "aa744706ce50c66b5c5cd5061413ff9d64417f1a379f43f1dd0f725e16b5462e",
+              "bytes": 61402
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Atha Dvitiyo Dhyayah",
+              "title_sanskrit": "अथ द्वितीयोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-02.json",
+              "verse_count": 106,
+              "verification_status": "draft",
+              "sha256": "449834aa537cc0b3c67510a4a37707a55d837edb83d3aca62e6750cb9040de8f",
+              "bytes": 114484
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Atha Trtiyo Dhyayah",
+              "title_sanskrit": "अथ तृतीयोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-03.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "401480c83292328e53cf9b42e5cd8c077cb92e9714e5b676fb051be6f6a27e49",
+              "bytes": 47979
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Atha Caturtho Dhyayah",
+              "title_sanskrit": "अथ चतुर्थोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-04.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "28e2f69e4200c9c365c43b95aa1ba52e7e91947afbf01d1047f34fd541f0fd4e",
+              "bytes": 37011
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Atha Pancamo Dhyayah",
+              "title_sanskrit": "अथ पञ्चमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-05.json",
+              "verse_count": 60,
+              "verification_status": "draft",
+              "sha256": "501c8b23f17dc5587e468fe02480bbb5501d7147ee81709312e51caa3cb96301",
+              "bytes": 65814
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Atha Sastho Dhyayah",
+              "title_sanskrit": "अथ षष्ठोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-06.json",
+              "verse_count": 39,
+              "verification_status": "draft",
+              "sha256": "5fb63884ac99a77014dfa1437da36fc913556519e9baa49f609ee70c5f54c4d5",
+              "bytes": 45342
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Atha Saptamo Dhyayah",
+              "title_sanskrit": "अथ सप्तमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-07.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "147b49cb016cae274bf0024d177c7d8bdcb56dbed525829dedc945ba7d1e7151",
+              "bytes": 47702
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Athastamo Dhyayah",
+              "title_sanskrit": "अथाष्टमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-08.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "480cca2d659bd1e05113940bc9762b223b4832a7868f8159c36a221b8726196e",
+              "bytes": 35618
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Atha Navamo Dhyayah",
+              "title_sanskrit": "अथ नवमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-09.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "84fe6e4b860a5c9cae9fbf6ff0cd9a5783beecb65362e1521b40f5d3e2e4acf9",
+              "bytes": 37458
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Atha Dasamo Dhyayah",
+              "title_sanskrit": "अथ दशमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-10.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "e421db250c0fb059dc6432e78fe03e30416aad2cdde7fb518c9a59fd8d24c683",
+              "bytes": 41251
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Athaikadaso Dhyayah",
+              "title_sanskrit": "अथैकादशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-11.json",
+              "verse_count": 47,
+              "verification_status": "draft",
+              "sha256": "d09661dd01b0666f0523fb83e3fa53d62beaf3564e62b16ead6738b8616e059f",
+              "bytes": 66046
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Atha Dvadaso Dhyayah",
+              "title_sanskrit": "अथ द्वादशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-12.json",
+              "verse_count": 48,
+              "verification_status": "draft",
+              "sha256": "ddb317c19102aa4e99aaa2a0896edbb06ace96198ee85473bf5ef942d80e61c4",
+              "bytes": 52573
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Atha Trayodaso Dhyayah",
+              "title_sanskrit": "अथ त्रयोदशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-13.json",
+              "verse_count": 70,
+              "verification_status": "draft",
+              "sha256": "a848be714e8fa48bf2dafb9b41e66fdda86d8deac3cf95769b90d8621769a6a7",
+              "bytes": 77218
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Atha Caturdaso Dhyayah",
+              "title_sanskrit": "अथ चतुर्दशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-14.json",
+              "verse_count": 58,
+              "verification_status": "draft",
+              "sha256": "cb48a2fb77b17800c621b1548ee42a02cec4129ecef8e37ae7f5f47eca522c58",
+              "bytes": 64266
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Atha Pancadaso Dhyayah",
+              "title_sanskrit": "अथ पञ्चदशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-15.json",
+              "verse_count": 59,
+              "verification_status": "draft",
+              "sha256": "88ffd2c86c91a85e8d1ba649a2c18e3cf1ee291009df927a499ab85b1eefe861",
+              "bytes": 65271
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Atha Sodaso Dhyayah",
+              "title_sanskrit": "अथ षोडशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/nidanasthana/chapter-16.json",
+              "verse_count": 61,
+              "verification_status": "draft",
+              "sha256": "bafc85e71f0a2497cbbf7ed211d75a23465975b166a634d5deaf3f76d05e2271",
+              "bytes": 66333
+            }
+          ]
         },
         {
           "id": "chikitsasthana",
@@ -4635,8 +5307,249 @@
           "title_sanskrit": "चिकित्सास्थानम्",
           "description": "Phase 2 placeholder.",
           "chapter_count": 24,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 24,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Adhyaya 1",
+              "title_sanskrit": "अध्यायः 1",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-01.json",
+              "verse_count": 111,
+              "verification_status": "draft",
+              "sha256": "3c5b6eec20d13a4a8dcd464dfa937323f9f403ab216caf8b8c53849fe7850b81",
+              "bytes": 121031
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Atha Dvitiyo Dhyayah",
+              "title_sanskrit": "अथ द्वितीयोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-02.json",
+              "verse_count": 145,
+              "verification_status": "draft",
+              "sha256": "59e4fe6bd381814d86364a3547d17d7b78f904de69eeacf8119504e1ad1c86d8",
+              "bytes": 163168
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Atha Trtiyo Dhyayah",
+              "title_sanskrit": "अथ तृतीयोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-03.json",
+              "verse_count": 80,
+              "verification_status": "draft",
+              "sha256": "ab481676306594cb0596843f2732b7ec175eece668a5bddeaf9c854257611024",
+              "bytes": 88224
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Caturtho Dhyayah",
+              "title_sanskrit": "चतुर्थोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-04.json",
+              "verse_count": 93,
+              "verification_status": "draft",
+              "sha256": "ca76f334b429f8ef4d4debd4d0a6c037effa7686e87a68c61691badd539f29f0",
+              "bytes": 106720
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Atha Pancamo Dhyayah",
+              "title_sanskrit": "अथ पञ्चमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-05.json",
+              "verse_count": 134,
+              "verification_status": "draft",
+              "sha256": "7982bcd6b432541abd33bf16b5c812724996937a927f5f8df96b7d6c3128e3ff",
+              "bytes": 151346
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Atha Sastho Dhyayah",
+              "title_sanskrit": "अथ षष्ठोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-06.json",
+              "verse_count": 74,
+              "verification_status": "draft",
+              "sha256": "1f175bf9d02dfba2d2dc73fc43ca76de8ee52d741cb12acd0d643fadb2455c2d",
+              "bytes": 81995
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Atha Saptamo Dhyayah",
+              "title_sanskrit": "अथ सप्तमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-07.json",
+              "verse_count": 119,
+              "verification_status": "draft",
+              "sha256": "d41d817416da01be78ea8b7705dc95be64fc2d0950dcc3ebdcab89def677b8c9",
+              "bytes": 136287
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Atha Astamo Dhyayah",
+              "title_sanskrit": "अथ अष्टमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-08.json",
+              "verse_count": 91,
+              "verification_status": "draft",
+              "sha256": "9d60ffe98c4eaaac172fbda7d9a4a25732300e5339b0ee1505b36715df5be079",
+              "bytes": 103793
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Atha Navamo Dhyayah",
+              "title_sanskrit": "अथ नवमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-09.json",
+              "verse_count": 128,
+              "verification_status": "draft",
+              "sha256": "18d4f6d18fcff7a5fea16ace720fd6020e48acfb5f4b909e11c84c9793652a03",
+              "bytes": 147271
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Atha Dasamo Dhyayah",
+              "title_sanskrit": "अथ दशमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-10.json",
+              "verse_count": 63,
+              "verification_status": "draft",
+              "sha256": "959508ccb75ab9d3460a43ddc8c5a4359ed22702971b422416400eafbc21327f",
+              "bytes": 150119
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Atha Ekadaso Dhyayah",
+              "title_sanskrit": "अथ एकादशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-11.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "5c1c15117c0a5c5d9165c77b9917d53260027fc1f888795897d8cb67454ef160",
+              "bytes": 78349
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Atha Dvadaso Dhyayah",
+              "title_sanskrit": "अथ द्वादशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-12.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "4aba29f135902462a0d0ef00d305df2e8a7891d657efb1c77bd350b735b46266",
+              "bytes": 76007
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Atha Trayodaso Dhyayah",
+              "title_sanskrit": "अथ त्रयोदशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-13.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "9f0c28fa08847c9144e65e9fbeb22495dce33631414db3c035ebe1ac281ed746",
+              "bytes": 71734
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Atha Caturdaso Dhyayah",
+              "title_sanskrit": "अथ चतुर्दशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-14.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "19bed5b2c4a36773992364340b01e6ccb2f22871114db2bceb0552330777f183",
+              "bytes": 60054
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Atha Pancadaso Dhyayah",
+              "title_sanskrit": "अथ पञ्चदशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-15.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "38d0c2e371c0f56c2c51f85d93c54dcf555d2ac793bf7136eef7e8fa690d51d3",
+              "bytes": 42624
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Atha Sodaso Dhyayah",
+              "title_sanskrit": "अथ षोडशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-16.json",
+              "verse_count": 43,
+              "verification_status": "draft",
+              "sha256": "71ceb0460b716d085760ceb97cf3bcbf771729ed8eabbbfa044113e3d5831c76",
+              "bytes": 96612
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Atha Saptadaso Dhyayah",
+              "title_sanskrit": "अथ सप्तदशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-17.json",
+              "verse_count": 54,
+              "verification_status": "draft",
+              "sha256": "3dd332981df1e3707dd66eb92a2368aef69a551c302728407a18a7c2229d9a5f",
+              "bytes": 95067
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Atha Astadaso Dhyayah",
+              "title_sanskrit": "अथ अष्टादशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-18.json",
+              "verse_count": 42,
+              "verification_status": "draft",
+              "sha256": "d4c919064c1318b5f4067f6dae6ac182440e7de2558884ffacd6fa564483541f",
+              "bytes": 69088
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Atha Ekonavimso Dhyayah",
+              "title_sanskrit": "अथ एकोनविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-19.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "2e5e7388ea89309a1084d562757de74bbb78304a0dd4a1b06a8a2104309d5c82",
+              "bytes": 39964
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Atha Vimso Dhyayah",
+              "title_sanskrit": "अथ विंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-20.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "c3e376d681c10462e724524da05ef79686134312fd080fcfe294c9ea4e79eae3",
+              "bytes": 27177
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Atha Ekavimso Dhyayah",
+              "title_sanskrit": "अथ एकविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-21.json",
+              "verse_count": 135,
+              "verification_status": "draft",
+              "sha256": "766fb4baace36290ea89019be481b1f123b48071e05e270bf44d284362ae4cef",
+              "bytes": 190036
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Atha Dvavimso Dhyayah",
+              "title_sanskrit": "अथ द्वाविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-22.json",
+              "verse_count": 57,
+              "verification_status": "draft",
+              "sha256": "f29f9eab04863d414a08b7bb7fc4d3bd5b5195b7b8b928f1241956b1777d4afd",
+              "bytes": 68439
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Atha Trayovimso Dhyayah",
+              "title_sanskrit": "अथ त्रयोविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-23.json",
+              "verse_count": 89,
+              "verification_status": "draft",
+              "sha256": "3410b368315599bf8547af1a737fbe48ba6b6ea97f2492f654617b8636363c93",
+              "bytes": 141349
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Atah Caturvimso Dhyayah",
+              "title_sanskrit": "अतह् चतुर्विंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/chikitsasthana/chapter-24.json",
+              "verse_count": 53,
+              "verification_status": "draft",
+              "sha256": "236e74ce092ea83ea12289a419e20bee0a329e0ba263fdce85e541294ba0aac0",
+              "bytes": 73297
+            }
+          ]
         },
         {
           "id": "kalpasthana",
@@ -4646,8 +5559,89 @@
           "title_sanskrit": "कल्पस्थानम्",
           "description": "Phase 2 placeholder.",
           "chapter_count": 8,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 8,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Atha Prathamo Dhyayah",
+              "title_sanskrit": "अथ प्रथमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/kalpasthana/chapter-01.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "e5b7b61f63ccd2b882648e4f0a54c04a7596d63f9ac48e687ed250cb69dfe298",
+              "bytes": 52603
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Atha Dvitiyo Dhyayah",
+              "title_sanskrit": "अथ द्वितीयोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/kalpasthana/chapter-02.json",
+              "verse_count": 82,
+              "verification_status": "draft",
+              "sha256": "c09e280e597b6bfc8dbf029682d02f34dbc3bc0e0c3af9421503c83d6aa294c0",
+              "bytes": 101190
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Atha Trtiyo Dhyayah",
+              "title_sanskrit": "अथ तृतीयोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/kalpasthana/chapter-03.json",
+              "verse_count": 42,
+              "verification_status": "draft",
+              "sha256": "56a38cc709dc094e705b7f19ac06313a5d0b3f7d663d9bb721a739e2f464f1c8",
+              "bytes": 71092
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Atha Caturtho Dhyayah",
+              "title_sanskrit": "अथ चतुर्थोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/kalpasthana/chapter-04.json",
+              "verse_count": 53,
+              "verification_status": "draft",
+              "sha256": "1ad6909acaf1d9d1c18e0a7faa459d5c5a773aa12e86b51f9d11035b65b3739f",
+              "bytes": 64632
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Atha Pancamo Dhyayah",
+              "title_sanskrit": "अथ पञ्चमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/kalpasthana/chapter-05.json",
+              "verse_count": 73,
+              "verification_status": "draft",
+              "sha256": "bf33504b7b4078037722336bc272a328fb5e858bc5b43b265bd360e0325ef1ec",
+              "bytes": 84371
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Atha Sastho Dhyayah",
+              "title_sanskrit": "अथ षष्ठोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/kalpasthana/chapter-06.json",
+              "verse_count": 75,
+              "verification_status": "draft",
+              "sha256": "fe5d639d3637fbc964a30beb2ac562c16bae51b7a252179f1f015df34e5e4ca6",
+              "bytes": 87394
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Atha Saptamo Dhyayah",
+              "title_sanskrit": "अथ सप्तमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/kalpasthana/chapter-07.json",
+              "verse_count": 49,
+              "verification_status": "draft",
+              "sha256": "cede43b0793847ce78566542aab849b7caa219c8c1fb4e24c0d8c601a3f12709",
+              "bytes": 59087
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Atha Astamo Dhyayah",
+              "title_sanskrit": "अथ अष्टमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/kalpasthana/chapter-08.json",
+              "verse_count": 152,
+              "verification_status": "draft",
+              "sha256": "bc9018d2d5eacbe3a2855bed551df2bc336ba319889fc31c6c0a1eb23d126c7a",
+              "bytes": 192615
+            }
+          ]
         },
         {
           "id": "uttarasthana",
@@ -4657,8 +5651,509 @@
           "title_sanskrit": "उत्तरस्थानम्",
           "description": "Phase 2 placeholder.",
           "chapter_count": 50,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 50,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Atha Prathamo Dhyayah",
+              "title_sanskrit": "अथ प्रथमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-01.json",
+              "verse_count": 104,
+              "verification_status": "draft",
+              "sha256": "94489c67a8d3eb7b2c4b36f1a2e6e0700d9e006f7bbeb5299dabf874faec2e58",
+              "bytes": 125551
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Atha Dvitiyo Dhyayah",
+              "title_sanskrit": "अथ द्वितीयोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-02.json",
+              "verse_count": 148,
+              "verification_status": "draft",
+              "sha256": "c50a280819387aee7f43edc3fc8050b1c96cb2e9bec8fa57099db67c59d83b6a",
+              "bytes": 187329
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Atha Trtiyo Dhyayah",
+              "title_sanskrit": "अथ तृतीयोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-03.json",
+              "verse_count": 46,
+              "verification_status": "draft",
+              "sha256": "78b6eefbd56275df5f31a3714d52e9ffd5526b5ed4e6b694ec442531a0bb11bf",
+              "bytes": 53960
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Atha Caturtho Dhyayah",
+              "title_sanskrit": "अथ चतुर्थोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-04.json",
+              "verse_count": 72,
+              "verification_status": "draft",
+              "sha256": "2629cb5680d68b012dc049ebb4ec693adece0c226bb9513dd983575d4d7ce5f1",
+              "bytes": 83248
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Atha Pancamo Dhyayah",
+              "title_sanskrit": "अथ पञ्चमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-05.json",
+              "verse_count": 65,
+              "verification_status": "draft",
+              "sha256": "4571c6747ee6225744c6b311778981cd9c94b13385eba7b61f2bab3a122e2381",
+              "bytes": 75043
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Atha Sastho Dhyayah",
+              "title_sanskrit": "अथ षष्ठोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-06.json",
+              "verse_count": 75,
+              "verification_status": "draft",
+              "sha256": "13ffc72855215772c6c8de087356ecef89df3ef139d6ec791dd195cc5bbf0579",
+              "bytes": 102714
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Atha Saptamo Dhyayah",
+              "title_sanskrit": "अथ सप्तमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-07.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "9aa34b7d6d8576107128f4392c7172762be9972f0aedb0f20015df2d4551b731",
+              "bytes": 68630
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Atha Astamo Dhyayah",
+              "title_sanskrit": "अथ अष्टमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-08.json",
+              "verse_count": 60,
+              "verification_status": "draft",
+              "sha256": "31052e647fda6e39eea6a2a1e2560dfb356c074389d58a8b56c28f2eb4db5c9e",
+              "bytes": 69534
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Atha Navamo Dhyayah",
+              "title_sanskrit": "अथ नवमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-09.json",
+              "verse_count": 65,
+              "verification_status": "draft",
+              "sha256": "6580f670bcb796051c1f8b7f243a8eaf6558903861bfaf4c896dd81b558b1aa0",
+              "bytes": 80766
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Atha Dasamo Dhyayah",
+              "title_sanskrit": "अथ दशमोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-10.json",
+              "verse_count": 64,
+              "verification_status": "draft",
+              "sha256": "8682f7414928f9c01fcf85015d3ecaead3ee4363d185f81d6a5e25bead15b607",
+              "bytes": 72793
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Atha Ekadaso Dhyayah",
+              "title_sanskrit": "अथ एकादशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-11.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "1eff666ac28910bcbc92aca217a6bd553f82d22e9add05ccfa03471c7b99bff1",
+              "bytes": 35411
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Atha Dvadaso Dhyayah",
+              "title_sanskrit": "अथ द्वादशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-12.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "3bcd3c433f034e6e79a8d55049aa7b5440418ac8f031ff05592cad80610b0570",
+              "bytes": 57209
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Atha Trayodaso Dhyayah",
+              "title_sanskrit": "अथ त्रयोदशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-13.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "1ee70c2f76514cc9ea0bb78c84b7355c4cf8dc53c2b4124b53759ef953c89d9f",
+              "bytes": 38857
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Atha Caturdaso Dhyayah",
+              "title_sanskrit": "अथ चतुर्दशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-14.json",
+              "verse_count": 48,
+              "verification_status": "draft",
+              "sha256": "167f69c3792c9da7981302bbc9f9408c64e2a0b3f94832552b673d714df624c3",
+              "bytes": 86344
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Atha Pancadaso Dhyayah",
+              "title_sanskrit": "अथ पञ्चदशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-15.json",
+              "verse_count": 32,
+              "verification_status": "draft",
+              "sha256": "5f058af9de4b03f6a9ba79d84f7ac700e342211ab2c202288a87e742a9013e89",
+              "bytes": 37541
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Atha Sodaso Dhyayah",
+              "title_sanskrit": "अथ षोडशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-16.json",
+              "verse_count": 95,
+              "verification_status": "draft",
+              "sha256": "82f8705e0608384ac7e3fa25150c21f94003b91eb21f1ddb82ac44607fa5e8c2",
+              "bytes": 107147
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Atha Saptadaso Dhyayah",
+              "title_sanskrit": "अथ सप्तदशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-17.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "04740b0959239ae815583494b52b514e789d11a3f04bf749b334a8107f0a54ca",
+              "bytes": 61345
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Atha Astadaso Dhyayah",
+              "title_sanskrit": "अथ अष्टादशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-18.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "071625ec17ab0173905ee3d0c25ffd484e0ed0eb2b16d3bdeecc544a4ed3f13e",
+              "bytes": 28579
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Atha Ekonavimso Dhyayah",
+              "title_sanskrit": "अथ एकोनविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-19.json",
+              "verse_count": 80,
+              "verification_status": "draft",
+              "sha256": "b3c12527bdf954a50fb88c65c7bc31b11c32ae7eeb8db66375c5addeb5bccbc2",
+              "bytes": 113200
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Atha Vimso Dhyayah",
+              "title_sanskrit": "अथ विंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-20.json",
+              "verse_count": 42,
+              "verification_status": "draft",
+              "sha256": "e5799cf0088c2934a7f4a5e608e5dbefdca260d18c5aec8a94749d548c3cfef6",
+              "bytes": 57043
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Atha Ekavimso Dhyayah",
+              "title_sanskrit": "अथ एकविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-21.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "dff856c79f66ddf3e7c28392d40aba52ba464a2c807c502d11ce1f6531c50e0a",
+              "bytes": 31981
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Dvavimso Dhyayah",
+              "title_sanskrit": "द्वाविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-22.json",
+              "verse_count": 94,
+              "verification_status": "draft",
+              "sha256": "ad89e28beda3290275a36edba210acbe22b27930e5813fd22f7fc70e511a819a",
+              "bytes": 128779
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Atha Trayovimso Dhyayah",
+              "title_sanskrit": "अथ त्रयोविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-23.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "26055de0ee135b23c8bd25434ef92c0fe40815eeb7b6513083f8d673cf288f38",
+              "bytes": 31233
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Atha Caturvimso Dhyayah",
+              "title_sanskrit": "अथ चतुर्विंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-24.json",
+              "verse_count": 42,
+              "verification_status": "draft",
+              "sha256": "ba40125a64227513597208aa0960c8462edc2382976c365a08b173725e917fb4",
+              "bytes": 58256
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Atha Pancavimso Dhyayah",
+              "title_sanskrit": "अथ पञ्चविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-25.json",
+              "verse_count": 78,
+              "verification_status": "draft",
+              "sha256": "31c9fad507798d94d81b19840546ae582d21f6cdec9240410dc60236b05a13bd",
+              "bytes": 81391
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Atha Satvimso Dhyayah",
+              "title_sanskrit": "अथ षट्विंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-26.json",
+              "verse_count": 65,
+              "verification_status": "draft",
+              "sha256": "e7d2e7848e08fde44f9ab1f35148d8d6de14ed49eb8400ad276ddad4566299b6",
+              "bytes": 113851
+            },
+            {
+              "adhyaya": 27,
+              "title_en": "Atha Saptavimso Dhyayah",
+              "title_sanskrit": "अथ सप्तविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-27.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "0f92dbc67474832e5d1500636bf25ed9616770619dbd044507bb79c0850da224",
+              "bytes": 37687
+            },
+            {
+              "adhyaya": 28,
+              "title_en": "Astavimso Dhyayah",
+              "title_sanskrit": "अष्टाविंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-28.json",
+              "verse_count": 81,
+              "verification_status": "draft",
+              "sha256": "444dcb43685ca178e83cdbea77c3716eb09b735ea7541f9cd6ce85d516d3c6cd",
+              "bytes": 115147
+            },
+            {
+              "adhyaya": 29,
+              "title_en": "Atha Ekonatrimso Dhyayah",
+              "title_sanskrit": "अथ एकोनत्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-29.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "e6e07cea984dc130ba1d1a5f69a5587967d9c141ec4a242105a40eb9cfd9166f",
+              "bytes": 50307
+            },
+            {
+              "adhyaya": 30,
+              "title_en": "Atha Trimso Dhyayah",
+              "title_sanskrit": "अथ त्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-30.json",
+              "verse_count": 88,
+              "verification_status": "draft",
+              "sha256": "075fb2cc379f769d7cf757b78f1989fd4ab5133c3dfd2cfa24225805dd9b0365",
+              "bytes": 108399
+            },
+            {
+              "adhyaya": 31,
+              "title_en": "Atha Ekatrimso Dhyayah",
+              "title_sanskrit": "अथ एकत्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-31.json",
+              "verse_count": 62,
+              "verification_status": "draft",
+              "sha256": "883c4a54701a35c83bacf08b7d3e5269d587fb6d17d8a640964af6c59b6905b0",
+              "bytes": 73942
+            },
+            {
+              "adhyaya": 32,
+              "title_en": "Atha Dvatrimso Dhyayah",
+              "title_sanskrit": "अथ द्वात्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-32.json",
+              "verse_count": 73,
+              "verification_status": "draft",
+              "sha256": "af6874e00d166cd44aeea3f3248d144a77415ed38134b06761559211c4612a6d",
+              "bytes": 83290
+            },
+            {
+              "adhyaya": 33,
+              "title_en": "Atha Trayastrimso Dhyayah",
+              "title_sanskrit": "अथ त्रयस्त्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-33.json",
+              "verse_count": 53,
+              "verification_status": "draft",
+              "sha256": "60d53eed9c59c5849ee7fbc72cd6d02afc323c4e8cab0275a9ad4abad76a20fa",
+              "bytes": 63227
+            },
+            {
+              "adhyaya": 34,
+              "title_en": "Atha Caturtrimso Dhyayah",
+              "title_sanskrit": "अथ चतुर्त्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-34.json",
+              "verse_count": 32,
+              "verification_status": "draft",
+              "sha256": "80d6a1c5b01156a65227ba30cfa4d74b7c1527912aab496cf73642cf0ce6fea3",
+              "bytes": 37294
+            },
+            {
+              "adhyaya": 35,
+              "title_en": "Atha Pancatrimso Dhyayah",
+              "title_sanskrit": "अथ पञ्चत्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-35.json",
+              "verse_count": 40,
+              "verification_status": "draft",
+              "sha256": "fb11c1c5d9392074925a139db3eb5222c555c4ed87740ddf25f378b4f7335f49",
+              "bytes": 74659
+            },
+            {
+              "adhyaya": 36,
+              "title_en": "Atha Sattrimso Dhyayah",
+              "title_sanskrit": "अथ षट्त्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-36.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "7476675e8af8dc7b847c1422606508adb4475a328e7a9e6e0fb1f55ed1d14762",
+              "bytes": 37387
+            },
+            {
+              "adhyaya": 37,
+              "title_en": "Atha Saptatrimso Dhyayah",
+              "title_sanskrit": "अथ सप्तत्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-37.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "cc82c8ceccfd6c1b5b60fca775228597a3984100625cf4c42658a12a1fce09ba",
+              "bytes": 46704
+            },
+            {
+              "adhyaya": 38,
+              "title_en": "Atha Astatrimso Dhyayah",
+              "title_sanskrit": "अथ अष्टत्रिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-38.json",
+              "verse_count": 57,
+              "verification_status": "draft",
+              "sha256": "b969058c19a7c921cc98c2caa804d7676872f646b316566c136157534fe1e0d1",
+              "bytes": 61222
+            },
+            {
+              "adhyaya": 39,
+              "title_en": "Atha Ekonacatvarimso Dhyayah",
+              "title_sanskrit": "अथ एकोनचत्वारिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-39.json",
+              "verse_count": 111,
+              "verification_status": "draft",
+              "sha256": "182023f62dcdbc1d845c7e4cbe6abbdfe208bca0d9c8162b03a8c6fbe1166a48",
+              "bytes": 131294
+            },
+            {
+              "adhyaya": 40,
+              "title_en": "Atha Catvarimso Dhyayah",
+              "title_sanskrit": "अथ चत्वारिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-40.json",
+              "verse_count": 180,
+              "verification_status": "draft",
+              "sha256": "79f2d239f456752e789001ff1ab0fc8f9fc4a0e444e27703835ead60a6eed19d",
+              "bytes": 212312
+            },
+            {
+              "adhyaya": 41,
+              "title_en": "Atha Ekacatvarimso Dhyayah",
+              "title_sanskrit": "अथ एकचत्वारिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-41.json",
+              "verse_count": 86,
+              "verification_status": "draft",
+              "sha256": "f68b65c09cb6d0700ac777b120072ac6855057c82831db800ba366cba12ce2d2",
+              "bytes": 97250
+            },
+            {
+              "adhyaya": 42,
+              "title_en": "Dvicatvarimso Dhyayah",
+              "title_sanskrit": "द्विचत्वारिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-42.json",
+              "verse_count": 109,
+              "verification_status": "draft",
+              "sha256": "8f318464de5229bded4d4c51c5b910c396258c42bb8f0596ac17fa7fb872ecee",
+              "bytes": 122909
+            },
+            {
+              "adhyaya": 43,
+              "title_en": "Atha Tricatvarimso Dhyayah",
+              "title_sanskrit": "अथ त्रिचत्वारिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-43.json",
+              "verse_count": 90,
+              "verification_status": "draft",
+              "sha256": "0014065f5eabc4561d2b3e053c6fbd09c61e9c03f9451f248ab0d8619cffb780",
+              "bytes": 100722
+            },
+            {
+              "adhyaya": 44,
+              "title_en": "Atha Catuscatvarimso Dhyayah",
+              "title_sanskrit": "अथ चतुश्चत्वारिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-44.json",
+              "verse_count": 91,
+              "verification_status": "draft",
+              "sha256": "20e5038a35abebd82a8320fa0bb49b378a2c39dd3fff3dd1ba1e6e06013a5a57",
+              "bytes": 98084
+            },
+            {
+              "adhyaya": 45,
+              "title_en": "Atha Pancacatvarimso Dhyayah",
+              "title_sanskrit": "अथ पञ्चचत्वारिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-45.json",
+              "verse_count": 52,
+              "verification_status": "draft",
+              "sha256": "02dce801f88c9c47ed9634707d501effc33708e4b181220180f30cc9b1b68216",
+              "bytes": 59816
+            },
+            {
+              "adhyaya": 46,
+              "title_en": "Atha Satcatvarimso Dhyayah",
+              "title_sanskrit": "अथ षट्चत्वारिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-46.json",
+              "verse_count": 83,
+              "verification_status": "draft",
+              "sha256": "2eee70674e3c8013549ead660ef158ce329d90b2fbb17b60dfb7614ad4c66dc0",
+              "bytes": 92821
+            },
+            {
+              "adhyaya": 47,
+              "title_en": "Atha Saptacatvarimso Dhyayah",
+              "title_sanskrit": "अथ सप्तचत्वारिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-47.json",
+              "verse_count": 83,
+              "verification_status": "draft",
+              "sha256": "fb403c6de52c2e236acbe0fcd25b4c9cab8bc6d6f85037d7e0c470f79cd68bf8",
+              "bytes": 93251
+            },
+            {
+              "adhyaya": 48,
+              "title_en": "Atha Astacatvarimso Dhyayah",
+              "title_sanskrit": "अथ अष्टचत्वारिंशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-48.json",
+              "verse_count": 73,
+              "verification_status": "draft",
+              "sha256": "67b2c204754260548cae355372f6c2b5bc1d329122772a1aa328d192fb343945",
+              "bytes": 81942
+            },
+            {
+              "adhyaya": 49,
+              "title_en": "Atha Ekonapancaso Dhyayah",
+              "title_sanskrit": "अथ एकोनपञ्चाशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-49.json",
+              "verse_count": 419,
+              "verification_status": "draft",
+              "sha256": "dcf683b34f314b1bec98ec8135a4716c688bb9d079089c83b76e53ae69e2c75d",
+              "bytes": 542258
+            },
+            {
+              "adhyaya": 50,
+              "title_en": "Atha Pancaso Dhyayah",
+              "title_sanskrit": "अथ पञ्चशोऽध्यायः",
+              "path": "samhita/ashtanga-sangraha/uttarasthana/chapter-50.json",
+              "verse_count": 211,
+              "verification_status": "draft",
+              "sha256": "994450aa4ebbbd8c547f1512c9d4bc6d0832d48ae11e60714bec9125ecd726c2",
+              "bytes": 244722
+            }
+          ]
         }
       ]
     }

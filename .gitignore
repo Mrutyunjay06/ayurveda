@@ -2,3 +2,13 @@
 node_modules/
 _site/
 *.log
+
+# Raw PDFs, XMLs, OCR dumps & staging artifacts (never commit or deploy)
+staging/raw/
+staging/ocr/
+staging/intermediate/
+staging/reports/
+staging/tmp/
+data/**/*.pdf
+data/**/*.xml
+

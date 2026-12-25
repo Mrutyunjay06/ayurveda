@@ -39,3 +39,23 @@ node scripts/import-chapter.mjs \
 ```
 
 The importer writes the canonical JSON, updates `data/manifest.json` with SHA-256 checksums, and automatically runs `scripts/validate-corpus.mjs`.
+
+## Option C: Staging-Only PDF / XML Normalization Pipeline
+
+Keep raw PDFs, XMLs, and OCR dumps under `staging/raw/` (gitignored and excluded from GitHub Pages). See [`staging/README.md`](../staging/README.md) for full instructions. Always run a `--dry-run` pre-flight first:
+
+```bash
+npm run stage:draft -- \
+  --input staging/intermediate/cs-su-03.tsv \
+  --grantha charaka \
+  --sthana sutrasthana \
+  --adhyaya 3 \
+  --title-en "Aragvadhiyadhyaya" \
+  --title-sanskrit "आरग्वधीयः अध्यायः" \
+  --source "Nirnaya Sagar Press, 1941 — OCR draft" \
+  --dry-run \
+  --report staging/reports/cs-su-03-preflight.json
+```
+
+`scripts/stage-to-draft.mjs` normalizes Unicode to **NFC**, flags suspicious OCR/conjunct/numbering mismatches, refuses to overwrite any existing `"verified"` chapter, and **always forces `verification_status: "draft"`**.
+

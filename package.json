@@ -9,6 +9,7 @@
     "manifest:update": "node scripts/update-manifest.mjs",
     "import:chapter": "node scripts/import-chapter.mjs",
     "import:qbank": "node scripts/import-qbank.mjs",
+    "stage:draft": "node scripts/stage-to-draft.mjs",
     "test": "node tests/run-tests.mjs",
     "icons": "python3 scripts/generate-icons.py",
     "serve": "python3 -m http.server 8080 --directory ."

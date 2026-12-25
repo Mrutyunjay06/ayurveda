@@ -1,0 +1,775 @@
+{
+  "schema_version": "1.0.0",
+  "grantha": "charaka",
+  "grantha_code": "CS",
+  "sthana": "sutrasthana",
+  "sthana_code": "SU",
+  "adhyaya": 22,
+  "title_en": "Langhanabrimhaniyadhyaya",
+  "title_sanskrit": "लङ्घनबृंहणीयः अध्यायः",
+  "summary_note": "The sixfold therapy (shadupakrama) in the Yojana tetrad: Agnivesha's questions on langhana, brimhana, rukshana, snehana, svedana and stambhana; definitions of the six and the guna profile of substances effecting each; the ten kinds of langhana and who should receive each grade (shodhana, pachana, pipasa-nigraha/upavasa, vyayama-atapa-maruta) and in which season; brimhana substances, persons and measures; rukshana substances and indications; cross-reference to Sneha/Sveda chapters for snehana/svedana; stambhana substances and indications; and signs of properly, excessively and inadequately done langhana, brimhana, rukshana and stambhana, closing with the six therapies as the complete set for curable diseases and their intermixture by dosha combination. Complete verse set 1-44 as draft pending print verification; no translation included.",
+  "source_edition": "caraka.net, Sutra Sthana Ch. 22 (https://www.caraka.net/ch/1/22, API https://www.caraka.net/api/v1/chapter/1/22) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; Charaka Samhita Online Langhanabrimhaniya page retrieved live 2026-12-25 (https://www.carakasamhitaonline.com/index.php?title=Langhanabrimhaniya_Adhyaya), used as mula cross-check; it groups the guna lists across vv.12-15 differently from caraka.net (noted per-verse); verse count 44 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/sutrasthana/22/; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, so re-verify against NSP 1941/SARIT (CC BY-SA 3.0) and CSO terms before verified status or public release, as in earlier chapters.",
+  "verification_status": "draft",
+  "total_expected_verses": 44,
+  "is_sample_subset": false,
+  "updated_at": "2026-12-25T00:00:00Z",
+  "shlokas": [
+    {
+      "id": "CS.SU.22.1",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "1",
+      "sort_order": 1,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "अथातो लङ्घनबृंहणीयमध्यायं व्याख्यास्यामः ॥",
+      "transliteration": "athāto laṅghanabṛṃhaṇīyamadhyāyaṃ vyākhyāsyāmaḥ ||",
+      "pada_breaks": [
+        "अथातो लङ्घनबृंहणीयमध्यायं व्याख्यास्यामः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.2",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "2",
+      "sort_order": 2,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः ॥",
+      "transliteration": "iti ha smāha bhagavānātreyaḥ ||",
+      "pada_breaks": [
+        "इति ह स्माह भगवानात्रेयः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.3",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "3",
+      "sort_order": 3,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तपःस्वाध्यायनिरतानात्रेयः शिष्यसत्तमान् ।\nषडग्निवेशप्रमुखानुक्तवान् परिचोदयम् ॥",
+      "transliteration": "tapaḥsvādhyāyaniratānātreyaḥ śiṣyasattamān |\nṣaḍagniveśapramukhānuktavān paricodayam ||",
+      "pada_breaks": [
+        "तपःस्वाध्यायनिरतानात्रेयः शिष्यसत्तमान् ।",
+        "षडग्निवेशप्रमुखानुक्तवान् परिचोदयम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.4",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "4",
+      "sort_order": 4,
+      "meter": "Padya",
+      "sanskrit_devanagari": "लङ्घनं बृंहणं काले रूक्षणं स्नेहनं तथा ।\nस्वेदनं स्तम्भनं चैव जानीते यः स वै भिषक् ॥",
+      "transliteration": "laṅghanaṃ bṛṃhaṇaṃ kāle rūkṣaṇaṃ snehanaṃ tathā |\nsvedanaṃ stambhanaṃ caiva jānīte yaḥ sa vai bhiṣak ||",
+      "pada_breaks": [
+        "लङ्घनं बृंहणं काले रूक्षणं स्नेहनं तथा ।",
+        "स्वेदनं स्तम्भनं चैव जानीते यः स वै भिषक् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.5",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "5",
+      "sort_order": 5,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तमुक्तवन्तमात्रेयमग्निवेश उवाच ह ॥",
+      "transliteration": "tamuktavantamātreyamagniveśa uvāca ha ||",
+      "pada_breaks": [
+        "तमुक्तवन्तमात्रेयमग्निवेश उवाच ह ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Half-verse (single pada line) as numbered in both sources."
+    },
+    {
+      "id": "CS.SU.22.6",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "6",
+      "sort_order": 6,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भगवंल्लङ्घनं किंस्विल्लङ्घनीयाश्च कीदृशाः ।\nबृंहणं बृंहणीयाश्च रूक्षणीयाश्च रूक्षणम् ॥",
+      "transliteration": "bhagavaṃllaṅghanaṃ kiṃsvillaṅghanīyāśca kīdṛśāḥ |\nbṛṃhaṇaṃ bṛṃhaṇīyāśca rūkṣaṇīyāśca rūkṣaṇam ||",
+      "pada_breaks": [
+        "भगवंल्लङ्घनं किंस्विल्लङ्घनीयाश्च कीदृशाः ।",
+        "बृंहणं बृंहणीयाश्च रूक्षणीयाश्च रूक्षणम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.7",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "7",
+      "sort_order": 7,
+      "meter": "Padya",
+      "sanskrit_devanagari": "के स्नेहाः स्नेहनीयाश्च स्वेदाः स्वेद्याश्च के मताः ।\nस्तम्भनं स्तम्भनीयाश्च वक्तुमर्हसि तद्गुरो! ॥",
+      "transliteration": "ke snehāḥ snehanīyāśca svedāḥ svedyāśca ke matāḥ |\nstambhanaṃ stambhanīyāśca vaktumarhasi tadguro! ||",
+      "pada_breaks": [
+        "के स्नेहाः स्नेहनीयाश्च स्वेदाः स्वेद्याश्च के मताः ।",
+        "स्तम्भनं स्तम्भनीयाश्च वक्तुमर्हसि तद्गुरो! ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source exclamation mark after 'tadguro!' retained as sourced."
+    },
+    {
+      "id": "CS.SU.22.8",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "8",
+      "sort_order": 8,
+      "meter": "Padya",
+      "sanskrit_devanagari": "लङ्घनप्रभृतीनां च षण्णामेषां समासतः ।\nकृताकृतातिवृत्तानां लक्षणं वक्तुमर्हसि ॥",
+      "transliteration": "laṅghanaprabhṛtīnāṃ ca ṣaṇṇāmeṣāṃ samāsataḥ |\nkṛtākṛtātivṛttānāṃ lakṣaṇaṃ vaktumarhasi ||",
+      "pada_breaks": [
+        "लङ्घनप्रभृतीनां च षण्णामेषां समासतः ।",
+        "कृताकृतातिवृत्तानां लक्षणं वक्तुमर्हसि ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.9",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "9",
+      "sort_order": 9,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तदग्निवेशस्य वचो निशम्य गुरुरब्रवीत् ।\nयत् किञ्चिल्लाघवकरं देहे तल्लङ्घनं स्मृतम् ॥",
+      "transliteration": "tadagniveśasya vaco niśamya gururabravīt |\nyat kiñcillāghavakaraṃ dehe tallaṅghanaṃ smṛtam ||",
+      "pada_breaks": [
+        "तदग्निवेशस्य वचो निशम्य गुरुरब्रवीत् ।",
+        "यत् किञ्चिल्लाघवकरं देहे तल्लङ्घनं स्मृतम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.10",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "10",
+      "sort_order": 10,
+      "meter": "Padya",
+      "sanskrit_devanagari": "बृहत्त्वं यच्छरीरस्य जनयेत्तच्च बृंहणम् ।\nरौक्ष्यं खरत्वं वैशद्यं यत् कुर्यात्तद्धि रूक्षणम् ॥",
+      "transliteration": "bṛhattvaṃ yaccharīrasya janayettacca bṛṃhaṇam |\nraukṣyaṃ kharatvaṃ vaiśadyaṃ yat kuryāttaddhi rūkṣaṇam ||",
+      "pada_breaks": [
+        "बृहत्त्वं यच्छरीरस्य जनयेत्तच्च बृंहणम् ।",
+        "रौक्ष्यं खरत्वं वैशद्यं यत् कुर्यात्तद्धि रूक्षणम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.11",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "11",
+      "sort_order": 11,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्नेहनं स्नेहविष्यन्दमार्दवक्लेदकारकम् ।\nस्तम्भगौरवशीतघ्नं स्वेदनं स्वेदकारकम् ॥",
+      "transliteration": "snehanaṃ snehaviṣyandamārdavakledakārakam |\nstambhagauravaśītaghnaṃ svedanaṃ svedakārakam ||",
+      "pada_breaks": [
+        "स्नेहनं स्नेहविष्यन्दमार्दवक्लेदकारकम् ।",
+        "स्तम्भगौरवशीतघ्नं स्वेदनं स्वेदकारकम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.12",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "12",
+      "sort_order": 12,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्तम्भनं स्तम्भयति यद्गतिमन्तं चलं ध्रुवम् ।\nलघूष्णतीक्ष्णविशदं रूक्षं सूक्ष्मं खरं सरम् ।\nकठिनं चैव यद्द्रव्यं प्रायस्तल्लङ्घनं स्मृतम् ॥",
+      "transliteration": "stambhanaṃ stambhayati yadgatimantaṃ calaṃ dhruvam |\nlaghūṣṇatīkṣṇaviśadaṃ rūkṣaṃ sūkṣmaṃ kharaṃ saram |\nkaṭhinaṃ caiva yaddravyaṃ prāyastallaṅghanaṃ smṛtam ||",
+      "pada_breaks": [
+        "स्तम्भनं स्तम्भयति यद्गतिमन्तं चलं ध्रुवम् ।",
+        "लघूष्णतीक्ष्णविशदं रूक्षं सूक्ष्मं खरं सरम् ।",
+        "कठिनं चैव यद्द्रव्यं प्रायस्तल्लङ्घनं स्मृतम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Three pada lines in caraka.net grouping; CSO groups the guna lists differently across vv.12-15 (stambhana definition as vv.12-13 opening, langhana guna vv.12-13, brimhana guna vv.13-14, rukshana guna vv.14-15, snehana guna v.15). Caraka.net/SARIT numbering retained; verify boundaries against NSP print."
+    },
+    {
+      "id": "CS.SU.22.13",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "13",
+      "sort_order": 13,
+      "meter": "Padya",
+      "sanskrit_devanagari": "गुरु शीतं मृदु स्निग्धं बहलं स्थूलपिच्छिलम् ।\nप्रायो मन्दं स्थिरं श्लक्ष्णं द्रव्यं बृंहणमुच्यते ॥",
+      "transliteration": "guru śītaṃ mṛdu snigdhaṃ bahalaṃ sthūlapicchilam |\nprāyo mandaṃ sthiraṃ ślakṣṇaṃ dravyaṃ bṛṃhaṇamucyate ||",
+      "pada_breaks": [
+        "गुरु शीतं मृदु स्निग्धं बहलं स्थूलपिच्छिलम् ।",
+        "प्रायो मन्दं स्थिरं श्लक्ष्णं द्रव्यं बृंहणमुच्यते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "See v.12 note: CSO boundary grouping for the guna lists vv.12-15 differs from caraka.net; retained as sourced."
+    },
+    {
+      "id": "CS.SU.22.14",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "14",
+      "sort_order": 14,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रूक्षं लघु खरं तीक्ष्णमुष्णं स्थिरमपिच्छिलम् ।\nप्रायशः कठिनं चैव यद्द्रव्यं तद्धि रूक्षणम् ॥",
+      "transliteration": "rūkṣaṃ laghu kharaṃ tīkṣṇamuṣṇaṃ sthiramapicchilam |\nprāyaśaḥ kaṭhinaṃ caiva yaddravyaṃ taddhi rūkṣaṇam ||",
+      "pada_breaks": [
+        "रूक्षं लघु खरं तीक्ष्णमुष्णं स्थिरमपिच्छिलम् ।",
+        "प्रायशः कठिनं चैव यद्द्रव्यं तद्धि रूक्षणम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "See v.12 note on CSO vs caraka.net boundary grouping vv.12-15."
+    },
+    {
+      "id": "CS.SU.22.15",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "15",
+      "sort_order": 15,
+      "meter": "Padya",
+      "sanskrit_devanagari": "द्रवं सूक्ष्मं सरं स्निग्धं पिच्छिलं गुरु शीतलम् ।\nप्रायो मन्दं मृदु च यद्द्रव्यं तत्स्नेहनं मतम् ॥",
+      "transliteration": "dravaṃ sūkṣmaṃ saraṃ snigdhaṃ picchilaṃ guru śītalam |\nprāyo mandaṃ mṛdu ca yaddravyaṃ tatsnehanaṃ matam ||",
+      "pada_breaks": [
+        "द्रवं सूक्ष्मं सरं स्निग्धं पिच्छिलं गुरु शीतलम् ।",
+        "प्रायो मन्दं मृदु च यद्द्रव्यं तत्स्नेहनं मतम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "See v.12 note on CSO vs caraka.net boundary grouping vv.12-15."
+    },
+    {
+      "id": "CS.SU.22.16",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "16",
+      "sort_order": 16,
+      "meter": "Padya",
+      "sanskrit_devanagari": "उष्णं तीक्ष्णं सरं स्निग्धं रूक्षं सूक्ष्मं द्रवं स्थिरम् ।\nद्रव्यं गुरु च यत् प्रायस्तद्धि स्वेदनमुच्यते ॥",
+      "transliteration": "uṣṇaṃ tīkṣṇaṃ saraṃ snigdhaṃ rūkṣaṃ sūkṣmaṃ dravaṃ sthiram |\ndravyaṃ guru ca yat prāyastaddhi svedanamucyate ||",
+      "pada_breaks": [
+        "उष्णं तीक्ष्णं सरं स्निग्धं रूक्षं सूक्ष्मं द्रवं स्थिरम् ।",
+        "द्रव्यं गुरु च यत् प्रायस्तद्धि स्वेदनमुच्यते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.17",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "17",
+      "sort_order": 17,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शीतं मन्दं मृदु श्लक्ष्णं रूक्षं सूक्ष्मं द्रवं स्थिरम् ।\nयद्द्रव्यं लघु चोद्दिष्टं प्रायस्तत् स्तम्भनं स्मृतम् ॥",
+      "transliteration": "śītaṃ mandaṃ mṛdu ślakṣṇaṃ rūkṣaṃ sūkṣmaṃ dravaṃ sthiram |\nyaddravyaṃ laghu coddiṣṭaṃ prāyastat stambhanaṃ smṛtam ||",
+      "pada_breaks": [
+        "शीतं मन्दं मृदु श्लक्ष्णं रूक्षं सूक्ष्मं द्रवं स्थिरम् ।",
+        "यद्द्रव्यं लघु चोद्दिष्टं प्रायस्तत् स्तम्भनं स्मृतम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.18",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "18",
+      "sort_order": 18,
+      "meter": "Padya",
+      "sanskrit_devanagari": "चतुष्प्रकारा संशुद्धिः पिपासा मारुतातपौ ।\nपाचनान्युपवासश्च व्यायामश्चेति लङ्घनम् ॥",
+      "transliteration": "catuṣprakārā saṃśuddhiḥ pipāsā mārutātapau |\npācanānyupavāsaśca vyāyāmaśceti laṅghanam ||",
+      "pada_breaks": [
+        "चतुष्प्रकारा संशुद्धिः पिपासा मारुतातपौ ।",
+        "पाचनान्युपवासश्च व्यायामश्चेति लङ्घनम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.19",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "19",
+      "sort_order": 19,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्रभूतश्लेष्मपित्तास्रमलाः संसृष्टमारुताः ।\nबृहच्छरीरा बलिनो लङ्घनीया विशुद्धिभिः ॥",
+      "transliteration": "prabhūtaśleṣmapittāsramalāḥ saṃsṛṣṭamārutāḥ |\nbṛhaccharīrā balino laṅghanīyā viśuddhibhiḥ ||",
+      "pada_breaks": [
+        "प्रभूतश्लेष्मपित्तास्रमलाः संसृष्टमारुताः ।",
+        "बृहच्छरीरा बलिनो लङ्घनीया विशुद्धिभिः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.20",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "20",
+      "sort_order": 20,
+      "meter": "Padya",
+      "sanskrit_devanagari": "येषां मध्यबला रोगाः कफपित्तसमुत्थिताः ।\nवम्यतीसारहृद्रोगविसूच्यलसकज्वराः ॥",
+      "transliteration": "yeṣāṃ madhyabalā rogāḥ kaphapittasamutthitāḥ |\nvamyatīsārahṛdrogavisūcyalasakajvarāḥ ||",
+      "pada_breaks": [
+        "येषां मध्यबला रोगाः कफपित्तसमुत्थिताः ।",
+        "वम्यतीसारहृद्रोगविसूच्यलसकज्वराः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.21",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "21",
+      "sort_order": 21,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विबन्धगौरवोद्गारहृल्लासारोचकादयः ।\nपाचनैस्तान् भिषक् प्राज्ञः प्रायेणादावुपाचरेत् ॥",
+      "transliteration": "vibandhagauravodgārahṛllāsārocakādayaḥ |\npācanaistān bhiṣak prājñaḥ prāyeṇādāvupācaret ||",
+      "pada_breaks": [
+        "विबन्धगौरवोद्गारहृल्लासारोचकादयः ।",
+        "पाचनैस्तान् भिषक् प्राज्ञः प्रायेणादावुपाचरेत् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.22",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "22",
+      "sort_order": 22,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एत एव यथोद्दिष्टा येषामल्पबला गदाः ।\nपिपासानिग्रहैस्तेषामुपवासैश्च ताञ्जयेत् ॥",
+      "transliteration": "eta eva yathoddiṣṭā yeṣāmalpabalā gadāḥ |\npipāsānigrahaisteṣāmupavāsaiśca tāñjayet ||",
+      "pada_breaks": [
+        "एत एव यथोद्दिष्टा येषामल्पबला गदाः ।",
+        "पिपासानिग्रहैस्तेषामुपवासैश्च ताञ्जयेत् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.23",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "23",
+      "sort_order": 23,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रोगाञ्जयेन्मध्यबलान् व्यायामातपमारुतैः ।\nबलिनां किं पुनर्येषां रोगाणामवरं बलम् ॥",
+      "transliteration": "rogāñjayenmadhyabalān vyāyāmātapamārutaiḥ |\nbalināṃ kiṃ punaryeṣāṃ rogāṇāmavaraṃ balam ||",
+      "pada_breaks": [
+        "रोगाञ्जयेन्मध्यबलान् व्यायामातपमारुतैः ।",
+        "बलिनां किं पुनर्येषां रोगाणामवरं बलम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.24",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "24",
+      "sort_order": 24,
+      "meter": "Padya",
+      "sanskrit_devanagari": "त्वग्दोषिणां प्रमीढानां स्निग्धाभिष्यन्दिबृंहिणाम् ।\nशिशिरे लङ्घनं शस्तमपि वातविकारिणाम् ॥",
+      "transliteration": "tvagdoṣiṇāṃ pramīḍhānāṃ snigdhābhiṣyandibṛṃhiṇām |\nśiśire laṅghanaṃ śastamapi vātavikāriṇām ||",
+      "pada_breaks": [
+        "त्वग्दोषिणां प्रमीढानां स्निग्धाभिष्यन्दिबृंहिणाम् ।",
+        "शिशिरे लङ्घनं शस्तमपि वातविकारिणाम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.25",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "25",
+      "sort_order": 25,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अदिग्धविद्धमक्लिष्टं वयस्थं सात्म्यचारिणाम् ।\nमृगमत्स्यविहङ्गानां मांसं बृंहणमुच्यते ॥",
+      "transliteration": "adigdhaviddhamakliṣṭaṃ vayasthaṃ sātmyacāriṇām |\nmṛgamatsyavihaṅgānāṃ māṃsaṃ bṛṃhaṇamucyate ||",
+      "pada_breaks": [
+        "अदिग्धविद्धमक्लिष्टं वयस्थं सात्म्यचारिणाम् ।",
+        "मृगमत्स्यविहङ्गानां मांसं बृंहणमुच्यते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'adigdha-' retained; CSO same (adigdha-viddha-); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.22.26",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "26",
+      "sort_order": 26,
+      "meter": "Padya",
+      "sanskrit_devanagari": "क्षीणाः क्षताः कृशा वृद्धा दुर्बला नित्यमध्वगाः ।\nस्त्रीमद्यनित्या ग्रीष्मे च बृंहणीया नराः स्मृताः ॥",
+      "transliteration": "kṣīṇāḥ kṣatāḥ kṛśā vṛddhā durbalā nityamadhvagāḥ |\nstrīmadyanityā grīṣme ca bṛṃhaṇīyā narāḥ smṛtāḥ ||",
+      "pada_breaks": [
+        "क्षीणाः क्षताः कृशा वृद्धा दुर्बला नित्यमध्वगाः ।",
+        "स्त्रीमद्यनित्या ग्रीष्मे च बृंहणीया नराः स्मृताः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.27",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "27",
+      "sort_order": 27,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शोषार्शोग्रहणीदोषैर्व्याधिभिः कर्शिताश्च ये ।\nतेषां क्रव्यादमांसानां बृंहणा लघवो रसाः ॥",
+      "transliteration": "śoṣārśograhaṇīdoṣairvyādhibhiḥ karśitāśca ye |\nteṣāṃ kravyādamāṃsānāṃ bṛṃhaṇā laghavo rasāḥ ||",
+      "pada_breaks": [
+        "शोषार्शोग्रहणीदोषैर्व्याधिभिः कर्शिताश्च ये ।",
+        "तेषां क्रव्यादमांसानां बृंहणा लघवो रसाः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.28",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "28",
+      "sort_order": 28,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्नानमुत्सादनं स्वप्नो मधुराः स्नेहबस्तयः ।\nशर्कराक्षीरसर्पींषि सर्वेषां बुद्धि बृंहणम् ॥",
+      "transliteration": "snānamutsādanaṃ svapno madhurāḥ snehabastayaḥ |\nśarkarākṣīrasarpīṃṣi sarveṣāṃ buddhi bṛṃhaṇam ||",
+      "pada_breaks": [
+        "स्नानमुत्सादनं स्वप्नो मधुराः स्नेहबस्तयः ।",
+        "शर्कराक्षीरसर्पींषि सर्वेषां बुद्धि बृंहणम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.29",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "29",
+      "sort_order": 29,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कटुतिक्तकषायाणां सेवनं स्त्रीष्वसंयमः ।\nखलिपिण्याकतक्राणां मध्वादीनां च रूक्षणम् ॥",
+      "transliteration": "kaṭutiktakaṣāyāṇāṃ sevanaṃ strīṣvasaṃyamaḥ |\nkhalipiṇyākatakrāṇāṃ madhvādīnāṃ ca rūkṣaṇam ||",
+      "pada_breaks": [
+        "कटुतिक्तकषायाणां सेवनं स्त्रीष्वसंयमः ।",
+        "खलिपिण्याकतक्राणां मध्वादीनां च रूक्षणम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source reading 'khalipinyaka-' retained; CSO reads khali-pinyaka- (खलिपिण्याक-); verify against NSP print."
+    },
+    {
+      "id": "CS.SU.22.30",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "30",
+      "sort_order": 30,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अभिष्यण्णा महादोषा मर्मस्था व्याधयश्च ये ।\nऊरुस्तम्भप्रभृतयो रूक्षणीया निदर्शिताः ॥",
+      "transliteration": "abhiṣyaṇṇā mahādoṣā marmasthā vyādhayaśca ye |\nūrustambhaprabhṛtayo rūkṣaṇīyā nidarśitāḥ ||",
+      "pada_breaks": [
+        "अभिष्यण्णा महादोषा मर्मस्था व्याधयश्च ये ।",
+        "ऊरुस्तम्भप्रभृतयो रूक्षणीया निदर्शिताः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.31",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "31",
+      "sort_order": 31,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्नेहाः स्नेहयितव्याश्च स्वेदाः स्वेद्याश्च ये नराः ।\nस्नेहाध्याये मयोक्तास्ते स्वेदाख्ये च सविस्तरम् ॥",
+      "transliteration": "snehāḥ snehayitavyāśca svedāḥ svedyāśca ye narāḥ |\nsnehādhyāye mayoktāste svedākhye ca savistaram ||",
+      "pada_breaks": [
+        "स्नेहाः स्नेहयितव्याश्च स्वेदाः स्वेद्याश्च ये नराः ।",
+        "स्नेहाध्याये मयोक्तास्ते स्वेदाख्ये च सविस्तरम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.32",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "32",
+      "sort_order": 32,
+      "meter": "Padya",
+      "sanskrit_devanagari": "द्रवं तन्वसरं यावच्छीतीकरणमौषधम् ।\nस्वादु तिक्तं कषायं च स्तम्भनं सर्वमेव तत् ॥",
+      "transliteration": "dravaṃ tanvasaraṃ yāvacchītīkaraṇamauṣadham |\nsvādu tiktaṃ kaṣāyaṃ ca stambhanaṃ sarvameva tat ||",
+      "pada_breaks": [
+        "द्रवं तन्वसरं यावच्छीतीकरणमौषधम् ।",
+        "स्वादु तिक्तं कषायं च स्तम्भनं सर्वमेव तत् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.33",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "33",
+      "sort_order": 33,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पित्तक्षाराग्निदग्धा ये वम्यतीसारपीडिताः ।\nविषस्वेदातियोगार्ताः स्तम्भनीया निदर्शिताः ॥",
+      "transliteration": "pittakṣārāgnidagdhā ye vamyatīsārapīḍitāḥ |\nviṣasvedātiyogārtāḥ stambhanīyā nidarśitāḥ ||",
+      "pada_breaks": [
+        "पित्तक्षाराग्निदग्धा ये वम्यतीसारपीडिताः ।",
+        "विषस्वेदातियोगार्ताः स्तम्भनीया निदर्शिताः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.34",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "34",
+      "sort_order": 34,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वातमूत्रपुरीषाणां विसर्गे गात्रलाघवे ।\nहृदयोद्गारकण्ठास्यशुद्धौ तन्द्राक्लमे गते ॥",
+      "transliteration": "vātamūtrapurīṣāṇāṃ visarge gātralāghave |\nhṛdayodgārakaṇṭhāsyaśuddhau tandrāklame gate ||",
+      "pada_breaks": [
+        "वातमूत्रपुरीषाणां विसर्गे गात्रलाघवे ।",
+        "हृदयोद्गारकण्ठास्यशुद्धौ तन्द्राक्लमे गते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "CSO Devanagari shows corrupt glyphs at 'tandraklame gate'; caraka.net reading retained."
+    },
+    {
+      "id": "CS.SU.22.35",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "35",
+      "sort_order": 35,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्वेदे जाते रुचौ चैव क्षुत्पिपासासहोदये ।\nकृतं लङ्घनमादेश्यं निर्व्यथे चान्तरात्मनि ॥",
+      "transliteration": "svede jāte rucau caiva kṣutpipāsāsahodaye |\nkṛtaṃ laṅghanamādeśyaṃ nirvyathe cāntarātmani ||",
+      "pada_breaks": [
+        "स्वेदे जाते रुचौ चैव क्षुत्पिपासासहोदये ।",
+        "कृतं लङ्घनमादेश्यं निर्व्यथे चान्तरात्मनि ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.36",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "36",
+      "sort_order": 36,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पर्वभेदोअङ्गमर्दश्च कासः शोषो मुखस्य च ।\nक्षुत्प्रणाशोअरुचिस्तृष्णा दौर्बल्यं श्रोत्रनेत्रयोः ॥",
+      "transliteration": "parvabhedoaṅgamardaśca kāsaḥ śoṣo mukhasya ca |\nkṣutpraṇāśoarucistṛṣṇā daurbalyaṃ śrotranetrayoḥ ||",
+      "pada_breaks": [
+        "पर्वभेदोअङ्गमर्दश्च कासः शोषो मुखस्य च ।",
+        "क्षुत्प्रणाशोअरुचिस्तृष्णा दौर्बल्यं श्रोत्रनेत्रयोः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.37",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "37",
+      "sort_order": 37,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मनसः संभ्रमोअभीक्ष्णमूर्ध्ववातस्तमो हृदि ।\nदेहाग्निबलनाशश्च लङ्घनेअतिकृते भवेत् ॥",
+      "transliteration": "manasaḥ saṃbhramoabhīkṣṇamūrdhvavātastamo hṛdi |\ndehāgnibalanāśaśca laṅghaneatikṛte bhavet ||",
+      "pada_breaks": [
+        "मनसः संभ्रमोअभीक्ष्णमूर्ध्ववातस्तमो हृदि ।",
+        "देहाग्निबलनाशश्च लङ्घनेअतिकृते भवेत् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.38",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "38",
+      "sort_order": 38,
+      "meter": "Padya",
+      "sanskrit_devanagari": "बलं पुष्ट्युपलम्भश्च कार्श्यदोषविवर्जनम् ।\nलक्षणं बृंहिते स्थौल्यमति चात्यर्थबृंहिते ॥",
+      "transliteration": "balaṃ puṣṭyupalambhaśca kārśyadoṣavivarjanam |\nlakṣaṇaṃ bṛṃhite sthaulyamati cātyarthabṛṃhite ||",
+      "pada_breaks": [
+        "बलं पुष्ट्युपलम्भश्च कार्श्यदोषविवर्जनम् ।",
+        "लक्षणं बृंहिते स्थौल्यमति चात्यर्थबृंहिते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.39",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "39",
+      "sort_order": 39,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कृतातिकृतलिङ्गं यल्लङ्घिते तद्धि रूक्षिते ।\nस्तम्भितः स्याद्बले लब्धे यथोक्तैश्चामयैर्जितैः ॥",
+      "transliteration": "kṛtātikṛtaliṅgaṃ yallaṅghite taddhi rūkṣite |\nstambhitaḥ syādbale labdhe yathoktaiścāmayairjitaiḥ ||",
+      "pada_breaks": [
+        "कृतातिकृतलिङ्गं यल्लङ्घिते तद्धि रूक्षिते ।",
+        "स्तम्भितः स्याद्बले लब्धे यथोक्तैश्चामयैर्जितैः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.40",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "40",
+      "sort_order": 40,
+      "meter": "Padya",
+      "sanskrit_devanagari": "श्यावता स्तब्धगात्रत्वमुद्वेगो हनुसंग्रहः ।\nहृद्वर्चोनिग्रहश्च स्यादतिस्तम्भितलक्षणम् ॥",
+      "transliteration": "śyāvatā stabdhagātratvamudvego hanusaṃgrahaḥ |\nhṛdvarconigrahaśca syādatistambhitalakṣaṇam ||",
+      "pada_breaks": [
+        "श्यावता स्तब्धगात्रत्वमुद्वेगो हनुसंग्रहः ।",
+        "हृद्वर्चोनिग्रहश्च स्यादतिस्तम्भितलक्षणम् ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.41",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "41",
+      "sort_order": 41,
+      "meter": "Padya",
+      "sanskrit_devanagari": "लक्षणं चाकृतानां स्यात् षण्णामेषां समासतः ।\nतदौषधानां धातूनामशमो वृद्धिरेव च ॥",
+      "transliteration": "lakṣaṇaṃ cākṛtānāṃ syāt ṣaṇṇāmeṣāṃ samāsataḥ |\ntadauṣadhānāṃ dhātūnāmaśamo vṛddhireva ca ||",
+      "pada_breaks": [
+        "लक्षणं चाकृतानां स्यात् षण्णामेषां समासतः ।",
+        "तदौषधानां धातूनामशमो वृद्धिरेव च ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.42",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "42",
+      "sort_order": 42,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इति षट् सर्वरोगाणां प्रोक्ताः सम्यगुपक्रमाः ।\nसाध्यानां साधने सिद्धा मात्राकालानुरोधिनः ॥",
+      "transliteration": "iti ṣaṭ sarvarogāṇāṃ proktāḥ samyagupakramāḥ |\nsādhyānāṃ sādhane siddhā mātrākālānurodhinaḥ ||",
+      "pada_breaks": [
+        "इति षट् सर्वरोगाणां प्रोक्ताः सम्यगुपक्रमाः ।",
+        "साध्यानां साधने सिद्धा मात्राकालानुरोधिनः ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.SU.22.43",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "43",
+      "sort_order": 43,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भवति चात्र --- दोषाणां बहुसंसर्गात् सङ्कीर्यन्ते ह्युपक्रमाः ।\nषट्त्वं तु नातिवर्तन्ते त्रित्वं वातादयो यथा ॥",
+      "transliteration": "doṣāṇāṃ bahusaṃsargāt saṅkīryante hyupakramāḥ |\nṣaṭtvaṃ tu nātivartante tritvaṃ vātādayo yathā ||",
+      "pada_breaks": [
+        "भवति चात्र --- दोषाणां बहुसंसर्गात् सङ्कीर्यन्ते ह्युपक्रमाः ।",
+        "षट्त्वं तु नातिवर्तन्ते त्रित्वं वातादयो यथा ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Rubric 'bhavati cātra' excluded from verse count and stripped, following earlier convention."
+    },
+    {
+      "id": "CS.SU.22.44",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "verse_number": "44",
+      "sort_order": 44,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तत्र श्लोकाः --- इत्यस्मिंलङ्घनाध्याये व्याख्याताः षडुपक्रमाः ।\nयथाप्रश्नं भगवता चिकित्सा यैः प्रवर्तते ॥",
+      "transliteration": "ityasmiṃlaṅghanādhyāye vyākhyātāḥ ṣaḍupakramāḥ |\nyathāpraśnaṃ bhagavatā cikitsā yaiḥ pravartate ||",
+      "pada_breaks": [
+        "तत्र श्लोकाः --- इत्यस्मिंलङ्घनाध्याये व्याख्याताः षडुपक्रमाः ।",
+        "यथाप्रश्नं भगवता चिकित्सा यैः प्रवर्तते ॥"
+      ],
+      "source_edition": "caraka.net (Sutra Sthana Ch. 22) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Rubric 'tatra ślokāḥ' excluded and stripped. Colophon excluded from verse count."
+    }
+  ]
+}

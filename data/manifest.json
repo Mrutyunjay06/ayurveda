@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T18:56:11.437Z",
+  "generated_at": "2026-12-25T18:57:14.080Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -2607,8 +2607,669 @@
           "title_sanskrit": "उत्तरतन्त्रम्",
           "description": "Ophthalmology, ENT, pediatrics, psychiatry, fevers, and systemic appendices.",
           "chapter_count": 66,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 66,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Adhyaya 1",
+              "title_sanskrit": "अध्यायः 1",
+              "path": "samhita/sushruta/uttaratantra/chapter-01.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "180439de4ebed2bdba4b7516837685b6a822bc1cf663e55b07fd618a85e4a20a",
+              "bytes": 52900
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Sandhigatarogavijnaniyo",
+              "title_sanskrit": "सन्धिगतरोगविज्ञानीयो",
+              "path": "samhita/sushruta/uttaratantra/chapter-02.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "8c697021e4136b0eca7b72310f80333bda58bfefd95346be2e35057ca96b7fd4",
+              "bytes": 12383
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Vartmagatarogavijnaniyo",
+              "title_sanskrit": "वर्त्मगतरोगविज्ञानीयो",
+              "path": "samhita/sushruta/uttaratantra/chapter-03.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "3432f6a559485a436e8eac8a5b5267a851998af19525b15b2ec4f696abcd7319",
+              "bytes": 35399
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Suklagatarogavijnaniyo",
+              "title_sanskrit": "शुक्लगतरोगविज्ञानीयो",
+              "path": "samhita/sushruta/uttaratantra/chapter-04.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "55b9da24eae4379ec11f5347da132e4b369e8317c340a19bac6905b601b5e12e",
+              "bytes": 12834
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Krsnagatarogavijnaniyo",
+              "title_sanskrit": "कृष्णगतरोगविज्ञानीयो",
+              "path": "samhita/sushruta/uttaratantra/chapter-05.json",
+              "verse_count": 10,
+              "verification_status": "draft",
+              "sha256": "8e87b1f36e88735ba4fd09e5179372ea421fd3c3e873186b910665f8bab306b3",
+              "bytes": 14023
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Sarvagatarogavijnaniyo",
+              "title_sanskrit": "सर्वगतरोगविज्ञानीयो",
+              "path": "samhita/sushruta/uttaratantra/chapter-06.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "616c2969c220417173a61c92dc44c1ffe42ecf53a6fa5215bfcf78af43f13d55",
+              "bytes": 37104
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Adhyaya 7",
+              "title_sanskrit": "अध्यायः 7",
+              "path": "samhita/sushruta/uttaratantra/chapter-07.json",
+              "verse_count": 46,
+              "verification_status": "draft",
+              "sha256": "156e2d080a349982697fc6ec7b2249a985a0f140c77d7fea067a02acbb8e628c",
+              "bytes": 55316
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Adhyaya 8",
+              "title_sanskrit": "अध्यायः 8",
+              "path": "samhita/sushruta/uttaratantra/chapter-08.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "b521b80201196c91b602014dd8cd960f34bf249a77d2b6fd1102db8b59bec857",
+              "bytes": 15942
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Adhyaya 9",
+              "title_sanskrit": "अध्यायः 9",
+              "path": "samhita/sushruta/uttaratantra/chapter-09.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "5216b2a34e13fe47abfad0efa00740624b0173b9656d16fd4633c81934810013",
+              "bytes": 28024
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Adhyaya 10",
+              "title_sanskrit": "अध्यायः 10",
+              "path": "samhita/sushruta/uttaratantra/chapter-10.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "cd19cbe5da9700ad54f89bed4c9634fae490343294ae69b855d64038b090b6a3",
+              "bytes": 22557
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Adhyaya 11",
+              "title_sanskrit": "अध्यायः 11",
+              "path": "samhita/sushruta/uttaratantra/chapter-11.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "f1251f8dd1ebb1b887f0edad70b81115eb65510e51415b28c15d9064640e2d45",
+              "bytes": 24682
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Adhyaya 12",
+              "title_sanskrit": "अध्यायः 12",
+              "path": "samhita/sushruta/uttaratantra/chapter-12.json",
+              "verse_count": 53,
+              "verification_status": "draft",
+              "sha256": "2492d78fc99eacfc2e042be661517ba95c1a8a43ed248ffd77523adec296a9b1",
+              "bytes": 62641
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Adhyaya 13",
+              "title_sanskrit": "अध्यायः 13",
+              "path": "samhita/sushruta/uttaratantra/chapter-13.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "1ec28ed96c8f036c7fb7b6ab08d2d9d04010abeeca15d67307a6b7c1b4e8339e",
+              "bytes": 21687
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Adhyaya 14",
+              "title_sanskrit": "अध्यायः 14",
+              "path": "samhita/sushruta/uttaratantra/chapter-14.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "11328c2981175c9d9b67da0224f1e92bd0b03333ed006df1ecd8dd4500835a28",
+              "bytes": 12970
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Adhyaya 15",
+              "title_sanskrit": "अध्यायः 15",
+              "path": "samhita/sushruta/uttaratantra/chapter-15.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "353541b36449ffbe6b63fcbd66742c1288d1fe3216a4b9af028073bf50992bb7",
+              "bytes": 37591
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Adhyaya 16",
+              "title_sanskrit": "अध्यायः 16",
+              "path": "samhita/sushruta/uttaratantra/chapter-16.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "55734fae9f77be9145630c01c651bfa4354a6390310e5cda611521106b4a7273",
+              "bytes": 12139
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Adhyaya 17",
+              "title_sanskrit": "अध्यायः 17",
+              "path": "samhita/sushruta/uttaratantra/chapter-17.json",
+              "verse_count": 100,
+              "verification_status": "draft",
+              "sha256": "7628cd30ac6ac0d38f6c449267ba68510dfbfdf4454d38e0da28cfd4ba9e5211",
+              "bytes": 120068
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Adhyaya 18",
+              "title_sanskrit": "अध्यायः 18",
+              "path": "samhita/sushruta/uttaratantra/chapter-18.json",
+              "verse_count": 106,
+              "verification_status": "draft",
+              "sha256": "02d675c07c4bc0e4c3e52de17066f9aea3ea9b2bdbe64c82c750ed051ad386e6",
+              "bytes": 118818
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Adhyaya 19",
+              "title_sanskrit": "अध्यायः 19",
+              "path": "samhita/sushruta/uttaratantra/chapter-19.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "6b6f40f80e2056f7a8810e37e73a098b4958faec51b58b4d310a9672c44f300d",
+              "bytes": 27075
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Adhyaya 20",
+              "title_sanskrit": "अध्यायः 20",
+              "path": "samhita/sushruta/uttaratantra/chapter-20.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "87d6a3b8751862f8c5a419ff5dc09b1db53ccd7857fcd33f5c24100e9d1f6b76",
+              "bytes": 21056
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Adhyaya 21",
+              "title_sanskrit": "अध्यायः 21",
+              "path": "samhita/sushruta/uttaratantra/chapter-21.json",
+              "verse_count": 59,
+              "verification_status": "draft",
+              "sha256": "2d6ba93cdd4c38fde72bf2e1dabdf9ff6d74c37502251abcfbb58f6f17f3519b",
+              "bytes": 66043
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Adhyaya 22",
+              "title_sanskrit": "अध्यायः 22",
+              "path": "samhita/sushruta/uttaratantra/chapter-22.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "61f2d0f906a12a126808853c045c2c99161531ee91a81108c831c386544de766",
+              "bytes": 27224
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Adhyaya 23",
+              "title_sanskrit": "अध्यायः 23",
+              "path": "samhita/sushruta/uttaratantra/chapter-23.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "ff34160f7e4e53e4b1086841997d597d6b2cebdccc43d4387909ca18f0bc3379",
+              "bytes": 16225
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Adhyaya 24",
+              "title_sanskrit": "अध्यायः 24",
+              "path": "samhita/sushruta/uttaratantra/chapter-24.json",
+              "verse_count": 42,
+              "verification_status": "draft",
+              "sha256": "074d1e10d493c0d7bfb18b21f6db0f419a557629e91d07f913830b38b435488c",
+              "bytes": 50334
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Adhyaya 25",
+              "title_sanskrit": "अध्यायः 25",
+              "path": "samhita/sushruta/uttaratantra/chapter-25.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "9b7e4ba569fcfff4bb463ed01f50ad014494169a1a67a1b2cf86572980619305",
+              "bytes": 23064
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Adhyaya 26",
+              "title_sanskrit": "अध्यायः 26",
+              "path": "samhita/sushruta/uttaratantra/chapter-26.json",
+              "verse_count": 46,
+              "verification_status": "draft",
+              "sha256": "24803dd24e548d6f92cfd1ef5bc3a8c56f43b314f3c11535a8f7f03bc9adad0f",
+              "bytes": 52036
+            },
+            {
+              "adhyaya": 27,
+              "title_en": "Adhyaya 27",
+              "title_sanskrit": "अध्यायः 27",
+              "path": "samhita/sushruta/uttaratantra/chapter-27.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "875a121fdfec43554ff052f75e2b681a12b036f265b3bec9412f4ea50e25ef35",
+              "bytes": 27816
+            },
+            {
+              "adhyaya": 28,
+              "title_en": "Adhyaya 28",
+              "title_sanskrit": "अध्यायः 28",
+              "path": "samhita/sushruta/uttaratantra/chapter-28.json",
+              "verse_count": 14,
+              "verification_status": "draft",
+              "sha256": "757d65b035c427a7e95e27f0855fb22aa9a1849cb2bf78e09d84c77c19ac0cbf",
+              "bytes": 16367
+            },
+            {
+              "adhyaya": 29,
+              "title_en": "Adhyaya 29",
+              "title_sanskrit": "अध्यायः 29",
+              "path": "samhita/sushruta/uttaratantra/chapter-29.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "80cbffc17e140dafb5ab43644b014935aab511151b2400e19e6bdb97f62adc43",
+              "bytes": 10312
+            },
+            {
+              "adhyaya": 30,
+              "title_en": "Adhyaya 30",
+              "title_sanskrit": "अध्यायः 30",
+              "path": "samhita/sushruta/uttaratantra/chapter-30.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "88f7c3cf23709416b962b7b29a78f41e2af9d551b584e6cddd0235905f0e534d",
+              "bytes": 12449
+            },
+            {
+              "adhyaya": 31,
+              "title_en": "Adhyaya 31",
+              "title_sanskrit": "अध्यायः 31",
+              "path": "samhita/sushruta/uttaratantra/chapter-31.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "194dbe4963e278df2fcd6959448143b868e0c36d404d3bb42355669237c1b907",
+              "bytes": 12434
+            },
+            {
+              "adhyaya": 32,
+              "title_en": "Adhyaya 32",
+              "title_sanskrit": "अध्यायः 32",
+              "path": "samhita/sushruta/uttaratantra/chapter-32.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "c5aa217de2c1506b59a5062cdc092ef6546fad50a7520a63fe0f901b523919ef",
+              "bytes": 12546
+            },
+            {
+              "adhyaya": 33,
+              "title_en": "Adhyaya 33",
+              "title_sanskrit": "अध्यायः 33",
+              "path": "samhita/sushruta/uttaratantra/chapter-33.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "8e040cabe34234dbdcaf1736323c2b58fed3287e38b189638dfb484ad53087d7",
+              "bytes": 10297
+            },
+            {
+              "adhyaya": 34,
+              "title_en": "Adhyaya 34",
+              "title_sanskrit": "अध्यायः 34",
+              "path": "samhita/sushruta/uttaratantra/chapter-34.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "014702547064d9a93818f9cbc7cd560763d0717c7c6412a3309773b970e28044",
+              "bytes": 10208
+            },
+            {
+              "adhyaya": 35,
+              "title_en": "Adhyaya 35",
+              "title_sanskrit": "अध्यायः 35",
+              "path": "samhita/sushruta/uttaratantra/chapter-35.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "e10ea52a59f6707caf1cd893561a814ad766f0644e96989867711392b7dc330a",
+              "bytes": 10222
+            },
+            {
+              "adhyaya": 36,
+              "title_en": "Adhyaya 36",
+              "title_sanskrit": "अध्यायः 36",
+              "path": "samhita/sushruta/uttaratantra/chapter-36.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "41264e6faaaf2d76afa4ea74321e0583e2fd96cffdadf85097c03e5cc5cd122f",
+              "bytes": 12408
+            },
+            {
+              "adhyaya": 37,
+              "title_en": "Adhyaya 37",
+              "title_sanskrit": "अध्यायः 37",
+              "path": "samhita/sushruta/uttaratantra/chapter-37.json",
+              "verse_count": 22,
+              "verification_status": "draft",
+              "sha256": "4b5affe554f771c6f420ef09e8772f34ca26bc264fb56f2d97147ddbabd2c181",
+              "bytes": 24809
+            },
+            {
+              "adhyaya": 38,
+              "title_en": "Adhyaya 38",
+              "title_sanskrit": "अध्यायः 38",
+              "path": "samhita/sushruta/uttaratantra/chapter-38.json",
+              "verse_count": 32,
+              "verification_status": "draft",
+              "sha256": "dec991d99bcb63aa60f3be7019ab41b6f7cf3b78322dba77f57195e853147ce6",
+              "bytes": 37030
+            },
+            {
+              "adhyaya": 39,
+              "title_en": "Adhyaya 39",
+              "title_sanskrit": "अध्यायः 39",
+              "path": "samhita/sushruta/uttaratantra/chapter-39.json",
+              "verse_count": 324,
+              "verification_status": "draft",
+              "sha256": "2f3a3d262fb691fdd6803bd2fd48c1b18ac50bea78ea083899710fdc737d6a7d",
+              "bytes": 367872
+            },
+            {
+              "adhyaya": 40,
+              "title_en": "Adhyaya 40",
+              "title_sanskrit": "अध्यायः 40",
+              "path": "samhita/sushruta/uttaratantra/chapter-40.json",
+              "verse_count": 182,
+              "verification_status": "draft",
+              "sha256": "8d2e6f826e50fa55a8d5ef0a34597882553aefcc228b6326351434755e54d221",
+              "bytes": 210522
+            },
+            {
+              "adhyaya": 41,
+              "title_en": "Adhyaya 41",
+              "title_sanskrit": "अध्यायः 41",
+              "path": "samhita/sushruta/uttaratantra/chapter-41.json",
+              "verse_count": 58,
+              "verification_status": "draft",
+              "sha256": "462d6fd7b5b7d73aff78691f522a8914af1e970b2a7bcc38c744b56de199e7ad",
+              "bytes": 71397
+            },
+            {
+              "adhyaya": 42,
+              "title_en": "Adhyaya 42",
+              "title_sanskrit": "अध्यायः 42",
+              "path": "samhita/sushruta/uttaratantra/chapter-42.json",
+              "verse_count": 145,
+              "verification_status": "draft",
+              "sha256": "92f950a0650ef7ff13aeab467a022a99f70e9b4f8eff2f07318a118504e53463",
+              "bytes": 165816
+            },
+            {
+              "adhyaya": 43,
+              "title_en": "Adhyaya 43",
+              "title_sanskrit": "अध्यायः 43",
+              "path": "samhita/sushruta/uttaratantra/chapter-43.json",
+              "verse_count": 22,
+              "verification_status": "draft",
+              "sha256": "b1740d4d840c08e2ea9bfa33ff661385c53bffde25345296f16cf181f98fe011",
+              "bytes": 25417
+            },
+            {
+              "adhyaya": 44,
+              "title_en": "Adhyaya 44",
+              "title_sanskrit": "अध्यायः 44",
+              "path": "samhita/sushruta/uttaratantra/chapter-44.json",
+              "verse_count": 40,
+              "verification_status": "draft",
+              "sha256": "b049fe323ee25e558a5a0a55faf8f503d2b4ec55ad9b5c7a4b000f37174c2275",
+              "bytes": 53839
+            },
+            {
+              "adhyaya": 45,
+              "title_en": "Adhyaya 45",
+              "title_sanskrit": "अध्यायः 45",
+              "path": "samhita/sushruta/uttaratantra/chapter-45.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "3851232d4316a2453eb4223adf1a1e8587bce7f1145d6796c93b7b0103849445",
+              "bytes": 57621
+            },
+            {
+              "adhyaya": 46,
+              "title_en": "Adhyaya 46",
+              "title_sanskrit": "अध्यायः 46",
+              "path": "samhita/sushruta/uttaratantra/chapter-46.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "7eeb0d088e1520cda342569363965ba25d8d5293b4ec555cbddb0e889569bf73",
+              "bytes": 31438
+            },
+            {
+              "adhyaya": 47,
+              "title_en": "Adhyaya 47",
+              "title_sanskrit": "अध्यायः 47",
+              "path": "samhita/sushruta/uttaratantra/chapter-47.json",
+              "verse_count": 81,
+              "verification_status": "draft",
+              "sha256": "c06a8e30d6bafe4a5f7b13f6e2e601f63c2df9505c9f7842f11cf8b5d787e841",
+              "bytes": 106174
+            },
+            {
+              "adhyaya": 48,
+              "title_en": "Adhyaya 48",
+              "title_sanskrit": "अध्यायः 48",
+              "path": "samhita/sushruta/uttaratantra/chapter-48.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "4971eb6d54c217ba7d9e351a76f08ed4028921e7d29e66506c23d6dd86778229",
+              "bytes": 45409
+            },
+            {
+              "adhyaya": 49,
+              "title_en": "Adhyaya 49",
+              "title_sanskrit": "अध्यायः 49",
+              "path": "samhita/sushruta/uttaratantra/chapter-49.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "2bbe106406253abea88c44b3e890f6c513fc2fb7d790a7096195d088b65d0d11",
+              "bytes": 42520
+            },
+            {
+              "adhyaya": 50,
+              "title_en": "Adhyaya 50",
+              "title_sanskrit": "अध्यायः 50",
+              "path": "samhita/sushruta/uttaratantra/chapter-50.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "33b905a8979466cb735cf8441bfd6c6bed1ff97d8529f36140fe71c020cb4cb1",
+              "bytes": 38184
+            },
+            {
+              "adhyaya": 51,
+              "title_en": "Adhyaya 51",
+              "title_sanskrit": "अध्यायः 51",
+              "path": "samhita/sushruta/uttaratantra/chapter-51.json",
+              "verse_count": 56,
+              "verification_status": "draft",
+              "sha256": "7e889cb0b65771d28985429ee0c89096e7983637c6481f5bf3f0187bdba41b38",
+              "bytes": 64818
+            },
+            {
+              "adhyaya": 52,
+              "title_en": "Adhyaya 52",
+              "title_sanskrit": "अध्यायः 52",
+              "path": "samhita/sushruta/uttaratantra/chapter-52.json",
+              "verse_count": 47,
+              "verification_status": "draft",
+              "sha256": "55e6124be3459e13115769a5b2df06109fa9858f3567050f0f08571b7abfca83",
+              "bytes": 63542
+            },
+            {
+              "adhyaya": 53,
+              "title_en": "Adhyaya 53",
+              "title_sanskrit": "अध्यायः 53",
+              "path": "samhita/sushruta/uttaratantra/chapter-53.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "21066e76e0c9e3964d9ae7907e5f06351cbe9d63fa8d10cb35c1c57a8b342329",
+              "bytes": 21752
+            },
+            {
+              "adhyaya": 54,
+              "title_en": "Adhyaya 54",
+              "title_sanskrit": "अध्यायः 54",
+              "path": "samhita/sushruta/uttaratantra/chapter-54.json",
+              "verse_count": 40,
+              "verification_status": "draft",
+              "sha256": "028d34931ec2c0249e82dec4e18b732e535ab877ac973902c4c8dbd50ca3e711",
+              "bytes": 45773
+            },
+            {
+              "adhyaya": 55,
+              "title_en": "Adhyaya 55",
+              "title_sanskrit": "अध्यायः 55",
+              "path": "samhita/sushruta/uttaratantra/chapter-55.json",
+              "verse_count": 53,
+              "verification_status": "draft",
+              "sha256": "8a4a26d2624f50d93b2d8a20087dc34d4d07abd19bebed3428c9a3f7833f548c",
+              "bytes": 63002
+            },
+            {
+              "adhyaya": 56,
+              "title_en": "Kayacikitsatantre Visucikapratisedho",
+              "title_sanskrit": "कायचिकित्सातन्त्रे विसूचिकाप्रतिषेधो",
+              "path": "samhita/sushruta/uttaratantra/chapter-56.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "8bc44b40e33e0d00d06c69cbf3eb7e11d714e4b6edd5e7edb93abd0e34c2b744",
+              "bytes": 34952
+            },
+            {
+              "adhyaya": 57,
+              "title_en": "Adhyaya 57",
+              "title_sanskrit": "अध्यायः 57",
+              "path": "samhita/sushruta/uttaratantra/chapter-57.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "d4519771e30e2bf43fe912bfff9e1773568fa1178a0c9826eec2d035b01d2940",
+              "bytes": 24314
+            },
+            {
+              "adhyaya": 58,
+              "title_en": "Adhyaya 58",
+              "title_sanskrit": "अध्यायः 58",
+              "path": "samhita/sushruta/uttaratantra/chapter-58.json",
+              "verse_count": 72,
+              "verification_status": "draft",
+              "sha256": "4690c43e3ecfc3388adf25723a8914680e4c12e937d91b199d51919e65838f0e",
+              "bytes": 82230
+            },
+            {
+              "adhyaya": 59,
+              "title_en": "Adhyaya 59",
+              "title_sanskrit": "अध्यायः 59",
+              "path": "samhita/sushruta/uttaratantra/chapter-59.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "6cfd28bdae2a14b1bd6f945a3c4fb999e23e05550f1de4ce438c6210a42a61b9",
+              "bytes": 30786
+            },
+            {
+              "adhyaya": 60,
+              "title_en": "Adhyaya 60",
+              "title_sanskrit": "अध्यायः 60",
+              "path": "samhita/sushruta/uttaratantra/chapter-60.json",
+              "verse_count": 56,
+              "verification_status": "draft",
+              "sha256": "1decd47150520a1911f7d6d90e2d83e87d351fad5e1442cc6fb4d455cb71c92f",
+              "bytes": 68407
+            },
+            {
+              "adhyaya": 61,
+              "title_en": "Adhyaya 61",
+              "title_sanskrit": "अध्यायः 61",
+              "path": "samhita/sushruta/uttaratantra/chapter-61.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "674ee0b4682311aa5f35e2fb0f22d2e85e19c0ccbe58fa6611f234723f200300",
+              "bytes": 46470
+            },
+            {
+              "adhyaya": 62,
+              "title_en": "Adhyaya 62",
+              "title_sanskrit": "अध्यायः 62",
+              "path": "samhita/sushruta/uttaratantra/chapter-62.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "16f604adde72829a8a76b1303a7737322173f022c31dd939232ff8bc38958751",
+              "bytes": 43164
+            },
+            {
+              "adhyaya": 63,
+              "title_en": "Tantrabhusanadhyayesu Rasabhedavikalpadhyayo",
+              "title_sanskrit": "तन्त्रभूषणाध्यायेषु रसभेदविकल्पाध्यायो",
+              "path": "samhita/sushruta/uttaratantra/chapter-63.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "b6fd2cacbf3fc7f994a111cfb0b9fb82c36fa2504e891c3e18ada7d82e2f9a9a",
+              "bytes": 27605
+            },
+            {
+              "adhyaya": 64,
+              "title_en": "Tantrabhusanadhyayesu Svasvavrttadhyayo",
+              "title_sanskrit": "तन्त्रभूषणाध्यायेषु स्वस्ववृत्ताध्यायो",
+              "path": "samhita/sushruta/uttaratantra/chapter-64.json",
+              "verse_count": 84,
+              "verification_status": "draft",
+              "sha256": "5d381574d28fa6f7ff0118ce99c4230561ab78716557eae551ed1e8a97d1b597",
+              "bytes": 95441
+            },
+            {
+              "adhyaya": 65,
+              "title_en": "Adhyaya 65",
+              "title_sanskrit": "अध्यायः 65",
+              "path": "samhita/sushruta/uttaratantra/chapter-65.json",
+              "verse_count": 43,
+              "verification_status": "draft",
+              "sha256": "d951359e7db2277f55d776f532a860d4a0c0e2e4318c9dadfc2fc387ffccf3c3",
+              "bytes": 60434
+            },
+            {
+              "adhyaya": 66,
+              "title_en": "Dosabhedavikalpo",
+              "title_sanskrit": "दोषभेदविकल्पो",
+              "path": "samhita/sushruta/uttaratantra/chapter-66.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "3263e2583fae4ce14113f451aa69fc95268277eb4c3d4cba064ac6da46fd5e86",
+              "bytes": 19860
+            }
+          ]
         }
       ]
     },

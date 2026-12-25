@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T15:31:12.825Z",
+  "generated_at": "2026-12-25T15:35:33.858Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -31,7 +31,7 @@
           "title_sanskrit": "सूत्रस्थानम्",
           "description": "Core principles, philosophy, pharmacology, regimen, and therapeutics.",
           "chapter_count": 30,
-          "available_chapters": 3,
+          "available_chapters": 5,
           "chapters": [
             {
               "adhyaya": 1,
@@ -62,6 +62,26 @@
               "verification_status": "draft",
               "sha256": "2d16df98e5b8f261f92bea90230df02ffeadb9f50227216d8e444eabd7443cf4",
               "bytes": 37165
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Shadvirechanashatashritiyadhyaya",
+              "title_sanskrit": "षड्विरेचनशताश्रितीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-04.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "104884544baf7a2f8cf24152d3adacaa82c169ca353ed4b71b96d9debd88c0f6",
+              "bytes": 82168
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Matrashitiyadhyaya",
+              "title_sanskrit": "मात्राशितीयः अध्यायः",
+              "path": "samhita/charaka/sutrasthana/chapter-05.json",
+              "verse_count": 111,
+              "verification_status": "draft",
+              "sha256": "402660a6c383a2d955366b82705aa4795a7d8bc4311592f582bcfc15574c63a9",
+              "bytes": 122831
             }
           ]
         },

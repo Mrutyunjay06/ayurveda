@@ -51,11 +51,11 @@
             "items": { "type": "string", "enum": ["AIAPGET", "UPSC", "STATE_PSC"] }
           },
           "grantha": {
-            "type": "string",
-            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha"]
+            "type": ["string", "null"],
+            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha", "modern", null]
           },
-          "sthana": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "adhyaya": { "type": "integer", "minimum": 1 },
+          "sthana": { "type": ["string", "null"], "pattern": "^[a-z0-9-]+$" },
+          "adhyaya": { "type": ["integer", "null"], "minimum": 1 },
           "subject": { "type": "string", "minLength": 1 },
           "question_type": {
             "type": "string",
@@ -88,7 +88,23 @@
           "reviewed_at": { "type": ["string", "null"] },
           "source_ref": { "type": ["string", "null"] },
           "language": { "type": "string", "enum": ["en", "hi"] },
-          "pyq_kind": { "type": ["string", "null"], "enum": ["official", "recalled", null] }
+          "pyq_kind": { "type": ["string", "null"], "enum": ["official", "recalled", null] },
+          "pyq_occurrences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["exam", "year", "kind"],
+              "additionalProperties": false,
+              "properties": {
+                "exam": { "type": "string", "enum": ["AIAPGET", "UPSC", "STATE_PSC"] },
+                "year": { "type": "integer", "minimum": 1980, "maximum": 2100 },
+                "paper": { "type": ["string", "null"] },
+                "q_no": { "type": ["integer", "string", "null"] },
+                "kind": { "type": "string", "enum": ["official", "recalled"] },
+                "source_ref": { "type": ["string", "null"] }
+              }
+            }
+          }
         }
       }
     }

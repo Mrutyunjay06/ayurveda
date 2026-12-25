@@ -233,6 +233,7 @@ export async function recordAttempt({
   marksDelta,
   examMode,
   examTrack,
+  scoringRule = null,
   timeMs = 0,
   markedForReview = false,
   quality = null,
@@ -247,6 +248,7 @@ export async function recordAttempt({
     question_id: question.id,
     exam_mode: examMode,
     exam_track: examTrack,
+    scoring_rule: scoringRule || null,
     grantha: question.grantha,
     sthana: question.sthana,
     adhyaya: question.adhyaya,
@@ -254,7 +256,7 @@ export async function recordAttempt({
     correct_index: question.correct_index,
     is_correct: isCorrect,
     is_skipped: isSkipped,
-    marks_delta: marksDelta,
+    marks_delta: Number(Number(marksDelta).toFixed(2)),
     marked_for_review: Boolean(markedForReview),
     time_ms: Math.max(0, Math.round(timeMs)),
     attempted_at: new Date(nowMs).toISOString(),
@@ -349,6 +351,7 @@ export const DEFAULT_SETTINGS = {
   showPhase2Grantha: false,
   readerMode: 'scroll',     // scroll | single
   examTrack: 'AIAPGET',     // AIAPGET | UPSC | STATE_PSC
+  examRulesOverrides: {},   // { UPSC?: {...}, STATE_PSC?: {...} }
   excludeAiAssisted: false,
 };
 

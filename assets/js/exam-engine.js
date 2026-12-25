@@ -4,6 +4,16 @@
  * Zero DOM dependencies so Node tests can exercise everything directly.
  */
 
+export function roundMarks(value) {
+  return Number(Number(value || 0).toFixed(2));
+}
+
+export function formatMarks(value) {
+  const r = roundMarks(value);
+  if (Number.isInteger(r)) return r > 0 ? `+${r}` : String(r);
+  return r > 0 ? `+${r.toFixed(2)}` : r.toFixed(2).replace('-', '−');
+}
+
 export const EXAM_PRESETS = {
   AIAPGET: {
     id: 'AIAPGET',
@@ -12,18 +22,28 @@ export const EXAM_PRESETS = {
     durationMin: 120,
     correctMarks: 4,
     wrongMarks: -1,
+    negativeFraction: 0.25,
     skipMarks: 0,
-    description: '120 Qs · 120 min · +4 / −1 marking',
+    source: 'NTA AIAPGET Information Bulletin pattern (120 Qs, 120 min, +4/−1/0)',
+    year: 2024,
+    confirmed: true,
+    editable: false,
+    description: '120 Qs · 120 min · +4 / −1 / 0 marking',
   },
   UPSC: {
     id: 'UPSC',
     label: 'UPSC MO',
     defaultCount: 120,
     durationMin: 120,
-    correctMarks: 4,
-    wrongMarks: -1,
+    correctMarks: 1,
+    wrongMarks: -1 / 3,
+    negativeFraction: 1 / 3,
     skipMarks: 0,
-    description: 'Medical Officer track · +4 / −1 marking',
+    source: 'Unconfirmed — check latest UPSC MO official notice (older notices deduct 1/3 of question marks)',
+    year: null,
+    confirmed: false,
+    editable: true,
+    description: 'Unconfirmed notice · default +1 / −1/3 (editable)',
   },
   STATE_PSC: {
     id: 'STATE_PSC',
@@ -32,10 +52,70 @@ export const EXAM_PRESETS = {
     durationMin: 120,
     correctMarks: 4,
     wrongMarks: -1,
+    negativeFraction: 0.25,
     skipMarks: 0,
-    description: 'UPPSC / MPSC / RPSC / GPSC tags · +4 / −1',
+    source: 'State-specific — edit to match your PSC official notice',
+    year: null,
+    confirmed: false,
+    editable: true,
+    description: 'UPPSC / MPSC / RPSC / GPSC · editable marking',
   },
 };
+
+export function resolveExamPreset(presetId, overridesMap = {}) {
+  const base = EXAM_PRESETS[presetId] || EXAM_PRESETS.AIAPGET;
+  const ov = overridesMap && overridesMap[base.id];
+  if (!ov || typeof ov !== 'object') return { ...base };
+
+  const correctMarks = Number.isFinite(Number(ov.correctMarks)) && Number(ov.correctMarks) > 0
+    ? Number(ov.correctMarks)
+    : base.correctMarks;
+  const wrongMarks = Number.isFinite(Number(ov.wrongMarks)) && Number(ov.wrongMarks) <= 0
+    ? Number(ov.wrongMarks)
+    : base.wrongMarks;
+  const skipMarks = Number.isFinite(Number(ov.skipMarks)) ? Number(ov.skipMarks) : base.skipMarks;
+  const defaultCount = Number.isInteger(Number(ov.defaultCount)) && Number(ov.defaultCount) > 0
+    ? Number(ov.defaultCount)
+    : base.defaultCount;
+  const durationMin = Number.isInteger(Number(ov.durationMin)) && Number(ov.durationMin) > 0
+    ? Number(ov.durationMin)
+    : base.durationMin;
+  const negativeFraction = correctMarks > 0 ? Math.abs(wrongMarks) / correctMarks : 0;
+  const source = typeof ov.source === 'string' && ov.source.trim() ? ov.source.trim() : base.source;
+  const year = ov.year !== undefined && ov.year !== null && ov.year !== '' ? Number(ov.year) : base.year;
+  const confirmed = typeof ov.confirmed === 'boolean' ? ov.confirmed : base.confirmed;
+
+  return {
+    ...base,
+    correctMarks,
+    wrongMarks,
+    skipMarks,
+    defaultCount,
+    durationMin,
+    negativeFraction: Number(negativeFraction.toFixed(4)),
+    source,
+    year: Number.isFinite(year) ? year : null,
+    confirmed,
+    description: `${defaultCount} Qs · ${durationMin} min · ${formatMarks(correctMarks)} / ${formatMarks(wrongMarks)} / ${skipMarks}`,
+  };
+}
+
+export function snapshotScoringRule(preset) {
+  const p = preset || EXAM_PRESETS.AIAPGET;
+  return {
+    id: p.id,
+    label: p.label,
+    defaultCount: p.defaultCount,
+    durationMin: p.durationMin,
+    correctMarks: p.correctMarks,
+    wrongMarks: Number(Number(p.wrongMarks).toFixed(4)),
+    skipMarks: p.skipMarks,
+    negativeFraction: Number(Number(p.negativeFraction ?? (p.correctMarks > 0 ? Math.abs(p.wrongMarks) / p.correctMarks : 0)).toFixed(4)),
+    source: p.source || '',
+    year: p.year ?? null,
+    confirmed: Boolean(p.confirmed),
+  };
+}
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -44,12 +124,12 @@ export const DAY_MS = 24 * 60 * 60 * 1000;
  */
 export function scoreAnswer(selectedIndex, correctIndex, preset = EXAM_PRESETS.AIAPGET) {
   if (selectedIndex === null || selectedIndex === undefined) {
-    return { status: 'skipped', delta: preset.skipMarks };
+    return { status: 'skipped', delta: roundMarks(preset.skipMarks) };
   }
   if (selectedIndex === correctIndex) {
-    return { status: 'correct', delta: preset.correctMarks };
+    return { status: 'correct', delta: roundMarks(preset.correctMarks) };
   }
-  return { status: 'wrong', delta: preset.wrongMarks };
+  return { status: 'wrong', delta: roundMarks(preset.wrongMarks) };
 }
 
 /**
@@ -67,13 +147,18 @@ export function computeSessionSummary(responses, preset = EXAM_PRESETS.AIAPGET) 
   let totalTimeMs = 0;
 
   for (const r of responses) {
-    const { status, delta } = scoreAnswer(r.selectedIndex, r.question.correct_index, preset);
-    rawScore += delta;
+    const { status } = scoreAnswer(r.selectedIndex, r.question.correct_index, preset);
+    if (status === 'correct') {
+      rawScore += preset.correctMarks;
+      correct += 1;
+    } else if (status === 'wrong') {
+      rawScore += preset.wrongMarks;
+      wrong += 1;
+    } else {
+      rawScore += preset.skipMarks;
+      skipped += 1;
+    }
     totalTimeMs += r.timeMs || 0;
-
-    if (status === 'correct') correct += 1;
-    else if (status === 'wrong') wrong += 1;
-    else skipped += 1;
 
     if (r.markedForReview) {
       markedCount += 1;
@@ -83,10 +168,10 @@ export function computeSessionSummary(responses, preset = EXAM_PRESETS.AIAPGET) 
   }
 
   const attempted = correct + wrong;
-  const maxScore = responses.length * preset.correctMarks;
+  const maxScore = roundMarks(responses.length * preset.correctMarks);
   const accuracyPct = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
-  const negativeLoss = wrong * Math.abs(preset.wrongMarks);
-  const netGainVsSkip = markedCorrect * preset.correctMarks + markedWrong * preset.wrongMarks;
+  const negativeLoss = roundMarks(wrong * Math.abs(preset.wrongMarks));
+  const netGainVsSkip = roundMarks(markedCorrect * preset.correctMarks + markedWrong * preset.wrongMarks);
 
   return {
     total: responses.length,
@@ -94,7 +179,7 @@ export function computeSessionSummary(responses, preset = EXAM_PRESETS.AIAPGET) 
     correct,
     wrong,
     skipped,
-    rawScore,
+    rawScore: roundMarks(rawScore),
     maxScore,
     accuracyPct,
     negativeLoss,
@@ -104,6 +189,7 @@ export function computeSessionSummary(responses, preset = EXAM_PRESETS.AIAPGET) 
     netGainVsSkip,
     totalTimeMs,
     avgTimeSec: responses.length > 0 ? Math.round(totalTimeMs / responses.length / 1000) : 0,
+    scoringRule: snapshotScoringRule(preset),
   };
 }
 

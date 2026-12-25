@@ -497,4 +497,53 @@ await testAsync('Mistake Bank insertion/mastery, SM-2 queue, mnemonics & v1/v2 b
   assert.equal((await dbMod.getStorageStats()).mnemonics, 1, 'v1 merge import must preserve existing v2 stores');
 });
 
+await testAsync('per-exam scoring rules handle UPSC -1/3, unconfirmed notice flag, overrides, and attempt snapshots', async () => {
+  const engine = await import('../assets/js/exam-engine.js');
+  assert.equal(engine.EXAM_PRESETS.AIAPGET.correctMarks, 4);
+  assert.equal(engine.EXAM_PRESETS.AIAPGET.wrongMarks, -1);
+  assert.equal(engine.EXAM_PRESETS.AIAPGET.defaultCount, 120);
+  assert.equal(engine.EXAM_PRESETS.AIAPGET.durationMin, 120);
+  assert.equal(engine.EXAM_PRESETS.UPSC.confirmed, false);
+  assert.equal(engine.EXAM_PRESETS.STATE_PSC.confirmed, false);
+
+  // UPSC default +1 / -1/3 rounding check
+  const upscSummary = engine.computeSessionSummary(
+    [
+      { question: { id: 'U1', correct_index: 0 }, selectedIndex: 0, markedForReview: false, timeMs: 1000 },
+      { question: { id: 'U2', correct_index: 0 }, selectedIndex: 1, markedForReview: false, timeMs: 1000 },
+      { question: { id: 'U3', correct_index: 0 }, selectedIndex: 2, markedForReview: false, timeMs: 1000 },
+    ],
+    engine.EXAM_PRESETS.UPSC
+  );
+  assert.equal(upscSummary.rawScore, 0.33); // 1 - 1/3 - 1/3 = 0.333... -> 0.33
+  assert.equal(upscSummary.negativeLoss, 0.67);
+  assert.equal(upscSummary.scoringRule.confirmed, false);
+
+  // User override for State PSC persists into snapshot
+  const customPsc = engine.resolveExamPreset('STATE_PSC', {
+    STATE_PSC: { correctMarks: 2, wrongMarks: -0.5, defaultCount: 150, durationMin: 180, source: 'UPPSC 2025 notice', year: 2025, confirmed: true },
+  });
+  assert.equal(customPsc.correctMarks, 2);
+  assert.equal(customPsc.wrongMarks, -0.5);
+  assert.equal(customPsc.year, 2025);
+  assert.equal(customPsc.confirmed, true);
+
+  installMemoryIndexedDB();
+  const dbMod = await import('../assets/js/db.js');
+  await dbMod.wipeAllLocalData();
+  const saved = await dbMod.recordAttempt({
+    question: { id: 'Q.TEST.1', grantha: 'charaka', sthana: 'sutrasthana', adhyaya: 1, subject: 'test', shloka_refs: [], correct_index: 0 },
+    selectedIndex: 0,
+    marksDelta: 2,
+    examMode: 'drill',
+    examTrack: 'STATE_PSC',
+    scoringRule: engine.snapshotScoringRule(customPsc),
+    nowMs: Date.UTC(2026, 11, 25, 1, 0, 0),
+  });
+  const stored = await dbMod.getOne('attempt_history', saved.attempt_id);
+  assert.equal(stored.scoring_rule.source, 'UPPSC 2025 notice');
+  assert.equal(stored.scoring_rule.correctMarks, 2);
+  assert.equal(stored.scoring_rule.wrongMarks, -0.5);
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

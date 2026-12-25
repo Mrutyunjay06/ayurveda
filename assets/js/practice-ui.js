@@ -7,6 +7,9 @@
 import { loadAllQuestions, cacheQBankOffline } from './qbank.js';
 import {
   EXAM_PRESETS,
+  resolveExamPreset,
+  snapshotScoringRule,
+  formatMarks,
   scoreAnswer,
   computeSessionSummary,
   computeDailyStreak,
@@ -152,7 +155,7 @@ export async function renderPracticeHub({
   const activeMistakes = mistakes.filter((m) => m.status === 'active');
   const streak = computeDailyStreak(attempts);
   const presetKey = settings.examTrack && EXAM_PRESETS[settings.examTrack] ? settings.examTrack : 'AIAPGET';
-  const preset = EXAM_PRESETS[presetKey];
+  const preset = resolveExamPreset(presetKey, settings.examRulesOverrides);
 
   const subjects = [...new Set(questions.map((q) => q.subject))].sort();
   const years = [...new Set(questions.map((q) => q.year).filter(Boolean))].sort((a, b) => b - a);
@@ -167,7 +170,7 @@ export async function renderPracticeHub({
     <section class="library-hero">
       <p class="eyebrow">AyurQuest Engine · Offline-First · Zero Trackers</p>
       <h1 class="page-title">Practice &amp; Exam Prep</h1>
-      <p class="page-lead">Shloka-linked drills, PYQ filters, daily sprints, timed +4 / −1 mocks, Mistake Bank, and SM-2 spaced repetition — strictly stored in local IndexedDB.</p>
+      <p class="page-lead">Shloka-linked drills, PYQ filters, daily sprints, timed mocks, Mistake Bank, and SM-2 spaced repetition — strictly stored in local IndexedDB.</p>
       <div class="grantha-switcher" role="tablist" aria-label="Select Exam Track">
         ${Object.values(EXAM_PRESETS)
           .map(
@@ -186,12 +189,25 @@ export async function renderPracticeHub({
       <div class="kv-item"><div class="kv-label">Today Acc.</div><div class="kv-val">${streak.todayCount > 0 ? `${streak.todayAccuracy}%` : '—'}</div></div>
     </div>
 
-    <div class="status-strip" style="margin-bottom:1.2rem;">
-      <span><strong>${escapeHtml(preset.label)}</strong> · ${escapeHtml(preset.description)} · ${availPoolCount} starter Qs available</span>
-      <label class="row" style="font-size:0.8rem;cursor:pointer;gap:0.35rem;">
-        <input type="checkbox" id="chk-exclude-ai" ${settings.excludeAiAssisted ? 'checked' : ''} style="accent-color:var(--accent);" />
-        <span>Exclude <code>ai_assisted</code></span>
-      </label>
+    <div class="status-strip" style="margin-bottom:1.2rem;flex-wrap:wrap;">
+      <div>
+        <div class="row" style="gap:0.4rem;">
+          <strong>${escapeHtml(preset.label)}</strong>
+          <span>· ${formatMarks(preset.correctMarks)} / ${formatMarks(preset.wrongMarks)} / ${preset.skipMarks} (${preset.defaultCount} Qs · ${preset.durationMin} min)</span>
+          <span class="badge ${preset.confirmed ? 'accent' : 'draft'}">${preset.confirmed ? 'Confirmed' : 'Unconfirmed'}</span>
+          <span class="badge">${availPoolCount} starter Qs</span>
+        </div>
+        <div style="font-size:0.76rem;color:var(--ink-muted);margin-top:0.25rem;">
+          Source: ${escapeHtml(preset.source)}${preset.year ? ` (${preset.year})` : ''}
+        </div>
+      </div>
+      <div class="row" style="gap:0.6rem;">
+        ${preset.editable ? `<button type="button" class="btn sm" id="btn-edit-rules">Edit Rules</button>` : ''}
+        <label class="row" style="font-size:0.8rem;cursor:pointer;gap:0.35rem;">
+          <input type="checkbox" id="chk-exclude-ai" ${settings.excludeAiAssisted ? 'checked' : ''} style="accent-color:var(--accent);" />
+          <span>Exclude <code>ai_assisted</code></span>
+        </label>
+      </div>
     </div>
 
     <section class="mode-grid" aria-label="Practice modes">
@@ -263,6 +279,84 @@ export async function renderPracticeHub({
     settings.excludeAiAssisted = e.target.checked;
     await saveSetting('excludeAiAssisted', settings.excludeAiAssisted);
     renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
+  });
+
+  document.getElementById('btn-edit-rules')?.addEventListener('click', () => {
+    openSheet(
+      `Edit Scoring Rules · ${preset.label}`,
+      `<p style="font-size:0.83rem;color:var(--ink-muted);margin-top:0;line-height:1.5;">Stored locally in IndexedDB and snapshotted onto every attempt. Use negative values for deductions (e.g. <code>-0.3333</code> for 1/3 off 1 mark).</p>
+       <div class="filter-grid">
+         <div class="filter-field">
+           <label for="rule-correct">Correct Marks (+)</label>
+           <input id="rule-correct" class="filter-select" type="number" step="0.25" min="0.25" value="${preset.correctMarks}" />
+         </div>
+         <div class="filter-field">
+           <label for="rule-wrong">Wrong Marks (−)</label>
+           <input id="rule-wrong" class="filter-select" type="number" step="0.01" max="0" value="${Number(preset.wrongMarks.toFixed(4))}" />
+         </div>
+         <div class="filter-field">
+           <label for="rule-count">Default Qs</label>
+           <input id="rule-count" class="filter-select" type="number" min="1" value="${preset.defaultCount}" />
+         </div>
+         <div class="filter-field">
+           <label for="rule-mins">Duration (min)</label>
+           <input id="rule-mins" class="filter-select" type="number" min="1" value="${preset.durationMin}" />
+         </div>
+       </div>
+       <div class="filter-field" style="margin-bottom:0.65rem;">
+         <label for="rule-source">Official Notice / Source</label>
+         <input id="rule-source" class="filter-select" type="text" value="${escapeHtml(preset.source)}" />
+       </div>
+       <div class="filter-field" style="margin-bottom:0.75rem;">
+         <label for="rule-year">Notice Year (optional)</label>
+         <input id="rule-year" class="filter-select" type="number" min="1980" max="2100" value="${preset.year ?? ''}" placeholder="e.g. 2025" />
+       </div>
+       <label class="row" style="font-size:0.84rem;margin-bottom:1rem;cursor:pointer;">
+         <input type="checkbox" id="rule-confirmed" ${preset.confirmed ? 'checked' : ''} style="accent-color:var(--accent);" />
+         <span>Verified against official notice</span>
+       </label>
+       <div class="row-between">
+         <button type="button" class="btn ghost sm" id="rule-reset">Reset Default</button>
+         <button type="button" class="btn primary" id="rule-save">Save Rules</button>
+       </div>`
+    );
+    document.getElementById('rule-reset')?.addEventListener('click', async () => {
+      const next = { ...(settings.examRulesOverrides || {}) };
+      delete next[presetKey];
+      settings.examRulesOverrides = next;
+      await saveSetting('examRulesOverrides', next);
+      closeSheet();
+      showToast(`Reset ${preset.label} rules to default.`);
+      renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
+    });
+    document.getElementById('rule-save')?.addEventListener('click', async () => {
+      const c = Number.parseFloat(document.getElementById('rule-correct').value);
+      const w = Number.parseFloat(document.getElementById('rule-wrong').value);
+      const cnt = Number.parseInt(document.getElementById('rule-count').value, 10);
+      const mins = Number.parseInt(document.getElementById('rule-mins').value, 10);
+      if (!Number.isFinite(c) || c <= 0 || !Number.isFinite(w) || w > 0 || !Number.isInteger(cnt) || cnt < 1 || !Number.isInteger(mins) || mins < 1) {
+        showToast('Enter valid marks (+ / −), count, and duration.');
+        return;
+      }
+      const next = {
+        ...(settings.examRulesOverrides || {}),
+        [presetKey]: {
+          correctMarks: c,
+          wrongMarks: w,
+          skipMarks: 0,
+          defaultCount: cnt,
+          durationMin: mins,
+          source: document.getElementById('rule-source').value.trim(),
+          year: document.getElementById('rule-year').value.trim() || null,
+          confirmed: document.getElementById('rule-confirmed').checked,
+        },
+      };
+      settings.examRulesOverrides = next;
+      await saveSetting('examRulesOverrides', next);
+      closeSheet();
+      showToast(`Saved ${preset.label} scoring rules.`);
+      renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
+    });
   });
 
   document.getElementById('btn-cache-qbank')?.addEventListener('click', async (e) => {
@@ -482,7 +576,7 @@ export async function renderPracticeHub({
   document.getElementById('mode-mock')?.addEventListener('click', () => {
     openSheet(
       `Timed Mock Test · ${preset.label}`,
-      `<p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:0;line-height:1.55;">Standard <strong>${preset.label}</strong> scoring: <strong>+${preset.correctMarks}</strong> correct, <strong>${preset.wrongMarks}</strong> wrong, <strong>0</strong> skipped. Includes review-marked palette and post-test skip-vs-guess breakdown.</p>
+      `<p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:0;line-height:1.55;"><strong>${escapeHtml(preset.label)}</strong> scoring: <strong>${formatMarks(preset.correctMarks)}</strong> correct, <strong>${formatMarks(preset.wrongMarks)}</strong> wrong, <strong>${preset.skipMarks}</strong> skipped. ${preset.confirmed ? '' : '<span class="badge draft">Unconfirmed notice</span>'} Includes review-marked palette and post-test skip-vs-guess breakdown.</p>
        <div class="filter-grid">
          <div class="filter-field">
            <label for="mock-count">Target Questions</label>
@@ -535,7 +629,7 @@ export async function renderPracticeHub({
 
 export async function launchChapterMicroQuiz(launchArgs, grantha, sthana, adhyaya, shlokaIds = []) {
   const { questions } = await ensureQuestions();
-  const preset = EXAM_PRESETS[launchArgs.settings.examTrack] || EXAM_PRESETS.AIAPGET;
+  const preset = resolveExamPreset(launchArgs.settings.examTrack, launchArgs.settings.examRulesOverrides);
   const refSet = new Set(shlokaIds);
   let pool = filterQuestions(questions, {
     grantha,
@@ -567,7 +661,7 @@ function renderMistakeAndSrView(launchArgs, allQuestions, mistakes, dueSr) {
   const qMap = new Map(allQuestions.map((q) => [q.id, q]));
   const active = mistakes.filter((m) => m.status === 'active');
   const mastered = mistakes.filter((m) => m.status === 'mastered');
-  const preset = EXAM_PRESETS[launchArgs.settings.examTrack] || EXAM_PRESETS.AIAPGET;
+  const preset = resolveExamPreset(launchArgs.settings.examTrack, launchArgs.settings.examRulesOverrides);
 
   appEl.innerHTML = `
     <nav class="breadcrumb">
@@ -708,6 +802,7 @@ async function startQuizSession(ctx) {
           marksDelta: delta,
           examMode: mode,
           examTrack: preset.id,
+          scoringRule: snapshotScoringRule(preset),
           timeMs: r.timeMs,
           markedForReview: r.markedForReview,
         });
@@ -720,7 +815,8 @@ async function startQuizSession(ctx) {
         <section class="library-hero">
           <p class="eyebrow">${escapeHtml(MODE_LABELS[mode] || mode)} · Completed</p>
           <h1 class="page-title">Score: ${summary.rawScore} / ${summary.maxScore}</h1>
-          <p class="page-lead">${escapeHtml(preset.label)} (+${preset.correctMarks} / ${preset.wrongMarks} marking) · Accuracy: <strong>${summary.accuracyPct}%</strong> · Avg time: ${summary.avgTimeSec}s/Q</p>
+          <p class="page-lead">${escapeHtml(preset.label)} (${formatMarks(preset.correctMarks)} / ${formatMarks(preset.wrongMarks)} / ${preset.skipMarks}) · Accuracy: <strong>${summary.accuracyPct}%</strong> · Avg time: ${summary.avgTimeSec}s/Q</p>
+          ${preset.confirmed ? '' : `<p style="font-size:0.78rem;color:var(--ink-muted);margin:0.35rem 0 0;">Rule note: ${escapeHtml(preset.source)}</p>`}
         </section>
 
         <div class="practice-stats">
@@ -861,7 +957,7 @@ async function startQuizSession(ctx) {
           ${
             reveal
               ? `<div class="quiz-explanation">
-                   <div><strong>${r.selectedIndex === q.correct_index ? `Correct (+${preset.correctMarks})` : `Incorrect (${preset.wrongMarks})`}</strong> — ${escapeHtml(q.explanation)}</div>
+                   <div><strong>${r.selectedIndex === q.correct_index ? `Correct (${formatMarks(preset.correctMarks)})` : `Incorrect (${formatMarks(preset.wrongMarks)})`}</strong> — ${escapeHtml(q.explanation)}</div>
                    ${q.tika_note ? `<div class="quiz-tika"><strong>Ṭīkā / Verification:</strong> ${escapeHtml(q.tika_note)}</div>` : ''}
                    <div class="ref-pill-list">
                      ${(q.shloka_refs || [])
@@ -943,6 +1039,7 @@ async function startQuizSession(ctx) {
             marksDelta: delta,
             examMode: mode,
             examTrack: preset.id,
+            scoringRule: snapshotScoringRule(preset),
             timeMs: r.timeMs,
             markedForReview: r.markedForReview,
           });

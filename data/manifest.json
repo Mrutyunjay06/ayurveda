@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T16:47:31.874Z",
+  "generated_at": "2026-12-25T17:00:34.313Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -619,8 +619,129 @@
           "title_sanskrit": "इन्द्रियस्थानम्",
           "description": "Prognosis and arishta lakshanas observed through sensory examination.",
           "chapter_count": 12,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 12,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Varnasvariyamindriyadhyaya",
+              "title_sanskrit": "वर्णस्वरीयमिन्द्रियः अध्यायः",
+              "path": "samhita/charaka/indriyasthana/chapter-01.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "7a860111161ba5ef3f10acf5f6d1d3b01034ff195cf3bb992251afea08f40e14",
+              "bytes": 45015
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Pushpitakamindriyadhyaya",
+              "title_sanskrit": "पुष्पितकमिन्द्रियः अध्यायः",
+              "path": "samhita/charaka/indriyasthana/chapter-02.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "c92a39e01ffbeba8c6075eff953188f4b06d13a5cdc67386a6fb56c791c75cec",
+              "bytes": 26432
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Parimarshaniyamindriyadhyaya",
+              "title_sanskrit": "परिमर्शनीयमिन्द्रियः अध्यायः",
+              "path": "samhita/charaka/indriyasthana/chapter-03.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "9272e4e704cacae6c6b73c3a79e3c7d0681ff8f2f92af897d656b8b751e5c7bd",
+              "bytes": 22367
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Indriyanikamindriyadhyaya",
+              "title_sanskrit": "इन्द्रियानीकमिन्द्रियः अध्यायः",
+              "path": "samhita/charaka/indriyasthana/chapter-04.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "187def3964f0f0151ee00306028ca3269aa631fad97d77cbc7836edbb2ea5ec0",
+              "bytes": 31981
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Purvarupiyamindriyadhyaya",
+              "title_sanskrit": "पूर्वरूपीयमिन्द्रियः अध्यायः",
+              "path": "samhita/charaka/indriyasthana/chapter-05.json",
+              "verse_count": 47,
+              "verification_status": "draft",
+              "sha256": "5868b18fa489f802d83c28a35b42b5cc4bddb86e547726193784300074811acd",
+              "bytes": 53512
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Katamanishaririyamindriyadhyaya",
+              "title_sanskrit": "कतमानिशरीरीयमिन्द्रियः अध्यायः",
+              "path": "samhita/charaka/indriyasthana/chapter-06.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "ec5835573efa96b1f9830cc4baa883e8d038e1b65129bb2d215cdea316d53cff",
+              "bytes": 28995
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Pannarupiyamindriyadhyaya",
+              "title_sanskrit": "पन्नरूपीयमिन्द्रियः अध्यायः",
+              "path": "samhita/charaka/indriyasthana/chapter-07.json",
+              "verse_count": 32,
+              "verification_status": "draft",
+              "sha256": "212e426e2d55505db1ad0645d9909f5dd521852ab8c1314ff156cc99aa8f6d4e",
+              "bytes": 37737
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Avakshirasiyamindriyadhyaya",
+              "title_sanskrit": "अवाक्शिरसीयमिन्द्रियः अध्यायः",
+              "path": "samhita/charaka/indriyasthana/chapter-08.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "bec2285dffe8e87fc21b95b5b1b695283eba1a5d10c0b37e49c900169a76053d",
+              "bytes": 32570
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Yasyashyavanimittiyamindriyadhyaya",
+              "title_sanskrit": "यस्यश्यावनिमित्तीयमिन्द्रियः अध्यायः",
+              "path": "samhita/charaka/indriyasthana/chapter-09.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "f6828f38acbd118f014abd82fd6434d750eab87e4f62343effd151ce3204d509",
+              "bytes": 28627
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Sadyomaraniyamindriyadhyaya",
+              "title_sanskrit": "सद्योमरणीयमिन्द्रियः अध्यायः",
+              "path": "samhita/charaka/indriyasthana/chapter-10.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "32fbbd09558fecd12d289b6fa8d8a839c54de2186bfc43b60b42ce6563beafe0",
+              "bytes": 25579
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Anujyotiyamindriyadhyaya",
+              "title_sanskrit": "अणुज्योतीयमिन्द्रियः अध्यायः",
+              "path": "samhita/charaka/indriyasthana/chapter-11.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "d900fca4c5221edfe93ada47544f441b1c289d12d9be25930fb28132f3a628e1",
+              "bytes": 33787
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Gomayachurniyamindriyadhyaya",
+              "title_sanskrit": "गोमयचूर्णीयमिन्द्रियः अध्यायः",
+              "path": "samhita/charaka/indriyasthana/chapter-12.json",
+              "verse_count": 90,
+              "verification_status": "draft",
+              "sha256": "56fb9908a31205295c35c534172ca289f3b75cf50e451e17918cd8b5e1f8ad84",
+              "bytes": 103384
+            }
+          ]
         },
         {
           "id": "chikitsasthana",

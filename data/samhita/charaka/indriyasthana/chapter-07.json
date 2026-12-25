@@ -1,0 +1,592 @@
+{
+  "schema_version": "1.0.0",
+  "grantha": "charaka",
+  "grantha_code": "CS",
+  "sthana": "indriyasthana",
+  "sthana_code": "IN",
+  "adhyaya": 7,
+  "title_en": "Pannarupiyamindriyadhyaya",
+  "title_sanskrit": "पन्नरूपीयमिन्द्रियः अध्यायः",
+  "summary_note": "Arishta by chhaya/prabha: pannarupa kumarika (praticchaya) in drishti, decline treatment (v.3); vikrita chhaya in jyotsna/atapa/dipa/salila/adarsa (v.4); chhinna/bhinna/akula/hina/adhika/nashta/tanvi/dvidha/vikrita/vishita praticchayas as mumurshu signs unless lakshya-nimittaja (vv.5-6); chhaya-vivartana by samsthana/pramana/varna/prabha even in svastha (v.7); samsthana and trividha pramana defined, praticchaya vs chhaya (vv.8-9); five bhautika chhayas — nabhasi, vayavi, agneyi, ambhasi, parthivi — vayavi garhita (vv.10-13); taijasi prabha saptavidha and shubha/ashubha prabha (vv.14-15); chhaya vs bha distinction, none without chhaya/prabha (vv.16-17); further arishtas: kamala-aksha/purna-mukha/shankha-muktamamsata/samtrasa/ushna-gatratva (v.18), pramoha on rising, one-week limit (v.19), samsrishta pratiloma-anuloma vyadhis + vyapanna grahani, half-month (v.20), bahu mutra-purisha in karshita alpashana (v.21), bahu-bhojana with alpa mutra-purisha (v.22), bala-varna-hani despite guna-sampanna anna (v.23), prakujana/prashvasa/shithila-atisara (v.24), hrasva-prashvasa + vyaviddha-spandana (v.25), urdhva-prashvasa shleshma-abhibhava (v.26), urdhva nayana/arata-kampana manya (v.27), upachita ganda + daruna jvara-kasa + shula/anna-dvesha (v.28), vyavritta murdha-jihva-asya/vichyuta bhru/kantakachita jihva (v.29), shopha/vrishana-viparyasa (v.30), mamsa nicita in tvak-asthi, one-month ayu (v.31); summary (v.32).",
+  "source_edition": "caraka.net, Indriya Sthana Ch. 7 (https://www.caraka.net/ch/5/7, API https://www.caraka.net/api/v1/chapter/5/7) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 15 grouped entries resolved into 32 verses (entries 5-6, 10-13, 14-15, 16-17, 18-20, 21-26, 27-31 split at '//' boundaries); matching verse count 32 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/indriyasthana/7/ (retrieved 2026-12-25, 'runs to 32 verses'); attached rubric 'tatra ślokaḥ' (v.32) retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration; colophon in caraka.net API excluded from count; Charaka Samhita Online Pannarupiyam Indriyam Adhyaya page retrieved live 2026-12-25 (HTTP 200) — verse markers 1-32 confirm numbering; no mula copied from CSO; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, SARIT is CC BY-SA 3.0, so re-verify against NSP 1941/SARIT and CSO terms before verified status or public release, as in earlier chapters.",
+  "verification_status": "draft",
+  "total_expected_verses": 32,
+  "is_sample_subset": false,
+  "updated_at": "2026-12-25T00:00:00Z",
+  "shlokas": [
+    {
+      "id": "CS.IN.7.1",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "1",
+      "sort_order": 1,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "अथातः पन्नरूपीयमिन्द्रियं व्याख्यास्यामः॥",
+      "transliteration": "athātaḥ pannarūpīyamindriyaṃ vyākhyāsyāmaḥ//",
+      "pada_breaks": [
+        "अथातः पन्नरूपीयमिन्द्रियं व्याख्यास्यामः॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.2",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "2",
+      "sort_order": 2,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः॥",
+      "transliteration": "iti ha smāha bhagavānātreyaḥ//",
+      "pada_breaks": [
+        "इति ह स्माह भगवानात्रेयः॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.3",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "3",
+      "sort_order": 3,
+      "meter": "Padya",
+      "sanskrit_devanagari": "दृष्ट्यां यस्य विजानीयात् पन्नरूपां कुमारिकाम्। प्रतिच्छायामयीमक्ष्णोर्नैनमिच्छेच्चिकित्सितुम्॥",
+      "transliteration": "dṛṣṭyāṃ yasya vijānīyāt pannarūpāṃ kumārikām/ praticchāyāmayīmakṣṇornainamiccheccikitsitum//",
+      "pada_breaks": [
+        "दृष्ट्यां यस्य विजानीयात् पन्नरूपां कुमारिकाम्।",
+        "प्रतिच्छायामयीमक्ष्णोर्नैनमिच्छेच्चिकित्सितुम्॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.4",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "4",
+      "sort_order": 4,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ज्योत्स्नायामातपे दीपे सलिलादर्शयोरपि। अङ्गेषु विकृता यस्य च्छाया प्रेतस्तथैव सः॥",
+      "transliteration": "jyotsnāyāmātape dīpe salilādarśayorapi/ aṅgeṣu vikṛtā yasya cchāyā pretastathaiva saḥ//",
+      "pada_breaks": [
+        "ज्योत्स्नायामातपे दीपे सलिलादर्शयोरपि।",
+        "अङ्गेषु विकृता यस्य च्छाया प्रेतस्तथैव सः॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.5",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "5",
+      "sort_order": 5,
+      "meter": "Padya",
+      "sanskrit_devanagari": "छिन्ना भिन्नाआकुला च्छाया हीना वाअप्यधिकाअपि वा। नष्टा तन्वी द्विधा च्छिन्ना विकृता विशिता च या॥",
+      "transliteration": "chinnā bhinnāākulā cchāyā hīnā vāapyadhikāapi vā/ naṣṭā tanvī dvidhā cchinnā vikṛtā viśitā ca yā//",
+      "pada_breaks": [
+        "छिन्ना भिन्नाआकुला च्छाया हीना वाअप्यधिकाअपि वा।",
+        "नष्टा तन्वी द्विधा च्छिन्ना विकृता विशिता च या॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "No-avagraha joins retained as sourced: 'bhinnāākulā', 'vāapyadhikāapi'."
+    },
+    {
+      "id": "CS.IN.7.6",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "6",
+      "sort_order": 6,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एताश्चान्याश्च याः काश्चित् प्रतिच्छाया विगर्हिताः। सर्वा मुमूर्षतां ज्ञेया न चेल्लक्ष्यनिमित्तजाः॥",
+      "transliteration": "etāścānyāśca yāḥ kāścit praticchāyā vigarhitāḥ/ sarvā mumūrṣatāṃ jñeyā na cellakṣyanimittajāḥ//",
+      "pada_breaks": [
+        "एताश्चान्याश्च याः काश्चित् प्रतिच्छाया विगर्हिताः।",
+        "सर्वा मुमूर्षतां ज्ञेया न चेल्लक्ष्यनिमित्तजाः॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.7",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "7",
+      "sort_order": 7,
+      "meter": "Padya",
+      "sanskrit_devanagari": "संस्थानेन प्रमाणेन वर्णेन प्रभया तथा। छाया विवर्तते यस्य स्वस्थोअपि प्रेत एव सः॥",
+      "transliteration": "saṃsthānena pramāṇena varṇena prabhayā tathā/ chāyā vivartate yasya svasthoapi preta eva saḥ//",
+      "pada_breaks": [
+        "संस्थानेन प्रमाणेन वर्णेन प्रभया तथा।",
+        "छाया विवर्तते यस्य स्वस्थोअपि प्रेत एव सः॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "No-avagraha join 'svasthoapi' retained as sourced."
+    },
+    {
+      "id": "CS.IN.7.8",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "8",
+      "sort_order": 8,
+      "meter": "Padya",
+      "sanskrit_devanagari": "संस्थानमाकृतिर्ज्ञेया सुषमा विषमा च सा। मध्यमल्पं महच्चोक्तं प्रमाणं त्रिविधं नृणाम्॥",
+      "transliteration": "saṃsthānamākṛtirjñeyā suṣamā viṣamā ca sā/ madhyamalpaṃ mahaccoktaṃ pramāṇaṃ trividhaṃ nṛṇām//",
+      "pada_breaks": [
+        "संस्थानमाकृतिर्ज्ञेया सुषमा विषमा च सा।",
+        "मध्यमल्पं महच्चोक्तं प्रमाणं त्रिविधं नृणाम्॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.9",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "9",
+      "sort_order": 9,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्रतिप्रमाणसंस्थाना जलादर्शातपादिषु। छाया या सा प्रतिच्छाया च्छाया वर्णप्रभाश्रया॥",
+      "transliteration": "pratipramāṇasaṃsthānā jalādarśātapādiṣu/ chāyā yā sā praticchāyā cchāyā varṇaprabhāśrayā//",
+      "pada_breaks": [
+        "प्रतिप्रमाणसंस्थाना जलादर्शातपादिषु।",
+        "छाया या सा प्रतिच्छाया च्छाया वर्णप्रभाश्रया॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.10",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "10",
+      "sort_order": 10,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्वादीनां पञ्च पञ्चानां छाया विविधलक्षणाः। नाभसी निर्मला निला सस्नेहा सप्रभेव च॥",
+      "transliteration": "svādīnāṃ pañca pañcānāṃ chāyā vividhalakṣaṇāḥ/ nābhasī nirmalā nilā sasnehā saprabheva ca//",
+      "pada_breaks": [
+        "स्वादीनां पञ्च पञ्चानां छाया विविधलक्षणाः।",
+        "नाभसी निर्मला निला सस्नेहा सप्रभेव च॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "'svādīnāṃ' retained as sourced (expected khādīnāṃ for the five mahabhutas); 'nilā' for expected nīlā."
+    },
+    {
+      "id": "CS.IN.7.11",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "11",
+      "sort_order": 11,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रूक्षा श्यावारुणा या तु वायवी सा हतप्रभा। विशुद्धरक्ता त्वाग्नेयी दीप्ताभा दर्शनप्रिया॥",
+      "transliteration": "rūkṣā śyāvāruṇā yā tu vāyavī sā hataprabhā/ viśuddharaktā tvāgneyī dīptābhā darśanapriyā//",
+      "pada_breaks": [
+        "रूक्षा श्यावारुणा या तु वायवी सा हतप्रभा।",
+        "विशुद्धरक्ता त्वाग्नेयी दीप्ताभा दर्शनप्रिया॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.12",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "12",
+      "sort_order": 12,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शुद्धवैदूर्यविमला सुस्निग्धा चाम्भसी मता। स्थिरा स्निग्धा घना श्लक्ष्णा श्यामा श्वेता च पार्थिवी॥",
+      "transliteration": "śuddhavaidūryavimalā susnigdhā cāmbhasī matā/ sthirā snigdhā ghanā ślakṣṇā śyāmā śvetā ca pārthivī//",
+      "pada_breaks": [
+        "शुद्धवैदूर्यविमला सुस्निग्धा चाम्भसी मता।",
+        "स्थिरा स्निग्धा घना श्लक्ष्णा श्यामा श्वेता च पार्थिवी॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.13",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "13",
+      "sort_order": 13,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वायवी गर्हिता त्वासां चतस्रः स्युः सुखोदयाः। वायवी तु विमाशाया क्लेशाय महतेअपि वा॥",
+      "transliteration": "vāyavī garhitā tvāsāṃ catasraḥ syuḥ sukhodayāḥ/ vāyavī tu vimāśāyā kleśāya mahateapi vā//",
+      "pada_breaks": [
+        "वायवी गर्हिता त्वासां चतस्रः स्युः सुखोदयाः।",
+        "वायवी तु विमाशाया क्लेशाय महतेअपि वा॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "'vimāśāyā' retained as sourced (expected vināśāya); 'mahateapi' no-avagraha join."
+    },
+    {
+      "id": "CS.IN.7.14",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "14",
+      "sort_order": 14,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्यात्तैजसी प्रभा सर्वा सा तु सप्तविधा स्मृता। रक्ता पीता सिता श्यावा हरिता पाण्डुराअसिता॥",
+      "transliteration": "syāttaijasī prabhā sarvā sā tu saptavidhā smṛtā/ raktā pītā sitā śyāvā haritā pāṇḍurāasitā//",
+      "pada_breaks": [
+        "स्यात्तैजसी प्रभा सर्वा सा तु सप्तविधा स्मृता।",
+        "रक्ता पीता सिता श्यावा हरिता पाण्डुराअसिता॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "No-avagraha join 'pāṇḍurāasitā' retained as sourced."
+    },
+    {
+      "id": "CS.IN.7.15",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "15",
+      "sort_order": 15,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तासां याः स्युर्विकासिन्यः स्निग्धाश्च विपुलाश्च याः। ताः शुभा रूक्षमलिनाः संक्षिप्ताश्चाशुभोदयाः॥",
+      "transliteration": "tāsāṃ yāḥ syurvikāsinyaḥ snigdhāśca vipulāśca yāḥ/ tāḥ śubhā rūkṣamalināḥ saṃkṣiptāścāśubhodayāḥ//",
+      "pada_breaks": [
+        "तासां याः स्युर्विकासिन्यः स्निग्धाश्च विपुलाश्च याः।",
+        "ताः शुभा रूक्षमलिनाः संक्षिप्ताश्चाशुभोदयाः॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.16",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "16",
+      "sort_order": 16,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वर्णमाक्रामति च्छाया भास्तु वर्णप्रकाशिनी। आसन्ना लक्ष्यते च्छाया भाः प्रकृष्टा प्रकाशते॥",
+      "transliteration": "varṇamākrāmati cchāyā bhāstu varṇaprakāśinī/ āsannā lakṣyate cchāyā bhāḥ prakṛṣṭā prakāśate//",
+      "pada_breaks": [
+        "वर्णमाक्रामति च्छाया भास्तु वर्णप्रकाशिनी।",
+        "आसन्ना लक्ष्यते च्छाया भाः प्रकृष्टा प्रकाशते॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.17",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "17",
+      "sort_order": 17,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नाच्छायो नाप्रभः कश्चिद्विशेषाश्चिह्नयन्ति तु। नृणां शुभाशुभोत्पत्तिं काले छायाप्रभाश्रयाः॥",
+      "transliteration": "nācchāyo nāprabhaḥ kaścidviśeṣāścihnayanti tu/ nṛṇāṃ śubhāśubhotpattiṃ kāle chāyāprabhāśrayāḥ//",
+      "pada_breaks": [
+        "नाच्छायो नाप्रभः कश्चिद्विशेषाश्चिह्नयन्ति तु।",
+        "नृणां शुभाशुभोत्पत्तिं काले छायाप्रभाश्रयाः॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.18",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "18",
+      "sort_order": 18,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कामलाअक्ष्णोर्मुखं पूर्णं शङ्खयोर्मुक्तमांसता। संत्रासश्चोष्णगात्रत्वं यस्य तं परिवर्जयेत्॥",
+      "transliteration": "kāmalāakṣṇormukhaṃ pūrṇaṃ śaṅkhayormuktamāṃsatā/ saṃtrāsaścoṣṇagātratvaṃ yasya taṃ parivarjayet//",
+      "pada_breaks": [
+        "कामलाअक्ष्णोर्मुखं पूर्णं शङ्खयोर्मुक्तमांसता।",
+        "संत्रासश्चोष्णगात्रत्वं यस्य तं परिवर्जयेत्॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "No-avagraha join 'kāmalāakṣṇo-' retained as sourced."
+    },
+    {
+      "id": "CS.IN.7.19",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "19",
+      "sort_order": 19,
+      "meter": "Padya",
+      "sanskrit_devanagari": "उत्थाप्यमानः शयनात् प्रमोहं याति यो नरः। मुहुर्मुहुर्न सप्ताहं स जीवति विकत्थनः॥",
+      "transliteration": "utthāpyamānaḥ śayanāt pramohaṃ yāti yo naraḥ/ muhurmuhurna saptāhaṃ sa jīvati vikatthanaḥ//",
+      "pada_breaks": [
+        "उत्थाप्यमानः शयनात् प्रमोहं याति यो नरः।",
+        "मुहुर्मुहुर्न सप्ताहं स जीवति विकत्थनः॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "'vikatthanaḥ' retained as sourced; verify vs NSP 1941."
+    },
+    {
+      "id": "CS.IN.7.20",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "20",
+      "sort_order": 20,
+      "meter": "Padya",
+      "sanskrit_devanagari": "संसृष्टा व्याधयो यस्य प्रतिलोमानुलोमगाः। व्यापन्ना ग्रहणी प्रायः सोअर्धमासं न जीवति॥",
+      "transliteration": "saṃsṛṣṭā vyādhayo yasya pratilomānulomagāḥ/ vyāpannā grahaṇī prāyaḥ soardhamāsaṃ na jīvati//",
+      "pada_breaks": [
+        "संसृष्टा व्याधयो यस्य प्रतिलोमानुलोमगाः।",
+        "व्यापन्ना ग्रहणी प्रायः सोअर्धमासं न जीवति॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "No-avagraha join 'soardhamāsaṃ' retained as sourced."
+    },
+    {
+      "id": "CS.IN.7.21",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "21",
+      "sort_order": 21,
+      "meter": "Padya",
+      "sanskrit_devanagari": "उपरुद्धस्य रोगेण कर्शितस्याल्पमश्नतः। बहु मूत्रपुरीषं स्याद्यस्य तं परिवर्जयेत्॥",
+      "transliteration": "uparuddhasya rogeṇa karśitasyālpamaśnataḥ/ bahu mūtrapurīṣaṃ syādyasya taṃ parivarjayet//",
+      "pada_breaks": [
+        "उपरुद्धस्य रोगेण कर्शितस्याल्पमश्नतः।",
+        "बहु मूत्रपुरीषं स्याद्यस्य तं परिवर्जयेत्॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.22",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "22",
+      "sort_order": 22,
+      "meter": "Padya",
+      "sanskrit_devanagari": "दुर्बलो बहु भुङ्क्ते यः प्राग्भुक्तादन्नमातुरः। अल्पमूत्रपुरीषश्च यथा प्रेतस्तथैव सः॥",
+      "transliteration": "durbalo bahu bhuṅkte yaḥ prāgbhuktādannamāturaḥ/ alpamūtrapurīṣaśca yathā pretastathaiva saḥ//",
+      "pada_breaks": [
+        "दुर्बलो बहु भुङ्क्ते यः प्राग्भुक्तादन्नमातुरः।",
+        "अल्पमूत्रपुरीषश्च यथा प्रेतस्तथैव सः॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.23",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "23",
+      "sort_order": 23,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इष्टं च गुणसंपन्नमन्नमश्नाति यो नरः। शश्वच्च बलवर्णाभ्यां हीयते न स जीवति॥",
+      "transliteration": "iṣṭaṃ ca guṇasaṃpannamannamaśnāti yo naraḥ/ śaśvacca balavarṇābhyāṃ hīyate na sa jīvati//",
+      "pada_breaks": [
+        "इष्टं च गुणसंपन्नमन्नमश्नाति यो नरः।",
+        "शश्वच्च बलवर्णाभ्यां हीयते न स जीवति॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.24",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "24",
+      "sort_order": 24,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्रकूजति प्रश्वसिति शिथिलं चातिसार्यते। बलहीनः पिपासार्तः शुष्कास्यो न स जीवति॥",
+      "transliteration": "prakūjati praśvasiti śithilaṃ cātisāryate/ balahīnaḥ pipāsārtaḥ śuṣkāsyo na sa jīvati//",
+      "pada_breaks": [
+        "प्रकूजति प्रश्वसिति शिथिलं चातिसार्यते।",
+        "बलहीनः पिपासार्तः शुष्कास्यो न स जीवति॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.25",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "25",
+      "sort_order": 25,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ह्रस्वं च यः प्रश्वसिति व्याविद्धं स्पन्दते च यः। मृतमेव तमात्रेयो व्याचचक्षे पुनर्वसुः॥",
+      "transliteration": "hrasvaṃ ca yaḥ praśvasiti vyāviddhaṃ spandate ca yaḥ/ mṛtameva tamātreyo vyācacakṣe punarvasuḥ//",
+      "pada_breaks": [
+        "ह्रस्वं च यः प्रश्वसिति व्याविद्धं स्पन्दते च यः।",
+        "मृतमेव तमात्रेयो व्याचचक्षे पुनर्वसुः॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.26",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "26",
+      "sort_order": 26,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ऊर्ध्वं च यः प्रश्वसिति श्लेष्मणा चाभिभूयते। हीनवर्णबलाहारो यो नरो न स जीवति॥",
+      "transliteration": "ūrdhvaṃ ca yaḥ praśvasiti śleṣmaṇā cābhibhūyate/ hīnavarṇabalāhāro yo naro na sa jīvati//",
+      "pada_breaks": [
+        "ऊर्ध्वं च यः प्रश्वसिति श्लेष्मणा चाभिभूयते।",
+        "हीनवर्णबलाहारो यो नरो न स जीवति॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.27",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "27",
+      "sort_order": 27,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ऊर्ध्वाग्ने नयने यस्य मन्ये चारतकम्पने। बलहीनः पिपासार्तः शुष्कास्यो न स जीवति॥",
+      "transliteration": "ūrdhvāgne nayane yasya manye cāratakampane/ balahīnaḥ pipāsārtaḥ śuṣkāsyo na sa jīvati//",
+      "pada_breaks": [
+        "ऊर्ध्वाग्ने नयने यस्य मन्ये चारतकम्पने।",
+        "बलहीनः पिपासार्तः शुष्कास्यो न स जीवति॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "'ūrdhvāgne nayane' retained as sourced (expected ūrdhvage/ūrdhvagā nayane); verify vs NSP 1941."
+    },
+    {
+      "id": "CS.IN.7.28",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "28",
+      "sort_order": 28,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्य गण्डावुपचितौ ज्वरकासौ च दारुणौ। शूली प्रद्वेष्टि चाप्यन्नं तस्मिन् कर्म न सिध्यति॥",
+      "transliteration": "yasya gaṇḍāvupacitau jvarakāsau ca dāruṇau/ śūlī pradveṣṭi cāpyannaṃ tasmin karma na sidhyati//",
+      "pada_breaks": [
+        "यस्य गण्डावुपचितौ ज्वरकासौ च दारुणौ।",
+        "शूली प्रद्वेष्टि चाप्यन्नं तस्मिन् कर्म न सिध्यति॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.29",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "29",
+      "sort_order": 29,
+      "meter": "Padya",
+      "sanskrit_devanagari": "व्यावृत्तमूर्धजिह्वास्यो भ्रुवौ यस्य च विच्युते। कण्टकैश्चाचिता जिह्वा यथा प्रेतस्तथैव सः॥",
+      "transliteration": "vyāvṛttamūrdhajihvāsyo bhruvau yasya ca vicyute/ kaṇṭakaiścācitā jihvā yathā pretastathaiva saḥ//",
+      "pada_breaks": [
+        "व्यावृत्तमूर्धजिह्वास्यो भ्रुवौ यस्य च विच्युते।",
+        "कण्टकैश्चाचिता जिह्वा यथा प्रेतस्तथैव सः॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.30",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "30",
+      "sort_order": 30,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शोफश्चात्यर्थमुत्सिक्तं निःसृतौ वृषणौ भृशम्। अतश्चैव विपर्यासो विकृत्या प्रेतलक्षणम्॥",
+      "transliteration": "śophaścātyarthamutsiktaṃ niḥsṛtau vṛṣaṇau bhṛśam/ ataścaiva viparyāso vikṛtyā pretalakṣaṇam//",
+      "pada_breaks": [
+        "शोफश्चात्यर्थमुत्सिक्तं निःसृतौ वृषणौ भृशम्।",
+        "अतश्चैव विपर्यासो विकृत्या प्रेतलक्षणम्॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "'utsiktaṃ' retained as sourced; verify vs NSP 1941."
+    },
+    {
+      "id": "CS.IN.7.31",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "31",
+      "sort_order": 31,
+      "meter": "Padya",
+      "sanskrit_devanagari": "निचितं यस्य मांसं स्यात्त्वगस्थिष्वेव दृश्यते। क्षीणस्यानश्नतस्तस्य मासमायुः परं भवेत्॥",
+      "transliteration": "nicitaṃ yasya māṃsaṃ syāttvagasthiṣveva dṛśyate/ kṣīṇasyānaśnatastasya māsamāyuḥ paraṃ bhavet//",
+      "pada_breaks": [
+        "निचितं यस्य मांसं स्यात्त्वगस्थिष्वेव दृश्यते।",
+        "क्षीणस्यानश्नतस्तस्य मासमायुः परं भवेत्॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.IN.7.32",
+      "grantha": "charaka",
+      "sthana": "indriyasthana",
+      "adhyaya": 7,
+      "verse_number": "32",
+      "sort_order": 32,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तत्र श्लोकः--- इदं लिङ्गमरिष्टाअख्यमनेकमभिजज्ञिवान्। आयुर्वेदविदित्याख्यां लभते कुशलो जनः॥",
+      "transliteration": "idaṃ liṅgamariṣṭāakhyamanekamabhijajñivān/ āyurvedavidityākhyāṃ labhate kuśalo janaḥ//",
+      "pada_breaks": [
+        "तत्र श्लोकः--- इदं लिङ्गमरिष्टाअख्यमनेकमभिजज्ञिवान्।",
+        "आयुर्वेदविदित्याख्यां लभते कुशलो जनः॥"
+      ],
+      "source_edition": "caraka.net (Indriya Sthana Ch. 7) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Attached rubric 'tatra ślokaḥ' retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration. No-avagraha join 'ariṣṭāakhya-' retained as sourced. Colophon in caraka.net API ('ityagniveśakṛte tantre carakapratisaṃskṛte indriyasthāne pannarūpīyamindriyaṃ nāma saptamo+adhyāyaḥ//7//') excluded from count."
+    }
+  ]
+}

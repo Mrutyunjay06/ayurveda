@@ -8,7 +8,9 @@
  */
 import { computeNextSm2 } from './exam-engine.js';
 
-const DB_NAME = 'ayurveda_study_db';
+export const DB_NAME = 'ayurveda_db';
+export const LEGACY_DB_NAME = 'ayurveda_study_db';
+const MIGRATION_MARKER_KEY = 'migrated_from_ayurveda_study_db';
 const DB_VERSION = 2;
 
 export const V1_STORES = [
@@ -31,48 +33,157 @@ export const STORES = [...V1_STORES, ...V2_EXAM_STORES];
 
 let dbPromise = null;
 
-function openDB() {
-  if (dbPromise) return dbPromise;
-  dbPromise = new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
+function ensureStores(db) {
+  // v1 stores (never drop or clear existing data!)
+  if (!db.objectStoreNames.contains('bookmarks')) {
+    db.createObjectStore('bookmarks', { keyPath: 'id' });
+  }
+  if (!db.objectStoreNames.contains('notes')) {
+    db.createObjectStore('notes', { keyPath: 'id' });
+  }
+  if (!db.objectStoreNames.contains('recents')) {
+    db.createObjectStore('recents', { keyPath: 'id' });
+  }
+  if (!db.objectStoreNames.contains('progress')) {
+    db.createObjectStore('progress', { keyPath: 'chapterKey' });
+  }
+  if (!db.objectStoreNames.contains('translations_cache')) {
+    db.createObjectStore('translations_cache', { keyPath: 'cacheKey' });
+  }
+  if (!db.objectStoreNames.contains('settings')) {
+    db.createObjectStore('settings', { keyPath: 'key' });
+  }
+  // v2 exam prep stores
+  if (!db.objectStoreNames.contains('attempt_history')) {
+    db.createObjectStore('attempt_history', { keyPath: 'attempt_id' });
+  }
+  if (!db.objectStoreNames.contains('mistake_bank')) {
+    db.createObjectStore('mistake_bank', { keyPath: 'question_id' });
+  }
+  if (!db.objectStoreNames.contains('sr_queue')) {
+    db.createObjectStore('sr_queue', { keyPath: 'question_id' });
+  }
+  if (!db.objectStoreNames.contains('mnemonics')) {
+    db.createObjectStore('mnemonics', { keyPath: 'id' });
+  }
+}
+
+function openRaw(name, version) {
+  return new Promise((resolve, reject) => {
+    const req = version !== undefined ? indexedDB.open(name, version) : indexedDB.open(name);
     req.onupgradeneeded = () => {
-      const db = req.result;
-      // v1 stores (never drop or clear existing data!)
-      if (!db.objectStoreNames.contains('bookmarks')) {
-        db.createObjectStore('bookmarks', { keyPath: 'id' });
-      }
-      if (!db.objectStoreNames.contains('notes')) {
-        db.createObjectStore('notes', { keyPath: 'id' });
-      }
-      if (!db.objectStoreNames.contains('recents')) {
-        db.createObjectStore('recents', { keyPath: 'id' });
-      }
-      if (!db.objectStoreNames.contains('progress')) {
-        db.createObjectStore('progress', { keyPath: 'chapterKey' });
-      }
-      if (!db.objectStoreNames.contains('translations_cache')) {
-        db.createObjectStore('translations_cache', { keyPath: 'cacheKey' });
-      }
-      if (!db.objectStoreNames.contains('settings')) {
-        db.createObjectStore('settings', { keyPath: 'key' });
-      }
-      // v2 exam prep stores
-      if (!db.objectStoreNames.contains('attempt_history')) {
-        db.createObjectStore('attempt_history', { keyPath: 'attempt_id' });
-      }
-      if (!db.objectStoreNames.contains('mistake_bank')) {
-        db.createObjectStore('mistake_bank', { keyPath: 'question_id' });
-      }
-      if (!db.objectStoreNames.contains('sr_queue')) {
-        db.createObjectStore('sr_queue', { keyPath: 'question_id' });
-      }
-      if (!db.objectStoreNames.contains('mnemonics')) {
-        db.createObjectStore('mnemonics', { keyPath: 'id' });
-      }
+      if (name === DB_NAME) ensureStores(req.result);
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
   });
+}
+
+async function legacyDbExists(legacyName) {
+  if (typeof indexedDB.databases === 'function') {
+    const list = await indexedDB.databases();
+    return Array.isArray(list) && list.some((info) => info?.name === legacyName);
+  }
+  // Fallback probe: abort upgrade immediately so no empty phantom DB is created
+  return new Promise((resolve) => {
+    let created = false;
+    const req = indexedDB.open(legacyName);
+    req.onupgradeneeded = () => {
+      created = true;
+      req.transaction?.abort();
+    };
+    req.onsuccess = () => {
+      req.result?.close?.();
+      resolve(!created);
+    };
+    req.onerror = () => resolve(false);
+  });
+}
+
+/**
+ * Safely migrates every record from legacy `ayurveda_study_db` (v1 or v2) into
+ * `ayurveda_db`, verifies written counts, writes marker, and only then deletes
+ * the legacy database.
+ */
+export async function migrateLegacyDb(targetDb, legacyName = LEGACY_DB_NAME) {
+  // Check if migration already completed
+  const markerTx = targetDb.transaction('settings', 'readonly');
+  const marker = await reqPromise(markerTx.objectStore('settings').get(MIGRATION_MARKER_KEY));
+  if (marker?.value === true) return { migrated: false, reason: 'already_done', copied: 0 };
+
+  const exists = await legacyDbExists(legacyName);
+  if (!exists) {
+    const mTx = targetDb.transaction('settings', 'readwrite');
+    mTx.objectStore('settings').put({
+      key: MIGRATION_MARKER_KEY,
+      value: true,
+      updated_at: new Date().toISOString(),
+    });
+    await txDone(mTx);
+    return { migrated: false, reason: 'no_legacy_db', copied: 0 };
+  }
+
+  let legacyDb;
+  try {
+    legacyDb = await openRaw(legacyName);
+  } catch {
+    return { migrated: false, reason: 'open_failed', copied: 0 };
+  }
+
+  const snapshot = {};
+  let expectedCount = 0;
+  for (const storeName of STORES) {
+    if (!legacyDb.objectStoreNames.contains(storeName)) continue;
+    const rTx = legacyDb.transaction(storeName, 'readonly');
+    const items = await reqPromise(rTx.objectStore(storeName).getAll());
+    snapshot[storeName] = items;
+    expectedCount += items.length;
+  }
+
+  // Write atomically into targetDb + set migration marker
+  const wTx = targetDb.transaction(STORES, 'readwrite');
+  let written = 0;
+  for (const [storeName, items] of Object.entries(snapshot)) {
+    const store = wTx.objectStore(storeName);
+    for (const item of items) {
+      store.put(item);
+      written += 1;
+    }
+  }
+  wTx.objectStore('settings').put({
+    key: MIGRATION_MARKER_KEY,
+    value: true,
+    migrated_count: written,
+    updated_at: new Date().toISOString(),
+  });
+  await txDone(wTx);
+
+  legacyDb.close?.();
+
+  // Delete legacy DB ONLY after verified commit
+  if (written === expectedCount && typeof indexedDB.deleteDatabase === 'function') {
+    await new Promise((resolve) => {
+      const del = indexedDB.deleteDatabase(legacyName);
+      del.onsuccess = () => resolve();
+      del.onerror = () => resolve();
+      del.onblocked = () => resolve();
+    });
+  }
+
+  return { migrated: true, copied: written };
+}
+
+function openDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = (async () => {
+    const db = await openRaw(DB_NAME, DB_VERSION);
+    try {
+      await migrateLegacyDb(db, LEGACY_DB_NAME);
+    } catch {
+      // Never block app boot if migration hits a transient browser lock
+    }
+    return db;
+  })();
   return dbPromise;
 }
 

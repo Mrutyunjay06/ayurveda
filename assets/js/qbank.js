@@ -1,11 +1,18 @@
 /**
- * Q-Bank Manifest & Shard Loader with Offline Caching
- * Uses relative ./data/qbank/ paths for GitHub Pages subpath safety.
+ * Q-Bank Manifest & Atomic SHA-Versioned Shard Loader with Offline Caching
+ * Uses relative ./data/qbank/ paths with ?sha=<sha256> keys so a new manifest
+ * never mixes with stale cached shards.
  */
 
+const QBANK_CACHE_RE = /^ayurveda-qbank-v/;
 const QBANK_CACHE = 'ayurveda-qbank-v1';
 let qManifestCache = null;
 const shardMemCache = new Map();
+
+export function versionedShardUrl(shardPath, sha256) {
+  const base = `./data/${shardPath}`;
+  return sha256 ? `${base}?sha=${encodeURIComponent(sha256)}` : base;
+}
 
 export async function loadQBankManifest({ forceRefresh = false } = {}) {
   if (qManifestCache && !forceRefresh) return qManifestCache;
@@ -17,8 +24,8 @@ export async function loadQBankManifest({ forceRefresh = false } = {}) {
   return qManifestCache;
 }
 
-export async function loadQBankShard(shardPath) {
-  const url = `./data/${shardPath}`;
+export async function loadQBankShard(shardPath, sha256 = null) {
+  const url = versionedShardUrl(shardPath, sha256);
   if (shardMemCache.has(url)) return shardMemCache.get(url);
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Q-Bank shard unavailable (${res.status}): ${shardPath}`);
@@ -32,7 +39,7 @@ export async function loadAllQuestions({ forceRefresh = false } = {}) {
   const questions = [];
   for (const shardMeta of manifest.shards || []) {
     try {
-      const shard = await loadQBankShard(shardMeta.path);
+      const shard = await loadQBankShard(shardMeta.path, shardMeta.sha256);
       for (const q of shard.questions || []) {
         questions.push(q);
       }
@@ -52,16 +59,27 @@ export async function cacheQBankOffline(onProgress) {
   }
   let cached = 0;
   for (let i = 0; i < shards.length; i++) {
-    const url = `./data/${shards[i].path}`;
+    const meta = shards[i];
+    const url = versionedShardUrl(meta.path, meta.sha256);
     try {
       const res = await fetch(url, { cache: 'no-cache' });
       if (res.ok) {
-        if (cache) await cache.put(url, res.clone());
+        if (cache) {
+          await cache.put(url, res.clone());
+          const baseSuffix = `/data/${meta.path}`;
+          const existingKeys = await cache.keys();
+          for (const req of existingKeys) {
+            const parsed = new URL(req.url);
+            if (parsed.pathname.endsWith(baseSuffix) && req.url !== new URL(url, location.href).href) {
+              await cache.delete(req);
+            }
+          }
+        }
         shardMemCache.set(url, await res.json());
         cached += 1;
       }
     } catch {
-      // Continue caching remaining shards
+      // Keep going for remaining shards; preserve existing cached copy on failure
     }
     onProgress?.(i + 1, shards.length);
   }
@@ -73,6 +91,6 @@ export async function clearQBankCache() {
   if (!('caches' in window)) return;
   const keys = await caches.keys();
   for (const k of keys) {
-    if (k.startsWith('ayurveda-qbank-')) await caches.delete(k);
+    if (QBANK_CACHE_RE.test(k)) await caches.delete(k);
   }
 }

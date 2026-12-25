@@ -1,13 +1,20 @@
 /**
- * Corpus Loader & Offline Sthana Cache Manager
- * Reads canonical JSONs from ./data/ (same structure shared with Android Room app).
+ * Corpus Loader & Atomic SHA-Versioned Offline Sthana Cache Manager
+ * Reads canonical JSONs from ./data/ with ?sha=<sha256> cache keys so a new
+ * manifest never mixes with stale cached chapters.
  */
 
-const CORPUS_CACHE_PREFIX = 'ayurveda-corpus-';
+const OWN_CACHE_RE = /^ayurveda-(shell|corpus|qbank|fonts)-v/;
+const CORPUS_CACHE_RE = /^ayurveda-corpus-v/;
 const RUNTIME_CORPUS_CACHE = 'ayurveda-corpus-v1';
 
 const chapterMemCache = new Map();
 let manifestCache = null;
+
+export function versionedDataUrl(relPath, sha256) {
+  const base = `./data/${relPath}`;
+  return sha256 ? `${base}?sha=${encodeURIComponent(sha256)}` : base;
+}
 
 export async function loadManifest({ forceRefresh = false } = {}) {
   if (manifestCache && !forceRefresh) return manifestCache;
@@ -19,8 +26,8 @@ export async function loadManifest({ forceRefresh = false } = {}) {
   return manifestCache;
 }
 
-export async function loadChapter(chapterPath) {
-  const url = `./data/${chapterPath}`;
+export async function loadChapter(chapterPath, sha256 = null) {
+  const url = versionedDataUrl(chapterPath, sha256);
   if (chapterMemCache.has(url)) return chapterMemCache.get(url);
 
   const res = await fetch(url);
@@ -37,7 +44,7 @@ export async function loadSthanaChapters(sthanaMeta, { onProgress } = {}) {
   for (let i = 0; i < sthanaMeta.chapters.length; i++) {
     const meta = sthanaMeta.chapters[i];
     try {
-      const ch = await loadChapter(meta.path);
+      const ch = await loadChapter(meta.path, meta.sha256);
       loaded.push(ch);
     } catch {
       // Gracefully skip uncached chapters while offline
@@ -48,8 +55,8 @@ export async function loadSthanaChapters(sthanaMeta, { onProgress } = {}) {
 }
 
 export async function cacheSthanaOffline(sthanaMeta, onProgress) {
-  const urls = sthanaMeta.chapters.map((c) => `./data/${c.path}`);
-  if (urls.length === 0) return { cached: 0, total: 0 };
+  const metas = sthanaMeta.chapters || [];
+  if (metas.length === 0) return { cached: 0, total: 0 };
 
   let cache = null;
   if ('caches' in window) {
@@ -57,22 +64,34 @@ export async function cacheSthanaOffline(sthanaMeta, onProgress) {
   }
 
   let cached = 0;
-  for (let i = 0; i < urls.length; i++) {
-    const url = urls[i];
+  for (let i = 0; i < metas.length; i++) {
+    const meta = metas[i];
+    const url = versionedDataUrl(meta.path, meta.sha256);
     try {
       const res = await fetch(url, { cache: 'no-cache' });
       if (res.ok) {
-        if (cache) await cache.put(url, res.clone());
+        if (cache) {
+          await cache.put(url, res.clone());
+          // Remove only superseded ?sha= entries for this exact chapter path
+          const baseSuffix = `/data/${meta.path}`;
+          const existingKeys = await cache.keys();
+          for (const req of existingKeys) {
+            const parsed = new URL(req.url);
+            if (parsed.pathname.endsWith(baseSuffix) && req.url !== new URL(url, location.href).href) {
+              await cache.delete(req);
+            }
+          }
+        }
         const json = await res.json();
         chapterMemCache.set(url, json);
         cached += 1;
       }
     } catch {
-      // Keep going for other chapters
+      // Keep going for other chapters; do not evict existing valid copy on failure
     }
-    if (onProgress) onProgress(i + 1, urls.length);
+    if (onProgress) onProgress(i + 1, metas.length);
   }
-  return { cached, total: urls.length };
+  return { cached, total: metas.length };
 }
 
 export async function getCachedChapterSet() {
@@ -80,13 +99,14 @@ export async function getCachedChapterSet() {
   if (!('caches' in window)) return set;
   const names = await caches.keys();
   for (const name of names) {
-    if (!name.startsWith('ayurveda-')) continue;
+    if (!OWN_CACHE_RE.test(name)) continue;
     const cache = await caches.open(name);
     const keys = await cache.keys();
     for (const req of keys) {
-      const idx = req.url.indexOf('/data/samhita/');
+      const parsed = new URL(req.url);
+      const idx = parsed.pathname.indexOf('/data/samhita/');
       if (idx !== -1) {
-        set.add(req.url.slice(idx + 6)); // "samhita/..."
+        set.add(parsed.pathname.slice(idx + 6)); // "samhita/..."
       }
     }
   }
@@ -99,7 +119,7 @@ export async function clearCorpusCaches() {
   const names = await caches.keys();
   let removed = 0;
   for (const name of names) {
-    if (name.startsWith(CORPUS_CACHE_PREFIX)) {
+    if (CORPUS_CACHE_RE.test(name)) {
       await caches.delete(name);
       removed += 1;
     }

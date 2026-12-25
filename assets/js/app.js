@@ -627,7 +627,7 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
 
   let chapter;
   try {
-    chapter = await loadChapter(chMeta.path);
+    chapter = await loadChapter(chMeta.path, chMeta.sha256);
   } catch (err) {
     appEl.innerHTML = `<div class="empty-state"><h3>Unable to load chapter</h3><p>${escapeHtml(err.message)}</p><div style="margin-top:1rem;"><button type="button" class="btn" id="back-st">Back to ${escapeHtml(sthana.title_en)}</button></div></div>`;
     document.getElementById('back-st')?.addEventListener('click', () =>

@@ -221,6 +221,7 @@ function installMemoryIndexedDB() {
       keyPaths.set(name, keyPath);
       return makeStore(name);
     },
+    close() {},
     transaction() {
       const tx = {
         oncomplete: null,
@@ -233,6 +234,7 @@ function installMemoryIndexedDB() {
     },
   };
   globalThis.indexedDB = {
+    databases: async () => [],
     open() {
       const req = { result: db, error: null, onupgradeneeded: null, onsuccess: null, onerror: null };
       queueMicrotask(() => {
@@ -606,6 +608,103 @@ test('iOS safe-area insets and Safari vs standalone separate-storage warning are
   assert.ok(appCss.includes('var(--safe-left)') && appCss.includes('var(--safe-right)'));
   assert.ok(appJs.includes('separate IndexedDB storage'));
   assert.ok(appJs.includes('Add to Home Screen'));
+});
+
+await testAsync('SW uses strict own-cache allowlist, ?sha= versioned URLs, and safe ayurveda_db migration', async () => {
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.ok(swSrc.includes("const APP_VERSION = '1.2.0';"));
+  assert.ok(swSrc.includes('ignoreSearch: false'));
+  const reMatch = swSrc.match(/const OWN_CACHE_RE = (\/[^;]+\/);/);
+  assert.ok(reMatch, 'OWN_CACHE_RE must exist in sw.js');
+  const ownRe = new RegExp(reMatch[1].slice(1, -1));
+  assert.equal(ownRe.test('ayurveda-shell-v1.0.0'), true);
+  assert.equal(ownRe.test('ayurveda-corpus-v1'), true);
+  assert.equal(ownRe.test('ayurveda-qbank-v1'), true);
+  assert.equal(ownRe.test('ayurveda-fonts-v1'), true);
+  assert.equal(ownRe.test('ayurveda-other-app-v1'), false, 'Must not delete sibling apps on shared origin');
+  assert.equal(ownRe.test('other-project-cache-v1'), false);
+
+  const { versionedDataUrl } = await import('../assets/js/corpus.js');
+  const { versionedShardUrl } = await import('../assets/js/qbank.js');
+  assert.equal(
+    versionedDataUrl('samhita/charaka/sutrasthana/chapter-01.json', 'abc123'),
+    './data/samhita/charaka/sutrasthana/chapter-01.json?sha=abc123'
+  );
+  assert.equal(
+    versionedShardUrl('qbank/aiapget/samhita-siddhanta.json', 'def456'),
+    './data/qbank/aiapget/samhita-siddhanta.json?sha=def456'
+  );
+
+  // Verify safe migration from legacy ayurveda_study_db -> ayurveda_db before deleteDatabase
+  const registry = new Map();
+  const deleted = [];
+  const makeDb = (name, keyPaths) => {
+    const stores = new Map();
+    for (const [s, kp] of Object.entries(keyPaths)) stores.set(s, { kp, data: new Map() });
+    const makeStore = (s) => ({
+      put(val) { stores.get(s).data.set(val[stores.get(s).kp], structuredClone(val)); },
+      delete(k) { stores.get(s).data.delete(k); },
+      clear() { stores.get(s).data.clear(); },
+      get(k) {
+        const req = { result: undefined, onsuccess: null, onerror: null };
+        queueMicrotask(() => { req.result = structuredClone(stores.get(s).data.get(k)); req.onsuccess?.(); });
+        return req;
+      },
+      getAll() {
+        const req = { result: [], onsuccess: null, onerror: null };
+        queueMicrotask(() => { req.result = [...stores.get(s).data.values()].map((v) => structuredClone(v)); req.onsuccess?.(); });
+        return req;
+      },
+    });
+    return {
+      name,
+      _stores: stores,
+      objectStoreNames: { contains: (s) => stores.has(s) },
+      createObjectStore(s, { keyPath }) { stores.set(s, { kp: keyPath, data: new Map() }); return makeStore(s); },
+      close() {},
+      transaction() {
+        const tx = { oncomplete: null, onerror: null, onabort: null, objectStore: (s) => makeStore(s) };
+        queueMicrotask(() => tx.oncomplete?.());
+        return tx;
+      },
+    };
+  };
+
+  const legacy = makeDb('ayurveda_study_db', { bookmarks: 'id', notes: 'id' });
+  legacy._stores.get('bookmarks').data.set('CS.SU.1.1', { id: 'CS.SU.1.1', title_en: 'Dirgha' });
+  legacy._stores.get('notes').data.set('CS.SU.1.1', { id: 'CS.SU.1.1', body: 'Kept safe!' });
+  registry.set('ayurveda_study_db', legacy);
+
+  const target = makeDb('ayurveda_db', {
+    bookmarks: 'id', notes: 'id', recents: 'id', progress: 'chapterKey',
+    translations_cache: 'cacheKey', settings: 'key',
+    attempt_history: 'attempt_id', mistake_bank: 'question_id', sr_queue: 'question_id', mnemonics: 'id',
+  });
+  registry.set('ayurveda_db', target);
+
+  globalThis.indexedDB = {
+    databases: async () => [...registry.keys()].map((name) => ({ name, version: 2 })),
+    open(name) {
+      const req = { result: registry.get(name), onupgradeneeded: null, onsuccess: null, onerror: null };
+      queueMicrotask(() => req.onsuccess?.());
+      return req;
+    },
+    deleteDatabase(name) {
+      deleted.push(name);
+      registry.delete(name);
+      const req = { onsuccess: null, onerror: null, onblocked: null };
+      queueMicrotask(() => req.onsuccess?.());
+      return req;
+    },
+  };
+
+  const dbMod = await import('../assets/js/db.js');
+  const res = await dbMod.migrateLegacyDb(target, 'ayurveda_study_db');
+  assert.equal(res.migrated, true);
+  assert.equal(res.copied, 2);
+  assert.equal(target._stores.get('bookmarks').data.get('CS.SU.1.1').title_en, 'Dirgha');
+  assert.equal(target._stores.get('notes').data.get('CS.SU.1.1').body, 'Kept safe!');
+  assert.deepEqual(deleted, ['ayurveda_study_db']);
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

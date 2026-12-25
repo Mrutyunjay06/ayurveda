@@ -1,14 +1,17 @@
 /* ==========================================================================
    Ayurveda PWA Service Worker
-   Explicit versioned cache busting, app shell precache, offline chapter &
-   Q-Bank shard caching, and calm editorial offline fallback.
+   Strict own-cache prefixing, atomic ?sha= versioned chapter & Q-Bank shard
+   caching (never mixes old shards with a new manifest), and offline fallback.
    ========================================================================== */
 
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 const SHELL_CACHE = `ayurveda-shell-v${APP_VERSION}`;
 const CORPUS_CACHE = 'ayurveda-corpus-v1';
 const QBANK_CACHE = 'ayurveda-qbank-v1';
 const FONT_CACHE = 'ayurveda-fonts-v1';
+
+// Strict allowlist regex so sibling apps on a shared GitHub Pages origin are never touched
+const OWN_CACHE_RE = /^ayurveda-(shell|corpus|qbank|fonts)-v/;
 
 const APP_SHELL_ASSETS = [
   './',
@@ -49,7 +52,7 @@ self.addEventListener('activate', (event) => {
       Promise.all(
         keys
           .filter((key) => {
-            if (!key.startsWith('ayurveda-')) return false;
+            if (!OWN_CACHE_RE.test(key)) return false;
             return (
               key !== SHELL_CACHE &&
               key !== CORPUS_CACHE &&
@@ -68,6 +71,26 @@ self.addEventListener('message', (event) => {
     self.skipWaiting();
   }
 });
+
+function matchAndFetchVersioned(cacheName, request) {
+  return caches.open(cacheName).then(async (cache) => {
+    // Exact URL match (including ?sha=<sha256>) ensures atomic manifest+shard pairing
+    const cached = await cache.match(request, { ignoreSearch: false });
+    if (cached) return cached;
+    try {
+      const res = await fetch(request);
+      if (res.ok) {
+        await cache.put(request, res.clone());
+      }
+      return res;
+    } catch {
+      return new Response(JSON.stringify({ error: 'offline_uncached' }), {
+        status: 503,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+  });
+}
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
@@ -130,51 +153,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 4. Corpus chapter JSONs: cache-first with background update (fast offline reading)
+  // 4. Corpus chapter JSONs: strict ?sha=-keyed immutable cache-first
   if (url.pathname.includes('/data/samhita/')) {
-    event.respondWith(
-      caches.open(CORPUS_CACHE).then(async (cache) => {
-        const cached = await cache.match(request);
-        const network = fetch(request)
-          .then((res) => {
-            if (res.ok) cache.put(request, res.clone());
-            return res;
-          })
-          .catch(() => null);
-        if (cached) {
-          event.waitUntil(network);
-          return cached;
-        }
-        return (await network) || new Response(JSON.stringify({ error: 'offline_uncached' }), {
-          status: 503,
-          headers: { 'Content-Type': 'application/json' },
-        });
-      })
-    );
+    event.respondWith(matchAndFetchVersioned(CORPUS_CACHE, request));
     return;
   }
 
-  // 5. Q-Bank shard JSONs: cache-first with background update
+  // 5. Q-Bank shard JSONs: strict ?sha=-keyed immutable cache-first
   if (url.pathname.includes('/data/qbank/')) {
-    event.respondWith(
-      caches.open(QBANK_CACHE).then(async (cache) => {
-        const cached = await cache.match(request);
-        const network = fetch(request)
-          .then((res) => {
-            if (res.ok) cache.put(request, res.clone());
-            return res;
-          })
-          .catch(() => null);
-        if (cached) {
-          event.waitUntil(network);
-          return cached;
-        }
-        return (await network) || new Response(JSON.stringify({ error: 'offline_uncached' }), {
-          status: 503,
-          headers: { 'Content-Type': 'application/json' },
-        });
-      })
-    );
+    event.respondWith(matchAndFetchVersioned(QBANK_CACHE, request));
     return;
   }
 

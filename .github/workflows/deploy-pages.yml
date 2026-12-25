@@ -46,6 +46,10 @@ jobs:
           mkdir -p _site
           cp -r index.html offline.html manifest.webmanifest sw.js assets data _site/
           touch _site/.nojekyll
+          test -d _site/data/qbank
+          test -d _site/data/templates
+          test ! -e _site/staging
+          ! find _site/data -type f \( -iname '*.pdf' -o -iname '*.xml' \) | grep -q .
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

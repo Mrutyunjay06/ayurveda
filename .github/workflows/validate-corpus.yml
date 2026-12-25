@@ -26,6 +26,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Check JS module syntax
+        run: node --check assets/js/*.js scripts/*.mjs sw.js tests/run-tests.mjs
+
       - name: Validate corpus JSON schema & SHA-256 checksums
         run: node scripts/validate-corpus.mjs
 

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-25T16:15:39.801Z",
+  "generated_at": "2026-12-25T16:24:56.902Z",
   "license": "Public domain classical texts; structured JSON dataset CC-BY-SA-4.0 (verify source editions before redistribution).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -343,8 +343,89 @@
           "title_sanskrit": "निदानस्थानम्",
           "description": "Etiology, prodromal signs, symptoms, and pathogenesis of eight major diseases.",
           "chapter_count": 8,
-          "available_chapters": 0,
-          "chapters": []
+          "available_chapters": 8,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Jvaranidanadhyaya",
+              "title_sanskrit": "ज्वरनिदानाध्यायः अध्यायः",
+              "path": "samhita/charaka/nidanasthana/chapter-01.json",
+              "verse_count": 44,
+              "verification_status": "draft",
+              "sha256": "45a3dbdb08920147914e49290a4be7a6c7e413f5cb5a62e36343153cca8640c8",
+              "bytes": 81383
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Raktapittanidanadhyaya",
+              "title_sanskrit": "रक्तपित्तनिदानः अध्यायः",
+              "path": "samhita/charaka/nidanasthana/chapter-02.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "fad556c891643b03beae4327494c737ca48e7766c29fdeaad7c24cfcad23bb0c",
+              "bytes": 46307
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Gulmanidanadhyaya",
+              "title_sanskrit": "गुल्मनिदानः अध्यायः",
+              "path": "samhita/charaka/nidanasthana/chapter-03.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "25a4ed73c070b9f40b81d99dd3ca25bcd0271f2ff307f9ac2bd10843fbf8d866",
+              "bytes": 47536
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Pramehanidanadhyaya",
+              "title_sanskrit": "प्रमेहनिदानः अध्यायः",
+              "path": "samhita/charaka/nidanasthana/chapter-04.json",
+              "verse_count": 55,
+              "verification_status": "draft",
+              "sha256": "6c8acf4cf94edc213c56c58258f0a594353be2c08899c5be73dea61eadebab9b",
+              "bytes": 78964
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Kushthanidanadhyaya",
+              "title_sanskrit": "कुष्ठनिदानः अध्यायः",
+              "path": "samhita/charaka/nidanasthana/chapter-05.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "7b0987abf90f9f5bc31c1e0cdef71ec18620e438c82b895660df5ee18c00bd5b",
+              "bytes": 45393
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Shoshanidanadhyaya",
+              "title_sanskrit": "शोषनिदानः अध्यायः",
+              "path": "samhita/charaka/nidanasthana/chapter-06.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "a9504a195623820a0f50100acd44fc108de8224f1b6c55db539a91d054606659",
+              "bytes": 59464
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Unmadanidanadhyaya",
+              "title_sanskrit": "उन्मादनिदानः अध्यायः",
+              "path": "samhita/charaka/nidanasthana/chapter-07.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "2b0d77d13aca9d0ac348b544f021026614bc7ad9df70527b090d24667ca44b0c",
+              "bytes": 61976
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Apasmaranidanadhyaya",
+              "title_sanskrit": "अपस्मारनिदानः अध्यायः",
+              "path": "samhita/charaka/nidanasthana/chapter-08.json",
+              "verse_count": 44,
+              "verification_status": "draft",
+              "sha256": "cfb881e30704223ec5ce385f596e8cae544afa272aace15557d4775308492e97",
+              "bytes": 68178
+            }
+          ]
         },
         {
           "id": "vimanasthana",

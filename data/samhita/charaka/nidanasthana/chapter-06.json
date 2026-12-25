@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.0.0",
+  "grantha": "charaka",
+  "grantha_code": "CS",
+  "sthana": "nidanasthana",
+  "sthana_code": "NI",
+  "adhyaya": 6,
+  "title_en": "Shoshanidanadhyaya",
+  "title_sanskrit": "शोषनिदानः अध्यायः",
+  "summary_note": "Diagnosis of shosha (rajayakshma). Four grounds (ayatana) of shosha — sahasa (over-exertion), samdharana (suppression of urges), kshaya (depletion) and vishamashana (irregular eating) (v.3); sahasa: chest injury, vayu with shleshma and pitta spreading through joints, amashaya, throat, pranavaha channels and head, cough, haemoptysis and gradual wasting, with acting according to one's strength (v.4) and verse on avoiding sahasa to preserve life (v.5); samdharana: suppression of vata, mutra and purisha urges, vayu aggravating pitta-shleshma with pain, cough, shvasa, jvara, svarabheda and pratishyaya (v.6) and verse on protecting the body above all (v.7); kshaya: grief, worry and allied states, dry food and fasting depleting rasa in the heart, and excessive sexual indulgence depleting shukra until blood issues by the shukra passage, with loosened joints, roughness and the wasting complications (v.8) and verse on guarding shukra as the essence of food (v.9); vishamashana: food irregular in nature, preparation, combination, quantity, place, time, use and suitability obstructing the channels so food becomes mostly mutra-purisha, purisha to be protected, dosha-wise complications (v.10) and verse on wholesome, measured, timely eating (v.11); the four grounds together vitiate the three doshas and the disease is called rajayakshma as most troublesome of diseases and as first afflicting Soma, king of stars (v.12); prodrome including pratishyaya, sneezing, sweet mouth, fault-finding, swelling, white eyes, and characteristic dreams (v.13); the eleven features — fullness of head, kasa, shvasa, svarabheda, vomiting of shleshma, haemoptysis, side pain, shoulder pain, jvara, atisara, arochaka (v.14); prognosis: curable while strength, mamsa and shonita are unwasted and no arishta has appeared (v.15), to be abandoned when greatly depleted even with few signs, as arishta arises suddenly without cause (v.16); summary verse on knowing samutthana, linga and purvarupa (v.17). Complete verse set 1-17 as draft pending print verification; no translation included. Draft pending NSP 1941 print verification.",
+  "source_edition": "caraka.net, Nidana Sthana Ch. 6 (https://www.caraka.net/ch/2/6, API https://www.caraka.net/api/v1/chapter/2/6) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 15 grouped entries split into individual verses at '//' segment boundaries (17 segments: entries 8-9 and 10-11 each prose + rubric verse), matching verse count 17 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/nidanasthana/6/ (retrieved live 2026-12-25); attached rubrics 'bhavati cātra' (vv.5, 7, 9, 11) and 'tatra ślokaḥ' (v.17) retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration; colophon excluded; Charaka Samhita Online Shosha Nidana page (https://www.carakasamhitaonline.com/index.php/Shosha_Nidana) cross-checked 2026-12-25 (cached crawl of 2026-12-25) — confirms numbering 1-17 including rubric verses 5, 7, 9, 11, 17, variant readings noted per-verse; no mula copied from CSO; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, so re-verify against NSP 1941/SARIT (CC BY-SA 3.0) and CSO terms before verified status or public release, as in earlier chapters.",
+  "verification_status": "draft",
+  "total_expected_verses": 17,
+  "is_sample_subset": false,
+  "updated_at": "2026-12-25T00:00:00Z",
+  "shlokas": [
+    {
+      "id": "CS.NI.6.1",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "1",
+      "sort_order": 1,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "अथातः शोषनिदानं व्याख्यास्यामः ॥",
+      "transliteration": "athātaḥ śoṣanidānaṃ vyākhyāsyāmaḥ ||",
+      "pada_breaks": [
+        "अथातः शोषनिदानं व्याख्यास्यामः ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.NI.6.2",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "2",
+      "sort_order": 2,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः ॥",
+      "transliteration": "iti ha smāha bhagavānātreyaḥ ||",
+      "pada_breaks": [
+        "इति ह स्माह भगवानात्रेयः ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.NI.6.3",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "3",
+      "sort_order": 3,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "इह खलु चत्वारि शोषस्यायतनानि भवन्ति; तद्यथा --- साहसं संधारणं क्षयो विषमाशनमिति ॥",
+      "transliteration": "iha khalu catvāri śoṣasyāyatanāni bhavanti; tadyathā --- sāhasaṃ saṃdhāraṇaṃ kṣayo viṣamāśanamiti ||",
+      "pada_breaks": [
+        "इह खलु चत्वारि शोषस्यायतनानि भवन्ति; तद्यथा --- साहसं संधारणं क्षयो विषमाशनमिति ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": null
+    },
+    {
+      "id": "CS.NI.6.4",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "4",
+      "sort_order": 4,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तत्र साहसं शोषस्यायतनमिति यदुक्तं तदनुव्याख्यास्यामः --- यदा पुरुषो दुर्बलो हि सन् बलवता सह विगृह्णाति, अतिमहता वा धनुषा व्यायच्छति, जल्पति वाअप्यतिमात्रम्, अतिमात्रं वा भारमुद्वहति, अप्सु वा प्लवते चातिदूरम्, उत्सादनपदाघातने वाअतिप्रगाढमासेवते, अतिप्रकृष्टं वाअध्वानं द्रुतमभिपतति, अभिहन्यते वा, अन्यद्वा किंचिदेवंविधं विषममतिमात्रं वा व्यायामजातमारभते, तस्यातिमात्रेण कर्मणोरः क्षण्यते । तस्योरः क्षतमुपप्लवते वायुः । स तत्रावस्थितः श्लेष्माणमुरःस्थम्-उपसंगृह्य पित्तं च दूषयन् विहरत्यूर्ध्वमधिस्तिर्यक् च । तस्य योअंशः शरीरसन्धीनाविशति तेनास्य जृम्भाअङ्गमर्दो ज्वरश्चोपजायते, यस्त्वामाशयमभ्युपैति तेन रोगा भवन्ति उरस्या अरोचकश्च, यः कण्ठमभिप्रपद्यते कण्ठस्तेनोद्ध्वंस्यते स्वरश्चावसीदति, यः प्राणवहानि स्रोतांस्यन्वेति तेन श्वासः प्रतिश्यायश्च जायते, यः शिरस्यवतिष्ठते शिरस्तेनोपहन्यते; ततः क्षणनाच्चैवोरसो विषमगतित्वाच्च वायोः कण्ठस्य चोद्ध्वंसनात् कासः सततमस्य संजायते, स कासप्रसङ्गादुरसि क्षते शोणितं ष्ठीवति, शोणितागमनाच्चास्य दौर्बल्यमुपजायते; एवमेते साहसप्रभवाः साहसिकमुपद्रवाः स्पृशन्ति । ततः स उपशोषणैरेतैरुपद्रवैरुपद्रुतः शनैः शनैरुपशुष्यति । तस्मात् पुरुषो मतिमान् बलमात्मनः समीक्ष्य तदनुरूपाणि कर्माण्यारभेत कर्तुं; बलसमाधानं हि शरीरं, शरीरमूलश्च पुरुष इति ॥",
+      "transliteration": "tatra sāhasaṃ śoṣasyāyatanamiti yaduktaṃ tadanuvyākhyāsyāmaḥ --- yadā puruṣo durbalo hi san balavatā saha vigṛhṇāti, atimahatā vā dhanuṣā vyāyacchati, jalpati vāapyatimātram, atimātraṃ vā bhāramudvahati, apsu vā plavate cātidūram, utsādanapadāghātane vāatipragāḍhamāsevate, atiprakṛṣṭaṃ vāadhvānaṃ drutamabhipatati, abhihanyate vā, anyadvā kiṃcidevaṃvidhaṃ viṣamamatimātraṃ vā vyāyāmajātamārabhate, tasyātimātreṇa karmaṇoraḥ kṣaṇyate | tasyoraḥ kṣatamupaplavate vāyuḥ | sa tatrāvasthitaḥ śleṣmāṇamuraḥstham-upasaṃgṛhya pittaṃ ca dūṣayan viharatyūrdhvamadhistiryak ca | tasya yoaṃśaḥ śarīrasandhīnāviśati tenāsya jṛmbhāaṅgamardo jvaraścopajāyate, yastvāmāśayamabhyupaiti tena rogā bhavanti urasyā arocakaśca, yaḥ kaṇṭhamabhiprapadyate kaṇṭhastenoddhvaṃsyate svaraścāvasīdati, yaḥ prāṇavahāni srotāṃsyanveti tena śvāsaḥ pratiśyāyaśca jāyate, yaḥ śirasyavatiṣṭhate śirastenopahanyate; tataḥ kṣaṇanāccaivoraso viṣamagatitvācca vāyoḥ kaṇṭhasya coddhvaṃsanāt kāsaḥ satatamasya saṃjāyate, sa kāsaprasaṅgādurasi kṣate śoṇitaṃ ṣṭhīvati, śoṇitāgamanāccāsya daurbalyamupajāyate; evamete sāhasaprabhavāḥ sāhasikamupadravāḥ spṛśanti | tataḥ sa upaśoṣaṇairetairupadravairupadrutaḥ śanaiḥ śanairupaśuṣyati | tasmāt puruṣo matimān balamātmanaḥ samīkṣya tadanurūpāṇi karmāṇyārabheta kartuṃ; balasamādhānaṃ hi śarīraṃ, śarīramūlaśca puruṣa iti ||",
+      "pada_breaks": [
+        "तत्र साहसं शोषस्यायतनमिति यदुक्तं तदनुव्याख्यास्यामः --- यदा पुरुषो दुर्बलो हि सन् बलवता सह विगृह्णाति, अतिमहता वा धनुषा व्यायच्छति, जल्पति वाअप्यतिमात्रम्, अतिमात्रं वा भारमुद्वहति, अप्सु वा प्लवते चातिदूरम्, उत्सादनपदाघातने वाअतिप्रगाढमासेवते, अतिप्रकृष्टं वाअध्वानं द्रुतमभिपतति, अभिहन्यते वा, अन्यद्वा किंचिदेवंविधं विषममतिमात्रं वा व्यायामजातमारभते, तस्यातिमात्रेण कर्मणोरः क्षण्यते । तस्योरः क्षतमुपप्लवते वायुः । स तत्रावस्थितः श्लेष्माणमुरःस्थम्-उपसंगृह्य पित्तं च दूषयन् विहरत्यूर्ध्वमधिस्तिर्यक् च । तस्य योअंशः शरीरसन्धीनाविशति तेनास्य जृम्भाअङ्गमर्दो ज्वरश्चोपजायते, यस्त्वामाशयमभ्युपैति तेन रोगा भवन्ति उरस्या अरोचकश्च, यः कण्ठमभिप्रपद्यते कण्ठस्तेनोद्ध्वंस्यते स्वरश्चावसीदति, यः प्राणवहानि स्रोतांस्यन्वेति तेन श्वासः प्रतिश्यायश्च जायते, यः शिरस्यवतिष्ठते शिरस्तेनोपहन्यते; ततः क्षणनाच्चैवोरसो विषमगतित्वाच्च वायोः कण्ठस्य चोद्ध्वंसनात् कासः सततमस्य संजायते, स कासप्रसङ्गादुरसि क्षते शोणितं ष्ठीवति, शोणितागमनाच्चास्य दौर्बल्यमुपजायते; एवमेते साहसप्रभवाः साहसिकमुपद्रवाः स्पृशन्ति । ततः स उपशोषणैरेतैरुपद्रवैरुपद्रुतः शनैः शनैरुपशुष्यति । तस्मात् पुरुषो मतिमान् बलमात्मनः समीक्ष्य तदनुरूपाणि कर्माण्यारभेत कर्तुं; बलसमाधानं हि शरीरं, शरीरमूलश्च पुरुष इति ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Avagraha rendered 'a' in vāapyatimātram/vāatipragāḍham/vāadhvānam/yoaṃśaḥ/jṛmbhāaṅgamardaḥ as sourced; 'uraḥstham-upasaṃgṛhya' hyphen split retained; internal single dandas retained in prose."
+    },
+    {
+      "id": "CS.NI.6.5",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "5",
+      "sort_order": 5,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भवति चात्र ---  साहसं वर्जयेत् कर्म रक्षञ्जीवितमात्मनः ।\nजीवन् हि पुरुषस्त्विष्टं कर्मणः फलमश्नुते ॥",
+      "transliteration": "sāhasaṃ varjayet karma rakṣañjīvitamātmanaḥ |\njīvan hi puruṣastviṣṭaṃ karmaṇaḥ phalamaśnute ||",
+      "pada_breaks": [
+        "भवति चात्र ---  साहसं वर्जयेत् कर्म रक्षञ्जीवितमात्मनः ।",
+        "जीवन् हि पुरुषस्त्विष्टं कर्मणः फलमश्नुते ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Rubric 'bhavati cātra' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration, following earlier convention."
+    },
+    {
+      "id": "CS.NI.6.6",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "6",
+      "sort_order": 6,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "संधारणं शोषस्यायतनमिति यदुक्तं तदनुव्याख्यास्यामः --- यदा पुरुषो राजसमीपे भर्तुः समीपे वा गुरोर्वा पादमूले द्यूतसभमन्यं वा सतां समाजं स्त्रीमध्यं वा समनुप्रविश्य यानैर्वाअप्युच्चावचैर्-अभियान् भयात् प्रसङ्गाद्ध्रीमत्त्वाद्धृणित्वाद्वा निरुणद्ध्यागतान् वातमूत्रपुरीषवेगान् तदा तस्य संधारणाद्वायुः प्रकोपमापद्यते, स प्रकुपितः पित्तश्लेष्माणौ समुदीर्योर्ध्वमधस्तिर्यक् च विहरति; ततश्चांशविशेषेण पूर्ववच्छरीरावयवविशेषं प्रविश्य शूलमुपजनयति, भिनत्ति पुरीषमुच्छोषयति वा, पार्श्वे चातिरुजति, अंसाववमृद्गाति, कण्ठमुरश्चावधमति, शिरश्चोपहन्ति, कासं श्वासं ज्वरं स्वरभेदं प्रतिश्यायं चोपजनयति; ततः स उपशोषशैरेतैरुपद्रवैरुपद्रुतः शनैः शनैरुपशुष्यति । तस्मात् पुरुषो मतिमानात्मनः शारीरेष्वेव योगक्षेमकरेषु प्रयतेत विशेषेण; शरीरं ह्यस्य मूलं, शरीरमूलश्च पुरुषो भवति ॥",
+      "transliteration": "saṃdhāraṇaṃ śoṣasyāyatanamiti yaduktaṃ tadanuvyākhyāsyāmaḥ --- yadā puruṣo rājasamīpe bhartuḥ samīpe vā gurorvā pādamūle dyūtasabhamanyaṃ vā satāṃ samājaṃ strīmadhyaṃ vā samanupraviśya yānairvāapyuccāvacair-abhiyān bhayāt prasaṅgāddhrīmattvāddhṛṇitvādvā niruṇaddhyāgatān vātamūtrapurīṣavegān tadā tasya saṃdhāraṇādvāyuḥ prakopamāpadyate, sa prakupitaḥ pittaśleṣmāṇau samudīryordhvamadhastiryak ca viharati; tataścāṃśaviśeṣeṇa pūrvavaccharīrāvayavaviśeṣaṃ praviśya śūlamupajanayati, bhinatti purīṣamucchoṣayati vā, pārśve cātirujati, aṃsāvavamṛdgāti, kaṇṭhamuraścāvadhamati, śiraścopahanti, kāsaṃ śvāsaṃ jvaraṃ svarabhedaṃ pratiśyāyaṃ copajanayati; tataḥ sa upaśoṣaśairetairupadravairupadrutaḥ śanaiḥ śanairupaśuṣyati | tasmāt puruṣo matimānātmanaḥ śārīreṣveva yogakṣemakareṣu prayateta viśeṣeṇa; śarīraṃ hyasya mūlaṃ, śarīramūlaśca puruṣo bhavati ||",
+      "pada_breaks": [
+        "संधारणं शोषस्यायतनमिति यदुक्तं तदनुव्याख्यास्यामः --- यदा पुरुषो राजसमीपे भर्तुः समीपे वा गुरोर्वा पादमूले द्यूतसभमन्यं वा सतां समाजं स्त्रीमध्यं वा समनुप्रविश्य यानैर्वाअप्युच्चावचैर्-अभियान् भयात् प्रसङ्गाद्ध्रीमत्त्वाद्धृणित्वाद्वा निरुणद्ध्यागतान् वातमूत्रपुरीषवेगान् तदा तस्य संधारणाद्वायुः प्रकोपमापद्यते, स प्रकुपितः पित्तश्लेष्माणौ समुदीर्योर्ध्वमधस्तिर्यक् च विहरति; ततश्चांशविशेषेण पूर्ववच्छरीरावयवविशेषं प्रविश्य शूलमुपजनयति, भिनत्ति पुरीषमुच्छोषयति वा, पार्श्वे चातिरुजति, अंसाववमृद्गाति, कण्ठमुरश्चावधमति, शिरश्चोपहन्ति, कासं श्वासं ज्वरं स्वरभेदं प्रतिश्यायं चोपजनयति; ततः स उपशोषशैरेतैरुपद्रवैरुपद्रुतः शनैः शनैरुपशुष्यति । तस्मात् पुरुषो मतिमानात्मनः शारीरेष्वेव योगक्षेमकरेषु प्रयतेत विशेषेण; शरीरं ह्यस्य मूलं, शरीरमूलश्च पुरुषो भवति ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'upaśoṣaśairetairupadravaiḥ' retained (CSO/expected upaśoṣaṇairetairupadravaiḥ, cf. vv.4, 8, 10); avagraha rendered 'a' in vāapyuccāvacair- and hyphen split 'uccāvacair-abhiyān' retained; verify against print."
+    },
+    {
+      "id": "CS.NI.6.7",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "7",
+      "sort_order": 7,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भवति चात्र ---  सर्वमन्यत् परित्यज्य शरीरमनुपालयेत् ।\nतदभावे हि भावानां सर्वाभावः शरीरिणाम् ॥",
+      "transliteration": "sarvamanyat parityajya śarīramanupālayet |\ntadabhāve hi bhāvānāṃ sarvābhāvaḥ śarīriṇām ||",
+      "pada_breaks": [
+        "भवति चात्र ---  सर्वमन्यत् परित्यज्य शरीरमनुपालयेत् ।",
+        "तदभावे हि भावानां सर्वाभावः शरीरिणाम् ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Rubric 'bhavati cātra' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration, following earlier convention."
+    },
+    {
+      "id": "CS.NI.6.8",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "8",
+      "sort_order": 8,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "क्षयः शोषस्यायतनमिति यदुक्तं तदनुव्याख्यास्यामः --- यदा पुरुषोअतिमात्रं शोकचिन्तापरिगतहृदयो भवति, ईर्ष्योत्कण्ठाभयक्रोधादिभिर्वा समाविश्यते, कृशो वा सन् रूक्षान्नपानसेवी भवति, दुर्ब्लप्रकृतिरनाहारोअल्पाहारो वा भवति, तदा तस्य हृदयस्थायी रसः क्षयमुपैति; स तस्योपक्षयाच्छोषं प्राप्नोति, अप्रतीकाराच्चानुबध्यते यक्ष्मणा यथोपदेक्ष्यमाणरूपेण; यदा वा पुरुषोअतिहर्षादतिप्रसक्तभावः स्त्रीष्वतिप्रसङ्गमारभते, तस्यातिमात्रप्रसङ्गाद्रेतः क्षयमेति । क्षयमपि चोपगच्छति रेतसि यदि मनः स्त्रीभ्यो नैवास्य निवर्तते, तस्य चातिप्रणीतसङ्कल्पस्य मैथुनमापद्यमानस्य न शुक्रं प्रवर्ततेअतिमात्रोपक्षीणरेतस्त्वात्, तथाअस्य वायुर्व्यायच्छमानशरीरस्यैव धमनीरनुप्रविश्य शोणितवाहिनीस्ताभ्यः शोणितं प्रच्यावयति, तच्छुक्रक्षयादस्य पुनः शुक्रमार्गेण शोणितं प्रवर्तते वातानुसृतलिङ्गम् । अथास्य शुक्रक्षयाच्छोणितप्रवर्तनाच्च सन्धयः शिथिलीभवन्ति, रौक्ष्यमुपजायते, भूयः शरीरं दौर्बल्यमाविशति, वायुः प्रकोपमापद्यते; स प्रकुपितो वशिकं शरीरमनुसर्पन्नुदीर्य श्लेष्मपित्ते परिशोषयति मांसशोणिते, प्रच्यावयति श्लेष्मपित्ते, संरुजति पार्श्वे, अवमृद्गात्यंसौ, कण्ठमुद्ध्वंसति, शिरः श्लेष्माणमुपत्क्लेश्य प्रतिपूरयति श्लेष्मणा, सन्धींश्च प्रपीडयन् करोत्यङ्गमर्दमरोचकाविपाकौ च, पित्तश्लेष्मोत्क्लेशात् प्रतिलोमगत्वाच्च वायुर्ज्वरं कासं श्वासं स्वरभेदं प्रतिश्यायं चोपजनयति; स कासप्रसङ्गादुरसि क्षते शोणितं ष्ठीवति, शोणितगमनाच्चास्य दौर्बल्यमुपजायते, ततः स उपशोषणैरेतैरुपद्रवैरुपद्रुतः शनैः शनैरुपशुष्यति । तस्मात् पुरुषो मतिमानात्मनः शरीरमनुरक्षञ्छुक्रमनुरक्षेत् । परा ह्येषा फलनिर्वृत्तिराहारस्येति ॥",
+      "transliteration": "kṣayaḥ śoṣasyāyatanamiti yaduktaṃ tadanuvyākhyāsyāmaḥ --- yadā puruṣoatimātraṃ śokacintāparigatahṛdayo bhavati, īrṣyotkaṇṭhābhayakrodhādibhirvā samāviśyate, kṛśo vā san rūkṣānnapānasevī bhavati, durblaprakṛtiranāhāroalpāhāro vā bhavati, tadā tasya hṛdayasthāyī rasaḥ kṣayamupaiti; sa tasyopakṣayācchoṣaṃ prāpnoti, apratīkārāccānubadhyate yakṣmaṇā yathopadekṣyamāṇarūpeṇa; yadā vā puruṣoatiharṣādatiprasaktabhāvaḥ strīṣvatiprasaṅgamārabhate, tasyātimātraprasaṅgādretaḥ kṣayameti | kṣayamapi copagacchati retasi yadi manaḥ strībhyo naivāsya nivartate, tasya cātipraṇītasaṅkalpasya maithunamāpadyamānasya na śukraṃ pravartateatimātropakṣīṇaretastvāt, tathāasya vāyurvyāyacchamānaśarīrasyaiva dhamanīranupraviśya śoṇitavāhinīstābhyaḥ śoṇitaṃ pracyāvayati, tacchukrakṣayādasya punaḥ śukramārgeṇa śoṇitaṃ pravartate vātānusṛtaliṅgam | athāsya śukrakṣayācchoṇitapravartanācca sandhayaḥ śithilībhavanti, raukṣyamupajāyate, bhūyaḥ śarīraṃ daurbalyamāviśati, vāyuḥ prakopamāpadyate; sa prakupito vaśikaṃ śarīramanusarpannudīrya śleṣmapitte pariśoṣayati māṃsaśoṇite, pracyāvayati śleṣmapitte, saṃrujati pārśve, avamṛdgātyaṃsau, kaṇṭhamuddhvaṃsati, śiraḥ śleṣmāṇamupatkleśya pratipūrayati śleṣmaṇā, sandhīṃśca prapīḍayan karotyaṅgamardamarocakāvipākau ca, pittaśleṣmotkleśāt pratilomagatvācca vāyurjvaraṃ kāsaṃ śvāsaṃ svarabhedaṃ pratiśyāyaṃ copajanayati; sa kāsaprasaṅgādurasi kṣate śoṇitaṃ ṣṭhīvati, śoṇitagamanāccāsya daurbalyamupajāyate, tataḥ sa upaśoṣaṇairetairupadravairupadrutaḥ śanaiḥ śanairupaśuṣyati | tasmāt puruṣo matimānātmanaḥ śarīramanurakṣañchukramanurakṣet | parā hyeṣā phalanirvṛttirāhārasyeti ||",
+      "pada_breaks": [
+        "क्षयः शोषस्यायतनमिति यदुक्तं तदनुव्याख्यास्यामः --- यदा पुरुषोअतिमात्रं शोकचिन्तापरिगतहृदयो भवति, ईर्ष्योत्कण्ठाभयक्रोधादिभिर्वा समाविश्यते, कृशो वा सन् रूक्षान्नपानसेवी भवति, दुर्ब्लप्रकृतिरनाहारोअल्पाहारो वा भवति, तदा तस्य हृदयस्थायी रसः क्षयमुपैति; स तस्योपक्षयाच्छोषं प्राप्नोति, अप्रतीकाराच्चानुबध्यते यक्ष्मणा यथोपदेक्ष्यमाणरूपेण; यदा वा पुरुषोअतिहर्षादतिप्रसक्तभावः स्त्रीष्वतिप्रसङ्गमारभते, तस्यातिमात्रप्रसङ्गाद्रेतः क्षयमेति । क्षयमपि चोपगच्छति रेतसि यदि मनः स्त्रीभ्यो नैवास्य निवर्तते, तस्य चातिप्रणीतसङ्कल्पस्य मैथुनमापद्यमानस्य न शुक्रं प्रवर्ततेअतिमात्रोपक्षीणरेतस्त्वात्, तथाअस्य वायुर्व्यायच्छमानशरीरस्यैव धमनीरनुप्रविश्य शोणितवाहिनीस्ताभ्यः शोणितं प्रच्यावयति, तच्छुक्रक्षयादस्य पुनः शुक्रमार्गेण शोणितं प्रवर्तते वातानुसृतलिङ्गम् । अथास्य शुक्रक्षयाच्छोणितप्रवर्तनाच्च सन्धयः शिथिलीभवन्ति, रौक्ष्यमुपजायते, भूयः शरीरं दौर्बल्यमाविशति, वायुः प्रकोपमापद्यते; स प्रकुपितो वशिकं शरीरमनुसर्पन्नुदीर्य श्लेष्मपित्ते परिशोषयति मांसशोणिते, प्रच्यावयति श्लेष्मपित्ते, संरुजति पार्श्वे, अवमृद्गात्यंसौ, कण्ठमुद्ध्वंसति, शिरः श्लेष्माणमुपत्क्लेश्य प्रतिपूरयति श्लेष्मणा, सन्धींश्च प्रपीडयन् करोत्यङ्गमर्दमरोचकाविपाकौ च, पित्तश्लेष्मोत्क्लेशात् प्रतिलोमगत्वाच्च वायुर्ज्वरं कासं श्वासं स्वरभेदं प्रतिश्यायं चोपजनयति; स कासप्रसङ्गादुरसि क्षते शोणितं ष्ठीवति, शोणितगमनाच्चास्य दौर्बल्यमुपजायते, ततः स उपशोषणैरेतैरुपद्रवैरुपद्रुतः शनैः शनैरुपशुष्यति । तस्मात् पुरुषो मतिमानात्मनः शरीरमनुरक्षञ्छुक्रमनुरक्षेत् । परा ह्येषा फलनिर्वृत्तिराहारस्येति ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'durblaprakṛti-' retained (CSO durbalaprakṛti-); avagraha rendered 'a' in puruṣoatimātram/anāhāroalpāhāro/puruṣoatiharṣād/pravartateatimātro-/tathāasya as sourced; CSO marks a single danda after yathopadekṣyamāṇarūpeṇa (numbered |8| there) where source has semicolon; verify against print."
+    },
+    {
+      "id": "CS.NI.6.9",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "9",
+      "sort_order": 9,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भवति चात्र ---  शाहारस्य परं धाम शुक्रं तद्रक्ष्यमात्मनः ।\nक्षयो ह्यस्य बहून् रोगान्मरणं वा नियच्छति ॥",
+      "transliteration": "śāhārasya paraṃ dhāma śukraṃ tadrakṣyamātmanaḥ |\nkṣayo hyasya bahūn rogānmaraṇaṃ vā niyacchati ||",
+      "pada_breaks": [
+        "भवति चात्र ---  शाहारस्य परं धाम शुक्रं तद्रक्ष्यमात्मनः ।",
+        "क्षयो ह्यस्य बहून् रोगान्मरणं वा नियच्छति ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Rubric 'bhavati cātra' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration, following earlier convention. Source 'śāhārasya' retained (CSO/expected āhārasya); verify against print."
+    },
+    {
+      "id": "CS.NI.6.10",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "10",
+      "sort_order": 10,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "विषमाशनं शोषस्यायतनमिति यदुक्तं, तदनुव्याख्यास्यामः --- यदा पुरुषः पानाशनभक्ष्यलेह्योपयोगान् प्रकृतिकरणसंयोगराशिदेशकालोपयोगसंस्थोपशयविषमानासेवते, तदा तस्य तेभ्यो वातपित्तश्लेष्माणो वैषम्यमापद्यन्ते; ते विषमाः शरीरमनुसृत्य यदा स्रोतसामयनमुखानि प्रतिवार्यावतिष्ठन्ते तदा जन्तुर्यद्यदाहारजातमाहरति तत्तदस्य मूत्रपुरीषमेवोपजायते भूयिष्ठं नान्यस्तथा शरीरधातुः; स पुरीषोपष्टम्भाद्वर्तयति, तस्माच्छुष्यतो विशेषण पुरीषमनुरक्ष्यं तथाअन्येषामतिकृशदुर्बलानां; तस्यानाप्यायमानस्य विषमाशनोपचिता दोषाः पृथक् पृथगुपद्रवैयुञ्जन्तो भूयः शरीरमुपशोषयन्ति । तत्र वातः शूलमङ्गमर्दं कण्ठोद्ध्वंसनं पार्श्वसंरुजनमंसावमर्दं स्वरभेदं प्रतिश्यायं चोपजनयति; पित्तं ज्वरमतीसारमन्तर्दाहं च; श्लेष्मा तु प्रतिश्यायं शिरसो गुरुत्वमरोचकं कासं च, स कासप्रसङ्गादुरसि क्षते शोणितं निष्ठीवति, शोणितगमनाच्चास्य दौर्बल्यमुपजायते । एवमेते विषमाशनोपचितास्त्रयो दोषा राजयक्ष्माणमभिविर्वर्तयन्ति । स तैरुपशोषणैरुपद्रवैरुपद्रुतः शनैः शनैः शुष्यति । तस्मात् पुरुषो मतिमाम् प्रकृतिकरणसंयोगराशिदेशकालोपयोगसंस्थोपशयादविषममाहारमाहरेत् ॥",
+      "transliteration": "viṣamāśanaṃ śoṣasyāyatanamiti yaduktaṃ, tadanuvyākhyāsyāmaḥ --- yadā puruṣaḥ pānāśanabhakṣyalehyopayogān prakṛtikaraṇasaṃyogarāśideśakālopayogasaṃsthopaśayaviṣamānāsevate, tadā tasya tebhyo vātapittaśleṣmāṇo vaiṣamyamāpadyante; te viṣamāḥ śarīramanusṛtya yadā srotasāmayanamukhāni prativāryāvatiṣṭhante tadā janturyadyadāhārajātamāharati tattadasya mūtrapurīṣamevopajāyate bhūyiṣṭhaṃ nānyastathā śarīradhātuḥ; sa purīṣopaṣṭambhādvartayati, tasmācchuṣyato viśeṣaṇa purīṣamanurakṣyaṃ tathāanyeṣāmatikṛśadurbalānāṃ; tasyānāpyāyamānasya viṣamāśanopacitā doṣāḥ pṛthak pṛthagupadravaiyuñjanto bhūyaḥ śarīramupaśoṣayanti | tatra vātaḥ śūlamaṅgamardaṃ kaṇṭhoddhvaṃsanaṃ pārśvasaṃrujanamaṃsāvamardaṃ svarabhedaṃ pratiśyāyaṃ copajanayati; pittaṃ jvaramatīsāramantardāhaṃ ca; śleṣmā tu pratiśyāyaṃ śiraso gurutvamarocakaṃ kāsaṃ ca, sa kāsaprasaṅgādurasi kṣate śoṇitaṃ niṣṭhīvati, śoṇitagamanāccāsya daurbalyamupajāyate | evamete viṣamāśanopacitāstrayo doṣā rājayakṣmāṇamabhivirvartayanti | sa tairupaśoṣaṇairupadravairupadrutaḥ śanaiḥ śanaiḥ śuṣyati | tasmāt puruṣo matimām prakṛtikaraṇasaṃyogarāśideśakālopayogasaṃsthopaśayādaviṣamamāhāramāharet ||",
+      "pada_breaks": [
+        "विषमाशनं शोषस्यायतनमिति यदुक्तं, तदनुव्याख्यास्यामः --- यदा पुरुषः पानाशनभक्ष्यलेह्योपयोगान् प्रकृतिकरणसंयोगराशिदेशकालोपयोगसंस्थोपशयविषमानासेवते, तदा तस्य तेभ्यो वातपित्तश्लेष्माणो वैषम्यमापद्यन्ते; ते विषमाः शरीरमनुसृत्य यदा स्रोतसामयनमुखानि प्रतिवार्यावतिष्ठन्ते तदा जन्तुर्यद्यदाहारजातमाहरति तत्तदस्य मूत्रपुरीषमेवोपजायते भूयिष्ठं नान्यस्तथा शरीरधातुः; स पुरीषोपष्टम्भाद्वर्तयति, तस्माच्छुष्यतो विशेषण पुरीषमनुरक्ष्यं तथाअन्येषामतिकृशदुर्बलानां; तस्यानाप्यायमानस्य विषमाशनोपचिता दोषाः पृथक् पृथगुपद्रवैयुञ्जन्तो भूयः शरीरमुपशोषयन्ति । तत्र वातः शूलमङ्गमर्दं कण्ठोद्ध्वंसनं पार्श्वसंरुजनमंसावमर्दं स्वरभेदं प्रतिश्यायं चोपजनयति; पित्तं ज्वरमतीसारमन्तर्दाहं च; श्लेष्मा तु प्रतिश्यायं शिरसो गुरुत्वमरोचकं कासं च, स कासप्रसङ्गादुरसि क्षते शोणितं निष्ठीवति, शोणितगमनाच्चास्य दौर्बल्यमुपजायते । एवमेते विषमाशनोपचितास्त्रयो दोषा राजयक्ष्माणमभिविर्वर्तयन्ति । स तैरुपशोषणैरुपद्रवैरुपद्रुतः शनैः शनैः शुष्यति । तस्मात् पुरुषो मतिमाम् प्रकृतिकरणसंयोगराशिदेशकालोपयोगसंस्थोपशयादविषममाहारमाहरेत् ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source readings retained: 'viśeṣaṇa' (CSO viśeṣeṇa), 'upadravaiyuñjanto' (CSO upadravairyujjanto), 'rājayakṣmāṇamabhivirvartayanti' (CSO rājayakṣyāṇamabhinirvartayanti; expected -abhinirvartayanti), 'matimām' (CSO matimān); avagraha rendered 'a' in tathāanyeṣām as sourced; verify against print."
+    },
+    {
+      "id": "CS.NI.6.11",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "11",
+      "sort_order": 11,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भवति चात्र ---  हिताशी स्यान्मिताशी स्यात्कालभोजी जितेन्द्रियः ।\nपश्यन् रोगान् बहून् कष्टान् बुद्धिमान् विषमाशनात् ॥",
+      "transliteration": "hitāśī syānmitāśī syātkālabhojī jitendriyaḥ |\npaśyan rogān bahūn kaṣṭān buddhimān viṣamāśanāt ||",
+      "pada_breaks": [
+        "भवति चात्र ---  हिताशी स्यान्मिताशी स्यात्कालभोजी जितेन्द्रियः ।",
+        "पश्यन् रोगान् बहून् कष्टान् बुद्धिमान् विषमाशनात् ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Rubric 'bhavati cātra' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration, following earlier convention."
+    },
+    {
+      "id": "CS.NI.6.12",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "12",
+      "sort_order": 12,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "एतैश्चतुर्भिः शोषस्यायतनैरुपसेवितैर्वातपित्तश्लेष्माणः प्रकोपमापद्यते । ते प्रकुपिता नानाविधैरुपद्रवैः शरीरमुपशोषयन्ति । तं सर्वरोगाणां कष्टतमत्वाद्राजयक्ष्माणमाचक्षते भिषजः; यस्माद्वा पूर्वमासीद्भगवतः सोमस्योडुराजस्य तस्माद्राजयक्ष्मेति ॥",
+      "transliteration": "etaiścaturbhiḥ śoṣasyāyatanairupasevitairvātapittaśleṣmāṇaḥ prakopamāpadyate | te prakupitā nānāvidhairupadravaiḥ śarīramupaśoṣayanti | taṃ sarvarogāṇāṃ kaṣṭatamatvādrājayakṣmāṇamācakṣate bhiṣajaḥ; yasmādvā pūrvamāsīdbhagavataḥ somasyoḍurājasya tasmādrājayakṣmeti ||",
+      "pada_breaks": [
+        "एतैश्चतुर्भिः शोषस्यायतनैरुपसेवितैर्वातपित्तश्लेष्माणः प्रकोपमापद्यते । ते प्रकुपिता नानाविधैरुपद्रवैः शरीरमुपशोषयन्ति । तं सर्वरोगाणां कष्टतमत्वाद्राजयक्ष्माणमाचक्षते भिषजः; यस्माद्वा पूर्वमासीद्भगवतः सोमस्योडुराजस्य तस्माद्राजयक्ष्मेति ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'prakopamāpadyate' (singular) retained (CSO prakopamāpadyante); internal single dandas retained in prose; verify against print."
+    },
+    {
+      "id": "CS.NI.6.13",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "13",
+      "sort_order": 13,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तस्येमानि पूर्वरूपाणि भवन्ति; तद्यथा --- प्रतिश्यायः, क्षवथुरभीक्ष्णं, श्लेष्मप्रसेकः, मुखमाधुर्यम्, अनन्नाभिलाषः, अन्नकाले चायासः, दोषदर्शनमदोषेष्वल्पदोषेषु वा भावेषु पात्रोदकान्नसूपापूपोपदंशपरिवेशकेषु, भुक्तवतश्चास्य हृल्लासः, तथोल्लेखनमप्याहारस्यान्तरान्तरा, मुखस्य पादयोश्च शोफः, पाण्योश्चावेक्षणमत्यर्थम्, अक्ष्णोः श्वेतावभासता चातिमात्रं, बाह्वोश्च प्रमाणजिज्ञासा, स्त्रीकामता, निर्घृणित्वं, बीभत्सदर्शनता चास्य काये, स्वप्ने चाभीक्ष्णं दर्शनमनुदकानामुदकस्थानानां शून्यानां च ग्रामनगरनिगमजनपदानां शुष्कदग्धभग्नानां च वनानां कृकलासमयूरवानरशुकसर्पकाकोलूकादिभिः संस्पर्शनमधिरोहणं यानं वा श्वोष्ट्रखरवराहैः केशास्थिभस्मतुषाङ्गारराशीनां चाधिरोहणमिति (शोषपूर्वरूपाणि भवन्ति) ॥",
+      "transliteration": "tasyemāni pūrvarūpāṇi bhavanti; tadyathā --- pratiśyāyaḥ, kṣavathurabhīkṣṇaṃ, śleṣmaprasekaḥ, mukhamādhuryam, anannābhilāṣaḥ, annakāle cāyāsaḥ, doṣadarśanamadoṣeṣvalpadoṣeṣu vā bhāveṣu pātrodakānnasūpāpūpopadaṃśapariveśakeṣu, bhuktavataścāsya hṛllāsaḥ, tathollekhanamapyāhārasyāntarāntarā, mukhasya pādayośca śophaḥ, pāṇyoścāvekṣaṇamatyartham, akṣṇoḥ śvetāvabhāsatā cātimātraṃ, bāhvośca pramāṇajijñāsā, strīkāmatā, nirghṛṇitvaṃ, bībhatsadarśanatā cāsya kāye, svapne cābhīkṣṇaṃ darśanamanudakānāmudakasthānānāṃ śūnyānāṃ ca grāmanagaranigamajanapadānāṃ śuṣkadagdhabhagnānāṃ ca vanānāṃ kṛkalāsamayūravānaraśukasarpakākolūkādibhiḥ saṃsparśanamadhirohaṇaṃ yānaṃ vā śvoṣṭrakharavarāhaiḥ keśāsthibhasmatuṣāṅgārarāśīnāṃ cādhirohaṇamiti (śoṣapūrvarūpāṇi bhavanti) ||",
+      "pada_breaks": [
+        "तस्येमानि पूर्वरूपाणि भवन्ति; तद्यथा --- प्रतिश्यायः, क्षवथुरभीक्ष्णं, श्लेष्मप्रसेकः, मुखमाधुर्यम्, अनन्नाभिलाषः, अन्नकाले चायासः, दोषदर्शनमदोषेष्वल्पदोषेषु वा भावेषु पात्रोदकान्नसूपापूपोपदंशपरिवेशकेषु, भुक्तवतश्चास्य हृल्लासः, तथोल्लेखनमप्याहारस्यान्तरान्तरा, मुखस्य पादयोश्च शोफः, पाण्योश्चावेक्षणमत्यर्थम्, अक्ष्णोः श्वेतावभासता चातिमात्रं, बाह्वोश्च प्रमाणजिज्ञासा, स्त्रीकामता, निर्घृणित्वं, बीभत्सदर्शनता चास्य काये, स्वप्ने चाभीक्ष्णं दर्शनमनुदकानामुदकस्थानानां शून्यानां च ग्रामनगरनिगमजनपदानां शुष्कदग्धभग्नानां च वनानां कृकलासमयूरवानरशुकसर्पकाकोलूकादिभिः संस्पर्शनमधिरोहणं यानं वा श्वोष्ट्रखरवराहैः केशास्थिभस्मतुषाङ्गारराशीनां चाधिरोहणमिति (शोषपूर्वरूपाणि भवन्ति) ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Parenthetical '(śoṣapūrvarūpāṇi bhavanti)' retained as sourced (also in CSO); prodrome list otherwise as sourced."
+    },
+    {
+      "id": "CS.NI.6.14",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "14",
+      "sort_order": 14,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "अत ऊर्ध्वमेकादशरूपाणि तस्य भवन्ति; तद्यथा --- शिरसः परिपूर्णत्वं, कासः, श्वासः, स्वरभेदः, श्लेष्मणश्छर्दनं, शोणितष्ठीवनं, पार्श्वसंरोजनम्, अंसावमर्दः, ज्वरः, अतीसारः, अरोचकश्चेति ॥",
+      "transliteration": "ata ūrdhvamekādaśarūpāṇi tasya bhavanti; tadyathā --- śirasaḥ paripūrṇatvaṃ, kāsaḥ, śvāsaḥ, svarabhedaḥ, śleṣmaṇaśchardanaṃ, śoṇitaṣṭhīvanaṃ, pārśvasaṃrojanam, aṃsāvamardaḥ, jvaraḥ, atīsāraḥ, arocakaśceti ||",
+      "pada_breaks": [
+        "अत ऊर्ध्वमेकादशरूपाणि तस्य भवन्ति; तद्यथा --- शिरसः परिपूर्णत्वं, कासः, श्वासः, स्वरभेदः, श्लेष्मणश्छर्दनं, शोणितष्ठीवनं, पार्श्वसंरोजनम्, अंसावमर्दः, ज्वरः, अतीसारः, अरोचकश्चेति ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'pārśvasaṃrojanam' retained as sourced (CSO agrees; cf. pārśvasaṃrujana- v.10); verify against print."
+    },
+    {
+      "id": "CS.NI.6.15",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "15",
+      "sort_order": 15,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तत्रापरिक्षीणबलमांसशोणितो बलवानजातारिष्टः सर्वैरपि शोषलिङ्गैरुपद्रुतः साध्यो ज्ञेयः । बलवानुपचितो हि सहत्वाद्व्याध्यौषधबलस्य कामं सुबहुलिङ्गोअप्यल्पलिङ्ग एव मन्तव्यः ॥",
+      "transliteration": "tatrāparikṣīṇabalamāṃsaśoṇito balavānajātāriṣṭaḥ sarvairapi śoṣaliṅgairupadrutaḥ sādhyo jñeyaḥ | balavānupacito hi sahatvādvyādhyauṣadhabalasya kāmaṃ subahuliṅgoapyalpaliṅga eva mantavyaḥ ||",
+      "pada_breaks": [
+        "तत्रापरिक्षीणबलमांसशोणितो बलवानजातारिष्टः सर्वैरपि शोषलिङ्गैरुपद्रुतः साध्यो ज्ञेयः । बलवानुपचितो हि सहत्वाद्व्याध्यौषधबलस्य कामं सुबहुलिङ्गोअप्यल्पलिङ्ग एव मन्तव्यः ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Avagraha rendered 'a' in subahuliṅgoapyalpaliṅga as sourced; internal single danda retained in prose."
+    },
+    {
+      "id": "CS.NI.6.16",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "16",
+      "sort_order": 16,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "दुर्बलं त्वतिक्षीणबलमांसशोणितमल्पलिङ्गमजातारिष्टमपि बहुलिङ्गं जातारिष्टं च विद्यात्, असहत्वाह्व्याध्यौषधबलस्य; तं परिवर्जयेत्, क्षणेनैव हि प्रादुर्भवन्त्यरिष्टानि, अनिमित्तश्चारिष्टप्रादुर्भाव इति ॥",
+      "transliteration": "durbalaṃ tvatikṣīṇabalamāṃsaśoṇitamalpaliṅgamajātāriṣṭamapi bahuliṅgaṃ jātāriṣṭaṃ ca vidyāt, asahatvāhvyādhyauṣadhabalasya; taṃ parivarjayet, kṣaṇenaiva hi prādurbhavantyariṣṭāni, animittaścāriṣṭaprādurbhāva iti ||",
+      "pada_breaks": [
+        "दुर्बलं त्वतिक्षीणबलमांसशोणितमल्पलिङ्गमजातारिष्टमपि बहुलिङ्गं जातारिष्टं च विद्यात्, असहत्वाह्व्याध्यौषधबलस्य; तं परिवर्जयेत्, क्षणेनैव हि प्रादुर्भवन्त्यरिष्टानि, अनिमित्तश्चारिष्टप्रादुर्भाव इति ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source 'asahatvāhvyādhyauṣadhabalasya' retained (CSO/expected asahatvādvyādhyauṣadhabalasya, cf. sahatvād- v.15); verify against print."
+    },
+    {
+      "id": "CS.NI.6.17",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "verse_number": "17",
+      "sort_order": 17,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तत्र श्लोकः ---  समुत्थानं च लिङ्गं च यः शोषस्यावबुध्यते ।\nपूर्वरूपं च तत्त्वेन स राज्ञः कर्तुमर्हति ॥",
+      "transliteration": "samutthānaṃ ca liṅgaṃ ca yaḥ śoṣasyāvabudhyate |\npūrvarūpaṃ ca tattvena sa rājñaḥ kartumarhati ||",
+      "pada_breaks": [
+        "तत्र श्लोकः ---  समुत्थानं च लिङ्गं च यः शोषस्यावबुध्यते ।",
+        "पूर्वरूपं च तत्त्वेन स राज्ञः कर्तुमर्हति ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Rubric 'tatra ślokaḥ' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration, following earlier convention. Colophon excluded from verse count (ityagniveśakṛte tantre carakapratisaṃskṛte nidānasthāne śoṣanidānaṃ nāma ṣaṣṭho'dhyāyaḥ follows in source colophons)."
+    }
+  ]
+}

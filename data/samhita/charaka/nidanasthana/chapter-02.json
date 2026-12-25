@@ -1,0 +1,513 @@
+{
+  "schema_version": "1.0.0",
+  "grantha": "charaka",
+  "grantha_code": "CS",
+  "sthana": "nidanasthana",
+  "sthana_code": "NI",
+  "adhyaya": 2,
+  "title_en": "Raktapittanidanadhyaya",
+  "title_sanskrit": "रक्तपित्तनिदानः अध्यायः",
+  "summary_note": "Diagnosis of raktapitta (lohitapitta). Why pitta in a particular state takes the name lohitapitta (v.3); dietary and regimen causes — excessively hot, sharp, sour, alkaline and fermented foods and drinks, certain meats and relishes, and milk taken while overheated or with incompatible items — by which aggravated pitta increases the blood, reaches and obstructs the mouths of the blood-carrying channels rooted in liver and spleen, and vitiates the blood (v.4); the name from contact with, vitiation of, and taking on the smell and colour of blood (v.5); prodromal signs (v.6) and complications (v.7); the two routes — upward with kapha through ear, nose, eyes and mouth, downward with vata through urine and faeces, both routes with both (v.8); prognosis by route with reasons (v.9); origin after fever at the destruction of Daksha's sacrifice (v.10) and urgency of treatment, judged by dose, place and time (v.11); verses restating curable upward (vv.12-14), palliable downward (vv.15-17) and incurable two-route raktapitta (vv.18-21), why even a curable disease may fail (v.22), signs of incurability (vv.23-26), and the physician's course for incurable, palliable and curable cases (v.27); closing summary verses (vv.28-29). Complete verse set 1-29 as draft pending print verification; no translation included.",
+  "source_edition": "caraka.net, Nidana Sthana Ch. 2 (https://www.caraka.net/ch/2/2, API https://www.caraka.net/api/v1/chapter/2/2) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 18 grouped entries split into individual verses by pada lines ending at '//' with trailing fragments carried into the next verse (straddles at vv.21 and 23, each noted); v.1 source entry has no trailing '//', verse-final danda supplied by convention; sequential //-segment count is exactly 29, matching verse count 29 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/nidanasthana/2/ (retrieved live 2026-12-25); rubrics 'bhavanti catra' (v.12) and 'tatra shlokau' (v.28) retained in Devanagari, excluded from count, stripped from transliteration; colophon excluded; Charaka Samhita Online Raktapitta Nidana page (https://www.carakasamhitaonline.com//index.php/Raktapitta_Nidana) cross-checked 2026-12-25 via text fetch — confirms verse numbering 1-29, rubrics, and both halves of vv.21 and 23 labelled with those numbers, with variant readings noted per-verse (vv.6, 10, 11, 22); no mula copied from CSO; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, so re-verify against NSP 1941/SARIT (CC BY-SA 3.0) and CSO terms before verified status or public release, as in earlier chapters.",
+  "verification_status": "draft",
+  "total_expected_verses": 29,
+  "is_sample_subset": false,
+  "updated_at": "2026-12-25T00:00:00Z",
+  "shlokas": [
+    {
+      "id": "CS.NI.2.1",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "1",
+      "sort_order": 1,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "अथातो रक्तपित्तनिदानं व्याख्यास्यामः ॥",
+      "transliteration": "athāto raktapittanidānaṃ vyākhyāsyāmaḥ ||",
+      "pada_breaks": [
+        "अथातो रक्तपित्तनिदानं व्याख्यास्यामः ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Source entry has no closing '//'; verse-final ॥ supplied by convention."
+    },
+    {
+      "id": "CS.NI.2.2",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "2",
+      "sort_order": 2,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः ॥",
+      "transliteration": "iti ha smāha bhagavānātreyaḥ ||",
+      "pada_breaks": [
+        "इति ह स्माह भगवानात्रेयः ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.3",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "3",
+      "sort_order": 3,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "पित्तं यथाभूतं लोहितपित्तमिति संज्ञां लभते, तद् व्याख्यास्यामः ॥",
+      "transliteration": "pittaṃ yathābhūtaṃ lohitapittamiti saṃjñāṃ labhate, tad vyākhyāsyāmaḥ ||",
+      "pada_breaks": [
+        "पित्तं यथाभूतं लोहितपित्तमिति संज्ञां लभते, तद् व्याख्यास्यामः ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.4",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "4",
+      "sort_order": 4,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "यदा जन्तुर्यवकोद्दालककोरदूषप्रायाण्यन्नानि भुङ्क्ते, भृशोष्णतीक्ष्णमपि चान्यदन्नजातं निष्पावमाषकुलत्थसूपक्षारोपसंहितं, दधिदधिमण्डोदश्वित्कट्वराम्लकाञ्जिकोपसेकं वा, वाराहमाहिषाविकमात्स्यगव्यपिशितं, पिण्याकपिण्डालुशुष्कशाकोपहितं, मूलकसर्षपलशुनकरञ्जशिग्रुमधुशिग्रु(खडयूष) भूस्तृणसुमुखसुरसकुठेरकगण्डीरकालमालकपर्णासक्षवकफणिज्झकोपदंशं, सुरासौवीरतुषोदकमैरेयमेदकमधूलकशुक्तकुवलबदराम्लप्रायानुपानं वा, पिष्टान्नोत्तरभूयिष्ठम्; उष्णाभितप्तो वाअतिमात्रमतिवेलं वाआमं पयः पिबति, पयसा समश्नाति रौहिणीकं, काणकपोतं वा सर्षपतैलक्षारसिद्धं, कुलत्थपिण्याकजाम्बवलकुचपक्वैः शौक्तिकैर्वा सह क्षीरं पिबत्युष्णाभितप्तः; तस्यैवमाचरतः पित्तं प्रकोपमापद्यते, लोहितं च स्वप्रमाणमतिवर्तते ।\nतस्मिन् प्रमाणातिवृत्ते पित्तं प्रकुपितं शरीरमनुसर्पद्यदेव यकृत्प्लीहप्रभवाणां लोहितवहानां च स्रोतसां लोहिताभिष्यन्दगुरूणि मुखान्यासाद्य प्रतिरुन्ध्यात् तदेव लोहितं दूषयति ॥",
+      "transliteration": "yadā janturyavakoddālakakoradūṣaprāyāṇyannāni bhuṅkte, bhṛśoṣṇatīkṣṇamapi cānyadannajātaṃ niṣpāvamāṣakulatthasūpakṣāropasaṃhitaṃ, dadhidadhimaṇḍodaśvitkaṭvarāmlakāñjikopasekaṃ vā, vārāhamāhiṣāvikamātsyagavyapiśitaṃ, piṇyākapiṇḍāluśuṣkaśākopahitaṃ, mūlakasarṣapalaśunakarañjaśigrumadhuśigru(khaḍayūṣa) bhūstṛṇasumukhasurasakuṭherakagaṇḍīrakālamālakaparṇāsakṣavakaphaṇijjhakopadaṃśaṃ, surāsauvīratuṣodakamaireyamedakamadhūlakaśuktakuvalabadarāmlaprāyānupānaṃ vā, piṣṭānnottarabhūyiṣṭham; uṣṇābhitapto vāatimātramativelaṃ vāāmaṃ payaḥ pibati, payasā samaśnāti rauhiṇīkaṃ, kāṇakapotaṃ vā sarṣapatailakṣārasiddhaṃ, kulatthapiṇyākajāmbavalakucapakvaiḥ śauktikairvā saha kṣīraṃ pibatyuṣṇābhitaptaḥ; tasyaivamācarataḥ pittaṃ prakopamāpadyate, lohitaṃ ca svapramāṇamativartate |\ntasmin pramāṇātivṛtte pittaṃ prakupitaṃ śarīramanusarpadyadeva yakṛtplīhaprabhavāṇāṃ lohitavahānāṃ ca srotasāṃ lohitābhiṣyandagurūṇi mukhānyāsādya pratirundhyāt tadeva lohitaṃ dūṣayati ||",
+      "pada_breaks": [
+        "यदा जन्तुर्यवकोद्दालककोरदूषप्रायाण्यन्नानि भुङ्क्ते, भृशोष्णतीक्ष्णमपि चान्यदन्नजातं निष्पावमाषकुलत्थसूपक्षारोपसंहितं, दधिदधिमण्डोदश्वित्कट्वराम्लकाञ्जिकोपसेकं वा, वाराहमाहिषाविकमात्स्यगव्यपिशितं, पिण्याकपिण्डालुशुष्कशाकोपहितं, मूलकसर्षपलशुनकरञ्जशिग्रुमधुशिग्रु(खडयूष) भूस्तृणसुमुखसुरसकुठेरकगण्डीरकालमालकपर्णासक्षवकफणिज्झकोपदंशं, सुरासौवीरतुषोदकमैरेयमेदकमधूलकशुक्तकुवलबदराम्लप्रायानुपानं वा, पिष्टान्नोत्तरभूयिष्ठम्; उष्णाभितप्तो वाअतिमात्रमतिवेलं वाआमं पयः पिबति, पयसा समश्नाति रौहिणीकं, काणकपोतं वा सर्षपतैलक्षारसिद्धं, कुलत्थपिण्याकजाम्बवलकुचपक्वैः शौक्तिकैर्वा सह क्षीरं पिबत्युष्णाभितप्तः; तस्यैवमाचरतः पित्तं प्रकोपमापद्यते, लोहितं च स्वप्रमाणमतिवर्तते ।",
+        "तस्मिन् प्रमाणातिवृत्ते पित्तं प्रकुपितं शरीरमनुसर्पद्यदेव यकृत्प्लीहप्रभवाणां लोहितवहानां च स्रोतसां लोहिताभिष्यन्दगुरूणि मुखान्यासाद्य प्रतिरुन्ध्यात् तदेव लोहितं दूषयति ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Parenthetical variant marker '(khaḍayūṣa)' retained exactly as sourced. Apparent readings vāatimātram / vāāmaṃ (missing avagraha) and anusarpadyadeva retained as sourced; verify vs NSP 1941."
+    },
+    {
+      "id": "CS.NI.2.5",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "5",
+      "sort_order": 5,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "संसर्गाल्लोहितप्रदूषणाल्लोहितगन्धवर्णानुविधानाच्च पित्तं लोहितपित्तमित्याचक्षते ॥",
+      "transliteration": "saṃsargāllohitapradūṣaṇāllohitagandhavarṇānuvidhānācca pittaṃ lohitapittamityācakṣate ||",
+      "pada_breaks": [
+        "संसर्गाल्लोहितप्रदूषणाल्लोहितगन्धवर्णानुविधानाच्च पित्तं लोहितपित्तमित्याचक्षते ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.6",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "6",
+      "sort_order": 6,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तस्येमानि पूर्वरूपाणि भवन्ति; तद्यथा---अनन्नाभिलाषः, भुक्तस्य विदाहः, शुक्ताम्लगन्धरस उद्गारः, छर्देरभीक्ष्णमागमनं, छर्दितस्य बीभत्सता, स्वरभेदो, गात्राणां सदनं, परिदाहः, मुखाद्धूमागम इव, लोहलोहितमत्स्यामगन्धित्वमिव चास्यस्य, रक्तहरितहारिद्रत्वमङ्गावयवशकृन्मूत्रस्वेदलालासिङ्गाणकास्यकर्णमल- पिडकोलिकापिडकानाम्, अङ्गवेदना, लोहितनीलपीतश्यावानामर्चिष्मतां च रूपाणां स्वप्ने दर्शनमभीक्ष्णमिति (लोहितपित्तपूर्वरूपाणि भवन्ति) ॥",
+      "transliteration": "tasyemāni pūrvarūpāṇi bhavanti; tadyathā---anannābhilāṣaḥ, bhuktasya vidāhaḥ, śuktāmlagandharasa udgāraḥ, charderabhīkṣṇamāgamanaṃ, charditasya bībhatsatā, svarabhedo, gātrāṇāṃ sadanaṃ, paridāhaḥ, mukhāddhūmāgama iva, lohalohitamatsyāmagandhitvamiva cāsyasya, raktaharitahāridratvamaṅgāvayavaśakṛnmūtrasvedalālāsiṅgāṇakāsyakarṇamala- piḍakolikāpiḍakānām, aṅgavedanā, lohitanīlapītaśyāvānāmarciṣmatāṃ ca rūpāṇāṃ svapne darśanamabhīkṣṇamiti (lohitapittapūrvarūpāṇi bhavanti) ||",
+      "pada_breaks": [
+        "तस्येमानि पूर्वरूपाणि भवन्ति; तद्यथा---अनन्नाभिलाषः, भुक्तस्य विदाहः, शुक्ताम्लगन्धरस उद्गारः, छर्देरभीक्ष्णमागमनं, छर्दितस्य बीभत्सता, स्वरभेदो, गात्राणां सदनं, परिदाहः, मुखाद्धूमागम इव, लोहलोहितमत्स्यामगन्धित्वमिव चास्यस्य, रक्तहरितहारिद्रत्वमङ्गावयवशकृन्मूत्रस्वेदलालासिङ्गाणकास्यकर्णमल- पिडकोलिकापिडकानाम्, अङ्गवेदना, लोहितनीलपीतश्यावानामर्चिष्मतां च रूपाणां स्वप्ने दर्शनमभीक्ष्णमिति (लोहितपित्तपूर्वरूपाणि भवन्ति) ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Hyphenated word-break 'mala- piḍakolikāpiḍakānām' and parenthetical closing '(lohitapittapūrvarūpāṇi bhavanti)' retained as sourced. Reading siṅgāṇaka retained (CSO cross-check reads siṅghāṇaka); verify vs NSP 1941."
+    },
+    {
+      "id": "CS.NI.2.7",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "7",
+      "sort_order": 7,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "उपद्रवास्तु खलु दौर्बल्यारोचकाविपाकश्वासकासज्वरातीसारशोफशोषपाण्डुरोगाः स्वरभेदश्च ॥",
+      "transliteration": "upadravāstu khalu daurbalyārocakāvipākaśvāsakāsajvarātīsāraśophaśoṣapāṇḍurogāḥ svarabhedaśca ||",
+      "pada_breaks": [
+        "उपद्रवास्तु खलु दौर्बल्यारोचकाविपाकश्वासकासज्वरातीसारशोफशोषपाण्डुरोगाः स्वरभेदश्च ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.8",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "8",
+      "sort_order": 8,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "मार्गौ पुनरस्य द्वौ ऊर्ध्वं, चाधश्च ।\nतद्बहुश्लेष्मणि शरीरे श्लेष्मसंसर्गादूर्ध्वं प्रतिपद्यमानं कर्णनासिकानेत्रास्येभ्यः प्रच्यवते, बहुवाते तु शरीरे वातसंसर्गादधः प्रतिपद्यमानं मूत्रपुरीषमार्गाभ्यां प्रच्यवते, बहुश्लेष्मवाते तु शरीरे श्लेष्मवातसंसर्गाद्द्वावपि मार्गौ प्रतिपद्यते, तौ मार्गौ प्रतिपद्यमानं सर्वेभ्य एव यथोक्तेभ्यः खेभ्यः प्रच्यवते शरीरस्य ॥",
+      "transliteration": "mārgau punarasya dvau ūrdhvaṃ, cādhaśca |\ntadbahuśleṣmaṇi śarīre śleṣmasaṃsargādūrdhvaṃ pratipadyamānaṃ karṇanāsikānetrāsyebhyaḥ pracyavate, bahuvāte tu śarīre vātasaṃsargādadhaḥ pratipadyamānaṃ mūtrapurīṣamārgābhyāṃ pracyavate, bahuśleṣmavāte tu śarīre śleṣmavātasaṃsargāddvāvapi mārgau pratipadyate, tau mārgau pratipadyamānaṃ sarvebhya eva yathoktebhyaḥ khebhyaḥ pracyavate śarīrasya ||",
+      "pada_breaks": [
+        "मार्गौ पुनरस्य द्वौ ऊर्ध्वं, चाधश्च ।",
+        "तद्बहुश्लेष्मणि शरीरे श्लेष्मसंसर्गादूर्ध्वं प्रतिपद्यमानं कर्णनासिकानेत्रास्येभ्यः प्रच्यवते, बहुवाते तु शरीरे वातसंसर्गादधः प्रतिपद्यमानं मूत्रपुरीषमार्गाभ्यां प्रच्यवते, बहुश्लेष्मवाते तु शरीरे श्लेष्मवातसंसर्गाद्द्वावपि मार्गौ प्रतिपद्यते, तौ मार्गौ प्रतिपद्यमानं सर्वेभ्य एव यथोक्तेभ्यः खेभ्यः प्रच्यवते शरीरस्य ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.9",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "9",
+      "sort_order": 9,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तत्र यदूर्ध्वभागं तत् साध्यं, विरेचनोपक्रमणीयत्वाद्बह्वौषधत्वाच्च; यदधोभागं तद्यथाप्यं, वमनोपक्रमणीयत्वादल्पौषधत्वाच्च; यदुभयभागं तदसाध्यं, वमनविरेचनायोगित्वादनौषधत्वाच्चेति ॥",
+      "transliteration": "tatra yadūrdhvabhāgaṃ tat sādhyaṃ, virecanopakramaṇīyatvādbahvauṣadhatvācca; yadadhobhāgaṃ tadyathāpyaṃ, vamanopakramaṇīyatvādalpauṣadhatvācca; yadubhayabhāgaṃ tadasādhyaṃ, vamanavirecanāyogitvādanauṣadhatvācceti ||",
+      "pada_breaks": [
+        "तत्र यदूर्ध्वभागं तत् साध्यं, विरेचनोपक्रमणीयत्वाद्बह्वौषधत्वाच्च; यदधोभागं तद्यथाप्यं, वमनोपक्रमणीयत्वादल्पौषधत्वाच्च; यदुभयभागं तदसाध्यं, वमनविरेचनायोगित्वादनौषधत्वाच्चेति ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.10",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "10",
+      "sort_order": 10,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "रक्तपित्तप्रकोपस्तु खलु पुरा दक्षयज्ञोद्ध्वंसे रुद्रकोपामर्षाग्निना प्राणिनां परिगतशरीरप्रणानामभवज्ज्वरमनु ॥",
+      "transliteration": "raktapittaprakopastu khalu purā dakṣayajñoddhvaṃse rudrakopāmarṣāgninā prāṇināṃ parigataśarīrapraṇānāmabhavajjvaramanu ||",
+      "pada_breaks": [
+        "रक्तपित्तप्रकोपस्तु खलु पुरा दक्षयज्ञोद्ध्वंसे रुद्रकोपामर्षाग्निना प्राणिनां परिगतशरीरप्रणानामभवज्ज्वरमनु ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Apparent corrupt reading parigataśarīrapraṇānām (short a in praṇa) retained as sourced; CSO cross-check reads parigataśarīraprāṇānām. Verify vs NSP 1941."
+    },
+    {
+      "id": "CS.NI.2.11",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "11",
+      "sort_order": 11,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तस्याशुकारिणो दावाग्नेरिवापतितस्यात्ययिकस्याशु प्रशान्त्यै प्रयतितव्यं मात्रां देशं कालं चाभिसमीक्ष्य संतर्पणेनापतर्पणेन वा मृदुमधुरशिशिरतिक्तकषायैरभ्यवहार्यैः प्रदेहपरिषेकावगाहसंस्पर्शनैर्वमनाद्यैर्वा तत्रावहितेनेति ॥",
+      "transliteration": "tasyāśukāriṇo dāvāgnerivāpatitasyātyayikasyāśu praśāntyai prayatitavyaṃ mātrāṃ deśaṃ kālaṃ cābhisamīkṣya saṃtarpaṇenāpatarpaṇena vā mṛdumadhuraśiśiratiktakaṣāyairabhyavahāryaiḥ pradehapariṣekāvagāhasaṃsparśanairvamanādyairvā tatrāvahiteneti ||",
+      "pada_breaks": [
+        "तस्याशुकारिणो दावाग्नेरिवापतितस्यात्ययिकस्याशु प्रशान्त्यै प्रयतितव्यं मात्रां देशं कालं चाभिसमीक्ष्य संतर्पणेनापतर्पणेन वा मृदुमधुरशिशिरतिक्तकषायैरभ्यवहार्यैः प्रदेहपरिषेकावगाहसंस्पर्शनैर्वमनाद्यैर्वा तत्रावहितेनेति ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Reading saṃtarpaṇena retained as sourced; CSO cross-check reads santarpaṇena. Verify vs NSP 1941."
+    },
+    {
+      "id": "CS.NI.2.12",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "12",
+      "sort_order": 12,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भवन्ति चात्र --- साध्यं लोहितपित्तं तद्यदूर्ध्वं प्रतिपद्यते ।\nविरेचनस्य योगित्वाद्बहुत्वाद्भेषजस्य च ॥",
+      "transliteration": "sādhyaṃ lohitapittaṃ tadyadūrdhvaṃ pratipadyate |\nvirecanasya yogitvādbahutvādbheṣajasya ca ||",
+      "pada_breaks": [
+        "भवन्ति चात्र --- साध्यं लोहितपित्तं तद्यदूर्ध्वं प्रतिपद्यते ।",
+        "विरेचनस्य योगित्वाद्बहुत्वाद्भेषजस्य च ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Rubric 'bhavanti cātra' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration."
+    },
+    {
+      "id": "CS.NI.2.13",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "13",
+      "sort_order": 13,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विरेचनं तु पित्तस्य जयार्थे परमौषधम् ।\nयश्च तत्रान्वयः श्लेष्मा तस्य चानधमं स्मृतम् ॥",
+      "transliteration": "virecanaṃ tu pittasya jayārthe paramauṣadham |\nyaśca tatrānvayaḥ śleṣmā tasya cānadhamaṃ smṛtam ||",
+      "pada_breaks": [
+        "विरेचनं तु पित्तस्य जयार्थे परमौषधम् ।",
+        "यश्च तत्रान्वयः श्लेष्मा तस्य चानधमं स्मृतम् ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.14",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "14",
+      "sort_order": 14,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भवेद्योगावहं तत्र मधुरं चैव भेषजम् ।\nतस्मात् साध्यं मतं रक्तं यदूर्ध्वं प्रतिपद्यते ॥",
+      "transliteration": "bhavedyogāvahaṃ tatra madhuraṃ caiva bheṣajam |\ntasmāt sādhyaṃ mataṃ raktaṃ yadūrdhvaṃ pratipadyate ||",
+      "pada_breaks": [
+        "भवेद्योगावहं तत्र मधुरं चैव भेषजम् ।",
+        "तस्मात् साध्यं मतं रक्तं यदूर्ध्वं प्रतिपद्यते ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.15",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "15",
+      "sort_order": 15,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रक्तं तु यदधोभागं तद्याप्यमिति निश्चितम् ।\nवमनस्याल्पयोगित्वादल्पत्वाद्भेषजस्य च ॥",
+      "transliteration": "raktaṃ tu yadadhobhāgaṃ tadyāpyamiti niścitam |\nvamanasyālpayogitvādalpatvādbheṣajasya ca ||",
+      "pada_breaks": [
+        "रक्तं तु यदधोभागं तद्याप्यमिति निश्चितम् ।",
+        "वमनस्याल्पयोगित्वादल्पत्वाद्भेषजस्य च ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.16",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "16",
+      "sort_order": 16,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वमनं हि न पित्तस्य हरणे श्रेष्ठमुच्यते ।\nयश्च तत्रान्वयो वायुस्तच्छान्तौ चावरं स्मृतम् ॥",
+      "transliteration": "vamanaṃ hi na pittasya haraṇe śreṣṭhamucyate |\nyaśca tatrānvayo vāyustacchāntau cāvaraṃ smṛtam ||",
+      "pada_breaks": [
+        "वमनं हि न पित्तस्य हरणे श्रेष्ठमुच्यते ।",
+        "यश्च तत्रान्वयो वायुस्तच्छान्तौ चावरं स्मृतम् ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.17",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "17",
+      "sort_order": 17,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तच्चायोगावहं तत्र कषायं तिक्तकानि च ।\nतस्माद्याप्यं समाख्यातं यदुक्तमनुलोमगम् ॥",
+      "transliteration": "taccāyogāvahaṃ tatra kaṣāyaṃ tiktakāni ca |\ntasmādyāpyaṃ samākhyātaṃ yaduktamanulomagam ||",
+      "pada_breaks": [
+        "तच्चायोगावहं तत्र कषायं तिक्तकानि च ।",
+        "तस्माद्याप्यं समाख्यातं यदुक्तमनुलोमगम् ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.18",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "18",
+      "sort_order": 18,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रक्तपित्तं तु यन्मार्गौ द्वावपि प्रतिपद्यते ।\nअसाध्यमिति तज्ज्ञेयं पूर्वोक्तादेव कारणात् ॥",
+      "transliteration": "raktapittaṃ tu yanmārgau dvāvapi pratipadyate |\nasādhyamiti tajjñeyaṃ pūrvoktādeva kāraṇāt ||",
+      "pada_breaks": [
+        "रक्तपित्तं तु यन्मार्गौ द्वावपि प्रतिपद्यते ।",
+        "असाध्यमिति तज्ज्ञेयं पूर्वोक्तादेव कारणात् ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.19",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "19",
+      "sort_order": 19,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नहि संशोधनं किंचिदस्त्यस्य प्रतिमार्गगम् ।\nप्रतिमार्गं च हरणं रक्तपित्ते विधीयते ॥",
+      "transliteration": "nahi saṃśodhanaṃ kiṃcidastyasya pratimārgagam |\npratimārgaṃ ca haraṇaṃ raktapitte vidhīyate ||",
+      "pada_breaks": [
+        "नहि संशोधनं किंचिदस्त्यस्य प्रतिमार्गगम् ।",
+        "प्रतिमार्गं च हरणं रक्तपित्ते विधीयते ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.20",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "20",
+      "sort_order": 20,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एवमेवोपशमनं सर्वशो नास्य विद्यते ।\nसंसृष्टेषु च दोषेषु सर्वजिच्छमनं मतम् ॥",
+      "transliteration": "evamevopaśamanaṃ sarvaśo nāsya vidyate |\nsaṃsṛṣṭeṣu ca doṣeṣu sarvajicchamanaṃ matam ||",
+      "pada_breaks": [
+        "एवमेवोपशमनं सर्वशो नास्य विद्यते ।",
+        "संसृष्टेषु च दोषेषु सर्वजिच्छमनं मतम् ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.21",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "21",
+      "sort_order": 21,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इत्युक्तं त्रिविधोदर्कं रक्तं मार्गविशेषतः ।\nएभ्यस्तु खलु हेतुभ्यः किंचित्साध्यं न सिध्यति ॥",
+      "transliteration": "ityuktaṃ trividhodarkaṃ raktaṃ mārgaviśeṣataḥ |\nebhyastu khalu hetubhyaḥ kiṃcitsādhyaṃ na sidhyati ||",
+      "pada_breaks": [
+        "इत्युक्तं त्रिविधोदर्कं रक्तं मार्गविशेषतः ।",
+        "एभ्यस्तु खलु हेतुभ्यः किंचित्साध्यं न सिध्यति ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Boundary straddle: opening half (ityuktaṃ trividhodarkaṃ raktaṃ mārgaviśeṣataḥ/) is trailing fragment of source 18-20 entry; closing half (ebhyastu khalu hetubhyaḥ...) opens source 21-22 entry; combined as one verse per sequential //-segment count. CSO cross-check labels both halves 21."
+    },
+    {
+      "id": "CS.NI.2.22",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "22",
+      "sort_order": 22,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्रेष्योपकरणाभावाअद्दौरात्म्याद्वैद्यदोषतः ।\nअकर्मतश्च साध्यत्वं कश्चिद्रोगोअतिवर्तते ॥",
+      "transliteration": "preṣyopakaraṇābhāvāaddaurātmyādvaidyadoṣataḥ |\nakarmataśca sādhyatvaṃ kaścidrogoativartate ||",
+      "pada_breaks": [
+        "प्रेष्योपकरणाभावाअद्दौरात्म्याद्वैद्यदोषतः ।",
+        "अकर्मतश्च साध्यत्वं कश्चिद्रोगोअतिवर्तते ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Apparent corrupt readings preṣyopakaraṇābhāvāaddaurātmyād (double ā) and rogoativartate (missing avagraha) retained as sourced; CSO cross-check reads preṣyopakaraṇābhāvāddaurātmyād and rogo'tivartate. Verify vs NSP 1941."
+    },
+    {
+      "id": "CS.NI.2.23",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "23",
+      "sort_order": 23,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तत्रासाध्यत्वमेकं स्यात् साध्ययाप्यपरिक्रमात् ।\nरक्तपित्तस्य विज्ञानमिदं तस्योपदिश्यते ॥",
+      "transliteration": "tatrāsādhyatvamekaṃ syāt sādhyayāpyaparikramāt |\nraktapittasya vijñānamidaṃ tasyopadiśyate ||",
+      "pada_breaks": [
+        "तत्रासाध्यत्वमेकं स्यात् साध्ययाप्यपरिक्रमात् ।",
+        "रक्तपित्तस्य विज्ञानमिदं तस्योपदिश्यते ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Boundary straddle: opening half (tatrāsādhyatvamekaṃ syāt sādhyayāpyaparikramāt/) is trailing fragment of source 21-22 entry; closing half (raktapittasya vijñānamidaṃ...) opens source 23-26 entry; combined as one verse per sequential //-segment count. CSO cross-check labels both halves 23."
+    },
+    {
+      "id": "CS.NI.2.24",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "24",
+      "sort_order": 24,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यत् कृष्णमथवा नीलं यद्वा शक्रधनुष्प्रभम् ।\nरक्तपित्तमसाध्यं तद्वाससो रञ्जनं च यत् ॥",
+      "transliteration": "yat kṛṣṇamathavā nīlaṃ yadvā śakradhanuṣprabham |\nraktapittamasādhyaṃ tadvāsaso rañjanaṃ ca yat ||",
+      "pada_breaks": [
+        "यत् कृष्णमथवा नीलं यद्वा शक्रधनुष्प्रभम् ।",
+        "रक्तपित्तमसाध्यं तद्वाससो रञ्जनं च यत् ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.25",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "25",
+      "sort_order": 25,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भृशं पूत्यतिमात्रं च सर्वोपद्रववच्च यत् ।\nबलमांसक्षये यच्च तच्च रक्तमसिद्धिमत् ॥",
+      "transliteration": "bhṛśaṃ pūtyatimātraṃ ca sarvopadravavacca yat |\nbalamāṃsakṣaye yacca tacca raktamasiddhimat ||",
+      "pada_breaks": [
+        "भृशं पूत्यतिमात्रं च सर्वोपद्रववच्च यत् ।",
+        "बलमांसक्षये यच्च तच्च रक्तमसिद्धिमत् ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.26",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "26",
+      "sort_order": 26,
+      "meter": "Padya",
+      "sanskrit_devanagari": "येन चोपहतो रक्तं रक्तपित्तेन मानवः ।\nपश्येद्दृश्यं वियच्चापि तच्चासाध्यं न संशयः ॥",
+      "transliteration": "yena copahato raktaṃ raktapittena mānavaḥ |\npaśyeddṛśyaṃ viyaccāpi taccāsādhyaṃ na saṃśayaḥ ||",
+      "pada_breaks": [
+        "येन चोपहतो रक्तं रक्तपित्तेन मानवः ।",
+        "पश्येद्दृश्यं वियच्चापि तच्चासाध्यं न संशयः ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.27",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "27",
+      "sort_order": 27,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तत्रासाध्यं परित्याज्यं, याप्यं यत्नेन यापयेत् ।\nसाध्यं चावहितः सिद्धैर्भेषजैः साधयेद्भिषक् ॥",
+      "transliteration": "tatrāsādhyaṃ parityājyaṃ, yāpyaṃ yatnena yāpayet |\nsādhyaṃ cāvahitaḥ siddhairbheṣajaiḥ sādhayedbhiṣak ||",
+      "pada_breaks": [
+        "तत्रासाध्यं परित्याज्यं, याप्यं यत्नेन यापयेत् ।",
+        "साध्यं चावहितः सिद्धैर्भेषजैः साधयेद्भिषक् ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft"
+    },
+    {
+      "id": "CS.NI.2.28",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "28",
+      "sort_order": 28,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तत्र श्लोकौ --- कारणं नामनिर्वृत्तिं पूर्वरूपाण्युपद्रवान् ।\nमार्गौ दोषानुबन्धं च साध्यत्वं न च हेतुमत् ॥",
+      "transliteration": "kāraṇaṃ nāmanirvṛttiṃ pūrvarūpāṇyupadravān |\nmārgau doṣānubandhaṃ ca sādhyatvaṃ na ca hetumat ||",
+      "pada_breaks": [
+        "तत्र श्लोकौ --- कारणं नामनिर्वृत्तिं पूर्वरूपाण्युपद्रवान् ।",
+        "मार्गौ दोषानुबन्धं च साध्यत्वं न च हेतुमत् ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Rubric 'tatra ślokau' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration. Devanagari contains replacement characters in pūrvarūpāṇi as sourced; IAST intact."
+    },
+    {
+      "id": "CS.NI.2.29",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "verse_number": "29",
+      "sort_order": 29,
+      "meter": "Padya",
+      "sanskrit_devanagari": "निदाने रक्तपित्तस्य व्याजहार पुनर्वसुः ।\nवीतमोहरजोदोषलोभमानमदस्पृहः ॥",
+      "transliteration": "nidāne raktapittasya vyājahāra punarvasuḥ |\nvītamoharajodoṣalobhamānamadaspṛhaḥ ||",
+      "pada_breaks": [
+        "निदाने रक्तपित्तस्य व्याजहार पुनर्वसुः ।",
+        "वीतमोहरजोदोषलोभमानमदस्पृहः ॥"
+      ],
+      "source_edition": "caraka.net (Nidana Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Colophon excluded from verse count (ityagniveśakṛte tantre carakapratisaṃskṛte nidānasthāne raktapittanidānaṃ nāma dvitīyo'dhyāyaḥ follows in source colophons)."
+    }
+  ]
+}

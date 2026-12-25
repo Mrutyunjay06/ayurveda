@@ -1,0 +1,532 @@
+{
+  "schema_version": "1.0.0",
+  "grantha": "charaka",
+  "grantha_code": "CS",
+  "sthana": "kalpasthana",
+  "sthana_code": "KA",
+  "adhyaya": 1,
+  "title_en": "Madanakalpadhyaya",
+  "title_sanskrit": "मदनकल्पाध्यायः",
+  "summary_note": "Madanaphala Kalpa, opening chapter of Kalpasthana: purpose of the sthana (combining vamana/virechana drugs with wholesome adjuncts for varied, palatable formulations); definitions of vamana and virechana and the mode of action of evacuative drugs (ushna, tikshna, sukshma, vyavayi, vikashi; upward vs downward action); the six vamana drugs (madana, jimutaka, ikshvaku, dhamargava, kutaja, kritavedhana) and nine virechana drugs (shyama, trivrit, chaturangula, tilvaka, mahavriksha, saptala, shankhini, danti, dravanti); desha (jangala, anupa, sadharana), collection seasons by plant part, storage, and dosha-wise anupana; madanaphala as best vamana drug (anapayitva), collection between vasanta and grishma under Pushya/Ashvayuj/Mrigashiras, curing in kusha and dung in a grain heap for eight nights; patient preparation (snehana, svedana, kapha-utkleshana diet), dose (phalapippali fistful soaked in kovidaradi kashaya, with madhu and saindhava, mantra); madhu-saindhava in all vamana yogas; and 133 madana formulations enumerated in summary (kashaya, matra/varti, kshira-ghrita, phanita-churna, ghreya, leha, modaka, utkarika, shashkuli, pupa, shadava etc.), with synonyms madana, karahata, ratha, pinditaka, phala, shvasana.",
+  "source_edition": "caraka.net, Kalpa Sthana Ch. 1 (https://www.caraka.net/ch/7/1, API https://www.caraka.net/api/v1/chapter/7/1) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 28 grouped entries resolved into 30 verses with boundaries/numbering cross-checked against SARIT TEI e-text of NSP 1941 per-verse records via vedicsamhita.in /ayurveda/caraka/7/1 (30 records, retrieved 2026-12-25); v.2 absent from caraka.net, supplied from SARIT TEI NSP 1941, flagged per-verse; 7 verses carry notes (SARIT-divergence, caraka.net retained, none emended; rubric/supply notes); summary rubric retained in Devanagari with ---, stripped from transliteration, uncounted (v.28); meter from SARIT prose/verse class (Gadya vv.1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26; generic Padya otherwise, not individually scanned; summary-rubric verse classed Padya); CSO cross-check not performed this batch, live re-check queued; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, SARIT is CC BY-SA 3.0, so re-verify against NSP 1941/SARIT and CSO terms before verified status or public release, as in earlier chapters.",
+  "verification_status": "draft",
+  "total_expected_verses": 30,
+  "is_sample_subset": false,
+  "updated_at": "2026-12-25T00:00:00Z",
+  "shlokas": [
+    {
+      "id": "CS.KA.1.1",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "1",
+      "sort_order": 1,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "अथातो मदनकल्पं व्याख्यास्यामः॥",
+      "transliteration": "athāto madanakalpaṃ vyākhyāsyāmaḥ//",
+      "pada_breaks": [
+        "अथातो मदनकल्पं व्याख्यास्यामः॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.2",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "2",
+      "sort_order": 2,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः॥",
+      "transliteration": "iti ha smāha bhagavānātreyaḥ//",
+      "pada_breaks": [
+        "इति ह स्माह भगवानात्रेयः॥"
+      ],
+      "source_edition": "SARIT TEI NSP 1941 via vedicsamhita.in (Kalpa Sthana Ch. 1) — supplied, caraka.net missing; draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Verse absent from caraka.net (source row repeats opening formula; Sanskrit not transcribed) — supplied Devanagari + IAST from SARIT TEI e-text of NSP 1941 via vedicsamhita.in, noted here and in source_edition; re-verify against NSP 1941 print."
+    },
+    {
+      "id": "CS.KA.1.3",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "3",
+      "sort_order": 3,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "अथ खलु वमनविरेचनार्ह्तं वमनविरेचनद्रव्याणां सुखोपभोगतमैः सहान्यैर्द्रव्यैर्विविधैः कल्पनार्थं - भेदार्थं विभागार्थं चेत्यर्थः, तद्योगानां च क्रियाविधेः सुखोपायस्य सम्यगुपकल्पनार्थं कल्पस्थानमुपदेक्ष्यामोअग्निवेश!॥",
+      "transliteration": "atha khalu vamanavirecanārhtaṃ vamanavirecanadravyāṇāṃ sukhopabhogatamaiḥ sahānyairdravyairvividhaiḥ kalpanārthaṃ - bhedārthaṃ vibhāgārthaṃ cetyarthaḥ, tadyogānāṃ ca kriyāvidheḥ sukhopāyasya samyagupakalpanārthaṃ kalpasthānamupadekṣyāmoagniveśa!//",
+      "pada_breaks": [
+        "अथ खलु वमनविरेचनार्ह्तं वमनविरेचनद्रव्याणां सुखोपभोगतमैः सहान्यैर्द्रव्यैर्विविधैः कल्पनार्थं - भेदार्थं विभागार्थं चेत्यर्थः, तद्योगानां च क्रियाविधेः सुखोपायस्य सम्यगुपकल्पनार्थं कल्पस्थानमुपदेक्ष्यामोअग्निवेश!॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): kalpasthānamupadekṣyāmoagniveśa!// vs SARIT kalpasthānamupadekṣyāmo 'gniveśa!//."
+    },
+    {
+      "id": "CS.KA.1.4",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "4",
+      "sort_order": 4,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तत्र दोषहरणमूर्ध्वभागं वमनसंज्ञकम्, अधोभागं विरेचनसंज्ञकम्; उभयं वा शरीरमलविरेचनाद्विरेचनसंज्ञां लभते॥",
+      "transliteration": "tatra doṣaharaṇamūrdhvabhāgaṃ vamanasaṃjñakam, adhobhāgaṃ virecanasaṃjñakam; ubhayaṃ vā śarīramalavirecanādvirecanasaṃjñāṃ labhate//",
+      "pada_breaks": [
+        "तत्र दोषहरणमूर्ध्वभागं वमनसंज्ञकम्, अधोभागं विरेचनसंज्ञकम्; उभयं वा शरीरमलविरेचनाद्विरेचनसंज्ञां लभते॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.5",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "5",
+      "sort_order": 5,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तत्रोष्ण-तीक्ष्ण-सूक्ष्म-व्यवायि-विकाशीन्यौषधानि स्ववीर्येण हृदयमुपेत्य धमनीरनुसृत्य स्थूलाणुस्रोतोभ्यः केवलं शरीरगतं दोषसंघातमाग्नेयत्वाद् विष्यन्दयन्ति, तैक्ष्ण्याद् विच्छिन्दन्ति, स विच्छिन्नः परिप्लवन् स्नेहभाविते काये स्नेहाक्तभाजनस्थमिव क्षौद्रमसज्जन्नणुप्रवणभावादामाशयमागम्योदानप्रणुन्नोअग्निवाय्वात्मकत्वादूर्ध्वभागप्रभावादौषधस्योर्ध्वमुत्क्षिप्यते, सलिलपृथिव्यात्मकत्वादधोभागप्रभावाच्चौषधस्याधः प्रवर्तते, उभयतश्चोभयगुणत्वात्। इति लक्षणोद्देशः॥",
+      "transliteration": "tatroṣṇa-tīkṣṇa-sūkṣma-vyavāyi-vikāśīnyauṣadhāni svavīryeṇa hṛdayamupetya dhamanīranusṛtya sthūlāṇusrotobhyaḥ kevalaṃ śarīragataṃ doṣasaṃghātamāgneyatvād viṣyandayanti, taikṣṇyād vicchindanti, sa vicchinnaḥ pariplavan snehabhāvite kāye snehāktabhājanasthamiva kṣaudramasajjannaṇupravaṇabhāvādāmāśayamāgamyodānapraṇunnoagnivāyvātmakatvādūrdhvabhāgaprabhāvādauṣadhasyordhvamutkṣipyate, salilapṛthivyātmakatvādadhobhāgaprabhāvāccauṣadhasyādhaḥ pravartate, ubhayataścobhayaguṇatvāt/ iti lakṣaṇoddeśaḥ//",
+      "pada_breaks": [
+        "तत्रोष्ण-तीक्ष्ण-सूक्ष्म-व्यवायि-विकाशीन्यौषधानि स्ववीर्येण हृदयमुपेत्य धमनीरनुसृत्य स्थूलाणुस्रोतोभ्यः केवलं शरीरगतं दोषसंघातमाग्नेयत्वाद् विष्यन्दयन्ति, तैक्ष्ण्याद् विच्छिन्दन्ति, स विच्छिन्नः परिप्लवन् स्नेहभाविते काये स्नेहाक्तभाजनस्थमिव क्षौद्रमसज्जन्नणुप्रवणभावादामाशयमागम्योदानप्रणुन्नोअग्निवाय्वात्मकत्वादूर्ध्वभागप्रभावादौषधस्योर्ध्वमुत्क्षिप्यते, सलिलपृथिव्यात्मकत्वादधोभागप्रभावाच्चौषधस्याधः प्रवर्तते, उभयतश्चोभयगुणत्वात्। इति लक्षणोद्देशः॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): kṣaudramasajjannaṇupravaṇabhāvādāmāśayamāgamyodānapraṇunnoagnivāyvātmakatvādūrdhvabhāgaprabhāvādauṣadhasyordhvamutkṣipyate, vs SARIT kṣaudramasajjannaṇupravaṇabhāvādāmāśayamāgamyodānapraṇunno 'gnivāyvātmakatvādūrdhvabhāgaprabhāvādauṣadhasyordhvamutkṣipyate,."
+    },
+    {
+      "id": "CS.KA.1.6",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "6",
+      "sort_order": 6,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तत्र फल-जीमूतकेक्ष्वाकु-धामार्गव-कुटज-कृतवेधनानां, श्यामा-त्रिवृच्चतुरङ्गुल-तिल्वक-महावृक्ष-सप्तला-शाङ्खिनी-दन्ती-द्रवन्तीनां च, नानाविधदेशकालसंभवास्वाद-रस-वीर्य-विपाक-प्रभावग्रहणाद् देह-दोष-प्रकृति-वयो-बलाग्नि-भक्ति-सात्म्य-रोगावस्थादीनां नानाप्रभाववत्त्वाच्च, विचित्रगन्ध-वर्ण-रस-स्पर्शानामुपयोगसुखार्थमसंख्येयसंयोगानामपि च सतां द्रव्याणां विकल्पमार्गोपदर्शनार्थं षड्विरेचनयोगशतानि व्याख्यास्यामः॥",
+      "transliteration": "tatra phala-jīmūtakekṣvāku-dhāmārgava-kuṭaja-kṛtavedhanānāṃ, śyāmā-trivṛccaturaṅgula-tilvaka-mahāvṛkṣa-saptalā-śāṅkhinī-dantī-dravantīnāṃ ca, nānāvidhadeśakālasaṃbhavāsvāda-rasa-vīrya-vipāka-prabhāvagrahaṇād deha-doṣa-prakṛti-vayo-balāgni-bhakti-sātmya-rogāvasthādīnāṃ nānāprabhāvavattvācca, vicitragandha-varṇa-rasa-sparśānāmupayogasukhārthamasaṃkhyeyasaṃyogānāmapi ca satāṃ dravyāṇāṃ vikalpamārgopadarśanārthaṃ ṣaḍvirecanayogaśatāni vyākhyāsyāmaḥ//",
+      "pada_breaks": [
+        "तत्र फल-जीमूतकेक्ष्वाकु-धामार्गव-कुटज-कृतवेधनानां, श्यामा-त्रिवृच्चतुरङ्गुल-तिल्वक-महावृक्ष-सप्तला-शाङ्खिनी-दन्ती-द्रवन्तीनां च, नानाविधदेशकालसंभवास्वाद-रस-वीर्य-विपाक-प्रभावग्रहणाद् देह-दोष-प्रकृति-वयो-बलाग्नि-भक्ति-सात्म्य-रोगावस्थादीनां नानाप्रभाववत्त्वाच्च, विचित्रगन्ध-वर्ण-रस-स्पर्शानामुपयोगसुखार्थमसंख्येयसंयोगानामपि च सतां द्रव्याणां विकल्पमार्गोपदर्शनार्थं षड्विरेचनयोगशतानि व्याख्यास्यामः॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.7",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "7",
+      "sort_order": 7,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तानि तु द्रव्याणि देश-काल-गुण-भाजन-संपद्वीर्यबलाधानात् क्रियासमर्थतमानि भवन्ति॥",
+      "transliteration": "tāni tu dravyāṇi deśa-kāla-guṇa-bhājana-saṃpadvīryabalādhānāt kriyāsamarthatamāni bhavanti//",
+      "pada_breaks": [
+        "तानि तु द्रव्याणि देश-काल-गुण-भाजन-संपद्वीर्यबलाधानात् क्रियासमर्थतमानि भवन्ति॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.8",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "8",
+      "sort_order": 8,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "त्रिविधः खलु देशः-जाङ्गलः, आनूपः, साधारणश्चेति। तत्र जाङ्गलः पर्याकाशभूयिष्ठः, तरुभिरपिच कदर-खदिरासनाश्वकर्ण-धव-तिनिश-शल्लकीसाल-सोमवल्क-बदरी-तिन्दुकाश्वत्थ-वटामलकीव-नगहनः, अनेकशमी-ककुभ-शिंशपाप्रायः, स्थिरशुष्कपवनबलविधूयमानप्रवृत्यत्तरुणविटपः, प्रततमृगतृष्णिकोपगूढतनुखरपरुषसिकताशर्कराबहुलः, लावतित्तिरिचकोरानुचरितभूमिभागः, वातपित्तबहुलः, स्थिरकठिनमनुष्यप्रायो ज्ञेयः; अथानूपो हिन्तालतमालनारिकेलकदलीवनगहनः, सरित्समुद्रपर्यन्तप्रायः, शिशिरपवनबहुलः, वञ्जुलवानीरोपणोभिततीराभिः सरिद्भिरुपगतभूमिभागः, क्षितिधरनिकुञ्जोपशोभितः, मन्दपवनानुवीजितक्षितिरुहगहनः, अनेकवनराजीपुष्पितवनगहनभूमिभागः, स्निग्धतरुप्रतानोपगूढः, हंस-चक्रवाक-बलाका-नन्दीमुख-पुण्डरीक-कादम्ब-मद्गु-भृङ्गराज-शतपत्र-मत्तकोकिलानुनादिततरुविटपः, सुकुमारपुरुषः, पवनकफप्रायो ज्ञेयः; अनयोरेव द्वयोर्देशयोर्वीरुद्वनस्पतिवानस्पत्यशकुनिमृगगणयुतः स्थिरसुकुमारबलवर्णसंहननोपपन्नसाधारणगुणयुक्तपुरुषः साधारणो ज्ञेयः॥",
+      "transliteration": "trividhaḥ khalu deśaḥ-jāṅgalaḥ, ānūpaḥ, sādhāraṇaśceti/ tatra jāṅgalaḥ paryākāśabhūyiṣṭhaḥ, tarubhirapica kadara-khadirāsanāśvakarṇa-dhava-tiniśa-śallakīsāla-somavalka-badarī-tindukāśvattha-vaṭāmalakīva-nagahanaḥ, anekaśamī-kakubha-śiṃśapāprāyaḥ, sthiraśuṣkapavanabalavidhūyamānapravṛtyattaruṇaviṭapaḥ, pratatamṛgatṛṣṇikopagūḍhatanukharaparuṣasikatāśarkarābahulaḥ, lāvatittiricakorānucaritabhūmibhāgaḥ, vātapittabahulaḥ, sthirakaṭhinamanuṣyaprāyo jñeyaḥ; athānūpo hintālatamālanārikelakadalīvanagahanaḥ, saritsamudraparyantaprāyaḥ, śiśirapavanabahulaḥ, vañjulavānīropaṇobhitatīrābhiḥ saridbhirupagatabhūmibhāgaḥ, kṣitidharanikuñjopaśobhitaḥ, mandapavanānuvījitakṣitiruhagahanaḥ, anekavanarājīpuṣpitavanagahanabhūmibhāgaḥ, snigdhatarupratānopagūḍhaḥ, haṃsa-cakravāka-balākā-nandīmukha-puṇḍarīka-kādamba-madgu-bhṛṅgarāja-śatapatra-mattakokilānunāditataruviṭapaḥ, sukumārapuruṣaḥ, pavanakaphaprāyo jñeyaḥ; anayoreva dvayordeśayorvīrudvanaspativānaspatyaśakunimṛgagaṇayutaḥ sthirasukumārabalavarṇasaṃhananopapannasādhāraṇaguṇayuktapuruṣaḥ sādhāraṇo jñeyaḥ//",
+      "pada_breaks": [
+        "त्रिविधः खलु देशः-जाङ्गलः, आनूपः, साधारणश्चेति। तत्र जाङ्गलः पर्याकाशभूयिष्ठः, तरुभिरपिच कदर-खदिरासनाश्वकर्ण-धव-तिनिश-शल्लकीसाल-सोमवल्क-बदरी-तिन्दुकाश्वत्थ-वटामलकीव-नगहनः, अनेकशमी-ककुभ-शिंशपाप्रायः, स्थिरशुष्कपवनबलविधूयमानप्रवृत्यत्तरुणविटपः, प्रततमृगतृष्णिकोपगूढतनुखरपरुषसिकताशर्कराबहुलः, लावतित्तिरिचकोरानुचरितभूमिभागः, वातपित्तबहुलः, स्थिरकठिनमनुष्यप्रायो ज्ञेयः; अथानूपो हिन्तालतमालनारिकेलकदलीवनगहनः, सरित्समुद्रपर्यन्तप्रायः, शिशिरपवनबहुलः, वञ्जुलवानीरोपणोभिततीराभिः सरिद्भिरुपगतभूमिभागः, क्षितिधरनिकुञ्जोपशोभितः, मन्दपवनानुवीजितक्षितिरुहगहनः, अनेकवनराजीपुष्पितवनगहनभूमिभागः, स्निग्धतरुप्रतानोपगूढः, हंस-चक्रवाक-बलाका-नन्दीमुख-पुण्डरीक-कादम्ब-मद्गु-भृङ्गराज-शतपत्र-मत्तकोकिलानुनादिततरुविटपः, सुकुमारपुरुषः, पवनकफप्रायो ज्ञेयः; अनयोरेव द्वयोर्देशयोर्वीरुद्वनस्पतिवानस्पत्यशकुनिमृगगणयुतः स्थिरसुकुमारबलवर्णसंहननोपपन्नसाधारणगुणयुक्तपुरुषः साधारणो ज्ञेयः॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.9",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "9",
+      "sort_order": 9,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तत्र देशे साधारणे जाङ्गले वा यथाकालं शिशिरातपपवनसलिलसेविते समे शुचौ प्रदक्षिणोदके श्मशान-चैत्य-देवयजनागार-सभा-श्वभ्राराम-वल्मीकोषरविरहिते कुशरोहिषास्तीर्णे स्निग्धकृष्णमधुरमृत्तिके सुवर्णवर्णमधुरमृत्तिके वा मृदावफालकृष्टेअनुपहतेअन्यैर्बलवत्तरैर्द्रुमैरौषधानि जातानि प्रशस्यन्ते॥",
+      "transliteration": "tatra deśe sādhāraṇe jāṅgale vā yathākālaṃ śiśirātapapavanasalilasevite same śucau pradakṣiṇodake śmaśāna-caitya-devayajanāgāra-sabhā-śvabhrārāma-valmīkoṣaravirahite kuśarohiṣāstīrṇe snigdhakṛṣṇamadhuramṛttike suvarṇavarṇamadhuramṛttike vā mṛdāvaphālakṛṣṭeanupahateanyairbalavattarairdrumairauṣadhāni jātāni praśasyante//",
+      "pada_breaks": [
+        "तत्र देशे साधारणे जाङ्गले वा यथाकालं शिशिरातपपवनसलिलसेविते समे शुचौ प्रदक्षिणोदके श्मशान-चैत्य-देवयजनागार-सभा-श्वभ्राराम-वल्मीकोषरविरहिते कुशरोहिषास्तीर्णे स्निग्धकृष्णमधुरमृत्तिके सुवर्णवर्णमधुरमृत्तिके वा मृदावफालकृष्टेअनुपहतेअन्यैर्बलवत्तरैर्द्रुमैरौषधानि जातानि प्रशस्यन्ते॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): mṛdāvaphālakṛṣṭeanupahateanyairbalavattarairdrumairauṣadhāni vs SARIT mṛdāvaphālakṛṣṭe 'nupahate 'nyairbalavattarairdrumairauṣadhāni."
+    },
+    {
+      "id": "CS.KA.1.10",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "10",
+      "sort_order": 10,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तत्र यानि कालजातान्युपागतसंपूर्णप्रमाण-रसवीर्य-गन्धानि कालातपाग्निसलिलपवनजन्तुभिरनुपहतगन्ध-वर्ण-रस-स्पर्श-प्रभावाणि प्रत्यग्राण्युदीच्यां दिशि स्थितानि; तेषां शाखापलाशमचिरप्ररूढं वर्षावसन्तयोर्ग्राह्यं, ग्रीष्मे मूलानि शिशिरे वा शीर्णप्ररूढपर्णानां, शरदि त्वक्कन्दक्षीराणि, हेमन्ते साराणि, यथर्तु पुष्पफलमिति; मङ्गलाचारः कल्याणवृत्तः शुचिः शुक्लवासाः संपूज्य देवता अश्विनौ गोब्राह्मणांश्च कृतोपवासः प्राङ्मुख उदङ्मुखो वा गृह्णीयात्॥",
+      "transliteration": "tatra yāni kālajātānyupāgatasaṃpūrṇapramāṇa-rasavīrya-gandhāni kālātapāgnisalilapavanajantubhiranupahatagandha-varṇa-rasa-sparśa-prabhāvāṇi pratyagrāṇyudīcyāṃ diśi sthitāni; teṣāṃ śākhāpalāśamaciraprarūḍhaṃ varṣāvasantayorgrāhyaṃ, grīṣme mūlāni śiśire vā śīrṇaprarūḍhaparṇānāṃ, śaradi tvakkandakṣīrāṇi, hemante sārāṇi, yathartu puṣpaphalamiti; maṅgalācāraḥ kalyāṇavṛttaḥ śuciḥ śuklavāsāḥ saṃpūjya devatā aśvinau gobrāhmaṇāṃśca kṛtopavāsaḥ prāṅmukha udaṅmukho vā gṛhṇīyāt//",
+      "pada_breaks": [
+        "तत्र यानि कालजातान्युपागतसंपूर्णप्रमाण-रसवीर्य-गन्धानि कालातपाग्निसलिलपवनजन्तुभिरनुपहतगन्ध-वर्ण-रस-स्पर्श-प्रभावाणि प्रत्यग्राण्युदीच्यां दिशि स्थितानि; तेषां शाखापलाशमचिरप्ररूढं वर्षावसन्तयोर्ग्राह्यं, ग्रीष्मे मूलानि शिशिरे वा शीर्णप्ररूढपर्णानां, शरदि त्वक्कन्दक्षीराणि, हेमन्ते साराणि, यथर्तु पुष्पफलमिति; मङ्गलाचारः कल्याणवृत्तः शुचिः शुक्लवासाः संपूज्य देवता अश्विनौ गोब्राह्मणांश्च कृतोपवासः प्राङ्मुख उदङ्मुखो वा गृह्णीयात्॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.11",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "11",
+      "sort_order": 11,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "गृहीत्वा चानुरूपगुणवद्भाजनस्थान्यागारेषु प्रागुदग्द्वारेषु निवातप्रवातैकदेशेषु नित्यपुष्पोपहारबलिकर्मवत्सु, अग्नि-सलिलोपस्वेद-धूम-रजो-मूषक-चतुष्पदामनभिगमनीयानि स्ववच्छन्नानि शिक्येष्वासज्य स्थापयेत्॥",
+      "transliteration": "gṛhītvā cānurūpaguṇavadbhājanasthānyāgāreṣu prāgudagdvāreṣu nivātapravātaikadeśeṣu nityapuṣpopahārabalikarmavatsu, agni-salilopasveda-dhūma-rajo-mūṣaka-catuṣpadāmanabhigamanīyāni svavacchannāni śikyeṣvāsajya sthāpayet//",
+      "pada_breaks": [
+        "गृहीत्वा चानुरूपगुणवद्भाजनस्थान्यागारेषु प्रागुदग्द्वारेषु निवातप्रवातैकदेशेषु नित्यपुष्पोपहारबलिकर्मवत्सु, अग्नि-सलिलोपस्वेद-धूम-रजो-मूषक-चतुष्पदामनभिगमनीयानि स्ववच्छन्नानि शिक्येष्वासज्य स्थापयेत्॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.12",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "12",
+      "sort_order": 12,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तानि च यथादोषं प्रयुञ्जीत सुरा-सौवीरक-तुषोदक-मैरेय-मेदक-धान्याम्ल-फलाम्ल-दध्यम्लादिभिर्वाते, मृद्वीकामलक-मधु-मधुक-परूषक-फाणित-क्षीरादिभिः पित्ते, श्लेष्मणि तु मधु-मूत्र-कषायादिभिर्भावितान्यालोडितानि च; इत्युद्देशः। तं विस्तरेण द्रव्य-देह-दोष-सात्म्यादीनि प्रविभज्य व्याख्यास्यामः॥",
+      "transliteration": "tāni ca yathādoṣaṃ prayuñjīta surā-sauvīraka-tuṣodaka-maireya-medaka-dhānyāmla-phalāmla-dadhyamlādibhirvāte, mṛdvīkāmalaka-madhu-madhuka-parūṣaka-phāṇita-kṣīrādibhiḥ pitte, śleṣmaṇi tu madhu-mūtra-kaṣāyādibhirbhāvitānyāloḍitāni ca; ityuddeśaḥ/ taṃ vistareṇa dravya-deha-doṣa-sātmyādīni pravibhajya vyākhyāsyāmaḥ//",
+      "pada_breaks": [
+        "तानि च यथादोषं प्रयुञ्जीत सुरा-सौवीरक-तुषोदक-मैरेय-मेदक-धान्याम्ल-फलाम्ल-दध्यम्लादिभिर्वाते, मृद्वीकामलक-मधु-मधुक-परूषक-फाणित-क्षीरादिभिः पित्ते, श्लेष्मणि तु मधु-मूत्र-कषायादिभिर्भावितान्यालोडितानि च; इत्युद्देशः। तं विस्तरेण द्रव्य-देह-दोष-सात्म्यादीनि प्रविभज्य व्याख्यास्यामः॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.13",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "13",
+      "sort_order": 13,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "वमनद्रव्याणां मदनफलानि श्रेष्ठतमान्याचक्षते, अनपायित्वात्। तानि वसन्तग्रीष्मयोरन्तरे पुष्याश्वयुग्भ्यां मृगशिरसा वा गृह्णीयान्मैत्रे मुहूर्ते। यानि पक्वान्यकाणान्यहरितानि पाण्डून्यक्रिमीण्यपूतीन्यजन्तुजग्धान्यह्रस्वानि; तानि प्रमृज्य, कुशपुटे बद्ध्वा, गोमयेनालिप्य, यवतु(बु)षमाषशालिकुलत्थ-मुद्गपलानामन्यतमे निदध्यादष्टरात्रम्। अत ऊर्ध्वं मृदूभूतानि मध्विष्टगन्धान्युद्धृत्य शोषयेत्। सुशुष्काणां फलपिप्पलीरुद्धरेत्। तासां घृतदधिमधुपललविमृदितानां पुनः शुष्काणां नवं कलशं सुप्रमृष्टवालुकमरजस्कमाकण्ठं पूरयित्वा स्ववच्छन्नं स्वनुगुप्तं शिक्येष्वासज्य सम्यक् स्थापयेत्॥",
+      "transliteration": "vamanadravyāṇāṃ madanaphalāni śreṣṭhatamānyācakṣate, anapāyitvāt/ tāni vasantagrīṣmayorantare puṣyāśvayugbhyāṃ mṛgaśirasā vā gṛhṇīyānmaitre muhūrte/ yāni pakvānyakāṇānyaharitāni pāṇḍūnyakrimīṇyapūtīnyajantujagdhānyahrasvāni; tāni pramṛjya, kuśapuṭe baddhvā, gomayenālipya, yavatu(bu)ṣamāṣaśālikulattha-mudgapalānāmanyatame nidadhyādaṣṭarātram/ ata ūrdhvaṃ mṛdūbhūtāni madhviṣṭagandhānyuddhṛtya śoṣayet/ suśuṣkāṇāṃ phalapippalīruddharet/ tāsāṃ ghṛtadadhimadhupalalavimṛditānāṃ punaḥ śuṣkāṇāṃ navaṃ kalaśaṃ supramṛṣṭavālukamarajaskamākaṇṭhaṃ pūrayitvā svavacchannaṃ svanuguptaṃ śikyeṣvāsajya samyak sthāpayet//",
+      "pada_breaks": [
+        "वमनद्रव्याणां मदनफलानि श्रेष्ठतमान्याचक्षते, अनपायित्वात्। तानि वसन्तग्रीष्मयोरन्तरे पुष्याश्वयुग्भ्यां मृगशिरसा वा गृह्णीयान्मैत्रे मुहूर्ते। यानि पक्वान्यकाणान्यहरितानि पाण्डून्यक्रिमीण्यपूतीन्यजन्तुजग्धान्यह्रस्वानि; तानि प्रमृज्य, कुशपुटे बद्ध्वा, गोमयेनालिप्य, यवतु(बु)षमाषशालिकुलत्थ-मुद्गपलानामन्यतमे निदध्यादष्टरात्रम्। अत ऊर्ध्वं मृदूभूतानि मध्विष्टगन्धान्युद्धृत्य शोषयेत्। सुशुष्काणां फलपिप्पलीरुद्धरेत्। तासां घृतदधिमधुपललविमृदितानां पुनः शुष्काणां नवं कलशं सुप्रमृष्टवालुकमरजस्कमाकण्ठं पूरयित्वा स्ववच्छन्नं स्वनुगुप्तं शिक्येष्वासज्य सम्यक् स्थापयेत्॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.14",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "14",
+      "sort_order": 14,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "अथ च्छर्दनीयमातुरं द्व्यहं त्र्यहं वा स्नेहस्वेदोपपन्नं श्वश्छर्दयितव्यमिति ग्राम्यानूपौदकमांसरसक्षीर-दधि-माष-तिल-शाकादिभिः समुत्क्लेशितश्लेष्माणं व्युषितं जीर्णाहारं पूर्वाह्णे कृतबलिहोममङ्गलप्रायश्चित्तं निरन्नमनतिस्निग्धं यवाग्वा घृतमात्रां पीतवन्तं, तासां फलपिप्पलीनामन्तर्नखमुष्टिं यावद्वा साधु मन्येत जर्जरीकृत्य यष्टिमधुकषायेण कोविदार-कर्बुदार-नीप-विदुल-बिम्बी-शणपुष्पी-सदापुष्पी-प्रत्यक्पुष्पी-कषायाणामन्यतमेन वा रात्रिमुषितं विमृद्य पूतं मधुसैन्धवयुक्तं सुखोष्णं कृत्वा पूर्णं शरावं मन्त्रेणानेनाभिमन्त्रयेत्--- औं ब्रह्मदक्षाश्विरुद्रेन्द्रभूचन्द्रार्कानिलानलाः। ऋषयः सौषधिग्रामा भूतसङ्घाश्च पान्तु ते॥ रसायनमिवर्षीणां देवानाममृतं यथा। सुधेवोत्तमनागानां भैषज्यमिदमस्तु ते॥ऽ इत्येवमभिमन्त्र्योदङ्मुखं प्राङ्मुखं वाआतुरं पाययेच्छ्लेष्मज्वरगुल्मप्रतिश्यायार्तं विशेषेण पुनः पुनरापित्तागमनात्, तेन साधु वमति; हीनवेगं तु पिप्पल्यामलक-सर्षप-वचाकल्कलवणोष्णोदकैः पुनः पुनः प्रवर्तयेदापित्तदर्शनात्। इत्येष सर्वश्छर्दनयोगविधिः॥",
+      "transliteration": "atha cchardanīyamāturaṃ dvyahaṃ tryahaṃ vā snehasvedopapannaṃ śvaśchardayitavyamiti grāmyānūpaudakamāṃsarasakṣīra-dadhi-māṣa-tila-śākādibhiḥ samutkleśitaśleṣmāṇaṃ vyuṣitaṃ jīrṇāhāraṃ pūrvāhṇe kṛtabalihomamaṅgalaprāyaścittaṃ nirannamanatisnigdhaṃ yavāgvā ghṛtamātrāṃ pītavantaṃ, tāsāṃ phalapippalīnāmantarnakhamuṣṭiṃ yāvadvā sādhu manyeta jarjarīkṛtya yaṣṭimadhukaṣāyeṇa kovidāra-karbudāra-nīpa-vidula-bimbī-śaṇapuṣpī-sadāpuṣpī-pratyakpuṣpī-kaṣāyāṇāmanyatamena vā rātrimuṣitaṃ vimṛdya pūtaṃ madhusaindhavayuktaṃ sukhoṣṇaṃ kṛtvā pūrṇaṃ śarāvaṃ mantreṇānenābhimantrayet--- auṃ brahmadakṣāśvirudrendrabhūcandrārkānilānalāḥ/ ṛṣayaḥ sauṣadhigrāmā bhūtasaṅghāśca pāntu te// rasāyanamivarṣīṇāṃ devānāmamṛtaṃ yathā/ sudhevottamanāgānāṃ bhaiṣajyamidamastu te//' ityevamabhimantryodaṅmukhaṃ prāṅmukhaṃ vāāturaṃ pāyayecchleṣmajvaragulmapratiśyāyārtaṃ viśeṣeṇa punaḥ punarāpittāgamanāt, tena sādhu vamati; hīnavegaṃ tu pippalyāmalaka-sarṣapa-vacākalkalavaṇoṣṇodakaiḥ punaḥ punaḥ pravartayedāpittadarśanāt/ ityeṣa sarvaśchardanayogavidhiḥ//",
+      "pada_breaks": [
+        "अथ च्छर्दनीयमातुरं द्व्यहं त्र्यहं वा स्नेहस्वेदोपपन्नं श्वश्छर्दयितव्यमिति ग्राम्यानूपौदकमांसरसक्षीर-दधि-माष-तिल-शाकादिभिः समुत्क्लेशितश्लेष्माणं व्युषितं जीर्णाहारं पूर्वाह्णे कृतबलिहोममङ्गलप्रायश्चित्तं निरन्नमनतिस्निग्धं यवाग्वा घृतमात्रां पीतवन्तं, तासां फलपिप्पलीनामन्तर्नखमुष्टिं यावद्वा साधु मन्येत जर्जरीकृत्य यष्टिमधुकषायेण कोविदार-कर्बुदार-नीप-विदुल-बिम्बी-शणपुष्पी-सदापुष्पी-प्रत्यक्पुष्पी-कषायाणामन्यतमेन वा रात्रिमुषितं विमृद्य पूतं मधुसैन्धवयुक्तं सुखोष्णं कृत्वा पूर्णं शरावं मन्त्रेणानेनाभिमन्त्रयेत्--- औं ब्रह्मदक्षाश्विरुद्रेन्द्रभूचन्द्रार्कानिलानलाः। ऋषयः सौषधिग्रामा भूतसङ्घाश्च पान्तु ते॥ रसायनमिवर्षीणां देवानाममृतं यथा। सुधेवोत्तमनागानां भैषज्यमिदमस्तु ते॥ऽ इत्येवमभिमन्त्र्योदङ्मुखं प्राङ्मुखं वाआतुरं पाययेच्छ्लेष्मज्वरगुल्मप्रतिश्यायार्तं विशेषेण पुनः पुनरापित्तागमनात्, तेन साधु वमति; हीनवेगं तु पिप्पल्यामलक-सर्षप-वचाकल्कलवणोष्णोदकैः पुनः पुनः प्रवर्तयेदापित्तदर्शनात्। इत्येष सर्वश्छर्दनयोगविधिः॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): auṃ vs SARIT `auṃ; vāāturaṃ vs SARIT vā++āturaṃ."
+    },
+    {
+      "id": "CS.KA.1.15",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "15",
+      "sort_order": 15,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "सर्वेषु तु मधुसैन्धवं कफविलयनच्छेदार्थं वमनेषु विदध्यात्। न चोष्णविरोधो मधुनश्छर्दनयोगयुक्तस्य, अविपक्वप्रत्यागमनाद्दोषनिर्हरणाच्च॥",
+      "transliteration": "sarveṣu tu madhusaindhavaṃ kaphavilayanacchedārthaṃ vamaneṣu vidadhyāt/ na coṣṇavirodho madhunaśchardanayogayuktasya, avipakvapratyāgamanāddoṣanirharaṇācca//",
+      "pada_breaks": [
+        "सर्वेषु तु मधुसैन्धवं कफविलयनच्छेदार्थं वमनेषु विदध्यात्। न चोष्णविरोधो मधुनश्छर्दनयोगयुक्तस्य, अविपक्वप्रत्यागमनाद्दोषनिर्हरणाच्च॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.16",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "16",
+      "sort_order": 16,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "फलपिप्पलीनां द्वौ द्वौ भागौ कोचिदारादिकषायेण त्रिःसप्तकृत्वः स्रावयेत्, तेन रसेन तृतीयं भागं पिष्ट्वा मात्रां हरीतकीभिर्बिभीतकैरामलैर्वा तुल्यां वर्तयेत्, तासामेकां द्वे वा पूर्वोक्तानां कषायाणामन्यतमस्याञ्जलिमात्रेण विमृद्य बलवच्छ्लेष्मप्रसेकग्रन्थिज्वरोदरारुचिषु पाययेदिति समानं पूर्वेण॥",
+      "transliteration": "phalapippalīnāṃ dvau dvau bhāgau kocidārādikaṣāyeṇa triḥsaptakṛtvaḥ srāvayet, tena rasena tṛtīyaṃ bhāgaṃ piṣṭvā mātrāṃ harītakībhirbibhītakairāmalairvā tulyāṃ vartayet, tāsāmekāṃ dve vā pūrvoktānāṃ kaṣāyāṇāmanyatamasyāñjalimātreṇa vimṛdya balavacchleṣmaprasekagranthijvarodarāruciṣu pāyayediti samānaṃ pūrveṇa//",
+      "pada_breaks": [
+        "फलपिप्पलीनां द्वौ द्वौ भागौ कोचिदारादिकषायेण त्रिःसप्तकृत्वः स्रावयेत्, तेन रसेन तृतीयं भागं पिष्ट्वा मात्रां हरीतकीभिर्बिभीतकैरामलैर्वा तुल्यां वर्तयेत्, तासामेकां द्वे वा पूर्वोक्तानां कषायाणामन्यतमस्याञ्जलिमात्रेण विमृद्य बलवच्छ्लेष्मप्रसेकग्रन्थिज्वरोदरारुचिषु पाययेदिति समानं पूर्वेण॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.17",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "17",
+      "sort_order": 17,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "फलपिप्पलीक्षीरं, तेन वा क्षीरयवागूमधोभागे रक्तपित्ते हृद्दाहे च; तज्जस्य वा दध्न उत्तरकं कफच्छर्दितमक-प्रसेकेषु; तस्य वा पयसः शीतस्य सन्तानिकाञ्जलिं पित्ते प्रकुपिते उरःकण्ठहृदये च तनुकफोपदिग्धे, इति समानं पूर्वेण॥",
+      "transliteration": "phalapippalīkṣīraṃ, tena vā kṣīrayavāgūmadhobhāge raktapitte hṛddāhe ca; tajjasya vā dadhna uttarakaṃ kaphaccharditamaka-prasekeṣu; tasya vā payasaḥ śītasya santānikāñjaliṃ pitte prakupite uraḥkaṇṭhahṛdaye ca tanukaphopadigdhe, iti samānaṃ pūrveṇa//",
+      "pada_breaks": [
+        "फलपिप्पलीक्षीरं, तेन वा क्षीरयवागूमधोभागे रक्तपित्ते हृद्दाहे च; तज्जस्य वा दध्न उत्तरकं कफच्छर्दितमक-प्रसेकेषु; तस्य वा पयसः शीतस्य सन्तानिकाञ्जलिं पित्ते प्रकुपिते उरःकण्ठहृदये च तनुकफोपदिग्धे, इति समानं पूर्वेण॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.18",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "18",
+      "sort_order": 18,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "फलपिप्पलीशृतक्षीरान्नवनीतमुत्पन्नं फलादिकल्ककषायसिद्धं कफाभिभूताग्निं विशुष्यद्देहं च मात्रया पाययेदिति समानं पूर्वेण॥",
+      "transliteration": "phalapippalīśṛtakṣīrānnavanītamutpannaṃ phalādikalkakaṣāyasiddhaṃ kaphābhibhūtāgniṃ viśuṣyaddehaṃ ca mātrayā pāyayediti samānaṃ pūrveṇa//",
+      "pada_breaks": [
+        "फलपिप्पलीशृतक्षीरान्नवनीतमुत्पन्नं फलादिकल्ककषायसिद्धं कफाभिभूताग्निं विशुष्यद्देहं च मात्रया पाययेदिति समानं पूर्वेण॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.19",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "19",
+      "sort_order": 19,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "फलपिप्पलीनां फलादिकषायेण त्रिःसप्तकृत्वः सुपरिभावितेन पुष्परजःप्रकाशेन चूर्णेन सरसि संजातं बृहत्सरोरुहं सायाह्नेअवचूर्णयेत्, तद्रात्रिव्युषितं प्रभाते पुनरवचूर्णितमुद्धृत्य हरिद्राकृसरक्षीरयवागूनामन्यतमं सैन्धवगुडफाणितयुक्तमाकण्ठं पीतवन्तमाघ्रापयेत् सुकुमारमुत्क्लिष्टपित्तकफमौषधद्वेषिणमिति समानं पूर्वेण॥",
+      "transliteration": "phalapippalīnāṃ phalādikaṣāyeṇa triḥsaptakṛtvaḥ suparibhāvitena puṣparajaḥprakāśena cūrṇena sarasi saṃjātaṃ bṛhatsaroruhaṃ sāyāhneavacūrṇayet, tadrātrivyuṣitaṃ prabhāte punaravacūrṇitamuddhṛtya haridrākṛsarakṣīrayavāgūnāmanyatamaṃ saindhavaguḍaphāṇitayuktamākaṇṭhaṃ pītavantamāghrāpayet sukumāramutkliṣṭapittakaphamauṣadhadveṣiṇamiti samānaṃ pūrveṇa//",
+      "pada_breaks": [
+        "फलपिप्पलीनां फलादिकषायेण त्रिःसप्तकृत्वः सुपरिभावितेन पुष्परजःप्रकाशेन चूर्णेन सरसि संजातं बृहत्सरोरुहं सायाह्नेअवचूर्णयेत्, तद्रात्रिव्युषितं प्रभाते पुनरवचूर्णितमुद्धृत्य हरिद्राकृसरक्षीरयवागूनामन्यतमं सैन्धवगुडफाणितयुक्तमाकण्ठं पीतवन्तमाघ्रापयेत् सुकुमारमुत्क्लिष्टपित्तकफमौषधद्वेषिणमिति समानं पूर्वेण॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "SARIT divergence (caraka.net retained): sāyāhneavacūrṇayet, vs SARIT sāyāhne 'vacūrṇayet,."
+    },
+    {
+      "id": "CS.KA.1.20",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "20",
+      "sort_order": 20,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "फलपिप्पलीनां भल्लातकविधिपरिस्रुतं स्वरसं पक्त्वा फाणितीभूतमातन्तुलीभावाल्लेहयेत्; आतपशुष्कं वा चूर्णीकृतं जीमूतकादिकषायेण पित्ते कफस्थानगते पाययेदिति समानं पूर्वेण॥",
+      "transliteration": "phalapippalīnāṃ bhallātakavidhiparisrutaṃ svarasaṃ paktvā phāṇitībhūtamātantulībhāvāllehayet; ātapaśuṣkaṃ vā cūrṇīkṛtaṃ jīmūtakādikaṣāyeṇa pitte kaphasthānagate pāyayediti samānaṃ pūrveṇa//",
+      "pada_breaks": [
+        "फलपिप्पलीनां भल्लातकविधिपरिस्रुतं स्वरसं पक्त्वा फाणितीभूतमातन्तुलीभावाल्लेहयेत्; आतपशुष्कं वा चूर्णीकृतं जीमूतकादिकषायेण पित्ते कफस्थानगते पाययेदिति समानं पूर्वेण॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.21",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "21",
+      "sort_order": 21,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "फलपिप्पलीचूर्णानि पूर्ववत् फलादीनां षण्णामन्यतमकषायस्रुतानि वर्तिक्रियाः फलादिकषायोपसर्जनाः पेया इति समानं पूर्वेण॥",
+      "transliteration": "phalapippalīcūrṇāni pūrvavat phalādīnāṃ ṣaṇṇāmanyatamakaṣāyasrutāni vartikriyāḥ phalādikaṣāyopasarjanāḥ peyā iti samānaṃ pūrveṇa//",
+      "pada_breaks": [
+        "फलपिप्पलीचूर्णानि पूर्ववत् फलादीनां षण्णामन्यतमकषायस्रुतानि वर्तिक्रियाः फलादिकषायोपसर्जनाः पेया इति समानं पूर्वेण॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.22",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "22",
+      "sort_order": 22,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "फलपिप्पलीनामारग्वध-वृक्षक-स्वादुकण्टक-पाठा-पाटला-शार्ङ्गेष्टा-मूर्वा-सप्तपर्ण-नक्तमाल-पिचुमर्द-पटोल-सुषवी-गुडूची-सोमवल्क-द्वीपिकानां पिप्पली-पिप्पलीमूल-हस्तिपिप्पली-चित्रक-शृङ्गवेराणां चान्यतमकषायेण सिद्धो लेह इति समानं पूर्वेण॥",
+      "transliteration": "phalapippalīnāmāragvadha-vṛkṣaka-svādukaṇṭaka-pāṭhā-pāṭalā-śārṅgeṣṭā-mūrvā-saptaparṇa-naktamāla-picumarda-paṭola-suṣavī-guḍūcī-somavalka-dvīpikānāṃ pippalī-pippalīmūla-hastipippalī-citraka-śṛṅgaverāṇāṃ cānyatamakaṣāyeṇa siddho leha iti samānaṃ pūrveṇa//",
+      "pada_breaks": [
+        "फलपिप्पलीनामारग्वध-वृक्षक-स्वादुकण्टक-पाठा-पाटला-शार्ङ्गेष्टा-मूर्वा-सप्तपर्ण-नक्तमाल-पिचुमर्द-पटोल-सुषवी-गुडूची-सोमवल्क-द्वीपिकानां पिप्पली-पिप्पलीमूल-हस्तिपिप्पली-चित्रक-शृङ्गवेराणां चान्यतमकषायेण सिद्धो लेह इति समानं पूर्वेण॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.23",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "23",
+      "sort_order": 23,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "फलपिप्पलीष्वेला-हरेणुका-शतपुष्पा-कुस्तुम्बुरु-तगर-कुष्ठ-त्वक्-चोरक-मरुबकागुरु-गुग्गुल्वेलवालुक-श्रीवेष्टक-परिपेलव-मांसी-शैलेयक-स्थौणेयक-सरल-पारावतपद्यशोकरोहिणीनां विंशतेरन्यतमस्य कषायेण साधितोत्कारिका उत्कारिकाकल्पेन, मोदका वा मोदककल्पेन, यथादोषरोगभक्ति प्रयोज्या इति समानं पूर्वेण॥",
+      "transliteration": "phalapippalīṣvelā-hareṇukā-śatapuṣpā-kustumburu-tagara-kuṣṭha-tvak-coraka-marubakāguru-guggulvelavāluka-śrīveṣṭaka-paripelava-māṃsī-śaileyaka-sthauṇeyaka-sarala-pārāvatapadyaśokarohiṇīnāṃ viṃśateranyatamasya kaṣāyeṇa sādhitotkārikā utkārikākalpena, modakā vā modakakalpena, yathādoṣarogabhakti prayojyā iti samānaṃ pūrveṇa//",
+      "pada_breaks": [
+        "फलपिप्पलीष्वेला-हरेणुका-शतपुष्पा-कुस्तुम्बुरु-तगर-कुष्ठ-त्वक्-चोरक-मरुबकागुरु-गुग्गुल्वेलवालुक-श्रीवेष्टक-परिपेलव-मांसी-शैलेयक-स्थौणेयक-सरल-पारावतपद्यशोकरोहिणीनां विंशतेरन्यतमस्य कषायेण साधितोत्कारिका उत्कारिकाकल्पेन, मोदका वा मोदककल्पेन, यथादोषरोगभक्ति प्रयोज्या इति समानं पूर्वेण॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.24",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "24",
+      "sort_order": 24,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "फलपिप्पलीस्वरसकषायपरिभावितानि तिलशालितण्डुलपिष्टानि तत्क्षायोपसर्जनानि शष्कुलीकल्पेन वा शाष्कुल्यः, पूपकल्पेन वा पूपाः, इति समानं पूर्वेण॥",
+      "transliteration": "phalapippalīsvarasakaṣāyaparibhāvitāni tilaśālitaṇḍulapiṣṭāni tatkṣāyopasarjanāni śaṣkulīkalpena vā śāṣkulyaḥ, pūpakalpena vā pūpāḥ, iti samānaṃ pūrveṇa//",
+      "pada_breaks": [
+        "फलपिप्पलीस्वरसकषायपरिभावितानि तिलशालितण्डुलपिष्टानि तत्क्षायोपसर्जनानि शष्कुलीकल्पेन वा शाष्कुल्यः, पूपकल्पेन वा पूपाः, इति समानं पूर्वेण॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.25",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "25",
+      "sort_order": 25,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "एतेनैव च कल्पेन सुमुख-सुरस-कुठेरक-काण्डीर-कालमालक-पर्णासक-क्षवक-फणिज्झक-गृञ्जन-कासमर्द-भृङ्गराजानां पोटेक्षुवालिका-कालङ्कतक-दण्डैरकाणां चान्यतमस्य कषायेण कारयेत्॥",
+      "transliteration": "etenaiva ca kalpena sumukha-surasa-kuṭheraka-kāṇḍīra-kālamālaka-parṇāsaka-kṣavaka-phaṇijjhaka-gṛñjana-kāsamarda-bhṛṅgarājānāṃ poṭekṣuvālikā-kālaṅkataka-daṇḍairakāṇāṃ cānyatamasya kaṣāyeṇa kārayet//",
+      "pada_breaks": [
+        "एतेनैव च कल्पेन सुमुख-सुरस-कुठेरक-काण्डीर-कालमालक-पर्णासक-क्षवक-फणिज्झक-गृञ्जन-कासमर्द-भृङ्गराजानां पोटेक्षुवालिका-कालङ्कतक-दण्डैरकाणां चान्यतमस्य कषायेण कारयेत्॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.26",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "26",
+      "sort_order": 26,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "तथा बदरषाडव-राग-लेह-मोदकोत्कारिका-तर्पण-पानक-मांसरस-यूष-मद्यानां मदनफलान्यन्यतमेनोपसृज्य यथादोषरोगभक्ति दद्यात्; तैः साधुवमतीति॥",
+      "transliteration": "tathā badaraṣāḍava-rāga-leha-modakotkārikā-tarpaṇa-pānaka-māṃsarasa-yūṣa-madyānāṃ madanaphalānyanyatamenopasṛjya yathādoṣarogabhakti dadyāt; taiḥ sādhuvamatīti//",
+      "pada_breaks": [
+        "तथा बदरषाडव-राग-लेह-मोदकोत्कारिका-तर्पण-पानक-मांसरस-यूष-मद्यानां मदनफलान्यन्यतमेनोपसृज्य यथादोषरोगभक्ति दद्यात्; तैः साधुवमतीति॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.27",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "27",
+      "sort_order": 27,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मदनः करहाटश्च राठः पिण्डीतकः फलम्। श्वसनश्चेति पर्यायैरुच्यते तस्य कल्पना॥",
+      "transliteration": "madanaḥ karahāṭaśca rāṭhaḥ piṇḍītakaḥ phalam/ śvasanaśceti paryāyairucyate tasya kalpanā//",
+      "pada_breaks": [
+        "मदनः करहाटश्च राठः पिण्डीतकः फलम्।",
+        "श्वसनश्चेति पर्यायैरुच्यते तस्य कल्पना॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.28",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "28",
+      "sort_order": 28,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तत्र श्लोकाः--- नव योगाः कषायेषु, मात्रास्वष्टौ, पयोघृते। पञ्च, फाणितचूर्णे द्वौ घ्रेये, वर्तिक्रियासु षट्॥",
+      "transliteration": "nava yogāḥ kaṣāyeṣu, mātrāsvaṣṭau, payoghṛte/ pañca, phāṇitacūrṇe dvau ghreye, vartikriyāsu ṣaṭ//",
+      "pada_breaks": [
+        "तत्र श्लोकाः--- नव योगाः कषायेषु, मात्रास्वष्टौ, पयोघृते।",
+        "पञ्च, फाणितचूर्णे द्वौ घ्रेये, वर्तिक्रियासु षट्॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": "Summary rubric tatra ślokāḥ retained in Devanagari with ---, stripped from transliteration, uncounted."
+    },
+    {
+      "id": "CS.KA.1.29",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "29",
+      "sort_order": 29,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विंशतिर्विंशतिर्लेहमोदकोत्कारिकासु च। शष्कुलीलूलयोश्चोक्ता योगाः षोडश षोडश॥",
+      "transliteration": "viṃśatirviṃśatirlehamodakotkārikāsu ca/ śaṣkulīlūlayoścoktā yogāḥ ṣoḍaśa ṣoḍaśa//",
+      "pada_breaks": [
+        "विंशतिर्विंशतिर्लेहमोदकोत्कारिकासु च।",
+        "शष्कुलीलूलयोश्चोक्ता योगाः षोडश षोडश॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "CS.KA.1.30",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "verse_number": "30",
+      "sort_order": 30,
+      "meter": "Padya",
+      "sanskrit_devanagari": "दशान्ये षाडवाद्येषु त्रयस्त्रिंशदिदं शतम्। योगानां विधिवद्दिष्टं फलकल्पे महर्षिणा॥",
+      "transliteration": "daśānye ṣāḍavādyeṣu trayastriṃśadidaṃ śatam/ yogānāṃ vidhivaddiṣṭaṃ phalakalpe maharṣiṇā//",
+      "pada_breaks": [
+        "दशान्ये षाडवाद्येषु त्रयस्त्रिंशदिदं शतम्।",
+        "योगानां विधिवद्दिष्टं फलकल्पे महर्षिणा॥"
+      ],
+      "source_edition": "caraka.net (Kalpa Sthana Ch. 1), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    }
+  ]
+}

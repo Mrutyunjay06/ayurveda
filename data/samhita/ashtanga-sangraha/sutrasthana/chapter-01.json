@@ -5,13 +5,13 @@
   "sthana": "sutrasthana",
   "sthana_code": "SU",
   "adhyaya": 1,
-  "title_en": "Ayuskamiyadhyaya (Phase 2 Stub)",
-  "title_sanskrit": "आयुष्कामीयः अध्यायः (द्वितीय चरण)",
-  "summary_note": "Optional Phase 2 Grantha placeholder confirming schema extensibility beyond Brihat Trayi. Replace with curated Ashtanga Sangraha text when Phase 2 begins.",
-  "source_edition": "Phase 2 structural placeholder (e.g., Shivaprasad Sharma ed., Chaukhambha Sanskrit Series) — not yet ingested",
+  "title_en": "Prathamadhyayah",
+  "title_sanskrit": "प्रथमाध्यायः",
+  "summary_note": "Complete draft from SARIT TEI astangasangraha.xml (64 records); continuation <p> units merged into preceding numbered verse; no translation added.",
+  "source_edition": "SARIT TEI astangasangraha.xml (github.com/sarit/SARIT-corpus, retrieved 2026-12-25; Copyright 2014-2018 SARIT, CC BY-SA 3.0), sutrasthana Ch. 1. Licensing flag: mula public domain; SARIT CC BY-SA 3.0 compatible with repo CC-BY-SA-4.0 with attribution/share-alike. Pending print verification.",
   "verification_status": "draft",
-  "total_expected_verses": 40,
-  "is_sample_subset": true,
+  "total_expected_verses": 64,
+  "is_sample_subset": false,
   "updated_at": "2026-12-25T00:00:00Z",
   "shlokas": [
     {
@@ -21,16 +21,1149 @@
       "adhyaya": 1,
       "verse_number": "1",
       "sort_order": 1,
-      "meter": "Placeholder",
-      "sanskrit_devanagari": "अष्टाङ्गसङ्ग्रहः — द्वितीय चरणाय संरक्षितम् (सूत्रस्थानम्, अध्यायः १) ।",
-      "transliteration": "aṣṭāṅgasaṅgrahaḥ — dvitīya caraṇāya saṃrakṣitam (sūtrasthānam, adhyāyaḥ 1) |",
+      "meter": "Padya",
+      "sanskrit_devanagari": "रागादिरोगाः सहजाः समूला येनाऽशुसर्वे जगतोऽप्यपास्ताः ।\nतमेकवैद्यं शिरसा नमामि वैद्यागमज्ञांश्च पितामहादीन् ॥",
+      "transliteration": "rāgādirogāḥ sahajāḥ samūlā yenā'śusarve jagato'pyapāstāḥ |\ntamekavaidyaṃ śirasā namāmi vaidyāgamajñāṃśca pitāmahādīn ||",
       "pada_breaks": [
-        "अष्टाङ्गसङ्ग्रहः —",
-        "द्वितीय चरणाय संरक्षितम् ।"
+        "रागादिरोगाः सहजाः समूला येनाऽशुसर्वे जगतोऽप्यपास्ताः ।",
+        "तमेकवैद्यं शिरसा नमामि वैद्यागमज्ञांश्च पितामहादीन् ॥"
       ],
-      "source_edition": "Phase 2 structural stub — replace via scripts/import-chapter.mjs",
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.1 — draft, pending print verification",
       "verification_status": "draft",
-      "notes": "Non-Brihat Trayi optional tab validating schema parity for future expansion."
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.2",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "2",
+      "sort_order": 2,
+      "meter": "Gadya (Prose)",
+      "sanskrit_devanagari": "अथात आयुष्कामीयं नामाध्यायं व्याख्यास्यामः इति ह स्माआहुरात्रेयादयो महर्षयः ॥",
+      "transliteration": "athāta āyuṣkāmīyaṃ nāmādhyāyaṃ vyākhyāsyāmaḥ iti ha smā'āhurātreyādayo maharṣayaḥ ||",
+      "pada_breaks": [
+        "अथात आयुष्कामीयं नामाध्यायं व्याख्यास्यामः इति ह स्माआहुरात्रेयादयो महर्षयः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.2 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.3",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "3",
+      "sort_order": 3,
+      "meter": "Padya",
+      "sanskrit_devanagari": "आयुः कामयमानेन धर्मार्थसुखसाधनम् ।\nआयुर्वेदोपदेशेषु विधेयः परमादरः ॥",
+      "transliteration": "āyuḥ kāmayamānena dharmārthasukhasādhanam |\nāyurvedopadeśeṣu vidheyaḥ paramādaraḥ ||",
+      "pada_breaks": [
+        "आयुः कामयमानेन धर्मार्थसुखसाधनम् ।",
+        "आयुर्वेदोपदेशेषु विधेयः परमादरः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.3 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.4",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "4",
+      "sort_order": 4,
+      "meter": "Padya",
+      "sanskrit_devanagari": "आयुर्वेदामृतं सार्वं ब्रह्मा सनातनम् ।\nददौ दक्षाय सोऽश्विभ्यां तौ शतक्रतवे ततः ॥",
+      "transliteration": "āyurvedāmṛtaṃ sārvaṃ brahmā sanātanam |\ndadau dakṣāya so'śvibhyāṃ tau śatakratave tataḥ ||",
+      "pada_breaks": [
+        "आयुर्वेदामृतं सार्वं ब्रह्मा सनातनम् ।",
+        "ददौ दक्षाय सोऽश्विभ्यां तौ शतक्रतवे ततः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.4 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.5",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "5",
+      "sort_order": 5,
+      "meter": "Padya",
+      "sanskrit_devanagari": "धर्मार्थकाममोक्षाणां विघ्नकारिभिरामयैः ।\nनरेषु पीड्यमानेषु पुरस्कृत्य पुनर्वसुम् ॥",
+      "transliteration": "dharmārthakāmamokṣāṇāṃ vighnakāribhirāmayaiḥ |\nnareṣu pīḍyamāneṣu puraskṛtya punarvasum ||",
+      "pada_breaks": [
+        "धर्मार्थकाममोक्षाणां विघ्नकारिभिरामयैः ।",
+        "नरेषु पीड्यमानेषु पुरस्कृत्य पुनर्वसुम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.5 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.6",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "6",
+      "sort_order": 6,
+      "meter": "Padya",
+      "sanskrit_devanagari": "धन्वन्तरिभरद्वाजनिमिकाश्यपकश्यपाः ।\nमहर्धयो महात्मानस्तथा लम्बायनादयः ॥",
+      "transliteration": "dhanvantaribharadvājanimikāśyapakaśyapāḥ |\nmahardhayo mahātmānastathā lambāyanādayaḥ ||",
+      "pada_breaks": [
+        "धन्वन्तरिभरद्वाजनिमिकाश्यपकश्यपाः ।",
+        "महर्धयो महात्मानस्तथा लम्बायनादयः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.6 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.7",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "7",
+      "sort_order": 7,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शतक्रतुमुपाजग्मुः शरण्यममरेश्वरम् ।\nतान्दृष्ट्वैव सहस्राक्षो निजगाद यथागमम् ॥",
+      "transliteration": "śatakratumupājagmuḥ śaraṇyamamareśvaram |\ntāndṛṣṭvaiva sahasrākṣo nijagāda yathāgamam ||",
+      "pada_breaks": [
+        "शतक्रतुमुपाजग्मुः शरण्यममरेश्वरम् ।",
+        "तान्दृष्ट्वैव सहस्राक्षो निजगाद यथागमम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.7 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.8",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "8",
+      "sort_order": 8,
+      "meter": "Padya",
+      "sanskrit_devanagari": "आयुषः पालनं वेदमुपवेदमथर्वणः ।\nकायबालग्रहोर्ध्वाङ्गशल्यदंष्ट्राजरावृषैः ॥",
+      "transliteration": "āyuṣaḥ pālanaṃ vedamupavedamatharvaṇaḥ |\nkāyabālagrahordhvāṅgaśalyadaṃṣṭrājarāvṛṣaiḥ ||",
+      "pada_breaks": [
+        "आयुषः पालनं वेदमुपवेदमथर्वणः ।",
+        "कायबालग्रहोर्ध्वाङ्गशल्यदंष्ट्राजरावृषैः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.8 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.9",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "9",
+      "sort_order": 9,
+      "meter": "Padya",
+      "sanskrit_devanagari": "गतमष्टाङ्गतां पुण्यं बुबुधे यं पितामहः ।\nगृहीत्वा ते तमाम्रायं प्रकाश्य च परस्परम् ॥",
+      "transliteration": "gatamaṣṭāṅgatāṃ puṇyaṃ bubudhe yaṃ pitāmahaḥ |\ngṛhītvā te tamāmrāyaṃ prakāśya ca parasparam ||",
+      "pada_breaks": [
+        "गतमष्टाङ्गतां पुण्यं बुबुधे यं पितामहः ।",
+        "गृहीत्वा ते तमाम्रायं प्रकाश्य च परस्परम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.9 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.10",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "10",
+      "sort_order": 10,
+      "meter": "Padya",
+      "sanskrit_devanagari": "आययुर्मानुषं लोकं मुदिताः परमर्षयः ।\nस्थित्यर्थमायुर्वेदस्य तेऽथ तन्त्राणि चक्रिरे ॥",
+      "transliteration": "āyayurmānuṣaṃ lokaṃ muditāḥ paramarṣayaḥ |\nsthityarthamāyurvedasya te'tha tantrāṇi cakrire ||",
+      "pada_breaks": [
+        "आययुर्मानुषं लोकं मुदिताः परमर्षयः ।",
+        "स्थित्यर्थमायुर्वेदस्य तेऽथ तन्त्राणि चक्रिरे ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.10 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.11",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "11",
+      "sort_order": 11,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कृत्वाऽग्निवेशहारीतभेडमाण्डव्यसुश्रुतान् ।\nकरालादींश्च तच्छिष्यान् ग्राहयामासुरादृताः ॥",
+      "transliteration": "kṛtvā'gniveśahārītabheḍamāṇḍavyasuśrutān |\nkarālādīṃśca tacchiṣyān grāhayāmāsurādṛtāḥ ||",
+      "pada_breaks": [
+        "कृत्वाऽग्निवेशहारीतभेडमाण्डव्यसुश्रुतान् ।",
+        "करालादींश्च तच्छिष्यान् ग्राहयामासुरादृताः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.11 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.12",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "12",
+      "sort_order": 12,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्वं स्वं तन्त्रं ततस्तेऽपि चक्रुस्तानि कृतानि च ।\nगुरून् संश्रावयामासुः सर्षिसङ्घान्सुमेधसः ॥",
+      "transliteration": "svaṃ svaṃ tantraṃ tataste'pi cakrustāni kṛtāni ca |\ngurūn saṃśrāvayāmāsuḥ sarṣisaṅghānsumedhasaḥ ||",
+      "pada_breaks": [
+        "स्वं स्वं तन्त्रं ततस्तेऽपि चक्रुस्तानि कृतानि च ।",
+        "गुरून् संश्रावयामासुः सर्षिसङ्घान्सुमेधसः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.12 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.13",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "13",
+      "sort_order": 13,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तैः प्रशस्तानि तान्येषां प्रतिष्ठां भुवि लेभिरे ।\nतेषामेकैकमव्यापि समस्तव्याधिसाधने ॥",
+      "transliteration": "taiḥ praśastāni tānyeṣāṃ pratiṣṭhāṃ bhuvi lebhire |\nteṣāmekaikamavyāpi samastavyādhisādhane ||",
+      "pada_breaks": [
+        "तैः प्रशस्तानि तान्येषां प्रतिष्ठां भुवि लेभिरे ।",
+        "तेषामेकैकमव्यापि समस्तव्याधिसाधने ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.13 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.14",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "14",
+      "sort_order": 14,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्रतितन्त्राभियोगे तु पुरुषायुषसंक्षयः ।\nभवत्यध्ययनेनैव यस्मात् प्रोक्तः पुनः पुनः ॥",
+      "transliteration": "pratitantrābhiyoge tu puruṣāyuṣasaṃkṣayaḥ |\nbhavatyadhyayanenaiva yasmāt proktaḥ punaḥ punaḥ ||",
+      "pada_breaks": [
+        "प्रतितन्त्राभियोगे तु पुरुषायुषसंक्षयः ।",
+        "भवत्यध्ययनेनैव यस्मात् प्रोक्तः पुनः पुनः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.14 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.15",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "15",
+      "sort_order": 15,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तन्त्रकारैः स एवऽर्थः क्वचित् क्श्चिद्विशेषतः ।\nतेऽर्थप्रत्यायनपरा वचने यच्च नादृताः ॥",
+      "transliteration": "tantrakāraiḥ sa eva'rthaḥ kvacit kścidviśeṣataḥ |\nte'rthapratyāyanaparā vacane yacca nādṛtāḥ ||",
+      "pada_breaks": [
+        "तन्त्रकारैः स एवऽर्थः क्वचित् क्श्चिद्विशेषतः ।",
+        "तेऽर्थप्रत्यायनपरा वचने यच्च नादृताः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.15 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.16",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "16",
+      "sort_order": 16,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सर्वतन्त्राण्यतः प्रायः संहृत्याऽष्टाङ्गसङ्ग्रहः ।\nअस्थानविस्तराक्षेपपुनरुक्तादिवर्जितः ॥",
+      "transliteration": "sarvatantrāṇyataḥ prāyaḥ saṃhṛtyā'ṣṭāṅgasaṅgrahaḥ |\nasthānavistarākṣepapunaruktādivarjitaḥ ||",
+      "pada_breaks": [
+        "सर्वतन्त्राण्यतः प्रायः संहृत्याऽष्टाङ्गसङ्ग्रहः ।",
+        "अस्थानविस्तराक्षेपपुनरुक्तादिवर्जितः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.16 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.17",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "17",
+      "sort_order": 17,
+      "meter": "Padya",
+      "sanskrit_devanagari": "हेतुलिङ्गौषधस्कन्धत्रयमात्रनिबन्धनः ।\nविनिगूढार्थतत्वानां प्रदेशानां प्रकाशकः ॥",
+      "transliteration": "hetuliṅgauṣadhaskandhatrayamātranibandhanaḥ |\nvinigūḍhārthatatvānāṃ pradeśānāṃ prakāśakaḥ ||",
+      "pada_breaks": [
+        "हेतुलिङ्गौषधस्कन्धत्रयमात्रनिबन्धनः ।",
+        "विनिगूढार्थतत्वानां प्रदेशानां प्रकाशकः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.17 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.18",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "18",
+      "sort_order": 18,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्वान्यतन्त्रविरोधानां भूयिष्ठं विनिवर्तकः ।\nयुगानुरूपसन्दर्भो विभागेन करिष्यते ॥",
+      "transliteration": "svānyatantravirodhānāṃ bhūyiṣṭhaṃ vinivartakaḥ |\nyugānurūpasandarbho vibhāgena kariṣyate ||",
+      "pada_breaks": [
+        "स्वान्यतन्त्रविरोधानां भूयिष्ठं विनिवर्तकः ।",
+        "युगानुरूपसन्दर्भो विभागेन करिष्यते ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.18 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.19",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "19",
+      "sort_order": 19,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नित्योपयोगि दुर्बोधं सर्वाङ्गव्यापि भावतः ।\nसङ्गृहीतं विशेषेण यत्र कायचिकित्सितम् ॥",
+      "transliteration": "nityopayogi durbodhaṃ sarvāṅgavyāpi bhāvataḥ |\nsaṅgṛhītaṃ viśeṣeṇa yatra kāyacikitsitam ||",
+      "pada_breaks": [
+        "नित्योपयोगि दुर्बोधं सर्वाङ्गव्यापि भावतः ।",
+        "सङ्गृहीतं विशेषेण यत्र कायचिकित्सितम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.19 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.20",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "20",
+      "sort_order": 20,
+      "meter": "Padya",
+      "sanskrit_devanagari": "न मात्रामात्रमप्यत्र किच्चिदागमवर्जितम् ।\nतेऽर्थाःस ग्रन्थबन्धश्च सङ्क्षेपाय क्रमोऽन्यथा ॥",
+      "transliteration": "na mātrāmātramapyatra kiccidāgamavarjitam |\nte'rthāḥsa granthabandhaśca saṅkṣepāya kramo'nyathā ||",
+      "pada_breaks": [
+        "न मात्रामात्रमप्यत्र किच्चिदागमवर्जितम् ।",
+        "तेऽर्थाःस ग्रन्थबन्धश्च सङ्क्षेपाय क्रमोऽन्यथा ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.20 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.21",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "21",
+      "sort_order": 21,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वायुः पित्तं कफश्चेति त्रयो दोषाः समासतः ।\nप्रत्येकं ते त्रिधा वृद्धिक्षयसाम्यविभेदयः ॥",
+      "transliteration": "vāyuḥ pittaṃ kaphaśceti trayo doṣāḥ samāsataḥ |\npratyekaṃ te tridhā vṛddhikṣayasāmyavibhedayaḥ ||",
+      "pada_breaks": [
+        "वायुः पित्तं कफश्चेति त्रयो दोषाः समासतः ।",
+        "प्रत्येकं ते त्रिधा वृद्धिक्षयसाम्यविभेदयः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.21 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.22",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "22",
+      "sort_order": 22,
+      "meter": "Padya",
+      "sanskrit_devanagari": "उत्कृष्टमध्याल्पतया त्रिधा वृद्धिक्षयावपि ।\nविकृताऽविकृता देहं घ्नन्ति ते वर्त्तयन्ति च ॥",
+      "transliteration": "utkṛṣṭamadhyālpatayā tridhā vṛddhikṣayāvapi |\nvikṛtā'vikṛtā dehaṃ ghnanti te varttayanti ca ||",
+      "pada_breaks": [
+        "उत्कृष्टमध्याल्पतया त्रिधा वृद्धिक्षयावपि ।",
+        "विकृताऽविकृता देहं घ्नन्ति ते वर्त्तयन्ति च ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.22 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.23",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "23",
+      "sort_order": 23,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ते व्यापिनोऽपि हृन्नाभ्योरधोमध्योर्ध्वसंश्रयाः ।\nवयोहोरात्रिभुक्तानां तेऽन्तमध्यादिगाः क्रमात् ॥",
+      "transliteration": "te vyāpino'pi hṛnnābhyoradhomadhyordhvasaṃśrayāḥ |\nvayohorātribhuktānāṃ te'ntamadhyādigāḥ kramāt ||",
+      "pada_breaks": [
+        "ते व्यापिनोऽपि हृन्नाभ्योरधोमध्योर्ध्वसंश्रयाः ।",
+        "वयोहोरात्रिभुक्तानां तेऽन्तमध्यादिगाः क्रमात् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.23 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.24",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "24",
+      "sort_order": 24,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तैर्भवेद्विषमस्तीक्ष्णो मन्दश्चाग्निः समैः समः ।\nकोष्ठः क्रूरो मृदुर्मध्यो मध्यः स्यात्तैः समैरपि ॥",
+      "transliteration": "tairbhavedviṣamastīkṣṇo mandaścāgniḥ samaiḥ samaḥ |\nkoṣṭhaḥ krūro mṛdurmadhyo madhyaḥ syāttaiḥ samairapi ||",
+      "pada_breaks": [
+        "तैर्भवेद्विषमस्तीक्ष्णो मन्दश्चाग्निः समैः समः ।",
+        "कोष्ठः क्रूरो मृदुर्मध्यो मध्यः स्यात्तैः समैरपि ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.24 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.25",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "25",
+      "sort_order": 25,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शुक्रार्तवस्थैर्जन्मादौ विषेणेव विषक्रिमेः ।\nतैश्च तिस्रः प्रकृतयो हीनमध्योत्तमाः पृथक् ॥",
+      "transliteration": "śukrārtavasthairjanmādau viṣeṇeva viṣakrimeḥ |\ntaiśca tisraḥ prakṛtayo hīnamadhyottamāḥ pṛthak ||",
+      "pada_breaks": [
+        "शुक्रार्तवस्थैर्जन्मादौ विषेणेव विषक्रिमेः ।",
+        "तैश्च तिस्रः प्रकृतयो हीनमध्योत्तमाः पृथक् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.25 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.26",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "26",
+      "sort_order": 26,
+      "meter": "Padya",
+      "sanskrit_devanagari": "समधातुः समस्तासु श्रेष्ठा निन्द्या द्विदोषजाः ।\nतत्र रूक्षो लघु शीतः खरः सूक्ष्मश्चलोऽनिलः ॥",
+      "transliteration": "samadhātuḥ samastāsu śreṣṭhā nindyā dvidoṣajāḥ |\ntatra rūkṣo laghu śītaḥ kharaḥ sūkṣmaścalo'nilaḥ ||",
+      "pada_breaks": [
+        "समधातुः समस्तासु श्रेष्ठा निन्द्या द्विदोषजाः ।",
+        "तत्र रूक्षो लघु शीतः खरः सूक्ष्मश्चलोऽनिलः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.26 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.27",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "27",
+      "sort_order": 27,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पित्तं सस्नेहतीक्ष्णोष्णं लघु विस्रं सरं द्रवम् ।\nस्निग्धः शीतो गुरुर्मन्दः श्लक्ष्णो मृत्स्नः स्थिरः ॥",
+      "transliteration": "pittaṃ sasnehatīkṣṇoṣṇaṃ laghu visraṃ saraṃ dravam |\nsnigdhaḥ śīto gururmandaḥ ślakṣṇo mṛtsnaḥ sthiraḥ ||",
+      "pada_breaks": [
+        "पित्तं सस्नेहतीक्ष्णोष्णं लघु विस्रं सरं द्रवम् ।",
+        "स्निग्धः शीतो गुरुर्मन्दः श्लक्ष्णो मृत्स्नः स्थिरः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.27 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.28",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "28",
+      "sort_order": 28,
+      "meter": "Padya",
+      "sanskrit_devanagari": "संसर्गः सन्निपातश्च तद्वित्रिक्षयकोपतः ।\nतौ षोढा दशधा चोक्तावुत्कर्षादिविकल्पनात् ॥",
+      "transliteration": "saṃsargaḥ sannipātaśca tadvitrikṣayakopataḥ |\ntau ṣoḍhā daśadhā coktāvutkarṣādivikalpanāt ||",
+      "pada_breaks": [
+        "संसर्गः सन्निपातश्च तद्वित्रिक्षयकोपतः ।",
+        "तौ षोढा दशधा चोक्तावुत्कर्षादिविकल्पनात् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.28 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.29",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "29",
+      "sort_order": 29,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रसासृङ्मांसमेदोस्थिमज्जशुक्राणि धातवः ।\nसप्त दूष्या मला मूत्रशकृत्स्वेदादयोऽपि च ॥",
+      "transliteration": "rasāsṛṅmāṃsamedosthimajjaśukrāṇi dhātavaḥ |\nsapta dūṣyā malā mūtraśakṛtsvedādayo'pi ca ||",
+      "pada_breaks": [
+        "रसासृङ्मांसमेदोस्थिमज्जशुक्राणि धातवः ।",
+        "सप्त दूष्या मला मूत्रशकृत्स्वेदादयोऽपि च ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.29 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.30",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "30",
+      "sort_order": 30,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रसादिस्थेषु दोषेषु व्याधयः सम्भवन्ति ये ।\nतज्जानित्युपचारेण तानाहुर्घृतदाहवत् ॥",
+      "transliteration": "rasādistheṣu doṣeṣu vyādhayaḥ sambhavanti ye |\ntajjānityupacāreṇa tānāhurghṛtadāhavat ||",
+      "pada_breaks": [
+        "रसादिस्थेषु दोषेषु व्याधयः सम्भवन्ति ये ।",
+        "तज्जानित्युपचारेण तानाहुर्घृतदाहवत् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.30 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.31",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "31",
+      "sort_order": 31,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्रीणनं जीवनं लेपः स्नेहो धारणपूरणे ।\nगर्भोत्पादश्च कर्माणि धातूनां क्रमशो विदुः ॥",
+      "transliteration": "prīṇanaṃ jīvanaṃ lepaḥ sneho dhāraṇapūraṇe |\ngarbhotpādaśca karmāṇi dhātūnāṃ kramaśo viduḥ ||",
+      "pada_breaks": [
+        "प्रीणनं जीवनं लेपः स्नेहो धारणपूरणे ।",
+        "गर्भोत्पादश्च कर्माणि धातूनां क्रमशो विदुः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.31 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.32",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "32",
+      "sort_order": 32,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शरीरं धारयन्त्येते धात्वाहारश्च सर्वदा ।\nवृद्धिः समानैः सर्वेषां विपरीतैर्विपर्ययः ॥",
+      "transliteration": "śarīraṃ dhārayantyete dhātvāhāraśca sarvadā |\nvṛddhiḥ samānaiḥ sarveṣāṃ viparītairviparyayaḥ ||",
+      "pada_breaks": [
+        "शरीरं धारयन्त्येते धात्वाहारश्च सर्वदा ।",
+        "वृद्धिः समानैः सर्वेषां विपरीतैर्विपर्ययः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.32 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.33",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "33",
+      "sort_order": 33,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रसाः स्वाद्वम्ललवणतिक्तोषणकषायकाः ।\nषड् द्रव्यमाश्रितास्ते च यथापूर्वं बलावहाः ॥",
+      "transliteration": "rasāḥ svādvamlalavaṇatiktoṣaṇakaṣāyakāḥ |\nṣaḍ dravyamāśritāste ca yathāpūrvaṃ balāvahāḥ ||",
+      "pada_breaks": [
+        "रसाः स्वाद्वम्ललवणतिक्तोषणकषायकाः ।",
+        "षड् द्रव्यमाश्रितास्ते च यथापूर्वं बलावहाः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.33 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.34",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "34",
+      "sort_order": 34,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तत्राद्या मारुतं घ्नन्ति त्रयस्तिक्तादयः कफम् ।\nकषायतिक्तमधुराः पित्तमन्ये तु कुर्वते ॥",
+      "transliteration": "tatrādyā mārutaṃ ghnanti trayastiktādayaḥ kapham |\nkaṣāyatiktamadhurāḥ pittamanye tu kurvate ||",
+      "pada_breaks": [
+        "तत्राद्या मारुतं घ्नन्ति त्रयस्तिक्तादयः कफम् ।",
+        "कषायतिक्तमधुराः पित्तमन्ये तु कुर्वते ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.34 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.35",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "35",
+      "sort_order": 35,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शमनं कोपनं स्वस्थहितं द्रव्यमिति त्रिधा ।\nउष्णशीतगुणोत्कर्षात्तत्र वीर्यं द्विधा स्मृतम् ॥",
+      "transliteration": "śamanaṃ kopanaṃ svasthahitaṃ dravyamiti tridhā |\nuṣṇaśītaguṇotkarṣāttatra vīryaṃ dvidhā smṛtam ||",
+      "pada_breaks": [
+        "शमनं कोपनं स्वस्थहितं द्रव्यमिति त्रिधा ।",
+        "उष्णशीतगुणोत्कर्षात्तत्र वीर्यं द्विधा स्मृतम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.35 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.36",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "36",
+      "sort_order": 36,
+      "meter": "Padya",
+      "sanskrit_devanagari": "त्रिधा विपाको द्रव्यस्य स्वाद्वम्लकटुकात्मकः ।\nगुरुमन्दहिमस्निग्धश्लक्ष्णसान्द्रमृदुस्थिराः ॥",
+      "transliteration": "tridhā vipāko dravyasya svādvamlakaṭukātmakaḥ |\ngurumandahimasnigdhaślakṣṇasāndramṛdusthirāḥ ||",
+      "pada_breaks": [
+        "त्रिधा विपाको द्रव्यस्य स्वाद्वम्लकटुकात्मकः ।",
+        "गुरुमन्दहिमस्निग्धश्लक्ष्णसान्द्रमृदुस्थिराः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.36 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.37",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "37",
+      "sort_order": 37,
+      "meter": "Padya",
+      "sanskrit_devanagari": "गुणाः ससूक्ष्मविशदा विंशतिः सविपर्ययाः ।\nइन्द्रियार्था व्यवायी च विकाषी चापरे गुणाः ॥",
+      "transliteration": "guṇāḥ sasūkṣmaviśadā viṃśatiḥ saviparyayāḥ |\nindriyārthā vyavāyī ca vikāṣī cāpare guṇāḥ ||",
+      "pada_breaks": [
+        "गुणाः ससूक्ष्मविशदा विंशतिः सविपर्ययाः ।",
+        "इन्द्रियार्था व्यवायी च विकाषी चापरे गुणाः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.37 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.38",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "38",
+      "sort_order": 38,
+      "meter": "Padya",
+      "sanskrit_devanagari": "व्यवायी देहमखिलं व्याप्य पाकाय कल्पते ।\nविकाषी विकषन् धातून् सन्धिबन्धान् विमुञ्चति ॥",
+      "transliteration": "vyavāyī dehamakhilaṃ vyāpya pākāya kalpate |\nvikāṣī vikaṣan dhātūn sandhibandhān vimuñcati ||",
+      "pada_breaks": [
+        "व्यवायी देहमखिलं व्याप्य पाकाय कल्पते ।",
+        "विकाषी विकषन् धातून् सन्धिबन्धान् विमुञ्चति ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.38 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.39",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "39",
+      "sort_order": 39,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सरतीक्ष्णप्रकर्षौ तु कैश्चित्तौ परिकीर्त्तितौ ।\nसत्त्वं रजस्तमश्चेति त्रयः प्रोक्ता महागुणाः ॥",
+      "transliteration": "saratīkṣṇaprakarṣau tu kaiścittau parikīrttitau |\nsattvaṃ rajastamaśceti trayaḥ proktā mahāguṇāḥ ||",
+      "pada_breaks": [
+        "सरतीक्ष्णप्रकर्षौ तु कैश्चित्तौ परिकीर्त्तितौ ।",
+        "सत्त्वं रजस्तमश्चेति त्रयः प्रोक्ता महागुणाः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.39 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.40",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "40",
+      "sort_order": 40,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कालार्थकर्मणां योगो हीनमिथ्यातिमात्रकः ।\nसम्यग्योगश्च विज्ञेयो रोगारोग्यैककारणम् ॥",
+      "transliteration": "kālārthakarmaṇāṃ yogo hīnamithyātimātrakaḥ |\nsamyagyogaśca vijñeyo rogārogyaikakāraṇam ||",
+      "pada_breaks": [
+        "कालार्थकर्मणां योगो हीनमिथ्यातिमात्रकः ।",
+        "सम्यग्योगश्च विज्ञेयो रोगारोग्यैककारणम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.40 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.41",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "41",
+      "sort_order": 41,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रोगस्तु दोषवैषम्यं दोषसाम्यमरोगता ।\nनिजागन्तुविभागेन रोगाश्च द्विविधा मताः ॥",
+      "transliteration": "rogastu doṣavaiṣamyaṃ doṣasāmyamarogatā |\nnijāgantuvibhāgena rogāśca dvividhā matāḥ ||",
+      "pada_breaks": [
+        "रोगस्तु दोषवैषम्यं दोषसाम्यमरोगता ।",
+        "निजागन्तुविभागेन रोगाश्च द्विविधा मताः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.41 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.42",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "42",
+      "sort_order": 42,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तेषां कायमनोभेदादधिष्ठानमपि द्विधा ।\nरजस्तमश्च मनसो द्वौ च दोषवुदाहृतौ ॥",
+      "transliteration": "teṣāṃ kāyamanobhedādadhiṣṭhānamapi dvidhā |\nrajastamaśca manaso dvau ca doṣavudāhṛtau ||",
+      "pada_breaks": [
+        "तेषां कायमनोभेदादधिष्ठानमपि द्विधा ।",
+        "रजस्तमश्च मनसो द्वौ च दोषवुदाहृतौ ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.42 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.43",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "43",
+      "sort_order": 43,
+      "meter": "Padya",
+      "sanskrit_devanagari": "दर्शनस्पर्शनप्रश्नैः परीक्षेत च रोगिणम् ।\nरोगं निदानप्राग्रूपलक्षणोपशयाप्तिभिः ॥",
+      "transliteration": "darśanasparśanapraśnaiḥ parīkṣeta ca rogiṇam |\nrogaṃ nidānaprāgrūpalakṣaṇopaśayāptibhiḥ ||",
+      "pada_breaks": [
+        "दर्शनस्पर्शनप्रश्नैः परीक्षेत च रोगिणम् ।",
+        "रोगं निदानप्राग्रूपलक्षणोपशयाप्तिभिः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.43 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.44",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "44",
+      "sort_order": 44,
+      "meter": "Padya",
+      "sanskrit_devanagari": "भूमिदेहप्रभेदेन देशमाहुरिह द्विधा ।\nजाङ्गलं वातभूयिष्ठमानूपं तु कफोल्बणम् ।",
+      "transliteration": "bhūmidehaprabhedena deśamāhuriha dvidhā |\njāṅgalaṃ vātabhūyiṣṭhamānūpaṃ tu kapholbaṇam |",
+      "pada_breaks": [
+        "भूमिदेहप्रभेदेन देशमाहुरिह द्विधा ।",
+        "जाङ्गलं वातभूयिष्ठमानूपं तु कफोल्बणम् ।"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.44 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.45",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "45",
+      "sort_order": 45,
+      "meter": "Padya",
+      "sanskrit_devanagari": "साधारणं सममलं त्रिधा भूदेशमादिशेत् ।\nक्षणादिव्यार्ध्यवस्था च कालो भैषज्ययोगकृत् ॥",
+      "transliteration": "sādhāraṇaṃ samamalaṃ tridhā bhūdeśamādiśet |\nkṣaṇādivyārdhyavasthā ca kālo bhaiṣajyayogakṛt ||",
+      "pada_breaks": [
+        "साधारणं सममलं त्रिधा भूदेशमादिशेत् ।",
+        "क्षणादिव्यार्ध्यवस्था च कालो भैषज्ययोगकृत् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.45 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.46",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "46",
+      "sort_order": 46,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शोधनं शमनं चेति समासादौषधं द्विधा ।\nशरीरजानां दोषाणां क्रमेण परमौषधम् ॥",
+      "transliteration": "śodhanaṃ śamanaṃ ceti samāsādauṣadhaṃ dvidhā |\nśarīrajānāṃ doṣāṇāṃ krameṇa paramauṣadham ||",
+      "pada_breaks": [
+        "शोधनं शमनं चेति समासादौषधं द्विधा ।",
+        "शरीरजानां दोषाणां क्रमेण परमौषधम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.46 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.47",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "47",
+      "sort_order": 47,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वस्तिर्विरेको वमनं तथा तैलं घृतं मधु ।\nधीधैर्यात्मादिविज्ञानं मनोदोषौषधं परम् ॥",
+      "transliteration": "vastirvireko vamanaṃ tathā tailaṃ ghṛtaṃ madhu |\ndhīdhairyātmādivijñānaṃ manodoṣauṣadhaṃ param ||",
+      "pada_breaks": [
+        "वस्तिर्विरेको वमनं तथा तैलं घृतं मधु ।",
+        "धीधैर्यात्मादिविज्ञानं मनोदोषौषधं परम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.47 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.48",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "48",
+      "sort_order": 48,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तन्त्रस्यास्य परं चातो वक्ष्यतेऽध्यायसङ्ग्रहः ।\nआयुष्कामीयशिष्यार्थदिनर्तुव्याध्यसम्भवाः ॥",
+      "transliteration": "tantrasyāsya paraṃ cāto vakṣyate'dhyāyasaṅgrahaḥ |\nāyuṣkāmīyaśiṣyārthadinartuvyādhyasambhavāḥ ||",
+      "pada_breaks": [
+        "तन्त्रस्यास्य परं चातो वक्ष्यतेऽध्यायसङ्ग्रहः ।",
+        "आयुष्कामीयशिष्यार्थदिनर्तुव्याध्यसम्भवाः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.48 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.49",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "49",
+      "sort_order": 49,
+      "meter": "Padya",
+      "sanskrit_devanagari": "द्रवान्नज्ञानसंरक्षाविरुद्धान्नान्नपानिकाः ।\nमात्राशितौषधज्ञानश्रेष्ठशुध्यादिसङ्ग्रहाः ॥",
+      "transliteration": "dravānnajñānasaṃrakṣāviruddhānnānnapānikāḥ |\nmātrāśitauṣadhajñānaśreṣṭhaśudhyādisaṅgrahāḥ ||",
+      "pada_breaks": [
+        "द्रवान्नज्ञानसंरक्षाविरुद्धान्नान्नपानिकाः ।",
+        "मात्राशितौषधज्ञानश्रेष्ठशुध्यादिसङ्ग्रहाः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.49 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.50",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "50",
+      "sort_order": 50,
+      "meter": "Padya",
+      "sanskrit_devanagari": "महाकषायविविधद्रव्यादिरसभेदकाः ।\nदोषादिज्ञानतद्भेदतत्क्रिया रोगभेषजम् ॥",
+      "transliteration": "mahākaṣāyavividhadravyādirasabhedakāḥ |\ndoṣādijñānatadbhedatatkriyā rogabheṣajam ||",
+      "pada_breaks": [
+        "महाकषायविविधद्रव्यादिरसभेदकाः ।",
+        "दोषादिज्ञानतद्भेदतत्क्रिया रोगभेषजम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.50 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.51",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "51",
+      "sort_order": 51,
+      "meter": "Padya",
+      "sanskrit_devanagari": "व्द्यैषधस्नेहनस्वेदशुध्यास्थापननावनम् ।\nधूमगण्डूषदृक्सेकतृप्तियन्त्रजलौकसः ॥",
+      "transliteration": "vdyaiṣadhasnehanasvedaśudhyāsthāpananāvanam |\ndhūmagaṇḍūṣadṛksekatṛptiyantrajalaukasaḥ ||",
+      "pada_breaks": [
+        "व्द्यैषधस्नेहनस्वेदशुध्यास्थापननावनम् ।",
+        "धूमगण्डूषदृक्सेकतृप्तियन्त्रजलौकसः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.51 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.52",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "52",
+      "sort_order": 52,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सिराविधिः शल्यविधिः शस्त्रक्षाराग्निकर्मकाः ।\nचत्वारिंशदिमेऽध्यायः सूत्रम् शारीरमुच्यते ॥",
+      "transliteration": "sirāvidhiḥ śalyavidhiḥ śastrakṣārāgnikarmakāḥ |\ncatvāriṃśadime'dhyāyaḥ sūtram śārīramucyate ||",
+      "pada_breaks": [
+        "सिराविधिः शल्यविधिः शस्त्रक्षाराग्निकर्मकाः ।",
+        "चत्वारिंशदिमेऽध्यायः सूत्रम् शारीरमुच्यते ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.52 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.53",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "53",
+      "sort_order": 53,
+      "meter": "Padya",
+      "sanskrit_devanagari": "पुत्रार्थगर्भावक्रान्तिचर्याव्यापच्छरीरजाः ।\nसिरामर्मप्रकृत्याख्या विकृताङ्गेहितामयाः ॥",
+      "transliteration": "putrārthagarbhāvakrānticaryāvyāpaccharīrajāḥ |\nsirāmarmaprakṛtyākhyā vikṛtāṅgehitāmayāḥ ||",
+      "pada_breaks": [
+        "पुत्रार्थगर्भावक्रान्तिचर्याव्यापच्छरीरजाः ।",
+        "सिरामर्मप्रकृत्याख्या विकृताङ्गेहितामयाः ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.53 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.54",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "54",
+      "sort_order": 54,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सदूता द्वादशाध्यायाः निदानं सार्वरौगिकम् ।\nज्वरासृक्श्वासयक्ष्मादिमदाद्यर्शोतिसारिणाम् ॥",
+      "transliteration": "sadūtā dvādaśādhyāyāḥ nidānaṃ sārvaraugikam |\njvarāsṛkśvāsayakṣmādimadādyarśotisāriṇām ||",
+      "pada_breaks": [
+        "सदूता द्वादशाध्यायाः निदानं सार्वरौगिकम् ।",
+        "ज्वरासृक्श्वासयक्ष्मादिमदाद्यर्शोतिसारिणाम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.54 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.55",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "55",
+      "sort_order": 55,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मूत्राघातप्रमेहाणां विद्रध्याद्युदरस्य च ।\nपाण्डुकुष्ठानिलार्त्तानां वातास्रस्य च षोडश ॥",
+      "transliteration": "mūtrāghātapramehāṇāṃ vidradhyādyudarasya ca |\npāṇḍukuṣṭhānilārttānāṃ vātāsrasya ca ṣoḍaśa ||",
+      "pada_breaks": [
+        "मूत्राघातप्रमेहाणां विद्रध्याद्युदरस्य च ।",
+        "पाण्डुकुष्ठानिलार्त्तानां वातास्रस्य च षोडश ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.55 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.56",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "56",
+      "sort_order": 56,
+      "meter": "Padya",
+      "sanskrit_devanagari": "चिकित्साज्वरयोरस्रकासयोः श्वासयक्ष्मणोः ।\nवमौ मदात्ययेऽर्शस्सु विशि द्वौ द्वौ च मूत्रिते ॥",
+      "transliteration": "cikitsājvarayorasrakāsayoḥ śvāsayakṣmaṇoḥ |\nvamau madātyaye'rśassu viśi dvau dvau ca mūtrite ||",
+      "pada_breaks": [
+        "चिकित्साज्वरयोरस्रकासयोः श्वासयक्ष्मणोः ।",
+        "वमौ मदात्ययेऽर्शस्सु विशि द्वौ द्वौ च मूत्रिते ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.56 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.57",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "57",
+      "sort_order": 57,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विद्रधौ गुल्मजठरपाण्डुशोफविसर्पिषु ।\nकुष्टश्वित्रानिलव्याधिवातास्रेषु चिकित्सितम् ॥",
+      "transliteration": "vidradhau gulmajaṭharapāṇḍuśophavisarpiṣu |\nkuṣṭaśvitrānilavyādhivātāsreṣu cikitsitam ||",
+      "pada_breaks": [
+        "विद्रधौ गुल्मजठरपाण्डुशोफविसर्पिषु ।",
+        "कुष्टश्वित्रानिलव्याधिवातास्रेषु चिकित्सितम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.57 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.58",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "58",
+      "sort_order": 58,
+      "meter": "Padya",
+      "sanskrit_devanagari": "चतुर्विशतिरध्यायाः कल्पसिद्धिरतःपरम् ।\nकल्पो वमेर्विरेकस्य तत्सिद्धिर्बास्तिकल्पना ॥",
+      "transliteration": "caturviśatiradhyāyāḥ kalpasiddhirataḥparam |\nkalpo vamervirekasya tatsiddhirbāstikalpanā ||",
+      "pada_breaks": [
+        "चतुर्विशतिरध्यायाः कल्पसिद्धिरतःपरम् ।",
+        "कल्पो वमेर्विरेकस्य तत्सिद्धिर्बास्तिकल्पना ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.58 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.59",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "59",
+      "sort_order": 59,
+      "meter": "Padya",
+      "sanskrit_devanagari": "कल्पश्च सिद्धबस्तीनां सिद्धिर्बस्त्यनुवासयोः ।\nद्रव्यकल्पोऽष्टमः स्थानमत उत्तरमुत्तरम् ॥",
+      "transliteration": "kalpaśca siddhabastīnāṃ siddhirbastyanuvāsayoḥ |\ndravyakalpo'ṣṭamaḥ sthānamata uttaramuttaram ||",
+      "pada_breaks": [
+        "कल्पश्च सिद्धबस्तीनां सिद्धिर्बस्त्यनुवासयोः ।",
+        "द्रव्यकल्पोऽष्टमः स्थानमत उत्तरमुत्तरम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.59 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.60",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "60",
+      "sort_order": 60,
+      "meter": "Padya",
+      "sanskrit_devanagari": "बालोपचरणे व्याधिग्रहज्ञाननिषेधने ।\nस्नाने पृथग्ग्रहे भूते द्वावुन्मादे स्मृतिक्षये ॥",
+      "transliteration": "bālopacaraṇe vyādhigrahajñānaniṣedhane |\nsnāne pṛthaggrahe bhūte dvāvunmāde smṛtikṣaye ||",
+      "pada_breaks": [
+        "बालोपचरणे व्याधिग्रहज्ञाननिषेधने ।",
+        "स्नाने पृथग्ग्रहे भूते द्वावुन्मादे स्मृतिक्षये ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.60 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.61",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "61",
+      "sort_order": 61,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वर्त्मसन्धिगतौ द्वौ द्वौ दृक्तमोलिङ्गनाशिषु ।\nसर्वदृक्स्यन्ददृक्पाके कर्णनासामुखेषु च ॥",
+      "transliteration": "vartmasandhigatau dvau dvau dṛktamoliṅganāśiṣu |\nsarvadṛksyandadṛkpāke karṇanāsāmukheṣu ca ||",
+      "pada_breaks": [
+        "वर्त्मसन्धिगतौ द्वौ द्वौ दृक्तमोलिङ्गनाशिषु ।",
+        "सर्वदृक्स्यन्ददृक्पाके कर्णनासामुखेषु च ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.61 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.62",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "62",
+      "sort_order": 62,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मूर्ध्नि व्रणे तथा द्वौ द्वौ सद्योभङ्गे भगन्दरे ।\nग्रन्थ्यादौ क्षुद्ररोगेषु गुह्यरोगे पृथग्द्वयम् ॥",
+      "transliteration": "mūrdhni vraṇe tathā dvau dvau sadyobhaṅge bhagandare |\ngranthyādau kṣudrarogeṣu guhyaroge pṛthagdvayam ||",
+      "pada_breaks": [
+        "मूर्ध्नि व्रणे तथा द्वौ द्वौ सद्योभङ्गे भगन्दरे ।",
+        "ग्रन्थ्यादौ क्षुद्ररोगेषु गुह्यरोगे पृथग्द्वयम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.62 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.63",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "63",
+      "sort_order": 63,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विषे द्वौ भुजगे कीटे द्वौ च लूतासु मूषिके ।\nविषे विषोपयोगे च तथाऽध्यायो रसायने ॥",
+      "transliteration": "viṣe dvau bhujage kīṭe dvau ca lūtāsu mūṣike |\nviṣe viṣopayoge ca tathā'dhyāyo rasāyane ||",
+      "pada_breaks": [
+        "विषे द्वौ भुजगे कीटे द्वौ च लूतासु मूषिके ।",
+        "विषे विषोपयोगे च तथाऽध्यायो रसायने ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.63 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "AS.SU.1.64",
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "verse_number": "64",
+      "sort_order": 64,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वाजीकरणमुद्दिश्य पञ्चाशोऽष्टाङ्गपूरणः ।\nपञ्चाशदध्यायशतं षड्भिः स्थानैः समीरितम् ॥",
+      "transliteration": "vājīkaraṇamuddiśya pañcāśo'ṣṭāṅgapūraṇaḥ |\npañcāśadadhyāyaśataṃ ṣaḍbhiḥ sthānaiḥ samīritam ||",
+      "pada_breaks": [
+        "वाजीकरणमुद्दिश्य पञ्चाशोऽष्टाङ्गपूरणः ।",
+        "पञ्चाशदध्यायशतं षड्भिः स्थानैः समीरितम् ॥"
+      ],
+      "source_edition": "SARIT TEI astangasangraha.xml (CC BY-SA 3.0) AS.Sū.1.64 — draft, pending print verification",
+      "verification_status": "draft",
+      "notes": ""
     }
   ]
 }

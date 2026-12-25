@@ -185,12 +185,13 @@ data class ShlokaTranslationEntity(
 
 | PWA IndexedDB Store | Room Table | Primary Key | Key Columns |
 |---|---|---|---|
-| `bookmarks` | `user_bookmarks` | `id` (`shloka_id`) | `grantha_id`, `sthana_id`, `adhyaya`, `verse_number`, `excerpt`, `created_at` |
-| `notes` | `user_notes` | `id` (`shloka_id`) | `body`, `updated_at`, `excerpt`, `grantha_id`, `sthana_id`, `adhyaya` |
+| `bookmarks` | `user_bookmarks` | `id` (`shloka_id`) | `grantha_id`, `sthana_id`, `adhyaya`, `verse_number`, `excerpt`, `created_at`, `updated_at`, `deleted` |
+| `notes` | `user_notes` | `id` (`shloka_id`) | `body`, `updated_at`, `deleted`, `excerpt`, `grantha_id`, `sthana_id`, `adhyaya` |
 | `recents` | `user_recents` | `id` (`shloka_id`) | `viewed_at`, `grantha_id`, `sthana_id`, `adhyaya`, `excerpt` |
 | `progress` | `chapter_progress` | `chapter_key` (`"<g>/<s>/<a>"`) | `read_ids_json`, `total_verses`, `completed`, `updated_at` |
 | `translations_cache` | `shloka_translations` | `(shloka_id, lang_code)` | `text`, `source`, `updated_at`, `verification_status` |
-| `settings` | DataStore Preferences | `key` | `theme`, `devaFont`, `shlokaSize`, `lineHeight`, `showTransliteration`, `showPadaBreaks`, `readerMode` |
+| `review_log` | `review_log` | `event_id` (UUID v4) | `question_id`, `answer_key_sig`, `quality`, `confidence`, `is_correct`, `exam_track`, `exam_mode`, `marks_delta`, `scoring_rule_json`, `reviewed_at`, `updated_at`, `deleted` |
+| `settings` | DataStore Preferences | `key` | `theme`, `devaFont`, `shlokaSize`, `lineHeight`, `showTransliteration`, `showPadaBreaks`, `readerMode`, `examTrack`, `examRulesOverrides`, `excludeAiAssisted`, `examDate`, `lastBackupAt` |
 
 ### 3.7 Full-Text Search (Room FTS4)
 ```kotlin
@@ -215,14 +216,14 @@ data class ShlokaFts(
 
 ---
 
-## 5. Cross-Platform Backup Format (v2, Backward-Compatible with v1)
+## 5. Cross-Platform Backup Format (v3, Backward-Compatible with v1/v2)
 
 Both the PWA and Android app read/write the exact same JSON format defined in `data/schema/backup.schema.json`:
 
 ```json
 {
   "app": "ayurveda-pwa",
-  "backup_version": 2,
+  "backup_version": 3,
   "exported_at": "2026-12-25T00:00:00.000Z",
   "data": {
     "bookmarks": [],
@@ -234,11 +235,23 @@ Both the PWA and Android app read/write the exact same JSON format defined in `d
     "attempt_history": [],
     "mistake_bank": [],
     "sr_queue": [],
-    "mnemonics": []
+    "mnemonics": [],
+    "review_log": []
   }
 }
 ```
-Users can export from iOS Safari PWA and restore directly into the Android Jetpack Compose app (and vice versa) with zero cloud account required. Older `backup_version: 1` exports import cleanly with the 4 exam stores defaulting to `[]`.
+Users can export from iOS Safari PWA and restore directly into the Android Jetpack Compose app (and vice versa) with zero cloud account required.
+
+### 5.1 v3 Merge, Tombstone & Backward-Compatibility Rules
+- **Accepted versions:** `backup_version` `1`, `2`, or `3`. Missing v2/v3 arrays default to `[]`.
+- **Idempotent merge (`mode = "merge"`):**
+  - For `bookmarks`, `notes`, `mnemonics`, and `review_log`, compare rows by primary key using `updated_at` (fallback `reviewed_at` / `last_attempted_at` / `created_at` / `viewed_at`).
+  - **Last-write-wins:** newer timestamp wins; on an equal-timestamp tie, a soft-delete **tombstone (`deleted = true`) beats an active record** so deleted items never resurrect.
+  - Repeating the exact same `merge` import must produce zero duplicates and identical store contents.
+- **Deterministic SM-2 rebuild on import:**
+  - After merging `review_log`, deduplicate by `event_id`, exclude `deleted == true`, group by `question_id`, sort chronologically by `(reviewed_at, event_id)`, and replay SM-2 using each event's `quality` and `answer_key_sig` (capped at `settings.examDate` if set).
+  - **Legacy preservation:** Any `sr_queue` row from a `v1`/`v2` backup whose `question_id` has **no** events in `review_log` MUST be preserved verbatim so zero historical scheduling data is lost.
+- **UI filtering:** Reader/study queries must filter `WHERE deleted = 0` for `user_bookmarks`, `user_notes`, `mnemonics`, and active `review_log` counters while retaining tombstones inside the database and exported backups.
 
 ---
 
@@ -259,7 +272,8 @@ Add two optional JSON-serialized columns to `ShlokaEntity`:
         Index(value = ["grantha_id", "sthana_id", "adhyaya"]),
         Index(value = ["subject"]),
         Index(value = ["question_type"]),
-        Index(value = ["verification_status"])
+        Index(value = ["verification_status"]),
+        Index(value = ["status"])
     ]
 )
 data class QuestionEntity(
@@ -271,15 +285,24 @@ data class QuestionEntity(
     val subject: String,
     @ColumnInfo(name = "question_type") val questionType: String, // direct_ref | assertion_reason | match_pairs | clinical_case | pyq
     val year: Int? = null,
+    @ColumnInfo(name = "pyq_kind") val pyqKind: String? = null,   // "official" | "recalled" | null
     @ColumnInfo(name = "state_psc_tag") val statePscTag: String? = null,
     val prompt: String,
     @ColumnInfo(name = "options_json") val optionsJson: String,   // JSON array of 4 strings
     @ColumnInfo(name = "correct_index") val correctIndex: Int,    // 0..3
     val explanation: String,
     @ColumnInfo(name = "tika_note") val tikaNote: String? = null,
-    @ColumnInfo(name = "verification_status") val verificationStatus: String // verified | draft | ai_assisted
+    @ColumnInfo(name = "source_ref") val sourceRef: String? = null,
+    val language: String = "en",                                  // "en" | "hi"
+    val revision: Int = 1,
+    val origin: String = "human",                                 // "human" | "ai_assisted"
+    val status: String = "draft",                                 // "draft" | "reviewed" | "verified" | "disputed" | "retired"
+    val reviewer: String? = null,
+    @ColumnInfo(name = "reviewed_at") val reviewedAt: String? = null,
+    @ColumnInfo(name = "verification_status") val verificationStatus: String // legacy: verified | draft | ai_assisted
 )
 ```
+> **Governance normalization & mocks:** Legacy records without `status`/`origin` map `verification_status == "ai_assisted"` to `origin = "ai_assisted", status = "draft"`. Timed mocks MUST exclude `disputed` and `retired`, prefer `verified → reviewed → draft`, and display an **"unverified practice"** label whenever any selected question has `status != "verified"`.
 
 ### 6.3 `question_shloka_refs` (Join Table)
 ```kotlin
@@ -309,10 +332,11 @@ data class QuestionShlokaRefEntity(
     indices = [Index(value = ["question_id"]), Index(value = ["attempted_at"])]
 )
 data class AttemptHistoryEntity(
-    @PrimaryKey @ColumnInfo(name = "attempt_id") val attemptId: String,
+    @PrimaryKey @ColumnInfo(name = "attempt_id") val attemptId: String, // UUID v4
     @ColumnInfo(name = "question_id") val questionId: String,
     @ColumnInfo(name = "exam_mode") val examMode: String,         // micro | drill | pyq | sprint | mock | mistakes | sr
     @ColumnInfo(name = "exam_track") val examTrack: String,       // AIAPGET | UPSC | STATE_PSC
+    @ColumnInfo(name = "scoring_rule_json") val scoringRuleJson: String? = null, // snapshot: {id,label,correctMarks,wrongMarks,skipMarks,defaultCount,durationMin,source,year,confirmed}
     @ColumnInfo(name = "grantha_id") val granthaId: String,
     @ColumnInfo(name = "sthana_id") val sthanaId: String,
     val adhyaya: Int,
@@ -320,10 +344,11 @@ data class AttemptHistoryEntity(
     @ColumnInfo(name = "correct_index") val correctIndex: Int,
     @ColumnInfo(name = "is_correct") val isCorrect: Boolean,
     @ColumnInfo(name = "is_skipped") val isSkipped: Boolean,
-    @ColumnInfo(name = "marks_delta") val marksDelta: Int,        // +4 | -1 | 0
+    @ColumnInfo(name = "marks_delta") val marksDelta: Double,     // e.g. +4.0, -1.0, -0.33 (UPSC 1/3), 0.0
     @ColumnInfo(name = "marked_for_review") val markedForReview: Boolean,
     @ColumnInfo(name = "time_ms") val timeMs: Long,
-    @ColumnInfo(name = "attempted_at") val attemptedAt: String
+    @ColumnInfo(name = "attempted_at") val attemptedAt: String,
+    @ColumnInfo(name = "updated_at") val updatedAt: String
 )
 ```
 
@@ -341,7 +366,8 @@ data class MistakeBankEntity(
     @ColumnInfo(name = "retry_count") val retryCount: Int,
     @ColumnInfo(name = "wrong_count") val wrongCount: Int,
     @ColumnInfo(name = "last_selected_index") val lastSelectedIndex: Int?,
-    @ColumnInfo(name = "last_attempted_at") val lastAttemptedAt: String
+    @ColumnInfo(name = "last_attempted_at") val lastAttemptedAt: String,
+    @ColumnInfo(name = "updated_at") val updatedAt: String
 )
 ```
 
@@ -357,11 +383,16 @@ data class SrQueueEntity(
     @ColumnInfo(name = "interval_days") val intervalDays: Int,
     @ColumnInfo(name = "ease_factor") val easeFactor: Double,
     val lapses: Int,
-    @ColumnInfo(name = "last_quality") val lastQuality: Int,      // 0..5
+    @ColumnInfo(name = "last_quality") val lastQuality: Int,      // 2=wrong, 3=guess, 4=correct, 5=fast_sure
+    @ColumnInfo(name = "last_rep_day") val lastRepDay: String,    // local calendar day "YYYY-MM-DD"
+    @ColumnInfo(name = "answer_key_sig") val answerKeySig: String? = null, // "k:<correct_index>:r<revision>"
+    @ColumnInfo(name = "key_reset") val keyReset: Boolean = false,
+    @ColumnInfo(name = "capped_to_exam_date") val cappedToExamDate: Boolean = false,
     @ColumnInfo(name = "last_reviewed_at") val lastReviewedAt: String,
     @ColumnInfo(name = "due_at") val dueAt: String
 )
 ```
+> **Scheduler parity rules:** Same-day retries (`last_rep_day == localToday`) update `ease_factor` gently without incrementing `reps`. A changed `answer_key_sig` resets `reps = 0, interval_days = 0, lapses = 0, ease_factor = 2.5` before applying the review. When `settings.examDate` (`YYYY-MM-DD`) is in the future, clamp `due_at` to local `23:59:59.999` on that date and set `capped_to_exam_date = true`.
 
 ### 6.7 `mnemonics`
 ```kotlin
@@ -375,7 +406,35 @@ data class MnemonicEntity(
     @ColumnInfo(name = "target_id") val targetId: String,
     val body: String,
     @ColumnInfo(name = "comparative_note") val comparativeNote: String,
-    @ColumnInfo(name = "updated_at") val updatedAt: String
+    @ColumnInfo(name = "updated_at") val updatedAt: String,
+    val deleted: Boolean = false                                  // soft-delete tombstone for v3 merge
 )
 ```
+
+### 6.8 `review_log` (v3 Append-Only Sync & Rebuild Log)
+```kotlin
+@Entity(
+    tableName = "review_log",
+    indices = [
+        Index(value = ["question_id", "reviewed_at"]),
+        Index(value = ["deleted"])
+    ]
+)
+data class ReviewLogEntity(
+    @PrimaryKey @ColumnInfo(name = "event_id") val eventId: String, // UUID v4
+    @ColumnInfo(name = "question_id") val questionId: String,
+    @ColumnInfo(name = "answer_key_sig") val answerKeySig: String? = null,
+    val quality: Int,                                               // 0..5 (UI emits 2/3/4/5)
+    val confidence: String,                                         // "wrong" | "guess" | "normal" | "fast_sure"
+    @ColumnInfo(name = "is_correct") val isCorrect: Boolean? = null,
+    @ColumnInfo(name = "exam_track") val examTrack: String? = null, // AIAPGET | UPSC | STATE_PSC
+    @ColumnInfo(name = "exam_mode") val examMode: String,           // micro | drill | pyq | sprint | mock | manual
+    @ColumnInfo(name = "marks_delta") val marksDelta: Double? = null,
+    @ColumnInfo(name = "scoring_rule_json") val scoringRuleJson: String? = null,
+    @ColumnInfo(name = "reviewed_at") val reviewedAt: String,
+    @ColumnInfo(name = "updated_at") val updatedAt: String,
+    val deleted: Boolean = false
+)
+```
+> **Sync parity:** Both PWA and Android append one immutable `review_log` row per answered question or manual SM-2 confidence rating. Never hard-delete rows; mark `deleted = true` and bump `updated_at`. On backup import, run the deterministic `rebuildSrQueueFromReviewLog` algorithm (Section 5.1) so Android and PWA converge on identical `sr_queue` states.
 

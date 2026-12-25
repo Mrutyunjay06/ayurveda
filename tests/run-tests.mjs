@@ -1172,4 +1172,26 @@ await testAsync('PYQ/tika JSON & CSV templates validate cleanly and scoped --str
   assert.equal(globalStrict.ok, false);
 });
 
+test('docs/android-corpus-contract.md maintains v3 review_log, scoring_rule_json, and governance parity', () => {
+  const doc = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
+  for (const token of [
+    '"backup_version": 3',
+    'ReviewLogEntity',
+    'review_log',
+    'scoring_rule_json',
+    'val marksDelta: Double',
+    'answer_key_sig',
+    'last_rep_day',
+    'capped_to_exam_date',
+    'pyq_kind',
+    'source_ref',
+    'reviewed_at',
+    'val deleted: Boolean = false',
+    'rebuildSrQueueFromReviewLog',
+    'unverified practice',
+  ]) {
+    assert.ok(doc.includes(token), `Android contract missing parity token: ${token}`);
+  }
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

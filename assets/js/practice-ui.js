@@ -327,11 +327,26 @@ export async function renderPracticeHub({
     });
   });
 
-  document.getElementById('btn-discard-mock')?.addEventListener('click', async () => {
-    if (!confirm('Discard the in-progress mock session and its unsaved answers?')) return;
-    await clearActiveMockSession();
-    showToast('Discarded active mock session.');
-    renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
+  document.getElementById('btn-discard-mock')?.addEventListener('click', () => {
+    const answeredCount = Array.isArray(activeMock?.responses)
+      ? activeMock.responses.filter((r) => r.selectedIndex !== null).length
+      : 0;
+    const totalCount = Array.isArray(activeMock?.responses) ? activeMock.responses.length : 0;
+    openSheet(
+      'Discard Active Mock?',
+      `<p style="margin-top:0;font-size:0.9rem;line-height:1.55;color:var(--ink-secondary);">Discard <strong>${escapeHtml(activeMock?.title || 'Timed Mock')}</strong> (${answeredCount} / ${totalCount} answered) and its saved progress?</p>
+       <div class="row" style="justify-content:flex-end;gap:0.5rem;">
+         <button type="button" class="btn sm" id="btn-discard-mock-cancel">Keep Mock</button>
+         <button type="button" class="btn primary sm" id="btn-discard-mock-confirm">Discard Mock</button>
+       </div>`
+    );
+    document.getElementById('btn-discard-mock-cancel')?.addEventListener('click', () => closeSheet());
+    document.getElementById('btn-discard-mock-confirm')?.addEventListener('click', async () => {
+      closeSheet();
+      await clearActiveMockSession();
+      showToast('Discarded active mock session.');
+      renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
+    });
   });
 
   appEl.querySelectorAll('[data-exam-preset]').forEach((btn) => {

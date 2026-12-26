@@ -79,6 +79,7 @@ const state = {
   singleIndex: 0,
   activeVerseRef: '',
   expandedTranslations: new Set(),
+  drawerTabs: new Map(), // verseId -> 'translation' | 'source' | 'linked'
   youTab: 'saved', // saved | packs | defaults | backup
   savedTab: 'bookmarks', // bookmarks | notes | mnemonics | recents
   mistakesActiveCount: 0,
@@ -725,7 +726,31 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
     : '';
 
   const statusLabel = shloka.verification_status === 'verified' ? 'Verified' : 'Draft';
+  const drawerTab = state.drawerTabs.get(shloka.id) || 'translation';
   const hasInfo = Boolean(shloka.source_edition || shloka.notes);
+
+  let drawerBody = '';
+  if (drawerTab === 'source') {
+    drawerBody = `<div class="verse-info-details" style="font-size:0.82rem;line-height:1.6;color:var(--ink-secondary);">
+      <div style="margin-bottom:0.45rem;"><span class="badge ${shloka.verification_status === 'verified' ? 'accent' : 'draft'}">${statusLabel}</span>${shloka.verification_status === 'verified' ? '' : ' <span style="color:var(--ink-muted);font-size:0.76rem;">Pending print-edition check</span>'}</div>
+      ${shloka.notes ? `<div style="margin-bottom:0.5rem;"><strong>Variant / Critical Notes:</strong> ${escapeHtml(shloka.notes)}</div>` : ''}
+      ${shloka.source_edition ? `<div><strong>Source &amp; Edition:</strong> ${escapeHtml(shloka.source_edition)}</div>` : (!shloka.notes ? `<div style="color:var(--ink-muted);">No edition notes recorded for this verse.</div>` : '')}
+    </div>`;
+  } else if (drawerTab === 'linked') {
+    drawerBody = `<div style="font-size:0.84rem;line-height:1.55;color:var(--ink-secondary);">
+      <p style="margin:0 0 0.65rem;">Practice questions linked to <strong>${escapeHtml(chapter.title_en || `Adhyāya ${chapter.adhyaya}`)}</strong> (filtered by canonical <code>shloka_refs</code> when available).</p>
+      <div class="row" style="gap:0.45rem;">
+        <button type="button" class="btn primary sm" data-action="chapter-quiz" data-id="${escapeHtml(shloka.id)}">Open Chapter Micro-Quiz</button>
+        <button type="button" class="btn ghost sm" data-action="mnemonic" data-id="${escapeHtml(shloka.id)}">${mnemonic ? 'Edit Mnemonic' : '+ Mnemonic'}</button>
+      </div>
+    </div>`;
+  } else {
+    drawerBody = `${translationContent}
+      <div class="row" style="margin-top:0.7rem;">
+        <button type="button" class="btn sm" data-action="add-tr" data-id="${escapeHtml(shloka.id)}">${trLangs.length ? 'Update Local Cache' : 'Add Local Cached Translation'}</button>
+        <button type="button" class="btn ghost sm" data-action="mnemonic" data-id="${escapeHtml(shloka.id)}">${mnemonic ? 'Edit Mnemonic' : '+ Mnemonic'}</button>
+      </div>`;
+  }
 
   return `<article class="shloka-card ${isFocused ? 'focused' : ''}" id="verse-${escapeHtml(shloka.id)}" data-verse-id="${escapeHtml(shloka.id)}">
     <div class="shloka-card-head">
@@ -754,36 +779,26 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
     ${noteBlock}
     ${mnemonicBlock}
 
-    <div class="translation-slot">
+    <div class="translation-slot verse-info-details">
       <button type="button" class="translation-toggle" data-action="toggle-tr" data-id="${escapeHtml(shloka.id)}" aria-expanded="${trOpen}">
-        <span>Translation ${trLangs.length ? `· ${trLangs.length} saved` : ''}</span>
+        <span>Details · Translation${trLangs.length ? ` (${trLangs.length})` : ''}${hasInfo ? ' · Source' : ''} · Linked Qs</span>
         <span>${trOpen ? 'Hide' : 'Show'}</span>
       </button>
       ${
         trOpen
           ? `<div class="translation-panel">
-               ${translationContent}
-               <div class="row" style="margin-top:0.7rem;">
-                 <button type="button" class="btn sm" data-action="add-tr" data-id="${escapeHtml(shloka.id)}">${trLangs.length ? 'Update Local Cache' : 'Add Local Cached Translation'}</button>
-                 <button type="button" class="btn ghost sm" data-action="mnemonic" data-id="${escapeHtml(shloka.id)}">${mnemonic ? 'Edit Mnemonic' : '+ Mnemonic'}</button>
+               <div class="row" role="tablist" aria-label="Verse detail tabs" style="gap:0.35rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+                 <button type="button" class="btn sm ${drawerTab === 'translation' ? 'primary' : ''}" data-action="drawer-tab" data-tab="translation" data-id="${escapeHtml(shloka.id)}">Translation${trLangs.length ? ` (${trLangs.length})` : ''}</button>
+                 <button type="button" class="btn sm ${drawerTab === 'source' ? 'primary' : ''}" data-action="drawer-tab" data-tab="source" data-id="${escapeHtml(shloka.id)}">Source &amp; Edition</button>
+                 <button type="button" class="btn sm ${drawerTab === 'linked' ? 'primary' : ''}" data-action="drawer-tab" data-tab="linked" data-id="${escapeHtml(shloka.id)}">Linked Qs</button>
                </div>
+               ${drawerBody}
              </div>`
           : ''
       }
     </div>
 
     <div class="shloka-foot">
-      ${
-        hasInfo
-          ? `<details class="verse-info-details">
-               <summary>Source${shloka.notes ? ' &amp; notes' : ''}</summary>
-               <div class="verse-info-body">
-                 ${shloka.notes ? `<div style="margin-bottom:${shloka.source_edition ? '0.35rem' : '0'};">${escapeHtml(shloka.notes)}</div>` : ''}
-                 ${shloka.source_edition ? `<div>${escapeHtml(shloka.source_edition)}</div>` : ''}
-               </div>
-             </details>`
-          : `<span></span>`
-      }
       <span class="row" style="gap:0.5rem;">
         <button type="button" class="btn ghost sm" data-action="mnemonic" data-id="${escapeHtml(shloka.id)}" style="padding:0.15rem 0.45rem;font-size:0.68rem;">${mnemonic ? 'Mnemonic' : '+ Mnemonic'}</button>
         <span>Adhyāya ${chapter.adhyaya} · v.${escapeHtml(String(shloka.verse_number))}</span>
@@ -1146,6 +1161,30 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
         if (state.expandedTranslations.has(vid)) state.expandedTranslations.delete(vid);
         else state.expandedTranslations.add(vid);
         renderReader(grantha.id, sthana.id, chapter.adhyaya, vid);
+      } else if (action === 'drawer-tab') {
+        const nextTab = btn.dataset.tab || 'translation';
+        state.drawerTabs.set(vid, nextTab);
+        state.expandedTranslations.add(vid);
+        renderReader(grantha.id, sthana.id, chapter.adhyaya, vid);
+      } else if (action === 'chapter-quiz') {
+        setActiveNav('practice');
+        launchChapterMicroQuiz(
+          {
+            appEl,
+            manifest: state.manifest,
+            settings: state.settings,
+            navigate,
+            openSheet,
+            closeSheet,
+            showToast,
+            renderStatusStrip,
+            wireStatusStrip,
+          },
+          grantha.id,
+          sthana.id,
+          chapter.adhyaya,
+          shlokas.map((s) => s.id)
+        );
       } else if (action === 'add-tr') {
         openLocalTranslationSheet(shloka, () =>
           renderReader(grantha.id, sthana.id, chapter.adhyaya, vid)
@@ -1728,14 +1767,25 @@ async function renderSettings() {
     renderSettings();
   });
 
-  document.getElementById('btn-wipe-data')?.addEventListener('click', async () => {
-    if (!confirm('Erase all local bookmarks, notes, recents, and progress? Export a backup first if needed.')) return;
-    await wipeAllLocalData();
-    state.settings = await loadSettings();
-    applySettings();
-    await hydrateLocalStores();
-    showToast('Local study data cleared.');
-    renderSettings();
+  document.getElementById('btn-wipe-data')?.addEventListener('click', () => {
+    openSheet(
+      'Wipe Local Study Data?',
+      `<p style="margin-top:0;font-size:0.9rem;line-height:1.55;color:var(--ink-secondary);">This permanently erases all local bookmarks, notes, recents, progress, attempts, mnemonics, and settings stored in this browser. Export a JSON backup first if you want to keep a copy.</p>
+       <div class="row" style="justify-content:flex-end;gap:0.5rem;">
+         <button type="button" class="btn sm" id="btn-wipe-cancel">Cancel</button>
+         <button type="button" class="btn primary sm" id="btn-wipe-confirm">Confirm Wipe</button>
+       </div>`
+    );
+    document.getElementById('btn-wipe-cancel')?.addEventListener('click', () => closeSheet());
+    document.getElementById('btn-wipe-confirm')?.addEventListener('click', async () => {
+      closeSheet();
+      await wipeAllLocalData();
+      state.settings = await loadSettings();
+      applySettings();
+      await hydrateLocalStores();
+      showToast('Local study data cleared.');
+      renderSettings();
+    });
   });
 }
 

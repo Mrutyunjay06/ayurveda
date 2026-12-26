@@ -1410,9 +1410,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.3.0 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.4.0 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.3.0');
+  assert.equal(exp.app_version, '3.4.0');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -1978,13 +1978,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.3.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.4.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.3.0');
+  assert.equal(dbMod.APP_VERSION, '3.4.0');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2187,6 +2187,30 @@ await test('Milestone 4: deleteStudyRecord writes tombstones for sync stores and
   assert.equal((await dbMod.getOne('notes', 'CS.SU.1.1')).body, '');
   assert.equal((await dbMod.getOne('mnemonics', 'shloka::CS.SU.1.1')).deleted, true);
   assert.equal(await dbMod.getOne('recents', 'CS.SU.1.1'), undefined);
+});
+
+await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and browser-e2e.py present', () => {
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  const practiceJs = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+
+  assert.ok(!/\bconfirm\(/.test(appJs), 'app.js must not call native confirm()');
+  assert.ok(!/\bconfirm\(/.test(practiceJs), 'practice-ui.js must not call native confirm()');
+  assert.ok(appJs.includes('Wipe Local Study Data?') && appJs.includes('id="btn-wipe-confirm"'));
+  assert.ok(practiceJs.includes('Discard Active Mock?') && practiceJs.includes('id="btn-discard-mock-confirm"'));
+
+  // Wave B Reader drawer tabs
+  assert.ok(appJs.includes('data-action="drawer-tab" data-tab="translation"'));
+  assert.ok(appJs.includes('data-action="drawer-tab" data-tab="source"'));
+  assert.ok(appJs.includes('data-action="drawer-tab" data-tab="linked"'));
+  assert.ok(appJs.includes('data-action="chapter-quiz"'));
+  assert.ok(appJs.includes('Open Chapter Micro-Quiz'));
+
+  // Playwright E2E script present and blocks external URLs
+  const e2ePath = path.join(ROOT, 'tests/browser-e2e.py');
+  assert.ok(fs.existsSync(e2ePath), 'tests/browser-e2e.py must exist');
+  const e2eSrc = fs.readFileSync(e2ePath, 'utf8');
+  assert.ok(e2eSrc.includes('route.abort()'), 'browser-e2e.py must abort external URLs');
+  assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

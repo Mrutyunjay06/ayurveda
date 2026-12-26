@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""
+Real-browser end-to-end smoke test for Ayurveda PWA (v3.4.0).
+Uses preinstalled Python Playwright against a local threaded HTTP server
+and aborts all external URLs so it runs reliably offline with zero network deps.
+"""
+import functools
+import http.server
+import threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+
+def start_server():
+    handler = functools.partial(QuietHandler, directory=str(ROOT))
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    port = httpd.server_address[1]
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    return httpd, f"http://127.0.0.1:{port}"
+
+
+def main():
+    httpd, base_url = start_server()
+    page_errors = []
+    console_errors = []
+    external_requests = []
+    native_dialogs = []
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+            context = browser.new_context(service_workers="allow")
+
+            def block_external(route):
+                url = route.request.url
+                if url.startswith("http://127.0.0.1") or url.startswith("data:") or url.startswith("blob:"):
+                    route.continue_()
+                else:
+                    external_requests.append(url)
+                    route.abort()
+
+            context.route("**/*", block_external)
+            page = context.new_page()
+            page.set_default_timeout(15000)
+
+            page.on("pageerror", lambda err: page_errors.append(str(err)))
+            page.on("dialog", lambda dlg: (native_dialogs.append(dlg.message), dlg.dismiss()))
+            page.on(
+                "console",
+                lambda msg: console_errors.append(msg.text)
+                if msg.type == "error"
+                and "ERR_INTERNET_DISCONNECTED" not in msg.text
+                and "ERR_FAILED" not in msg.text
+                and "Failed to load resource" not in msg.text
+                else None,
+            )
+
+            # 1) Cold load & Service Worker registration (document.readyState === 'complete')
+            page.goto(base_url, wait_until="load")
+            page.wait_for_selector("h1.page-title")
+            assert page.locator("h1.page-title").inner_text().strip() == "Ayurveda"
+            assert "आयुर्वेदोऽमृतानाम्" in page.locator(".brand-tagline").inner_text()
+            ready_state = page.evaluate("document.readyState")
+            assert ready_state == "complete", f"Expected readyState complete, got {ready_state}"
+
+            page.wait_for_function(
+                "async () => (await navigator.serviceWorker.getRegistrations()).length >= 1",
+                timeout=10000,
+            )
+            sw_count = page.evaluate("async () => (await navigator.serviceWorker.getRegistrations()).length")
+            print(f"PASS  SW registered with readyState={ready_state} (registrations={sw_count})")
+
+            # 2) 3-tab primary nav (Library, Practice, You)
+            nav_keys = page.eval_on_selector_all(".nav-item", "els => els.map(e => e.dataset.nav)")
+            nav_labels = page.eval_on_selector_all(".nav-item span", "els => els.map(e => e.textContent.trim())")
+            assert nav_keys == ["library", "practice", "settings"], f"Unexpected nav keys: {nav_keys}"
+            assert nav_labels == ["Library", "Practice", "You"], f"Unexpected nav labels: {nav_labels}"
+            print("PASS  3-tab bottom nav (Library, Practice, You)")
+
+            # 3) Dashboard strip
+            body_text = page.locator("main#app").inner_text().upper()
+            for label in ("Continue Reading", "Daily Set", "Weak / Revision Queue"):
+                assert label.upper() in body_text, f"Missing dashboard card: {label}"
+            print("PASS  Dashboard strip renders Continue Reading, Daily Set, Weak / Revision Queue")
+
+            # 4) Wave B Reader drawer (Translation / Source & Edition / Linked Qs)
+            page.goto(f"{base_url}/#/read/charaka/sutrasthana/1", wait_until="domcontentloaded")
+            page.wait_for_selector('[data-verse-id="CS.SU.1.1"]')
+            card = page.locator('[data-verse-id="CS.SU.1.1"]')
+            card.locator('[data-action="toggle-tr"]').click()
+            page.wait_for_selector('[data-verse-id="CS.SU.1.1"] [data-action="drawer-tab"][data-tab="translation"]')
+            card = page.locator('[data-verse-id="CS.SU.1.1"]')
+            for tab_label in ("Translation", "Source & Edition", "Linked Qs"):
+                assert tab_label in card.inner_text(), f"Missing drawer tab: {tab_label}"
+            card.locator('[data-action="drawer-tab"][data-tab="source"]').click()
+            page.wait_for_selector('[data-verse-id="CS.SU.1.1"] [data-action="drawer-tab"][data-tab="source"].primary')
+            card = page.locator('[data-verse-id="CS.SU.1.1"]')
+            assert "Source & Edition:" in card.inner_text() or "Pending print-edition check" in card.inner_text()
+            card.locator('[data-action="drawer-tab"][data-tab="linked"]').click()
+            page.wait_for_selector('[data-verse-id="CS.SU.1.1"] [data-action="chapter-quiz"]')
+            card = page.locator('[data-verse-id="CS.SU.1.1"]')
+            assert "Open Chapter Micro-Quiz" in card.inner_text()
+            print("PASS  Wave B Reader drawer switches Translation / Source & Edition / Linked Qs")
+
+            # 5) Diacritic-insensitive 'dirgha' search
+            page.goto(f"{base_url}/#/sthana/charaka/sutrasthana", wait_until="domcontentloaded")
+            page.wait_for_selector("#sthana-search")
+            page.fill("#sthana-search", "dirgha")
+            page.wait_for_selector(".result-item", timeout=20000)
+            hit_count = page.locator(".result-item").count()
+            assert hit_count >= 1, "Expected at least one diacritic-insensitive hit for 'dirgha'"
+            print(f"PASS  Diacritic-insensitive 'dirgha' search returned {hit_count} hit(s)")
+
+            # 6) 4-tab You hub & selective sthana pack cache / remove
+            page.locator('.nav-item[data-nav="settings"]').click()
+            page.wait_for_selector('[data-you-tab="saved"]')
+            you_tabs = page.eval_on_selector_all("[data-you-tab]", "els => els.map(e => e.dataset.youTab)")
+            assert you_tabs == ["saved", "packs", "defaults", "backup"], f"Unexpected You tabs: {you_tabs}"
+
+            page.locator('[data-you-tab="packs"]').click()
+            cache_btn = page.locator('[data-pack-cache="charaka::nidanasthana"]')
+            cache_btn.wait_for(state="visible")
+            cache_btn.click()
+            page.wait_for_function(
+                "() => { const b = document.querySelector('[data-pack-remove=\"charaka::nidanasthana\"]'); return b && !b.disabled; }",
+                timeout=15000,
+            )
+            page.locator('[data-pack-remove="charaka::nidanasthana"]').click()
+            page.wait_for_function(
+                "() => { const b = document.querySelector('[data-pack-remove=\"charaka::nidanasthana\"]'); return b && b.disabled; }",
+                timeout=10000,
+            )
+            print("PASS  4-tab You hub & selective charaka::nidanasthana pack cache/remove")
+
+            # 7) In-app Wipe Local Study Data confirmation sheet (no native confirm dialog)
+            page.locator('[data-you-tab="backup"]').click()
+            page.wait_for_selector("#btn-wipe-data")
+            page.locator("#btn-wipe-data").click()
+            page.wait_for_selector("#btn-wipe-confirm")
+            page.locator("#btn-wipe-cancel").click()
+            print("PASS  In-app Wipe confirmation sheet opens without native confirm()")
+
+            browser.close()
+    finally:
+        httpd.shutdown()
+
+    assert not external_requests, f"Unexpected external requests: {external_requests}"
+    assert not native_dialogs, f"Unexpected native browser dialogs: {native_dialogs}"
+    assert not page_errors, f"Page errors: {page_errors}"
+    assert not console_errors, f"Console errors: {console_errors}"
+    print("\nALL PLAYWRIGHT E2E SMOKE CHECKS PASSED (0 external requests, 0 native dialogs, 0 errors).")
+
+
+if __name__ == "__main__":
+    main()

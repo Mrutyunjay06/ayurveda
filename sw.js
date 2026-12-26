@@ -4,7 +4,7 @@
    caching (never mixes old shards with a new manifest), and offline fallback.
    ========================================================================== */
 
-const APP_VERSION = '3.2.1';
+const APP_VERSION = '3.2.2';
 const SHELL_CACHE = `ayurveda-shell-v${APP_VERSION}`;
 const CORPUS_CACHE = 'ayurveda-corpus-v1';
 const QBANK_CACHE = 'ayurveda-qbank-v1';
@@ -18,10 +18,17 @@ const APP_SHELL_ASSETS = [
   './index.html',
   './offline.html',
   './manifest.webmanifest',
+  './assets/css/fonts.css',
   './assets/css/tokens.css',
   './assets/css/app.css',
   './assets/css/reading.css',
   './assets/css/practice.css',
+  './assets/fonts/lora-latin.woff2',
+  './assets/fonts/lora-latin-ext.woff2',
+  './assets/fonts/lora-italic-latin.woff2',
+  './assets/fonts/lora-italic-latin-ext.woff2',
+  './assets/fonts/jetbrains-mono-latin.woff2',
+  './assets/fonts/jetbrains-mono-latin-ext.woff2',
   './assets/js/app.js',
   './assets/js/corpus.js',
   './assets/js/db.js',
@@ -126,24 +133,6 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-
-  // 1. Optional Google Fonts: cache-first so fonts stay crisp offline once fetched
-  if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') {
-    event.respondWith(
-      caches.open(FONT_CACHE).then(async (cache) => {
-        const cached = await cache.match(request);
-        if (cached) return cached;
-        try {
-          const fresh = await fetch(request);
-          if (fresh.ok) cache.put(request, fresh.clone());
-          return fresh;
-        } catch {
-          return cached || Response.error();
-        }
-      })
-    );
-    return;
-  }
 
   // Only handle same-origin requests below
   if (url.origin !== self.location.origin) return;

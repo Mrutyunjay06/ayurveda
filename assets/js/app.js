@@ -193,7 +193,7 @@ function renderLibrary(route) {
   const recentContinue = state.recents[0];
   const continueHtml = recentContinue
     ? `<div class="status-strip">
-         <span>Last read: <strong style="font-family:var(--font-mono);color:var(--accent);">${escapeHtml(recentContinue.id)}</strong> · ${escapeHtml(recentContinue.title_en)}</span>
+         <span>Last read: <strong style="font-family:var(--font-mono);color:var(--accent-text);">${escapeHtml(recentContinue.id)}</strong> · ${escapeHtml(recentContinue.title_en)}</span>
          <button type="button" class="btn sm" data-continue-hash="#/read/${escapeHtml(recentContinue.grantha)}/${escapeHtml(recentContinue.sthana)}/${recentContinue.adhyaya}/${encodeURIComponent(recentContinue.id)}">Resume</button>
        </div>`
     : '';
@@ -594,7 +594,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
     ? `<div class="user-note-preview">
          <div class="note-head">
            <span>Study Note</span>
-           <button type="button" data-action="note" data-id="${escapeHtml(shloka.id)}" style="color:var(--accent);">Edit</button>
+           <button type="button" data-action="note" data-id="${escapeHtml(shloka.id)}" style="color:var(--accent-text);">Edit</button>
          </div>
          <div>${escapeHtml(note.body)}</div>
        </div>`

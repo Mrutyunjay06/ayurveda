@@ -1410,9 +1410,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps app_version >= 2.4.0
+  // 4) exportBackup stamps aligned app_version 3.2.1 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '2.7.1');
+  assert.equal(exp.app_version, '3.2.1');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -1726,6 +1726,272 @@ await test('Milestone 1: validate-corpus.yml runs node --check per file and fail
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+await test('Milestone 2: importBackup(merge) enforces LWW timestamps across all 7 non-tombstone stores', async () => {
+  const dbMod = await import('../assets/js/db.js');
+  await dbMod.wipeAllLocalData();
+
+  const older = '2026-12-20T00:00:00.000Z';
+  const newer = '2026-12-25T12:00:00.000Z';
+  const newest = '2026-12-26T08:00:00.000Z';
+
+  // Seed newer local records across all 7 previously unguarded stores
+  await dbMod.putOne('attempt_history', {
+    attempt_id: 'ATT-1',
+    question_id: 'Q1',
+    selected_index: 1,
+    is_correct: true,
+    attempted_at: newer,
+  });
+  await dbMod.putOne('mistake_bank', {
+    question_id: 'Q1',
+    status: 'mastered',
+    retry_count: 3,
+    wrong_count: 1,
+    last_attempted_at: newer,
+    updated_at: newer,
+  });
+  await dbMod.putOne('sr_queue', {
+    question_id: 'Q1',
+    reps: 5,
+    interval_days: 156,
+    ease_factor: 2.5,
+    due_at: '2027-05-30T00:00:00.000Z',
+    last_reviewed_at: newer,
+  });
+  await dbMod.putOne('progress', {
+    chapterKey: 'charaka/sutrasthana/1',
+    read_ids: ['CS.SU.1.1', 'CS.SU.1.2'],
+    completed: true,
+    updated_at: newer,
+  });
+  await dbMod.putOne('recents', {
+    id: 'CS.SU.1.2',
+    excerpt: 'local newer recent',
+    viewed_at: newer,
+  });
+  await dbMod.putOne('translations_cache', {
+    cacheKey: 'CS.SU.1.1::en',
+    shloka_id: 'CS.SU.1.1',
+    lang: 'en',
+    text: 'local newer translation',
+    updated_at: newer,
+  });
+  await dbMod.putOne('settings', {
+    key: 'theme',
+    value: 'dark',
+    updated_at: newer,
+  });
+
+  // Merge OLDER backup — must NOT overwrite any of the 7 newer local records
+  await dbMod.importBackup(
+    {
+      app: 'ayurveda-pwa',
+      app_version: '3.2.1',
+      backup_version: 3,
+      exported_at: older,
+      data: {
+        bookmarks: [],
+        notes: [],
+        recents: [{ id: 'CS.SU.1.2', excerpt: 'stale backup recent', viewed_at: older }],
+        progress: [{ chapterKey: 'charaka/sutrasthana/1', read_ids: ['CS.SU.1.1'], completed: false, updated_at: older }],
+        translations_cache: [{ cacheKey: 'CS.SU.1.1::en', shloka_id: 'CS.SU.1.1', lang: 'en', text: 'stale translation', updated_at: older }],
+        settings: [{ key: 'theme', value: 'light', updated_at: older }],
+        attempt_history: [{ attempt_id: 'ATT-1', question_id: 'Q1', selected_index: 0, is_correct: false, attempted_at: older }],
+        mistake_bank: [{ question_id: 'Q1', status: 'active', retry_count: 1, wrong_count: 1, last_attempted_at: older, updated_at: older }],
+        sr_queue: [{ question_id: 'Q1', reps: 1, interval_days: 1, ease_factor: 2.3, due_at: '2026-12-21T00:00:00.000Z', last_reviewed_at: older }],
+        mnemonics: [],
+        review_log: [],
+      },
+    },
+    { mode: 'merge' }
+  );
+
+  assert.equal((await dbMod.getOne('attempt_history', 'ATT-1')).selected_index, 1);
+  assert.equal((await dbMod.getOne('mistake_bank', 'Q1')).status, 'mastered');
+  assert.equal((await dbMod.getOne('sr_queue', 'Q1')).interval_days, 156);
+  assert.equal((await dbMod.getOne('progress', 'charaka/sutrasthana/1')).completed, true);
+  assert.equal((await dbMod.getOne('recents', 'CS.SU.1.2')).excerpt, 'local newer recent');
+  assert.equal((await dbMod.getOne('translations_cache', 'CS.SU.1.1::en')).text, 'local newer translation');
+  assert.equal((await dbMod.getOne('settings', 'theme')).value, 'dark');
+
+  // Merge NEWEST backup — must update cleanly
+  await dbMod.importBackup(
+    {
+      app: 'ayurveda-pwa',
+      app_version: '3.2.1',
+      backup_version: 3,
+      exported_at: newest,
+      data: {
+        bookmarks: [],
+        notes: [],
+        recents: [{ id: 'CS.SU.1.2', excerpt: 'newest backup recent', viewed_at: newest }],
+        progress: [],
+        translations_cache: [],
+        settings: [{ key: 'theme', value: 'system', updated_at: newest }],
+        attempt_history: [],
+        mistake_bank: [{ question_id: 'Q1', status: 'active', retry_count: 4, wrong_count: 2, last_attempted_at: newest, updated_at: newest }],
+        sr_queue: [{ question_id: 'Q1', reps: 6, interval_days: 200, ease_factor: 2.5, due_at: '2027-07-14T00:00:00.000Z', last_reviewed_at: newest }],
+        mnemonics: [],
+        review_log: [],
+      },
+    },
+    { mode: 'merge' }
+  );
+
+  assert.equal((await dbMod.getOne('recents', 'CS.SU.1.2')).excerpt, 'newest backup recent');
+  assert.equal((await dbMod.getOne('settings', 'theme')).value, 'system');
+  assert.equal((await dbMod.getOne('mistake_bank', 'Q1')).status, 'active');
+  assert.equal((await dbMod.getOne('sr_queue', 'Q1')).interval_days, 200);
+});
+
+await test('Milestone 2: commitMockSessionResults writes all attempts before clearing and retries idempotently', async () => {
+  const dbMod = await import('../assets/js/db.js');
+  const { commitMockSessionResults } = await import('../assets/js/practice-ui.js');
+  const { resolveExamPreset } = await import('../assets/js/exam-engine.js');
+  await dbMod.wipeAllLocalData();
+
+  const preset = resolveExamPreset('AIAPGET');
+  const q1 = { id: 'Q.M2.1', grantha: 'charaka', sthana: 'sutrasthana', adhyaya: 1, subject: 'Sutra', shloka_refs: ['CS.SU.1.1'], options: ['A', 'B', 'C', 'D'], correct_index: 0 };
+  const q2 = { id: 'Q.M2.2', grantha: 'charaka', sthana: 'sutrasthana', adhyaya: 1, subject: 'Sutra', shloka_refs: ['CS.SU.1.2'], options: ['A', 'B', 'C', 'D'], correct_index: 1 };
+  const responses = [
+    { question: q1, selectedIndex: 0, markedForReview: false, timeMs: 3000 },
+    { question: q2, selectedIndex: 2, markedForReview: true, timeMs: 5000 },
+  ];
+
+  const events = [];
+  let failSecond = true;
+  await assert.rejects(
+    () =>
+      commitMockSessionResults(
+        { sessionId: 'M.TEST.1', responses, preset, mode: 'mock' },
+        {
+          recordAttemptFn: async (args) => {
+            events.push(`write:${args.attemptId}`);
+            if (failSecond && args.question.id === 'Q.M2.2') {
+              throw new Error('simulated storage interruption');
+            }
+            return dbMod.recordAttempt(args);
+          },
+          clearActiveMockSessionFn: async () => {
+            events.push('clear');
+          },
+        }
+      ),
+    /simulated storage interruption/
+  );
+  assert.equal(events.includes('clear'), false, 'must NOT clear active mock when attempt write fails');
+  assert.equal((await dbMod.getAll('attempt_history')).length, 1);
+
+  // Retry succeeds, writes only missing row effects, and clears AFTER both writes complete
+  failSecond = false;
+  events.length = 0;
+  await commitMockSessionResults(
+    { sessionId: 'M.TEST.1', responses, preset, mode: 'mock' },
+    {
+      recordAttemptFn: async (args) => {
+        events.push(`write:${args.attemptId}`);
+        return dbMod.recordAttempt(args);
+      },
+      clearActiveMockSessionFn: async () => {
+        events.push('clear');
+      },
+    }
+  );
+  assert.deepEqual(events, ['write:M.TEST.1::Q.M2.1', 'write:M.TEST.1::Q.M2.2', 'clear']);
+  assert.equal((await dbMod.getAll('attempt_history')).length, 2, 'retry must not duplicate attempt_history rows');
+  assert.equal((await dbMod.getAll('review_log')).length, 2, 'retry must not duplicate review_log events');
+  assert.equal((await dbMod.getOne('mistake_bank', 'Q.M2.2'))?.wrong_count, 1);
+});
+
+await test('Milestone 2: single correct guess keeps mistake active; non-guess masters it', async () => {
+  const dbMod = await import('../assets/js/db.js');
+  await dbMod.wipeAllLocalData();
+  const q = { id: 'Q.GUESS.1', grantha: 'charaka', sthana: 'sutrasthana', adhyaya: 1, subject: 'Sutra', shloka_refs: ['CS.SU.1.1'], options: ['A', 'B', 'C', 'D'], correct_index: 1 };
+  const t0 = Date.UTC(2026, 11, 20, 10, 0, 0);
+
+  await dbMod.recordAttempt({ question: q, selectedIndex: 0, marksDelta: -1, examMode: 'drill', examTrack: 'AIAPGET', nowMs: t0 });
+  assert.equal((await dbMod.getOne('mistake_bank', q.id)).status, 'active');
+
+  await dbMod.recordAttempt({ question: q, selectedIndex: 1, marksDelta: 4, examMode: 'mistakes', examTrack: 'AIAPGET', confidence: 'guess', nowMs: t0 + 1000 });
+  const afterGuess = await dbMod.getOne('mistake_bank', q.id);
+  assert.equal(afterGuess.status, 'active', 'lucky guess must NOT master an active mistake');
+  assert.equal(afterGuess.retry_count, 2);
+
+  await dbMod.recordAttempt({ question: q, selectedIndex: 1, marksDelta: 4, examMode: 'mistakes', examTrack: 'AIAPGET', confidence: 'normal', nowMs: t0 + 86400000 });
+  assert.equal((await dbMod.getOne('mistake_bank', q.id)).status, 'mastered');
+});
+
+await test('Milestone 2: shuffleQuestionOptions remaps correct_index and keeps answer-key signature stable', async () => {
+  const { shuffleQuestionOptions, computeAnswerKeySig } = await import('../assets/js/exam-engine.js');
+  const orig = {
+    id: 'Q.SHUF.1',
+    revision: 2,
+    options: ['Opt A', 'Opt B (Correct)', 'Opt C', 'Opt D'],
+    correct_index: 1,
+  };
+  const seq = [0.1, 0.7, 0.3];
+  let i = 0;
+  const shuffled = shuffleQuestionOptions(orig, () => seq[i++ % seq.length]);
+
+  assert.equal(shuffled.options.length, 4);
+  assert.equal(shuffled.options[shuffled.correct_index], 'Opt B (Correct)');
+  assert.equal(shuffled.original_correct_index, 1);
+  assert.deepEqual([...shuffled.option_order].sort(), [0, 1, 2, 3]);
+  assert.equal(computeAnswerKeySig(shuffled), computeAnswerKeySig(orig), 'SM-2 answer key sig must remain stable after option shuffle');
+  assert.equal(orig.correct_index, 1, 'must not mutate original question');
+});
+
+await test('Milestone 2: replaceReviewLogQuality updates review_log in place without double-logging SM-2', async () => {
+  const dbMod = await import('../assets/js/db.js');
+  const { computeAnswerKeySig } = await import('../assets/js/exam-engine.js');
+  await dbMod.wipeAllLocalData();
+
+  const q = { id: 'Q.SM2ONE.1', grantha: 'charaka', sthana: 'sutrasthana', adhyaya: 1, subject: 'Sutra', shloka_refs: ['CS.SU.1.1'], options: ['A', 'B', 'C', 'D'], correct_index: 0 };
+  const t0 = Date.UTC(2026, 11, 22, 9, 0, 0);
+  const attempt = await dbMod.recordAttempt({
+    question: q,
+    selectedIndex: 0,
+    marksDelta: 4,
+    examMode: 'drill',
+    examTrack: 'AIAPGET',
+    confidence: 'normal',
+    nowMs: t0,
+  });
+  assert.ok(attempt.review_event_id, 'recordAttempt should return review_event_id');
+  assert.equal((await dbMod.getAll('review_log')).length, 1);
+
+  await dbMod.replaceReviewLogQuality(attempt.review_event_id, 5, {
+    questionId: q.id,
+    answerKeySig: computeAnswerKeySig(q),
+    nowMs: t0 + 2000,
+  });
+  const logs = await dbMod.getAll('review_log');
+  assert.equal(logs.length, 1, 'SM-2 rating button must replace the attempt event instead of appending a second row');
+  assert.equal(logs[0].event_id, attempt.review_event_id);
+  assert.equal(logs[0].quality, 5);
+  assert.equal(logs[0].confidence, 'fast_sure');
+
+  const sr = await dbMod.getOne('sr_queue', q.id);
+  assert.equal(sr.last_quality, 5);
+  assert.equal(sr.reps, 1);
+});
+
+await test('Milestone 2: APP_VERSION aligned (3.2.1) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+  const dbMod = await import('../assets/js/db.js');
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
+  assert.ok(swMatch, 'sw.js must define APP_VERSION');
+  assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
+  assert.equal(dbMod.APP_VERSION, '3.2.1');
+
+  const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+  assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
+  assert.ok(pSrc.includes('Submit Mock Test?'), 'manual mock submit should open in-app confirmation sheet');
+  assert.ok(pSrc.includes('id="btn-submit-confirm"'), 'confirmation sheet should require explicit confirm');
+  assert.ok(pSrc.includes('replaceReviewLogQuality'), 'SM-2 rating handler should replace review_log event');
+  assert.ok(pSrc.includes('shuffleQuestionOptions'), 'fresh sessions should shuffle answer options');
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

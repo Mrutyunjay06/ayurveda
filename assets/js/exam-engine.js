@@ -248,7 +248,9 @@ export function deriveSm2Quality({ isCorrect, confidence = 'normal' }) {
  * Lightweight answer-key signature used to reset SM-2 cards if an answer key changes.
  */
 export function computeAnswerKeySig(question) {
-  const idx = question?.correct_index ?? 0;
+  const idx = Number.isInteger(question?.original_correct_index)
+    ? question.original_correct_index
+    : (question?.correct_index ?? 0);
   const rev = Number.isInteger(question?.revision) && question.revision >= 1 ? question.revision : 1;
   return `k:${idx}:r${rev}`;
 }
@@ -423,6 +425,40 @@ export function shuffleList(arr) {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
+}
+
+/**
+ * Shuffle a question's answer options while remapping `correct_index` and
+ * preserving `original_correct_index` (for stable SM-2 answer-key signatures)
+ * and `option_order` (for reproducible saved mock sessions).
+ */
+export function shuffleQuestionOptions(question, rng = Math.random) {
+  if (
+    !question ||
+    !Array.isArray(question.options) ||
+    question.options.length <= 1 ||
+    !Number.isInteger(question.correct_index) ||
+    question.correct_index < 0 ||
+    question.correct_index >= question.options.length
+  ) {
+    return question;
+  }
+  const origCorrect = Number.isInteger(question.original_correct_index)
+    ? question.original_correct_index
+    : question.correct_index;
+  const pairs = question.options.map((text, origIdx) => ({ text, origIdx }));
+  for (let i = pairs.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+  }
+  const newCorrectIndex = pairs.findIndex((p) => p.origIdx === question.correct_index);
+  return {
+    ...question,
+    options: pairs.map((p) => p.text),
+    correct_index: newCorrectIndex >= 0 ? newCorrectIndex : question.correct_index,
+    original_correct_index: origCorrect,
+    option_order: pairs.map((p) => p.origIdx),
+  };
 }
 
 /**

@@ -402,6 +402,7 @@ export async function saveCachedTranslation(shlokaId, langCode, { text, source }
 }
 
 export async function appendReviewLogEvent({
+  eventId = null,
   questionId,
   answerKeySig = null,
   quality,
@@ -415,7 +416,7 @@ export async function appendReviewLogEvent({
 }) {
   const iso = new Date(nowMs).toISOString();
   return putOne('review_log', {
-    event_id: makeUuid(),
+    event_id: eventId || makeUuid(),
     question_id: questionId,
     answer_key_sig: answerKeySig,
     quality: Math.max(0, Math.min(5, Math.round(quality))),
@@ -433,6 +434,7 @@ export async function appendReviewLogEvent({
 
 /* ---- Exam Prep: Attempt History, Mistake Bank, SM-2 Queue & Mnemonics ---- */
 export async function recordAttempt({
+  attemptId = null,
   question,
   selectedIndex,
   marksDelta,
@@ -446,9 +448,14 @@ export async function recordAttempt({
   examDate = null,
   nowMs = Date.now(),
 }) {
+  const attempt_id = attemptId || makeUuid();
+  if (attemptId) {
+    const existingAttempt = await getOne('attempt_history', attempt_id);
+    if (existingAttempt) return existingAttempt;
+  }
+
   const isSkipped = selectedIndex === null || selectedIndex === undefined;
   const isCorrect = !isSkipped && selectedIndex === question.correct_index;
-  const attempt_id = makeUuid();
   const iso = new Date(nowMs).toISOString();
 
   const attempt = await putOne('attempt_history', {
@@ -471,7 +478,8 @@ export async function recordAttempt({
     updated_at: iso,
   });
 
-  // Auto-populate Mistake Bank on wrong answers (negative-marking traps)
+  // Auto-populate Mistake Bank on wrong answers (negative-marking traps).
+  // A single correct guess does NOT promote an active mistake to "mastered".
   const existingMistake = await getOne('mistake_bank', question.id);
   if (!isSkipped && !isCorrect) {
     await putOne('mistake_bank', {
@@ -489,21 +497,28 @@ export async function recordAttempt({
       updated_at: iso,
     });
   } else if (isCorrect && existingMistake) {
+    const isGuess = confidence === 'guess';
     await putOne('mistake_bank', {
       ...existingMistake,
       retry_count: (existingMistake.retry_count || 0) + 1,
-      status: existingMistake.status === 'active' ? 'mastered' : existingMistake.status,
+      status:
+        existingMistake.status === 'active'
+          ? isGuess
+            ? 'active'
+            : 'mastered'
+          : existingMistake.status,
       last_attempted_at: iso,
       updated_at: iso,
     });
   }
 
   // Update SM-2 spaced repetition queue & append to immutable review_log
+  let reviewEventId = null;
   if (!isSkipped) {
     const derivedQuality =
       quality !== null ? quality : deriveSm2Quality({ isCorrect, confidence });
     const answerKeySig = computeAnswerKeySig(question);
-    await appendReviewLogEvent({
+    const logEntry = await appendReviewLogEvent({
       questionId: question.id,
       answerKeySig,
       quality: derivedQuality,
@@ -515,6 +530,7 @@ export async function recordAttempt({
       scoringRule,
       nowMs,
     });
+    reviewEventId = logEntry?.event_id || null;
     await scheduleSrReview(question.id, derivedQuality, nowMs, {
       answerKeySig,
       examDate,
@@ -522,7 +538,7 @@ export async function recordAttempt({
     });
   }
 
-  return attempt;
+  return reviewEventId ? { ...attempt, review_event_id: reviewEventId } : attempt;
 }
 
 export async function setMistakeStatus(questionId, status) {
@@ -555,6 +571,43 @@ export async function scheduleSrReview(questionId, quality, nowMs = Date.now(), 
     question_id: questionId,
     ...next,
   });
+}
+
+/**
+ * Replace an existing review_log event's SM-2 quality in place (same event_id,
+ * newer updated_at) and deterministically rebuild that question's sr_queue row
+ * so one answer counts exactly once in SM-2.
+ */
+export async function replaceReviewLogQuality(
+  eventId,
+  quality,
+  { questionId, answerKeySig = null, examDate = null, nowMs = Date.now() } = {}
+) {
+  const existing = eventId ? await getOne('review_log', eventId) : null;
+  if (!existing) {
+    return scheduleSrReview(questionId, quality, nowMs, { answerKeySig, examDate });
+  }
+  const clampedQ = Math.max(0, Math.min(5, Math.round(quality)));
+  const confidence =
+    clampedQ <= 2 ? 'wrong' : clampedQ === 3 ? 'guess' : clampedQ === 5 ? 'fast_sure' : 'normal';
+  const iso = new Date(nowMs).toISOString();
+  await putOne('review_log', {
+    ...existing,
+    quality: clampedQ,
+    confidence,
+    is_correct: clampedQ >= 3,
+    answer_key_sig: answerKeySig ?? existing.answer_key_sig,
+    updated_at: iso,
+  });
+
+  const targetQid = questionId || existing.question_id;
+  const qEvents = (await getAll('review_log')).filter((ev) => ev.question_id === targetQid);
+  const rebuilt = rebuildSrQueueFromReviewLog(qEvents, { examDate });
+  const row = rebuilt.find((r) => r.question_id === targetQid);
+  if (row) {
+    return putOne('sr_queue', row);
+  }
+  return scheduleSrReview(targetQid, clampedQ, nowMs, { answerKeySig, examDate, skipLog: true });
 }
 
 export async function getDueSrItems(nowMs = Date.now()) {
@@ -673,7 +726,9 @@ function recordTimestampMs(item) {
   const raw =
     item.updated_at ||
     item.reviewed_at ||
+    item.last_reviewed_at ||
     item.last_attempted_at ||
+    item.attempted_at ||
     item.created_at ||
     item.viewed_at ||
     '';
@@ -696,7 +751,7 @@ function pickNewerRecord(existing, incoming, { tombstoneWinsTie = true } = {}) {
 
 const LWW_TOMBSTONE_STORES = new Set(['bookmarks', 'notes', 'mnemonics', 'review_log']);
 
-export const APP_VERSION = '2.7.1';
+export const APP_VERSION = '3.2.1';
 
 /**
  * Compare two dotted numeric semver strings (e.g. "2.3.9" vs "2.4.0").
@@ -902,12 +957,10 @@ export async function importBackup(payload, { mode = 'merge', examDate = null } 
       const item = applyLegacyVerseMigration ? migrateStoreRecord(storeName, rawItem) : rawItem;
       if (item[kp] === undefined || item[kp] === null) continue;
       const key = item[kp];
-      if (LWW_TOMBSTONE_STORES.has(storeName)) {
-        const winner = pickNewerRecord(targetMap.get(key), item, { tombstoneWinsTie: true });
-        targetMap.set(key, winner);
-      } else {
-        targetMap.set(key, item);
-      }
+      const winner = pickNewerRecord(targetMap.get(key), item, {
+        tombstoneWinsTie: LWW_TOMBSTONE_STORES.has(storeName),
+      });
+      targetMap.set(key, winner);
       importedRecords += 1;
     }
     nextMaps[storeName] = targetMap;

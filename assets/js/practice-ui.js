@@ -18,6 +18,7 @@ import {
   filterQuestions,
   selectMockQuestions,
   shuffleList,
+  shuffleQuestionOptions,
   formatDuration,
   computeAnswerKeySig,
   deriveSm2Quality,
@@ -27,6 +28,7 @@ import {
   recordAttempt,
   setMistakeStatus,
   scheduleSrReview,
+  replaceReviewLogQuality,
   getDueSrItems,
   saveMnemonic,
   saveSetting,
@@ -834,6 +836,37 @@ function renderMistakeAndSrView(launchArgs, allQuestions, mistakes, dueSr) {
   });
 }
 
+/**
+ * Commit all mock responses to attempt_history (idempotently by session/question ID)
+ * BEFORE clearing the saved active_mock_session so a crash/error mid-write never
+ * loses completed answers.
+ */
+export async function commitMockSessionResults(
+  { sessionId, responses, preset, mode = 'mock', examDate = null },
+  {
+    recordAttemptFn = recordAttempt,
+    clearActiveMockSessionFn = clearActiveMockSession,
+  } = {}
+) {
+  const ruleSnap = snapshotScoringRule(preset);
+  for (const r of responses) {
+    const { delta } = scoreAnswer(r.selectedIndex, r.question.correct_index, preset);
+    await recordAttemptFn({
+      attemptId: `${sessionId}::${r.question.id}`,
+      question: r.question,
+      selectedIndex: r.selectedIndex,
+      marksDelta: delta,
+      examMode: mode,
+      examTrack: preset.id,
+      scoringRule: ruleSnap,
+      timeMs: r.timeMs,
+      markedForReview: r.markedForReview,
+      examDate,
+    });
+  }
+  await clearActiveMockSessionFn();
+}
+
 /* ---- Active Quiz / Mock Test Session ---- */
 async function startQuizSession(ctx) {
   stopTimer();
@@ -850,10 +883,12 @@ async function startQuizSession(ctx) {
     responses: resumeState?.responses
       ? resumeState.responses.map((r) => ({ ...r }))
       : questions.map((q) => ({
-          question: q,
+          question: shuffleQuestionOptions(q),
           selectedIndex: null,
           markedForReview: false,
           submitted: false,
+          reviewEventId: null,
+          ratedQuality: null,
           timeMs: 0,
         })),
     qStartMs: nowStart,
@@ -897,22 +932,21 @@ async function startQuizSession(ctx) {
     commitQuestionTime();
     session.finished = true;
 
-    // Record mock answers into IndexedDB when the mock finishes & clear saved session
+    // Record mock answers into IndexedDB FIRST, then clear saved session only on success
     if (isMock) {
-      await clearActiveMockSession();
-      for (const r of session.responses) {
-        const { delta } = scoreAnswer(r.selectedIndex, r.question.correct_index, preset);
-        await recordAttempt({
-          question: r.question,
-          selectedIndex: r.selectedIndex,
-          marksDelta: delta,
-          examMode: mode,
-          examTrack: preset.id,
-          scoringRule: snapshotScoringRule(preset),
-          timeMs: r.timeMs,
-          markedForReview: r.markedForReview,
+      try {
+        await commitMockSessionResults({
+          sessionId: session.sessionId,
+          responses: session.responses,
+          preset,
+          mode,
           examDate: ctx.settings?.examDate || null,
         });
+      } catch (err) {
+        session.finished = false;
+        showToast(`Could not save mock results: ${err.message}. Your active session is still saved — retry submit.`);
+        renderCurrent();
+        return;
       }
     }
 
@@ -1104,10 +1138,10 @@ async function startQuizSession(ctx) {
                    </div>
                    <div class="sr-rating-row">
                      <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-muted);">SM-2 confidence:</span>
-                     <button type="button" class="btn sm" data-sr-q="2">Wrong (2)</button>
-                     <button type="button" class="btn sm" data-sr-q="3">Correct guess (3)</button>
-                     <button type="button" class="btn sm" data-sr-q="4">Correct (4)</button>
-                     <button type="button" class="btn sm" data-sr-q="5">Fast &amp; sure (5)</button>
+                     <button type="button" class="btn sm ${r.ratedQuality === 2 ? 'primary' : ''}" data-sr-q="2">Wrong (2)</button>
+                     <button type="button" class="btn sm ${r.ratedQuality === 3 ? 'primary' : ''}" data-sr-q="3">Correct guess (3)</button>
+                     <button type="button" class="btn sm ${r.ratedQuality === 4 ? 'primary' : ''}" data-sr-q="4">Correct (4)</button>
+                     <button type="button" class="btn sm ${r.ratedQuality === 5 ? 'primary' : ''}" data-sr-q="5">Fast &amp; sure (5)</button>
                    </div>
                  </div>`
               : ''
@@ -1115,7 +1149,10 @@ async function startQuizSession(ctx) {
         </article>
 
         <div class="row-between">
-          <button type="button" class="btn sm" id="q-prev" ${session.idx <= 0 ? 'disabled' : ''}>${ICONS.chevronLeft} Prev</button>
+          <div class="row">
+            <button type="button" class="btn sm" id="q-prev" ${session.idx <= 0 ? 'disabled' : ''}>${ICONS.chevronLeft} Prev</button>
+            ${!reveal && r.selectedIndex !== null ? `<button type="button" class="btn ghost sm" id="btn-clear-opt">Clear Response</button>` : ''}
+          </div>
           <div class="row">
             ${
               session.idx < session.responses.length - 1
@@ -1153,6 +1190,11 @@ async function startQuizSession(ctx) {
       await persistMockSession();
       renderCurrent();
     });
+    document.getElementById('btn-clear-opt')?.addEventListener('click', async () => {
+      r.selectedIndex = null;
+      await persistMockSession();
+      renderCurrent();
+    });
     document.getElementById('q-prev')?.addEventListener('click', async () => {
       commitQuestionTime();
       session.idx -= 1;
@@ -1167,7 +1209,33 @@ async function startQuizSession(ctx) {
       renderCurrent();
       window.scrollTo({ top: 0, behavior: 'instant' });
     });
-    document.getElementById('q-submit')?.addEventListener('click', finishSession);
+    document.getElementById('q-submit')?.addEventListener('click', () => {
+      if (!isMock) {
+        finishSession();
+        return;
+      }
+      const answeredCount = session.responses.filter((resp) => resp.selectedIndex !== null).length;
+      const unansweredCount = session.responses.length - answeredCount;
+      const markedCount = session.responses.filter((resp) => resp.markedForReview).length;
+      openSheet(
+        'Submit Mock Test?',
+        `<p style="margin-top:0;font-size:0.9rem;line-height:1.55;color:var(--ink-secondary);">Review your response counts before submitting:</p>
+         <div class="practice-stats" style="margin:0.85rem 0;">
+           <div class="kv-item"><div class="kv-label">Answered</div><div class="kv-val">${answeredCount}</div></div>
+           <div class="kv-item"><div class="kv-label">Unanswered</div><div class="kv-val">${unansweredCount}</div></div>
+           <div class="kv-item"><div class="kv-label">Marked</div><div class="kv-val">${markedCount}</div></div>
+         </div>
+         <div class="row" style="justify-content:flex-end;gap:0.5rem;">
+           <button type="button" class="btn sm" id="btn-submit-cancel">Keep Reviewing</button>
+           <button type="button" class="btn primary sm" id="btn-submit-confirm">Confirm Submit</button>
+         </div>`
+      );
+      document.getElementById('btn-submit-cancel')?.addEventListener('click', () => closeSheet());
+      document.getElementById('btn-submit-confirm')?.addEventListener('click', () => {
+        closeSheet();
+        finishSession();
+      });
+    });
 
     appEl.querySelectorAll('[data-conf]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1185,7 +1253,8 @@ async function startQuizSession(ctx) {
           r.submitted = true;
           const { delta } = scoreAnswer(chosen, q.correct_index, preset);
           const isCorrect = chosen === q.correct_index;
-          await recordAttempt({
+          const derivedQ = deriveSm2Quality({ isCorrect, confidence: r.confidence || 'normal' });
+          const attempt = await recordAttempt({
             question: q,
             selectedIndex: chosen,
             marksDelta: delta,
@@ -1195,9 +1264,11 @@ async function startQuizSession(ctx) {
             timeMs: r.timeMs,
             markedForReview: r.markedForReview,
             confidence: r.confidence || 'normal',
-            quality: deriveSm2Quality({ isCorrect, confidence: r.confidence || 'normal' }),
+            quality: derivedQ,
             examDate: ctx.settings?.examDate || null,
           });
+          r.reviewEventId = attempt?.review_event_id || null;
+          r.ratedQuality = derivedQ;
         } else {
           await persistMockSession();
         }
@@ -1208,12 +1279,20 @@ async function startQuizSession(ctx) {
     appEl.querySelectorAll('[data-sr-q]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const quality = Number(btn.dataset.srQ);
-        const saved = await scheduleSrReview(q.id, quality, Date.now(), {
-          answerKeySig: computeAnswerKeySig(q),
-          examDate: ctx.settings?.examDate || null,
-        });
+        const saved = r.reviewEventId
+          ? await replaceReviewLogQuality(r.reviewEventId, quality, {
+              questionId: q.id,
+              answerKeySig: computeAnswerKeySig(q),
+              examDate: ctx.settings?.examDate || null,
+            })
+          : await scheduleSrReview(q.id, quality, Date.now(), {
+              answerKeySig: computeAnswerKeySig(q),
+              examDate: ctx.settings?.examDate || null,
+            });
+        r.ratedQuality = quality;
         const extra = saved.capped_to_exam_date ? ' (capped to exam date)' : saved.key_reset ? ' (reset: key changed)' : '';
-        showToast(`Scheduled in ${saved.interval_days} day(s) (SM-2)${extra}.`);
+        showToast(`Updated SM-2: ${saved.interval_days} day(s)${extra}.`);
+        renderCurrent();
       });
     });
 

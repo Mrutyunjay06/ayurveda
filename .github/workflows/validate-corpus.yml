@@ -27,7 +27,12 @@ jobs:
           node-version: '22'
 
       - name: Check JS module syntax
-        run: node --check assets/js/*.js scripts/*.mjs sw.js tests/run-tests.mjs
+        run: |
+          for f in assets/js/*.js scripts/*.mjs sw.js tests/run-tests.mjs; do
+            test -f "$f" || { echo "Missing syntax-check target: $f"; exit 1; }
+            echo "Checking $f"
+            node --check "$f" || exit 1
+          done
 
       - name: Validate corpus JSON schema & SHA-256 checksums
         run: node scripts/validate-corpus.mjs

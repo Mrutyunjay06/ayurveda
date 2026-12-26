@@ -2,16 +2,25 @@
  * Service Worker Registration & Explicit Version Update Handler
  * Uses relative ./sw.js so it works at root or GitHub Pages subpaths.
  */
+const registeredContainers = new WeakSet();
+
 export function registerServiceWorker({ onUpdateReady } = {}) {
-  if (!('serviceWorker' in navigator)) return;
+  if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
   if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
     return;
   }
 
-  window.addEventListener('load', async () => {
+  const sw = navigator.serviceWorker;
+  if (!sw || registeredContainers.has(sw)) return;
+  registeredContainers.add(sw);
+
+  let started = false;
+  const start = async () => {
+    if (started) return;
+    started = true;
     try {
-      const hadController = Boolean(navigator.serviceWorker.controller);
-      const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+      const hadController = Boolean(sw.controller);
+      const reg = await sw.register('./sw.js', { scope: './' });
 
       if (reg.waiting && hadController) {
         onUpdateReady?.(reg.waiting);
@@ -21,7 +30,7 @@ export function registerServiceWorker({ onUpdateReady } = {}) {
         const next = reg.installing;
         if (!next) return;
         next.addEventListener('statechange', () => {
-          if (next.state === 'installed' && navigator.serviceWorker.controller) {
+          if (next.state === 'installed' && sw.controller) {
             onUpdateReady?.(next);
           }
         });
@@ -36,7 +45,7 @@ export function registerServiceWorker({ onUpdateReady } = {}) {
       window.addEventListener('online', checkUpdate);
 
       let refreshing = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
+      sw.addEventListener('controllerchange', () => {
         if (!hadController || refreshing) return;
         refreshing = true;
         window.location.reload();
@@ -44,7 +53,12 @@ export function registerServiceWorker({ onUpdateReady } = {}) {
     } catch (err) {
       console.warn('[SW] Registration skipped:', err);
     }
-  });
+  };
+
+  if (typeof document !== 'undefined' && document.readyState === 'complete') {
+    return start();
+  }
+  window.addEventListener('load', start, { once: true });
 }
 
 export function activateWaitingWorker(worker) {

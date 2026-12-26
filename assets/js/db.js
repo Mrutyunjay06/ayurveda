@@ -581,16 +581,45 @@ export async function scheduleSrReview(questionId, quality, nowMs = Date.now(), 
 export async function replaceReviewLogQuality(
   eventId,
   quality,
-  { questionId, answerKeySig = null, examDate = null, nowMs = Date.now() } = {}
+  { questionId, question = null, answerKeySig = null, examDate = null, nowMs = Date.now() } = {}
 ) {
   const existing = eventId ? await getOne('review_log', eventId) : null;
+  const targetQid = questionId || existing?.question_id;
+  const clampedQ = Math.max(0, Math.min(5, Math.round(quality)));
+  const iso = new Date(nowMs).toISOString();
+
+  // Keep mistake_bank consistent when rating drops to Wrong (2) or Correct guess (3)
+  if (targetQid && clampedQ <= 3) {
+    const existingMistake = await getOne('mistake_bank', targetQid);
+    if (existingMistake && existingMistake.status !== 'active') {
+      await putOne('mistake_bank', {
+        ...existingMistake,
+        status: 'active',
+        updated_at: iso,
+      });
+    } else if (!existingMistake && clampedQ <= 2 && question) {
+      await putOne('mistake_bank', {
+        question_id: targetQid,
+        grantha: question.grantha,
+        sthana: question.sthana,
+        adhyaya: question.adhyaya,
+        subject: question.subject,
+        shloka_refs: question.shloka_refs || [],
+        status: 'active',
+        retry_count: 1,
+        wrong_count: 1,
+        last_selected_index: null,
+        last_attempted_at: iso,
+        updated_at: iso,
+      });
+    }
+  }
+
   if (!existing) {
     return scheduleSrReview(questionId, quality, nowMs, { answerKeySig, examDate });
   }
-  const clampedQ = Math.max(0, Math.min(5, Math.round(quality)));
   const confidence =
     clampedQ <= 2 ? 'wrong' : clampedQ === 3 ? 'guess' : clampedQ === 5 ? 'fast_sure' : 'normal';
-  const iso = new Date(nowMs).toISOString();
   await putOne('review_log', {
     ...existing,
     quality: clampedQ,
@@ -600,7 +629,6 @@ export async function replaceReviewLogQuality(
     updated_at: iso,
   });
 
-  const targetQid = questionId || existing.question_id;
   const qEvents = (await getAll('review_log')).filter((ev) => ev.question_id === targetQid);
   const rebuilt = rebuildSrQueueFromReviewLog(qEvents, { examDate });
   const row = rebuilt.find((r) => r.question_id === targetQid);
@@ -751,7 +779,7 @@ function pickNewerRecord(existing, incoming, { tombstoneWinsTie = true } = {}) {
 
 const LWW_TOMBSTONE_STORES = new Set(['bookmarks', 'notes', 'mnemonics', 'review_log']);
 
-export const APP_VERSION = '3.2.1';
+export const APP_VERSION = '3.2.2';
 
 /**
  * Compare two dotted numeric semver strings (e.g. "2.3.9" vs "2.4.0").

@@ -675,7 +675,7 @@ export async function renderPracticeHub({
        </div>
        <button type="button" class="btn primary" id="btn-start-mock" style="width:100%;margin-top:0.5rem;">Start Timed Mock</button>`
     );
-    document.getElementById('btn-start-mock')?.addEventListener('click', () => {
+    document.getElementById('btn-start-mock')?.addEventListener('click', async () => {
       const targetN = Number(document.getElementById('mock-count').value);
       const mins = Number(document.getElementById('mock-mins').value);
       const basePool = filterQuestions(questions, {
@@ -688,16 +688,38 @@ export async function renderPracticeHub({
         showToast('No eligible questions available for this mock.');
         return;
       }
-      closeSheet();
-      startQuizSession({
-        ...launchArgs,
-        mode: 'mock',
-        preset,
-        questions: chosen.questions,
-        title: `${preset.label} Mock (${chosen.questions.length} Qs)`,
-        timedMinutes: mins,
-        isUnverifiedPractice: chosen.isUnverifiedPractice,
-      });
+
+      const launchNewMock = () => {
+        closeSheet();
+        startQuizSession({
+          ...launchArgs,
+          mode: 'mock',
+          preset,
+          questions: chosen.questions,
+          title: `${preset.label} Mock (${chosen.questions.length} Qs)`,
+          timedMinutes: mins,
+          isUnverifiedPractice: chosen.isUnverifiedPractice,
+        });
+      };
+
+      const existingMock = await loadActiveMockSession();
+      if (existingMock && Array.isArray(existingMock.responses) && existingMock.responses.length > 0) {
+        const answeredCount = existingMock.responses.filter((resp) => resp.selectedIndex !== null).length;
+        const totalCount = existingMock.responses.length;
+        openSheet(
+          'Replace Active Mock?',
+          `<p style="margin-top:0;font-size:0.9rem;line-height:1.55;color:var(--ink-secondary);">You have an unfinished mock session saved locally: <strong>${escapeHtml(existingMock.title || 'Timed Mock')}</strong> (${answeredCount} / ${totalCount} answered). Starting a new mock will discard that unfinished session.</p>
+           <div class="row" style="justify-content:flex-end;gap:0.5rem;">
+             <button type="button" class="btn sm" id="btn-replace-mock-cancel">Keep Current Mock</button>
+             <button type="button" class="btn primary sm" id="btn-replace-mock-confirm">Replace &amp; Start</button>
+           </div>`
+        );
+        document.getElementById('btn-replace-mock-cancel')?.addEventListener('click', () => closeSheet());
+        document.getElementById('btn-replace-mock-confirm')?.addEventListener('click', launchNewMock);
+        return;
+      }
+
+      launchNewMock();
     });
   });
 
@@ -1282,6 +1304,7 @@ async function startQuizSession(ctx) {
         const saved = r.reviewEventId
           ? await replaceReviewLogQuality(r.reviewEventId, quality, {
               questionId: q.id,
+              question: q,
               answerKeySig: computeAnswerKeySig(q),
               examDate: ctx.settings?.examDate || null,
             })

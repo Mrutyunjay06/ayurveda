@@ -1410,9 +1410,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.2.1 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.2.2 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.2.1');
+  assert.equal(exp.app_version, '3.2.2');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -1978,13 +1978,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.2.1) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.2.2) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.2.1');
+  assert.equal(dbMod.APP_VERSION, '3.2.2');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -1992,6 +1992,86 @@ await test('Milestone 2: APP_VERSION aligned (3.2.1) and Clear Response + Submit
   assert.ok(pSrc.includes('id="btn-submit-confirm"'), 'confirmation sheet should require explicit confirm');
   assert.ok(pSrc.includes('replaceReviewLogQuality'), 'SM-2 rating handler should replace review_log event');
   assert.ok(pSrc.includes('shuffleQuestionOptions'), 'fresh sessions should shuffle answer options');
+});
+
+await test('Milestone 3: Lora and JetBrains Mono bundled locally with zero Google Fonts requests', () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  const fontsCss = fs.readFileSync(path.join(ROOT, 'assets/css/fonts.css'), 'utf8');
+
+  assert.ok(!indexHtml.includes('fonts.googleapis.com'), 'index.html must not request fonts.googleapis.com');
+  assert.ok(!indexHtml.includes('fonts.gstatic.com'), 'index.html must not request fonts.gstatic.com');
+  assert.ok(indexHtml.includes('./assets/css/fonts.css'), 'index.html must load local ./assets/css/fonts.css');
+  assert.ok(!swSrc.includes('fonts.googleapis.com'), 'sw.js must not intercept remote Google Fonts');
+  assert.ok(!swSrc.includes('fonts.gstatic.com'), 'sw.js must not intercept remote Google Fonts');
+
+  const requiredFiles = [
+    'assets/fonts/lora-latin.woff2',
+    'assets/fonts/lora-latin-ext.woff2',
+    'assets/fonts/lora-italic-latin.woff2',
+    'assets/fonts/lora-italic-latin-ext.woff2',
+    'assets/fonts/jetbrains-mono-latin.woff2',
+    'assets/fonts/jetbrains-mono-latin-ext.woff2',
+    'assets/fonts/licenses/Lora-OFL.txt',
+    'assets/fonts/licenses/JetBrainsMono-OFL.txt',
+  ];
+  for (const rel of requiredFiles) {
+    const stat = fs.statSync(path.join(ROOT, rel));
+    assert.ok(stat.size > 0, `bundled font asset must be non-empty: ${rel}`);
+    if (rel.endsWith('.woff2')) {
+      assert.ok(swSrc.includes(`./${rel}`), `sw.js must precache ./${rel}`);
+      assert.ok(fontsCss.includes(path.basename(rel)), `fonts.css must reference ${path.basename(rel)}`);
+    }
+  }
+  assert.ok(swSrc.includes('./assets/css/fonts.css'), 'sw.js must precache ./assets/css/fonts.css');
+});
+
+await test('Milestone 3: light-mode AA --accent-text contrast and replace-mock warning wired', () => {
+  const offlineHtml = fs.readFileSync(path.join(ROOT, 'offline.html'), 'utf8');
+  assert.ok(offlineHtml.includes('--accent-text: #B84718;'), 'offline.html must define light --accent-text');
+  assert.ok(offlineHtml.includes('color: var(--accent-text);'), 'offline.html .mono must use --accent-text');
+  assert.ok(!/\.mono\s*\{[^}]*color:\s*var\(--accent\);/s.test(offlineHtml), 'offline.html .mono must not use raw --accent');
+
+  const appSrc = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(!appSrc.includes('color:var(--accent);'), 'app.js must not use low-contrast inline color:var(--accent);');
+  assert.ok(appSrc.includes('color:var(--accent-text);'), 'app.js should use AA --accent-text inline');
+
+  const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+  assert.ok(pSrc.includes('Replace Active Mock?'), 'starting mock over active session must show confirmation sheet');
+  assert.ok(pSrc.includes('id="btn-replace-mock-cancel"'), 'replace confirmation must offer cancel button');
+  assert.ok(pSrc.includes('id="btn-replace-mock-confirm"'), 'replace confirmation must offer confirm button');
+});
+
+await test('Milestone 3: post-answer SM-2 rating syncs mistake_bank back to active on Wrong (2) or Guess (3)', async () => {
+  const dbMod = await import('../assets/js/db.js');
+  const { computeAnswerKeySig } = await import('../assets/js/exam-engine.js');
+  await dbMod.wipeAllLocalData();
+
+  const q = { id: 'Q.SYNC.1', grantha: 'charaka', sthana: 'sutrasthana', adhyaya: 1, subject: 'Sutra', shloka_refs: ['CS.SU.1.1'], options: ['A', 'B', 'C', 'D'], correct_index: 0 };
+  const t0 = Date.UTC(2026, 11, 22, 10, 0, 0);
+
+  // 1) Wrong -> active; next day correct (normal) -> mastered; post-answer Guess (3) -> reverted to active
+  await dbMod.recordAttempt({ question: q, selectedIndex: 1, marksDelta: -1, examMode: 'drill', examTrack: 'AIAPGET', nowMs: t0 });
+  assert.equal((await dbMod.getOne('mistake_bank', q.id)).status, 'active');
+
+  const a2 = await dbMod.recordAttempt({ question: q, selectedIndex: 0, marksDelta: 4, examMode: 'mistakes', examTrack: 'AIAPGET', confidence: 'normal', nowMs: t0 + 86400000 });
+  assert.equal((await dbMod.getOne('mistake_bank', q.id)).status, 'mastered');
+
+  await dbMod.replaceReviewLogQuality(a2.review_event_id, 3, { questionId: q.id, question: q, answerKeySig: computeAnswerKeySig(q), nowMs: t0 + 86402000 });
+  assert.equal((await dbMod.getOne('mistake_bank', q.id)).status, 'active', 'Guess (3) must revert mastered mistake to active');
+  assert.equal((await dbMod.getAll('review_log')).length, 2, 'must not duplicate review_log events');
+
+  // 2) Brand-new question answered correctly -> no mistake row; post-answer Wrong (2) -> inserts active mistake row
+  const q2 = { id: 'Q.SYNC.2', grantha: 'charaka', sthana: 'sutrasthana', adhyaya: 1, subject: 'Sutra', shloka_refs: ['CS.SU.1.2'], options: ['A', 'B', 'C', 'D'], correct_index: 2 };
+  const a3 = await dbMod.recordAttempt({ question: q2, selectedIndex: 2, marksDelta: 4, examMode: 'drill', examTrack: 'AIAPGET', confidence: 'normal', nowMs: t0 + 90000000 });
+  assert.equal(await dbMod.getOne('mistake_bank', q2.id), undefined);
+
+  await dbMod.replaceReviewLogQuality(a3.review_event_id, 2, { questionId: q2.id, question: q2, answerKeySig: computeAnswerKeySig(q2), nowMs: t0 + 90002000 });
+  const inserted = await dbMod.getOne('mistake_bank', q2.id);
+  assert.ok(inserted, 'Wrong (2) on unmissed question must insert active mistake_bank row');
+  assert.equal(inserted.status, 'active');
+  assert.equal(inserted.wrong_count, 1);
+  assert.equal((await dbMod.getAll('review_log')).filter((e) => e.question_id === q2.id).length, 1);
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

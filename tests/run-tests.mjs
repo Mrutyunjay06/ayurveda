@@ -1410,9 +1410,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.2.2 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.3.0 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.2.2');
+  assert.equal(exp.app_version, '3.3.0');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -1978,13 +1978,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.2.2) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.3.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.2.2');
+  assert.equal(dbMod.APP_VERSION, '3.3.0');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2072,6 +2072,121 @@ await test('Milestone 3: post-answer SM-2 rating syncs mistake_bank back to acti
   assert.equal(inserted.status, 'active');
   assert.equal(inserted.wrong_count, 1);
   assert.equal((await dbMod.getAll('review_log')).filter((e) => e.question_id === q2.id).length, 1);
+});
+
+await test('Milestone 4: 3-tab nav, consolidated You hub, dashboard strip, --ink-muted AA & .gitignore', () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const navMatches = [...indexHtml.matchAll(/data-nav="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(navMatches, ['library', 'practice', 'settings'], 'primary nav must be trimmed to Library, Practice, You');
+  assert.ok(indexHtml.includes('<span>You</span>'), 'settings nav tab must be labeled You');
+
+  const appCss = fs.readFileSync(path.join(ROOT, 'assets/css/app.css'), 'utf8');
+  assert.ok(appCss.includes('grid-template-columns: repeat(3, 1fr);'), 'bottom nav grid must use 3 columns');
+
+  const tokensCss = fs.readFileSync(path.join(ROOT, 'assets/css/tokens.css'), 'utf8');
+  const mutedMatch = tokensCss.match(/--ink-muted:\s*(#[0-9A-Fa-f]{6});/);
+  const surfMatch = tokensCss.match(/--surface:\s*(#[0-9A-Fa-f]{6});/);
+  assert.ok(mutedMatch && surfMatch, 'tokens.css must define light --ink-muted and --surface');
+  const lum = (hex) => {
+    const [r, g, b] = [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const l1 = lum(mutedMatch[1]);
+  const l2 = lum(surfMatch[1]);
+  const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  assert.ok(ratio >= 4.5, `--ink-muted ${mutedMatch[1]} on --surface ${surfMatch[1]} contrast ${ratio.toFixed(2)} must be >= 4.5`);
+
+  const gitignore = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8');
+  assert.ok(gitignore.includes('staging/sarit-preview/'), '.gitignore must ignore staging/sarit-preview/');
+
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appJs.includes('Continue Reading') && appJs.includes('Daily Set') && appJs.includes('Weak / Revision Queue'));
+  assert.ok(appJs.includes('Recent Bookmarks &amp; Notes'));
+  assert.ok(appJs.includes('data-you-tab="saved"') && appJs.includes('data-you-tab="packs"') && appJs.includes('data-you-tab="defaults"') && appJs.includes('data-you-tab="backup"'));
+  assert.ok(appJs.includes('Technical Details (Inspection)'));
+});
+
+await test('Milestone 4: computeSthanaPackStats and removeSthanaCache manage only target sthana', async () => {
+  const { computeSthanaPackStats, removeSthanaCache } = await import('../assets/js/corpus.js');
+  const stA = {
+    id: 'sutrasthana',
+    chapters: [
+      { path: 'samhita/charaka/sutrasthana/chapter-01.json', bytes: 1024 * 1024 },
+      { path: 'samhita/charaka/sutrasthana/chapter-02.json', bytes: 512 * 1024 },
+    ],
+  };
+  const cachedSet = new Set([
+    'samhita/charaka/sutrasthana/chapter-01.json',
+    'samhita/sushruta/sutrasthana/chapter-01.json',
+  ]);
+  const stats = computeSthanaPackStats(stA, cachedSet);
+  assert.equal(stats.totalChapters, 2);
+  assert.equal(stats.cachedChapters, 1);
+  assert.equal(stats.approxMb, 1.5);
+  assert.equal(stats.cachedMb, 1);
+
+  const savedWin = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  const store = new Map([
+    ['https://example.test/data/samhita/charaka/sutrasthana/chapter-01.json?sha=aaa', true],
+    ['https://example.test/data/samhita/sushruta/sutrasthana/chapter-01.json?sha=bbb', true],
+  ]);
+  const mockCache = {
+    keys: async () => [...store.keys()].map((url) => ({ url })),
+    delete: async (req) => store.delete(req.url),
+  };
+  try {
+    Object.defineProperty(globalThis, 'window', {
+      configurable: true,
+      writable: true,
+      value: {
+        caches: {
+          keys: async () => ['ayurveda-corpus-v1', 'ayurveda-shell-v3.3.0'],
+          open: async () => mockCache,
+        },
+      },
+    });
+    Object.defineProperty(globalThis, 'caches', {
+      configurable: true,
+      writable: true,
+      value: globalThis.window.caches,
+    });
+    const res = await removeSthanaCache(stA);
+    assert.equal(res.removed, 1, 'must remove only matching charaka/sutrasthana chapter');
+    assert.equal(store.size, 1, 'must leave sushruta cached chapter intact');
+    assert.ok([...store.keys()][0].includes('sushruta'));
+  } finally {
+    delete globalThis.caches;
+    if (savedWin) Object.defineProperty(globalThis, 'window', savedWin);
+    else delete globalThis.window;
+  }
+});
+
+await test('Milestone 4: deleteStudyRecord writes tombstones for sync stores and deletes recents', async () => {
+  const dbMod = await import('../assets/js/db.js');
+  await dbMod.wipeAllLocalData();
+
+  await dbMod.putOne('bookmarks', { id: 'CS.SU.1.1', grantha: 'charaka', deleted: false, updated_at: '2026-12-20T00:00:00.000Z' });
+  await dbMod.putOne('notes', { id: 'CS.SU.1.1', grantha: 'charaka', body: 'test note', deleted: false, updated_at: '2026-12-20T00:00:00.000Z' });
+  await dbMod.putOne('mnemonics', { id: 'shloka::CS.SU.1.1', target_type: 'shloka', target_id: 'CS.SU.1.1', body: 'hook', comparative_note: 'cmp', deleted: false, updated_at: '2026-12-20T00:00:00.000Z' });
+  await dbMod.putOne('recents', { id: 'CS.SU.1.1', viewed_at: '2026-12-20T00:00:00.000Z' });
+
+  const bmRes = await dbMod.deleteStudyRecord('bookmarks', 'CS.SU.1.1', Date.UTC(2026, 11, 26));
+  const noteRes = await dbMod.deleteStudyRecord('notes', 'CS.SU.1.1', Date.UTC(2026, 11, 26));
+  const mnemRes = await dbMod.deleteStudyRecord('mnemonics', 'shloka::CS.SU.1.1', Date.UTC(2026, 11, 26));
+  const recRes = await dbMod.deleteStudyRecord('recents', 'CS.SU.1.1', Date.UTC(2026, 11, 26));
+
+  assert.equal(bmRes.tombstone, true);
+  assert.equal(noteRes.tombstone, true);
+  assert.equal(mnemRes.tombstone, true);
+  assert.equal(recRes.tombstone, false);
+
+  assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.1.1')).deleted, true);
+  assert.equal((await dbMod.getOne('notes', 'CS.SU.1.1')).deleted, true);
+  assert.equal((await dbMod.getOne('notes', 'CS.SU.1.1')).body, '');
+  assert.equal((await dbMod.getOne('mnemonics', 'shloka::CS.SU.1.1')).deleted, true);
+  assert.equal(await dbMod.getOne('recents', 'CS.SU.1.1'), undefined);
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

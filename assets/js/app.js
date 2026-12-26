@@ -7,6 +7,8 @@ import {
   loadChapter,
   loadSthanaChapters,
   cacheSthanaOffline,
+  computeSthanaPackStats,
+  removeSthanaCache,
   getCachedChapterSet,
   clearCorpusCaches,
 } from './corpus.js';
@@ -27,8 +29,12 @@ import {
   isActiveRecord,
   getBackupReminderStatus,
   markBackupExported,
+  getDueSrItems,
+  deleteStudyRecord,
+  APP_VERSION,
   DEFAULT_SETTINGS,
 } from './db.js';
+import { computeDailyStreak } from './exam-engine.js';
 import {
   buildSthanaIndex,
   searchSthanaIndex,
@@ -73,7 +79,12 @@ const state = {
   singleIndex: 0,
   activeVerseRef: '',
   expandedTranslations: new Set(),
-  savedTab: 'bookmarks',
+  youTab: 'saved', // saved | packs | defaults | backup
+  savedTab: 'bookmarks', // bookmarks | notes | mnemonics | recents
+  mistakesActiveCount: 0,
+  srDueCount: 0,
+  todayAttemptCount: 0,
+  streakDays: 0,
   updateWorker: null,
   isOffline: !navigator.onLine,
   intersectionObserver: null,
@@ -106,22 +117,31 @@ function applySettings() {
 }
 
 async function hydrateLocalStores() {
-  const [bookmarks, notes, recents, progress, trCache, mnemonics, cachedChapters] = await Promise.all([
-    getAll('bookmarks'),
-    getAll('notes'),
-    getAll('recents'),
-    getAll('progress'),
-    getAll('translations_cache'),
-    getAll('mnemonics'),
-    getCachedChapterSet(),
-  ]);
+  const [bookmarks, notes, recents, progress, trCache, mnemonics, cachedChapters, attempts, mistakes, dueSr] =
+    await Promise.all([
+      getAll('bookmarks'),
+      getAll('notes'),
+      getAll('recents'),
+      getAll('progress'),
+      getAll('translations_cache'),
+      getAll('mnemonics'),
+      getCachedChapterSet(),
+      getAll('attempt_history'),
+      getAll('mistake_bank'),
+      getDueSrItems(),
+    ]);
   state.bookmarks = new Map(bookmarks.filter(isActiveRecord).map((b) => [b.id, b]));
   state.notes = new Map(notes.filter(isActiveRecord).map((n) => [n.id, n]));
-  state.recents = recents.sort((a, b) => b.viewed_at.localeCompare(a.viewed_at));
+  state.recents = recents.sort((a, b) => (b.viewed_at || '').localeCompare(a.viewed_at || ''));
   state.progress = new Map(progress.map((p) => [p.chapterKey, p]));
   state.translationsCache = new Map(trCache.map((t) => [t.cacheKey, t]));
   state.mnemonics = new Map(mnemonics.filter(isActiveRecord).map((m) => [m.id, m]));
   state.cachedChapters = cachedChapters;
+  state.mistakesActiveCount = mistakes.filter((m) => m.status === 'active').length;
+  state.srDueCount = dueSr.length;
+  const streak = computeDailyStreak(attempts);
+  state.todayAttemptCount = streak.todayCount;
+  state.streakDays = streak.streakDays;
 }
 
 /* ---- Hash Routing (GitHub Pages Safe) ---- */
@@ -150,7 +170,7 @@ function parseRoute() {
   if (parts[0] === 'practice') return { view: 'practice' };
   if (parts[0] === 'bookmarks') return { view: 'bookmarks' };
   if (parts[0] === 'notes') return { view: 'notes' };
-  if (parts[0] === 'settings') return { view: 'settings' };
+  if (parts[0] === 'settings' || parts[0] === 'you') return { view: 'settings' };
   return { view: 'library' };
 }
 
@@ -191,12 +211,75 @@ function renderLibrary(route) {
   state.selectedGranthaId = activeGrantha.id;
 
   const recentContinue = state.recents[0];
-  const continueHtml = recentContinue
-    ? `<div class="status-strip">
-         <span>Last read: <strong style="font-family:var(--font-mono);color:var(--accent-text);">${escapeHtml(recentContinue.id)}</strong> · ${escapeHtml(recentContinue.title_en)}</span>
-         <button type="button" class="btn sm" data-continue-hash="#/read/${escapeHtml(recentContinue.grantha)}/${escapeHtml(recentContinue.sthana)}/${recentContinue.adhyaya}/${encodeURIComponent(recentContinue.id)}">Resume</button>
-       </div>`
-    : '';
+  const continueHash = recentContinue
+    ? `#/read/${escapeHtml(recentContinue.grantha)}/${escapeHtml(recentContinue.sthana)}/${recentContinue.adhyaya}/${encodeURIComponent(recentContinue.id)}`
+    : '#/read/charaka/sutrasthana/1';
+  const revisionTotal = state.mistakesActiveCount + state.srDueCount;
+
+  const dashboardHtml = `
+    <section class="dash-grid" aria-label="Study next">
+      <button type="button" class="dash-card" data-continue-hash="${continueHash}">
+        <span class="dash-label">Continue Reading</span>
+        <span class="dash-value" style="color:var(--accent-text);">${recentContinue ? escapeHtml(recentContinue.id) : 'CS.SU.1'}</span>
+        <span class="dash-meta">${recentContinue ? escapeHtml(recentContinue.title_en || 'Resume study') : 'Begin Sutrasthana Ch. 1'}</span>
+      </button>
+      <button type="button" class="dash-card" data-continue-hash="#/practice">
+        <span class="dash-label">Daily Set</span>
+        <span class="dash-value">${state.todayAttemptCount > 0 ? `${state.todayAttemptCount} done today` : 'Start sprint'}</span>
+        <span class="dash-meta">${state.streakDays > 0 ? `${state.streakDays}-day local streak` : `${escapeHtml(state.settings.examTrack || 'AIAPGET')} track`}</span>
+      </button>
+      <button type="button" class="dash-card" data-continue-hash="#/practice">
+        <span class="dash-label">Weak / Revision Queue</span>
+        <span class="dash-value">${revisionTotal > 0 ? `${revisionTotal} queued` : 'All clear'}</span>
+        <span class="dash-meta">${state.mistakesActiveCount} mistake(s) · ${state.srDueCount} SM-2 due</span>
+      </button>
+    </section>
+  `;
+
+  const recentSaved = [
+    ...[...state.bookmarks.values()].map((b) => ({
+      kind: 'Bookmark',
+      id: b.id,
+      grantha: b.grantha,
+      sthana: b.sthana,
+      adhyaya: b.adhyaya,
+      excerpt: b.excerpt || '',
+      ts: b.updated_at || b.created_at || '',
+    })),
+    ...[...state.notes.values()].map((n) => ({
+      kind: 'Note',
+      id: n.id,
+      grantha: n.grantha,
+      sthana: n.sthana,
+      adhyaya: n.adhyaya,
+      excerpt: n.body || n.excerpt || '',
+      ts: n.updated_at || '',
+    })),
+  ]
+    .sort((a, b) => b.ts.localeCompare(a.ts))
+    .slice(0, 3);
+
+  const savedPreviewHtml =
+    recentSaved.length > 0
+      ? `<section class="saved-preview" aria-label="Recent bookmarks and notes">
+           <div class="row-between" style="margin-bottom:0.35rem;">
+             <span class="dash-label">Recent Bookmarks &amp; Notes</span>
+             <button type="button" class="btn ghost sm" data-continue-hash="#/bookmarks" style="color:var(--accent-text);">View all</button>
+           </div>
+           ${recentSaved
+             .map(
+               (it) => `<button type="button" class="saved-preview-item" data-continue-hash="#/read/${escapeHtml(it.grantha)}/${escapeHtml(it.sthana)}/${it.adhyaya}/${encodeURIComponent(it.id)}">
+                 <div class="row-between" style="width:100%;">
+                   <span class="shloka-ref">${escapeHtml(it.id)}</span>
+                   <span class="badge">${escapeHtml(it.kind)}</span>
+                 </div>
+                 <span style="font-size:0.82rem;color:var(--ink-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(it.excerpt)}</span>
+               </button>`
+             )
+             .join('')}
+         </section>`
+      : '';
+  const continueHtml = dashboardHtml + savedPreviewHtml;
 
   const tabsHtml = granthas
     .map((g) => {
@@ -1107,96 +1190,228 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
   }
 }
 
-/* ---- View: Saved (Bookmarks & Recents) ---- */
-function renderSaved() {
-  setActiveNav('bookmarks');
-  const isBm = state.savedTab === 'bookmarks';
-  const bmList = [...state.bookmarks.values()].sort((a, b) => b.created_at.localeCompare(a.created_at));
-  const items = isBm ? bmList : state.recents;
-
-  const listHtml =
-    items.length === 0
-      ? `<div class="empty-state">
-           <h3>${isBm ? 'No bookmarks yet' : 'No recent shlokas'}</h3>
-           <p>${isBm ? 'Tap the bookmark icon on any shloka while reading to keep it in your local study shelf.' : 'Shlokas you open will appear here automatically for quick resumption.'}</p>
-         </div>`
-      : `<div class="chapter-list">
-           ${items
-             .map(
-               (it) => `<button type="button" class="result-item" data-open-hash="#/read/${escapeHtml(it.grantha)}/${escapeHtml(it.sthana)}/${it.adhyaya}/${encodeURIComponent(it.id)}">
-                 <div class="row-between">
-                   <span class="shloka-ref">${escapeHtml(it.id)}</span>
-                   <span class="badge">${escapeHtml(it.title_en || it.sthana)}</span>
-                 </div>
-                 <div class="result-deva" lang="sa">${escapeHtml(it.excerpt)}</div>
-               </button>`
-             )
-             .join('')}
-         </div>`;
-
-  appEl.innerHTML = `
-    ${renderStatusStrip()}
-    <section class="library-hero">
-      <p class="eyebrow">Local Only · Stored in IndexedDB</p>
-      <h1 class="page-title">Saved Study Shelf</h1>
-      <div class="segmented" style="max-width:20rem;margin-top:1rem;">
-        <button type="button" class="${isBm ? 'active' : ''}" data-saved-tab="bookmarks">Bookmarks (${bmList.length})</button>
-        <button type="button" class="${!isBm ? 'active' : ''}" data-saved-tab="recents">Recent (${state.recents.length})</button>
-      </div>
-    </section>
-    ${listHtml}
-  `;
-
-  wireStatusStrip();
-  appEl.querySelectorAll('[data-saved-tab]').forEach((b) =>
-    b.addEventListener('click', () => {
-      state.savedTab = b.dataset.savedTab;
-      renderSaved();
-    })
-  );
-  appEl.querySelectorAll('[data-open-hash]').forEach((b) =>
-    b.addEventListener('click', () => navigate(b.dataset.openHash))
-  );
+/* ---- View: Consolidated You / Settings Hub (Saved · Offline Packs · Defaults · Backup) ---- */
+function shlokaHashFromRef(ref) {
+  const parts = String(ref || '').split('.');
+  if (parts.length < 3) return null;
+  const g = state.manifest?.granthas?.find((item) => item.code === parts[0]);
+  const st = g?.sthanas?.find((item) => item.code === parts[1]);
+  const ad = Number.parseInt(parts[2], 10);
+  if (!g || !st || !Number.isFinite(ad)) return null;
+  return `#/read/${g.id}/${st.id}/${ad}/${encodeURIComponent(ref)}`;
 }
 
-/* ---- View: Study Notes ---- */
+function renderSaved() {
+  state.youTab = 'saved';
+  state.savedTab = 'bookmarks';
+  return renderSettings();
+}
+
 function renderNotes() {
-  setActiveNav('notes');
-  const notes = [...state.notes.values()].sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+  state.youTab = 'saved';
+  state.savedTab = 'notes';
+  return renderSettings();
+}
 
-  appEl.innerHTML = `
-    ${renderStatusStrip()}
-    <section class="library-hero">
-      <p class="eyebrow">Private · Never Leaves This Device</p>
-      <h1 class="page-title">Study Notes</h1>
-      <p class="page-lead">Personal reflections tied to canonical shloka references. Export a JSON backup anytime from the Data tab.</p>
-    </section>
+function renderSavedStudySection() {
+  const tab = state.savedTab || 'bookmarks';
+  const bmList = [...state.bookmarks.values()].sort((a, b) => (b.updated_at || b.created_at || '').localeCompare(a.updated_at || a.created_at || ''));
+  const noteList = [...state.notes.values()].sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || ''));
+  const mnemList = [...state.mnemonics.values()].sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || ''));
+  const recList = state.recents;
 
-    ${
-      notes.length === 0
-        ? `<div class="empty-state"><h3>No notes yet</h3><p>Open any shloka and tap the pen icon to record glosses, cross-references, or clinical observations.</p></div>`
-        : notes
+  const subTabs = `
+    <div class="row" style="flex-wrap:wrap;gap:0.4rem;margin:0 0 1rem;" role="tablist" aria-label="Saved study categories">
+      <button type="button" class="btn sm ${tab === 'bookmarks' ? 'primary' : ''}" data-saved-tab="bookmarks">Bookmarks (${bmList.length})</button>
+      <button type="button" class="btn sm ${tab === 'notes' ? 'primary' : ''}" data-saved-tab="notes">Study Notes (${noteList.length})</button>
+      <button type="button" class="btn sm ${tab === 'mnemonics' ? 'primary' : ''}" data-saved-tab="mnemonics">Mnemonics (${mnemList.length})</button>
+      <button type="button" class="btn sm ${tab === 'recents' ? 'primary' : ''}" data-saved-tab="recents">Recents (${recList.length})</button>
+    </div>
+  `;
+
+  let bodyHtml = '';
+  if (tab === 'bookmarks') {
+    bodyHtml =
+      bmList.length === 0
+        ? `<div class="empty-state"><h3>No bookmarks yet</h3><p>Tap the bookmark icon on any shloka while reading to keep it in your local study shelf.</p></div>`
+        : bmList
             .map(
-              (n) => `<article class="section-card">
-                <div class="row-between" style="margin-bottom:0.45rem;">
-                  <button type="button" class="shloka-ref" data-open-hash="#/read/${escapeHtml(n.grantha)}/${escapeHtml(n.sthana)}/${n.adhyaya}/${encodeURIComponent(n.id)}">${escapeHtml(n.id)}</button>
-                  <span class="badge">${new Date(n.updated_at).toLocaleDateString()}</span>
+              (it) => `<article class="section-card" style="padding:0.85rem 1rem;">
+                <div class="row-between" style="gap:0.5rem;margin-bottom:0.35rem;">
+                  <button type="button" class="shloka-ref" data-open-hash="#/read/${escapeHtml(it.grantha)}/${escapeHtml(it.sthana)}/${it.adhyaya}/${encodeURIComponent(it.id)}">${escapeHtml(it.id)}</button>
+                  <div class="row" style="gap:0.35rem;">
+                    <span class="badge">${escapeHtml(it.title_en || it.sthana)}</span>
+                    <button type="button" class="btn ghost sm" data-del-store="bookmarks" data-del-key="${escapeHtml(it.id)}" aria-label="Remove bookmark ${escapeHtml(it.id)}">Delete</button>
+                  </div>
                 </div>
-                <div style="font-family:var(--font-shloka);color:var(--ink-muted);font-size:0.95rem;margin-bottom:0.6rem;">${escapeHtml(n.excerpt)}</div>
-                <div style="font-size:0.92rem;line-height:1.6;white-space:pre-wrap;">${escapeHtml(n.body)}</div>
+                <div class="result-deva" lang="sa">${escapeHtml(it.excerpt || '')}</div>
               </article>`
             )
-            .join('')
-    }
-  `;
+            .join('');
+  } else if (tab === 'notes') {
+    bodyHtml =
+      noteList.length === 0
+        ? `<div class="empty-state"><h3>No notes yet</h3><p>Open any shloka and tap the pen icon to record glosses, cross-references, or clinical observations.</p></div>`
+        : noteList
+            .map(
+              (n) => `<article class="section-card" style="padding:0.85rem 1rem;">
+                <div class="row-between" style="gap:0.5rem;margin-bottom:0.35rem;">
+                  <button type="button" class="shloka-ref" data-open-hash="#/read/${escapeHtml(n.grantha)}/${escapeHtml(n.sthana)}/${n.adhyaya}/${encodeURIComponent(n.id)}">${escapeHtml(n.id)}</button>
+                  <div class="row" style="gap:0.35rem;">
+                    <span class="badge">${new Date(n.updated_at).toLocaleDateString()}</span>
+                    <button type="button" class="btn ghost sm" data-del-store="notes" data-del-key="${escapeHtml(n.id)}" aria-label="Delete note ${escapeHtml(n.id)}">Delete</button>
+                  </div>
+                </div>
+                <div style="font-family:var(--font-shloka);color:var(--ink-muted);font-size:0.9rem;margin-bottom:0.45rem;">${escapeHtml(n.excerpt || '')}</div>
+                <div style="font-size:0.9rem;line-height:1.6;white-space:pre-wrap;">${escapeHtml(n.body)}</div>
+              </article>`
+            )
+            .join('');
+  } else if (tab === 'mnemonics') {
+    bodyHtml =
+      mnemList.length === 0
+        ? `<div class="empty-state"><h3>No mnemonics yet</h3><p>Save memory hooks on any shloka or practice explanation to revisit them here.</p></div>`
+        : mnemList
+            .map((m) => {
+              const targetHash = m.target_type === 'shloka' ? shlokaHashFromRef(m.target_id) : '#/practice';
+              return `<article class="section-card" style="padding:0.85rem 1rem;">
+                <div class="row-between" style="gap:0.5rem;margin-bottom:0.35rem;">
+                  ${targetHash ? `<button type="button" class="shloka-ref" data-open-hash="${escapeHtml(targetHash)}">${escapeHtml(m.target_id)}</button>` : `<span class="shloka-ref">${escapeHtml(m.target_id)}</span>`}
+                  <div class="row" style="gap:0.35rem;">
+                    <span class="badge">${escapeHtml(m.target_type)}</span>
+                    <button type="button" class="btn ghost sm" data-del-store="mnemonics" data-del-key="${escapeHtml(m.id)}" aria-label="Delete mnemonic ${escapeHtml(m.target_id)}">Delete</button>
+                  </div>
+                </div>
+                <div style="font-size:0.9rem;line-height:1.55;white-space:pre-wrap;">${escapeHtml(m.body)}</div>
+                ${m.comparative_note ? `<div style="font-size:0.8rem;color:var(--ink-muted);margin-top:0.35rem;">${escapeHtml(m.comparative_note)}</div>` : ''}
+              </article>`;
+            })
+            .join('');
+  } else {
+    bodyHtml =
+      recList.length === 0
+        ? `<div class="empty-state"><h3>No recent shlokas</h3><p>Shlokas you open will appear here automatically (capped at 40).</p></div>`
+        : recList
+            .map(
+              (it) => `<article class="section-card" style="padding:0.85rem 1rem;">
+                <div class="row-between" style="gap:0.5rem;margin-bottom:0.35rem;">
+                  <button type="button" class="shloka-ref" data-open-hash="#/read/${escapeHtml(it.grantha)}/${escapeHtml(it.sthana)}/${it.adhyaya}/${encodeURIComponent(it.id)}">${escapeHtml(it.id)}</button>
+                  <div class="row" style="gap:0.35rem;">
+                    <span class="badge">${escapeHtml(it.title_en || it.sthana)}</span>
+                    <button type="button" class="btn ghost sm" data-del-store="recents" data-del-key="${escapeHtml(it.id)}" aria-label="Remove recent ${escapeHtml(it.id)}">Remove</button>
+                  </div>
+                </div>
+                <div class="result-deva" lang="sa">${escapeHtml(it.excerpt || '')}</div>
+              </article>`
+            )
+            .join('');
+  }
 
-  wireStatusStrip();
-  appEl.querySelectorAll('[data-open-hash]').forEach((b) =>
-    b.addEventListener('click', () => navigate(b.dataset.openHash))
-  );
+  return `${subTabs}${bodyHtml}`;
 }
 
-/* ---- View: Data, Backup & Offline Settings ---- */
+function renderOfflinePacksSection(persistState, usageLabel) {
+  const granthaCards = state.manifest.granthas
+    .map((g, gi) => {
+      const gTotals = g.sthanas.reduce(
+        (acc, st) => {
+          const ps = computeSthanaPackStats(st, state.cachedChapters);
+          acc.total += ps.totalChapters;
+          acc.cached += ps.cachedChapters;
+          acc.bytes += ps.totalBytes;
+          return acc;
+        },
+        { total: 0, cached: 0, bytes: 0 }
+      );
+      const gMb = (gTotals.bytes / (1024 * 1024)).toFixed(2);
+      const rows = g.sthanas
+        .map((st) => {
+          const ps = computeSthanaPackStats(st, state.cachedChapters);
+          const isFull = ps.totalChapters > 0 && ps.cachedChapters === ps.totalChapters;
+          return `<div class="pack-row">
+            <div>
+              <div style="font-weight:600;font-size:0.88rem;">${escapeHtml(st.title_en)} <span class="mono-code" style="font-weight:400;">${escapeHtml(g.code)}.${escapeHtml(st.code)}</span></div>
+              <div style="font-size:0.76rem;color:var(--ink-muted);">${ps.cachedChapters}/${ps.totalChapters} ch cached · ~${ps.approxMb} MB</div>
+            </div>
+            <div class="row" style="gap:0.4rem;">
+              <button type="button" class="btn sm ${isFull ? '' : 'primary'}" data-pack-cache="${escapeHtml(g.id)}::${escapeHtml(st.id)}" ${ps.totalChapters === 0 ? 'disabled' : ''}>${isFull ? 'Refresh' : 'Cache Sthana'}</button>
+              <button type="button" class="btn ghost sm" data-pack-remove="${escapeHtml(g.id)}::${escapeHtml(st.id)}" ${ps.cachedChapters === 0 ? 'disabled' : ''}>Remove Cache</button>
+            </div>
+          </div>`;
+        })
+        .join('');
+
+      return `<details class="section-card" ${gi === 0 ? 'open' : ''}>
+        <summary style="cursor:pointer;list-style:none;">
+          <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;">
+            <strong style="font-family:var(--font-serif);font-size:1rem;">${escapeHtml(g.title_en)}</strong>
+            <span class="badge ${gTotals.cached > 0 ? 'accent' : ''}">${gTotals.cached}/${gTotals.total} ch · ~${gMb} MB</span>
+          </div>
+        </summary>
+        <div style="margin-top:0.65rem;">${rows}</div>
+      </details>`;
+    })
+    .join('');
+
+  return `
+    <section class="section-card">
+      <div class="row-between" style="flex-wrap:wrap;gap:0.5rem;">
+        <h3>Storage Protection</h3>
+        <span class="badge ${persistState === 'Persistent' ? 'accent' : 'draft'}">${escapeHtml(persistState)}</span>
+      </div>
+      <p class="muted">Estimated storage used: <strong>${escapeHtml(usageLabel)}</strong> · Chapters cached offline: <strong>${state.cachedChapters.size}</strong> (selective lazy caching — never precaches full corpus on install).</p>
+      <div class="row">
+        <button type="button" class="btn sm" id="btn-request-persist" ${persistState === 'Persistent' || !navigator.storage?.persist ? 'disabled' : ''}>
+          ${persistState === 'Persistent' ? 'Persistence Granted' : 'Request Persistent Storage'}
+        </button>
+        <button type="button" class="btn sm" id="btn-refresh-manifest">Check Manifest</button>
+        <button type="button" class="btn ghost sm" id="btn-clear-corpus-cache">Clear All Cached Chapters</button>
+      </div>
+    </section>
+    ${granthaCards}
+  `;
+}
+
+function renderDefaultsSection() {
+  const s = state.settings;
+  return `
+    <section class="section-card">
+      <h3>Reading &amp; Display</h3>
+      <p class="muted">Theme: <strong>${escapeHtml(s.theme)}</strong> · Devanagari: <strong>${escapeHtml(s.devaFont)}</strong> · Size: <strong>${Number(s.shlokaSize).toFixed(2)}rem</strong> · Line height: <strong>${Number(s.lineHeight).toFixed(2)}</strong></p>
+      <div class="row" style="flex-wrap:wrap;gap:0.45rem;margin-bottom:0.75rem;">
+        ${['system', 'light', 'dark']
+          .map((t) => `<button type="button" class="btn sm ${s.theme === t ? 'primary' : ''}" data-set-theme="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`)
+          .join('')}
+        ${['serif', 'sans']
+          .map((f) => `<button type="button" class="btn sm ${s.devaFont === f ? 'primary' : ''}" data-set-deva="${f}">Devanagari ${f[0].toUpperCase() + f.slice(1)}</button>`)
+          .join('')}
+      </div>
+      <button type="button" class="btn sm" id="btn-open-aa-settings">Typography &amp; Display</button>
+    </section>
+
+    <section class="section-card">
+      <h3>Exam Defaults</h3>
+      <div class="filter-grid">
+        <div class="filter-field">
+          <label for="you-exam-track">Default Exam Track</label>
+          <select id="you-exam-track" class="filter-select">
+            <option value="AIAPGET" ${s.examTrack === 'AIAPGET' ? 'selected' : ''}>AIAPGET (+4 / −1 / 0)</option>
+            <option value="UPSC" ${s.examTrack === 'UPSC' ? 'selected' : ''}>UPSC MO (editable)</option>
+            <option value="STATE_PSC" ${s.examTrack === 'STATE_PSC' ? 'selected' : ''}>State PSC (editable)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="you-exam-date">Target Exam Date (SM-2 Cap)</label>
+          <input type="date" id="you-exam-date" class="filter-select" value="${escapeHtml(s.examDate || '')}" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:0.5rem;">
+        <button type="button" class="btn sm" data-open-hash="#/practice">Edit Scoring Rules in Practice</button>
+      </div>
+    </section>
+  `;
+}
+
 async function renderSettings() {
   setActiveNav('settings');
   const stats = await getStorageStats();
@@ -1242,94 +1457,183 @@ async function renderSettings() {
        </div>`
     : '';
 
+  const youTab = state.youTab || 'saved';
+  let tabContent = '';
+  if (youTab === 'saved') {
+    tabContent = renderSavedStudySection();
+  } else if (youTab === 'packs') {
+    tabContent = renderOfflinePacksSection(persistState, usageLabel);
+  } else if (youTab === 'defaults') {
+    tabContent = renderDefaultsSection();
+  } else {
+    tabContent = `
+      ${reminderHtml}
+      <section class="section-card">
+        <h3>Local Library Snapshot</h3>
+        <p class="muted" style="margin:0 0 0.7rem;font-size:0.78rem;">Counts cover all 11 IndexedDB stores (excluding soft-deleted tombstones) plus Service Worker cached chapters.</p>
+        <div class="kv-list">
+          <div class="kv-item"><div class="kv-label">Bookmarks</div><div class="kv-val">${stats.bookmarks}</div></div>
+          <div class="kv-item"><div class="kv-label">Study Notes</div><div class="kv-val">${stats.notes}</div></div>
+          <div class="kv-item"><div class="kv-label">Recent Shlokas</div><div class="kv-val">${stats.recents}</div></div>
+          <div class="kv-item"><div class="kv-label">Tracked Chapters</div><div class="kv-val">${stats.progress}</div></div>
+          <div class="kv-item"><div class="kv-label">Cached Chapters</div><div class="kv-val">${state.cachedChapters.size}</div></div>
+          <div class="kv-item"><div class="kv-label">Local Translations</div><div class="kv-val">${stats.translations}</div></div>
+          <div class="kv-item"><div class="kv-label">Settings</div><div class="kv-val">${stats.settings}</div></div>
+          <div class="kv-item"><div class="kv-label">Attempts</div><div class="kv-val">${stats.attempts}</div></div>
+          <div class="kv-item" title="${stats.mistakesTotal} total mistake records"><div class="kv-label">Active Mistakes</div><div class="kv-val">${stats.mistakesActive}</div></div>
+          <div class="kv-item" title="${stats.srTotal} total SM-2 cards"><div class="kv-label">SM-2 Due</div><div class="kv-val">${stats.srDue}</div></div>
+          <div class="kv-item"><div class="kv-label">Mnemonics</div><div class="kv-val">${stats.mnemonics}</div></div>
+          <div class="kv-item"><div class="kv-label">Review Log</div><div class="kv-val">${stats.reviewLog}</div></div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <h3>JSON Backup &amp; Restore</h3>
+        <p class="muted">Export your entire study library as a portable JSON file (uses the system Share Sheet on supported mobile browsers, with direct download fallback). Last backup: <strong>${escapeHtml(lastBackupText)}</strong>.</p>
+        <div class="row">
+          <button type="button" class="btn primary" id="btn-export-backup">${ICONS.download} Export JSON Backup</button>
+          <label class="btn" style="cursor:pointer;">
+            Import (Merge)
+            <input type="file" id="input-import-merge" accept="application/json,.json" hidden />
+          </label>
+          <label class="btn" style="cursor:pointer;">
+            Import (Replace)
+            <input type="file" id="input-import-replace" accept="application/json,.json" hidden />
+          </label>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <h3>iOS Safari · Add to Home Screen &amp; Upgrades</h3>
+        <p class="muted" style="margin-bottom:0.55rem;"><strong>Important:</strong> On iOS, Safari and the installed Home Screen app keep <strong>separate IndexedDB storage</strong>. Data saved in Safari does not automatically appear inside the Home Screen icon.</p>
+        <ol style="margin:0;padding-left:1.25rem;font-size:0.86rem;line-height:1.65;color:var(--ink-secondary);">
+          <li>Tap <strong>Export JSON Backup</strong> above in Safari before installing or upgrading.</li>
+          <li>In Safari, tap <strong>Share → Add to Home Screen → Add</strong>.</li>
+          <li>Open <strong>Ayurveda</strong> from your Home Screen, open <strong>You → Backup</strong>, and import that backup (<code>v1</code>/<code>v2</code>/<code>v3</code> supported).</li>
+          <li>Cache selected sthanas in <strong>You → Offline Packs</strong> before travel, then verify in <strong>Airplane Mode</strong> after force-quitting and reopening.</li>
+          <li>When <code>APP_VERSION</code> bumps in <code>sw.js</code> (e.g. <code>3.2.2 → 3.3.0</code>), only app-shell caches rotate; IndexedDB notes, bookmarks, attempts, mnemonics, and <code>review_log</code> stay intact.</li>
+        </ol>
+      </section>
+
+      <details class="section-card">
+        <summary style="cursor:pointer;font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);">Technical Details (Inspection)</summary>
+        <p class="muted" style="margin:0.6rem 0 0;font-family:var(--font-mono);font-size:0.74rem;line-height:1.65;">
+          App version: ${escapeHtml(APP_VERSION)} · Backup format: v3 (imports v1/v2/v3)<br/>
+          IndexedDB: <code>ayurveda_db</code> (v3, 11 stores) · Cache prefix: <code>ayurveda-*</code><br/>
+          Corpus manifest v${escapeHtml(state.manifest.corpus_version)} · Schema v${escapeHtml(state.manifest.schema_version)}
+        </p>
+      </details>
+
+      <section class="section-card" style="border-style:dashed;">
+        <h3>Danger Zone</h3>
+        <p class="muted">Permanently erase all local bookmarks, notes, recents, progress, and settings stored in this browser.</p>
+        <button type="button" class="btn" id="btn-wipe-data" style="color:var(--accent-text);border-color:var(--accent-border);">${ICONS.trash} Wipe Local Study Data</button>
+      </section>
+    `;
+  }
+
   appEl.innerHTML = `
     ${renderStatusStrip()}
     <section class="library-hero">
-      <p class="eyebrow">Zero Cloud · Full Ownership</p>
-      <h1 class="page-title">Data &amp; Backup</h1>
-      <p class="page-lead">Everything you save — bookmarks, study notes, reading progress, attempts, mnemonics, and local translation caches — lives purely in this browser’s IndexedDB.</p>
-    </section>
-
-    ${reminderHtml}
-
-    <section class="section-card">
-      <h3>Local Library Snapshot</h3>
-      <p class="muted" style="margin:0 0 0.7rem;font-size:0.78rem;">Counts cover all 11 IndexedDB stores (excluding soft-deleted tombstones) plus Service Worker cached chapters.</p>
-      <div class="kv-list">
-        <div class="kv-item"><div class="kv-label">Bookmarks</div><div class="kv-val">${stats.bookmarks}</div></div>
-        <div class="kv-item"><div class="kv-label">Study Notes</div><div class="kv-val">${stats.notes}</div></div>
-        <div class="kv-item"><div class="kv-label">Recent Shlokas</div><div class="kv-val">${stats.recents}</div></div>
-        <div class="kv-item"><div class="kv-label">Tracked Chapters</div><div class="kv-val">${stats.progress}</div></div>
-        <div class="kv-item"><div class="kv-label">Cached Chapters</div><div class="kv-val">${state.cachedChapters.size}</div></div>
-        <div class="kv-item"><div class="kv-label">Local Translations</div><div class="kv-val">${stats.translations}</div></div>
-        <div class="kv-item"><div class="kv-label">Settings</div><div class="kv-val">${stats.settings}</div></div>
-        <div class="kv-item"><div class="kv-label">Attempts</div><div class="kv-val">${stats.attempts}</div></div>
-        <div class="kv-item" title="${stats.mistakesTotal} total mistake records"><div class="kv-label">Active Mistakes</div><div class="kv-val">${stats.mistakesActive}</div></div>
-        <div class="kv-item" title="${stats.srTotal} total SM-2 cards"><div class="kv-label">SM-2 Due</div><div class="kv-val">${stats.srDue}</div></div>
-        <div class="kv-item"><div class="kv-label">Mnemonics</div><div class="kv-val">${stats.mnemonics}</div></div>
-        <div class="kv-item"><div class="kv-label">Review Log</div><div class="kv-val">${stats.reviewLog}</div></div>
+      <p class="eyebrow">Local Only · Zero Cloud</p>
+      <h1 class="page-title">You</h1>
+      <div class="you-tabs" role="tablist" aria-label="You sections">
+        <button type="button" class="pill-tab ${youTab === 'saved' ? 'active' : ''}" data-you-tab="saved">Saved Study</button>
+        <button type="button" class="pill-tab ${youTab === 'packs' ? 'active' : ''}" data-you-tab="packs">Offline Packs</button>
+        <button type="button" class="pill-tab ${youTab === 'defaults' ? 'active' : ''}" data-you-tab="defaults">Defaults</button>
+        <button type="button" class="pill-tab ${youTab === 'backup' ? 'active' : ''}" data-you-tab="backup">Backup &amp; Data</button>
       </div>
     </section>
-
-    <section class="section-card">
-      <div class="row-between" style="flex-wrap:wrap;gap:0.5rem;">
-        <h3>Storage Protection</h3>
-        <span class="badge ${persistState === 'Persistent' ? 'accent' : 'draft'}">${escapeHtml(persistState)}</span>
-      </div>
-      <p class="muted">Estimated storage used: <strong>${escapeHtml(usageLabel)}</strong> · Last backup: <strong>${escapeHtml(lastBackupText)}</strong></p>
-      <div class="row">
-        <button type="button" class="btn sm" id="btn-request-persist" ${persistState === 'Persistent' || !navigator.storage?.persist ? 'disabled' : ''}>
-          ${persistState === 'Persistent' ? 'Persistence Granted' : 'Request Persistent Storage'}
-        </button>
-      </div>
-    </section>
-
-    <section class="section-card">
-      <h3>JSON Backup &amp; Restore</h3>
-      <p class="muted">Export your entire study library as a portable JSON file (uses the system Share Sheet on supported mobile browsers, with direct download fallback) validated against <code>data/schema/backup.schema.json</code>.</p>
-      <div class="row">
-        <button type="button" class="btn primary" id="btn-export-backup">${ICONS.download} Export JSON Backup</button>
-        <label class="btn" style="cursor:pointer;">
-          Import (Merge)
-          <input type="file" id="input-import-merge" accept="application/json,.json" hidden />
-        </label>
-        <label class="btn" style="cursor:pointer;">
-          Import (Replace)
-          <input type="file" id="input-import-replace" accept="application/json,.json" hidden />
-        </label>
-      </div>
-    </section>
-
-    <section class="section-card">
-      <h3>iOS Safari · Add to Home Screen &amp; Upgrades</h3>
-      <p class="muted" style="margin-bottom:0.55rem;"><strong>Important:</strong> On iOS, Safari and the installed Home Screen app keep <strong>separate IndexedDB storage</strong>. Data saved in Safari does not automatically appear inside the Home Screen icon.</p>
-      <ol style="margin:0;padding-left:1.25rem;font-size:0.86rem;line-height:1.65;color:var(--ink-secondary);">
-        <li>Tap <strong>Export JSON Backup</strong> above in Safari before installing or upgrading.</li>
-        <li>In Safari, tap <strong>Share → Add to Home Screen → Add</strong>.</li>
-        <li>Open <strong>Ayurveda</strong> from your Home Screen, go to <strong>Data</strong>, and import that backup (<code>v1</code>/<code>v2</code>/<code>v3</code> supported).</li>
-        <li>Tap <strong>Cache Sthana Offline</strong> before travel, then verify in <strong>Airplane Mode</strong> after force-quitting and reopening.</li>
-        <li>When <code>APP_VERSION</code> bumps in <code>sw.js</code> (e.g. <code>2.6.0 → 2.7.1</code>), only app-shell caches rotate; IndexedDB notes, bookmarks, attempts, mnemonics, and <code>review_log</code> stay intact.</li>
-      </ol>
-    </section>
-
-    <section class="section-card">
-      <h3>Offline Corpus &amp; Reading Controls</h3>
-      <p class="muted">Corpus manifest v${escapeHtml(state.manifest.corpus_version)} · Schema v${escapeHtml(state.manifest.schema_version)}</p>
-      <div class="row">
-        <button type="button" class="btn" id="btn-open-aa-settings">Typography &amp; Theme</button>
-        <button type="button" class="btn" id="btn-refresh-manifest">Check Manifest</button>
-        <button type="button" class="btn" id="btn-clear-corpus-cache">Clear Offline Chapters</button>
-      </div>
-    </section>
-
-    <section class="section-card" style="border-style:dashed;">
-      <h3>Danger Zone</h3>
-      <p class="muted">Permanently erase all local bookmarks, notes, recents, progress, and settings stored in this browser.</p>
-      <button type="button" class="btn" id="btn-wipe-data" style="color:var(--accent-text);border-color:var(--accent-border);">${ICONS.trash} Wipe Local Study Data</button>
-    </section>
+    ${tabContent}
   `;
 
   wireStatusStrip();
+
+  appEl.querySelectorAll('[data-you-tab]').forEach((b) =>
+    b.addEventListener('click', () => {
+      state.youTab = b.dataset.youTab;
+      renderSettings();
+    })
+  );
+  appEl.querySelectorAll('[data-saved-tab]').forEach((b) =>
+    b.addEventListener('click', () => {
+      state.savedTab = b.dataset.savedTab;
+      renderSettings();
+    })
+  );
+  appEl.querySelectorAll('[data-open-hash]').forEach((b) =>
+    b.addEventListener('click', () => navigate(b.dataset.openHash))
+  );
+  appEl.querySelectorAll('[data-del-store]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const storeName = b.dataset.delStore;
+      const key = b.dataset.delKey;
+      await deleteStudyRecord(storeName, key);
+      await hydrateLocalStores();
+      showToast(storeName === 'recents' ? 'Removed from recents.' : 'Deleted (tombstone saved for sync).');
+      renderSettings();
+    })
+  );
+
+  // Offline Packs handlers
+  appEl.querySelectorAll('[data-pack-cache]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const [gId, sId] = b.dataset.packCache.split('::');
+      const g = state.manifest.granthas.find((item) => item.id === gId);
+      const st = g?.sthanas.find((item) => item.id === sId);
+      if (!st) return;
+      b.disabled = true;
+      const origLabel = b.textContent;
+      const res = await cacheSthanaOffline(st, (done, total) => {
+        b.textContent = `${done}/${total}…`;
+      });
+      b.textContent = origLabel;
+      b.disabled = false;
+      state.cachedChapters = await getCachedChapterSet();
+      showToast(`Cached ${res.cached}/${res.total} chapter(s) for ${st.title_en}.`);
+      renderSettings();
+    })
+  );
+  appEl.querySelectorAll('[data-pack-remove]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const [gId, sId] = b.dataset.packRemove.split('::');
+      const g = state.manifest.granthas.find((item) => item.id === gId);
+      const st = g?.sthanas.find((item) => item.id === sId);
+      if (!st) return;
+      const res = await removeSthanaCache(st);
+      state.cachedChapters = await getCachedChapterSet();
+      showToast(`Removed ${res.removed} cached chapter(s) from ${st.title_en}.`);
+      renderSettings();
+    })
+  );
+
+  // Defaults handlers
+  appEl.querySelectorAll('[data-set-theme]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      state.settings.theme = b.dataset.setTheme;
+      await saveSetting('theme', state.settings.theme);
+      applySettings();
+      renderSettings();
+    })
+  );
+  appEl.querySelectorAll('[data-set-deva]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      state.settings.devaFont = b.dataset.setDeva;
+      await saveSetting('devaFont', state.settings.devaFont);
+      applySettings();
+      renderSettings();
+    })
+  );
+  document.getElementById('you-exam-track')?.addEventListener('change', async (e) => {
+    state.settings.examTrack = e.target.value;
+    await saveSetting('examTrack', state.settings.examTrack);
+    showToast(`Default exam track set to ${state.settings.examTrack}.`);
+  });
+  document.getElementById('you-exam-date')?.addEventListener('change', async (e) => {
+    state.settings.examDate = e.target.value || null;
+    await saveSetting('examDate', state.settings.examDate);
+    showToast(state.settings.examDate ? `Exam date set to ${state.settings.examDate}.` : 'Exam date cleared.');
+  });
 
   document.getElementById('btn-request-persist')?.addEventListener('click', async () => {
     try {
@@ -1611,8 +1915,8 @@ async function renderRoute() {
       renderStatusStrip,
       wireStatusStrip,
     });
-  } else if (route.view === 'bookmarks') renderSaved();
-  else if (route.view === 'notes') renderNotes();
+  } else if (route.view === 'bookmarks') await renderSaved();
+  else if (route.view === 'notes') await renderNotes();
   else if (route.view === 'settings') await renderSettings();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }

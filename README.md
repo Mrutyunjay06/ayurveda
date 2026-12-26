@@ -1,74 +1,99 @@
 # Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
 
-A zero-login, ad-free, offline-capable Progressive Web App designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
+A zero-login, ad-free, offline-capable Progressive Web App (**v3.4.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
 
 ## Core Philosophy ("Original Text First" + Tiered Corpus)
-- **Tier 1 — `brihat_trayi` (`active`):** **Charaka Samhita** (`CS`), **Sushruta Samhita** (`SS`), and **Ashtanga Hridaya** (`AH`), plus **Ashtanga Sangraha** (`AS`) wired as an optional **Phase 2** tab. All 21 starter shlokas remain `"draft"` pending print verification.
+- **Tier 1 — `brihat_trayi` (`active` — 576 chapters / 34,973 draft shlokas):**
+  - **Charaka Samhita (`CS`):** 120 chapters · 9,540 shlokas (`4,217` AI-generated draft English translations with word-by-word glosses across `SU`, `NI`, `VI`, `SA`, `IN`, `CI.1–4`)
+  - **Sushruta Samhita (`SS`):** 186 chapters · 8,322 shlokas (SARIT TEI `CC BY-SA 3.0`)
+  - **Ashtanga Hridaya (`AH`):** 120 chapters · 7,726 shlokas (SARIT TEI `CC BY-SA 3.0`; legacy `AH.SU.1.1` demo translation removed when full chapter landed)
+  - **Ashtanga Sangraha (`AS`):** 150 chapters · 9,385 shlokas (SARIT TEI `CC BY-SA 3.0`)
+  - **Verification status:** All **34,973 shlokas** remain honestly marked `"draft"` pending manual print-edition checks (only a human reviewer can promote status to `"verified"`).
 - **Tier 2 — `laghu_trayi` (`planned`):** Madhava Nidana, Bhavaprakasha, Sharangdhara Samhita (*Planned / Not yet bundled*).
 - **Tier 3 — `other_samhita` (`planned`):** Kashyapa, Bhela, Harita, Yogaratnakara, Bhaishajya Ratnavali, Nighantus (*Planned / Not yet bundled*).
-- **Exam Prep Engine (AIAPGET / UPSC MO / State PSC):** Shloka-linked Q-Bank, Mistake Bank, SM-2 spaced repetition with confidence inputs & exam-date capping, mock resume via `end_at`, and Backup v3 append-only `review_log`.
-- **No live full-chapter translation in v1:** Focuses on canonical Devanagari text, optional IAST transliteration, *pāda* break toggle, and calm study ergonomics. `AH.SU.1.1.translations.en` stays tagged as a **Phase 2 schema demo**.
-- **Zero accounts · Zero ads · Zero trackers:** Bookmarks, study notes, recents, progress, exam history, mnemonics, `review_log`, and local translation caches live exclusively in IndexedDB (`ayurveda_db` v3) with portable `v1`/`v2`/`v3` JSON export/import backup.
+- **Exam Prep Engine (AIAPGET / UPSC MO / State PSC):**
+  - Shloka-linked Q-Bank (starter prototype: **3 shards / 21 draft questions**; **PYQ schema v2** supports nullable/`"modern"` `grantha`, nullable `sthana`/`adhyaya`, `pyq_occurrences[]`, and default exclusion of `disputed`/`retired` items).
+  - Practice modes with **shuffled options** (preserving `original_correct_index` for stable SM-2 signatures), **Clear Response**, **in-app Submit / Replace / Discard confirmation sheets**, **Mistake Bank** (single lucky guess keeps mistakes active; `Wrong (2)` / `Correct guess (3)` post-answer ratings revert mastery to active), **single-event SM-2 replacement** (`replaceReviewLogQuality`), and **write-before-clear** idempotent mock commits.
+- **Wave A & Wave B UI (v3.4.0):**
+  - **Locked header:** `Ayurveda` / `आयुर्वेदोऽमृतानाम्` with calm `#FAF8F5` / `#121212` / `#E86A33` theming (`#B84718` light-mode AA accent text, `#1C1917` dark ink on coral buttons, `#69625B` AA muted text on `--surface`).
+  - **Locally bundled fonts:** Variable WOFF2 **Lora** and **JetBrains Mono** (+ SIL OFL 1.1 texts) served from `./assets/fonts/` — zero external Google Fonts requests.
+  - **3-tab primary navigation:** `Library` (with **Dashboard strip**: `Continue Reading`, `Daily Set`, `Weak / Revision Queue` + 3-item recent Bookmarks/Notes preview), `Practice`, and consolidated **`You` hub** (`Saved Study`, `Offline Packs` with selective per-*sthana* cache/remove and exact MB from `manifest.json`, `Defaults`, and `Backup & Data`).
+  - **Wave B Reader drawer:** Per-verse collapsible drawer cleanly separated into **Translation** (draft/queued + local BYO cache), **Source & Edition** (verification status, variant notes, provenance), and **Linked Qs** (`Open Chapter Micro-Quiz`).
+- **Zero accounts · Zero ads · Zero trackers:** All study data lives exclusively in IndexedDB (`ayurveda_db` v3, 11 stores) with LWW timestamp merge on **all 11 stores** and portable `v1`/`v2`/`v3` JSON export/import backup.
 
 ## Repository Structure
 
 ```text
 ayurveda/
-├── index.html                           # iOS-hardened PWA shell (safe-area, Lora, Devanagari, JetBrains Mono)
-├── manifest.webmanifest                 # Standalone manifest (relative paths for GitHub Pages)
-├── sw.js                                # Versioned Service Worker + offline chapter cache
-├── offline.html                         # Editorial offline fallback page
+├── index.html                           # iOS-hardened PWA shell (3-tab nav, local fonts, safe-area)
+├── manifest.webmanifest                 # Standalone manifest (relative ./ paths for GitHub Pages)
+├── sw.js                                # Versioned Service Worker (APP_VERSION 3.4.0, lazy corpus cache)
+├── offline.html                         # Editorial offline fallback page (AA contrast)
 ├── assets/
-│   ├── css/{tokens,app,reading}.css     # 3-color palette (#FAF8F5 / #121212 / #E86A33)
-│   ├── js/{app,corpus,db,search,...}.js # Zero-dependency ES modules
+│   ├── css/{fonts,tokens,app,reading,practice}.css
+│   ├── fonts/                           # Bundled Lora & JetBrains Mono WOFF2 + OFL licenses
+│   ├── js/{app,corpus,db,search,ui-icons,sw-register,exam-engine,qbank,practice-ui}.js
 │   └── icons/                           # Opaque iOS apple-touch-icon, PWA 192/512/maskable
 ├── data/
-│   ├── manifest.json                    # Top-level manifest + edition provenance + SHA-256 checksums
-│   ├── schema/                          # JSON Schemas (manifest, chapter, backup)
+│   ├── manifest.json                    # 576 chapters, tiered metadata, edition provenance, SHA-256
+│   ├── qbank/                           # Q-Bank manifest + sharded question JSONs (3 shards, 21 Qs)
+│   ├── schema/                          # JSON Schemas (manifest, chapter, backup, qbank, qbank-manifest)
+│   ├── templates/                       # PYQ / tika JSON & CSV authoring templates
 │   └── samhita/<grantha>/<sthana>/chapter-XX.json
 ├── scripts/
-│   ├── validate-corpus.mjs              # Strict schema, ID uniqueness, and SHA-256 validator
-│   ├── update-manifest.mjs              # Rebuilds manifest chapter index & checksums
+│   ├── validate-corpus.mjs              # Strict schema, ID uniqueness, SHA-256 & --strict-verified gate
+│   ├── update-manifest.mjs              # Rebuilds corpus & Q-Bank manifest indexes + checksums
 │   ├── import-chapter.mjs               # CLI importer (JSON/CSV/TSV → canonical chapter JSON)
+│   ├── import-qbank.mjs                 # Q-Bank CSV/JSON importer & validator
+│   ├── stage-to-draft.mjs               # Staging-only normalization pipeline (forces draft)
 │   └── generate-icons.py                # Zero-dependency anti-aliased PNG icon generator
 ├── docs/
-│   ├── android-corpus-contract.md       # Exact Kotlin Room/SQLite mapping & Gradle asset sync
+│   ├── android-corpus-contract.md       # Kotlin Room/SQLite mapping, PYQ v2 & v3.4.0 parity notes
 │   ├── edition-verification-checklist.md# Manual philological + iOS Safari cache checklist
 │   └── corpus-authoring-guide.md        # Drop-in guide for adding curated chapters
-├── tests/run-tests.mjs                  # Automated verification suite
+├── tests/
+│   ├── run-tests.mjs                    # Offline unit & regression test suite (46+ checks)
+│   └── browser-e2e.py                   # Offline-safe Playwright Chromium smoke test
 └── .github/workflows/
-    ├── validate-corpus.yml              # PR validation & tests
+    ├── validate-corpus.yml              # Per-file node --check, schema validation & unit tests
+    ├── playwright-e2e.yml               # Real-browser Playwright E2E smoke test on PRs
     └── deploy-pages.yml                 # GitHub Pages deployment
 ```
 
 ## Local Development & Verification
 
 ```bash
-# 1. Validate corpus JSONs & SHA-256 checksums
+# 1. Per-file JS/MJS syntax check
+for f in assets/js/*.js scripts/*.mjs sw.js tests/run-tests.mjs; do node --check "$f" || exit 1; done
+
+# 2. Validate corpus & Q-Bank JSONs + SHA-256 checksums
 npm run validate
 
-# 2. Run automated tests
+# 3. Run automated unit & regression tests
 npm test
 
-# 3. Serve locally (ES modules + Service Worker require HTTP)
+# 4. Run offline-safe Playwright Chromium smoke test
+python3 tests/browser-e2e.py
+
+# 5. Serve locally (ES modules + Service Worker require HTTP)
 npm run serve
 # Open http://localhost:8080
 ```
 
 ## Deploying to GitHub Pages
 
-1. Push this directory to a GitHub repository with default branch `main`.
+1. Push to branch `main` via PR (never push directly).
 2. In repository **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Every push to `main` runs `.github/workflows/deploy-pages.yml`: validates the corpus, executes tests, and publishes only static PWA assets + `/data/` to Pages (using relative `./` paths so project subpaths work out of the box).
+3. `.github/workflows/deploy-pages.yml` publishes only static PWA assets + `/data/` (excluding `staging/`) using relative `./` paths.
 
 ## Adding Curated Chapters
 
-See [`docs/corpus-authoring-guide.md`](docs/corpus-authoring-guide.md). Drop in `chapter-XX.json` (or convert CSV/TSV with `scripts/import-chapter.mjs`), run `npm run manifest:update && npm run validate`, and commit. No UI changes required.
+See [`docs/corpus-authoring-guide.md`](docs/corpus-authoring-guide.md). Drop in `chapter-XX.json` (or stage via `scripts/stage-to-draft.mjs` / `scripts/import-chapter.mjs`), run `npm run manifest:update && npm run validate`, and commit. No UI changes required.
 
 ## Parallel Android App
 
-See [`docs/android-corpus-contract.md`](docs/android-corpus-contract.md) for exact Room `@Entity` definitions, FTS4/NFC search guidance, Gradle asset syncing, and cross-platform JSON backup interoperability.
+See [`docs/android-corpus-contract.md`](docs/android-corpus-contract.md) for exact Room `@Entity` definitions (including PYQ schema v2 & v3 `review_log`), FTS4/NFC search guidance, Gradle asset syncing, and cross-platform JSON backup interoperability.
 
 ## Pre-Publish Checklist
 
-See [`docs/edition-verification-checklist.md`](docs/edition-verification-checklist.md) for manual Sanskrit edition verification and physical iOS Safari offline testing.
+See [`docs/edition-verification-checklist.md`](docs/edition-verification-checklist.md) for manual Sanskrit edition verification, licensing review, and physical iOS Safari offline testing.

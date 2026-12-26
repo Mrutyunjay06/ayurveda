@@ -1,0 +1,59 @@
+Ayurveda PWA — Third-Party Notices & Attribution
+==================================================
+
+Application Code
+----------------
+Application source code, styles (excluding font binaries), scripts, tests, and
+workflows are licensed under the MIT License (see LICENSE).
+Copyright (c) 2026 Mrutyunjay06 and Ayurveda PWA contributors.
+
+Bundled Fonts (SIL Open Font License 1.1)
+-----------------------------------------
+- Lora (variable WOFF2)
+  Copyright 2011 The Lora Project Authors
+  (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
+  License: assets/fonts/licenses/Lora-OFL.txt
+
+- JetBrains Mono (variable WOFF2)
+  Copyright 2020 The JetBrains Mono Project Authors
+  (https://github.com/JetBrains/JetBrainsMono).
+  License: assets/fonts/licenses/JetBrainsMono-OFL.txt
+
+Classical Sanskrit Corpus (data/samhita/) — All Draft, 0 Verified
+-----------------------------------------------------------------
+The underlying classical Sanskrit texts (Brihat Trayi & Ashtanga Sangraha) are
+ancient public-domain works. The structured digital transcriptions carry the
+following source attributions and status flags (see docs/LICENSING.md):
+
+1. Sushruta Samhita (186 chapters, 8,322 shlokas)
+   Source: SARIT TEI susrutasamhita.xml (github.com/sarit/SARIT-corpus),
+   Yamashita & Muroya transcription of Y. T. Acharya Bombay editions 1931/1938.
+   License: CC BY-SA 3.0.
+   Note: No Sushruta Project eTexts mula text is copied here.
+
+2. Ashtanga Hridaya (120 chapters, 7,726 shlokas)
+   Source: SARIT TEI astangahrdayasamhita.xml (github.com/sarit/SARIT-corpus),
+   Das & Emmerick e-text. License: CC BY-SA 3.0.
+   Cross-check reference: Sushruta Project eTexts astangahrdaya-mula.xml
+   (vedotpatti.in/NIIMH-derived, Kunte et al. 1939). License: CC0.
+
+3. Ashtanga Sangraha (150 chapters, 9,385 shlokas)
+   Source: SARIT TEI astangasangraha.xml (github.com/sarit/SARIT-corpus).
+   Copyright 2014-2018 SARIT. License: CC BY-SA 3.0.
+
+4. Charaka Samhita (120 chapters, 9,540 shlokas) — REVIEW PENDING
+   - 13 chapters (CS.SU.1-13) list Charaka Samhita Online (CSO) as primary mula
+     source. CSO carries a CC BY-NC-SA licence notice (conflicts with
+     CC-BY-SA-4.0 if non-public-domain editorial material is included).
+     CS.SU.3 currently lacks any license tag in source_edition.
+   - 107 chapters (CS.SU.14-30 and remaining sthanas) list caraka.net as
+     primary mula source; reuse terms are queued for confirmation.
+   - 116 chapters cross-check boundaries against SARIT (CC BY-SA 3.0).
+   - 4,217 English translation entries are tagged "AI-generated draft"
+     (generated from mula; 0 human/CSO translations copied).
+
+Starter Question Bank (data/qbank/) — All Draft, 0 Verified
+-----------------------------------------------------------
+21 starter items across 3 shards (aiapget, state-psc, upsc), all with
+status: "draft" (2 tagged ai_assisted; 19 carry an origin: "human" schema
+placeholder pending owner confirmation). See docs/LICENSING.md.

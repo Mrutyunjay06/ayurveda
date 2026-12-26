@@ -646,6 +646,32 @@ export async function getDueSrItems(nowMs = Date.now()) {
     .sort((a, b) => a.due_at.localeCompare(b.due_at));
 }
 
+/**
+ * Tombstone-safe delete helper for the consolidated You -> Saved Study hub.
+ * Writes soft-delete tombstones for LWW sync stores (bookmarks, notes, mnemonics)
+ * and deletes directly from non-tombstoned recents.
+ */
+export async function deleteStudyRecord(storeName, key, nowMs = Date.now()) {
+  const nowIso = new Date(nowMs).toISOString();
+  if (storeName === 'recents') {
+    await deleteOne('recents', key);
+    return { deleted: true, tombstone: false };
+  }
+  if (!['bookmarks', 'notes', 'mnemonics'].includes(storeName)) {
+    throw new Error(`Unsupported store for deleteStudyRecord: ${storeName}`);
+  }
+  const existing = await getOne(storeName, key);
+  if (!existing) return { deleted: false, tombstone: false };
+  const patch = { ...existing, deleted: true, updated_at: nowIso };
+  if (storeName === 'notes') patch.body = '';
+  if (storeName === 'mnemonics') {
+    patch.body = '';
+    patch.comparative_note = '';
+  }
+  await putOne(storeName, patch);
+  return { deleted: true, tombstone: true };
+}
+
 export async function saveMnemonic({ targetType, targetId, body, comparativeNote = '' }) {
   const trimmed = body.trim();
   const id = `${targetType}::${targetId}`;
@@ -779,7 +805,7 @@ function pickNewerRecord(existing, incoming, { tombstoneWinsTie = true } = {}) {
 
 const LWW_TOMBSTONE_STORES = new Set(['bookmarks', 'notes', 'mnemonics', 'review_log']);
 
-export const APP_VERSION = '3.2.2';
+export const APP_VERSION = '3.3.0';
 
 /**
  * Compare two dotted numeric semver strings (e.g. "2.3.9" vs "2.4.0").

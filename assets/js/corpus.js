@@ -113,6 +113,67 @@ export async function getCachedChapterSet() {
   return set;
 }
 
+/**
+ * Compute chapter count, cached count, and approximate MB for a single sthana
+ * from manifest metadata bytes (zero eager fetching).
+ */
+export function computeSthanaPackStats(sthanaMeta, cachedChapterSet = new Set()) {
+  const metas = Array.isArray(sthanaMeta?.chapters) ? sthanaMeta.chapters : [];
+  let cachedCount = 0;
+  let totalBytes = 0;
+  let cachedBytes = 0;
+  for (const ch of metas) {
+    const b = Number.isFinite(ch?.bytes) ? ch.bytes : 0;
+    totalBytes += b;
+    if (cachedChapterSet.has(ch.path)) {
+      cachedCount += 1;
+      cachedBytes += b;
+    }
+  }
+  return {
+    totalChapters: metas.length,
+    cachedChapters: cachedCount,
+    totalBytes,
+    cachedBytes,
+    approxMb: Number((totalBytes / (1024 * 1024)).toFixed(2)),
+    cachedMb: Number((cachedBytes / (1024 * 1024)).toFixed(2)),
+  };
+}
+
+/**
+ * Remove only the cached chapters belonging to one sthana from our own corpus
+ * cache(s) and in-memory map, leaving other sthanas and app shell untouched.
+ */
+export async function removeSthanaCache(sthanaMeta) {
+  const metas = Array.isArray(sthanaMeta?.chapters) ? sthanaMeta.chapters : [];
+  if (metas.length === 0) return { removed: 0 };
+  const suffixes = metas.map((ch) => `/data/${ch.path}`);
+
+  for (const key of [...chapterMemCache.keys()]) {
+    const pathPart = key.split('?')[0];
+    if (metas.some((ch) => pathPart.endsWith(`/${ch.path}`))) {
+      chapterMemCache.delete(key);
+    }
+  }
+
+  let removed = 0;
+  if ('caches' in window) {
+    const names = await caches.keys();
+    for (const name of names) {
+      if (!CORPUS_CACHE_RE.test(name)) continue;
+      const cache = await caches.open(name);
+      const keys = await cache.keys();
+      for (const req of keys) {
+        const parsed = new URL(req.url);
+        if (suffixes.some((suf) => parsed.pathname.endsWith(suf))) {
+          if (await cache.delete(req)) removed += 1;
+        }
+      }
+    }
+  }
+  return { removed };
+}
+
 export async function clearCorpusCaches() {
   chapterMemCache.clear();
   if (!('caches' in window)) return 0;

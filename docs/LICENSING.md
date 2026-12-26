@@ -1,0 +1,68 @@
+# Licensing & Provenance (`Ayurveda` PWA)
+
+> **Non-legal notice:** This document is a factual inventory of code, font,
+> corpus, and starter Q-Bank license declarations in this repository. It is
+> not legal advice. Resolve flagged provenance items with qualified review
+> before public commercial redistribution.
+
+This repository uses **split licensing** so application code is never
+conflated with bundled fonts, classical Sanskrit *mūla* transcriptions,
+AI-generated draft translations, or starter Question Bank items.
+
+## 1. Summary Matrix
+
+| Path / Asset | License / Status | Notes |
+|---|---|---|
+| `index.html`, `offline.html`, `sw.js`, `manifest.webmanifest`, `assets/js/`, `assets/css/`, `assets/icons/`, `scripts/`, `tests/`, `.github/` | **MIT** | Covered by root [`LICENSE`](../LICENSE). |
+| `assets/fonts/lora-*.woff2` | **SIL OFL 1.1** | Full text: [`assets/fonts/licenses/Lora-OFL.txt`](../assets/fonts/licenses/Lora-OFL.txt). |
+| `assets/fonts/jetbrains-mono-*.woff2` | **SIL OFL 1.1** | Full text: [`assets/fonts/licenses/JetBrainsMono-OFL.txt`](../assets/fonts/licenses/JetBrainsMono-OFL.txt). |
+| `data/samhita/sushruta/` (186 ch, 8,322 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `susrutasamhita.xml` (Yamashita & Muroya, Acharya NSP 1931/1938). **Draft** (0 verified). |
+| `data/samhita/ashtanga-hridaya/` (120 ch, 7,726 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `astangahrdayasamhita.xml` (Das & Emmerick), cross-checked vs. Sushruta Project eTexts `astangahrdaya-mula.xml` (**CC0**, Kunte et al. 1939). **Draft** (0 verified). |
+| `data/samhita/ashtanga-sangraha/` (150 ch, 9,385 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `astangasangraha.xml` (Copyright 2014–2018 SARIT). **Draft** (0 verified). |
+| `data/samhita/charaka/` (120 ch, 9,540 shlokas) | **Mixed / Review Pending** | See Section 2 below (`CS.SU.1–13` CSO-primary, `CC BY-NC-SA` conflict note, `CS.SU.3` missing license tag). **Draft** (0 verified). |
+| `data/samhita/charaka/**/translations.en` (4,217 entries) | **AI-generated draft** | Generated strictly from *mūla*; **0** non-AI translations exist in the corpus. Pending human review. |
+| `data/qbank/` (3 shards, 21 items) | **Starter draft / Review Pending** | All 21 items have `status: "draft"` (0 verified; 2 marked `ai_assisted`, 19 marked `origin: "human"` placeholder pending owner confirmation). |
+
+## 2. Classical Sanskrit *Mūla* & Source Flags
+
+### Sushruta Samhita (`SS` — 186 chapters, 8,322 shlokas)
+- Primary source: SARIT TEI `susrutasamhita.xml` (`github.com/sarit/SARIT-corpus`, Yamashita & Muroya transcription of Y. T. Acharya Bombay editions 1931/1938), **CC BY-SA 3.0**.
+- All 186 chapters record that **no Sushruta Project eTexts *mūla* text was copied** (only title/numbering cross-checked where noted).
+- Attribution + ShareAlike apply to reuse of the SARIT transcription.
+
+### Ashtanga Hridaya (`AH` — 120 chapters, 7,726 shlokas)
+- Primary source: SARIT TEI `astangahrdayasamhita.xml` (Das & Emmerick e-text), **CC BY-SA 3.0**.
+- Cross-checked for chapter title/main verse sequence against Sushruta Project eTexts `astangahrdaya-mula.xml` (`vedotpatti.in`/NIIMH-derived, Kunte et al. 1939), **CC0**.
+- Translations: `0` (legacy `AH.SU.1.1` demo translation was removed when the full chapter landed).
+
+### Ashtanga Sangraha (`AS` — 150 chapters, 9,385 shlokas)
+- Primary source: SARIT TEI `astangasangraha.xml` (Copyright 2014–2018 SARIT), **CC BY-SA 3.0**.
+- Translations: `0`.
+
+### Charaka Samhita (`CS` — 120 chapters, 9,540 shlokas) — **Pending Clearance**
+- **13 chapters (`CS.SU.1–13`)** list Charaka Samhita Online (CSO) as primary *mūla* source.
+- **107 chapters (`CS.SU.14–30` + Nidana, Vimana, Sharira, Indriya, Chikitsa, Kalpa, Siddhi)** list `caraka.net` as primary *mūla* source.
+- **`CC BY-NC-SA` conflict flag:** `115/120` Charaka chapters carry a licensing warning noting that CSO content is licensed under **CC BY-NC-SA**, which conflicts with **CC-BY-SA-4.0** / commercial-permissive redistribution if any non-public-domain editorial material or ordering were carried over.
+  - Note: `CS.SU.14–17` (4 chapters) list `caraka.net` as primary with CSO unreachable at retrieval time (no `CC BY-NC-SA` flag).
+- **`CS.SU.3` missing license tag:** `data/samhita/charaka/sutrasthana/chapter-03.json` is the **only chapter across all 576 corpus files** whose `source_edition` field currently lacks any license marker string.
+- **116/120** chapters reference SARIT (`CC BY-SA 3.0`) for boundary/verse cross-checks.
+- **Translations (`4,217` `en` entries):** Every translation entry in `data/samhita/charaka/` is tagged `AI-generated draft` (0 human or CSO translations copied).
+- `caraka.net` reuse terms for structured *mūla* remain queued for confirmation before redistribution under `CC-BY-SA-4.0`.
+
+## 3. Verification Status (Corpus & Q-Bank)
+- **All `34,973` shlokas** across `576` chapters remain strictly `verification_status: "draft"` (`0` `"verified"`).
+- **All `21` starter Q-Bank items** across `3` shards remain strictly `status: "draft"` (`0` `"verified"`; `2` tagged `verification_status: "ai_assisted"` / `origin: "ai_assisted"`, `19` tagged `verification_status: "draft"` with `origin: "human"` schema-default placeholder).
+
+## 4. Queued Follow-Up Backlog (Separate PR)
+The following items are intentionally tracked without modifying `data/samhita/` or `data/qbank/` in this licensing PR:
+1. Normalize `source_edition` license tags on Charaka `CS.SU.1–4, 7, 14–19` (especially `CS.SU.3`) and review `CS.SU.1–13` against `caraka.net` / SARIT NSP 1941 if eliminating CSO dependency.
+2. Print-edition review of the **3 remaining Charaka OCR glyphs**: `CS.NI.8.22` (`Y`), `CS.SA.3.4` (`Y`), `CS.CI.13.124` (`I`).
+3. Print-edition review of the **12 remaining ASCII-digit records**: `CS.SU.18.7`, `CS.SU.19.4`, `CS.NI.7.7`, `CS.CI.1.1-75`, `CS.CI.1.2-23`, `CS.CI.1.3-3`, `CS.CI.2.1-5`, `CS.CI.2.1-7`, `CS.CI.2.1-9`, `CS.CI.2.1-33`, `CS.KA.2.9`, `SS.KA.4.34`.
+4. Verify or clear the **7 uncited starter PYQ years** (`source_ref: null`).
+5. Confirm actual authoring origin (`human` vs. `ai_assisted`) for the **19 `"draft"` starter Q-Bank items**.
+6. Confirm `caraka.net` reuse terms and review `data/manifest.json` `"license"` text once Charaka provenance is finalized.
+
+## 5. Compatibility Reminder
+- Application code (`MIT`) may be reused under the MIT License in [`LICENSE`](../LICENSE).
+- Bundled fonts require preserving their respective `SIL OFL 1.1` license files.
+- Corpus files derived from SARIT (`SS`, `AH`, `AS`) carry `CC BY-SA 3.0` attribution and ShareAlike obligations (note: `CC BY-SA 3.0` is compatible with `CC BY-SA 4.0` under the Creative Commons one-way compatibility terms when redistributing the adapted dataset).

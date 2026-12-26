@@ -5,7 +5,9 @@
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validateCorpus, validateChapterObject } from '../scripts/validate-corpus.mjs';
 import { buildSthanaIndex, searchSthanaIndex, highlightMatch } from '../assets/js/search.js';
@@ -1497,6 +1499,233 @@ await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], an
   assert.equal(filterQuestions(pool, {}).length, 1, 'disputed question must be excluded by default');
   assert.equal(filterQuestions(pool, { includeDisputedRetired: true }).length, 2);
   assert.equal(selectMockQuestions(pool, 5).questions.length, 1, 'mock selection must exclude disputed');
+});
+
+await test('Milestone 1: sw-register handles readyState=complete and pending load, registering once', async () => {
+  const { registerServiceWorker } = await import('../assets/js/sw-register.js');
+
+  const createEmitter = () => {
+    const map = new Map();
+    const optsMap = new Map();
+    return {
+      addEventListener(type, fn, opts) {
+        if (!map.has(type)) map.set(type, []);
+        map.get(type).push(fn);
+        if (opts) optsMap.set(fn, opts);
+      },
+      async dispatch(type) {
+        for (const fn of [...(map.get(type) || [])]) {
+          if (optsMap.get(fn)?.once) {
+            map.set(type, map.get(type).filter((h) => h !== fn));
+          }
+          await fn();
+        }
+      },
+      listenerOptions(type) {
+        return (map.get(type) || []).map((fn) => optsMap.get(fn) || null);
+      },
+    };
+  };
+
+  const withGlobals = async (mocks, fn) => {
+    const keys = ['window', 'document', 'location', 'navigator'];
+    const saved = keys.map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]);
+    try {
+      for (const k of keys) {
+        Object.defineProperty(globalThis, k, {
+          value: mocks[k],
+          configurable: true,
+          writable: true,
+        });
+      }
+      await fn();
+    } finally {
+      for (const [k, desc] of saved) {
+        if (desc) Object.defineProperty(globalThis, k, desc);
+        else delete globalThis[k];
+      }
+    }
+  };
+
+  // Case 1: document.readyState === 'complete' registers immediately and only once
+  {
+    const winEm = createEmitter();
+    const docEm = createEmitter();
+    const swEm = createEmitter();
+    const regEm = createEmitter();
+    const registerCalls = [];
+    let updateCalls = 0;
+    let reloadCalls = 0;
+    const readyWorkers = [];
+
+    const waitingWorker = { id: 'waiting-v2' };
+    const installingWorker = {
+      state: 'installing',
+      ...createEmitter(),
+    };
+    const reg = {
+      waiting: waitingWorker,
+      installing: installingWorker,
+      update: async () => { updateCalls += 1; },
+      addEventListener: regEm.addEventListener.bind(regEm),
+    };
+    const mockSw = {
+      controller: { id: 'ctrl-v1' },
+      register: async (url, opts) => {
+        registerCalls.push({ url, opts });
+        return reg;
+      },
+      addEventListener: swEm.addEventListener.bind(swEm),
+    };
+
+    await withGlobals(
+      {
+        window: {
+          addEventListener: winEm.addEventListener.bind(winEm),
+          location: { reload: () => { reloadCalls += 1; } },
+        },
+        document: {
+          readyState: 'complete',
+          visibilityState: 'visible',
+          addEventListener: docEm.addEventListener.bind(docEm),
+        },
+        location: { protocol: 'https:', hostname: 'example.github.io' },
+        navigator: { serviceWorker: mockSw, onLine: true },
+      },
+      async () => {
+        await registerServiceWorker({ onUpdateReady: (w) => readyWorkers.push(w) });
+        await registerServiceWorker({ onUpdateReady: (w) => readyWorkers.push(w) });
+        await winEm.dispatch('load');
+
+        assert.equal(registerCalls.length, 1, 'should register exactly once when already complete');
+        assert.equal(registerCalls[0].url, './sw.js', 'must use relative ./sw.js');
+        assert.deepEqual(registerCalls[0].opts, { scope: './' }, 'must use relative ./ scope');
+        assert.deepEqual(readyWorkers, [waitingWorker], 'should notify existing waiting worker');
+
+        await regEm.dispatch('updatefound');
+        installingWorker.state = 'installed';
+        await installingWorker.dispatch('statechange');
+        assert.equal(readyWorkers.length, 2, 'should notify newly installed worker when controlled');
+
+        await docEm.dispatch('visibilitychange');
+        await winEm.dispatch('online');
+        assert.equal(updateCalls, 2, 'should check for updates on visibilitychange and online');
+
+        await swEm.dispatch('controllerchange');
+        await swEm.dispatch('controllerchange');
+        assert.equal(reloadCalls, 1, 'should reload exactly once on controllerchange');
+      }
+    );
+  }
+
+  // Case 2: pending load defers registration until load fires and skips reload on first install
+  {
+    const winEm = createEmitter();
+    const docEm = createEmitter();
+    const swEm = createEmitter();
+    const regEm = createEmitter();
+    const registerCalls = [];
+    let reloadCalls = 0;
+    const readyWorkers = [];
+
+    const mockSw = {
+      controller: null,
+      register: async (url, opts) => {
+        registerCalls.push({ url, opts });
+        return {
+          waiting: null,
+          installing: null,
+          update: async () => {},
+          addEventListener: regEm.addEventListener.bind(regEm),
+        };
+      },
+      addEventListener: swEm.addEventListener.bind(swEm),
+    };
+
+    await withGlobals(
+      {
+        window: {
+          addEventListener: winEm.addEventListener.bind(winEm),
+          location: { reload: () => { reloadCalls += 1; } },
+        },
+        document: {
+          readyState: 'loading',
+          visibilityState: 'visible',
+          addEventListener: docEm.addEventListener.bind(docEm),
+        },
+        location: { protocol: 'http:', hostname: '127.0.0.1' },
+        navigator: { serviceWorker: mockSw, onLine: true },
+      },
+      async () => {
+        registerServiceWorker({ onUpdateReady: (w) => readyWorkers.push(w) });
+        assert.equal(registerCalls.length, 0, 'should wait for load when readyState is loading');
+        assert.equal(winEm.listenerOptions('load')[0]?.once, true, 'load listener should use once: true');
+
+        await winEm.dispatch('load');
+        await winEm.dispatch('load');
+        assert.equal(registerCalls.length, 1, 'should register once when load fires');
+        assert.equal(registerCalls[0].url, './sw.js');
+        assert.deepEqual(registerCalls[0].opts, { scope: './' });
+
+        await swEm.dispatch('controllerchange');
+        assert.equal(reloadCalls, 0, 'should not reload on first install (hadController=false)');
+        assert.equal(readyWorkers.length, 0);
+      }
+    );
+  }
+});
+
+await test('Milestone 1: validate-corpus.yml runs node --check per file and fails on later syntax errors', () => {
+  const wfPath = path.join(ROOT, '.github/workflows/validate-corpus.yml');
+  const wf = fs.readFileSync(wfPath, 'utf8');
+  const match = wf.match(/- name: Check JS module syntax\n\s+run: \|\n([\s\S]*?)(?=\n\s+- name:|\n*$)/);
+  assert.ok(match, 'validate-corpus.yml must contain multi-line "Check JS module syntax" run block');
+
+  const lines = match[1].split('\n');
+  const minIndent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length));
+  const script = lines.map((l) => l.slice(minIndent)).join('\n');
+
+  assert.ok(script.includes('for f in assets/js/*.js scripts/*.mjs sw.js tests/run-tests.mjs; do'), 'must loop over intended JS/MJS targets');
+  assert.ok(script.includes('node --check "$f"'), 'must pass one file per node --check invocation');
+  assert.ok(!/node --check\s+assets\/js\/\*\.js\s+scripts\//.test(script), 'must not pass multiple globs to a single node --check');
+
+  // Execute the actual workflow script on the repository (offline)
+  const okRun = spawnSync('bash', ['-c', script], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(okRun.status, 0, `workflow syntax script failed: ${okRun.stderr || okRun.stdout}`);
+
+  const expectedFiles = [
+    ...fs.readdirSync(path.join(ROOT, 'assets/js')).filter((n) => n.endsWith('.js')).map((n) => `assets/js/${n}`),
+    ...fs.readdirSync(path.join(ROOT, 'scripts')).filter((n) => n.endsWith('.mjs')).map((n) => `scripts/${n}`),
+    'sw.js',
+    'tests/run-tests.mjs',
+  ];
+  for (const rel of expectedFiles) {
+    assert.ok(okRun.stdout.includes(`Checking ${rel}`), `workflow syntax loop skipped ${rel}`);
+  }
+
+  // Execute the exact workflow script in a temp dir where a SECOND file has a syntax error
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ayurveda-syntax-ci-'));
+  try {
+    fs.mkdirSync(path.join(tmpDir, 'assets/js'), { recursive: true });
+    fs.mkdirSync(path.join(tmpDir, 'scripts'), { recursive: true });
+    fs.mkdirSync(path.join(tmpDir, 'tests'), { recursive: true });
+    // Match repo package.json so Node 22 --check strictly parses ESM .js files
+    fs.writeFileSync(path.join(tmpDir, 'package.json'), JSON.stringify({ type: 'module' }));
+    fs.writeFileSync(path.join(tmpDir, 'assets/js/a-valid.js'), 'export const ok = 1;\n');
+    fs.writeFileSync(path.join(tmpDir, 'assets/js/b-broken.js'), 'export const bad = (\n');
+    fs.writeFileSync(path.join(tmpDir, 'scripts/s-valid.mjs'), 'export const s = 1;\n');
+    fs.writeFileSync(path.join(tmpDir, 'sw.js'), 'const v = 1;\n');
+    fs.writeFileSync(path.join(tmpDir, 'tests/run-tests.mjs'), 'export const t = 1;\n');
+
+    const failRun = spawnSync('bash', ['-c', script], { cwd: tmpDir, encoding: 'utf8' });
+    assert.notEqual(failRun.status, 0, 'loop must fail when second file has a syntax error');
+    assert.ok(
+      (failRun.stdout + failRun.stderr).includes('b-broken.js'),
+      `expected failure output to reference b-broken.js, got: ${failRun.stdout + failRun.stderr}`
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

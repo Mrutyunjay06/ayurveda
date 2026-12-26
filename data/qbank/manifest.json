@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "qbank_version": "0.1.0",
-  "generated_at": "2026-12-25T18:59:30.418Z",
+  "generated_at": "2026-12-26T10:50:02.208Z",
   "notes": "Starter Q-Bank manifest for AIAPGET, UPSC, and State PSC tracks. SHA-256 checksums and shard counts are maintained by scripts/update-manifest.mjs.",
   "shards": [
     {
@@ -11,8 +11,8 @@
       "path": "qbank/aiapget/samhita-siddhanta.json",
       "question_count": 10,
       "verification_status": "draft",
-      "sha256": "9e5929d2b2cd8cec246e186de2cfb929a25ea1d152b6509a08971a4cf84d84f0",
-      "bytes": 10462
+      "sha256": "a264b904105990c1e090f36c8c6322435ca2c748eb3ac461e4b308eda513955b",
+      "bytes": 11886
     },
     {
       "exam": "state-psc",
@@ -21,8 +21,8 @@
       "path": "qbank/state-psc/brihat-trayi-core.json",
       "question_count": 5,
       "verification_status": "mixed",
-      "sha256": "5290c6ecddcb7e3f90594d93f81c9c2680dc656fa1de41089f87aa250def56ba",
-      "bytes": 4949
+      "sha256": "b76192a81bf0baaf8bf23b1c09eb7507b6cae4ab706e83463df51d3873438963",
+      "bytes": 5653
     },
     {
       "exam": "upsc",
@@ -31,8 +31,8 @@
       "path": "qbank/upsc/swasthavritta-clinical.json",
       "question_count": 6,
       "verification_status": "draft",
-      "sha256": "058d606ad1a0dcfdb135442ad964c94fee155cb3b676f6a08f9c2064c215290f",
-      "bytes": 6185
+      "sha256": "66f676d6705a89ea3e5f034fa67fb809c2048fba456c381f70307bc64c061e1d",
+      "bytes": 7025
     }
   ]
 }

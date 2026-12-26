@@ -9,7 +9,10 @@
   "questions": [
     {
       "id": "Q.STATEPSC.CS.SU.2.001",
-      "exam_tracks": ["STATE_PSC", "AIAPGET"],
+      "exam_tracks": [
+        "STATE_PSC",
+        "AIAPGET"
+      ],
       "grantha": "charaka",
       "sthana": "sutrasthana",
       "adhyaya": 2,
@@ -17,7 +20,9 @@
       "question_type": "direct_ref",
       "year": 2023,
       "state_psc_tag": "UPPSC",
-      "shloka_refs": ["CS.SU.2.1"],
+      "shloka_refs": [
+        "CS.SU.2.1"
+      ],
       "prompt": "Chapter 2 of Charaka Samhita Sutrasthana (Apamargatanduliyadhyaya) primarily introduces:",
       "options": [
         "Panchakarma shodhana drugs and classical yavagus",
@@ -28,11 +33,17 @@
       "correct_index": 0,
       "explanation": "CS.SU.2 (Apamargatanduliyadhyaya) classifies drugs used in cleansing (shodhana) therapies and classical medicinal gruels (yavagus).",
       "tika_note": "Starter State PSC draft — verify exact UPPSC paper reference.",
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "origin": "human",
+      "status": "draft",
+      "reviewer": null,
+      "source_ref": null
     },
     {
       "id": "Q.STATEPSC.SS.SU.1.001",
-      "exam_tracks": ["STATE_PSC"],
+      "exam_tracks": [
+        "STATE_PSC"
+      ],
       "grantha": "sushruta",
       "sthana": "sutrasthana",
       "adhyaya": 1,
@@ -40,7 +51,9 @@
       "question_type": "direct_ref",
       "year": 2022,
       "state_psc_tag": "MPSC",
-      "shloka_refs": ["SS.SU.1.1"],
+      "shloka_refs": [
+        "SS.SU.1.1"
+      ],
       "prompt": "Which chapter opens Sushruta Samhita Sutrasthana?",
       "options": [
         "Dirghanjivitiyadhyaya",
@@ -51,11 +64,18 @@
       "correct_index": 1,
       "explanation": "SS.SU.1.1 opens with 'athāto vedotpattim adhyāyaṃ vyākhyāsyāmaḥ'.",
       "tika_note": null,
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "origin": "human",
+      "status": "draft",
+      "reviewer": null,
+      "source_ref": null
     },
     {
       "id": "Q.STATEPSC.CS.SU.1.001",
-      "exam_tracks": ["STATE_PSC", "UPSC"],
+      "exam_tracks": [
+        "STATE_PSC",
+        "UPSC"
+      ],
       "grantha": "charaka",
       "sthana": "sutrasthana",
       "adhyaya": 1,
@@ -63,7 +83,9 @@
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": "RPSC",
-      "shloka_refs": ["CS.SU.1.42"],
+      "shloka_refs": [
+        "CS.SU.1.42"
+      ],
       "prompt": "According to CS.SU.1.42, Ayus represents the conjunction (samyoga) of which four factors?",
       "options": [
         "Sharira, Indriya, Sattva, Atma",
@@ -74,11 +96,18 @@
       "correct_index": 0,
       "explanation": "CS.SU.1.42 defines Ayus as 'śarīrendriya-sattvātma-saṃyogaḥ'.",
       "tika_note": null,
-      "verification_status": "draft"
+      "verification_status": "draft",
+      "origin": "human",
+      "status": "draft",
+      "reviewer": null,
+      "source_ref": null
     },
     {
       "id": "Q.STATEPSC.AH.SU.1.001",
-      "exam_tracks": ["STATE_PSC", "AIAPGET"],
+      "exam_tracks": [
+        "STATE_PSC",
+        "AIAPGET"
+      ],
       "grantha": "ashtanga-hridaya",
       "sthana": "sutrasthana",
       "adhyaya": 1,
@@ -86,7 +115,9 @@
       "question_type": "direct_ref",
       "year": null,
       "state_psc_tag": "GPSC",
-      "shloka_refs": ["AH.SU.1.14"],
+      "shloka_refs": [
+        "AH.SU.1.14"
+      ],
       "prompt": "According to AH.SU.1.14, the six rasas reside in which substratum ('dravyam āśritāḥ')?",
       "options": [
         "Dhatu",
@@ -97,11 +128,18 @@
       "correct_index": 1,
       "explanation": "AH.SU.1.14 explicitly notes 'ṣaḍ dravyam āśritāḥ' — the six rasas depend on dravya as their substratum.",
       "tika_note": "Tagged ai_assisted for filter testing; confirm 'te ca' vs 'te tu' reading in NSP 1939.",
-      "verification_status": "ai_assisted"
+      "verification_status": "ai_assisted",
+      "origin": "ai_assisted",
+      "status": "draft",
+      "reviewer": null,
+      "source_ref": null
     },
     {
       "id": "Q.STATEPSC.SS.SU.1.002",
-      "exam_tracks": ["STATE_PSC", "UPSC"],
+      "exam_tracks": [
+        "STATE_PSC",
+        "UPSC"
+      ],
       "grantha": "sushruta",
       "sthana": "sutrasthana",
       "adhyaya": 1,
@@ -109,7 +147,9 @@
       "question_type": "direct_ref",
       "year": null,
       "state_psc_tag": "UPPSC",
-      "shloka_refs": ["SS.SU.1.14"],
+      "shloka_refs": [
+        "SS.SU.1.14"
+      ],
       "prompt": "Which statement best contrasts 'vyadhiparimoksha' and 'svasthasya rakshana' in SS.SU.1.14?",
       "options": [
         "Both refer exclusively to surgical drainage",
@@ -120,7 +160,11 @@
       "correct_index": 1,
       "explanation": "SS.SU.1.14 establishes Ayurveda's dual purpose: relieving those afflicted by disease (curative) and protecting the health of the healthy (preventive).",
       "tika_note": "Tagged ai_assisted for drill-filter verification.",
-      "verification_status": "ai_assisted"
+      "verification_status": "ai_assisted",
+      "origin": "ai_assisted",
+      "status": "draft",
+      "reviewer": null,
+      "source_ref": null
     }
   ]
 }

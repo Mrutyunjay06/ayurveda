@@ -279,13 +279,14 @@ Add two optional JSON-serialized columns to `ShlokaEntity`:
 data class QuestionEntity(
     @PrimaryKey val id: String,                     // "Q.AIAPGET.CS.SU.1.001"
     @ColumnInfo(name = "exam_tracks_json") val examTracksJson: String, // ["AIAPGET","UPSC","STATE_PSC"]
-    @ColumnInfo(name = "grantha_id") val granthaId: String,
-    @ColumnInfo(name = "sthana_id") val sthanaId: String,
-    val adhyaya: Int,
+    @ColumnInfo(name = "grantha_id") val granthaId: String? = null,    // nullable or "modern" for non-Samhita items (PYQ schema v2)
+    @ColumnInfo(name = "sthana_id") val sthanaId: String? = null,      // nullable when granthaId is null or "modern"
+    val adhyaya: Int? = null,                                          // nullable when granthaId is null or "modern"
     val subject: String,
     @ColumnInfo(name = "question_type") val questionType: String, // direct_ref | assertion_reason | match_pairs | clinical_case | pyq
     val year: Int? = null,
     @ColumnInfo(name = "pyq_kind") val pyqKind: String? = null,   // "official" | "recalled" | null
+    @ColumnInfo(name = "pyq_occurrences_json") val pyqOccurrencesJson: String? = null, // [{ exam, year, paper?, q_no?, kind, source_ref? }]
     @ColumnInfo(name = "state_psc_tag") val statePscTag: String? = null,
     val prompt: String,
     @ColumnInfo(name = "options_json") val optionsJson: String,   // JSON array of 4 strings
@@ -302,7 +303,12 @@ data class QuestionEntity(
     @ColumnInfo(name = "verification_status") val verificationStatus: String // legacy: verified | draft | ai_assisted
 )
 ```
-> **Governance normalization & mocks:** Legacy records without `status`/`origin` map `verification_status == "ai_assisted"` to `origin = "ai_assisted", status = "draft"`. Timed mocks MUST exclude `disputed` and `retired`, prefer `verified → reviewed → draft`, and display an **"unverified practice"** label whenever any selected question has `status != "verified"`.
+> **PYQ Schema v2 & Governance Parity (PWA v3.4.0):**
+> - **Classical vs. modern/non-Samhita items:** `grantha_id` accepts `"charaka"`, `"sushruta"`, `"ashtanga-hridaya"`, `"ashtanga-sangraha"`, `"modern"`, or `null`. Whenever `grantha_id` is a classical treatise, `sthana_id` and `adhyaya` MUST be non-null; for `"modern"` or `null`, both are nullable.
+> - **Repeat appearances (`pyq_occurrences[]`):** Stored as JSON in `pyq_occurrences_json` so exam-track and year filters match repeat occurrences across exams/years without duplicating question rows.
+> - **Governance normalization & mocks:** Legacy records without `status`/`origin` map `verification_status == "ai_assisted"` to `origin = "ai_assisted", status = "draft"`. All active drills and timed mocks MUST exclude `disputed` and `retired` by default, prefer `verified → reviewed → draft`, and display an **"unverified practice"** label whenever any selected question has `status != "verified"`.
+> - **PWA v3.4.0 client behavior parity:** Shuffled answer options MUST preserve `original_correct_index` when computing SM-2 `answer_key_sig` (`k:<origIdx>:r<rev>`) so option shuffling never triggers false card resets. Post-answer SM-2 rating updates replace the attempt's single `review_log` event in place (`event_id` preserved, newer `updated_at`) and revert `mistake_bank.status` to `"active"` on quality `<= 3` (inserting an `"active"` row on quality `<= 2` when missing). Mock submissions MUST persist all `attempt_history` rows (idempotently keyed by `<session_id>::<question_id>`) **before** clearing active mock state.
+> - **UX & offline pack parity:** 3-tab primary navigation (`Library`, `Practice`, `You`), 4-tab `You` hub (`Saved Study` with tombstone-safe deletes, selective per-*sthana* `Offline Packs` sized from manifest `bytes`, `Defaults`, and `Backup & Data` with LWW merge across **all 11 stores**), and 3-tab per-verse Wave B Reader drawer (`Translation`, `Source & Edition`, `Linked Qs`).
 
 ### 6.3 `question_shloka_refs` (Join Table)
 ```kotlin

@@ -2213,4 +2213,25 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
+await test('v3.4.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const dbMod = await import('../assets/js/db.js');
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
+  assert.equal(pkg.version, '3.4.0');
+  assert.equal(pkg.version, dbMod.APP_VERSION);
+  assert.equal(pkg.version, swVersion);
+
+  const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  assert.ok(readme.includes('576 chapters') && readme.includes('34,973'));
+  assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
+
+  const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
+  assert.ok(contract.includes('pyq_occurrences_json') && contract.includes('"modern"'));
+  assert.ok(contract.includes('original_correct_index') && contract.includes('Offline Packs'));
+
+  const e2eWf = fs.readFileSync(path.join(ROOT, '.github/workflows/playwright-e2e.yml'), 'utf8');
+  assert.ok(e2eWf.includes('python3 tests/browser-e2e.py'));
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

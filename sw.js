@@ -44,6 +44,7 @@ const APP_SHELL_ASSETS = [
   './assets/js/exam-engine.js',
   './assets/js/qbank.js',
   './assets/js/practice-ui.js',
+  './assets/js/research.js',
   './assets/icons/favicon-32.png',
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',

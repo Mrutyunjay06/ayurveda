@@ -141,14 +141,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 4,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "MN.NI.4.4-2"
+      ],
       "prompt": "The Upadrava caused by Amavatha is",
       "options": [
         "Rudhapada Kamila",
@@ -176,6 +178,14 @@
           "q_no": 4,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/fkey.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/fkey.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "MN.NI.4.4-2",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) amavath, upadrav and answer term(s) sangrahagrah"
         }
       ]
     },
@@ -915,14 +925,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 51,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "MN.NI.51.2"
+      ],
       "prompt": "\"Avipaka klamotklesa Tiktamlodgara gouravai\" are the group of symptoms mentioned in",
       "options": [
         "Raktapitha",
@@ -950,6 +962,14 @@
           "q_no": 22,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/fkey.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/fkey.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "MN.NI.51.2",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens avipak, klamotkles, tiktamlodgar (score 26.6, margin 8.9)"
         }
       ]
     },
@@ -1001,14 +1021,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 10,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.NI.10.17"
+      ],
       "prompt": "The type of prameha where 'mootram vega vivarjitham' is seen",
       "options": [
         "Madhumeha",
@@ -1037,6 +1059,14 @@
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/fkey.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/fkey.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.NI.10.17",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens mutr, vega, vivarjith (score 19.3, margin 5.8)"
+        }
       ]
     },
     {
@@ -1044,14 +1074,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 13,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.NI.13.64"
+      ],
       "prompt": "The type of Visarpa which is mentioned as 'Shava gandhi' is",
       "options": [
         "Agni",
@@ -1079,6 +1111,14 @@
           "q_no": 25,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/fkey.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/fkey.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.NI.13.64",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kardam, sava, visarp (score 20.8, margin 5.8)"
         }
       ]
     },

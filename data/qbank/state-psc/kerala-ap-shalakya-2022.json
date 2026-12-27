@@ -1087,14 +1087,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 17,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.UT.17.24"
+      ],
       "prompt": "Dosha Predominance of Dukhavardhana is",
       "options": [
         "Vata-Kapha",
@@ -1122,6 +1124,14 @@
           "q_no": 26,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-05/final.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-05/final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.UT.17.24",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) dukhavardhan and answer term(s) sannipat"
         }
       ]
     },
@@ -4097,14 +4107,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 25,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.25.21"
+      ],
       "prompt": "Repeated Swedana with Gomayapinda is a speciﬁc treatment mentioned in",
       "options": [
         "Unmandha",
@@ -4132,6 +4144,14 @@
           "q_no": 96,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-05/final.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-05/final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.25.21",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) gomayapind, svedan and answer term(s) parilehik"
         }
       ]
     },

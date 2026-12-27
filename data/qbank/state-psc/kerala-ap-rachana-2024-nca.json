@@ -141,14 +141,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 9,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.9.12"
+      ],
       "prompt": "Akroshana, Vinamana are the vidhalakshana of which shrotas?",
       "options": [
         "Prana vahashrotas",
@@ -176,6 +178,14 @@
           "q_no": 4,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/Asst.%20Prof50.24.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/Asst.%20Prof50.24.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.9.12",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens srotas, vahasrotas, vinaman (score 18.8, margin 3.8)"
         }
       ]
     },
@@ -528,14 +538,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 2,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SA.2.19"
+      ],
       "prompt": "When vayu vitiates shukrashayadwara which napumsaka generates?",
       "options": [
         "Pavanendriya",
@@ -563,6 +575,14 @@
           "q_no": 13,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/Asst.%20Prof50.24.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/Asst.%20Prof50.24.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SA.2.19",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) napumsak, sukrasayadvar and answer term(s) samskaravah"
         }
       ]
     },
@@ -1474,14 +1494,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 5,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.5.3"
+      ],
       "prompt": "Which panchamahabhuta contribute increasingly in the formation of shrotas?",
       "options": [
         "Prudhwi",
@@ -1509,6 +1531,14 @@
           "q_no": 35,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/Asst.%20Prof50.24.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/Asst.%20Prof50.24.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.5.3",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) pancamahabhut, srotas and answer term(s) akas"
         }
       ]
     },

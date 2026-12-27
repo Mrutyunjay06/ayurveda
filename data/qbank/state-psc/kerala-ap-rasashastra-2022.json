@@ -1990,14 +1990,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "rasa-ratna-samuccaya",
+      "sthana": "adhikara",
+      "adhyaya": 8,
       "subject": "rasashastra-bhaishajya",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "RR.AD.8.83"
+      ],
       "prompt": "Drutatwa, nirlepata and laghutwa are the indications of",
       "options": [
         "Vida",
@@ -2025,6 +2027,14 @@
           "q_no": 47,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-05/final_key_1.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-05/final_key_1.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "RR.AD.8.83",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens drutatv, laghutv, nirlepat (score 26.2, margin 17.4)"
         }
       ]
     },
@@ -2506,14 +2516,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "madhyamakhanda",
+      "adhyaya": 11,
       "subject": "rasashastra-bhaishajya",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.MA.11.92"
+      ],
       "prompt": "Elathoya is the sodhana dravya of",
       "options": [
         "Vaikrantha",
@@ -2541,6 +2553,14 @@
           "q_no": 59,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-05/final_key_1.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-05/final_key_1.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.MA.11.92",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) sodhan and answer term(s) karpur, silajath"
         }
       ]
     },
@@ -3452,14 +3472,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "madhyamakhanda",
+      "adhyaya": 2,
       "subject": "rasashastra-bhaishajya",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.MA.2.158"
+      ],
       "prompt": "The ratio of drug to water in the preparation of Shadanga paniya is",
       "options": [
         "4: 64",
@@ -3487,6 +3509,14 @@
           "q_no": 81,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-05/final_key_1.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-05/final_key_1.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.MA.2.158",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Shadanga paniya (Sharangadhara)"
         }
       ]
     },

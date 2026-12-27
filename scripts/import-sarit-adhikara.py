@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Convert SARIT TEI Chakradatta / Siddhayoga / Rasa Ratna Samuccaya / Rasarnava to draft chapter JSONs.
+"""Convert SARIT TEI Chakradatta / Siddhayoga / Rasa Ratna Samuccaya / Rasarnava / Rasaratnakara to draft chapter JSONs.
 
-Usage: python3 scripts/import-sarit-adhikara.py <chakradatta|siddhayoga|rasaratnasamuccaya|rasaratnasamuccaya-ayuryog|rasarnava>
+Usage: python3 scripts/import-sarit-adhikara.py <chakradatta|siddhayoga|rasaratnasamuccaya|rasaratnasamuccaya-ayuryog|rasarnava|rasaratnakara>
 Output: staging/drafts/<grantha>/chapter-XX.json (then scripts/import-samhita.mjs gate per chapter).
 
 Licences verified in TEI headers 2026-12-27:
@@ -40,6 +40,20 @@ Licences verified in TEI headers 2026-12-27:
   patala headings to chapter summary, patala 6 colophon excluded from mula
   and quoted in chapter summary. 18 patalas, 2,318 distinct verse numbers,
   2,324 records (6 sub-numbered extra records).
+- nityanatha-rasaratnakara-rasayanakhanda.xml: Copyright 2017-2018 SARIT and
+  Dagmar Wujastyk, CC BY-SA 4.0, transcribing Rasaratnakara, fourth
+  Rasayana-khanda ONLY (PARTIAL work; other khandas not in source/import),
+  ed. Yadavasharma Trivikrama Acharya & Ramachandrashastri Panashikara,
+  Chaukhamba Sanskrit Pustakalaya, Banaras 1939; machine-readable version by
+  Dagmar Wujastyk / AyurYog Project (digitized at Aurochana, TEI conversion
+  Liudmila Oalde). IAST-native lg/l, 8 upadeshas. 950 numbered records
+  (948 lg + mantra verse 3.194 with number embedded before svaha + prose
+  verse 8.185 in a p element) + 74 unnumbered lg + 16 unnumbered prose
+  mantra/passage p elements = 1,040 records. Unnumbered records retained in
+  sequence with editorial locator verse_number <prev>-<k> (not a source
+  number), flagged. Section heads and print footnotes (variant readings)
+  go to per-verse notes; upadesha colophons excluded from mula and quoted
+  in chapter summary.
 Mula only, draft everywhere, verbatim verse numbers, duplicates ID-suffixed.
 """
 import importlib.util, json, re, sys, unicodedata
@@ -544,8 +558,190 @@ def convert_rasarnava():
     assert excised == len(RASARNAVA_TOPIC_EXCISIONS), (excised, len(RASARNAVA_TOPIC_EXCISIONS))
     print("rasarnava chapters 18 records", total, "topic-note excisions", excised)
 
+RASARATNAKARA_SOURCE_CH = (
+    "SARIT TEI nityanatha-rasaratnakara-rasayanakhanda.xml (CC BY-SA 4.0; Copyright "
+    "2017-2018 SARIT and Dagmar Wujastyk, github.com/INDOLOGY/SARIT-corpus, retrieved "
+    "2026-12-27) transcribing Rasaratnakara of Nityanatha Siddha, fourth Rasayana-khanda "
+    "only (PARTIAL work: other khandas are not in this source and are not imported), "
+    "ed. Yadavasharma Trivikrama Acharya and Ramachandrashastri Panashikara, Chaukhamba "
+    "Sanskrit Pustakalaya, Banaras 1939; machine-readable version by Dagmar Wujastyk / "
+    "AyurYog Project (digitized at Aurochana, TEI conversion Liudmila Oalde); mula IAST "
+    "as transcribed, Devanagari by deterministic transliteration, pada_breaks from TEI "
+    "l lines, verbatim verse numbers, unnumbered passages retained in sequence with "
+    "editorial locator numbers and flagged; section headings and print footnotes moved "
+    "to per-verse notes, colophons excluded from mula; no commentary or translation "
+    "copied; draft pending 1939 print verification. Licensing: mula public domain; "
+    "SARIT transcription CC BY-SA 4.0.")
+RASARATNAKARA_SOURCE_V = ("SARIT TEI nityanatha-rasaratnakara-rasayanakhanda.xml "
+    "(CC BY-SA 4.0; Rasayana-khanda only, PARTIAL) — draft, pending 1939 print verification")
+
+def convert_rasaratnakara():
+    tree = ET.parse(ROOT / "staging/raw/sarit/nityanatha-rasaratnakara-rasayanakhanda.xml")
+    body = tree.getroot().find(f".//{NS}body")
+    divs = body.findall(f"{NS}div")
+    assert [d.get("n") for d in divs] == [str(i) for i in range(1, 9)]
+    body_head = clean("".join(body.find(f"{NS}head").itertext()))
+    body_trailer = clean("".join(body.find(f"{NS}trailer").itertext()))
+    body_note_el = body.find(f"{NS}note")
+    body_note = clean("".join(body_note_el.itertext())) if body_note_el is not None else ""
+    outdir = ROOT / "staging/drafts/rasaratnakara"; outdir.mkdir(parents=True, exist_ok=True)
+    total = numbered = unnumbered = prose = footnotes = headings = 0
+    for div in divs:
+        upa = int(div.get("n"))
+        records = []          # dicts, notes list mutable
+        pending = []          # heading/label notes for next record
+        colophons = []
+        upa_head = None
+        last_numbered = 0
+        un_since = 0
+
+        def add_record(lines, notes, meter):
+            nonlocal last_numbered, un_since, numbered, unnumbered
+            joined = " ".join(lines)
+            m = re.search(r"\|\|\s*(\d+)\s*\|\|(\s*\S.*)?$", joined)
+            rec_notes = pending[:] + notes
+            pending.clear()
+            if m:
+                verse = m.group(1)
+                tail = clean(m.group(2) or "")
+                lines[-1] = clean(re.sub(r"\|\|\s*\d+\s*\|\|.*$", "||" + (f" {tail}" if tail else ""), lines[-1]))
+                if tail:
+                    rec_notes.append(f"Verse number {verse} embedded in TEI before '{tail}'; "
+                                     "number stripped from mula, tail retained verbatim.")
+                last_numbered = int(verse); un_since = 0; numbered += 1
+            else:
+                un_since += 1; unnumbered += 1
+                verse = f"{last_numbered}-{un_since}"
+                rec_notes.append("Unnumbered passage in TEI (no verse number in source); retained "
+                                 f"in sequence after verse {last_numbered}, verse_number {verse} is an "
+                                 "editorial locator, not a source number.")
+            # print line-break hyphens inside prose: "bhaksa- namantrah" -> joined, flagged
+            fixed = []
+            for x in lines:
+                y = re.sub(r"([a-zāīūṛṝḷṃḥṅñṭḍṇśṣ])-\s+([a-zāīūṛṝḷṃḥṅñṭḍṇśṣ])", r"\1\2", x)
+                if y != x:
+                    rec_notes.append("Print line-break hyphen+space joined deterministically in mula; "
+                                     f"TEI verbatim: '{x}'.")
+                fixed.append(y)
+            lines = fixed
+            if any(re.search(r"\d", x) for x in lines):
+                rec_notes.append("ASCII digit in TEI mula retained in transliteration; rendered as "
+                                 "Devanagari digit in pada_breaks.")
+            pada = [iast_to_devanagari(x.replace("'", "ऽ")).translate(
+                        str.maketrans("0123456789", "०१२३४५६७८९")) for x in lines]
+            records.append({
+                "id": f"RK.UP.{upa}.{verse}", "grantha": "rasaratnakara", "sthana": "upadesha",
+                "adhyaya": upa, "verse_number": verse, "sort_order": len(records) + 1,
+                "meter": meter, "sanskrit_devanagari": "\n".join(pada),
+                "transliteration": "\n".join(lines), "pada_breaks": pada,
+                "source_edition": RASARATNAKARA_SOURCE_V, "verification_status": "draft",
+                "_notes": rec_notes,
+            })
+
+        def walk(node):
+            nonlocal upa_head, prose, footnotes, headings
+            for c in node:
+                tag = c.tag.replace(NS, "")
+                if tag == "div":
+                    walk(c)
+                elif tag == "head":
+                    text = clean("".join(c.itertext()))
+                    if upa_head is None:
+                        upa_head = text
+                    else:
+                        headings += 1
+                        pending.append(f"Section heading in TEI before verse, not mula: {text}")
+                elif tag == "epigraph":
+                    for sub in c:
+                        stag = sub.tag.replace(NS, "")
+                        if stag == "label":
+                            pending.append(f"TEI epigraph label before verse, not mula: "
+                                           f"{clean(''.join(sub.itertext()))}")
+                        elif stag == "lg":
+                            handle_lg(sub)
+                        else:
+                            raise AssertionError((upa, stag))
+                elif tag == "lg":
+                    handle_lg(c)
+                elif tag == "p":
+                    prose += 1
+                    text = clean("".join(c.itertext()))
+                    assert text, upa
+                    add_record([text], ["Prose passage (TEI p element, mantra/passage) retained "
+                                        "as a standalone record, not dropped."], "Gadya (Prose)")
+                elif tag == "note":
+                    footnotes += 1
+                    text = clean("".join(c.itertext()))
+                    note = f"Print footnote in TEI (n={c.get('n')}), not mula: {text}"
+                    if records:
+                        records[-1]["_notes"].append(note)
+                    else:
+                        pending.append(note)
+                elif tag == "trailer":
+                    colophons.append(clean("".join(c.itertext())))
+                elif tag in ("pb", "lb"):
+                    pass
+                else:
+                    raise AssertionError((upa, tag, clean("".join(c.itertext()))[:120]))
+
+        def handle_lg(lg):
+            nonlocal footnotes
+            lines, notes = [], []
+            for c in lg:
+                tag = c.tag.replace(NS, "")
+                if tag == "l":
+                    # ref children are empty footnote anchors; itertext keeps mula + tails
+                    t = clean("".join(c.itertext()))
+                    if t: lines.append(t)
+                elif tag == "note":
+                    footnotes += 1
+                    notes.append(f"Print footnote in TEI (n={c.get('n')}), not mula: "
+                                 f"{clean(''.join(c.itertext()))}")
+                elif tag in ("pb", "lb"):
+                    pass
+                else:
+                    raise AssertionError((upa, tag))
+            assert lines, upa
+            add_record(lines, notes, "Padya")
+
+        walk(div)
+        assert not pending, (upa, pending)
+        assert len(colophons) == 1, (upa, colophons)
+        for r in records:
+            r["notes"] = " ".join(r.pop("_notes"))
+        summary = (f"Rasaratnakara, Rasayana-khanda only (PARTIAL work; other khandas not in "
+                   f"source/import), upadesha {upa} of 8 from SARIT TEI (CC BY-SA 4.0; Acharya & "
+                   f"Panashikara, Banaras 1939). TEI heading verbatim: {upa_head} Colophon excluded "
+                   f"from mula, verbatim: {colophons[0]} Draft mula only; unnumbered passages "
+                   "retained with editorial locator numbers, section headings and print footnotes "
+                   "in per-verse notes.")
+        if upa == 1:
+            summary += f" Work heading in TEI verbatim: {body_head}"
+        if upa == 8:
+            summary += (f" Closing trailer excluded from mula, verbatim: {body_trailer} "
+                        f"Print footnote after colophon (n={body_note_el.get('n')}), not mula: {body_note}")
+        chapter = {
+            "schema_version": "1.0.0", "grantha": "rasaratnakara", "grantha_code": "RK",
+            "sthana": "upadesha", "sthana_code": "UP", "adhyaya": upa,
+            "title_en": f"Upadesha {upa}", "title_sanskrit": f"उपदेशः {upa}",
+            "summary_note": summary, "source_edition": RASARATNAKARA_SOURCE_CH,
+            "verification_status": "draft", "total_expected_verses": len(records),
+            "is_sample_subset": False, "updated_at": "2026-12-27T00:00:00Z", "shlokas": records,
+        }
+        (outdir / f"chapter-{upa:02d}.json").write_text(
+            unicodedata.normalize("NFC", json.dumps(chapter, ensure_ascii=False, indent=2)) + "\n",
+            encoding="utf-8")
+        total += len(records)
+        print(upa, len(records))
+    print("rasaratnakara chapters 8 records", total, "numbered", numbered,
+          "unnumbered", unnumbered, "prose", prose, "footnotes", footnotes, "headings", headings)
+    assert (total, numbered, unnumbered, prose) == (1040, 950, 90, 17), (total, numbered, unnumbered, prose)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "rasarnava":
         convert_rasarnava()
+    elif sys.argv[1] == "rasaratnakara":
+        convert_rasaratnakara()
     else:
         convert(CONFIGS[sys.argv[1]])

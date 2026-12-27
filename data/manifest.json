@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T14:35:35.940Z",
-  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE).",
-  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18 bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs.",
+  "generated_at": "2026-12-27T14:42:11.467Z",
+  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA/RK) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE).",
+  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL) bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
     {
       "id": "charaka",
@@ -10822,6 +10822,117 @@
           ]
         }
       ]
+    },
+    {
+      "id": "rasaratnakara",
+      "code": "RK",
+      "title_en": "Rasaratnakara (Rasayana-khanda)",
+      "title_sanskrit": "रसरत्नाकरः (रसायनखण्डः)",
+      "author": "Nityanatha Siddha",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Rasaratnakara — Rasayana-khanda only (PARTIAL work; fourth khanda, other khandas not in source/import), 8/8 upadeshas from SARIT TEI (CC BY-SA 4.0; Acharya & Panashikara, Banaras 1939). Draft mula only; unnumbered passages retained with editorial locator numbers.",
+      "total_chapters": 8,
+      "edition_provenance": {
+        "primary_edition": "Rasaratnakara, fourth Rasayana-khanda, ed. Yadavasharma Trivikrama Acharya and Ramachandrashastri Panashikara, Chaukhamba Sanskrit Pustakalaya, Banaras 1939, via SARIT TEI nityanatha-rasaratnakara-rasayanakhanda.xml (CC BY-SA 4.0, Copyright 2017-2018 SARIT and Dagmar Wujastyk)",
+        "year": "1939",
+        "publisher": "Chaukhamba Sanskrit Pustakalaya, Banaras (via SARIT)",
+        "verification_note": "Draft transcription; PARTIAL work (Rasayana-khanda only); 8 upadeshas, 1,040 records (950 numbered + 74 unnumbered lg + 16 unnumbered prose passages); section headings/print footnotes in notes, colophons excluded; pending 1939 print verification."
+      },
+      "sthanas": [
+        {
+          "id": "upadesha",
+          "code": "UP",
+          "order": 1,
+          "title_en": "Upadesha",
+          "title_sanskrit": "उपदेशः",
+          "description": "Filed as upadesha chapters; IDs RK.UP.<upadesha>.<verse>. Rasayana-khanda only (PARTIAL).",
+          "chapter_count": 8,
+          "available_chapters": 8,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Upadesha 1",
+              "title_sanskrit": "उपदेशः 1",
+              "path": "samhita/rasaratnakara/upadesha/chapter-01.json",
+              "verse_count": 63,
+              "verification_status": "draft",
+              "sha256": "95037ee74a60d8f733949a74610894c6a3467272997b4d8c06aa02bd72413dad",
+              "bytes": 75347
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Upadesha 2",
+              "title_sanskrit": "उपदेशः 2",
+              "path": "samhita/rasaratnakara/upadesha/chapter-02.json",
+              "verse_count": 154,
+              "verification_status": "draft",
+              "sha256": "16661434cb4aef9d0126450a20e96768aa2cfa898154b09ba26a1b5cd3c08d03",
+              "bytes": 175982
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Upadesha 3",
+              "title_sanskrit": "उपदेशः 3",
+              "path": "samhita/rasaratnakara/upadesha/chapter-03.json",
+              "verse_count": 239,
+              "verification_status": "draft",
+              "sha256": "9d853db5c3238992a46535dd5f1bb7538507bcf91c352ca3ca206b13df2706e1",
+              "bytes": 270953
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Upadesha 4",
+              "title_sanskrit": "उपदेशः 4",
+              "path": "samhita/rasaratnakara/upadesha/chapter-04.json",
+              "verse_count": 128,
+              "verification_status": "draft",
+              "sha256": "7b0b6cc380c7dbbb10e257e67a4447f1a3144b34e2f6e3d47ece19d4ed187599",
+              "bytes": 158095
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Upadesha 5",
+              "title_sanskrit": "उपदेशः 5",
+              "path": "samhita/rasaratnakara/upadesha/chapter-05.json",
+              "verse_count": 84,
+              "verification_status": "draft",
+              "sha256": "88d26cf9ef71402bb57477f256f89858d57fc105ff6a50c5ed72749d2748ca50",
+              "bytes": 95791
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Upadesha 6",
+              "title_sanskrit": "उपदेशः 6",
+              "path": "samhita/rasaratnakara/upadesha/chapter-06.json",
+              "verse_count": 99,
+              "verification_status": "draft",
+              "sha256": "030757068c39aafc75daf4d68f68955af7e84a5cf13dcc1d3956b2fb1de9714c",
+              "bytes": 116918
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Upadesha 7",
+              "title_sanskrit": "उपदेशः 7",
+              "path": "samhita/rasaratnakara/upadesha/chapter-07.json",
+              "verse_count": 86,
+              "verification_status": "draft",
+              "sha256": "895ba47e6b5f719e8922ab08fcc42fe6b271971cd4d37eae14beb375a53fa609",
+              "bytes": 100084
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Upadesha 8",
+              "title_sanskrit": "उपदेशः 8",
+              "path": "samhita/rasaratnakara/upadesha/chapter-08.json",
+              "verse_count": 187,
+              "verification_status": "draft",
+              "sha256": "93eb9f02c7762872c6c5992b0e9bc1c6967bbc8f076c6055325dee0190d6e6a2",
+              "bytes": 218170
+            }
+          ]
+        }
+      ]
     }
   ],
   "tiers": [
@@ -10891,7 +11002,7 @@
       "id": "other_samhita",
       "label": "Other Samhitas & Nighantus",
       "status": "active",
-      "note": "Bhela Samhita bundled as draft (98/120 chapters); Chakradatta, Siddhayoga, Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending) and Rasarnava (18/18) bundled as draft; remaining works Planned / Not yet bundled.",
+      "note": "Bhela Samhita bundled as draft (98/120 chapters); Chakradatta, Siddhayoga, Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending), Rasarnava (18/18) and Rasaratnakara Rasayana-khanda only (8 upadeshas, PARTIAL work) bundled as draft; remaining works Planned / Not yet bundled.",
       "works": [
         {
           "id": "kashyapa",
@@ -10956,6 +11067,13 @@
           "title_en": "Rasarnava",
           "status": "optional",
           "note": "Bundled draft: 18/18 patalas, 2,324 records from SARIT TEI (CC BY-SA 4.0, Ray & Kaviratna 1910); editorial topic notes excised to per-verse notes.",
+          "phase": 3
+        },
+        {
+          "id": "rasaratnakara",
+          "title_en": "Rasaratnakara (Rasayana-khanda)",
+          "status": "optional",
+          "note": "Bundled draft: PARTIAL work, Rasayana-khanda only, 8/8 upadeshas, 1,040 records from SARIT TEI (CC BY-SA 4.0, Acharya & Panashikara 1939); other khandas not imported.",
           "phase": 3
         }
       ]

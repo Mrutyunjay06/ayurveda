@@ -37,7 +37,8 @@
         "chakradatta",
         "siddhayoga",
         "rasa-ratna-samuccaya",
-        "rasarnava"
+        "rasarnava",
+        "rasaratnakara"
       ]
     },
     "grantha_code": {
@@ -54,7 +55,8 @@
         "CD",
         "SY",
         "RR",
-        "RA"
+        "RA",
+        "RK"
       ]
     },
     "sthana": {
@@ -122,7 +124,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY|RR|RA)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY|RR|RA|RK)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
           },
           "grantha": {
             "type": "string",
@@ -139,7 +141,8 @@
               "chakradatta",
               "siddhayoga",
               "rasa-ratna-samuccaya",
-              "rasarnava"
+              "rasarnava",
+              "rasaratnakara"
             ]
           },
           "sthana": {

@@ -428,6 +428,7 @@ function renderLibrary(route) {
             { id: 'rasarnava', label: 'RA' },
             { id: 'rasaratnakara', label: 'RK' },
             { id: 'rasa-hridaya-tantra', label: 'RH' },
+            { id: 'kalyanakaraka', label: 'KK' },
           ]
             .map(
               (f) =>

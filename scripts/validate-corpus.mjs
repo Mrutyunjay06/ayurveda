@@ -35,6 +35,7 @@ const VALID_GRANTHAS = new Map([
   ['rasarnava', 'RA'],
   ['rasaratnakara', 'RK'],
   ['rasa-hridaya-tantra', 'RH'],
+  ['kalyanakaraka', 'KK'],
 ]);
 
 const VERIFICATION_ENUM = new Set(['verified', 'draft']);
@@ -51,7 +52,7 @@ const SHA256_RE = /^[a-f0-9]{64}$/;
 const STHANA_ID_RE = /^[a-z0-9-]+$/;
 const STHANA_CODE_RE = /^[A-Z]{2,3}$/;
 const CHAPTER_FILE_RE = /^chapter-\d{2,3}\.json$/;
-const SHLOKA_ID_RE = /^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY|RR|RA|RK|RH)\.[A-Z]{2,3}\.\d+\.[A-Za-z0-9-]+$/;
+const SHLOKA_ID_RE = /^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY|RR|RA|RK|RH|KK)\.[A-Z]{2,3}\.\d+\.[A-Za-z0-9-]+$/;
 const QUESTION_ID_RE = /^Q\.[A-Z0-9-]+\.[A-Z0-9.-]+$/;
 
 function isNonEmptyString(v) {
@@ -182,7 +183,7 @@ const BROKEN_WORD_CHECKS = [
 const KNOWN_DRAFT_DEFECT_ALLOWLIST = {
   replacement_char: new Set(),
   latin_letter: new Set(['CS.NI.7.21', 'CS.NI.8.22', 'CS.SA.3.4']),
-  orphan_vowel_sign: new Set(['AH.CI.7.70', 'CS.SU.18.7', 'SS.SU.46.134']),
+  orphan_vowel_sign: new Set(['AH.CI.7.70', 'CS.SU.18.7', 'SS.SU.46.134', 'KK.PA.3.60', 'KK.PA.14.39']), // KK: SARIT {??} uncertainty marker before visarga/anusvara, retained verbatim, draft
   broken_word: new Set(['SS.SU.1.14', 'AS.UT.20.5', 'CS.SU.21.4', 'SS.CI.34.11', 'SS.CI.40.59', 'SS.SU.46.79']),
 };
 

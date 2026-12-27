@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T14:47:31.013Z",
-  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA/RK/RH) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE).",
-  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL), Rasa Hridaya Tantra 19/19 bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs.",
+  "generated_at": "2026-12-27T14:53:12.460Z",
+  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA/RK/RH/KK) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE).",
+  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL), Rasa Hridaya Tantra 19/19, Kalyanakaraka 25 paricchedas + appendix bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
     {
       "id": "charaka",
@@ -11154,6 +11154,297 @@
           ]
         }
       ]
+    },
+    {
+      "id": "kalyanakaraka",
+      "code": "KK",
+      "title_en": "Kalyanakaraka",
+      "title_sanskrit": "कल्याणकारकम्",
+      "author": "Ugraditya",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Kalyanakaraka — 25 paricchedas + appendix (Parishishta Rishtadhyaya, chapter 26) from SARIT TEI (CC BY-SA 4.0; Shastri, Solapura/Sholapur 1940). Draft mula only; Hindi commentary not digitized, Hindi headings/footnotes in per-verse notes.",
+      "total_chapters": 26,
+      "edition_provenance": {
+        "primary_edition": "Kalyanakaraka of Ugraditya, ed. Vardhamana Parshvanatha Shastri, Setha Govindaji Ravaji Doshi, Solapura (Sholapur) 1940 (Sakharama Nemachanda Granthamala), via SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0, Copyright 2018 SARIT and Dagmar Wujastyk; EU Horizon 2020 grant 639363, data entry Aurorachana, prepared by Liudmila Olalde)",
+        "year": "1940",
+        "publisher": "Setha Govindaji Ravaji Doshi, Solapura (via SARIT)",
+        "verification_note": "Draft transcription; 26 chapters (25 paricchedas + appendix), 2,459 records; Hindi commentary not digitized, headings/footnotes in notes, prose colophons excluded; pending 1940 print verification."
+      },
+      "sthanas": [
+        {
+          "id": "pariccheda",
+          "code": "PA",
+          "order": 1,
+          "title_en": "Pariccheda",
+          "title_sanskrit": "परिच्छेदः",
+          "description": "Filed as pariccheda chapters 1-25 plus appendix chapter 26; IDs KK.PA.<pariccheda>.<verse>.",
+          "chapter_count": 26,
+          "available_chapters": 26,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Pariccheda 1",
+              "title_sanskrit": "परिच्छेदः 1",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-01.json",
+              "verse_count": 49,
+              "verification_status": "draft",
+              "sha256": "b1637cbcfbd21c2bad989b87f4ca48538d2a4057a573b3ddff5d1cd7fb618a22",
+              "bytes": 76601
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Pariccheda 2",
+              "title_sanskrit": "परिच्छेदः 2",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-02.json",
+              "verse_count": 60,
+              "verification_status": "draft",
+              "sha256": "6b2ae4b101ee6a9a6486e1825918989d1f9720f729f21543412407c7193af1ba",
+              "bytes": 92961
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Pariccheda 3",
+              "title_sanskrit": "परिच्छेदः 3",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-03.json",
+              "verse_count": 69,
+              "verification_status": "draft",
+              "sha256": "8ec0e1ac8dafe314e2c4b9ed012cbffc07080cf8e30bf56531415b602769b9de",
+              "bytes": 107856
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Pariccheda 4",
+              "title_sanskrit": "परिच्छेदः 4",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-04.json",
+              "verse_count": 48,
+              "verification_status": "draft",
+              "sha256": "65af27e1221083bac5ba33770c33a57918bf4f7962e9eaeb07eb3bb6c7eed6a6",
+              "bytes": 100084
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Pariccheda 5",
+              "title_sanskrit": "परिच्छेदः 5",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-05.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "d8e0a5602402de0f97ab3226a60d62754d12bec0fd8afdf01c0378f777a57922",
+              "bytes": 78257
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Pariccheda 6",
+              "title_sanskrit": "परिच्छेदः 6",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-06.json",
+              "verse_count": 67,
+              "verification_status": "draft",
+              "sha256": "8d947f5713434f395b872fd171bc00c3fd847088d638b9d01e3a60502c8ab22f",
+              "bytes": 119128
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Pariccheda 7",
+              "title_sanskrit": "परिच्छेदः 7",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-07.json",
+              "verse_count": 63,
+              "verification_status": "draft",
+              "sha256": "2e015a66a88f4d7bb8832bc477380e40aad64af5eec225180c318d94d9a14464",
+              "bytes": 99046
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Pariccheda 8",
+              "title_sanskrit": "परिच्छेदः 8",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-08.json",
+              "verse_count": 73,
+              "verification_status": "draft",
+              "sha256": "a1ec54e018f232f8575c979b7cccd14461b77b77898b490f08bc427914e08aa3",
+              "bytes": 137173
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Pariccheda 9",
+              "title_sanskrit": "परिच्छेदः 9",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-09.json",
+              "verse_count": 103,
+              "verification_status": "draft",
+              "sha256": "0a241fa52e35fb065f8b92b62e67a2f15b206069eeab9245e2130d8c67502696",
+              "bytes": 173407
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Pariccheda 10",
+              "title_sanskrit": "परिच्छेदः 10",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-10.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "fb9ef143268f2dcad9c41d5eb7d19e531971243a65342c7af4fd4c9351d51b2b",
+              "bytes": 63353
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Pariccheda 11",
+              "title_sanskrit": "परिच्छेदः 11",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-11.json",
+              "verse_count": 178,
+              "verification_status": "draft",
+              "sha256": "671bb8bc508fad1ebd5ba13536e1d8f8eed19882b11bbdbe83893ad4f95f0be6",
+              "bytes": 272797
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Pariccheda 12",
+              "title_sanskrit": "परिच्छेदः 12",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-12.json",
+              "verse_count": 136,
+              "verification_status": "draft",
+              "sha256": "67c7b29931d3bf5a63d357a823c9c1b008201f031c14e1be37d3e7f5dc38bc36",
+              "bytes": 192211
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Pariccheda 13",
+              "title_sanskrit": "परिच्छेदः 13",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-13.json",
+              "verse_count": 91,
+              "verification_status": "draft",
+              "sha256": "c95538c6612280bb7aed7862bf56bc8d7768455e852f3dff939a2fe6e4696cbe",
+              "bytes": 139746
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Pariccheda 14",
+              "title_sanskrit": "परिच्छेदः 14",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-14.json",
+              "verse_count": 68,
+              "verification_status": "draft",
+              "sha256": "16a5ca654d3a0f0f94d7232362a0b7fe5b9fde4949173c2fdeb4fcf9270fee54",
+              "bytes": 120550
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Pariccheda 15",
+              "title_sanskrit": "परिच्छेदः 15",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-15.json",
+              "verse_count": 290,
+              "verification_status": "draft",
+              "sha256": "cd73cfcfd9e7fe7a180c9dffea2cb22e2fd204c775ab63eecdded62a13c79fc1",
+              "bytes": 462644
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Pariccheda 16",
+              "title_sanskrit": "परिच्छेदः 16",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-16.json",
+              "verse_count": 101,
+              "verification_status": "draft",
+              "sha256": "896c383a72c773be11ff2df7404a85d92498f70c3d66bcd8d083e0acb2387328",
+              "bytes": 161037
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Pariccheda 17",
+              "title_sanskrit": "परिच्छेदः 17",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-17.json",
+              "verse_count": 120,
+              "verification_status": "draft",
+              "sha256": "7580f615bfa92e80a0ecb8221cf801a7bb8cc1c7fddcee8d74ce8ee0d35922c5",
+              "bytes": 182001
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Pariccheda 18",
+              "title_sanskrit": "परिच्छेदः 18",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-18.json",
+              "verse_count": 137,
+              "verification_status": "draft",
+              "sha256": "36b474e9dad48df6f22a6a35c932b7de9ea2ce4771faa50d59bcc5cff951e846",
+              "bytes": 211092
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Pariccheda 19",
+              "title_sanskrit": "परिच्छेदः 19",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-19.json",
+              "verse_count": 148,
+              "verification_status": "draft",
+              "sha256": "421a625744069b3e5d74cb8ecac8264edfda1e39ee035727c67575ebb084a469",
+              "bytes": 250148
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Pariccheda 20",
+              "title_sanskrit": "परिच्छेदः 20",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-20.json",
+              "verse_count": 92,
+              "verification_status": "draft",
+              "sha256": "3a02758ecbf73001d68b43c19d3881e4f40c8814512b251a5cdcdf8630d3f6e4",
+              "bytes": 175911
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Pariccheda 21",
+              "title_sanskrit": "परिच्छेदः 21",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-21.json",
+              "verse_count": 66,
+              "verification_status": "draft",
+              "sha256": "06654762356d9555562a26b38a4040fab2032e9f1ea82a58e9d9857154219b61",
+              "bytes": 142356
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Pariccheda 22",
+              "title_sanskrit": "परिच्छेदः 22",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-22.json",
+              "verse_count": 169,
+              "verification_status": "draft",
+              "sha256": "2fa9963ba62420c5723543f581d3075e1411af40d4f72f6be52aabf41b75bfaa",
+              "bytes": 294008
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Pariccheda 23",
+              "title_sanskrit": "परिच्छेदः 23",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-23.json",
+              "verse_count": 108,
+              "verification_status": "draft",
+              "sha256": "a3f1dbeb8375f046a7cb6d4e329fc582f3de1e22e7df1c65ea57abc5ace62b33",
+              "bytes": 192040
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Pariccheda 24",
+              "title_sanskrit": "परिच्छेदः 24",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-24.json",
+              "verse_count": 56,
+              "verification_status": "draft",
+              "sha256": "4fae78697f02b5d83c6e690d0b8bc7096e72fc05cae20708faccd91bf9a3fd24",
+              "bytes": 97257
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Pariccheda 25",
+              "title_sanskrit": "परिच्छेदः 25",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-25.json",
+              "verse_count": 57,
+              "verification_status": "draft",
+              "sha256": "56c45d74c3010e1125ddec4b052a5c24fb99b8f219a572c07c752d049c50f770",
+              "bytes": 103110
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Appendix: Parishishta Rishtadhyaya",
+              "title_sanskrit": "परिशिष्टरिष्टाध्यायः",
+              "path": "samhita/kalyanakaraka/pariccheda/chapter-26.json",
+              "verse_count": 37,
+              "verification_status": "draft",
+              "sha256": "ae381ea7384c584b2941a33abbede57eee9a56e8e421566139a7d6d75d27ecf6",
+              "bytes": 62875
+            }
+          ]
+        }
+      ]
     }
   ],
   "tiers": [
@@ -11223,7 +11514,7 @@
       "id": "other_samhita",
       "label": "Other Samhitas & Nighantus",
       "status": "active",
-      "note": "Bhela Samhita bundled as draft (98/120 chapters); Chakradatta, Siddhayoga, Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending), Rasarnava (18/18) Rasaratnakara Rasayana-khanda only (8 upadeshas, PARTIAL work) and Rasa Hridaya Tantra (19/19 avabodhas) bundled as draft; remaining works Planned / Not yet bundled.",
+      "note": "Bhela Samhita bundled as draft (98/120 chapters); Chakradatta, Siddhayoga, Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending), Rasarnava (18/18) Rasaratnakara Rasayana-khanda only (8 upadeshas, PARTIAL work) Rasa Hridaya Tantra (19/19 avabodhas) and Kalyanakaraka (25 paricchedas + appendix) bundled as draft; remaining works Planned / Not yet bundled.",
       "works": [
         {
           "id": "kashyapa",
@@ -11302,6 +11593,13 @@
           "title_en": "Rasa Hridaya Tantra",
           "status": "optional",
           "note": "Bundled draft: 19/19 avabodhas, 513 records from SARIT TEI (CC BY-SA 4.0, Kale & Daulatarama 1989); Mugdhāvabodhinī commentary excluded.",
+          "phase": 3
+        },
+        {
+          "id": "kalyanakaraka",
+          "title_en": "Kalyanakaraka",
+          "status": "optional",
+          "note": "Bundled draft: 25 paricchedas + appendix (chapter 26), 2,459 records from SARIT TEI (CC BY-SA 4.0, Shastri, Solapura 1940); Hindi commentary not digitized.",
           "phase": 3
         }
       ]

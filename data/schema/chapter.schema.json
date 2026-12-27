@@ -39,7 +39,8 @@
         "rasa-ratna-samuccaya",
         "rasarnava",
         "rasaratnakara",
-        "rasa-hridaya-tantra"
+        "rasa-hridaya-tantra",
+        "kalyanakaraka"
       ]
     },
     "grantha_code": {
@@ -58,7 +59,8 @@
         "RR",
         "RA",
         "RK",
-        "RH"
+        "RH",
+        "KK"
       ]
     },
     "sthana": {
@@ -126,7 +128,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY|RR|RA|RK|RH)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY|RR|RA|RK|RH|KK)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
           },
           "grantha": {
             "type": "string",
@@ -145,7 +147,8 @@
               "rasa-ratna-samuccaya",
               "rasarnava",
               "rasaratnakara",
-              "rasa-hridaya-tantra"
+              "rasa-hridaya-tantra",
+        "kalyanakaraka"
             ]
           },
           "sthana": {

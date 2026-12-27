@@ -1,9 +1,19 @@
 {
   "schema_version": "1.0.0",
   "qbank_version": "0.1.0",
-  "generated_at": "2026-12-27T18:14:05.322Z",
+  "generated_at": "2026-12-27T18:31:59.834Z",
   "notes": "Starter Q-Bank manifest for AIAPGET, UPSC, and State PSC tracks. SHA-256 checksums and shard counts are maintained by scripts/update-manifest.mjs.",
   "shards": [
+    {
+      "exam": "aiapget",
+      "subject": "pyq-2019",
+      "title": "AIAPGET 2019 Ayurveda PYQs (Provisional Key Only - Disputed, Excluded)",
+      "path": "qbank/aiapget/pyq-2019.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "a4ddae375a424763d436c270e46f404e41378b7b69983d7363dcdaeb5c001cfa",
+      "bytes": 278377
+    },
     {
       "exam": "aiapget",
       "subject": "pyq-2020",
@@ -86,6 +96,316 @@
     },
     {
       "exam": "state-psc",
+      "subject": "kerala-ap-agada-2022",
+      "title": "Kerala PSC 2022 · Assistant Professor in Agadatantra PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-agada-2022.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "150c397f23944791a1baa209ba84beeb895a4900530758b0ed14b80230bf58bf",
+      "bytes": 176147
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-agada-2023",
+      "title": "Kerala PSC 2023 · Assistant Professor in Agadatantra and Vidhi Ayurveda PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-agada-2023.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "351aca72ded5a8af80e35924c457204e68d8779298387c6357ed6eb40bb95d5f",
+      "bytes": 182645
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-dravyaguna-2022",
+      "title": "Kerala PSC 2022 · Assistant Professor in Dravyaguna PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-dravyaguna-2022.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "0ed7ee3367122bb8050a674fcfc7090832e29a7b23c14a374380e1b187ae52d1",
+      "bytes": 183802
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-dravyaguna-2023-da",
+      "title": "Kerala PSC 2023 · Assistant Professor in Dravyaguna (DA Reservation) PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-dravyaguna-2023-da.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "82d6ada23661e22488e8d8d024b2704b118abd9dc51cbdf7f616b73052c83c06",
+      "bytes": 178919
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-dravyaguna-2025",
+      "title": "Kerala PSC 2025 · Assistant Professor in Dravyaguna PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-dravyaguna-2025.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "848f79e444eec7828652ffe31d3d03bda09d5f27b6affec1ff846f0a1915f59d",
+      "bytes": 179220
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-kaumarabhritya-2022",
+      "title": "Kerala PSC 2022 · Assistant Professor in Kaumarabhritya PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-kaumarabhritya-2022.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "d59d0f8130db08b50ce2a5c7d6ac272fa8ae33c39242c13843a1660237980839",
+      "bytes": 174718
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-kayachikitsa-2022",
+      "title": "Kerala PSC 2022 · Assistant Professor in Kayachikitsa PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-kayachikitsa-2022.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "2bd24baf9c0efac3318c557cfd86437545b4acceb33c16764da9b43dd1032756",
+      "bytes": 179307
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-kayachikitsa-2023-da",
+      "title": "Kerala PSC 2023 · Assistant Professor in Kayachikitsa (DA Reservation) PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-kayachikitsa-2023-da.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "84646ee1bb3efd4c63fc6e9e3b57fdea1fb988094153e468c2d0d7565a6c1a0b",
+      "bytes": 182343
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-kriya-2022",
+      "title": "Kerala PSC 2022 · Assistant Professor in Kriya Sharir PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-kriya-2022.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "4d11da0d145abe1a82686eb53efae258f7e8eda295a16d915f1aee21c3b65e2a",
+      "bytes": 183334
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-panchakarma-2022",
+      "title": "Kerala PSC 2022 · Assistant Professor in Panchakarma (NCA-SC) PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-panchakarma-2022.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "a84c66c07de45fb23501a700bc3e1d7c34cec703151dfddc6d628dd30de5f09d",
+      "bytes": 181455
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-panchakarma-2024",
+      "title": "Kerala PSC 2024 · Assistant Professor in Panchakarma PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-panchakarma-2024.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "3b4434ee8b8b3cff9a81e5269ee0b1d6f5803726ffd5318336bb5aa44af4837c",
+      "bytes": 186603
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-prasuti-2022",
+      "title": "Kerala PSC 2022 · Assistant Professor in Prasuti and Strirog PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-prasuti-2022.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "0ea21b1ef225ef60cd4e370c11ad887632ab8ac120433293875b126d32529530",
+      "bytes": 171623
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-prasuti-2023",
+      "title": "Kerala PSC 2023 · Assistant Professor in Prasuti and Strirog PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-prasuti-2023.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "ea84a58bdeaaefa22422190d0b7743408e5ca9ccde78e5c328a2616203f570fe",
+      "bytes": 191786
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-rachana-2022",
+      "title": "Kerala PSC 2022 · Assistant Professor in Rachana Sharir PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-rachana-2022.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "51bbf3394b8ee74036b0bb902cde77891e42d4c49c5f77c2362822cb20bb10a3",
+      "bytes": 177043
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-rachana-2024-nca",
+      "title": "Kerala PSC 2024 · Assistant Professor in Rachana Sharir (NCA-LC/AI) PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-rachana-2024-nca.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "9f2fdac0dade4f694aa9035e856dd1bbcd80a6d7142ad9958ee182c637c11e34",
+      "bytes": 178166
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-rachana-2025",
+      "title": "Kerala PSC 2025 · Assistant Professor in Rachana Sharir PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-rachana-2025.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "548be6f7743cfcd3eb6a87cdcf828bf5bedc8f053a004ad3ee985b771ad2894b",
+      "bytes": 181250
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-rasashastra-2022",
+      "title": "Kerala PSC 2022 · Assistant Professor in Rasasasthra and Bhaishajyakalpana PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-rasashastra-2022.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "9632c322fa5d04d78dea052e900056547ba3564d2a79be0e8bdb1d0dd978ffc2",
+      "bytes": 189923
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-rasashastra-2023",
+      "title": "Kerala PSC 2023 · Assistant Professor in Rasasasthra and Bhaishajyakalpana PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-rasashastra-2023.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "23cf1906304321783b3226a8a2390d20e8d1437e2def49ada300db4fba364124",
+      "bytes": 193209
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-roganidan-2022",
+      "title": "Kerala PSC 2022 · Assistant Professor in Roganidan PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-roganidan-2022.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "dc8b1a3eef6853c5cd66ff9fa573347dceb92a5159c57d2db8b0ed8b8d829bf3",
+      "bytes": 168290
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-samhita-2024",
+      "title": "Kerala PSC 2024 · Assistant Professor in Samhita Sanskrit Siddhanta PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-samhita-2024.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "1b7e621d42749ce19a85f4514eb322315b86cb5ff417aa05715cdaf4ecf9999a",
+      "bytes": 186559
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-shalakya-2022",
+      "title": "Kerala PSC 2022 · Assistant Professor in Shalakaya Tantra PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-shalakya-2022.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "96b2e8ccf2d15e4edd7f6efb3c969e7e00be10b1de755003a950c63ce087bb77",
+      "bytes": 172103
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-shalakya-2023",
+      "title": "Kerala PSC 2023 · Assistant Professor in Shalakya Tantra PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-shalakya-2023.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "125fb606fe2b584584503da0aef42baefe5f564a614c0952df8256db87974386",
+      "bytes": 193547
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-shalya-2022",
+      "title": "Kerala PSC 2022 · Assistant Professor in Shalya Tantra PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-shalya-2022.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "bc7ea0f5a29c2d0cffd045a62c8574a30cd54bd633d6723c401c2caa96904a72",
+      "bytes": 183328
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-shalya-2023-da",
+      "title": "Kerala PSC 2023 · Assistant Professor in Shalya Tantra (DA Reservation) PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-shalya-2023-da.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "e6943e06bf94cf606ad2e6be3ca9672ee80fc5b7fef90a1cccc6f6cc521e13f5",
+      "bytes": 214766
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-swastha-2022",
+      "title": "Kerala PSC 2022 · Assistant Professor in Swastha Vrita PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-swastha-2022.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "1a01f034ff9b1d8a778f6798249433b5470a295b3a7bbe0276f80e75b45e017c",
+      "bytes": 173529
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-ap-swastha-2023-da",
+      "title": "Kerala PSC 2023 · Assistant Professor in Swasthavritha (DA Reservation) PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-ap-swastha-2023-da.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "81c81e044503b90a878aa34097700ccdb08bef8decf68022860f7ca4a538a77c",
+      "bytes": 194355
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-mo-marma-2023",
+      "title": "Kerala PSC 2023 · Medical Officer (Marma) ISM PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-mo-marma-2023.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "68ad01d3ce3e321d2563a73d89dff1ffaeeccc66ad86f8dc478f97f81daacf93",
+      "bytes": 200275
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-mo-marma-2026",
+      "title": "Kerala PSC 2026 · Medical Officer MARMA ISM PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-mo-marma-2026.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "12b8ca2ceb4a098b01949730a5d85478673cac148f92861fedf876f76cbf3c48",
+      "bytes": 187628
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-mo-netra-2025",
+      "title": "Kerala PSC 2025 · Medical Officer (NETRA) ISM PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-mo-netra-2025.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "8024f26e7d9c2a612bd1a8f9f80a16ddb87264f0d1e695a92edcd31f463e55da",
+      "bytes": 184247
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-mo-panchakarma-2024",
+      "title": "Kerala PSC 2024 · Medical Officer (Panchakarma) PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-mo-panchakarma-2024.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "268bb41974f4abe5d21e0f7f904ccb0b0b97ad0783e26312d763e8e1f4c1693a",
+      "bytes": 172950
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-mo-visha-2024",
+      "title": "Kerala PSC 2024 · Medical Officer (Visha) PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-mo-visha-2024.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "c9cd609128958c5e8fe100b113902f4f53d173f44ebf3667c83a1477a9f0753c",
+      "bytes": 192660
+    },
+    {
+      "exam": "state-psc",
       "subject": "kerala-pyq-2014",
       "title": "Kerala PSC 2014 · Medical Officer (Ayurveda) PYQs (Official Paper + Final Key, Draft)",
       "path": "qbank/state-psc/kerala-pyq-2014.json",
@@ -133,6 +453,16 @@
       "verification_status": "ai_assisted",
       "sha256": "a9ae440cba51f7acee55a0d57556ec8462291e5b6b53d80b3eab052912744b8e",
       "bytes": 176839
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-research-officer-2024",
+      "title": "Kerala PSC 2024 · Research Officer Ayurveda PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-research-officer-2024.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "0ea8354097b601d69e440f6ab7a486c85f32dd3534f75ec8f13c7e9a31a5318a",
+      "bytes": 191969
     },
     {
       "exam": "upsc",

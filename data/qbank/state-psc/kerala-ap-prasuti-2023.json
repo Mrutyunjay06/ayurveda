@@ -657,14 +657,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 10,
       "subject": "prasuti-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.10.57"
+      ],
       "prompt": "In Garbhasphurana, ______ is used.",
       "options": [
         "Varanadi",
@@ -692,6 +694,14 @@
           "q_no": 16,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-07/final_answer_key__asst__professor_prsauti_and_strirog.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-07/final_answer_key__asst__professor_prsauti_and_strirog.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.10.57",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) garbhasfuran and answer term(s) utpalad"
         }
       ]
     },

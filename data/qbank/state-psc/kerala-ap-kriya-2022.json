@@ -399,14 +399,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sharirasthana",
+      "adhyaya": 6,
       "subject": "kriya-sharira",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.SA.6.28"
+      ],
       "prompt": "Ahara raso _________ vikshiptho yada swam saptasu dhatwagnishu kramat pachayamana satmyabhava prachuthi samanatharameva praptha rakthadi dhatu sanjakaha. Fill in the blank of this sloka as told in Ashtanga sangraha, Sareera stana in the context of Rakthadi dhatu formation.",
       "options": [
         "Sneha",
@@ -434,6 +436,14 @@
           "q_no": 10,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key__asst_pro.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key__asst_pro.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.SA.6.28",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dhatvagnis, kram, saptas (score 23.5, margin 8.8, grantha named in prompt)"
         }
       ]
     },
@@ -2205,14 +2215,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 21,
       "subject": "kriya-sharira",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.21.33"
+      ],
       "prompt": "Which of the statements are false in the context of stana samshrya as per Susrutha Samhita? i. Kupitha dosha if takes position in medhra causes upadamsha, sookadosha ii. Kupita dosha takes position in twak, mamsa and sonita causes kundra roga, kushta iii. Kupita roga if takes position in vasthi causes prameha, ashmari and gulma iv. Kupita roga if takes position in pada causes shleepada and vidradi",
       "options": [
         "i and ii are false",
@@ -2240,6 +2252,14 @@
           "q_no": 52,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key__asst_pro.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key__asst_pro.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.21.33",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens prameh, slipad, sukados, vidrad (score 35.5, margin 10.7, grantha named in prompt)"
         }
       ]
     },
@@ -2850,14 +2870,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sharirasthana",
+      "adhyaya": 6,
       "subject": "kriya-sharira",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.SA.6.29"
+      ],
       "prompt": "Which statement is true as per Ahstanga sangraha regarding Sars Kitta Vivechana context?",
       "options": [
         "Sara of rasa is Rakta and Mala is Kapha and Jala",
@@ -2885,6 +2907,14 @@
           "q_no": 67,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key__asst_pro.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key__asst_pro.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.SA.6.29",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) kitt, vivecan and answer term(s) lasik"
         }
       ]
     },

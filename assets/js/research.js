@@ -122,7 +122,7 @@ export const RESEARCH_LAYER_PLACEHOLDERS = [
     id: 'commentaries',
     title: 'Commentaries & Variants',
     status: 'planned',
-    detail: '0 commentary records bundled yet (target schema: Cakrapāṇi, Ḍalhaṇa, Aruṇadatta/Hemādri & pāṭhabheda notes).',
+    detail: 'Commentary layer pilot bundled: Aruṇadatta + Hemādri on AH.SU.1 (see manifest count). Target: Cakrapāṇi, Ḍalhaṇa & pāṭhabheda notes.',
   },
   {
     id: 'glossary',

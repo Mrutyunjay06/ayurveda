@@ -32,6 +32,32 @@
     "notes": {
       "type": "string"
     },
+    "commentaries": {
+      "type": "array",
+      "description": "Commentary (tika) layer index; separate from mula granthas, never counted in verse totals.",
+      "items": {
+        "type": "object",
+        "required": ["grantha", "commentator_id", "sthana", "adhyaya", "path", "record_count", "sha256", "bytes"],
+        "additionalProperties": false,
+        "properties": {
+          "grantha": { "type": "string" },
+          "grantha_code": { "type": "string" },
+          "commentator": { "type": "string" },
+          "commentator_id": { "type": "string" },
+          "work": { "type": "string" },
+          "sthana": { "type": "string" },
+          "sthana_code": { "type": "string" },
+          "adhyaya": { "type": "integer", "minimum": 1 },
+          "path": { "type": "string", "pattern": "^commentary/.+/chapter-\\d{2,3}\\.json$" },
+          "record_count": { "type": "integer", "minimum": 0 },
+          "mapped_count": { "type": "integer", "minimum": 0 },
+          "unmapped_count": { "type": "integer", "minimum": 0 },
+          "verification_status": { "type": "string", "enum": ["draft", "verified", "mixed"] },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
     "tiers": {
       "type": "array",
       "minItems": 1,

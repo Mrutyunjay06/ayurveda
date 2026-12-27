@@ -916,6 +916,101 @@ export function validateCorpus({
     walk(samhitaRoot);
   }
 
+  // ---- Commentary (tika) Layer Validation ----
+  // Separate layer under data/commentary/: never counted in mula totals.
+  let commentaryFileCount = 0;
+  let commentaryRecordCount = 0;
+  let commentaryMappedCount = 0;
+  let commentaryUnmappedCount = 0;
+  {
+    const listed = new Set();
+    const seenComIds = new Set();
+    for (const meta of manifest.commentaries || []) {
+      const absPath = path.join(dataDir, meta.path);
+      listed.add(path.normalize(absPath));
+      if (!fs.existsSync(absPath)) {
+        errors.push(`manifest.commentaries: missing file data/${meta.path}`);
+        continue;
+      }
+      const buf = fs.readFileSync(absPath);
+      if (crypto.createHash('sha256').update(buf).digest('hex') !== meta.sha256) {
+        errors.push(`manifest.commentaries: sha256 mismatch for data/${meta.path} (run npm run manifest:update)`);
+      }
+      if (typeof meta.bytes === 'number' && meta.bytes !== buf.length) {
+        errors.push(`manifest.commentaries: bytes mismatch for data/${meta.path}`);
+      }
+      let doc;
+      try { doc = JSON.parse(buf.toString('utf8')); } catch (err) {
+        errors.push(`data/${meta.path}: invalid JSON (${err.message})`);
+        continue;
+      }
+      const ctx = `data/${meta.path}`;
+      if (doc.layer !== 'commentary') errors.push(`${ctx}: layer must be "commentary"`);
+      if (!VALID_GRANTHAS.has(doc.grantha)) errors.push(`${ctx}: invalid grantha "${doc.grantha}"`);
+      if (!isNonEmptyString(doc.commentator) || !isNonEmptyString(doc.work)) {
+        errors.push(`${ctx}: commentator/work must be non-empty`);
+      }
+      if (!LICENCE_TAG_RE.test(String(doc.licence || ''))) {
+        errors.push(`${ctx} [missing_licence_tag]: licence lacks CC0/CC BY/public-domain tag`);
+      }
+      if (strictSourceAllowlist && !APPROVED_SOURCE_RULES.some((r) => r.test(String(doc.source_edition || '')))) {
+        errors.push(`${ctx} [unapproved_source]: source_edition matches no approved source rule`);
+      }
+      const records = Array.isArray(doc.records) ? doc.records : [];
+      if (records.length !== meta.record_count) {
+        errors.push(`${ctx}: record_count (${meta.record_count}) != actual (${records.length})`);
+      }
+      for (const r of records) {
+        const rCtx = `${ctx} -> ${r?.id || '(no id)'}`;
+        if (!/^COM\.[A-Z]{3}\.[A-Z]{2,3}\.[A-Z]{2,3}\.\d+\.\d+$/.test(String(r?.id || ''))) {
+          errors.push(`${rCtx}: id fails commentary ID pattern`);
+        } else if (seenComIds.has(r.id)) {
+          errors.push(`${rCtx}: duplicate commentary id`);
+        } else seenComIds.add(r.id);
+        if (!Array.isArray(r.verse_refs)) {
+          errors.push(`${rCtx}: verse_refs must be an array`);
+          continue;
+        }
+        for (const ref of r.verse_refs) {
+          if (!SHLOKA_ID_RE.test(String(ref))) errors.push(`${rCtx}: invalid verse_ref "${ref}"`);
+          else if (!seenGlobalIds.has(ref)) errors.push(`${rCtx} [wrong_verse_link]: verse_ref "${ref}" not in corpus`);
+        }
+        const expected = r.verse_refs.length === 1 ? 'exact' : r.verse_refs.length > 1 ? 'range' : 'unmapped';
+        if (r.alignment_confidence !== expected) {
+          errors.push(`${rCtx}: alignment_confidence "${r.alignment_confidence}" != "${expected}" for ${r.verse_refs.length} ref(s)`);
+        }
+        if (!isNonEmptyString(r.text_iast) || !isNonEmptyString(r.text_devanagari)) {
+          errors.push(`${rCtx}: text_iast/text_devanagari must be non-empty`);
+        }
+        if ((r.text_iast || '').includes('�') || (r.text_devanagari || '').includes('�')) {
+          errors.push(`${rCtx} [replacement_char]: U+FFFD in commentary text`);
+        }
+        if (enforceZeroVerified && r.verification_status === 'verified') {
+          errors.push(`${rCtx} [unapproved_verified_status]: commentary must remain "draft" (0 verified gate)`);
+        } else if (!VERIFICATION_ENUM.has(r.verification_status)) {
+          errors.push(`${rCtx}: invalid verification_status "${r.verification_status}"`);
+        }
+        commentaryRecordCount += 1;
+        if (r.verse_refs.length > 0) commentaryMappedCount += 1;
+        else commentaryUnmappedCount += 1;
+      }
+      commentaryFileCount += 1;
+    }
+    const comRoot = path.join(dataDir, 'commentary');
+    if (fs.existsSync(comRoot)) {
+      const walk = (dir) => {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, entry.name);
+          if (entry.isDirectory()) walk(full);
+          else if (CHAPTER_FILE_RE.test(entry.name) && !listed.has(path.normalize(full))) {
+            errors.push(`Unindexed commentary file: ${path.relative(rootDir, full)} (run npm run manifest:update)`);
+          }
+        }
+      };
+      walk(comRoot);
+    }
+  }
+
   // ---- Q-Bank Manifest & Shards Validation ----
   let qShardCount = 0;
   let questionCount = 0;
@@ -1069,6 +1164,10 @@ export function validateCorpus({
       qVerifiedCount,
       qDraftCount,
       qAiAssistedCount,
+      commentaryFileCount,
+      commentaryRecordCount,
+      commentaryMappedCount,
+      commentaryUnmappedCount,
     },
   };
 }
@@ -1091,7 +1190,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (result.ok) {
     const s = result.stats;
     console.log(
-      `PASS: Corpus valid (${s.chapterCount} chapters, ${s.verseCount} shlokas: ${s.verifiedCount} verified, ${s.draftCount} draft) · Q-Bank valid (${s.qShardCount} shards, ${s.questionCount} questions: ${s.qVerifiedCount} verified, ${s.qDraftCount} draft, ${s.qAiAssistedCount} ai_assisted).`
+      `PASS: Corpus valid (${s.chapterCount} chapters, ${s.verseCount} shlokas: ${s.verifiedCount} verified, ${s.draftCount} draft) · Commentary valid (${s.commentaryFileCount} files, ${s.commentaryRecordCount} tika records: ${s.commentaryMappedCount} mapped, ${s.commentaryUnmappedCount} unmapped, 0 verified) · Q-Bank valid (${s.qShardCount} shards, ${s.questionCount} questions: ${s.qVerifiedCount} verified, ${s.qDraftCount} draft, ${s.qAiAssistedCount} ai_assisted).`
     );
     process.exit(0);
   } else {

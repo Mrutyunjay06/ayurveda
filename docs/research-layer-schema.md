@@ -39,21 +39,39 @@ Queries across **cached/loaded chapters** from `charaka`, `sushruta`,
 `ashtanga-hridaya`, and `ashtanga-sangraha` with grantha filter chips (`All`,
 `CS`, `SS`, `AH`, `AS`). Never eagerly downloads the full 52.55 MB corpus.
 
-## 4. Commentaries & Variants (Planned — 0 Bundled Records)
-Target schema (future non-breaking JSON shard under `data/commentaries/`):
+## 4. Commentaries & Variants (Pilot Bundled — batch 101)
+Bundled pilot: Aruṇadatta *Sarvāṅgasundarā* (54 records) + Hemādri
+*Āyurvedarasāyana* (53 records) on AH.SU.1, from Sushruta Project eTexts
+`astangahrdaya-full.xml` (**CC0 1.0**), all draft. Files live at
+`data/commentary/<grantha>/<commentator>/<sthana>/chapter-XX.json`
+(schema: `data/schema/commentary.schema.json`), indexed in
+`manifest.commentaries` by `scripts/update-manifest.mjs`, validated by
+`scripts/validate-corpus.mjs` (verse_refs must exist in corpus,
+confidence must match ref count, 0-verified gate). The reader verse
+drawer has a **Tika** tab listing commentators whose `verse_refs`
+include the verse; Devanagari always, IAST follows the reader toggle.
+Commentary is a separate layer: **never counted in mula totals and
+excluded from default search**.
+
+Record shape:
 ```json
 {
-  "id": "COM.CAKRA.CS.SU.1.1",
-  "shloka_ref": "CS.SU.1.1",
-  "commentator": "Chakrapanidatta",
-  "work": "Ayurveda Dipika",
-  "text_devanagari": "",
-  "variant_notes": [],
-  "source_edition": "",
-  "licence": "",
-  "verification_status": "draft"
+  "id": "COM.ARU.AH.SU.1.2",
+  "verse_refs": ["AH.SU.1.1"],
+  "commentator": "Aruṇadatta",
+  "work": "Sarvāṅgasundarā",
+  "text_iast": "...",
+  "text_devanagari": "...",
+  "alignment_confidence": "exact | range | unmapped",
+  "source_edition": "...",
+  "licence": "CC0 1.0 Universal (public domain dedication)",
+  "verification_status": "draft",
+  "notes": ""
 }
 ```
+Alignment is verse-range level: a commentary block maps to the verse(s)
+ending in the preceding TEI mula block. `unmapped` (empty `verse_refs`)
+is used for prefaces and gadya prose with no corpus verse — never forced.
 
 ## 5. Dravya & Term Glossary (Planned — 0 Bundled Records)
 Target schema (future shard under `data/glossary/`):

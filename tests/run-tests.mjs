@@ -153,19 +153,24 @@ test('manifest.webmanifest is valid standalone manifest with existing icons', ()
   }
 });
 
-test('Manifest contains Brihat Trayi + Phase 2 Ashtanga Sangraha + Phase 3 Bhela (98/120)', () => {
+test('Manifest contains Brihat Trayi + Phase 2 Ashtanga Sangraha/Madhava Nidana + Phase 3 Bhela (98/120)', () => {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manifest.json'), 'utf8'));
   const ids = m.granthas.map((g) => g.id);
-  assert.deepEqual(ids, ['charaka', 'sushruta', 'ashtanga-hridaya', 'ashtanga-sangraha', 'bhela']);
+  assert.deepEqual(ids, ['charaka', 'sushruta', 'ashtanga-hridaya', 'ashtanga-sangraha', 'madhava-nidana', 'bhela']);
   assert.equal(m.granthas[0].total_chapters, 120);
   assert.equal(m.granthas[1].total_chapters, 186);
   assert.equal(m.granthas[2].total_chapters, 120);
   assert.equal(m.granthas[3].phase, 2);
   assert.equal(m.granthas[3].is_brihat_trayi, false);
-  assert.equal(m.granthas[4].total_chapters, 120);
-  assert.equal(m.granthas[4].phase, 3);
-  assert.equal(m.granthas[4].sthanas.reduce((a, s) => a + s.available_chapters, 0), 98);
-  assert.equal(m.granthas[4].sthanas.reduce((a, s) => a + s.chapters.reduce((x, c) => x + c.verse_count, 0), 0), 2819);
+  assert.equal(m.granthas[4].total_chapters, 70);
+  assert.equal(m.granthas[4].phase, 2);
+  assert.equal(m.granthas[4].is_brihat_trayi, false);
+  assert.equal(m.granthas[4].sthanas.reduce((a, s) => a + s.available_chapters, 0), 70);
+  assert.equal(m.granthas[4].sthanas.reduce((a, s) => a + s.chapters.reduce((x, c) => x + c.verse_count, 0), 0), 1579);
+  assert.equal(m.granthas[5].total_chapters, 120);
+  assert.equal(m.granthas[5].phase, 3);
+  assert.equal(m.granthas[5].sthanas.reduce((a, s) => a + s.available_chapters, 0), 98);
+  assert.equal(m.granthas[5].sthanas.reduce((a, s) => a + s.chapters.reduce((x, c) => x + c.verse_count, 0), 0), 2819);
 });
 
 test('Ashtanga Hridaya Sutrasthana 1 is a complete draft chapter (sample replaced, batch 58)', () => {
@@ -1201,12 +1206,12 @@ test('docs/android-corpus-contract.md maintains v3 review_log, scoring_rule_json
   }
 });
 
-test('tiered manifest defines active brihat_trayi and planned laghu_trayi / other_samhita with zero fabricated verses', () => {
+test('tiered manifest defines active brihat_trayi / laghu_trayi (Madhava) / other_samhita (Bhela) with zero fabricated verses', () => {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manifest.json'), 'utf8'));
   assert.ok(Array.isArray(m.tiers), 'manifest.tiers must exist');
   const byId = new Map(m.tiers.map((t) => [t.id, t]));
   assert.equal(byId.get('brihat_trayi')?.status, 'active');
-  assert.equal(byId.get('laghu_trayi')?.status, 'planned');
+  assert.equal(byId.get('laghu_trayi')?.status, 'active');
   assert.equal(byId.get('other_samhita')?.status, 'active');
   assert.ok(byId.get('laghu_trayi').note.includes('Planned / Not yet bundled'));
   assert.ok(byId.get('other_samhita').note.includes('Planned / Not yet bundled'));
@@ -1215,7 +1220,8 @@ test('tiered manifest defines active brihat_trayi and planned laghu_trayi / othe
   assert.deepEqual(laghuIds, ['madhava-nidana', 'bhavaprakasha', 'sharangdhara']);
   const otherIds = byId.get('other_samhita').works.map((w) => w.id);
   assert.deepEqual(otherIds, ['kashyapa', 'bhela', 'harita', 'yogaratnakara', 'bhaishajya-ratnavali', 'nighantus']);
-  assert.ok(!fs.existsSync(path.join(ROOT, 'data/samhita/madhava-nidana')), 'Planned tier must not contain fabricated verses');
+  assert.ok(fs.existsSync(path.join(ROOT, 'data/samhita/madhava-nidana/nidanasthana/chapter-70.json')), 'Madhava Nidana index chapter must be bundled');
+  assert.ok(!fs.existsSync(path.join(ROOT, 'data/samhita/sharangdhara')), 'Planned works must not contain fabricated verses');
 
   const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
   assert.ok(appJs.includes('आयुर्वेदोऽमृतानाम्'));
@@ -1414,9 +1420,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.6.0 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.7.0 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.6.0');
+  assert.equal(exp.app_version, '3.7.0');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -1982,13 +1988,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.6.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.7.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.6.0');
+  assert.equal(dbMod.APP_VERSION, '3.7.0');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2217,17 +2223,17 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.6.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
+await test('v3.7.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.6.0');
+  assert.equal(pkg.version, '3.7.0');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-  assert.ok(readme.includes('674 chapters') && readme.includes('37,792'));
+  assert.ok(readme.includes('744 chapters') && readme.includes('39,371'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -2490,7 +2496,7 @@ await test('Branch 2: Noto Devanagari bundled, mobile reader tightened, AS visib
     assert.ok(fontsCss.includes(path.basename(rel)), `fonts.css missing ${rel}`);
     assert.ok(swSrc.includes(`./${rel}`), `sw.js missing ${rel}`);
   }
-  assert.ok(swSrc.includes('674-chapter corpus'));
+  assert.ok(swSrc.includes('744-chapter corpus'));
 
   const readingCss = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
   assert.ok(readingCss.includes('@media (max-width: 480px)') && readingCss.includes('.reader-header'));

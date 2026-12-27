@@ -84,11 +84,11 @@
         "properties": {
           "id": {
             "type": "string",
-            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha", "bhela"]
+            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha", "madhava-nidana", "bhela"]
           },
           "code": {
             "type": "string",
-            "enum": ["CS", "SS", "AH", "AS", "BH"]
+            "enum": ["CS", "SS", "AH", "AS", "MN", "BH"]
           },
           "title_en": { "type": "string", "minLength": 1 },
           "title_sanskrit": { "type": "string", "minLength": 1 },

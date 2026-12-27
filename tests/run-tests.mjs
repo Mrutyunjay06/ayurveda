@@ -2483,4 +2483,52 @@ await test('Branch 2: Noto Devanagari bundled, mobile reader tightened, AS visib
   assert.ok(/pending verification/i.test(charaka.edition_provenance.publisher));
 });
 
+await test('Branch 3: research-layer-v1 citations, error reports, collections & cross-Samhita search', async () => {
+  const {
+    formatVerseCitation,
+    buildErrorReportPayload,
+    exportResearchCollectionPayload,
+    RESEARCH_LAYER_PLACEHOLDERS,
+  } = await import('../assets/js/research.js');
+
+  const shloka = {
+    id: 'CS.SU.2.16',
+    grantha: 'charaka',
+    sthana: 'sutrasthana',
+    adhyaya: 2,
+    verse_number: '16',
+    sanskrit_devanagari: 'मात्राकालाश्रया युक्तिः',
+    transliteration: 'mātrākālāśrayā yuktiḥ',
+    source_edition: 'Draft digital source',
+    verification_status: 'draft',
+  };
+  const citation = formatVerseCitation(shloka, {}, {});
+  assert.ok(citation.includes('Caraka Saṃhitā') && citation.includes('Sūtrasthāna.2.16') && citation.includes('Draft'));
+
+  const report = buildErrorReportPayload({ shloka, category: 'OCR / stray glyph', note: 'Check conjunct', reviewer: 'Dr. A' });
+  assert.equal(report.schema, 'ayurveda-error-report/v1');
+  assert.equal(report.verse_id, 'CS.SU.2.16');
+  assert.equal(report.corpus_mutated, false);
+  assert.equal(report.reported_by, 'Dr. A');
+
+  const exported = exportResearchCollectionPayload({
+    id: 'rasayana',
+    title: 'Rasayana Study',
+    items: [{ verse_id: 'CS.SU.2.16', grantha: 'charaka', sthana: 'sutrasthana', adhyaya: 2, citation, note: 'Key yukti verse' }],
+  });
+  assert.equal(exported.schema, 'ayurveda-research-collection/v1');
+  assert.equal(exported.item_count, 1);
+
+  assert.equal(RESEARCH_LAYER_PLACEHOLDERS.length, 2);
+  assert.ok(RESEARCH_LAYER_PLACEHOLDERS.every((p) => p.status === 'planned'));
+  assert.ok(fs.existsSync(path.join(ROOT, 'docs/research-layer-schema.md')));
+
+  const appSrc = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appSrc.includes('data-action="copy-citation"') && appSrc.includes('data-action="report-error"'));
+  assert.ok(appSrc.includes('id="cross-samhita-search"') && appSrc.includes('data-cross-grantha'));
+  assert.ok(appSrc.includes('data-action="add-collection"') && appSrc.includes('data-export-col'));
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.ok(swSrc.includes('./assets/js/research.js'));
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

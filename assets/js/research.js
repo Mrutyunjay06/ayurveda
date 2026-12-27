@@ -17,6 +17,7 @@ const GRANTHA_IAST = {
   bhavaprakasha: 'Bhāvaprakāśa Nighaṇṭu',
   'chakradatta': 'Cakradatta',
   'siddhayoga': 'Siddhayoga',
+  'rasa-ratna-samuccaya': 'Rasaratnasamuccaya',
 };
 
 const STHANA_IAST = {

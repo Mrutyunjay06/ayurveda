@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T14:12:23.316Z",
+  "generated_at": "2026-12-27T14:14:18.860Z",
   "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY) and SARIT CC BY-SA 3.0 (RR partial) (see docs/LICENSING.md and NOTICE).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela bundled draft 98/120, rest planned). Checksums auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -10280,6 +10280,217 @@
           ]
         }
       ]
+    },
+    {
+      "id": "rasa-ratna-samuccaya",
+      "code": "RR",
+      "title_en": "Rasa Ratna Samuccaya",
+      "title_sanskrit": "रसरत्नसमुच्चयः",
+      "author": "Vagbhata (Rasashastra)",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Rasa Ratna Samuccaya — PARTIAL: chapters 1-17 and 22 of 30 from SARIT TEI (CC BY-SA 3.0, Calcutta 1927); chapters 18-21,23-30 not bundled. Draft mula only.",
+      "total_chapters": 30,
+      "edition_provenance": {
+        "primary_edition": "Rasa Ratna Samuccaya, Calcutta 1927, via SARIT TEI vagbhata-rasaratnasamuccaya-comms.xml (CC BY-SA 3.0, Hellwig ch.1-17,22)",
+        "year": "1927",
+        "publisher": "Calcutta (via SARIT)",
+        "verification_note": "Draft transcription; partial import ch.1-17+22 only; commentaries excluded; ch.18-21,23-30 exist in TEI (AYURYOG) but outside approved scope/licence statement, not imported."
+      },
+      "sthanas": [
+        {
+          "id": "adhikara",
+          "code": "AD",
+          "order": 1,
+          "title_en": "Adhyaya",
+          "title_sanskrit": "अध्यायः",
+          "description": "Filed as adhikara chapters; IDs RR.AD.<chapter>.<verse>.",
+          "chapter_count": 30,
+          "available_chapters": 18,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Adhyaya 1",
+              "title_sanskrit": "अध्यायः 1",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-01.json",
+              "verse_count": 91,
+              "verification_status": "draft",
+              "sha256": "f12ecd25e8c31720e76cc01854fefc5304c4eaf1bf433d8fe4297ae0a0a3fad8",
+              "bytes": 101130
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Adhyaya 2",
+              "title_sanskrit": "अध्यायः 2",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-02.json",
+              "verse_count": 169,
+              "verification_status": "draft",
+              "sha256": "a134553ce77e1f87beb1653bbe6273cd1b176cf402788493e484c6d0b0fa686a",
+              "bytes": 195261
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Adhyaya 3",
+              "title_sanskrit": "अध्यायः 3",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-03.json",
+              "verse_count": 168,
+              "verification_status": "draft",
+              "sha256": "53bdedcfa22b1f65ea7d7225e1ddb9f081d10a926e3fbd705bb1573a71395e89",
+              "bytes": 181519
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Adhyaya 4",
+              "title_sanskrit": "अध्यायः 4",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-04.json",
+              "verse_count": 82,
+              "verification_status": "draft",
+              "sha256": "4452bb20dc97e8ba41dfab27030b4e974ab103d44bdd5a23a61bc43bcb15db28",
+              "bytes": 92258
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Adhyaya 5",
+              "title_sanskrit": "अध्यायः 5",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-05.json",
+              "verse_count": 258,
+              "verification_status": "draft",
+              "sha256": "57c02d7cb4f2d99e73cff48f9b22f94be20aa1a1b6b30810621493fb8c5ed267",
+              "bytes": 290679
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Adhyaya 6",
+              "title_sanskrit": "अध्यायः 6",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-06.json",
+              "verse_count": 64,
+              "verification_status": "draft",
+              "sha256": "01761eeafcdfa30aaf12cf63d74419d5d291c882833838cf4d85b536ba65e93f",
+              "bytes": 77434
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Adhyaya 7",
+              "title_sanskrit": "अध्यायः 7",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-07.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "040369c4295d46cb0a44c7fd6b8c15d51ec12b3800928dd74fb4cfa7476a9f40",
+              "bytes": 42944
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Adhyaya 8",
+              "title_sanskrit": "अध्यायः 8",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-08.json",
+              "verse_count": 101,
+              "verification_status": "draft",
+              "sha256": "4b85023a5a90fe2834001fca0b895245e183fb81014d57a7bef2b81e26d19637",
+              "bytes": 106233
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Adhyaya 9",
+              "title_sanskrit": "अध्यायः 9",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-09.json",
+              "verse_count": 88,
+              "verification_status": "draft",
+              "sha256": "0866fc6c1d11851c6dfc20258042190da28c50dc7bc127c03c10f18a39bf24a4",
+              "bytes": 102447
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Adhyaya 10",
+              "title_sanskrit": "अध्यायः 10",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-10.json",
+              "verse_count": 102,
+              "verification_status": "draft",
+              "sha256": "78da2ce4f384fbb061d77070f4c0927df72b62eea3b739414edf212805968656",
+              "bytes": 113848
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Adhyaya 11",
+              "title_sanskrit": "अध्यायः 11",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-11.json",
+              "verse_count": 137,
+              "verification_status": "draft",
+              "sha256": "b6e7c5568165b083c911a56ffb60852b7172a629154f612f7419e3ddacebecb4",
+              "bytes": 158441
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Adhyaya 12",
+              "title_sanskrit": "अध्यायः 12",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-12.json",
+              "verse_count": 150,
+              "verification_status": "draft",
+              "sha256": "58ce5dfaea25519c5d1dee952cf821b3da0d7f7f51b605fb7f4d3bfb3a9d5fed",
+              "bytes": 179998
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Adhyaya 13",
+              "title_sanskrit": "अध्यायः 13",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-13.json",
+              "verse_count": 95,
+              "verification_status": "draft",
+              "sha256": "de7a60536272bdd89fe7d61f9b57fb6a86ac31db1c38ebd1ed2f2d140532e7aa",
+              "bytes": 110485
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Adhyaya 14",
+              "title_sanskrit": "अध्यायः 14",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-14.json",
+              "verse_count": 100,
+              "verification_status": "draft",
+              "sha256": "3a0b15bf9e8a36fdb21f825038df942dd6762232e97f94f2325c7b9f652d09d4",
+              "bytes": 113613
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Adhyaya 15",
+              "title_sanskrit": "अध्यायः 15",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-15.json",
+              "verse_count": 88,
+              "verification_status": "draft",
+              "sha256": "591522e394b07f414b383f6d6a9f5b7d93db5973e032ae729f9b31bb6be09f53",
+              "bytes": 102661
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Adhyaya 16",
+              "title_sanskrit": "अध्यायः 16",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-16.json",
+              "verse_count": 158,
+              "verification_status": "draft",
+              "sha256": "c0ab9d566a7fd5e16a69dadd9fcc3b2b3c729e837ca6d28b369d24dde91c9a96",
+              "bytes": 189024
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Adhyaya 17",
+              "title_sanskrit": "अध्यायः 17",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-17.json",
+              "verse_count": 140,
+              "verification_status": "draft",
+              "sha256": "d053f466ad1711e2eed85a59f02ea84dc4d83a47d84b183f49d75b94108d799b",
+              "bytes": 162149
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Adhyaya 22",
+              "title_sanskrit": "अध्यायः 22",
+              "path": "samhita/rasa-ratna-samuccaya/adhikara/chapter-22.json",
+              "verse_count": 167,
+              "verification_status": "draft",
+              "sha256": "44b7b85f9ac3d17bb34851ed27181f01ab3630eee5f3b94931350b517b3ce128",
+              "bytes": 189741
+            }
+          ]
+        }
+      ]
     }
   ],
   "tiers": [
@@ -10400,6 +10611,13 @@
           "title_en": "Siddhayoga (Vrinda Madhava)",
           "status": "optional",
           "note": "Bundled draft: 81 divs/82 claimed adhikaras, 3,732 records from SARIT TEI (CC BY-SA 4.0, Anandashrama 1894).",
+          "phase": 3
+        },
+        {
+          "id": "rasa-ratna-samuccaya",
+          "title_en": "Rasa Ratna Samuccaya",
+          "status": "optional",
+          "note": "Bundled draft PARTIAL: ch.1-17+22 of 30, 2,199 records from SARIT TEI (CC BY-SA 3.0, Calcutta 1927).",
           "phase": 3
         }
       ]

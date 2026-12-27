@@ -4,7 +4,7 @@
    caching (never mixes old shards with a new manifest), and offline fallback.
    ========================================================================== */
 
-const APP_VERSION = '3.7.0';
+const APP_VERSION = '3.8.0';
 const SHELL_CACHE = `ayurveda-shell-v${APP_VERSION}`;
 const CORPUS_CACHE = 'ayurveda-corpus-v1';
 const QBANK_CACHE = 'ayurveda-qbank-v1';
@@ -115,7 +115,7 @@ async function pruneSupersededVersionedEntries(cache, request) {
 function matchAndFetchVersioned(cacheName, request) {
   return caches.open(cacheName).then(async (cache) => {
     // Exact URL match (including ?sha=<sha256>) ensures atomic manifest+shard pairing
-    // while keeping the full 744-chapter corpus lazy/on-demand.
+    // while keeping the full 776-chapter corpus lazy/on-demand.
     const cached = await cache.match(request, { ignoreSearch: false });
     if (cached) return cached;
     try {

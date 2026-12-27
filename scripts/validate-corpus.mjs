@@ -26,6 +26,7 @@ const VALID_GRANTHAS = new Map([
   ['ashtanga-hridaya', 'AH'],
   ['ashtanga-sangraha', 'AS'],
   ['madhava-nidana', 'MN'],
+  ['sharangadhara', 'SH'],
   ['bhela', 'BH'],
 ]);
 
@@ -43,7 +44,7 @@ const SHA256_RE = /^[a-f0-9]{64}$/;
 const STHANA_ID_RE = /^[a-z0-9-]+$/;
 const STHANA_CODE_RE = /^[A-Z]{2,3}$/;
 const CHAPTER_FILE_RE = /^chapter-\d{2,3}\.json$/;
-const SHLOKA_ID_RE = /^(CS|SS|AH|AS|MN|BH)\.[A-Z]{2,3}\.\d+\.[A-Za-z0-9-]+$/;
+const SHLOKA_ID_RE = /^(CS|SS|AH|AS|MN|SH|BH)\.[A-Z]{2,3}\.\d+\.[A-Za-z0-9-]+$/;
 const QUESTION_ID_RE = /^Q\.[A-Z0-9-]+\.[A-Z0-9.-]+$/;
 
 function isNonEmptyString(v) {
@@ -179,7 +180,7 @@ function extractCitedVerseRefs(text) {
   const refs = new Set();
   const str = String(text || '');
   // Match canonical IDs and short ranges like AH.SU.1.14–15 or CS.SU.2.15-16
-  const re = /\b((?:CS|SS|AH|AS|MN|BH)\.[A-Z]{2,3}\.\d+)\.(\d+)(?:\s*[–-]\s*(\d+))?\b/g;
+  const re = /\b((?:CS|SS|AH|AS|MN|SH|BH)\.[A-Z]{2,3}\.\d+)\.(\d+)(?:\s*[–-]\s*(\d+))?\b/g;
   for (const m of str.matchAll(re)) {
     const prefix = m[1];
     const start = Number.parseInt(m[2], 10);

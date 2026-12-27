@@ -410,7 +410,7 @@ function renderLibrary(route) {
     <details class="info-details" id="cross-search-panel" style="margin-top:1.35rem;" aria-label="Cross-Samhita search">
       <summary>Cross-Samhita Search (${state.cachedChapters.size} cached ch)</summary>
       <div class="info-details-body">
-        <p style="margin:0 0 0.55rem;font-size:0.8rem;color:var(--ink-muted);">Searches cached chapters across Brihat Trayi, Aṣṭāṅga Saṅgraha, Mādhava Nidāna &amp; Bhela without eagerly downloading the full 52.55 MB corpus.</p>
+        <p style="margin:0 0 0.55rem;font-size:0.8rem;color:var(--ink-muted);">Searches cached chapters across Brihat Trayi, Aṣṭāṅga Saṅgraha, Mādhava Nidāna, Śārṅgadhara &amp; Bhela without eagerly downloading the full 52.55 MB corpus.</p>
         <div class="row" style="gap:0.35rem;flex-wrap:wrap;margin-bottom:0.55rem;" role="group" aria-label="Filter by Samhita">
           ${[
             { id: 'ALL', label: 'All' },
@@ -419,6 +419,7 @@ function renderLibrary(route) {
             { id: 'ashtanga-hridaya', label: 'AH' },
             { id: 'ashtanga-sangraha', label: 'AS' },
             { id: 'madhava-nidana', label: 'MN' },
+            { id: 'sharangadhara', label: 'SH' },
             { id: 'bhela', label: 'BH' },
           ]
             .map(

@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T13:41:11.335Z",
-  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import) and Sushruta Project eTexts CC0 1.0 (MN) (see docs/LICENSING.md and NOTICE).",
-  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava Nidana bundled draft 70/70, rest planned), other_samhita (Bhela bundled draft 98/120, rest planned). Checksums auto-maintained by scripts/update-manifest.mjs.",
+  "generated_at": "2026-12-27T13:56:42.426Z",
+  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu) (see docs/LICENSING.md and NOTICE).",
+  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela bundled draft 98/120, rest planned). Checksums auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
     {
       "id": "charaka",
@@ -8357,6 +8357,277 @@
           ]
         }
       ]
+    },
+    {
+      "id": "bhavaprakasha",
+      "code": "BP",
+      "title_en": "Bhavaprakasha Nighantu",
+      "title_sanskrit": "भावप्रकाशनिघण्टुः",
+      "author": "Bhavamishra",
+      "phase": 2,
+      "is_brihat_trayi": false,
+      "description": "Laghu Trayi Bhavaprakasha — NIGHANTU ONLY (Purvakhanda Mishraprakarana, 24 varga); rest of Bhavaprakasha not bundled. Draft mula only.",
+      "total_chapters": 24,
+      "edition_provenance": {
+        "primary_edition": "Bhavaprakasha ed. Brahmashankar Mishra (1969), via Sanskrit Wikisource transcription (CC BY-SA 4.0), no scan backing",
+        "year": "1969",
+        "publisher": "Sanskrit Wikisource (sa.wikisource.org)",
+        "verification_note": "Draft transcription; font-conversion artefacts cleaned/flagged; source numbering verbatim (skips/duplicates retained); Anekarthavarga only 4 verses as transcribed, print check needed. 24 of 24 varga, Nighantu only."
+      },
+      "sthanas": [
+        {
+          "id": "nighantu",
+          "code": "NI",
+          "order": 1,
+          "title_en": "Nighantu",
+          "title_sanskrit": "निघण्टुः",
+          "description": "Mishraprakarana Nighantu: 24 varga filed as chapters; IDs BP.NI.<varga>.<verse>.",
+          "chapter_count": 24,
+          "available_chapters": 24,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Mishravarga (Varga 1)",
+              "title_sanskrit": "मिश्रवर्गः 1",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-01.json",
+              "verse_count": 249,
+              "verification_status": "draft",
+              "sha256": "94ef26fe30dfc375cef6e13d71cbaf85f398a39aca1451051f3466aaf0efef1b",
+              "bytes": 271687
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Haritakyadivarga (Varga 2)",
+              "title_sanskrit": "हरीतक्यादिवर्गः 2",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-02.json",
+              "verse_count": 261,
+              "verification_status": "draft",
+              "sha256": "b14cb3918154af9e112a439f7a34c6e17b47ffa2a18ad983e3d5bddd2bc32974",
+              "bytes": 284314
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Karpuradivarga (Varga 3)",
+              "title_sanskrit": "कर्पूरादिवर्गः 3",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-03.json",
+              "verse_count": 131,
+              "verification_status": "draft",
+              "sha256": "b2b6c29b2fb337cf6c72f3e059eb13a59188624c4b7affd45a43e63074bd7f3e",
+              "bytes": 144951
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Guduchyadivarga (Varga 4)",
+              "title_sanskrit": "गुडूच्यादिवर्गः 4",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-04.json",
+              "verse_count": 311,
+              "verification_status": "draft",
+              "sha256": "0505713328bd9aa48f9b3495fc3ff976bc7e438115670323423d78368119b140",
+              "bytes": 339544
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Pushpavarga (Varga 5)",
+              "title_sanskrit": "पुष्पवर्गः 5",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-05.json",
+              "verse_count": 71,
+              "verification_status": "draft",
+              "sha256": "24cc75151ffcce54ae52efd87f0c660991fa5fd3ba5f42149da37341d96b73c1",
+              "bytes": 77412
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Vatadivarga (Varga 6)",
+              "title_sanskrit": "वटादिवर्गः 6",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-06.json",
+              "verse_count": 77,
+              "verification_status": "draft",
+              "sha256": "06cd375d9d577b9206b5ada3be025ece952dca9bd5ff13adf5224949046cf554",
+              "bytes": 84987
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Amradiphalavarga (Varga 7)",
+              "title_sanskrit": "आम्रादिफलवर्गः 7",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-07.json",
+              "verse_count": 153,
+              "verification_status": "draft",
+              "sha256": "77c13dca90af6e0479ab8dc1965cd6bf8908bc488e46aa0ad9e6453879928063",
+              "bytes": 167585
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Dhatupadhaturasoparasaratnoparatnavishopavishavarga (Varga 8)",
+              "title_sanskrit": "धातूपधातुरसोपरसरत्नोपरत्नविषोपविषवर्गः 8",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-08.json",
+              "verse_count": 206,
+              "verification_status": "draft",
+              "sha256": "a6ae259feacf8742d15b0e84f554083f134d31e7a2ca3177c5bb0ee5a8c2d589",
+              "bytes": 234977
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Dhanyavarga (Varga 9)",
+              "title_sanskrit": "धान्यवर्गः 9",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-09.json",
+              "verse_count": 90,
+              "verification_status": "draft",
+              "sha256": "ddc58e6de67914789aecff369377fa07053583eca530e25c8a09922335e57a59",
+              "bytes": 101895
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Shakavarga (Varga 10)",
+              "title_sanskrit": "शाकवर्गः 10",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-10.json",
+              "verse_count": 117,
+              "verification_status": "draft",
+              "sha256": "1c78685333cd48c1777c2da3e1cead68c9e022eb113addacbb88a2b1fb8540e1",
+              "bytes": 130133
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Mamsavarga (Varga 11)",
+              "title_sanskrit": "मांसवर्गः 11",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-11.json",
+              "verse_count": 129,
+              "verification_status": "draft",
+              "sha256": "8688fd7b0ca6fc6349a37ef3f0bfad6eaf58c7e19fdd258dce525a9942a4b1b6",
+              "bytes": 144176
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Kritannavarga (Varga 12)",
+              "title_sanskrit": "कृतान्नवर्गः 12",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-12.json",
+              "verse_count": 183,
+              "verification_status": "draft",
+              "sha256": "dbf328e49db47cab463a5fde0c5065e694d4e057f8c13884374097df0216cb38",
+              "bytes": 205978
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Varivarga (Varga 13)",
+              "title_sanskrit": "वारिवर्गः 13",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-13.json",
+              "verse_count": 86,
+              "verification_status": "draft",
+              "sha256": "4bf825f0e6732d779762b7975b060a6a351dfcdd172c6dda9eefa43fdc2f534d",
+              "bytes": 96241
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Dugdhvarga (Varga 14)",
+              "title_sanskrit": "दुग्धवर्गः 14",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-14.json",
+              "verse_count": 46,
+              "verification_status": "draft",
+              "sha256": "e64a8a23a8613beddd2c48465c0f77346ad23fa7dd50691b4add646e12407053",
+              "bytes": 52872
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Dadhivarga (Varga 15)",
+              "title_sanskrit": "दधिवर्गः 15",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-15.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "1bdaa7867bd018b3a7a52da726449e9fd3b1ed09008c0c7974250e31c16e3163",
+              "bytes": 27222
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Takravarga (Varga 16)",
+              "title_sanskrit": "तक्रवर्गः 16",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-16.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "bbe688f16f02e9b214f18fc84179337b62a407d3d0a1ab7df4f303cd301635cb",
+              "bytes": 21950
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Navanitavarga (Varga 17)",
+              "title_sanskrit": "नवनीत वर्गः 17",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-17.json",
+              "verse_count": 6,
+              "verification_status": "draft",
+              "sha256": "c2ca288ac2b7d6b59ecbc96ec42a0020468df69cf3d03a04b6da0355501f8d17",
+              "bytes": 8735
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Ghritavarga (Varga 18)",
+              "title_sanskrit": "घृतवर्गः 18",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-18.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "03aaa61b303d3404daf71e58146143292af8523f99195f28e3abd20798a80a99",
+              "bytes": 23782
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Mutravarga (Varga 19)",
+              "title_sanskrit": "मूत्रवर्गः 19",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-19.json",
+              "verse_count": 8,
+              "verification_status": "draft",
+              "sha256": "35f334c8bf0a4857516f589334abe878c0f5db69376731a9212d7d01816ff08f",
+              "bytes": 11089
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Tailavarga (Varga 20)",
+              "title_sanskrit": "तैलवर्गः 20",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-20.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "179be469b6703bcfffaa332829ba755a54066b879c0206271efa8c5ba858f1d5",
+              "bytes": 31555
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Sandhanavarga (Varga 21)",
+              "title_sanskrit": "सन्धानवर्गः 21",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-21.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "ee9ffb5af697308ca5a646e8d0890f4f0d441237652493262e7da603962223c4",
+              "bytes": 39745
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Madhuvarga (Varga 22)",
+              "title_sanskrit": "मधुवर्गः 22",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-22.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "a9b2bea449a187fa5817739918a70ecf3fa81ce2a00e2548362309e940a6d7c4",
+              "bytes": 35472
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Ikshuvarga (Varga 23)",
+              "title_sanskrit": "इक्षुवर्गः 23",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-23.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "4604ff697554d985e865f1c15c7ebe967c8b9475a9c6e21d0848e28116d4db44",
+              "bytes": 38474
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Anekarthavarga (Varga 24)",
+              "title_sanskrit": "अनेकार्थवर्गः 24",
+              "path": "samhita/bhavaprakasha/nighantu/chapter-24.json",
+              "verse_count": 4,
+              "verification_status": "draft",
+              "sha256": "6c6a02a3f1db90367a04eb2742cdfe2c6825610dac3ed93ed777144a1d077b3a",
+              "bytes": 6927
+            }
+          ]
+        }
+      ]
     }
   ],
   "tiers": [
@@ -8397,7 +8668,7 @@
       "id": "laghu_trayi",
       "label": "Laghu Trayi",
       "status": "active",
-      "note": "Madhava Nidana (70/70) and Sharangadhara Samhita (32/32) bundled as draft (CC0 eTexts TEI); Bhavaprakasha Planned / Not yet bundled.",
+      "note": "Madhava Nidana (70/70), Sharangadhara Samhita (32/32) and Bhavaprakasha Nighantu (24 varga, Nighantu only) bundled as draft.",
       "works": [
         {
           "id": "madhava-nidana",
@@ -8408,9 +8679,10 @@
         },
         {
           "id": "bhavaprakasha",
-          "title_en": "Bhavaprakasha",
-          "status": "planned",
-          "note": "Planned / Not yet bundled"
+          "title_en": "Bhavaprakasha Nighantu",
+          "status": "optional",
+          "note": "Bundled draft: Nighantu only, 24 varga, 2,314 records from Sanskrit Wikisource (CC BY-SA 4.0, 1969 edition transcription); rest of Bhavaprakasha not bundled.",
+          "phase": 2
         },
         {
           "id": "sharangadhara",

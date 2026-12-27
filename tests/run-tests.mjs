@@ -2376,4 +2376,73 @@ await test('CSV audit gates: 8 hard validators catch defects and 13 metadata fix
   }
 });
 
+await test('Branch 1: import-samhita.mjs gates staged chapters and unambiguous avagrahas landed cleanly', async () => {
+  const { importSamhitaChapter } = await import('../scripts/import-samhita.mjs');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ayurveda-import-gate-'));
+  try {
+    const cleanCh = {
+      schema_version: '1.0.0',
+      grantha: 'charaka',
+      grantha_code: 'CS',
+      sthana: 'sutrasthana',
+      sthana_code: 'SU',
+      adhyaya: 98,
+      title_en: 'Test Ch',
+      title_sanskrit: 'परीक्षाध्यायः',
+      source_edition: 'Public domain test fixture (draft)',
+      verification_status: 'draft',
+      shlokas: [
+        {
+          id: 'CS.SU.98.1',
+          grantha: 'charaka',
+          sthana: 'sutrasthana',
+          adhyaya: 98,
+          verse_number: '1',
+          sanskrit_devanagari: 'अथातोऽभयामलकीयं व्याख्यास्यामः ॥',
+          source_edition: 'Public domain test fixture (draft)',
+          verification_status: 'draft',
+        },
+      ],
+    };
+    const cleanPath = path.join(tmpDir, 'clean.json');
+    fs.writeFileSync(cleanPath, JSON.stringify(cleanCh));
+    const okRes = importSamhitaChapter({ inputPath: cleanPath, rootDir: tmpDir, dryRun: true });
+    assert.equal(okRes.ok, true, `expected dry-run pass, got: ${okRes.errors.join(' | ')}`);
+
+    // Pre-verified + latin letter + missing licence tag must all be rejected
+    const badPath = path.join(tmpDir, 'bad.json');
+    fs.writeFileSync(
+      badPath,
+      JSON.stringify({
+        ...cleanCh,
+        source_edition: 'Unlicensed dump',
+        verification_status: 'verified',
+        shlokas: [{ ...cleanCh.shlokas[0], sanskrit_devanagari: 'न्Yणां', verification_status: 'verified' }],
+      })
+    );
+    const badRes = importSamhitaChapter({ inputPath: badPath, rootDir: tmpDir, dryRun: true });
+    assert.equal(badRes.ok, false);
+    assert.ok(badRes.errors.some((e) => e.includes('cannot be pre-marked "verified"')));
+    assert.ok(badRes.errors.some((e) => e.includes('[missing_licence_tag]')));
+    assert.ok(badRes.errors.some((e) => e.includes('[latin_letter]')));
+
+    // Path traversal attempt must be rejected
+    const travPath = path.join(tmpDir, 'trav.json');
+    fs.writeFileSync(travPath, JSON.stringify({ ...cleanCh, sthana: '../../etc' }));
+    const travRes = importSamhitaChapter({ inputPath: travPath, rootDir: tmpDir, dryRun: true });
+    assert.equal(travRes.ok, false);
+    assert.ok(travRes.errors.some((e) => e.includes('unsafe or incomplete target path')));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+
+  // Verify unambiguous avagraha landed on CS.SU.27.249 and excluded corrupted AS.SU.3.106 stayed untouched
+  const cs27 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/samhita/charaka/sutrasthana/chapter-27.json'), 'utf8'));
+  const v249 = cs27.shlokas.find((s) => s.id === 'CS.SU.27.249');
+  assert.ok(v249?.sanskrit_devanagari.includes('वर्गोऽयं'), 'expected CS.SU.27.249 to use avagraha ऽ');
+  const as3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/samhita/ashtanga-sangraha/sutrasthana/chapter-03.json'), 'utf8'));
+  const v106 = as3.shlokas.find((s) => s.id === 'AS.SU.3.106');
+  assert.ok(v106?.sanskrit_devanagari.includes('निःस्नेअतां'), 'excluded AS.SU.3.106 must remain untouched');
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

@@ -60,10 +60,10 @@ def subject_for(prompt,options):
         if s>score: score=s;best=name
     return best or 'samhita-siddhanta'
 
-def make_q(qid,exam,year,qno,prompt,options,correct,status,source_ref,paper,note=None):
+def make_q(qid,exam,year,qno,prompt,options,correct,status,source_ref,paper,note=None,state_psc_tag=None):
     subj=subject_for(prompt,options)
     return {'id':qid,'exam_tracks':[exam],'grantha':'modern' if subj=='modern-psm-research' else None,
-    'sthana':None,'adhyaya':None,'subject':subj,'question_type':'pyq','year':year,'state_psc_tag':None,
+    'sthana':None,'adhyaya':None,'subject':subj,'question_type':'pyq','year':year,'state_psc_tag':state_psc_tag,
     'shloka_refs':[],'prompt':prompt,'options':options,'correct_index':correct,
     'explanation':f'Answer per official final key ({exam} {year}); explanation pending review.',
     'tika_note':note,'verification_status':'ai_assisted','revision':1,'origin':'ai_assisted',
@@ -186,7 +186,41 @@ def import_upsc2024():
     write_shard('upsc','pyq-2024-rt-ayurveda','UPSC RT 2024 · Medical Officer (Ayurveda) PYQs (Official Paper + Key, Draft)',
       'Verbatim UPSC Recruitment Test 2024 Medical Officer (Ayurveda) MCD Series A questions (English, vision-transcribed from official scanned booklet, draft) joined from official UPSC answer key Series A. No dropped. Owner decision verbatim+attribution takedown-ready. Explanations pending. Raw PDFs not shipped. '+src,qs)
 
+def import_staged(fname,exam,year,id_prefix,shard_exam,shard_subject,title,source_note,state_psc_tag=None):
+    d=json.load(open(f'{ST}/{fname}',encoding='utf-8'))
+    s=d['source']; src=f"paper: {s['paper_url']} ; final key: {s['key_url']}"
+    items=d['questions']; assert len(items) in (100,120),(fname,len(items))
+    qs=[]
+    for it in items:
+        qid=it.get('question_id') or it['q_no']
+        note=it.get('note')
+        if it['status']=='retired':
+            note=((note+' ') if note else '')+'Cancelled/deleted/dropped in official final key; retired, excluded from default practice.'
+        elif it['status']=='disputed':
+            note=((note+' ') if note else '')+'Dual correct options in official final key; disputed, excluded from default practice.'
+        qs.append(make_q(f'{id_prefix}.{qid}',exam,year,it['q_no'],it['prompt'],it['options'],it['correct_index'],it['status'],src,s['paper_label'],note,state_psc_tag))
+    assert [q['pyq_occurrences'][0]['q_no'] for q in qs]==list(range(1,len(qs)+1))
+    write_shard(shard_exam,shard_subject,title,source_note+' '+src,qs)
+
+def import2023():
+    import_staged('transcribed-2023.json','AIAPGET',2023,'Q.AIAPGET.2023','aiapget','pyq-2023',
+      'AIAPGET 2023 · Ayurveda PYQs (Official Final Key, Draft)',
+      'Verbatim AIAPGET 2023 Ayurveda questions (English, vision-transcribed from mirror-of-official NTA paper cross-checked by Question/Option ID against AglaSem viewer) joined from official NTA final answer key. 120 draft, 0 disputed, 0 retired. Owner decision verbatim+attribution takedown-ready. Draft/ai_assisted, explanations pending. Raw PDFs not shipped.')
+
+def import_kerala(year):
+    import_staged(f'transcribed-kerala-{year}.json','STATE_PSC',year,f'Q.KERALAPSC.{year}','state-psc',f'kerala-pyq-{year}',
+      f'Kerala PSC {year} · Medical Officer (Ayurveda) PYQs (Official Paper + Final Key, Draft)',
+      f'Verbatim Kerala PSC Medical Officer (Ayurveda) {year} questions (English, Alphacode A) from official keralapsc.gov.in paper joined to official final/revised-final answer key. Cancelled/deleted retired, excluded from default practice. Owner decision verbatim+attribution takedown-ready. Draft/ai_assisted, explanations pending. Raw PDFs not shipped.',
+      state_psc_tag='Kerala')
+
 if __name__=='__main__':
+    import sys
+    if len(sys.argv)>1:
+        for arg in sys.argv[1:]:
+            if arg=='2023': import2023()
+            elif arg.startswith('kerala-'): import_kerala(int(arg.split('-')[1]))
+            else: raise SystemExit(f'unknown arg {arg}')
+        raise SystemExit
     import2020()
     import_transcribed(2022,'https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf','https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf','aiapget-2022-final-key-nta.pdf',['transcribed-2022-q1-60.json','transcribed-2022-q61-120.json'],0,'oid','AIAPGET-2022 Ayurveda SET2 (15 Oct 2022)')
     import_transcribed(2024,'https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf','https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf','aiapget-2024-final-answer-key-all-subjects-ntaexampapers.pdf',['transcribed-2024-q1-60.json','transcribed-2024-q61-120.json'],133327240,'opt','AIAPGET-2024 Ayurveda Shift 1 (6 Jul 2024)')

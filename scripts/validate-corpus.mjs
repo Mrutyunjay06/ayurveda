@@ -29,6 +29,7 @@ const VALID_GRANTHAS = new Map([
   ['sharangadhara', 'SH'],
   ['bhela', 'BH'],
   ['bhavaprakasha', 'BP'],
+  ['chakradatta', 'CD'],
 ]);
 
 const VERIFICATION_ENUM = new Set(['verified', 'draft']);
@@ -45,7 +46,7 @@ const SHA256_RE = /^[a-f0-9]{64}$/;
 const STHANA_ID_RE = /^[a-z0-9-]+$/;
 const STHANA_CODE_RE = /^[A-Z]{2,3}$/;
 const CHAPTER_FILE_RE = /^chapter-\d{2,3}\.json$/;
-const SHLOKA_ID_RE = /^(CS|SS|AH|AS|MN|SH|BH|BP)\.[A-Z]{2,3}\.\d+\.[A-Za-z0-9-]+$/;
+const SHLOKA_ID_RE = /^(CS|SS|AH|AS|MN|SH|BH|BP|CD)\.[A-Z]{2,3}\.\d+\.[A-Za-z0-9-]+$/;
 const QUESTION_ID_RE = /^Q\.[A-Z0-9-]+\.[A-Z0-9.-]+$/;
 
 function isNonEmptyString(v) {
@@ -67,6 +68,11 @@ export const APPROVED_SOURCE_RULES = [
     id: 'sarit_cc_by_sa_3',
     label: 'SARIT TEI (CC BY-SA 3.0)',
     test: (s) => /^SARIT\b/i.test(s) && /\bCC[\s-]BY[\s-]SA[\s-]3\.0\b/i.test(s),
+  },
+  {
+    id: 'sarit_cc_by_sa_4',
+    label: 'SARIT TEI (CC BY-SA 4.0)',
+    test: (s) => /^SARIT\b/i.test(s) && /\bCC[\s-]BY[\s-]SA[\s-]4\.0\b/i.test(s),
   },
   {
     id: 'sushruta_project_cc0',
@@ -118,7 +124,7 @@ export function checkSourceAllowance(sourceText, { relPath = null, allowLegacyDr
   }
 
   for (const rule of APPROVED_SOURCE_RULES) {
-    if (rule.id === 'sarit_cc_by_sa_3' && rule.test(s)) {
+    if ((rule.id === 'sarit_cc_by_sa_3' || rule.id === 'sarit_cc_by_sa_4') && rule.test(s)) {
       return { ok: true, legacy: false, rule: rule.id };
     }
     if ((rule.id === 'sushruta_project_cc0' || rule.id === 'wikisource_cc_by_sa_4') && rule.test(s)) {

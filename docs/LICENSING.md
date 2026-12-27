@@ -25,6 +25,7 @@ AI-generated draft translations, or starter Question Bank items.
 | `data/samhita/madhava-nidana/` (70 ch, 1,579 records) | **CC0 1.0** | Sushruta Project eTexts `madhavanidana-mula.xml` (NIIMH/CCRAS digitization, Acharya 1955). **Draft** (0 verified). |
 | `data/samhita/sharangadhara/` (32 ch, 2,430 records) | **CC0 1.0** | Sushruta Project eTexts `sarngadharasamhita-mula.xml` (CCRAS digitization; no print editor/year in TEI header). **Draft** (0 verified). |
 | `data/samhita/bhavaprakasha/` (24 varga, 2,314 records, Nighantu only) | **CC BY-SA 4.0** | Sanskrit Wikisource transcription of Bhavaprakasha ed. Brahmashankar Mishra (1969); no scan backing. **Draft** (0 verified). |
+| `data/samhita/chakradatta/` (78 adhikaras, 4,708 records) | **PD *mūla* + CC BY-SA 4.0** | SARIT TEI `cakradatta.xml` (Copyright 2018 SARIT and Dagmar Wujastyk, Nirnayasagara 1893); commentary not digitized. **Draft** (0 verified). |
 | `data/qbank/` (4 shards, 141 items) | **Starter draft + PYQ verbatim/attribution** | 21 starter items draft (0 verified). 120 AIAPGET 2021 PYQs: see Section 3A. |
 
 ## 2. Classical Sanskrit *Mūla* & Source Flags

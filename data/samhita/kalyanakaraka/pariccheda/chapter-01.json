@@ -1,0 +1,998 @@
+{
+  "schema_version": "1.0.0",
+  "grantha": "kalyanakaraka",
+  "grantha_code": "KK",
+  "sthana": "pariccheda",
+  "sthana_code": "PA",
+  "adhyaya": 1,
+  "title_en": "Pariccheda 1",
+  "title_sanskrit": "परिच्छेदः 1",
+  "summary_note": "Kalyanakaraka pariccheda 1 of 25 (+ appendix as chapter 26) from SARIT TEI (CC BY-SA 4.0; Shastri, Solapura/Sholapur 1940). TEI chapter heading verbatim: अथ प्रथमः परिच्छेदः । Draft mula only; Hindi section headings and print footnotes in per-verse notes, prose colophons excluded from mula.",
+  "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0; Copyright 2018 SARIT and Dagmar Wujastyk, github.com/INDOLOGY/SARIT-corpus, retrieved 2026-12-27; transcription funded by EU Horizon 2020 grant agreement No. 639363, data entry Aurorachana Auroville, prepared for SARIT by Liudmila Olalde) transcribing Kalyanakaraka of Ugraditya, ed. Vardhamana Parshvanatha Shastri, Setha Govindaji Ravaji Doshi, Solapura (Sholapur) 1940 (Sakharama Nemachanda Granthamala); Hindi commentary in source edition was not digitized per TEI header; mula Devanagari as transcribed, IAST by deterministic transliteration, pada_breaks from TEI l lines, verbatim verse numbers (unnumbered lg are earlier ardhas of the verse whose number ends the group, rejoined); Hindi section headings, print footnotes/variant readings and commentary placeholders moved to per-verse notes, prose colophons excluded from mula; no commentary or translation copied; draft pending 1940 print verification. Licensing: mula public domain; SARIT transcription CC BY-SA 4.0.",
+  "verification_status": "draft",
+  "total_expected_verses": 49,
+  "is_sample_subset": false,
+  "updated_at": "2026-12-27T00:00:00Z",
+  "shlokas": [
+    {
+      "id": "KK.PA.1.1",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "1",
+      "sort_order": 1,
+      "meter": "Padya",
+      "sanskrit_devanagari": "श्रीमत्सुरासुरनरेंद्रकिरीटकोटि--\nमाणिक्यरश्मिनिकरार्चितपादपीटः\nतीर्थाधिपो जितरिपुर्वषभो बभूव\nसाक्षादकारणजगत्त्रितयैकवंधुः ॥",
+      "transliteration": "śrīmatsurāsuranareṃdrakirīṭakoṭi--\nmāṇikyaraśminikarārcitapādapīṭaḥ\ntīrthādhipo jitaripurvaṣabho babhūva\nsākṣādakāraṇajagattritayaikavaṃdhuḥ ||",
+      "pada_breaks": [
+        "श्रीमत्सुरासुरनरेंद्रकिरीटकोटि--",
+        "माणिक्यरश्मिनिकरार्चितपादपीटः",
+        "तीर्थाधिपो जितरिपुर्वषभो बभूव",
+        "साक्षादकारणजगत्त्रितयैकवंधुः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: मंगलाचरण व आयुर्वेदोत्पत्ति"
+    },
+    {
+      "id": "KK.PA.1.2",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "2",
+      "sort_order": 2,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तं तीर्थनाथमधिगम्य विनम्य मूर्ध्ना\nसत्प्रातिहार्यविभवादिपरीतमूर्तिम्\nसप्रश्रयं त्रिकरणीरुकृतप्रणामाः\nपप्रच्छुरित्थमखिलं भरतेश्वराद्याः ॥",
+      "transliteration": "taṃ tīrthanāthamadhigamya vinamya mūrdhnā\nsatprātihāryavibhavādiparītamūrtim\nsapraśrayaṃ trikaraṇīrukṛtapraṇāmāḥ\npapracchuritthamakhilaṃ bharateśvarādyāḥ ||",
+      "pada_breaks": [
+        "तं तीर्थनाथमधिगम्य विनम्य मूर्ध्ना",
+        "सत्प्रातिहार्यविभवादिपरीतमूर्तिम्",
+        "सप्रश्रयं त्रिकरणीरुकृतप्रणामाः",
+        "पप्रच्छुरित्थमखिलं भरतेश्वराद्याः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: भगवान् आदिनाथसे प्रार्थना ।"
+    },
+    {
+      "id": "KK.PA.1.3",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "3",
+      "sort_order": 3,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्राग्भोंगभूमिषु जना जनितातिरागाः\nकल्पद्रुमार्पितसमस्तमहोपभोगाः\nदिव्यं सुखं समनुभूय मनुष्यभावे\nस्वर्गं ययुः पुनरपीष्टसुखं सुपुण्याः ॥",
+      "transliteration": "prāgbhoṃgabhūmiṣu janā janitātirāgāḥ\nkalpadrumārpitasamastamahopabhogāḥ\ndivyaṃ sukhaṃ samanubhūya manuṣyabhāve\nsvargaṃ yayuḥ punarapīṣṭasukhaṃ supuṇyāḥ ||",
+      "pada_breaks": [
+        "प्राग्भोंगभूमिषु जना जनितातिरागाः",
+        "कल्पद्रुमार्पितसमस्तमहोपभोगाः",
+        "दिव्यं सुखं समनुभूय मनुष्यभावे",
+        "स्वर्गं ययुः पुनरपीष्टसुखं सुपुण्याः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.4",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "4",
+      "sort_order": 4,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अत्रोपपाद{??}त्तमदेहिवर्गाः\nपुण्याधिकास्त्वनपवर्त्यमहायुषस्ते\nअन्येऽपवर्त्यपरमायुष एव लोके\nतेषां महद्भयमभूदिह दोषकोपात् ॥",
+      "transliteration": "atropapāda{??}ttamadehivargāḥ\npuṇyādhikāstvanapavartyamahāyuṣaste\nanye'pavartyaparamāyuṣa eva loke\nteṣāṃ mahadbhayamabhūdiha doṣakopāt ||",
+      "pada_breaks": [
+        "अत्रोपपाद{??}त्तमदेहिवर्गाः",
+        "पुण्याधिकास्त्वनपवर्त्यमहायुषस्ते",
+        "अन्येऽपवर्त्यपरमायुष एव लोके",
+        "तेषां महद्भयमभूदिह दोषकोपात् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Source uncertainty marker '?'/'{??}' retained verbatim in mula; verify against 1940 print."
+    },
+    {
+      "id": "KK.PA.1.5",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "5",
+      "sort_order": 5,
+      "meter": "Padya",
+      "sanskrit_devanagari": "देव ! त्वमेव शरणं शरणागताना--\nमसाकिमाकुलधियामिह कर्मभूमौ\nशीतांतितापहिमवृष्टिनिपीडितानां\nकालक्रमात्कदशनाशनतत्पराणाम् ॥",
+      "transliteration": "deva ! tvameva śaraṇaṃ śaraṇāgatānā--\nmasākimākuladhiyāmiha karmabhūmau\nśītāṃtitāpahimavṛṣṭinipīḍitānāṃ\nkālakramātkadaśanāśanatatparāṇām ||",
+      "pada_breaks": [
+        "देव ! त्वमेव शरणं शरणागताना--",
+        "मसाकिमाकुलधियामिह कर्मभूमौ",
+        "शीतांतितापहिमवृष्टिनिपीडितानां",
+        "कालक्रमात्कदशनाशनतत्पराणाम् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.6",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "6",
+      "sort_order": 6,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नानाविधामयभयादतिदुःखिताना--\nमाहारभेषजनिरुक्तिमजानतां नः\nतत्स्वास्थ्यरक्षणविधानमिहातुराणां\nका वा क्रिया कथयतामथ लोकनाथ ! ॥",
+      "transliteration": "nānāvidhāmayabhayādatiduḥkhitānā--\nmāhārabheṣajaniruktimajānatāṃ naḥ\ntatsvāsthyarakṣaṇavidhānamihāturāṇāṃ\nkā vā kriyā kathayatāmatha lokanātha ! ||",
+      "pada_breaks": [
+        "नानाविधामयभयादतिदुःखिताना--",
+        "माहारभेषजनिरुक्तिमजानतां नः",
+        "तत्स्वास्थ्यरक्षणविधानमिहातुराणां",
+        "का वा क्रिया कथयतामथ लोकनाथ ! ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.7",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "7",
+      "sort_order": 7,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विज्ञाप्य देवमिति विश्वजगद्धितार्थं\nतूष्णीं स्थिता गणधरप्रमुखाः प्रधानाः\nतस्मिन्महासदसि दिव्यनिनादयुक्ता\nवाणी ससार सरसा वरदेवदेवी ॥",
+      "transliteration": "vijñāpya devamiti viśvajagaddhitārthaṃ\ntūṣṇīṃ sthitā gaṇadharapramukhāḥ pradhānāḥ\ntasminmahāsadasi divyaninādayuktā\nvāṇī sasāra sarasā varadevadevī ||",
+      "pada_breaks": [
+        "विज्ञाप्य देवमिति विश्वजगद्धितार्थं",
+        "तूष्णीं स्थिता गणधरप्रमुखाः प्रधानाः",
+        "तस्मिन्महासदसि दिव्यनिनादयुक्ता",
+        "वाणी ससार सरसा वरदेवदेवी ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: भगवानकी दिव्यध्वनि"
+    },
+    {
+      "id": "KK.PA.1.8",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "8",
+      "sort_order": 8,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तत्रादितः पुरुषलक्षणमामयाना--\nमप्यौषधान्यखिलकालविशेषणं च\nसंक्षेपतः सकलवस्तुचतुष्टयं सा\nसर्वज्ञसूचकमिदं कथयांचकार ॥",
+      "transliteration": "tatrāditaḥ puruṣalakṣaṇamāmayānā--\nmapyauṣadhānyakhilakālaviśeṣaṇaṃ ca\nsaṃkṣepataḥ sakalavastucatuṣṭayaṃ sā\nsarvajñasūcakamidaṃ kathayāṃcakāra ||",
+      "pada_breaks": [
+        "तत्रादितः पुरुषलक्षणमामयाना--",
+        "मप्यौषधान्यखिलकालविशेषणं च",
+        "संक्षेपतः सकलवस्तुचतुष्टयं सा",
+        "सर्वज्ञसूचकमिदं कथयांचकार ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: वस्तुचतुष्टयनिरूपण"
+    },
+    {
+      "id": "KK.PA.1.9",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "9",
+      "sort_order": 9,
+      "meter": "Padya",
+      "sanskrit_devanagari": "दिव्यध्वनिप्रकटितं परमार्थजातं\nसाक्षात्तथा गणधरोऽधिजगे समस्तम्\nपश्चात् गणाधिपनिरूपितवाक्प्रपंच--\nमष्टार्धनिर्मलधियो मुनयोऽधिजग्मुः ॥",
+      "transliteration": "divyadhvaniprakaṭitaṃ paramārthajātaṃ\nsākṣāttathā gaṇadharo'dhijage samastam\npaścāt gaṇādhipanirūpitavākprapaṃca--\nmaṣṭārdhanirmaladhiyo munayo'dhijagmuḥ ||",
+      "pada_breaks": [
+        "दिव्यध्वनिप्रकटितं परमार्थजातं",
+        "साक्षात्तथा गणधरोऽधिजगे समस्तम्",
+        "पश्चात् गणाधिपनिरूपितवाक्प्रपंच--",
+        "मष्टार्धनिर्मलधियो मुनयोऽधिजग्मुः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: आयुर्वेदशास्त्रका परम्परागमनक्रम"
+    },
+    {
+      "id": "KK.PA.1.10",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "10",
+      "sort_order": 10,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एवं जिनांतरनिबंधनसिद्धमार्गा--\nदायातमायतमनाकुलमर्थगाढम्\nस्वायंभुवं सकलमेव सनातनं तत्--\nसाक्षाच्छ्रुतं श्रुतदलैःश्रुतकेवलिभ्यः ॥",
+      "transliteration": "evaṃ jināṃtaranibaṃdhanasiddhamārgā--\ndāyātamāyatamanākulamarthagāḍham\nsvāyaṃbhuvaṃ sakalameva sanātanaṃ tat--\nsākṣācchrutaṃ śrutadalaiḥśrutakevalibhyaḥ ||",
+      "pada_breaks": [
+        "एवं जिनांतरनिबंधनसिद्धमार्गा--",
+        "दायातमायतमनाकुलमर्थगाढम्",
+        "स्वायंभुवं सकलमेव सनातनं तत्--",
+        "साक्षाच्छ्रुतं श्रुतदलैःश्रुतकेवलिभ्यः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.11",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "11",
+      "sort_order": 11,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्रोद्यज्जिनप्रवचनामृतसागरान्तः--\nप्रोद्यत्तरंगनिसृताल्पसुशीकरं वा\nवक्ष्यामहे सकललोकहितैकधाम\nकल्याणकारकमिति प्रथितार्थयुक्तम् ॥",
+      "transliteration": "prodyajjinapravacanāmṛtasāgarāntaḥ--\nprodyattaraṃganisṛtālpasuśīkaraṃ vā\nvakṣyāmahe sakalalokahitaikadhāma\nkalyāṇakārakamiti prathitārthayuktam ||",
+      "pada_breaks": [
+        "प्रोद्यज्जिनप्रवचनामृतसागरान्तः--",
+        "प्रोद्यत्तरंगनिसृताल्पसुशीकरं वा",
+        "वक्ष्यामहे सकललोकहितैकधाम",
+        "कल्याणकारकमिति प्रथितार्थयुक्तम् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: ग्रंथकारकी प्रतिज्ञा ।"
+    },
+    {
+      "id": "KK.PA.1.12",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "12",
+      "sort_order": 12,
+      "meter": "Padya",
+      "sanskrit_devanagari": "नैवातिवाक्पटुतया न च काव्यदर्पा--\nन्नैवान्यशास्त्रमदभंजनहेतुना वा\nकिंतु स्वकीयतप इत्यवधार्य वर्य--\nमाचार्यमार्गमधिगम्य विधास्यते तत् ॥",
+      "transliteration": "naivātivākpaṭutayā na ca kāvyadarpā--\nnnaivānyaśāstramadabhaṃjanahetunā vā\nkiṃtu svakīyatapa ityavadhārya varya--\nmācāryamārgamadhigamya vidhāsyate tat ||",
+      "pada_breaks": [
+        "नैवातिवाक्पटुतया न च काव्यदर्पा--",
+        "न्नैवान्यशास्त्रमदभंजनहेतुना वा",
+        "किंतु स्वकीयतप इत्यवधार्य वर्य--",
+        "माचार्यमार्गमधिगम्य विधास्यते तत् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: ग्रंथरचनाका उद्देश"
+    },
+    {
+      "id": "KK.PA.1.13",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "13",
+      "sort_order": 13,
+      "meter": "Padya",
+      "sanskrit_devanagari": "स्वाध्यायमाहुरपरे तपसां हि मूलं\nमन्ये च वैद्यवरवत्सलताप्रधानम्\nतस्मात्तपश्चरणमेव मया प्रयत्ना--\nदारभ्यते स्वपरसौख्यविधायि सम्यक् ॥",
+      "transliteration": "svādhyāyamāhurapare tapasāṃ hi mūlaṃ\nmanye ca vaidyavaravatsalatāpradhānam\ntasmāttapaścaraṇameva mayā prayatnā--\ndārabhyate svaparasaukhyavidhāyi samyak ||",
+      "pada_breaks": [
+        "स्वाध्यायमाहुरपरे तपसां हि मूलं",
+        "मन्ये च वैद्यवरवत्सलताप्रधानम्",
+        "तस्मात्तपश्चरणमेव मया प्रयत्ना--",
+        "दारभ्यते स्वपरसौख्यविधायि सम्यक् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.14",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "14",
+      "sort_order": 14,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अत्रापि संति बहवः कुटिलस्वभावा\nदुर्दृष्टयो द्विरसनाः कुमतिप्रयुक्ताः\nछिद्राभिलाषनिरताः परवाधकाश्च\nघोरोरगैरुपमिताः पुरुषाधमास्ते ॥",
+      "transliteration": "atrāpi saṃti bahavaḥ kuṭilasvabhāvā\ndurdṛṣṭayo dvirasanāḥ kumatiprayuktāḥ\nchidrābhilāṣaniratāḥ paravādhakāśca\nghororagairupamitāḥ puruṣādhamāste ||",
+      "pada_breaks": [
+        "अत्रापि संति बहवः कुटिलस्वभावा",
+        "दुर्दृष्टयो द्विरसनाः कुमतिप्रयुक्ताः",
+        "छिद्राभिलाषनिरताः परवाधकाश्च",
+        "घोरोरगैरुपमिताः पुरुषाधमास्ते ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: दुर्जननिंदा ।"
+    },
+    {
+      "id": "KK.PA.1.15",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "15",
+      "sort_order": 15,
+      "meter": "Padya",
+      "sanskrit_devanagari": "केचित्पुनः स्वगृहमान्यगुणाः परेषां\nदुष्यंत्यशेषविदुषां न हि तत्र दोषः\nपापात्मनां प्रकृतिरेव परेष्वसूया--\nपैशुन्यवाक्परुषलक्षणलक्षितानाम् ॥",
+      "transliteration": "kecitpunaḥ svagṛhamānyaguṇāḥ pareṣāṃ\nduṣyaṃtyaśeṣaviduṣāṃ na hi tatra doṣaḥ\npāpātmanāṃ prakṛtireva pareṣvasūyā--\npaiśunyavākparuṣalakṣaṇalakṣitānām ||",
+      "pada_breaks": [
+        "केचित्पुनः स्वगृहमान्यगुणाः परेषां",
+        "दुष्यंत्यशेषविदुषां न हि तत्र दोषः",
+        "पापात्मनां प्रकृतिरेव परेष्वसूया--",
+        "पैशुन्यवाक्परुषलक्षणलक्षितानाम् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.16",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "16",
+      "sort_order": 16,
+      "meter": "Padya",
+      "sanskrit_devanagari": "केचिद्विचाररहिताः प्रथितप्रतापाः\nसाक्षात्पिशाचसदृशाः प्रचरंति लोके\nतैः किं यथाप्रकृतमेव मया प्रयोज्यं\nमात्सर्यमार्यगुणवर्यमिति प्रसिद्धम् ॥",
+      "transliteration": "kecidvicārarahitāḥ prathitapratāpāḥ\nsākṣātpiśācasadṛśāḥ pracaraṃti loke\ntaiḥ kiṃ yathāprakṛtameva mayā prayojyaṃ\nmātsaryamāryaguṇavaryamiti prasiddham ||",
+      "pada_breaks": [
+        "केचिद्विचाररहिताः प्रथितप्रतापाः",
+        "साक्षात्पिशाचसदृशाः प्रचरंति लोके",
+        "तैः किं यथाप्रकृतमेव मया प्रयोज्यं",
+        "मात्सर्यमार्यगुणवर्यमिति प्रसिद्धम् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Print footnote anchor १ (TEI ref target=6-1) excised from mula; footnote text in notes where digitized."
+    },
+    {
+      "id": "KK.PA.1.17",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "17",
+      "sort_order": 17,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एवं विचार्य शिथिलीकृतमत्सरोऽहं\nशास्त्रं यथाधिकृतमेवमुदाहरिष्ये\nसर्वज्ञवक्त्रनिसृतं गणदेवलब्धं\nपश्चाम्महामुनिपरंपरयावतीर्णम् ॥",
+      "transliteration": "evaṃ vicārya śithilīkṛtamatsaro'haṃ\nśāstraṃ yathādhikṛtamevamudāhariṣye\nsarvajñavaktranisṛtaṃ gaṇadevalabdhaṃ\npaścāmmahāmuniparaṃparayāvatīrṇam ||",
+      "pada_breaks": [
+        "एवं विचार्य शिथिलीकृतमत्सरोऽहं",
+        "शास्त्रं यथाधिकृतमेवमुदाहरिष्ये",
+        "सर्वज्ञवक्त्रनिसृतं गणदेवलब्धं",
+        "पश्चाम्महामुनिपरंपरयावतीर्णम् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: आचार्यका अंतरंग । Print footnote in TEI (n=6-1), not mula: मात्सर्यमार्यगणवर्ज्यमिति प्रसिद्धं इति पाठांतरं । सत्पुरुष मात्सर्वको छोडें ऐता लोकमें प्रसिद्ध है ।"
+    },
+    {
+      "id": "KK.PA.1.18",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "18",
+      "sort_order": 18,
+      "meter": "Padya",
+      "sanskrit_devanagari": "विद्येति सत्प्रकटकेवललोचनाख्या\nतस्यां यदेतदुपपन्नमुदारशास्त्रम्\nवैद्यं वदंति पदशास्त्रविशेषणज्ञा\nएतद्विचिन्त्य च पठंति च तेऽपि वैद्याः ॥",
+      "transliteration": "vidyeti satprakaṭakevalalocanākhyā\ntasyāṃ yadetadupapannamudāraśāstram\nvaidyaṃ vadaṃti padaśāstraviśeṣaṇajñā\netadvicintya ca paṭhaṃti ca te'pi vaidyāḥ ||",
+      "pada_breaks": [
+        "विद्येति सत्प्रकटकेवललोचनाख्या",
+        "तस्यां यदेतदुपपन्नमुदारशास्त्रम्",
+        "वैद्यं वदंति पदशास्त्रविशेषणज्ञा",
+        "एतद्विचिन्त्य च पठंति च तेऽपि वैद्याः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: वैद्यशद्वकी व्युत्पत्ति"
+    },
+    {
+      "id": "KK.PA.1.19",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "19",
+      "sort_order": 19,
+      "meter": "Padya",
+      "sanskrit_devanagari": "वेदोऽयमित्यपि च बोधविचारलाभा--\nत्तत्वार्थसूचकवचः खलु धातुभेदात्\nआयुश्च तेन सह पूर्वनिवद्धमुद्य--\nच्छास्त्राभिधानमपरं प्रवदंति तज्ज्ञाः ॥",
+      "transliteration": "vedo'yamityapi ca bodhavicāralābhā--\nttatvārthasūcakavacaḥ khalu dhātubhedāt\nāyuśca tena saha pūrvanivaddhamudya--\ncchāstrābhidhānamaparaṃ pravadaṃti tajjñāḥ ||",
+      "pada_breaks": [
+        "वेदोऽयमित्यपि च बोधविचारलाभा--",
+        "त्तत्वार्थसूचकवचः खलु धातुभेदात्",
+        "आयुश्च तेन सह पूर्वनिवद्धमुद्य--",
+        "च्छास्त्राभिधानमपरं प्रवदंति तज्ज्ञाः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: आयुर्वेदशद्वका अर्थ"
+    },
+    {
+      "id": "KK.PA.1.20",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "20",
+      "sort_order": 20,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एवंविधस्य भुवनैकहिताधिकोद्य--\nद्वैद्यस्य भाजनतया प्रविकाल्पिता ये\nतानत्र साधुगुणलक्षणसाम्यरूपा--\nन्वक्ष्यामहे जिनपतिप्रतिपन्नमार्गात् ॥",
+      "transliteration": "evaṃvidhasya bhuvanaikahitādhikodya--\ndvaidyasya bhājanatayā pravikālpitā ye\ntānatra sādhuguṇalakṣaṇasāmyarūpā--\nnvakṣyāmahe jinapatipratipannamārgāt ||",
+      "pada_breaks": [
+        "एवंविधस्य भुवनैकहिताधिकोद्य--",
+        "द्वैद्यस्य भाजनतया प्रविकाल्पिता ये",
+        "तानत्र साधुगुणलक्षणसाम्यरूपा--",
+        "न्वक्ष्यामहे जिनपतिप्रतिपन्नमार्गात् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: शिष्यगुणलक्षणकथनप्रतिज्ञा"
+    },
+    {
+      "id": "KK.PA.1.21",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "21",
+      "sort_order": 21,
+      "meter": "Padya",
+      "sanskrit_devanagari": "राजन्यविप्रवरवैश्यकुलेषु कश्चि--\nद्धीमाननिंद्यचरितः कुशलो विनीतः\nप्रातर्गुरुं समुपसृत्य यथानुपृच्छेत्\nसोऽयं भवेदमलसंयमशास्त्रभागी ॥",
+      "transliteration": "rājanyavipravaravaiśyakuleṣu kaści--\nddhīmānaniṃdyacaritaḥ kuśalo vinītaḥ\nprātarguruṃ samupasṛtya yathānupṛcchet\nso'yaṃ bhavedamalasaṃyamaśāstrabhāgī ||",
+      "pada_breaks": [
+        "राजन्यविप्रवरवैश्यकुलेषु कश्चि--",
+        "द्धीमाननिंद्यचरितः कुशलो विनीतः",
+        "प्रातर्गुरुं समुपसृत्य यथानुपृच्छेत्",
+        "सोऽयं भवेदमलसंयमशास्त्रभागी ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: आयुर्वेदाध्ययनयोग्य शिष्य ।"
+    },
+    {
+      "id": "KK.PA.1.22",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "22",
+      "sort_order": 22,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ज्ञातस्य तस्य गुणतः सुपरीक्षितस्या-\nप्यर्हत्समक्षमुपरोपितसद्ब्रतस्य\nदेयं सदा भवति शास्त्रमिदं प्रधानं\nनान्यस्य देयमिति वैद्यविदो वदंति ॥",
+      "transliteration": "jñātasya tasya guṇataḥ suparīkṣitasyā-\npyarhatsamakṣamuparopitasadbratasya\ndeyaṃ sadā bhavati śāstramidaṃ pradhānaṃ\nnānyasya deyamiti vaidyavido vadaṃti ||",
+      "pada_breaks": [
+        "ज्ञातस्य तस्य गुणतः सुपरीक्षितस्या-",
+        "प्यर्हत्समक्षमुपरोपितसद्ब्रतस्य",
+        "देयं सदा भवति शास्त्रमिदं प्रधानं",
+        "नान्यस्य देयमिति वैद्यविदो वदंति ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: वैद्यविद्यादानक्रम ।"
+    },
+    {
+      "id": "KK.PA.1.23",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "23",
+      "sort_order": 23,
+      "meter": "Padya",
+      "sanskrit_devanagari": "आचार्यसाधनसहायनिवासवल्भा\nआरोग्यबुद्धिविनयोद्यमशास्त्ररागाः\nबाह्यांतरंगनिजसद्गुणसा धनानि\nशास्त्रार्थिनां सततमेवमुदाहृतानि ॥",
+      "transliteration": "ācāryasādhanasahāyanivāsavalbhā\nārogyabuddhivinayodyamaśāstrarāgāḥ\nbāhyāṃtaraṃganijasadguṇasā dhanāni\nśāstrārthināṃ satatamevamudāhṛtāni ||",
+      "pada_breaks": [
+        "आचार्यसाधनसहायनिवासवल्भा",
+        "आरोग्यबुद्धिविनयोद्यमशास्त्ररागाः",
+        "बाह्यांतरंगनिजसद्गुणसा धनानि",
+        "शास्त्रार्थिनां सततमेवमुदाहृतानि ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: विद्याप्राप्तिके साधन ।"
+    },
+    {
+      "id": "KK.PA.1.24",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "24",
+      "sort_order": 24,
+      "meter": "Padya",
+      "sanskrit_devanagari": "लोकोपकारकरणार्थमिदं हि शास्त्रं\nशास्त्रप्रयोजनमपि द्विविधं यथावत्\nस्वस्थस्य रक्षणमथामयमोक्षणं च\nसंक्षेपतः सकलमेव निरूप्यतेऽत्र ॥",
+      "transliteration": "lokopakārakaraṇārthamidaṃ hi śāstraṃ\nśāstraprayojanamapi dvividhaṃ yathāvat\nsvasthasya rakṣaṇamathāmayamokṣaṇaṃ ca\nsaṃkṣepataḥ sakalameva nirūpyate'tra ||",
+      "pada_breaks": [
+        "लोकोपकारकरणार्थमिदं हि शास्त्रं",
+        "शास्त्रप्रयोजनमपि द्विविधं यथावत्",
+        "स्वस्थस्य रक्षणमथामयमोक्षणं च",
+        "संक्षेपतः सकलमेव निरूप्यतेऽत्र ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: वैद्यशास्त्रका प्रधानध्येय ।"
+    },
+    {
+      "id": "KK.PA.1.25",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "25",
+      "sort_order": 25,
+      "meter": "Padya",
+      "sanskrit_devanagari": "जीवादिकान् सपदि यत्र हि सत्पदार्थान्\nसस्थावरप्रवरजंगमभेदभिन्नान्\nआलोकयंति निजसद्गुणजातिसत्वान्\nलोकोयमित्यभिमतो मुनिभिः पुराणैः ॥",
+      "transliteration": "jīvādikān sapadi yatra hi satpadārthān\nsasthāvarapravarajaṃgamabhedabhinnān\nālokayaṃti nijasadguṇajātisatvān\nlokoyamityabhimato munibhiḥ purāṇaiḥ ||",
+      "pada_breaks": [
+        "जीवादिकान् सपदि यत्र हि सत्पदार्थान्",
+        "सस्थावरप्रवरजंगमभेदभिन्नान्",
+        "आलोकयंति निजसद्गुणजातिसत्वान्",
+        "लोकोयमित्यभिमतो मुनिभिः पुराणैः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: लोकशद्बका अर्थ"
+    },
+    {
+      "id": "KK.PA.1.26",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "26",
+      "sort_order": 26,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सिद्धांततः प्रथितजीवसमासभेदे\nपर्याप्तिसंज्ञिवरपंचविधेंद्रियेषु\nतत्रापि धर्मनिरता मनुजाः प्रधानाः\nक्षेत्रे च धर्मबहुले परमार्थजाताः ॥",
+      "transliteration": "siddhāṃtataḥ prathitajīvasamāsabhede\nparyāptisaṃjñivarapaṃcavidheṃdriyeṣu\ntatrāpi dharmaniratā manujāḥ pradhānāḥ\nkṣetre ca dharmabahule paramārthajātāḥ ||",
+      "pada_breaks": [
+        "सिद्धांततः प्रथितजीवसमासभेदे",
+        "पर्याप्तिसंज्ञिवरपंचविधेंद्रियेषु",
+        "तत्रापि धर्मनिरता मनुजाः प्रधानाः",
+        "क्षेत्रे च धर्मबहुले परमार्थजाताः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: चिकित्साके आधार ।"
+    },
+    {
+      "id": "KK.PA.1.27",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "27",
+      "sort_order": 27,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तेषां क्रिया प्रतिदिनं क्रियते भिषग्भि--\nरायुर्वयोऽग्निबलसत्वसुदेशसात्म्यम्\nविख्यातसत्प्रकृतिभेषजदेहरोगान्\nकालक्रमानपि यथक्रमतो विदित्वा ॥",
+      "transliteration": "teṣāṃ kriyā pratidinaṃ kriyate bhiṣagbhi--\nrāyurvayo'gnibalasatvasudeśasātmyam\nvikhyātasatprakṛtibheṣajadeharogān\nkālakramānapi yathakramato viditvā ||",
+      "pada_breaks": [
+        "तेषां क्रिया प्रतिदिनं क्रियते भिषग्भि--",
+        "रायुर्वयोऽग्निबलसत्वसुदेशसात्म्यम्",
+        "विख्यातसत्प्रकृतिभेषजदेहरोगान्",
+        "कालक्रमानपि यथक्रमतो विदित्वा ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.28",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "28",
+      "sort_order": 28,
+      "meter": "Padya",
+      "sanskrit_devanagari": "तत्र क्रियेति कथिता मुनिभिश्चिकित्सा\nसेयं चतुर्विधपदार्थगुणप्रधाना\nवैद्यातुरौषधसुभृत्यगणाः पदार्था--\nस्तेष्वप्यशेषधिषणो भिषगेव मुख्यः ॥",
+      "transliteration": "tatra kriyeti kathitā munibhiścikitsā\nseyaṃ caturvidhapadārthaguṇapradhānā\nvaidyāturauṣadhasubhṛtyagaṇāḥ padārthā--\nsteṣvapyaśeṣadhiṣaṇo bhiṣageva mukhyaḥ ||",
+      "pada_breaks": [
+        "तत्र क्रियेति कथिता मुनिभिश्चिकित्सा",
+        "सेयं चतुर्विधपदार्थगुणप्रधाना",
+        "वैद्यातुरौषधसुभृत्यगणाः पदार्था--",
+        "स्तेष्वप्यशेषधिषणो भिषगेव मुख्यः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: चिकित्सा के चार पाद"
+    },
+    {
+      "id": "KK.PA.1.29",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "29",
+      "sort_order": 29,
+      "meter": "Padya",
+      "sanskrit_devanagari": "ग्रंथार्थविन्मतियुतोऽन्यमतप्रवीणः\nसम्यक्प्रयोगनिपुणः कुशलोऽतिधीरः\nधर्माधिकः सुचरितो बहुतीर्थशुद्धो\nवैद्यो भवेन्मतिमतां महतां च योग्यः ॥",
+      "transliteration": "graṃthārthavinmatiyuto'nyamatapravīṇaḥ\nsamyakprayoganipuṇaḥ kuśalo'tidhīraḥ\ndharmādhikaḥ sucarito bahutīrthaśuddho\nvaidyo bhavenmatimatāṃ mahatāṃ ca yogyaḥ ||",
+      "pada_breaks": [
+        "ग्रंथार्थविन्मतियुतोऽन्यमतप्रवीणः",
+        "सम्यक्प्रयोगनिपुणः कुशलोऽतिधीरः",
+        "धर्माधिकः सुचरितो बहुतीर्थशुद्धो",
+        "वैद्यो भवेन्मतिमतां महतां च योग्यः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: वैद्यलक्षण"
+    },
+    {
+      "id": "KK.PA.1.30",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "30",
+      "sort_order": 30,
+      "meter": "Padya",
+      "sanskrit_devanagari": "प्रश्नैर्निमित्तविधिना शकुनागमेन\nज्योतिर्विशेषतरलग्नशशांकयोगैः\nस्वप्नैश्च दिव्यकथितैरपि चातुराणा--\nमायुः प्रमाणमधिगम्य भिषग्यतेत ॥",
+      "transliteration": "praśnairnimittavidhinā śakunāgamena\njyotirviśeṣataralagnaśaśāṃkayogaiḥ\nsvapnaiśca divyakathitairapi cāturāṇā--\nmāyuḥ pramāṇamadhigamya bhiṣagyateta ||",
+      "pada_breaks": [
+        "प्रश्नैर्निमित्तविधिना शकुनागमेन",
+        "ज्योतिर्विशेषतरलग्नशशांकयोगैः",
+        "स्वप्नैश्च दिव्यकथितैरपि चातुराणा--",
+        "मायुः प्रमाणमधिगम्य भिषग्यतेत ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: चिकित्सापध्दति"
+    },
+    {
+      "id": "KK.PA.1.31",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "31",
+      "sort_order": 31,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रिष्टैर्विना न मरणं भवतीह जंतोः\nस्थानव्यतिक्रमणतोऽतिसुसूक्ष्मतो वा\nकृच्छ्राण्यपि प्रथितभूतभवद्भविष्य--\nद्रूपाणि यत्नविधिनात्र भिषक्प्रपश्येत् ॥",
+      "transliteration": "riṣṭairvinā na maraṇaṃ bhavatīha jaṃtoḥ\nsthānavyatikramaṇato'tisusūkṣmato vā\nkṛcchrāṇyapi prathitabhūtabhavadbhaviṣya--\ndrūpāṇi yatnavidhinātra bhiṣakprapaśyet ||",
+      "pada_breaks": [
+        "रिष्टैर्विना न मरणं भवतीह जंतोः",
+        "स्थानव्यतिक्रमणतोऽतिसुसूक्ष्मतो वा",
+        "कृच्छ्राण्यपि प्रथितभूतभवद्भविष्य--",
+        "द्रूपाणि यत्नविधिनात्र भिषक्प्रपश्येत् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.32",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "32",
+      "sort_order": 32,
+      "meter": "Padya",
+      "sanskrit_devanagari": "रिष्टान्यपि प्रकृतिदेहनिजस्वभाव--\nच्छायाकृतिप्रवरलक्षणवैपरीत्यम्\nपंचेंद्रियार्थविकृतिश्च शकृत्कफानां\nतोये निमज्जनमथातुरनाशहेतुः ॥",
+      "transliteration": "riṣṭānyapi prakṛtidehanijasvabhāva--\ncchāyākṛtipravaralakṣaṇavaiparītyam\npaṃceṃdriyārthavikṛtiśca śakṛtkaphānāṃ\ntoye nimajjanamathāturanāśahetuḥ ||",
+      "pada_breaks": [
+        "रिष्टान्यपि प्रकृतिदेहनिजस्वभाव--",
+        "च्छायाकृतिप्रवरलक्षणवैपरीत्यम्",
+        "पंचेंद्रियार्थविकृतिश्च शकृत्कफानां",
+        "तोये निमज्जनमथातुरनाशहेतुः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: अरिष्टलक्षण"
+    },
+    {
+      "id": "KK.PA.1.33",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "33",
+      "sort_order": 33,
+      "meter": "Padya",
+      "sanskrit_devanagari": "हीनाधिकातिकृशकृष्णविरूक्षितांगः\nसव्याधितः स्वयमथायुधदण्डहस्तः\nसंध्यासु साश्रुनयनो भयवेपमानो\nदूतो भवेदतितरां यमदूतकल्पः ॥",
+      "transliteration": "hīnādhikātikṛśakṛṣṇavirūkṣitāṃgaḥ\nsavyādhitaḥ svayamathāyudhadaṇḍahastaḥ\nsaṃdhyāsu sāśrunayano bhayavepamāno\ndūto bhavedatitarāṃ yamadūtakalpaḥ ||",
+      "pada_breaks": [
+        "हीनाधिकातिकृशकृष्णविरूक्षितांगः",
+        "सव्याधितः स्वयमथायुधदण्डहस्तः",
+        "संध्यासु साश्रुनयनो भयवेपमानो",
+        "दूतो भवेदतितरां यमदूतकल्पः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: रिष्ट सूचकदूतलक्षण ।"
+    },
+    {
+      "id": "KK.PA.1.34",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "34",
+      "sort_order": 34,
+      "meter": "Padya",
+      "sanskrit_devanagari": "अश्वैः खरै रथवरैः करभैः रथाम्यैः\nप्राप्तः सदा भवति दूतगणोऽतिनिंद्यः\nयो वा छिनत्ति तृणमग्रगतो भिनत्ति\nकाष्ठानि लोष्ठमथवेष्ठकमिष्टकं वा ॥",
+      "transliteration": "aśvaiḥ kharai rathavaraiḥ karabhaiḥ rathāmyaiḥ\nprāptaḥ sadā bhavati dūtagaṇo'tiniṃdyaḥ\nyo vā chinatti tṛṇamagragato bhinatti\nkāṣṭhāni loṣṭhamathaveṣṭhakamiṣṭakaṃ vā ||",
+      "pada_breaks": [
+        "अश्वैः खरै रथवरैः करभैः रथाम्यैः",
+        "प्राप्तः सदा भवति दूतगणोऽतिनिंद्यः",
+        "यो वा छिनत्ति तृणमग्रगतो भिनत्ति",
+        "काष्ठानि लोष्ठमथवेष्ठकमिष्टकं वा ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.35",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "35",
+      "sort_order": 35,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एवंविधं सपदि दूतगतं च रिष्टं\nदृष्टवातुरस्य मरणैकनिमित्तहेतुम्\nतं वर्जयेदिह भिषग्विदितार्थसूत्रः\nसौम्यः शुभाय शुचिवस्त्रयुतः स्वजातिः ॥",
+      "transliteration": "evaṃvidhaṃ sapadi dūtagataṃ ca riṣṭaṃ\ndṛṣṭavāturasya maraṇaikanimittahetum\ntaṃ varjayediha bhiṣagviditārthasūtraḥ\nsaumyaḥ śubhāya śucivastrayutaḥ svajātiḥ ||",
+      "pada_breaks": [
+        "एवंविधं सपदि दूतगतं च रिष्टं",
+        "दृष्टवातुरस्य मरणैकनिमित्तहेतुम्",
+        "तं वर्जयेदिह भिषग्विदितार्थसूत्रः",
+        "सौम्यः शुभाय शुचिवस्त्रयुतः स्वजातिः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: शुभदूतलक्षण । Verse grouped from 2 TEI lg elements (unnumbered earlier ardha lg rejoined to the numbered closing lg)."
+    },
+    {
+      "id": "KK.PA.1.36",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "36",
+      "sort_order": 36,
+      "meter": "Padya",
+      "sanskrit_devanagari": "उद्वेगसंक्षवथुलग्ननिरोधशद्ब--\nप्रस्पर्द्धिसंस्खलितरोषमहोपतापाः\nग्रामाभिघातकलहाग्निसमुद्भवाद्याः\nवैद्यैः प्रयाणसमये खलु वर्जनीयाः ॥",
+      "transliteration": "udvegasaṃkṣavathulagnanirodhaśadba--\nprasparddhisaṃskhalitaroṣamahopatāpāḥ\ngrāmābhighātakalahāgnisamudbhavādyāḥ\nvaidyaiḥ prayāṇasamaye khalu varjanīyāḥ ||",
+      "pada_breaks": [
+        "उद्वेगसंक्षवथुलग्ननिरोधशद्ब--",
+        "प्रस्पर्द्धिसंस्खलितरोषमहोपतापाः",
+        "ग्रामाभिघातकलहाग्निसमुद्भवाद्याः",
+        "वैद्यैः प्रयाणसमये खलु वर्जनीयाः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: अशुभशकुन ।"
+    },
+    {
+      "id": "KK.PA.1.37",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "37",
+      "sort_order": 37,
+      "meter": "Padya",
+      "sanskrit_devanagari": "मार्जारसर्पशशशल्यककाष्ठधारा--\nण्यग्निर्वराहमहिषा नकुलाः शुगालाः\nरक्ताः स्रजस्समलिना रजकस्यं भाराः\nअभ्यागताः समतकाः परिवर्जनीयाः ॥",
+      "transliteration": "mārjārasarpaśaśaśalyakakāṣṭhadhārā--\nṇyagnirvarāhamahiṣā nakulāḥ śugālāḥ\nraktāḥ srajassamalinā rajakasyaṃ bhārāḥ\nabhyāgatāḥ samatakāḥ parivarjanīyāḥ ||",
+      "pada_breaks": [
+        "मार्जारसर्पशशशल्यककाष्ठधारा--",
+        "ण्यग्निर्वराहमहिषा नकुलाः शुगालाः",
+        "रक्ताः स्रजस्समलिना रजकस्यं भाराः",
+        "अभ्यागताः समतकाः परिवर्जनीयाः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.38",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "38",
+      "sort_order": 38,
+      "meter": "Padya",
+      "sanskrit_devanagari": "शांतासु दिक्षु शकुनाः पटहोरुभेरी\nशंखांबुदप्रवरवंशमृदंगनादाः\nछत्रध्वजा नृपसुतः सितवस्त्रकन्याः\nगीतानुकूलमृदुसौरभगंधवाहाः ॥",
+      "transliteration": "śāṃtāsu dikṣu śakunāḥ paṭahorubherī\nśaṃkhāṃbudapravaravaṃśamṛdaṃganādāḥ\nchatradhvajā nṛpasutaḥ sitavastrakanyāḥ\ngītānukūlamṛdusaurabhagaṃdhavāhāḥ ||",
+      "pada_breaks": [
+        "शांतासु दिक्षु शकुनाः पटहोरुभेरी",
+        "शंखांबुदप्रवरवंशमृदंगनादाः",
+        "छत्रध्वजा नृपसुतः सितवस्त्रकन्याः",
+        "गीतानुकूलमृदुसौरभगंधवाहाः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: शुभशकुन"
+    },
+    {
+      "id": "KK.PA.1.39",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "39",
+      "sort_order": 39,
+      "meter": "Padya",
+      "sanskrit_devanagari": "श्वेताक्षताम्बुरुहकुक्कुटनीलकंठा\nलीलाविलासललिता वनिता गजेंद्राः\nस्वच्छांबुपूरितघटा वृषवाजिनश्च\nप्रस्थानपारसमयेऽभिमुखाः प्रशस्ताः ॥",
+      "transliteration": "śvetākṣatāmburuhakukkuṭanīlakaṃṭhā\nlīlāvilāsalalitā vanitā gajeṃdrāḥ\nsvacchāṃbupūritaghaṭā vṛṣavājinaśca\nprasthānapārasamaye'bhimukhāḥ praśastāḥ ||",
+      "pada_breaks": [
+        "श्वेताक्षताम्बुरुहकुक्कुटनीलकंठा",
+        "लीलाविलासललिता वनिता गजेंद्राः",
+        "स्वच्छांबुपूरितघटा वृषवाजिनश्च",
+        "प्रस्थानपारसमयेऽभिमुखाः प्रशस्ताः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.40",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "40",
+      "sort_order": 40,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एवं महाशकुनवर्गनिरूपितश्रीः\nप्राप्यातुरं प्रवरलक्षणलक्षितांगम्\nदृष्ट्वा विचार्य परमायुरपीह वैद्यो\nयातं कियत्कियदनागतमेव पश्येत् ॥",
+      "transliteration": "evaṃ mahāśakunavarganirūpitaśrīḥ\nprāpyāturaṃ pravaralakṣaṇalakṣitāṃgam\ndṛṣṭvā vicārya paramāyurapīha vaidyo\nyātaṃ kiyatkiyadanāgatameva paśyet ||",
+      "pada_breaks": [
+        "एवं महाशकुनवर्गनिरूपितश्रीः",
+        "प्राप्यातुरं प्रवरलक्षणलक्षितांगम्",
+        "दृष्ट्वा विचार्य परमायुरपीह वैद्यो",
+        "यातं कियत्कियदनागतमेव पश्येत् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.41",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "41",
+      "sort_order": 41,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्याति कोमलतरावतिमांसलौच\nस्निग्धावशोकतरुपल्लवपंकजाभौ\nनानासुरूपयुतगाढाविशालदीर्घ\nरेखान्वितावमलिनाविह पाणिपादौ ॥",
+      "transliteration": "yasyāti komalatarāvatimāṃsalauca\nsnigdhāvaśokatarupallavapaṃkajābhau\nnānāsurūpayutagāḍhāviśāladīrgha\nrekhānvitāvamalināviha pāṇipādau ||",
+      "pada_breaks": [
+        "यस्याति कोमलतरावतिमांसलौच",
+        "स्निग्धावशोकतरुपल्लवपंकजाभौ",
+        "नानासुरूपयुतगाढाविशालदीर्घ",
+        "रेखान्वितावमलिनाविह पाणिपादौ ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: सामुद्रिकशास्त्रनुसार अल्पायुमहायुपरीक्षा"
+    },
+    {
+      "id": "KK.PA.1.42",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "42",
+      "sort_order": 42,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्यातिपेशलतरावधिकौच कर्णौ\nनीलोत्पलाभनयने दशनास्तथैव\nमुक्तोपमा सस्सदाडिमबीजकल्पा\nस्निग्धोन्नतायतललाटकचौच यस्य ॥",
+      "transliteration": "yasyātipeśalatarāvadhikauca karṇau\nnīlotpalābhanayane daśanāstathaiva\nmuktopamā sassadāḍimabījakalpā\nsnigdhonnatāyatalalāṭakacauca yasya ||",
+      "pada_breaks": [
+        "यस्यातिपेशलतरावधिकौच कर्णौ",
+        "नीलोत्पलाभनयने दशनास्तथैव",
+        "मुक्तोपमा सस्सदाडिमबीजकल्पा",
+        "स्निग्धोन्नतायतललाटकचौच यस्य ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.43",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "43",
+      "sort_order": 43,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्यायताः श्वसितवीक्षण बाहुपुष्टाः\nस्थूलास्तथांगुलिनखानननासिकास्स्युः\nह्रस्वा रसेंद्रियगलोदरमेढ्रजंघाः\nनिम्नाश्च संधिवरनाभिनिगूढगुल्फाः ॥",
+      "transliteration": "yasyāyatāḥ śvasitavīkṣaṇa bāhupuṣṭāḥ\nsthūlāstathāṃgulinakhānananāsikāssyuḥ\nhrasvā raseṃdriyagalodarameḍhrajaṃghāḥ\nnimnāśca saṃdhivaranābhinigūḍhagulphāḥ ||",
+      "pada_breaks": [
+        "यस्यायताः श्वसितवीक्षण बाहुपुष्टाः",
+        "स्थूलास्तथांगुलिनखानननासिकास्स्युः",
+        "ह्रस्वा रसेंद्रियगलोदरमेढ्रजंघाः",
+        "निम्नाश्च संधिवरनाभिनिगूढगुल्फाः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.44",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "44",
+      "sort_order": 44,
+      "meter": "Padya",
+      "sanskrit_devanagari": "यस्यातिविस्तृतमुरस्तनयोर्भ्रुवोर्वा\nदीर्घांतरं निभृतगूढशिराप्रतानाः\nयस्याभिषिक्तमनुलिप्तमिहोर्ध्वमेव\nशुष्येच्छरीरमथ मस्तकमेव पश्चात् ॥",
+      "transliteration": "yasyātivistṛtamurastanayorbhruvorvā\ndīrghāṃtaraṃ nibhṛtagūḍhaśirāpratānāḥ\nyasyābhiṣiktamanuliptamihordhvameva\nśuṣyeccharīramatha mastakameva paścāt ||",
+      "pada_breaks": [
+        "यस्यातिविस्तृतमुरस्तनयोर्भ्रुवोर्वा",
+        "दीर्घांतरं निभृतगूढशिराप्रतानाः",
+        "यस्याभिषिक्तमनुलिप्तमिहोर्ध्वमेव",
+        "शुष्येच्छरीरमथ मस्तकमेव पश्चात् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.45",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "45",
+      "sort_order": 45,
+      "meter": "Padya",
+      "sanskrit_devanagari": "आजन्मनः प्रभृति यस्यः हि रोगमुक्तः\nकायः शनैश्च परिवृद्धिमुपैति नित्यम्\nशिक्षाकलापमपि यस्य मतिः सुशक्ता\nज्ञातुं च यस्य निखिलानि दृढेंद्रियाणि ॥",
+      "transliteration": "ājanmanaḥ prabhṛti yasyaḥ hi rogamuktaḥ\nkāyaḥ śanaiśca parivṛddhimupaiti nityam\nśikṣākalāpamapi yasya matiḥ suśaktā\njñātuṃ ca yasya nikhilāni dṛḍheṃdriyāṇi ||",
+      "pada_breaks": [
+        "आजन्मनः प्रभृति यस्यः हि रोगमुक्तः",
+        "कायः शनैश्च परिवृद्धिमुपैति नित्यम्",
+        "शिक्षाकलापमपि यस्य मतिः सुशक्ता",
+        "ज्ञातुं च यस्य निखिलानि दृढेंद्रियाणि ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.46",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "46",
+      "sort_order": 46,
+      "meter": "Padya",
+      "sanskrit_devanagari": "सुस्निग्धसूक्ष्ममृदुकेशचयश्च यस्य\nप्रायस्तथा प्रविरलाः तनुरोमकूपाः\nयस्येदृशं वपुरनिंद्यसुलक्षणांङ्क\nतस्याधिकं धनमतीव च दीर्घमायुः ॥",
+      "transliteration": "susnigdhasūkṣmamṛdukeśacayaśca yasya\nprāyastathā praviralāḥ tanuromakūpāḥ\nyasyedṛśaṃ vapuraniṃdyasulakṣaṇāṃṅka\ntasyādhikaṃ dhanamatīva ca dīrghamāyuḥ ||",
+      "pada_breaks": [
+        "सुस्निग्धसूक्ष्ममृदुकेशचयश्च यस्य",
+        "प्रायस्तथा प्रविरलाः तनुरोमकूपाः",
+        "यस्येदृशं वपुरनिंद्यसुलक्षणांङ्क",
+        "तस्याधिकं धनमतीव च दीर्घमायुः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.47",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "47",
+      "sort_order": 47,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इत्येवंसकलसुलक्षणैः पुमांस्या--\nद्दीर्घायुस्तदपरमर्धमायुरर्धैः\nहीनायुर्विदितविलक्षणस्य साक्षा--\nत्तत्स्वास्थ्यं प्रवरवयो विचार्यतेऽतः ॥",
+      "transliteration": "ityevaṃsakalasulakṣaṇaiḥ pumāṃsyā--\nddīrghāyustadaparamardhamāyurardhaiḥ\nhīnāyurviditavilakṣaṇasya sākṣā--\nttatsvāsthyaṃ pravaravayo vicāryate'taḥ ||",
+      "pada_breaks": [
+        "इत्येवंसकलसुलक्षणैः पुमांस्या--",
+        "द्दीर्घायुस्तदपरमर्धमायुरर्धैः",
+        "हीनायुर्विदितविलक्षणस्य साक्षा--",
+        "त्तत्स्वास्थ्यं प्रवरवयो विचार्यतेऽतः ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "KK.PA.1.48",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "48",
+      "sort_order": 48,
+      "meter": "Padya",
+      "sanskrit_devanagari": "एवं विंद्वान्विशालश्रुतजलधिपरंपारमुत्तीर्णबुद्धि--\nर्ज्ञात्वा तस्यातुरस्य प्रथमतरमिहायुर्विचार्योर्जितश्रीः\nव्याधेस्तत्वज्ञतायां पुनरपि विलसन्निग्रहेचापि यत्नम्\nकुर्याद्वैद्यो विधिज्ञः प्रतिदिनममलां पालयन्नात्मकीर्तिम् ॥",
+      "transliteration": "evaṃ viṃdvānviśālaśrutajaladhiparaṃpāramuttīrṇabuddhi--\nrjñātvā tasyāturasya prathamataramihāyurvicāryorjitaśrīḥ\nvyādhestatvajñatāyāṃ punarapi vilasannigrahecāpi yatnam\nkuryādvaidyo vidhijñaḥ pratidinamamalāṃ pālayannātmakīrtim ||",
+      "pada_breaks": [
+        "एवं विंद्वान्विशालश्रुतजलधिपरंपारमुत्तीर्णबुद्धि--",
+        "र्ज्ञात्वा तस्यातुरस्य प्रथमतरमिहायुर्विचार्योर्जितश्रीः",
+        "व्याधेस्तत्वज्ञतायां पुनरपि विलसन्निग्रहेचापि यत्नम्",
+        "कुर्याद्वैद्यो विधिज्ञः प्रतिदिनममलां पालयन्नात्मकीर्तिम् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": "Hindi section heading in TEI before verse, not mula: उपसंहार."
+    },
+    {
+      "id": "KK.PA.1.49",
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 1,
+      "verse_number": "49",
+      "sort_order": 49,
+      "meter": "Padya",
+      "sanskrit_devanagari": "इति जिनशक्त्रनिर्गतसुशास्त्रमहांबुनिधेः\nसकलपदार्थविस्तृततरंगकुलाकुलतः\nउभयभवार्थसाधनतटद्वयभासुरतो\nनिसृतमिदं हि शीकरनिभं जगदेकहितम् ॥",
+      "transliteration": "iti jinaśaktranirgatasuśāstramahāṃbunidheḥ\nsakalapadārthavistṛtataraṃgakulākulataḥ\nubhayabhavārthasādhanataṭadvayabhāsurato\nnisṛtamidaṃ hi śīkaranibhaṃ jagadekahitam ||",
+      "pada_breaks": [
+        "इति जिनशक्त्रनिर्गतसुशास्त्रमहांबुनिधेः",
+        "सकलपदार्थविस्तृततरंगकुलाकुलतः",
+        "उभयभवार्थसाधनतटद्वयभासुरतो",
+        "निसृतमिदं हि शीकरनिभं जगदेकहितम् ॥"
+      ],
+      "source_edition": "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) — draft, pending 1940 print verification",
+      "verification_status": "draft",
+      "notes": ""
+    }
+  ]
+}

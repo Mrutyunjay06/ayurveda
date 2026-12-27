@@ -53,6 +53,85 @@ function isPlainObject(v) {
 }
 
 const LICENCE_TAG_RE = /\b(?:cc[\s-]by|cc0|public[\s-]domain|licen[cs](?:e|ed|ing))\b/i;
+
+// Strictly approved open/public-domain/SARIT sources for corpus ingestion.
+// Legacy Charaka draft chapters (caraka.net / Charaka Samhita Online) are ONLY
+// grandfathered while strictly "draft" during full-corpus validation; new imports
+// via import-samhita.mjs MUST match APPROVED_SOURCE_RULES.
+export const APPROVED_SOURCE_RULES = [
+  {
+    id: 'sarit_cc_by_sa_3',
+    label: 'SARIT TEI (CC BY-SA 3.0)',
+    test: (s) => /^SARIT\b/i.test(s) && /\bCC[\s-]BY[\s-]SA[\s-]3\.0\b/i.test(s),
+  },
+  {
+    id: 'sushruta_project_cc0',
+    label: 'Sushruta Project eTexts (CC0)',
+    test: (s) => /^Sushruta Project eTexts\b/i.test(s) && /\bCC0\b/i.test(s),
+  },
+  {
+    id: 'public_domain_explicit',
+    label: 'Explicit Public Domain / CC0 / CC BY-SA (non-blocked source)',
+    test: (s) =>
+      (/\bpublic[\s-]domain\b/i.test(s) || /\bCC0\b/i.test(s) || /\bCC[\s-]BY[\s-]SA[\s-](?:3|4)\.0\b/i.test(s)) &&
+      !BLOCKED_SOURCE_PATTERNS.some((p) => p.re.test(s)),
+  },
+];
+
+export const BLOCKED_SOURCE_PATTERNS = [
+  { id: 'legacy_caraka_net', label: 'caraka.net (reuse terms unconfirmed)', re: /\bcaraka\.net\b/i },
+  { id: 'legacy_cso', label: 'Charaka Samhita Online / CSO (CC BY-NC-SA conflict)', re: /\b(?:Charaka Samhita Online|carakasamhitaonline\.com)\b/i },
+  { id: 'non_commercial_cc', label: 'CC BY-NC / non-commercial licence', re: /\b(?:CC[\s-]BY[\s-]NC(?:[\s-](?:SA|ND))?|non[\s-]?commercial)\b/i },
+  { id: 'gretil_ref_only', label: 'GRETIL (reference-only, not approved for ingestion)', re: /\bGRETIL\b/i },
+  { id: 'modern_commentary', label: 'modern copyrighted translation/commentary', re: /\b(?:Srikantha Murthy|Vidyotini|P\.?\s*V\.?\s*Sharma|R\.?\s*K\.?\s*Sharma)\b/i },
+];
+
+const LEGACY_CHARAKA_CHAPTER_RE = /^samhita\/charaka\/[a-z0-9-]+\/chapter-\d{2,3}\.json$/;
+const LEGACY_CHARAKA_SOURCE_RE = /^(?:caraka\.net|Charaka Samhita Online)\b/i;
+
+export function checkSourceAllowance(sourceText, { relPath = null, allowLegacyDraft = false, isDraft = true, isShloka = false } = {}) {
+  const s = String(sourceText || '').trim();
+  if (!s) return { ok: false, reason: 'empty source_edition', rule: 'empty' };
+
+  const normPath = relPath
+    ? String(relPath).replace(/\\/g, '/').replace(/^\.\//, '').replace(/^data\//, '')
+    : '';
+  const inLegacyCharaka = allowLegacyDraft && isDraft && LEGACY_CHARAKA_CHAPTER_RE.test(normPath);
+
+  if (inLegacyCharaka) {
+    if (LEGACY_CHARAKA_SOURCE_RE.test(s) || (isShloka && /^SARIT TEI\b/i.test(s))) {
+      return {
+        ok: true,
+        legacy: LEGACY_CHARAKA_SOURCE_RE.test(s) || !/\bCC[\s-]BY[\s-]SA[\s-]3\.0\b/i.test(s),
+        rule: 'legacy_charaka_draft',
+      };
+    }
+  }
+
+  for (const rule of APPROVED_SOURCE_RULES) {
+    if (rule.id === 'sarit_cc_by_sa_3' && rule.test(s)) {
+      return { ok: true, legacy: false, rule: rule.id };
+    }
+    if (rule.id === 'sushruta_project_cc0' && rule.test(s)) {
+      return { ok: true, legacy: false, rule: rule.id };
+    }
+  }
+
+  for (const b of BLOCKED_SOURCE_PATTERNS) {
+    if (b.re.test(s)) {
+      return { ok: false, reason: `blocked source (${b.label})`, rule: b.id };
+    }
+  }
+
+  for (const rule of APPROVED_SOURCE_RULES) {
+    if (rule.id === 'public_domain_explicit' && rule.test(s)) {
+      return { ok: true, legacy: false, rule: rule.id };
+    }
+  }
+
+  return { ok: false, reason: 'source_edition is not in APPROVED_SOURCE_RULES (expected SARIT CC BY-SA 3.0, Sushruta Project CC0, or explicit public domain)', rule: 'not_allowlisted' };
+}
+
 const ORPHAN_VOWEL_SIGN_RE = /(?:^|[\s।॥,.;:!?()[\]{}"'\-–—])[\u093E-\u094C\u094E\u094F\u0955-\u0957\u0962\u0963\u0901-\u0903]/;
 const LATIN_LETTER_RE = /\p{Script=Latin}/u;
 const BROKEN_WORD_CHECKS = [
@@ -124,10 +203,11 @@ function recordTextDefect(rule, shloka, sCtx, detail, errors, warnings) {
   }
 }
 
-export function validateChapterObject(chapter, context, errors, seenGlobalIds, warnings = null) {
+export function validateChapterObject(chapter, context, errors, seenGlobalIds, warnings = null, options = {}) {
+  const { allowLegacyDraft = false, strictSourceAllowlist = false, enforceZeroVerified = false, relPath = context } = options || {};
   if (!isPlainObject(chapter)) {
     errors.push(`${context}: root must be an object`);
-    return;
+    return { legacySourceUsed: false };
   }
 
   const requiredTop = [
@@ -181,12 +261,28 @@ export function validateChapterObject(chapter, context, errors, seenGlobalIds, w
   else if (!LICENCE_TAG_RE.test(chapter.source_edition)) {
     errors.push(`${context} [missing_licence_tag]: source_edition must declare a license/rights/PD marker`);
   }
+  let legacySourceUsed = false;
+  if (strictSourceAllowlist && isNonEmptyString(chapter.source_edition)) {
+    const chAllow = checkSourceAllowance(chapter.source_edition, {
+      relPath,
+      allowLegacyDraft,
+      isDraft: chapter.verification_status === 'draft',
+      isShloka: false,
+    });
+    if (!chAllow.ok) {
+      errors.push(`${context} [unapproved_source]: ${chAllow.reason}`);
+    } else if (chAllow.legacy) {
+      legacySourceUsed = true;
+    }
+  }
   if (!CHAPTER_STATUS_ENUM.has(chapter.verification_status)) {
     errors.push(`${context}: invalid verification_status "${chapter.verification_status}"`);
+  } else if (enforceZeroVerified && chapter.verification_status === 'verified') {
+    errors.push(`${context} [unapproved_verified_status]: chapter verification_status must remain "draft" (0 verified gate)`);
   }
   if (!Array.isArray(chapter.shlokas) || chapter.shlokas.length === 0) {
     errors.push(`${context}: shlokas must be a non-empty array`);
-    return;
+    return { legacySourceUsed };
   }
 
   const requiredShloka = [
@@ -282,8 +378,23 @@ export function validateChapterObject(chapter, context, errors, seenGlobalIds, w
       errors.push(`${sCtx}: high_yield_hooks must be an array of non-empty strings`);
     }
     if (!isNonEmptyString(s.source_edition)) errors.push(`${sCtx}: source_edition must be non-empty`);
+    else if (strictSourceAllowlist) {
+      const sAllow = checkSourceAllowance(s.source_edition, {
+        relPath,
+        allowLegacyDraft,
+        isDraft: s.verification_status === 'draft',
+        isShloka: true,
+      });
+      if (!sAllow.ok) {
+        errors.push(`${sCtx} [unapproved_source]: ${s.id || '(unknown)'} — ${sAllow.reason}`);
+      } else if (sAllow.legacy) {
+        legacySourceUsed = true;
+      }
+    }
     if (!VERIFICATION_ENUM.has(s.verification_status)) {
       errors.push(`${sCtx}: verification_status must be "verified" or "draft"`);
+    } else if (enforceZeroVerified && s.verification_status === 'verified') {
+      errors.push(`${sCtx} [unapproved_verified_status]: ${s.id || '(unknown)'} cannot be marked "verified" (0 verified gate)`);
     }
 
     if ('translations' in s) {
@@ -302,8 +413,14 @@ export function validateChapterObject(chapter, context, errors, seenGlobalIds, w
           if ('verification_status' in entry && !TRANSLATION_STATUS_ENUM.has(entry.verification_status)) {
             errors.push(`${tCtx}: invalid verification_status "${entry.verification_status}"`);
           }
+          if (enforceZeroVerified && entry.verification_status === 'verified') {
+            errors.push(`${tCtx} [unapproved_verified_status]: translation cannot be marked "verified" (0 verified gate)`);
+          }
           if ('translation_status' in entry && !TRANSLATION_STATUS_ENUM.has(entry.translation_status)) {
             errors.push(`${tCtx}: invalid translation_status "${entry.translation_status}"`);
+          }
+          if (enforceZeroVerified && entry.translation_status === 'verified') {
+            errors.push(`${tCtx} [unapproved_verified_status]: translation_status cannot be marked "verified" (0 verified gate)`);
           }
           if ('provenance' in entry && !isNonEmptyString(entry.provenance)) {
             errors.push(`${tCtx}: provenance must be non-empty`);
@@ -323,6 +440,7 @@ export function validateChapterObject(chapter, context, errors, seenGlobalIds, w
       }
     }
   });
+  return { legacySourceUsed };
 }
 
 export function validateQBankShard(shard, context, errors, seenQuestionIds, knownShlokaIds, loadedChapterKeys) {
@@ -561,7 +679,13 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
   return { count: shard.questions.length, verified, draft, aiAssisted };
 }
 
-export function validateCorpus({ rootDir = ROOT, strictVerified = false, strictPaths = [] } = {}) {
+export function validateCorpus({
+  rootDir = ROOT,
+  strictVerified = false,
+  strictPaths = [],
+  strictSourceAllowlist = true,
+  enforceZeroVerified = !strictVerified,
+} = {}) {
   const errors = [];
   const warnings = [];
   const dataDir = path.join(rootDir, 'data');
@@ -646,6 +770,7 @@ export function validateCorpus({ rootDir = ROOT, strictVerified = false, strictP
   let verseCount = 0;
   let draftCount = 0;
   let verifiedCount = 0;
+  let legacySourceChapters = 0;
 
   for (const grantha of manifest.granthas) {
     const gCtx = `manifest.granthas["${grantha.id}"]`;
@@ -704,7 +829,13 @@ export function validateCorpus({ rootDir = ROOT, strictVerified = false, strictP
           continue;
         }
 
-        validateChapterObject(chJson, `data/${chMeta.path}`, errors, seenGlobalIds, warnings);
+        const chVal = validateChapterObject(chJson, `data/${chMeta.path}`, errors, seenGlobalIds, warnings, {
+          allowLegacyDraft: true,
+          strictSourceAllowlist,
+          enforceZeroVerified,
+          relPath: chMeta.path,
+        });
+        if (chVal?.legacySourceUsed) legacySourceChapters += 1;
         loadedChapterKeys.add(`${chJson.grantha_code}.${chJson.sthana_code}.${chJson.adhyaya}`);
 
         if (chJson.grantha !== grantha.id || chJson.sthana !== sthana.id || chJson.adhyaya !== chMeta.adhyaya) {
@@ -806,6 +937,23 @@ export function validateCorpus({ rootDir = ROOT, strictVerified = false, strictP
           seenGlobalIds,
           loadedChapterKeys
         );
+        if (strictSourceAllowlist) {
+          for (const b of BLOCKED_SOURCE_PATTERNS) {
+            if (b.re.test(String(shardJson.source_note || ''))) {
+              errors.push(`data/${shardMeta.path} [unapproved_source]: source_note references blocked source (${b.label})`);
+            }
+          }
+          for (const q of shardJson.questions || []) {
+            for (const b of BLOCKED_SOURCE_PATTERNS) {
+              if (q?.source_ref && b.re.test(String(q.source_ref))) {
+                errors.push(`data/${shardMeta.path} [unapproved_source]: ${q.id} source_ref references blocked source (${b.label})`);
+              }
+            }
+          }
+        }
+        if (enforceZeroVerified && shardJson.verification_status === 'verified') {
+          errors.push(`data/${shardMeta.path} [unapproved_verified_status]: shard verification_status must remain "draft" (0 verified gate)`);
+        }
         if (shardJson.questions?.length !== shardMeta.question_count) {
           errors.push(`data/${shardMeta.path}: question_count (${shardMeta.question_count}) != actual (${shardJson.questions?.length})`);
         }
@@ -841,6 +989,13 @@ export function validateCorpus({ rootDir = ROOT, strictVerified = false, strictP
     }
   }
 
+  if (legacySourceChapters > 0) {
+    warnings.push(`${legacySourceChapters} legacy Charaka draft chapter(s) (caraka.net / Charaka Samhita Online) remain grandfathered pending SARIT migration; new imports are strictly blocked.`);
+  }
+  if (enforceZeroVerified && qVerifiedCount > 0) {
+    errors.push(`[unapproved_verified_status]: ${qVerifiedCount} Q-Bank item(s) are marked "verified" (0 verified gate)`);
+  }
+
   if (useScopedStrict) {
     for (const p of strictPathSet) {
       if (!matchedStrictPaths.has(p)) {
@@ -872,6 +1027,7 @@ export function validateCorpus({ rootDir = ROOT, strictVerified = false, strictP
       verseCount,
       verifiedCount,
       draftCount,
+      legacySourceChapters,
       qShardCount,
       questionCount,
       qVerifiedCount,

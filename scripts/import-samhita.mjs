@@ -120,7 +120,12 @@ export function importSamhitaChapter({
   }
 
   const seenGlobalIds = collectExistingIds(dataDir, allowOverwrite ? absTarget : null);
-  validateChapterObject(chapter, path.basename(absInput), errors, seenGlobalIds, warnings);
+  validateChapterObject(chapter, path.basename(absInput), errors, seenGlobalIds, warnings, {
+    allowLegacyDraft: false,
+    strictSourceAllowlist: true,
+    enforceZeroVerified: true,
+    relPath: relTarget || path.basename(absInput),
+  });
 
   if (absTarget && fs.existsSync(absTarget) && !allowOverwrite) {
     errors.push(`import-samhita: target already exists (${path.relative(rootDir, absTarget)}); pass --allow-overwrite to replace`);

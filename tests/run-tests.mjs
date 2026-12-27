@@ -2531,4 +2531,216 @@ await test('Branch 3: research-layer-v1 citations, error reports, collections & 
   assert.ok(swSrc.includes('./assets/js/research.js'));
 });
 
+await test('Source/licence allowlist blocks unapproved sources and enforces 0 verified items', async () => {
+  const { checkSourceAllowance, validateCorpus } = await import('../scripts/validate-corpus.mjs');
+  const { importSamhitaChapter } = await import('../scripts/import-samhita.mjs');
+
+  // Approved sources pass
+  assert.equal(checkSourceAllowance('SARIT TEI astangasangraha.xml (CC BY-SA 3.0)').ok, true);
+  assert.equal(checkSourceAllowance('Sushruta Project eTexts (CC0)').ok, true);
+  assert.equal(checkSourceAllowance('Public domain print edition (draft)').ok, true);
+
+  // Blocked / unallowlisted sources fail for new imports
+  for (const badSrc of [
+    'caraka.net, Chikitsa Sthana Ch. 1 (public domain mula)',
+    'Charaka Samhita Online (CC BY-NC-SA)',
+    'Random archive (CC BY-NC 4.0)',
+    'GRETIL e-text (reference copy)',
+    'Srikantha Murthy English translation (public domain claim)',
+    'Unknown website scrape (licensed)',
+    'SARIT TEI carakasamhita.xml (missing licence)',
+  ]) {
+    const r = checkSourceAllowance(badSrc, { allowLegacyDraft: false, isDraft: true });
+    assert.equal(r.ok, false, `expected block for "${badSrc}"`);
+  }
+
+  // Legacy Charaka draft ONLY passes when allowLegacyDraft=true AND isDraft=true AND path is charaka
+  assert.equal(
+    checkSourceAllowance('caraka.net, Sutra Ch. 14', {
+      relPath: 'samhita/charaka/sutrasthana/chapter-14.json',
+      allowLegacyDraft: true,
+      isDraft: true,
+    }).ok,
+    true
+  );
+  assert.equal(
+    checkSourceAllowance('caraka.net, Sutra Ch. 14', {
+      relPath: 'samhita/charaka/sutrasthana/chapter-14.json',
+      allowLegacyDraft: true,
+      isDraft: false,
+    }).ok,
+    false
+  );
+  assert.equal(
+    checkSourceAllowance('caraka.net, Sutra Ch. 14', {
+      relPath: 'samhita/sushruta/sutrasthana/chapter-14.json',
+      allowLegacyDraft: true,
+      isDraft: true,
+    }).ok,
+    false
+  );
+
+  // import-samhita.mjs rejects blocked sources (even with draft status) and pre-verified translations
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ayurveda-allowlist-'));
+  try {
+    const base = {
+      schema_version: '1.0.0',
+      grantha: 'charaka',
+      grantha_code: 'CS',
+      sthana: 'sutrasthana',
+      sthana_code: 'SU',
+      adhyaya: 97,
+      title_en: 'Allowlist Test',
+      title_sanskrit: 'परीक्षा',
+      source_edition: 'caraka.net, Sutra Sthana Ch. 97 (public domain mula)',
+      verification_status: 'draft',
+      shlokas: [
+        {
+          id: 'CS.SU.97.1',
+          grantha: 'charaka',
+          sthana: 'sutrasthana',
+          adhyaya: 97,
+          verse_number: '1',
+          sanskrit_devanagari: 'आयुर्वेदः ॥',
+          source_edition: 'SARIT TEI carakasamhita.xml (CC BY-SA 3.0)',
+          verification_status: 'draft',
+          translations: {
+            en: {
+              text: 'Test draft.',
+              source: 'AI-generated draft',
+              updated_at: '2026-12-27T00:00:00Z',
+              verification_status: 'verified',
+            },
+          },
+        },
+      ],
+    };
+    const p = path.join(tmpDir, 'blocked.json');
+    fs.writeFileSync(p, JSON.stringify(base));
+    const res = importSamhitaChapter({ inputPath: p, rootDir: tmpDir, dryRun: true });
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => e.includes('[unapproved_source]')));
+    assert.ok(res.errors.some((e) => e.includes('[unapproved_verified_status]')));
+
+    // validateCorpus enforces 0 verified items by default and blocks unapproved Q-Bank source_ref
+    const chFile = path.join(tmpDir, 'data/samhita/sushruta/sutrasthana/chapter-01.json');
+    const qFile = path.join(tmpDir, 'data/qbank/aiapget/test.json');
+    fs.mkdirSync(path.dirname(chFile), { recursive: true });
+    fs.mkdirSync(path.dirname(qFile), { recursive: true });
+    const goodCh = {
+      schema_version: '1.0.0',
+      grantha: 'sushruta',
+      grantha_code: 'SS',
+      sthana: 'sutrasthana',
+      sthana_code: 'SU',
+      adhyaya: 1,
+      title_en: 'Test',
+      title_sanskrit: 'परीक्षा',
+      source_edition: 'SARIT TEI susrutasamhita.xml (CC BY-SA 3.0)',
+      verification_status: 'verified',
+      shlokas: [
+        {
+          id: 'SS.SU.1.1',
+          grantha: 'sushruta',
+          sthana: 'sutrasthana',
+          adhyaya: 1,
+          verse_number: '1',
+          sanskrit_devanagari: 'आयुर्वेदः ॥',
+          source_edition: 'SARIT TEI susrutasamhita.xml (CC BY-SA 3.0)',
+          verification_status: 'verified',
+        },
+      ],
+    };
+    const chBuf = Buffer.from(JSON.stringify(goodCh));
+    fs.writeFileSync(chFile, chBuf);
+    const badQ = {
+      schema_version: '1.0.0',
+      exam: 'aiapget',
+      subject: 'test',
+      title: 'Test Q',
+      source_note: 'Draft test',
+      verification_status: 'draft',
+      questions: [
+        {
+          id: 'Q.AIAPGET.TEST.1',
+          exam_tracks: ['AIAPGET'],
+          grantha: 'sushruta',
+          sthana: 'sutrasthana',
+          adhyaya: 1,
+          subject: 'test',
+          question_type: 'direct_ref',
+          shloka_refs: ['SS.SU.1.1'],
+          prompt: 'Prompt?',
+          options: ['A', 'B', 'C', 'D'],
+          correct_index: 0,
+          explanation: 'Exp.',
+          verification_status: 'draft',
+          status: 'draft',
+          source_ref: 'GRETIL reference-only copy',
+        },
+      ],
+    };
+    const qBuf = Buffer.from(JSON.stringify(badQ));
+    fs.writeFileSync(qFile, qBuf);
+    const cryptoMod = await import('node:crypto');
+    const sha = (b) => cryptoMod.createHash('sha256').update(b).digest('hex');
+    fs.writeFileSync(
+      path.join(tmpDir, 'data/manifest.json'),
+      JSON.stringify({
+        schema_version: '1.0.0',
+        corpus_version: '0.1.0',
+        generated_at: '2026-12-27T00:00:00Z',
+        license: 'Split licensing per docs/LICENSING.md.',
+        granthas: [
+          {
+            id: 'sushruta',
+            code: 'SS',
+            total_chapters: 1,
+            sthanas: [
+              {
+                id: 'sutrasthana',
+                order: 1,
+                chapter_count: 1,
+                available_chapters: 1,
+                chapters: [
+                  {
+                    adhyaya: 1,
+                    path: 'samhita/sushruta/sutrasthana/chapter-01.json',
+                    sha256: sha(chBuf),
+                    bytes: chBuf.length,
+                    verse_count: 1,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      })
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, 'data/qbank/manifest.json'),
+      JSON.stringify({
+        schema_version: '1.0.0',
+        qbank_version: '0.1.0',
+        generated_at: '2026-12-27T00:00:00Z',
+        notes: 'test',
+        shards: [
+          {
+            path: 'qbank/aiapget/test.json',
+            sha256: sha(qBuf),
+            bytes: qBuf.length,
+            question_count: 1,
+          },
+        ],
+      })
+    );
+    const vRes = validateCorpus({ rootDir: tmpDir });
+    assert.equal(vRes.ok, false);
+    assert.ok(vRes.errors.some((e) => e.includes('[unapproved_verified_status]')));
+    assert.ok(vRes.errors.some((e) => e.includes('[unapproved_source]') && e.includes('GRETIL')));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

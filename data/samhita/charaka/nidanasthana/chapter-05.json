@@ -7,12 +7,11 @@
   "adhyaya": 5,
   "title_en": "Kushthanidanadhyaya",
   "title_sanskrit": "कुष्ठनिदानः अध्यायः",
-  "summary_note": "Diagnosis of kushtha (skin disease). Seven pathogenic factors — the three doshas and the four dushyas tvak, mamsa, shonita and lasika (v.3); no kushtha from a single dosha, and the sevenfold/eighteenfold/innumerable classification (v.4); the seven types by dosha predominance — kapala, audumbara, mandala, rishyajihva, pundarika, sidhma and kakanaka (v.5); common causes and pathogenesis (v.6); prodrome (v.7); distinguishing signs of the seven types, kakanaka incurable and the rest curable (v.8); prognosis — curable types becoming incurable through neglect or misconduct (v.9); complications in neglected cases, by dosha and from krimi (vv.10-11); summary verses on early treatment (vv.12-15) and chapter summary (v.16). Complete verse set 1-16 as draft pending print verification; no translation included. Draft pending NSP 1941 print verification.",
-  "source_edition": "caraka.net, Nidana Sthana Ch. 5 (https://www.caraka.net/ch/2/5, API https://www.caraka.net/api/v1/chapter/2/5) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 12 grouped entries split into individual verses at '//' segment boundaries (16 segments), matching verse count 16 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/nidanasthana/5/ (retrieved live 2026-12-25); v.8 is a single numbered prose unit containing the seven types (CSO subnumbers them (1)-(7) within v.8); attached rubrics 'bhavanti cātra' (v.12) and 'tatra ślokaḥ' (v.16) retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration; colophon excluded; Charaka Samhita Online Kushtha Nidana page (https://www.carakasamhitaonline.com/index.php/Kushtha_Nidana) retrieved live 2026-12-25 (HTTP 200) and cross-checked — confirms numbering 1-16, variant readings noted per-verse; no mula copied from CSO; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, so re-verify against NSP 1941/SARIT (CC BY-SA 3.0) and CSO terms before verified status or public release, as in earlier chapters.",
+  "source_edition": "SARIT TEI carakasamhita.xml (github.com/sarit/SARIT-corpus, Copyright 2014-2018 SARIT, CC BY-SA 3.0; based on NSP 1941 ed.), Nidana Sthana Ch. 5 — root mula IAST transcribed with parent-ID merge for sub-<p> splits; Devanagari generated deterministically from IAST; SARIT notes/variants retained per verse; footnote anchors (&/*) stripped from display text; replaces legacy caraka.net / Charaka Samhita Online draft (CC BY-NC-SA flag cleared); all entries draft pending NSP 1941 print verification.",
   "verification_status": "draft",
   "total_expected_verses": 16,
   "is_sample_subset": false,
-  "updated_at": "2026-12-25T00:00:00Z",
+  "updated_at": "2026-12-27T11:49:28Z",
   "shlokas": [
     {
       "id": "CS.NI.5.1",
@@ -21,15 +20,14 @@
       "adhyaya": 5,
       "verse_number": "1",
       "sort_order": 1,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "अथातः कुष्ठनिदानं व्याख्यास्यामः ॥",
-      "transliteration": "athātaḥ kuṣṭhanidānaṃ vyākhyāsyāmaḥ ||",
+      "sanskrit_devanagari": "अथातः कुष्ठनिदानं व्याख्यास्यामः॥",
+      "transliteration": "athātaḥ kuṣṭhanidānaṃ vyākhyāsyāmaḥ//",
       "pada_breaks": [
-        "अथातः कुष्ठनिदानं व्याख्यास्यामः ॥"
+        "अथातः कुष्ठनिदानं व्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.1 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": null,
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Now, therefore, we shall expound the diagnosis (nidana) of kushtha.",
@@ -66,15 +64,14 @@
       "adhyaya": 5,
       "verse_number": "2",
       "sort_order": 2,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः ॥",
-      "transliteration": "iti ha smāha bhagavānātreyaḥ ||",
+      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः॥",
+      "transliteration": "iti ha smāha bhagavānātreyaḥ//",
       "pada_breaks": [
-        "इति ह स्माह भगवानात्रेयः ॥"
+        "इति ह स्माह भगवानात्रेयः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.2 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": null,
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus indeed said the venerable Atreya.",
@@ -115,15 +112,16 @@
       "adhyaya": 5,
       "verse_number": "3",
       "sort_order": 3,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "सप्त द्रव्याणि कुष्ठानां प्रकृतिर्विकृतिमापन्नानि भवन्ति । तद्यथा---त्रयो दोषा वातपित्तश्लेष्माणः प्रकोपणविकृताः, दूष्याश्च शरीरधातवस्त्वङ्मांसशोणितलतीकाश्चतुर्धा दोषोपघातविकृता इति । एतत् सप्तानां सप्तधातुकमेवङ्गतमाजननं कुष्ठानाम्, अतःप्रभवाण्यभिनिर्वर्तमानानि केवलं शरीरमुपतपन्ति ॥",
-      "transliteration": "sapta dravyāṇi kuṣṭhānāṃ prakṛtirvikṛtimāpannāni bhavanti | tadyathā---trayo doṣā vātapittaśleṣmāṇaḥ prakopaṇavikṛtāḥ, dūṣyāśca śarīradhātavastvaṅmāṃsaśoṇitalatīkāścaturdhā doṣopaghātavikṛtā iti | etat saptānāṃ saptadhātukamevaṅgatamājananaṃ kuṣṭhānām, ataḥprabhavāṇyabhinirvartamānāni kevalaṃ śarīramupatapanti ||",
+      "sanskrit_devanagari": "सप्त द्रव्याणि कुष्ठानां प्रकृतिर्विकृतिमापन्नानि भवन्ति।\nतद्यथा — त्रयो दोषा वातपित्तश्लेष्माणः प्रकोपणविकृताः, दूष्याश्च शरीरधातवस्त्वङ्मांसशोणितलतीकाश्चतुर्धा दोषोपघातविकृता इति।\nएतत् सप्तानां सप्तधातुकमेवङ्गतमाजननं कुष्ठानाम्, अतःप्रभवाण्यभिनिर्वर्तमानानि केवलं शरीरमुपतपन्ति॥",
+      "transliteration": "sapta dravyāṇi kuṣṭhānāṃ prakṛtirvikṛtimāpannāni bhavanti/\ntadyathā---trayo doṣā vātapittaśleṣmāṇaḥ prakopaṇavikṛtāḥ, dūṣyāśca śarīradhātavastvaṅmāṃsaśoṇitalatīkāścaturdhā doṣopaghātavikṛtā iti/\netat saptānāṃ saptadhātukamevaṅgatamājananaṃ kuṣṭhānām, ataḥprabhavāṇyabhinirvartamānāni kevalaṃ śarīramupatapanti//",
       "pada_breaks": [
-        "सप्त द्रव्याणि कुष्ठानां प्रकृतिर्विकृतिमापन्नानि भवन्ति । तद्यथा---त्रयो दोषा वातपित्तश्लेष्माणः प्रकोपणविकृताः, दूष्याश्च शरीरधातवस्त्वङ्मांसशोणितलतीकाश्चतुर्धा दोषोपघातविकृता इति । एतत् सप्तानां सप्तधातुकमेवङ्गतमाजननं कुष्ठानाम्, अतःप्रभवाण्यभिनिर्वर्तमानानि केवलं शरीरमुपतपन्ति ॥"
+        "सप्त द्रव्याणि कुष्ठानां प्रकृतिर्विकृतिमापन्नानि भवन्ति।",
+        "तद्यथा — त्रयो दोषा वातपित्तश्लेष्माणः प्रकोपणविकृताः, दूष्याश्च शरीरधातवस्त्वङ्मांसशोणितलतीकाश्चतुर्धा दोषोपघातविकृता इति।",
+        "एतत् सप्तानां सप्तधातुकमेवङ्गतमाजननं कुष्ठानाम्, अतःप्रभवाण्यभिनिर्वर्तमानानि केवलं शरीरमुपतपन्ति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.3 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'latīkā' retained (CSO: lasīkā); verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Seven substances (dravya), having undergone derangement (vikriti) from their natural state (prakriti), become [the material basis] of the kushthas. Namely: the three doshas — vata, pitta and shleshma — deranged by aggravation (prakopana); and the dushyas (the vitiable body constituents), namely the body-dhatus, fourfold: tvak (skin), mamsa (flesh), shonita (blood) and latika [read lasika, lymph-like fluid; the source reading latika is retained in the mula], deranged by the injurious action of the doshas. This sevenfold set of seven dhatu[-like constituents], having come to such a state, is the generator of the kushthas; arising from this, as they come into being, they afflict the whole body.",
@@ -272,15 +270,17 @@
       "adhyaya": 5,
       "verse_number": "4",
       "sort_order": 4,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "न च किञ्चिदस्ति कुष्ठमेकदोषप्रकोपनिमित्तम्, अस्ति तु खलु समानप्रकृतीनामपि कुष्ठानां दोषांशांशविकल्पानुबन्धस्थानविभागेन वेदनावर्णसंस्थानप्रभावनामचिकित्सितविशेषः । स सप्तविधोऽष्टादशविधोऽपरिसंख्येयविधो वा भवति । दोषा हि विकल्पनैर्विकल्प्यमाना विकल्पयन्ति विकारान्, अन्यत्रासाध्यभावात् । तेषां विकल्पविकारसंख्यानेऽतिप्रसङ्गमभिसमीक्ष्य सप्तविधमेव कुष्ठविशेषमुपक्ष्यामः ॥",
-      "transliteration": "na ca kiñcidasti kuṣṭhamekadoṣaprakopanimittam, asti tu khalu samānaprakṛtīnāmapi kuṣṭhānāṃ doṣāṃśāṃśavikalpānubandhasthānavibhāgena vedanāvarṇasaṃsthānaprabhāvanāmacikitsitaviśeṣaḥ | sa saptavidhoaṣṭādaśavidhoaparisaṃkhyeyavidho vā bhavati | doṣā hi vikalpanairvikalpyamānā vikalpayanti vikārān, anyatrāsādhyabhāvāt | teṣāṃ vikalpavikārasaṃkhyāneatiprasaṅgamabhisamīkṣya saptavidhameva kuṣṭhaviśeṣamupakṣyāmaḥ ||",
+      "sanskrit_devanagari": "न च किञ्चिदस्ति कुष्ठमेकदोषप्रकोपनिमित्तम्, अस्ति तु खलु समानप्रकृतीनामपि कुष्ठानां दोषांशांशविकल्पानुबन्धस्थानविभागेन वेदनावर्णसंस्थानप्रभावनामचिकित्सितविशेषः।\nस सप्तविधोऽष्टादशविधोऽपरिसंख्येयविधो वा भवति।\nदोषा हि विकल्पनैर्विकल्प्यमाना विकल्पयन्ति विकारान्, अन्यत्रासाध्यभावात्।\nतेषां विकल्पविकारसंख्यानेऽतिप्रसङ्गमभिसमीक्ष्य सप्तविधमेव कुष्ठविशेषमुपक्ष्यामः॥",
+      "transliteration": "na ca kiñcidasti kuṣṭhamekadoṣaprakopanimittam, asti tu khalu samānaprakṛtīnāmapi kuṣṭhānāṃ doṣāṃśāṃśavikalpānubandhasthānavibhāgena vedanāvarṇasaṃsthānaprabhāvanāmacikitsitaviśeṣaḥ/\nsa saptavidho 'aṣṭādaśavidho 'aparisaṃkhyeyavidho vā bhavati/\ndoṣā hi vikalpanairvikalpyamānā vikalpayanti vikārān, anyatrāsādhyabhāvāt/\nteṣāṃ vikalpavikārasaṃkhyāne 'atiprasaṅgamabhisamīkṣya saptavidhameva kuṣṭhaviśeṣamupakṣyāmaḥ//",
       "pada_breaks": [
-        "न च किञ्चिदस्ति कुष्ठमेकदोषप्रकोपनिमित्तम्, अस्ति तु खलु समानप्रकृतीनामपि कुष्ठानां दोषांशांशविकल्पानुबन्धस्थानविभागेन वेदनावर्णसंस्थानप्रभावनामचिकित्सितविशेषः । स सप्तविधोऽष्टादशविधोऽपरिसंख्येयविधो वा भवति । दोषा हि विकल्पनैर्विकल्प्यमाना विकल्पयन्ति विकारान्, अन्यत्रासाध्यभावात् । तेषां विकल्पविकारसंख्यानेऽतिप्रसङ्गमभिसमीक्ष्य सप्तविधमेव कुष्ठविशेषमुपक्ष्यामः ॥"
+        "न च किञ्चिदस्ति कुष्ठमेकदोषप्रकोपनिमित्तम्, अस्ति तु खलु समानप्रकृतीनामपि कुष्ठानां दोषांशांशविकल्पानुबन्धस्थानविभागेन वेदनावर्णसंस्थानप्रभावनामचिकित्सितविशेषः।",
+        "स सप्तविधोऽष्टादशविधोऽपरिसंख्येयविधो वा भवति।",
+        "दोषा हि विकल्पनैर्विकल्प्यमाना विकल्पयन्ति विकारान्, अन्यत्रासाध्यभावात्।",
+        "तेषां विकल्पविकारसंख्यानेऽतिप्रसङ्गमभिसमीक्ष्य सप्तविधमेव कुष्ठविशेषमुपक्ष्यामः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.4 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'upakṣyāmaḥ' retained (CSO: upadekṣyāmaḥ); avagraha rendered 'a' in saptavidhoaṣṭādaśavidhoaparisaṃkhyeya-/saṃkhyāneatiprasanga- as sourced; verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "And there is no kushtha that is caused by the aggravation of a single dosha. Yet among kushthas that have the same [sevenfold] origin (prakriti), there is indeed a distinction in pain (vedana), colour (varna), form (samsthana), effect (prabhava), name (nama) and treatment (chikitsita), according to the division [made] by the varying proportions (amshamsha-vikalpa) of the doshas, their association (anubandha) and their site (sthana). That [distinction] is sevenfold, eighteenfold or innumerable. For the doshas, diversified by their [own] variations, diversify the disorders — except in respect of incurability. Considering the excessive proliferation (atiprasanga) that would arise in enumerating their variations and [the resulting] disorders, we shall set forth the distinction of kushtha as sevenfold only.",
@@ -449,15 +449,15 @@
       "adhyaya": 5,
       "verse_number": "5",
       "sort_order": 5,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इह वातादिषु त्रिषु प्रकुपितेषु त्वगादींश्चतुरः प्रदूषयत्सु वाते धिकतरे कपालकुष्ठमभिनिर्वर्तते, पित्ते त्वौदुम्बरं, श्लेष्मणि मण्डलकुष्ठं, वातपित्तयोरृष्यजिह्वं, पित्तश्लेष्मणोः पुण्डरीकं, श्लेष्ममारुतयोः सिध्मकुष्ठं, सर्वदोषाभिवृद्धौ काकणकमभिनिर्वर्तते; एवमेष सप्तविधः कुष्ठविशेषो भवति । स चैष भूयस्तरतमतः प्रकृतौ विकल्प्यमानायां भूयसीं विकारविकल्पसंख्यामापद्यते ॥",
-      "transliteration": "iha vātādiṣu triṣu prakupiteṣu tvagādīṃścaturaḥ pradūṣayatsu vāte dhikatare kapālakuṣṭhamabhinirvartate, pitte tvaudumbaraṃ, śleṣmaṇi maṇḍalakuṣṭhaṃ, vātapittayorṛṣyajihvaṃ, pittaśleṣmaṇoḥ puṇḍarīkaṃ, śleṣmamārutayoḥ sidhmakuṣṭhaṃ, sarvadoṣābhivṛddhau kākaṇakamabhinirvartate; evameṣa saptavidhaḥ kuṣṭhaviśeṣo bhavati | sa caiṣa bhūyastaratamataḥ prakṛtau vikalpyamānāyāṃ bhūyasīṃ vikāravikalpasaṃkhyāmāpadyate ||",
+      "sanskrit_devanagari": "इह वातादिषु त्रिषु प्रकुपितेषु त्वगादींश्चतुरः प्रदूषयत्सु वाते+ धिकतरे कपालकुष्ठमभिनिर्वर्तते, पित्ते त्वौदुम्बरं, श्लेष्मणि मण्डलकुष्ठं, वातपित्तयोरृष्यजिह्वं, पित्तश्लेष्मणोः पुण्डरीकं, श्लेष्ममारुतयोः सिध्मकुष्ठं, सर्वदोषाभिवृद्धौ काकणकमभिनिर्वर्तते; एवमेष सप्तविधः कुष्ठविशेषो भवति।\nस चैष भूयस्तरतमतः प्रकृतौ विकल्प्यमानायां भूयसीं विकारविकल्पसंख्यामापद्यते॥",
+      "transliteration": "iha vātādiṣu triṣu prakupiteṣu tvagādīṃścaturaḥ pradūṣayatsu vāte+ dhikatare kapālakuṣṭhamabhinirvartate, pitte tvaudumbaraṃ, śleṣmaṇi maṇḍalakuṣṭhaṃ, vātapittayorṛṣyajihvaṃ, pittaśleṣmaṇoḥ puṇḍarīkaṃ, śleṣmamārutayoḥ sidhmakuṣṭhaṃ, sarvadoṣābhivṛddhau kākaṇakamabhinirvartate; evameṣa saptavidhaḥ kuṣṭhaviśeṣo bhavati/\nsa caiṣa bhūyastaratamataḥ prakṛtau vikalpyamānāyāṃ bhūyasīṃ vikāravikalpasaṃkhyāmāpadyate//",
       "pada_breaks": [
-        "इह वातादिषु त्रिषु प्रकुपितेषु त्वगादींश्चतुरः प्रदूषयत्सु वाते धिकतरे कपालकुष्ठमभिनिर्वर्तते, पित्ते त्वौदुम्बरं, श्लेष्मणि मण्डलकुष्ठं, वातपित्तयोरृष्यजिह्वं, पित्तश्लेष्मणोः पुण्डरीकं, श्लेष्ममारुतयोः सिध्मकुष्ठं, सर्वदोषाभिवृद्धौ काकणकमभिनिर्वर्तते; एवमेष सप्तविधः कुष्ठविशेषो भवति । स चैष भूयस्तरतमतः प्रकृतौ विकल्प्यमानायां भूयसीं विकारविकल्पसंख्यामापद्यते ॥"
+        "इह वातादिषु त्रिषु प्रकुपितेषु त्वगादींश्चतुरः प्रदूषयत्सु वाते+ धिकतरे कपालकुष्ठमभिनिर्वर्तते, पित्ते त्वौदुम्बरं, श्लेष्मणि मण्डलकुष्ठं, वातपित्तयोरृष्यजिह्वं, पित्तश्लेष्मणोः पुण्डरीकं, श्लेष्ममारुतयोः सिध्मकुष्ठं, सर्वदोषाभिवृद्धौ काकणकमभिनिर्वर्तते; एवमेष सप्तविधः कुष्ठविशेषो भवति।",
+        "स चैष भूयस्तरतमतः प्रकृतौ विकल्प्यमानायां भूयसीं विकारविकल्पसंख्यामापद्यते॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.5 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'vāte dhikatare' retained (CSO: vāte'dhikatare, avagraha dropped); verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Here, when the three [doshas] beginning with vata are aggravated and vitiate the four [dushyas] beginning with tvak: when vata is more predominant, kapala-kushtha arises; when pitta [is more predominant], audumbara; when shleshma, mandala-kushtha; when vata and pitta [predominate], rishyajihva; when pitta and shleshma, pundarika; when shleshma and maruta (vata), sidhma-kushtha; and when all the doshas are greatly increased, kakanaka arises. Thus this distinction of kushtha is sevenfold. And this same [sevenfold distinction], as the origin (prakriti) is diversified in ever greater and lesser degree, attains a still greater number of variations of disorder.",
@@ -614,15 +614,14 @@
       "adhyaya": 5,
       "verse_number": "6",
       "sort_order": 6,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्रेदं सर्वकुष्ठनिदानं समासेनोपदेक्ष्यामः--- शीतोष्णव्यत्यासमनानुपूर्व्योपसेवमानस्य तथा संतर्पणपतर्पणाभ्यवहार्यवहार्यव्यत्यासं, मधुफाणितमत्स्यलकुचमूलककाकमाचीः सततमतिमात्रमजीर्णे च समश्नतः, चिलिचिमं च पयसा, हायनकयवकचीनकोद्दालककोरदूषप्रायाणि चान्नानि क्षीरदधितक्रकोलकुलत्थमाषातसीकुसुम्भस्नेहवन्ति, एतैरेवातिमात्रं सुहितस्य च व्यवायव्यायामसंतापानत्युपसेवमानस्य, भयश्रमसंतापोपहतस्य च सहसा शीतोदकमवतरतः, विदग्धं चाहारजातमनुल्लिख्य विदाहीन्यभ्यवहरतः, छर्दिं च प्रतिघ्नतः, स्नेहांश्चातिचरतः, त्रयो दोषाः युगपत् प्रकोपमापद्यन्ते; त्वगादयश्चत्वारः शैथिल्यमापद्यन्ते; तेषु शिथिलेषु दोषाः प्रकुपिताः स्थानमधिगम्य संतिष्ठमानास्तानेव त्वगादीन् दूषयन्तः कुष्ठान्यभिनिर्वर्तयन्ति ॥",
-      "transliteration": "tatredaṃ sarvakuṣṭhanidānaṃ samāsenopadekṣyāmaḥ--- śītoṣṇavyatyāsamanānupūrvyopasevamānasya tathā saṃtarpaṇapatarpaṇābhyavahāryavahāryavyatyāsaṃ, madhuphāṇitamatsyalakucamūlakakākamācīḥ satatamatimātramajīrṇe ca samaśnataḥ, cilicimaṃ ca payasā, hāyanakayavakacīnakoddālakakoradūṣaprāyāṇi cānnāni kṣīradadhitakrakolakulatthamāṣātasīkusumbhasnehavanti, etairevātimātraṃ suhitasya ca vyavāyavyāyāmasaṃtāpānatyupasevamānasya, bhayaśramasaṃtāpopahatasya ca sahasā śītodakamavatarataḥ, vidagdhaṃ cāhārajātamanullikhya vidāhīnyabhyavaharataḥ, chardiṃ ca pratighnataḥ, snehāṃścāticarataḥ, trayo doṣāḥ yugapat prakopamāpadyante; tvagādayaścatvāraḥ śaithilyamāpadyante; teṣu śithileṣu doṣāḥ prakupitāḥ sthānamadhigamya saṃtiṣṭhamānāstāneva tvagādīn dūṣayantaḥ kuṣṭhānyabhinirvartayanti ||",
+      "sanskrit_devanagari": "तत्रेदं सर्वकुष्ठनिदानं समासेनोपदेक्ष्यामः — शीतोष्णव्यत्यासमनानुपूर्व्योपसेवमानस्य तथा संतर्पणपतर्पणाभ्यवहार्यवहार्यव्यत्यासं, मधुफाणितमत्स्यलकुचमूलककाकमाचीः सततमतिमात्रमजीर्णे च समश्नतः, चिलिचिमं च पयसा, हायनकयवकचीनकोद्दालककोरदूषप्रायाणि चान्नानि क्षीरदधितक्रकोलकुलत्थमाषातसीकुसुम्भस्नेहवन्ति, एतैरेवातिमात्रं सुहितस्य च व्यवायव्यायामसंतापानत्युपसेवमानस्य, भयश्रमसंतापोपहतस्य च सहसा शीतोदकमवतरतः, विदग्धं चाहारजातमनुल्लिख्य विदाहीन्यभ्यवहरतः, छर्दिं च प्रतिघ्नतः, स्नेहांश्चातिचरतः, त्रयो दोषाः युगपत् प्रकोपमापद्यन्ते; त्वगादयश्चत्वारः शैथिल्यमापद्यन्ते; तेषु शिथिलेषु दोषाः प्रकुपिताः स्थानमधिगम्य संतिष्ठमानास्तानेव त्वगादीन् दूषयन्तः कुष्ठान्यभिनिर्वर्तयन्ति॥",
+      "transliteration": "tatredaṃ sarvakuṣṭhanidānaṃ samāsenopadekṣyāmaḥ---śītoṣṇavyatyāsamanānupūrvyopasevamānasya tathā saṃtarpaṇapatarpaṇābhyavahāryavahāryavyatyāsaṃ, madhuphāṇitamatsyalakucamūlakakākamācīḥ satatamatimātramajīrṇe ca samaśnataḥ, cilicimaṃ ca payasā, hāyanakayavakacīnakoddālakakoradūṣaprāyāṇi cānnāni kṣīradadhitakrakolakulatthamāṣātasīkusumbhasnehavanti, etairevātimātraṃ suhitasya ca vyavāyavyāyāmasaṃtāpānatyupasevamānasya, bhayaśramasaṃtāpopahatasya ca sahasā śītodakamavatarataḥ, vidagdhaṃ cāhārajātamanullikhya vidāhīnyabhyavaharataḥ, chardiṃ ca pratighnataḥ, snehāṃścāticarataḥ, trayo doṣāḥ yugapat prakopamāpadyante; tvagādayaścatvāraḥ śaithilyamāpadyante; teṣu śithileṣu doṣāḥ prakupitāḥ sthānamadhigamya saṃtiṣṭhamānāstāneva tvagādīn dūṣayantaḥ kuṣṭhānyabhinirvartayanti//",
       "pada_breaks": [
-        "तत्रेदं सर्वकुष्ठनिदानं समासेनोपदेक्ष्यामः--- शीतोष्णव्यत्यासमनानुपूर्व्योपसेवमानस्य तथा संतर्पणपतर्पणाभ्यवहार्यवहार्यव्यत्यासं, मधुफाणितमत्स्यलकुचमूलककाकमाचीः सततमतिमात्रमजीर्णे च समश्नतः, चिलिचिमं च पयसा, हायनकयवकचीनकोद्दालककोरदूषप्रायाणि चान्नानि क्षीरदधितक्रकोलकुलत्थमाषातसीकुसुम्भस्नेहवन्ति, एतैरेवातिमात्रं सुहितस्य च व्यवायव्यायामसंतापानत्युपसेवमानस्य, भयश्रमसंतापोपहतस्य च सहसा शीतोदकमवतरतः, विदग्धं चाहारजातमनुल्लिख्य विदाहीन्यभ्यवहरतः, छर्दिं च प्रतिघ्नतः, स्नेहांश्चातिचरतः, त्रयो दोषाः युगपत् प्रकोपमापद्यन्ते; त्वगादयश्चत्वारः शैथिल्यमापद्यन्ते; तेषु शिथिलेषु दोषाः प्रकुपिताः स्थानमधिगम्य संतिष्ठमानास्तानेव त्वगादीन् दूषयन्तः कुष्ठान्यभिनिर्वर्तयन्ति ॥"
+        "तत्रेदं सर्वकुष्ठनिदानं समासेनोपदेक्ष्यामः — शीतोष्णव्यत्यासमनानुपूर्व्योपसेवमानस्य तथा संतर्पणपतर्पणाभ्यवहार्यवहार्यव्यत्यासं, मधुफाणितमत्स्यलकुचमूलककाकमाचीः सततमतिमात्रमजीर्णे च समश्नतः, चिलिचिमं च पयसा, हायनकयवकचीनकोद्दालककोरदूषप्रायाणि चान्नानि क्षीरदधितक्रकोलकुलत्थमाषातसीकुसुम्भस्नेहवन्ति, एतैरेवातिमात्रं सुहितस्य च व्यवायव्यायामसंतापानत्युपसेवमानस्य, भयश्रमसंतापोपहतस्य च सहसा शीतोदकमवतरतः, विदग्धं चाहारजातमनुल्लिख्य विदाहीन्यभ्यवहरतः, छर्दिं च प्रतिघ्नतः, स्नेहांश्चातिचरतः, त्रयो दोषाः युगपत् प्रकोपमापद्यन्ते; त्वगादयश्चत्वारः शैथिल्यमापद्यन्ते; तेषु शिथिलेषु दोषाः प्रकुपिताः स्थानमधिगम्य संतिष्ठमानास्तानेव त्वगादीन् दूषयन्तः कुष्ठान्यभिनिर्वर्तयन्ति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.6 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'abhyavahāryavahāryavyatyāsaṃ' retained (CSO: abhyavahāryavyatyāsaṃ, duplicated -vahārya-); Devanagari 'satata��timātram' contains corrupt glyphs as sourced (IAST satatamatimātram); verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Now we shall set forth in brief the cause (nidana) of all kushthas. In a person who resorts to alternation of cold and hot in improper sequence, and likewise to reversal in [the use of] nourishing (santarpana) and depleting (apatarpana) [regimens] and of articles of food [the source repeats -vaharya- in this compound]; who constantly eats together, in excess and during indigestion, honey (madhu), phanita (thickened sugarcane juice), fish (matsya), lakucha (a sour fruit), mulaka (radish) and kakamachi; who [eats] cilicima (a fish) with milk; [who eats] foods consisting mostly of hayanaka, yavaka, cinaka, uddalaka and koradusha (inferior grain kinds), containing unctuous [substances] of milk, curd, buttermilk, kola, kulattha, masha, atasi and kusumbha; who, well satiated to excess by these very [foods], excessively resorts to sexual intercourse, exercise and heat; who, afflicted by fear, exertion and heat, suddenly enters cold water; who, without clearing out the undigested (vidagdha) mass of food, eats vidahi (burning, acidity-producing) [foods]; who suppresses vomiting; and who makes excessive use of unctuous substances (sneha) — in such a person the three doshas simultaneously undergo aggravation, and the four [dushyas] beginning with tvak attain looseness (shaithilya). When those [four] are loosened, the aggravated doshas, reaching a site and settling there, vitiating those very [dushyas] beginning with tvak, bring the kushthas into being.",
@@ -943,15 +942,14 @@
       "adhyaya": 5,
       "verse_number": "7",
       "sort_order": 7,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तेषामिमानि पूर्वरूपाणि भवन्ति; तद्यथा---अस्वेदनमतिस्वेदनं पारुष्यमतिश्लक्ष्णता वैवर्ण्यं कण्डूर्निस्तोदः सुप्तता परिदाहः परिहर्षो लोमहर्षः खरत्वमूष्मायणं गौरवं श्वयथुवीर्सर्पागमनमभीक्ष्णं च काये कायच्छिद्रेषूपदेहः पक्वदग्धदष्टभग्नक्षतोपस्खलितेष्वतिमात्रं वेदना स्वल्पानामपि च व्रणानां दुष्टिरसंरोहणं चेति ॥",
-      "transliteration": "teṣāmimāni pūrvarūpāṇi bhavanti; tadyathā---asvedanamatisvedanaṃ pāruṣyamatiślakṣṇatā vaivarṇyaṃ kaṇḍūrnistodaḥ suptatā paridāhaḥ pariharṣo lomaharṣaḥ kharatvamūṣmāyaṇaṃ gauravaṃ śvayathuvīrsarpāgamanamabhīkṣṇaṃ ca kāye kāyacchidreṣūpadehaḥ pakvadagdhadaṣṭabhagnakṣatopaskhaliteṣvatimātraṃ vedanā svalpānāmapi ca vraṇānāṃ duṣṭirasaṃrohaṇaṃ ceti ||",
+      "sanskrit_devanagari": "तेषामिमानि पूर्वरूपाणि भवन्ति; तद्यथा — अस्वेदनमतिस्वेदनं पारुष्यमतिश्लक्ष्णता वैवर्ण्यं कण्डूर्निस्तोदः सुप्तता परिदाहः परिहर्षो लोमहर्षः खरत्वमूष्मायणं गौरवं श्वयथुवीर्सर्पागमनमभीक्ष्णं च काये कायच्छिद्रेषूपदेहः पक्वदग्धदष्टभग्नक्षतोपस्खलितेष्वतिमात्रं वेदना स्वल्पानामपि च व्रणानां दुष्टिरसंरोहणं चेति॥",
+      "transliteration": "teṣāmimāni pūrvarūpāṇi bhavanti; tadyathā---asvedanamatisvedanaṃ pāruṣyamatiślakṣṇatā vaivarṇyaṃ kaṇḍūrnistodaḥ suptatā paridāhaḥ pariharṣo lomaharṣaḥ kharatvamūṣmāyaṇaṃ gauravaṃ śvayathuvīrsarpāgamanamabhīkṣṇaṃ ca kāye kāyacchidreṣūpadehaḥ pakvadagdhadaṣṭabhagnakṣatopaskhaliteṣvatimātraṃ vedanā svalpānāmapi ca vraṇānāṃ duṣṭirasaṃrohaṇaṃ ceti//",
       "pada_breaks": [
-        "तेषामिमानि पूर्वरूपाणि भवन्ति; तद्यथा---अस्वेदनमतिस्वेदनं पारुष्यमतिश्लक्ष्णता वैवर्ण्यं कण्डूर्निस्तोदः सुप्तता परिदाहः परिहर्षो लोमहर्षः खरत्वमूष्मायणं गौरवं श्वयथुवीर्सर्पागमनमभीक्ष्णं च काये कायच्छिद्रेषूपदेहः पक्वदग्धदष्टभग्नक्षतोपस्खलितेष्वतिमात्रं वेदना स्वल्पानामपि च व्रणानां दुष्टिरसंरोहणं चेति ॥"
+        "तेषामिमानि पूर्वरूपाणि भवन्ति; तद्यथा — अस्वेदनमतिस्वेदनं पारुष्यमतिश्लक्ष्णता वैवर्ण्यं कण्डूर्निस्तोदः सुप्तता परिदाहः परिहर्षो लोमहर्षः खरत्वमूष्मायणं गौरवं श्वयथुवीर्सर्पागमनमभीक्ष्णं च काये कायच्छिद्रेषूपदेहः पक्वदग्धदष्टभग्नक्षतोपस्खलितेष्वतिमात्रं वेदना स्वल्पानामपि च व्रणानां दुष्टिरसंरोहणं चेति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.7 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'śvayathuvīrsarpāgamanam' retained (CSO: śvayathurvīsarpāgamanam); verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "These are their prodromal signs (purvarupa). Namely: absence of sweating, excessive sweating, roughness, excessive smoothness, discoloration, itching, pricking pain, numbness, burning sensation, tingling (pariharsha), horripilation (lomaharsha), coarseness, a feeling of heat (ushmayana), heaviness, frequent onset of swelling (shvayathu) and visarpa in the body, coating (upadeha) in the orifices of the body, excessive pain in [parts that are] suppurated, burnt, bitten, fractured, wounded or injured by stumbling, and vitiation and non-healing even of very small wounds.",
@@ -1124,15 +1122,22 @@
       "adhyaya": 5,
       "verse_number": "8",
       "sort_order": 8,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "ततोऽनन्तरं कुष्ठान्यभिनिर्वर्तन्ते, तेषामिदं वेदनावर्णसंस्थानप्रभावनामविशेषविज्ञानं भवति; तद्यथा---रूक्षारुणपरुषाणि विषमविसृतानि खरपर्यन्तानि तनून्युद्वृत्तबहिस्तनूनि सुप्तवत्सुप्तानि हृषितलोमाचितानि निस्तोदबहुलान्यल्पकण्डूदाहपूयलसीकान्याशुगतिसमुत्थानान्याशुभेदीनि जन्तुमन्ति कृष्णारुणकपालवर्णानि च कपालकुष्ठानीति विद्यात्; ताम्राणि ताम्रखररोमराजीभिरवनद्धानि बहलानि बहुबहलपूयरक्तलसीकानि कण्डूक्लेदकोथदाहपाकवन्त्याशुगतिसमुत्थानभेदीनि ससंतापक्रिमीणि पक्वोदुम्बरफलवर्णान्यौदुम्बरकुष्ठानीति विद्यात्; स्निग्धानि गुरूण्युत्सेधवन्ति श्लक्ष्णस्थिरपीतपर्यन्तानि शुक्लरक्तावभासानि शुक्लरोमराजीसन्तानानि बहुबहलशुक्लपिच्छिलस्रावीणि बहुक्लेदकण्डूक्रिमीणि सक्तगतिसमुत्थानभेदीनि परिमण्डलानि मण्डलकुष्ठानि विद्यात्; परुषाण्यरुणवर्णानि बहिरन्तःश्यावानि नीलपीतताम्रावभासान्याशुगतिसमुत्थानान्यल्पकण्डूक्लेदक्रिमीणि दाहभेदनिस्तोद(पाक)बहुलानि शूकोपहतोपमवेदनान्युत्सन्नमध्यानि तनुपर्यन्तानि कर्कशपिडकाचितानि दीर्घपरिमण्डलान्यृष्यजिह्वाकृतीनि ऋष्यजिह्वानीति विद्यात्; शुक्लरक्तावभासानि रक्तपर्यन्तानि रक्तराजीसिरासन्ततान्युत्सेधवन्ति बहुबहलरक्तपूयलसीकानि कण्डूक्रिमिदाहपाकवन्त्याशुगतिसमुत्थानभेदीनि पुण्डरीकपलाशसंकाशानि पुण्डरीकाणीति विद्यात्; परुषारुणानि विशीर्णबहिस्तनून्यन्तःस्निग्धानि शुक्लरक्तावभासानि बहून्यल्पवेदनान्यल्पकण्डूदाहपूयलसीकानि लघुसमुत्थानान्यल्पभेदक्रिमीण्यलाबुपुष्पसङ्काशानि सिध्मकुष्ठानीति विद्यात्; काकणन्तिकावर्णान्यादौ पश्चात्तु सर्वकुष्ठलिङ्गसमन्वितानि पापीयसा सर्वकुष्ठलिङ्गसंभवेनानेकवर्णानि काकणानीति विद्यात् । तान्यसाध्यानि, साध्यानि पुनरितराणि ॥",
-      "transliteration": "tatoanantaraṃ kuṣṭhānyabhinirvartante, teṣāmidaṃ vedanāvarṇasaṃsthānaprabhāvanāmaviśeṣavijñānaṃ bhavati; tadyathā---rūkṣāruṇaparuṣāṇi viṣamavisṛtāni kharaparyantāni tanūnyudvṛttabahistanūni suptavatsuptāni hṛṣitalomācitāni nistodabahulānyalpakaṇḍūdāhapūyalasīkānyāśugatisamutthānānyāśubhedīni jantumanti kṛṣṇāruṇakapālavarṇāni ca kapālakuṣṭhānīti vidyāt; tāmrāṇi tāmrakhararomarājībhiravanaddhāni bahalāni bahubahalapūyaraktalasīkāni kaṇḍūkledakothadāhapākavantyāśugatisamutthānabhedīni sasaṃtāpakrimīṇi pakvodumbaraphalavarṇānyaudumbarakuṣṭhānīti vidyāt; snigdhāni gurūṇyutsedhavanti ślakṣṇasthirapītaparyantāni śuklaraktāvabhāsāni śuklaromarājīsantānāni bahubahalaśuklapicchilasrāvīṇi bahukledakaṇḍūkrimīṇi saktagatisamutthānabhedīni parimaṇḍalāni maṇḍalakuṣṭhāni vidyāt; paruṣāṇyaruṇavarṇāni bahirantaḥśyāvāni nīlapītatāmrāvabhāsānyāśugatisamutthānānyalpakaṇḍūkledakrimīṇi dāhabhedanistoda(pāka)bahulāni śūkopahatopamavedanānyutsannamadhyāni tanuparyantāni karkaśapiḍakācitāni dīrghaparimaṇḍalānyṛṣyajihvākṛtīni ṛṣyajihvānīti vidyāt; śuklaraktāvabhāsāni raktaparyantāni raktarājīsirāsantatānyutsedhavanti bahubahalaraktapūyalasīkāni kaṇḍūkrimidāhapākavantyāśugatisamutthānabhedīni puṇḍarīkapalāśasaṃkāśāni puṇḍarīkāṇīti vidyāt; paruṣāruṇāni viśīrṇabahistanūnyantaḥsnigdhāni śuklaraktāvabhāsāni bahūnyalpavedanānyalpakaṇḍūdāhapūyalasīkāni laghusamutthānānyalpabhedakrimīṇyalābupuṣpasaṅkāśāni sidhmakuṣṭhānīti vidyāt; kākaṇantikāvarṇānyādau paścāttu sarvakuṣṭhaliṅgasamanvitāni pāpīyasā sarvakuṣṭhaliṅgasaṃbhavenānekavarṇāni kākaṇānīti vidyāt | tānyasādhyāni, sādhyāni punaritarāṇi ||",
+      "sanskrit_devanagari": "ततोऽनन्तरं कुष्ठान्यभिनिर्वर्तन्ते, तेषामिदं वेदनावर्णसंस्थानप्रभावनामविशेषविज्ञानं भवति; तद्यथा — रूक्षारुणपरुषाणि विषमविसृतानि खरपर्यन्तानि तनून्युद्वृत्तबहिस्तनूनि सुप्तवत्सुप्तानि हृषितलोमाचितानि निस्तोदबहुलान्यल्पकण्डूदाहपूयलसीकान्याशुगतिसमुत्थानान्याशुभेदीनि जन्तुमन्ति कृष्णारुणकपालवर्णानि च कपालकुष्ठानीति विद्यात्;\nताम्राणि ताम्रखररोमराजीभिरवनद्धानि बहलानि बहुबहलपूयरक्तलसीकानि कण्डूक्लेदकोथदाहपाकवन्त्याशुगतिसमुत्थानभेदीनि ससंतापक्रिमीणि पक्वोदुम्बरफलवर्णान्यौदुम्बरकुष्ठानीति विद्यात्;\nस्निग्धानि गुरूण्युत्सेधवन्ति श्लक्ष्णस्थिरपीतपर्यन्तानि शुक्लरक्तावभासानि शुक्लरोमराजीसन्तानानि बहुबहलशुक्लपिच्छिलस्रावीणि बहुक्लेदकण्डूक्रिमीणि सक्तगतिसमुत्थानभेदीनि परिमण्डलानि मण्डलकुष्ठानि विद्यात्;\nपरुषाण्यरुणवर्णानि बहिरन्तःश्यावानि नीलपीतताम्रावभासान्याशुगतिसमुत्थानान्यल्पकण्डूक्लेदक्रिमीणि दाहभेदनिस्तोद(पाक)बहुलानि शूकोपहतोपमवेदनान्युत्सन्नमध्यानि तनुपर्यन्तानि कर्कशपिडकाचितानि दीर्घपरिमण्डलान्यृष्यजिह्वाकृतीनि ऋष्यजिह्वानीति विद्यात्;\nशुक्लरक्तावभासानि रक्तपर्यन्तानि रक्तराजीसिरासन्ततान्युत्सेधवन्ति बहुबहलरक्तपूयलसीकानि कण्डूक्रिमिदाहपाकवन्त्याशुगतिसमुत्थानभेदीनि पुण्डरीकपलाशसंकाशानि पुण्डरीकाणीति विद्यात्;\nपरुषारुणानि विशीर्णबहिस्तनून्यन्तःस्निग्धानि शुक्लरक्तावभासानि बहून्यल्पवेदनान्यल्पकण्डूदाहपूयलसीकानि लघुसमुत्थानान्यल्पभेदक्रिमीण्यलाबुपुष्पसङ्काशानि सिध्मकुष्ठानीति विद्यात्;\nकाकणन्तिकावर्णान्यादौ पश्चात्तु सर्वकुष्ठलिङ्गसमन्वितानि पापीयसा सर्वकुष्ठलिङ्गसंभवेनानेकवर्णानि काकणानीति विद्यात्।\nतान्यसाध्यानि, साध्यानि पुनरितराणि॥",
+      "transliteration": "tato 'anantaraṃ kuṣṭhānyabhinirvartante, teṣāmidaṃ vedanāvarṇasaṃsthānaprabhāvanāmaviśeṣavijñānaṃ bhavati; tadyathā---rūkṣāruṇaparuṣāṇi viṣamavisṛtāni kharaparyantāni tanūnyudvṛttabahistanūni suptavatsuptāni hṛṣitalomācitāni nistodabahulānyalpakaṇḍūdāhapūyalasīkānyāśugatisamutthānānyāśubhedīni jantumanti kṛṣṇāruṇakapālavarṇāni ca kapālakuṣṭhānīti vidyāt;\ntāmrāṇi tāmrakhararomarājībhiravanaddhāni bahalāni bahubahalapūyaraktalasīkāni kaṇḍūkledakothadāhapākavantyāśugatisamutthānabhedīni sasaṃtāpakrimīṇi pakvodumbaraphalavarṇānyaudumbarakuṣṭhānīti vidyāt;\nsnigdhāni gurūṇyutsedhavanti ślakṣṇasthirapītaparyantāni śuklaraktāvabhāsāni śuklaromarājīsantānāni bahubahalaśuklapicchilasrāvīṇi bahukledakaṇḍūkrimīṇi saktagatisamutthānabhedīni parimaṇḍalāni maṇḍalakuṣṭhāni vidyāt;\nparuṣāṇyaruṇavarṇāni bahirantaḥśyāvāni nīlapītatāmrāvabhāsānyāśugatisamutthānānyalpakaṇḍūkledakrimīṇi dāhabhedanistoda(pāka)bahulāni śūkopahatopamavedanānyutsannamadhyāni tanuparyantāni karkaśapiḍakācitāni dīrghaparimaṇḍalānyṛṣyajihvākṛtīni ṛṣyajihvānīti vidyāt;\nśuklaraktāvabhāsāni raktaparyantāni raktarājīsirāsantatānyutsedhavanti bahubahalaraktapūyalasīkāni kaṇḍūkrimidāhapākavantyāśugatisamutthānabhedīni puṇḍarīkapalāśasaṃkāśāni puṇḍarīkāṇīti vidyāt;\nparuṣāruṇāni viśīrṇabahistanūnyantaḥsnigdhāni śuklaraktāvabhāsāni bahūnyalpavedanānyalpakaṇḍūdāhapūyalasīkāni laghusamutthānānyalpabhedakrimīṇyalābupuṣpasaṅkāśāni sidhmakuṣṭhānīti vidyāt;\nkākaṇantikāvarṇānyādau paścāttu sarvakuṣṭhaliṅgasamanvitāni pāpīyasā sarvakuṣṭhaliṅgasaṃbhavenānekavarṇāni kākaṇānīti vidyāt/\ntānyasādhyāni, sādhyāni punaritarāṇi//",
       "pada_breaks": [
-        "ततोऽनन्तरं कुष्ठान्यभिनिर्वर्तन्ते, तेषामिदं वेदनावर्णसंस्थानप्रभावनामविशेषविज्ञानं भवति; तद्यथा---रूक्षारुणपरुषाणि विषमविसृतानि खरपर्यन्तानि तनून्युद्वृत्तबहिस्तनूनि सुप्तवत्सुप्तानि हृषितलोमाचितानि निस्तोदबहुलान्यल्पकण्डूदाहपूयलसीकान्याशुगतिसमुत्थानान्याशुभेदीनि जन्तुमन्ति कृष्णारुणकपालवर्णानि च कपालकुष्ठानीति विद्यात्; ताम्राणि ताम्रखररोमराजीभिरवनद्धानि बहलानि बहुबहलपूयरक्तलसीकानि कण्डूक्लेदकोथदाहपाकवन्त्याशुगतिसमुत्थानभेदीनि ससंतापक्रिमीणि पक्वोदुम्बरफलवर्णान्यौदुम्बरकुष्ठानीति विद्यात्; स्निग्धानि गुरूण्युत्सेधवन्ति श्लक्ष्णस्थिरपीतपर्यन्तानि शुक्लरक्तावभासानि शुक्लरोमराजीसन्तानानि बहुबहलशुक्लपिच्छिलस्रावीणि बहुक्लेदकण्डूक्रिमीणि सक्तगतिसमुत्थानभेदीनि परिमण्डलानि मण्डलकुष्ठानि विद्यात्; परुषाण्यरुणवर्णानि बहिरन्तःश्यावानि नीलपीतताम्रावभासान्याशुगतिसमुत्थानान्यल्पकण्डूक्लेदक्रिमीणि दाहभेदनिस्तोद(पाक)बहुलानि शूकोपहतोपमवेदनान्युत्सन्नमध्यानि तनुपर्यन्तानि कर्कशपिडकाचितानि दीर्घपरिमण्डलान्यृष्यजिह्वाकृतीनि ऋष्यजिह्वानीति विद्यात्; शुक्लरक्तावभासानि रक्तपर्यन्तानि रक्तराजीसिरासन्ततान्युत्सेधवन्ति बहुबहलरक्तपूयलसीकानि कण्डूक्रिमिदाहपाकवन्त्याशुगतिसमुत्थानभेदीनि पुण्डरीकपलाशसंकाशानि पुण्डरीकाणीति विद्यात्; परुषारुणानि विशीर्णबहिस्तनून्यन्तःस्निग्धानि शुक्लरक्तावभासानि बहून्यल्पवेदनान्यल्पकण्डूदाहपूयलसीकानि लघुसमुत्थानान्यल्पभेदक्रिमीण्यलाबुपुष्पसङ्काशानि सिध्मकुष्ठानीति विद्यात्; काकणन्तिकावर्णान्यादौ पश्चात्तु सर्वकुष्ठलिङ्गसमन्वितानि पापीयसा सर्वकुष्ठलिङ्गसंभवेनानेकवर्णानि काकणानीति विद्यात् । तान्यसाध्यानि, साध्यानि पुनरितराणि ॥"
+        "ततोऽनन्तरं कुष्ठान्यभिनिर्वर्तन्ते, तेषामिदं वेदनावर्णसंस्थानप्रभावनामविशेषविज्ञानं भवति; तद्यथा — रूक्षारुणपरुषाणि विषमविसृतानि खरपर्यन्तानि तनून्युद्वृत्तबहिस्तनूनि सुप्तवत्सुप्तानि हृषितलोमाचितानि निस्तोदबहुलान्यल्पकण्डूदाहपूयलसीकान्याशुगतिसमुत्थानान्याशुभेदीनि जन्तुमन्ति कृष्णारुणकपालवर्णानि च कपालकुष्ठानीति विद्यात्;",
+        "ताम्राणि ताम्रखररोमराजीभिरवनद्धानि बहलानि बहुबहलपूयरक्तलसीकानि कण्डूक्लेदकोथदाहपाकवन्त्याशुगतिसमुत्थानभेदीनि ससंतापक्रिमीणि पक्वोदुम्बरफलवर्णान्यौदुम्बरकुष्ठानीति विद्यात्;",
+        "स्निग्धानि गुरूण्युत्सेधवन्ति श्लक्ष्णस्थिरपीतपर्यन्तानि शुक्लरक्तावभासानि शुक्लरोमराजीसन्तानानि बहुबहलशुक्लपिच्छिलस्रावीणि बहुक्लेदकण्डूक्रिमीणि सक्तगतिसमुत्थानभेदीनि परिमण्डलानि मण्डलकुष्ठानि विद्यात्;",
+        "परुषाण्यरुणवर्णानि बहिरन्तःश्यावानि नीलपीतताम्रावभासान्याशुगतिसमुत्थानान्यल्पकण्डूक्लेदक्रिमीणि दाहभेदनिस्तोद(पाक)बहुलानि शूकोपहतोपमवेदनान्युत्सन्नमध्यानि तनुपर्यन्तानि कर्कशपिडकाचितानि दीर्घपरिमण्डलान्यृष्यजिह्वाकृतीनि ऋष्यजिह्वानीति विद्यात्;",
+        "शुक्लरक्तावभासानि रक्तपर्यन्तानि रक्तराजीसिरासन्ततान्युत्सेधवन्ति बहुबहलरक्तपूयलसीकानि कण्डूक्रिमिदाहपाकवन्त्याशुगतिसमुत्थानभेदीनि पुण्डरीकपलाशसंकाशानि पुण्डरीकाणीति विद्यात्;",
+        "परुषारुणानि विशीर्णबहिस्तनून्यन्तःस्निग्धानि शुक्लरक्तावभासानि बहून्यल्पवेदनान्यल्पकण्डूदाहपूयलसीकानि लघुसमुत्थानान्यल्पभेदक्रिमीण्यलाबुपुष्पसङ्काशानि सिध्मकुष्ठानीति विद्यात्;",
+        "काकणन्तिकावर्णान्यादौ पश्चात्तु सर्वकुष्ठलिङ्गसमन्वितानि पापीयसा सर्वकुष्ठलिङ्गसंभवेनानेकवर्णानि काकणानीति विद्यात्।",
+        "तान्यसाध्यानि, साध्यानि पुनरितराणि॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.8-1 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Single numbered prose unit in CSO/SARIT containing the seven types (CSO subnumbers kapāla to kākaṇaka (1)-(7) within v.8); avagraha rendered 'a' in tatoanantaraṃ as sourced; parenthetical '(pāka)' retained as sourced (CSO agrees).",
+      "meter": "Gadya (Prose)",
+      "notes": "SARIT sub-unit/ID merged: Ca.2.5.8-1 | SARIT sub-unit/ID merged: Ca.2.5.8-2 | SARIT sub-unit/ID merged: Ca.2.5.8-3 | SARIT sub-unit/ID merged: Ca.2.5.8-4 | SARIT sub-unit/ID merged: Ca.2.5.8-5 | SARIT sub-unit/ID merged: Ca.2.5.8-6",
       "translations": {
         "en": {
           "text": "Thereafter the kushthas come into being, and this is the means of knowing (vijnana) their distinction in pain, colour, form, effect and name. Namely: [lesions that are] dry (ruksha), reddish (aruna) and rough (parusha), unevenly spread, with coarse margins, thin, with the outer part raised and thin, numb as if asleep, covered with bristling hairs, abounding in pricking pain, with little itching, burning, pus and lasika, quick in course and onset, quickly splitting, having jantu (organisms), and blackish-reddish in colour like an earthen potshard (kapala) — these should be known as kapala-kushthas; [lesions that are] coppery, covered with lines of coppery, coarse hairs, thick, with abundant thick pus, blood and lasika, having itching, moisture (kleda), putrefaction (kotha), burning and suppuration (paka), quick in course, onset and splitting, with heat and krimi, and coloured like a ripe udumbara fruit — these should be known as audumbara-kushthas; [lesions that are] unctuous, heavy, raised, with smooth, firm, yellow margins, white-red in appearance, with a network of lines of white hairs, discharging abundant thick white slimy [fluid], with much moisture, itching and krimi, slow in course, onset and splitting, and circular — these should be known as mandala-kushthas; [lesions that are] rough, reddish in colour, dark outside and inside, blue, yellow and coppery in appearance, quick in course and onset, with little itching, moisture and krimi, abounding in burning, splitting, pricking pain and (suppuration), with pain like that of being struck by a shuka (awn-like bristle), with raised centre, thin margins, covered with hard pimples, elongated-circular, and shaped like the tongue of a rishya (antelope) — these should be known as rishyajihvas; [lesions that are] white-red in appearance, with red margins, pervaded by red streaks and vessels, raised, with abundant thick blood, pus and lasika, having itching, krimi, burning and suppuration, quick in course, onset and splitting, and resembling a pundarika (white lotus) petal — these should be known as pundarikas; [lesions that are] rough and reddish, crumbling and thin on the outside, unctuous inside, white-red in appearance, numerous, with little pain, little itching, burning, pus and lasika, mild in onset, with little splitting and krimi, and resembling an alabu (bottle gourd) flower — these should be known as sidhma-kushthas; [lesions that are] at first coloured like a kakanantika (gunja seed), but afterwards endowed with the signs of all the kushthas, and many-coloured through the most malignant arising of the signs of all the kushthas — these should be known as kakanakas. Those [kakanakas] are incurable; the others, however, are curable.",
@@ -1669,15 +1674,15 @@
       "adhyaya": 5,
       "verse_number": "9",
       "sort_order": 9,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र यदसाध्यं तदसाध्यतां नातिवर्तते, साध्यं पुनः किंचित् साध्यतामतिवर्तते कदाचिदपचारात् । साध्यानि हि षट् काकणकवर्ज्यान्यचिकित्स्यमानान्यपचारतो वा दोषैरभिष्यन्दमानान्यसाध्यतामुपयान्ति ॥",
-      "transliteration": "tatra yadasādhyaṃ tadasādhyatāṃ nātivartate, sādhyaṃ punaḥ kiṃcit sādhyatāmativartate kadācidapacārāt | sādhyāni hi ṣaṭ kākaṇakavarjyānyacikitsyamānānyapacārato vā doṣairabhiṣyandamānānyasādhyatāmupayānti ||",
+      "sanskrit_devanagari": "तत्र यदसाध्यं तदसाध्यतां नातिवर्तते, साध्यं पुनः किंचित् साध्यतामतिवर्तते कदाचिदपचारात्।\nसाध्यानि हि षट् काकणकवर्ज्यान्यचिकित्स्यमानान्यपचारतो वा दोषैरभिष्यन्दमानान्यसाध्यतामुपयान्ति॥",
+      "transliteration": "tatra yadasādhyaṃ tadasādhyatāṃ nātivartate, sādhyaṃ punaḥ kiṃcit sādhyatāmativartate kadācidapacārāt/\nsādhyāni hi ṣaṭ kākaṇakavarjyānyacikitsyamānānyapacārato vā doṣairabhiṣyandamānānyasādhyatāmupayānti//",
       "pada_breaks": [
-        "तत्र यदसाध्यं तदसाध्यतां नातिवर्तते, साध्यं पुनः किंचित् साध्यतामतिवर्तते कदाचिदपचारात् । साध्यानि हि षट् काकणकवर्ज्यान्यचिकित्स्यमानान्यपचारतो वा दोषैरभिष्यन्दमानान्यसाध्यतामुपयान्ति ॥"
+        "तत्र यदसाध्यं तदसाध्यतां नातिवर्तते, साध्यं पुनः किंचित् साध्यतामतिवर्तते कदाचिदपचारात्।",
+        "साध्यानि हि षट् काकणकवर्ज्यान्यचिकित्स्यमानान्यपचारतो वा दोषैरभिष्यन्दमानान्यसाध्यतामुपयान्ति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.9 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": null,
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Here, what is incurable does not pass beyond incurability; what is curable, however, sometimes passes beyond curability, at times through misconduct (apacara). For the six curable [types], excluding kakanaka, if untreated or, through misconduct, flooded/increased by the doshas, attain incurability.",
@@ -1778,15 +1783,14 @@
       "adhyaya": 5,
       "verse_number": "10",
       "sort_order": 10,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "साध्यानामपि ह्युपेक्ष्यमाणानां त्वङ्मांसशोणितलसीकाकोथक्लेदसंस्वेदजाः क्रिमयोऽभिमूर्च्छन्ति; ते भक्षयन्तस्त्वगादीन् दोषाः पुनर्दूषयन्त इमानुपद्रवान् पृथक् पृथगुत्पादयन्ति--- तत्र वातः श्यावारुणवर्णं परुषतामपि च रौक्ष्यशूलशोषतोदवेपथुहर्षसङ्कोचायासस्तम्भसुप्तिभेदभङ्गान्, पित्तं दाहस्वेदक्लेदकोथस्रावपाकरागान्, श्लेष्मा त्वस्य श्वैत्यशैत्यकण्डूस्थैर्यगौरवोत्सेधोपस्नेहोपलेपान्, क्रिमयस्तु त्वगादींश्चतुरः सिराः स्नायूश्चास्थीन्यपि तरुणान्याददते ॥",
-      "transliteration": "sādhyānāmapi hyupekṣyamāṇānāṃ tvaṅmāṃsaśoṇitalasīkākothakledasaṃsvedajāḥ krimayoabhimūrcchanti; te bhakṣayantastvagādīn doṣāḥ punardūṣayanta imānupadravān pṛthak pṛthagutpādayanti--- tatra vātaḥ śyāvāruṇavarṇaṃ paruṣatāmapi ca raukṣyaśūlaśoṣatodavepathuharṣasaṅkocāyāsastambhasuptibhedabhaṅgān, pittaṃ dāhasvedakledakothasrāvapākarāgān, śleṣmā tvasya śvaityaśaityakaṇḍūsthairyagauravotsedhopasnehopalepān, krimayastu tvagādīṃścaturaḥ sirāḥ snāyūścāsthīnyapi taruṇānyādadate ||",
+      "sanskrit_devanagari": "साध्यानामपि ह्युपेक्ष्यमाणानां त्वङ्मांसशोणितलसीकाकोथक्लेदसंस्वेदजाः क्रिमयोऽभिमूर्च्छन्ति; ते भक्षयन्तस्त्वगादीन् दोषाः पुनर्दूषयन्त इमानुपद्रवान् पृथक् पृथगुत्पादयन्ति — तत्र वातः श्यावारुणवर्णं परुषतामपि च रौक्ष्यशूलशोषतोदवेपथुहर्षसङ्कोचायासस्तम्भसुप्तिभेदभङ्गान्, पित्तं दाहस्वेदक्लेदकोथस्रावपाकरागान्, श्लेष्मा त्वस्य श्वैत्यशैत्यकण्डूस्थैर्यगौरवोत्सेधोपस्नेहोपलेपान्, क्रिमयस्तु त्वगादींश्चतुरः सिराः स्नायूश्चास्थीन्यपि तरुणान्याददते॥",
+      "transliteration": "sādhyānāmapi hyupekṣyamāṇānāṃ tvaṅmāṃsaśoṇitalasīkākothakledasaṃsvedajāḥ krimayo 'abhimūrcchanti; te bhakṣayantastvagādīn doṣāḥ punardūṣayanta imānupadravān pṛthak pṛthagutpādayanti---tatra vātaḥ śyāvāruṇavarṇaṃ paruṣatāmapi ca raukṣyaśūlaśoṣatodavepathuharṣasaṅkocāyāsastambhasuptibhedabhaṅgān, pittaṃ dāhasvedakledakothasrāvapākarāgān, śleṣmā tvasya śvaityaśaityakaṇḍūsthairyagauravotsedhopasnehopalepān, krimayastu tvagādīṃścaturaḥ sirāḥ snāyūścāsthīnyapi taruṇānyādadate//",
       "pada_breaks": [
-        "साध्यानामपि ह्युपेक्ष्यमाणानां त्वङ्मांसशोणितलसीकाकोथक्लेदसंस्वेदजाः क्रिमयोऽभिमूर्च्छन्ति; ते भक्षयन्तस्त्वगादीन् दोषाः पुनर्दूषयन्त इमानुपद्रवान् पृथक् पृथगुत्पादयन्ति--- तत्र वातः श्यावारुणवर्णं परुषतामपि च रौक्ष्यशूलशोषतोदवेपथुहर्षसङ्कोचायासस्तम्भसुप्तिभेदभङ्गान्, पित्तं दाहस्वेदक्लेदकोथस्रावपाकरागान्, श्लेष्मा त्वस्य श्वैत्यशैत्यकण्डूस्थैर्यगौरवोत्सेधोपस्नेहोपलेपान्, क्रिमयस्तु त्वगादींश्चतुरः सिराः स्नायूश्चास्थीन्यपि तरुणान्याददते ॥"
+        "साध्यानामपि ह्युपेक्ष्यमाणानां त्वङ्मांसशोणितलसीकाकोथक्लेदसंस्वेदजाः क्रिमयोऽभिमूर्च्छन्ति; ते भक्षयन्तस्त्वगादीन् दोषाः पुनर्दूषयन्त इमानुपद्रवान् पृथक् पृथगुत्पादयन्ति — तत्र वातः श्यावारुणवर्णं परुषतामपि च रौक्ष्यशूलशोषतोदवेपथुहर्षसङ्कोचायासस्तम्भसुप्तिभेदभङ्गान्, पित्तं दाहस्वेदक्लेदकोथस्रावपाकरागान्, श्लेष्मा त्वस्य श्वैत्यशैत्यकण्डूस्थैर्यगौरवोत्सेधोपस्नेहोपलेपान्, क्रिमयस्तु त्वगादींश्चतुरः सिराः स्नायूश्चास्थीन्यपि तरुणान्याददते॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.10 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Avagraha rendered 'a' in krimayoabhimūrcchanti as sourced; source 'asthīnyapi taruṇānyādadate' retained (CSO: asthīnyapi ca taruṇānyādadate).",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Even in curable [kushthas] that are neglected, krimi (organisms) arise, born of the putrefaction (kotha), moisture (kleda) and exudation (samsveda) of tvak, mamsa, shonita and lasika; those [krimi], eating away the [dushyas] beginning with tvak, and the doshas, vitiating [them] again, produce these complications separately, each on its own. Namely: vata [produces] dusky-reddish colour, roughness, and also dryness, colicky pain (shula), wasting/drying (shosha), pricking pain (toda), tremor (vepathu), horripilation (harsha), contraction (sankocha), exertion-like fatigue (ayasa), stiffness (stambha), numbness (supti), splitting pain (bheda) and breaking pain (bhanga); pitta [produces] burning, sweating, moisture, putrefaction, discharge, suppuration and redness; shleshma, in this [patient], [produces] whiteness, coldness, itching, stability/firmness, heaviness, elevation, unctuous coating (upasneha) and smeared coating (upalepa); and the krimi eat away the four [dushyas] beginning with tvak, the vessels (sira), the sinews (snayu), and even the tender (taruna) bones.",
@@ -2051,15 +2055,14 @@
       "adhyaya": 5,
       "verse_number": "11",
       "sort_order": 11,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "अस्यां चैवावस्थायामुपद्रवाः कुष्ठिनं स्पृशन्ति; तद्यथा--- प्रस्रवणमङ्गभेदः पतनान्यङ्गावयवानां तृष्णाज्वरातीसारदाहदौर्बल्यारोचकाविपाकाश्च, तथाविधमसाध्यं विद्यादिति ॥",
-      "transliteration": "asyāṃ caivāvasthāyāmupadravāḥ kuṣṭhinaṃ spṛśanti; tadyathā--- prasravaṇamaṅgabhedaḥ patanānyaṅgāvayavānāṃ tṛṣṇājvarātīsāradāhadaurbalyārocakāvipākāśca, tathāvidhamasādhyaṃ vidyāditi ||",
+      "sanskrit_devanagari": "अस्यां चैवावस्थायामुपद्रवाः कुष्ठिनं स्पृशन्ति; तद्यथा — प्रस्रवणमङ्गभेदः पतनान्यङ्गावयवानां तृष्णाज्वरातीसारदाहदौर्बल्यारोचकाविपाकाश्च, तथाविधमसाध्यं विद्यादिति॥",
+      "transliteration": "asyāṃ caivāvasthāyāmupadravāḥ kuṣṭhinaṃ spṛśanti; tadyathā---prasravaṇamaṅgabhedaḥ patanānyaṅgāvayavānāṃ tṛṣṇājvarātīsāradāhadaurbalyārocakāvipākāśca, tathāvidhamasādhyaṃ vidyāditi//",
       "pada_breaks": [
-        "अस्यां चैवावस्थायामुपद्रवाः कुष्ठिनं स्पृशन्ति; तद्यथा--- प्रस्रवणमङ्गभेदः पतनान्यङ्गावयवानां तृष्णाज्वरातीसारदाहदौर्बल्यारोचकाविपाकाश्च, तथाविधमसाध्यं विद्यादिति ॥"
+        "अस्यां चैवावस्थायामुपद्रवाः कुष्ठिनं स्पृशन्ति; तद्यथा — प्रस्रवणमङ्गभेदः पतनान्यङ्गावयवानां तृष्णाज्वरातीसारदाहदौर्बल्यारोचकाविपाकाश्च, तथाविधमसाध्यं विद्यादिति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.11 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": null,
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "And in this very state, complications befall the kushtha patient. Namely: oozing discharge (prasravana), splitting pain in the body (angabheda), falling off of parts of the body, thirst, fever, diarrhoea, burning, weakness, loss of appetite (arochaka) and indigestion (avipaka). One should know such a [case] to be incurable.",
@@ -2160,16 +2163,16 @@
       "adhyaya": 5,
       "verse_number": "12",
       "sort_order": 12,
-      "meter": "Padya",
-      "sanskrit_devanagari": "भवन्ति चात्र ---  साध्योऽयमिति यः पूर्वं नरो रोगमुपेक्षते ।\nस किंचित्कालमासाद्य मृत एवावबुध्यते ॥",
-      "transliteration": "sādhyoayamiti yaḥ pūrvaṃ naro rogamupekṣate |\nsa kiṃcitkālamāsādya mṛta evāvabudhyate ||",
+      "sanskrit_devanagari": "भवन्ति चात्र —\nसाध्योऽयमिति यः पूर्वं नरो रोगमुपेक्षते।\nस किंचित्कालमासाद्य मृत एवावबुध्यते॥",
+      "transliteration": "bhavanti cātra---\nsādhyo 'ayamiti yaḥ pūrvaṃ naro rogamupekṣate/\nsa kiṃcitkālamāsādya mṛta evāvabudhyate//",
       "pada_breaks": [
-        "भवन्ति चात्र ---  साध्योऽयमिति यः पूर्वं नरो रोगमुपेक्षते ।",
-        "स किंचित्कालमासाद्य मृत एवावबुध्यते ॥"
+        "भवन्ति चात्र —",
+        "साध्योऽयमिति यः पूर्वं नरो रोगमुपेक्षते।",
+        "स किंचित्कालमासाद्य मृत एवावबुध्यते॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.12 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Rubric 'bhavanti cātra' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration, following earlier convention; avagraha rendered 'a' in sādhyoayam as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "[And there are verses on this:] The man who at first neglects a disease, [thinking] 'this is curable', after some time realises [it] only when dead.",
@@ -2238,16 +2241,15 @@
       "adhyaya": 5,
       "verse_number": "13",
       "sort_order": 13,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यस्तु प्रागेव रोगेभ्यो रोगेषु तरुणेषु वा ।\nभेषजं कुरुते सम्यक् स चिरं सुखमश्नुते ॥",
-      "transliteration": "yastu prāgeva rogebhyo rogeṣu taruṇeṣu vā |\nbheṣajaṃ kurute samyak sa ciraṃ sukhamaśnute ||",
+      "sanskrit_devanagari": "यस्तु प्रागेव रोगेभ्यो रोगेषु तरुणेषु वा।\nभेषजं कुरुते सम्यक् स चिरं सुखमश्नुते॥",
+      "transliteration": "yastu prāgeva rogebhyo rogeṣu taruṇeṣu vā/\nbheṣajaṃ kurute samyak sa ciraṃ sukhamaśnute//",
       "pada_breaks": [
-        "यस्तु प्रागेव रोगेभ्यो रोगेषु तरुणेषु वा ।",
-        "भेषजं कुरुते सम्यक् स चिरं सुखमश्नुते ॥"
+        "यस्तु प्रागेव रोगेभ्यो रोगेषु तरुणेषु वा।",
+        "भेषजं कुरुते सम्यक् स चिरं सुखमश्नुते॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.13 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": null,
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "But one who properly applies medicine before diseases [arise], or while diseases are still early (taruna), enjoys happiness for a long time.",
@@ -2312,16 +2314,15 @@
       "adhyaya": 5,
       "verse_number": "14",
       "sort_order": 14,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यथा ह्यल्पेन यत्नेन छिद्यते तरुणस्त्षरुः ।\nस एवातिप्रवृद्धस्तु छिद्यतेऽतिप्रयत्नतः ॥",
-      "transliteration": "yathā hyalpena yatnena chidyate taruṇastṣaruḥ |\nsa evātipravṛddhastu chidyateatiprayatnataḥ ||",
+      "sanskrit_devanagari": "यथा ह्यल्पेन यत्नेन छिद्यते तरुणस्त्षरुः।\nस एवातिप्रवृद्धस्तु छिद्यतेऽतिप्रयत्नतः॥",
+      "transliteration": "yathā hyalpena yatnena chidyate taruṇastṣaruḥ/\nsa evātipravṛddhastu chidyate 'atiprayatnataḥ//",
       "pada_breaks": [
-        "यथा ह्यल्पेन यत्नेन छिद्यते तरुणस्त्षरुः ।",
-        "स एवातिप्रवृद्धस्तु छिद्यतेऽतिप्रयत्नतः ॥"
+        "यथा ह्यल्पेन यत्नेन छिद्यते तरुणस्त्षरुः।",
+        "स एवातिप्रवृद्धस्तु छिद्यतेऽतिप्रयत्नतः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.14 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'taruṇastṣaruḥ' retained (CSO: taruṇastaruḥ); avagraha rendered 'a' in chidyateatiprayatnataḥ as sourced; verify against print.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "For just as a young tree is cut with little effort, that same [tree], when greatly grown, is cut only with great effort.",
@@ -2378,16 +2379,15 @@
       "adhyaya": 5,
       "verse_number": "15",
       "sort_order": 15,
-      "meter": "Padya",
-      "sanskrit_devanagari": "एवमेव विकारोऽपि तरुणः साध्यते सुखम् ।\nविवृद्धः साध्यते कृच्छ्रादसाध्यो वाअपि जायते ॥",
-      "transliteration": "evameva vikāroapi taruṇaḥ sādhyate sukham |\nvivṛddhaḥ sādhyate kṛcchrādasādhyo vāapi jāyate ||",
+      "sanskrit_devanagari": "एवमेव विकारोऽपि तरुणः साध्यते सुखम्।\nविवृद्धः साध्यते कृच्छ्रादसाध्यो वा अपि जायते॥",
+      "transliteration": "evameva vikāro 'api taruṇaḥ sādhyate sukham/\nvivṛddhaḥ sādhyate kṛcchrādasādhyo vā 'api jāyate//",
       "pada_breaks": [
-        "एवमेव विकारोऽपि तरुणः साध्यते सुखम् ।",
-        "विवृद्धः साध्यते कृच्छ्रादसाध्यो वाअपि जायते ॥"
+        "एवमेव विकारोऽपि तरुणः साध्यते सुखम्।",
+        "विवृद्धः साध्यते कृच्छ्रादसाध्यो वा अपि जायते॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.15 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Avagraha rendered 'a' in vikāroapi/vāapi as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "In just the same way, a disorder too, while early (taruna), is cured easily; grown [great], it is cured with difficulty, or even becomes incurable.",
@@ -2448,16 +2448,16 @@
       "adhyaya": 5,
       "verse_number": "16",
       "sort_order": 16,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तत्र श्लोकः ---  संख्या द्रव्याणि दोषाश्च हेतवः पूर्वलक्षणम् ।\nरूपाण्युपद्रवाश्चोक्ताः कुष्ठानां कौष्ठिके पृथक् ॥",
-      "transliteration": "saṃkhyā dravyāṇi doṣāśca hetavaḥ pūrvalakṣaṇam |\nrūpāṇyupadravāścoktāḥ kuṣṭhānāṃ kauṣṭhike pṛthak ||",
+      "sanskrit_devanagari": "तत्र श्लोकः —\nसंख्या द्रव्याणि दोषाश्च हेतवः पूर्वलक्षणम्।\nरूपाण्युपद्रवाश्चोक्ताः कुष्ठानां कौष्ठिके पृथक्॥",
+      "transliteration": "tatra ślokaḥ---\nsaṃkhyā dravyāṇi doṣāśca hetavaḥ pūrvalakṣaṇam/\nrūpāṇyupadravāścoktāḥ kuṣṭhānāṃ kauṣṭhike pṛthak//",
       "pada_breaks": [
-        "तत्र श्लोकः ---  संख्या द्रव्याणि दोषाश्च हेतवः पूर्वलक्षणम् ।",
-        "रूपाण्युपद्रवाश्चोक्ताः कुष्ठानां कौष्ठिके पृथक् ॥"
+        "तत्र श्लोकः —",
+        "संख्या द्रव्याणि दोषाश्च हेतवः पूर्वलक्षणम्।",
+        "रूपाण्युपद्रवाश्चोक्ताः कुष्ठानां कौष्ठिके पृथक्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 5) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.5.16 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Rubric 'tatra ślokaḥ' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration, following earlier convention. Colophon excluded from verse count (ityagniveśakṛte tantre carakapratisaṃskṛte nidānasthāne kuṣṭhanidānaṃ nāma pañcamo'dhyāyaḥ follows in source colophons).",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "[There is a summary verse:] The enumeration (samkhya), the substances (dravya) and the doshas, the causes (hetu), the prodrome (purvalakshana), the signs (rupa) and the complications (upadrava) of the kushthas have been stated separately in [this chapter on] kushtha.",
@@ -2519,5 +2519,6 @@
         }
       }
     }
-  ]
+  ],
+  "summary_note": "Diagnosis of kushtha (skin disease). Seven pathogenic factors — the three doshas and the four dushyas tvak, mamsa, shonita and lasika (v.3); no kushtha from a single dosha, and the sevenfold/eighteenfold/innumerable classification (v.4); the seven types by dosha predominance — kapala, audumbara, mandala, rishyajihva, pundarika, sidhma and kakanaka (v.5); common causes and pathogenesis (v.6); prodrome (v.7); distinguishing signs of the seven types, kakanaka incurable and the rest curable (v.8); prognosis — curable types becoming incurable through neglect or misconduct (v.9); complications in neglected cases, by dosha and from krimi (vv.10-11); summary verses on early treatment (vv.12-15) and chapter summary (v.16). Complete verse set 1-16 as draft pending print verification; no translation included. Draft pending NSP 1941 print verification."
 }

@@ -7,12 +7,11 @@
   "adhyaya": 23,
   "title_en": "Santarpaniyadhyaya",
   "title_sanskrit": "संतर्पणीयः अध्यायः",
-  "summary_note": "Diseases of over-nourishment (santarpana) and under-nourishment (apatarpana) in the Yojana tetrad: how santarpana arises from unctuous, sweet, heavy and slimy food, new grains and wines, meats, dairy and flour preparations with inactivity and day sleep; the resulting disorders (prameha, pidaka, kotha, kandu, pandu, jvara, kushtha, mutrakrichra, sthaulya etc.); their apatarpana treatment — ullekhana, vireka, raktamokshana, vyayama, upavasa, dhuma, svedana, triphala-aragvadha and other decoctions, udvartana, compound powders and mantha preparations, and regimen; then apatarpana-born disorders (kshaya of deha-agni-bala-varna-ojas-shukra-mamsa, jvara, kasa, shula, unmada, vata disorders) and their santarpana management, gradual repletion of the chronically emaciated, and specific tarpana mantha recipes for fever, cough, emaciation, dysuria, thirst and urdhvavata. Complete verse set 1-40 as draft pending print verification; English draft translation with sandhi-vigraha word-by-word added (T11, draft-flagged).",
-  "source_edition": "caraka.net, Sutra Sthana Ch. 23 (https://www.caraka.net/ch/1/23, API https://www.caraka.net/api/v1/chapter/1/23) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; Charaka Samhita Online Santarpaniya page retrieved live 2026-12-25 (https://www.carakasamhitaonline.com/index.php?title=Santarpaniya_Adhyaya), used as mula cross-check; verse count 40 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/sutrasthana/23/; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, so re-verify against NSP 1941/SARIT (CC BY-SA 3.0) and CSO terms before verified status or public release, as in earlier chapters.",
+  "source_edition": "SARIT TEI carakasamhita.xml (github.com/sarit/SARIT-corpus, Copyright 2014-2018 SARIT, CC BY-SA 3.0; based on NSP 1941 ed.), Sutra Sthana Ch. 23 — root mula IAST transcribed with parent-ID merge for sub-<p> splits; Devanagari generated deterministically from IAST; SARIT notes/variants retained per verse; footnote anchors (&/*) stripped from display text; replaces legacy caraka.net / Charaka Samhita Online draft (CC BY-NC-SA flag cleared); all entries draft pending NSP 1941 print verification.",
   "verification_status": "draft",
   "total_expected_verses": 40,
   "is_sample_subset": false,
-  "updated_at": "2026-12-25T00:00:00Z",
+  "updated_at": "2026-12-27T11:49:28Z",
   "shlokas": [
     {
       "id": "CS.SU.23.1",
@@ -21,15 +20,14 @@
       "adhyaya": 23,
       "verse_number": "1",
       "sort_order": 1,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "अथातः संतर्पणीयमध्यायं व्याख्यास्यामः ॥",
-      "transliteration": "athātaḥ saṃtarpaṇīyamadhyāyaṃ vyākhyāsyāmaḥ ||",
+      "sanskrit_devanagari": "अथातः संतर्पणीयमध्यायं व्याख्यास्यामः॥",
+      "transliteration": "athātaḥ saṃtarpaṇīyamadhyāyaṃ vyākhyāsyāmaḥ//",
       "pada_breaks": [
-        "अथातः संतर्पणीयमध्यायं व्याख्यास्यामः ॥"
+        "अथातः संतर्पणीयमध्यायं व्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.1 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "CSO title reading 'santarpaniya' (सन्तर्पणीय) vs caraka.net 'saṃtarpaṇīya' (संतर्पणीय); caraka.net retained.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Now, therefore, we shall explain the chapter on santarpaṇīya [that which pertains to over-nourishment].",
@@ -74,14 +72,14 @@
       "adhyaya": 23,
       "verse_number": "2",
       "sort_order": 2,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः ॥",
-      "transliteration": "iti ha smāha bhagavānātreyaḥ ||",
+      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः॥",
+      "transliteration": "iti ha smāha bhagavānātreyaḥ//",
       "pada_breaks": [
-        "इति ह स्माह भगवानात्रेयः ॥"
+        "इति ह स्माह भगवानात्रेयः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.2 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus indeed spoke the revered Ātreya.",
@@ -126,15 +124,15 @@
       "adhyaya": 23,
       "verse_number": "3",
       "sort_order": 3,
-      "meter": "Padya",
-      "sanskrit_devanagari": "संतर्पयति यः स्निग्धैर्मधुरैर्गुरुपिच्छिलैः ।\nनवान्नैर्नवमद्यैश्च मांसैश्चानूपवारिजैः ॥",
-      "transliteration": "saṃtarpayati yaḥ snigdhairmadhurairgurupicchilaiḥ |\nnavānnairnavamadyaiśca māṃsaiścānūpavārijaiḥ ||",
+      "sanskrit_devanagari": "संतर्पयति यः स्निग्धैर्मधुरैर्गुरुपिच्छिलैः।\nनवान्नैर्नवमद्यैश्च मांसैश्चानूपवारिजैः॥",
+      "transliteration": "saṃtarpayati yaḥ snigdhairmadhurairgurupicchilaiḥ/\nnavānnairnavamadyaiśca māṃsaiścānūpavārijaiḥ//",
       "pada_breaks": [
-        "संतर्पयति यः स्निग्धैर्मधुरैर्गुरुपिच्छिलैः ।",
-        "नवान्नैर्नवमद्यैश्च मांसैश्चानूपवारिजैः ॥"
+        "संतर्पयति यः स्निग्धैर्मधुरैर्गुरुपिच्छिलैः।",
+        "नवान्नैर्नवमद्यैश्च मांसैश्चानूपवारिजैः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.3 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "One who over-nourishes himself with unctuous, sweet, heavy and slimy [foods], with new grains and new wines, and with meats of marshy-land and aquatic [animals] —",
@@ -195,15 +193,15 @@
       "adhyaya": 23,
       "verse_number": "4",
       "sort_order": 4,
-      "meter": "Padya",
-      "sanskrit_devanagari": "गोरसैर्गौडिकैश्चान्नैः पैष्टिकैश्चातिमात्रशः ।\nचेष्टाद्वेषी दिवास्वप्नशय्यासनसुखे रतः ॥",
-      "transliteration": "gorasairgauḍikaiścānnaiḥ paiṣṭikaiścātimātraśaḥ |\nceṣṭādveṣī divāsvapnaśayyāsanasukhe rataḥ ||",
+      "sanskrit_devanagari": "गोरसैर्गौडिकैश्चान्नैः पैष्टिकैश्चातिमात्रशः।\nचेष्टाद्वेषी दिवास्वप्नशय्यासनसुखे रतः॥",
+      "transliteration": "gorasairgauḍikaiścānnaiḥ paiṣṭikaiścātimātraśaḥ/\nceṣṭādveṣī divāsvapnaśayyāsanasukhe rataḥ//",
       "pada_breaks": [
-        "गोरसैर्गौडिकैश्चान्नैः पैष्टिकैश्चातिमात्रशः ।",
-        "चेष्टाद्वेषी दिवास्वप्नशय्यासनसुखे रतः ॥"
+        "गोरसैर्गौडिकैश्चान्नैः पैष्टिकैश्चातिमात्रशः।",
+        "चेष्टाद्वेषी दिवास्वप्नशय्यासनसुखे रतः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.4 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "with cow-products, with foods made with guḍa and with flour preparations, in excessive measure, hating exertion and devoted to the comfort of day-sleep, bed and seat —",
@@ -260,15 +258,15 @@
       "adhyaya": 23,
       "verse_number": "5",
       "sort_order": 5,
-      "meter": "Padya",
-      "sanskrit_devanagari": "रोगास्तस्योपजायन्ते संतर्पणनिमित्तजाः ।\nप्रमेहपिडकाकोठकण्डूपाण्ड्वामयज्वराः ॥",
-      "transliteration": "rogāstasyopajāyante saṃtarpaṇanimittajāḥ |\npramehapiḍakākoṭhakaṇḍūpāṇḍvāmayajvarāḥ ||",
+      "sanskrit_devanagari": "रोगास्तस्योपजायन्ते संतर्पणनिमित्तजाः।\nप्रमेहपिडकाकोठकण्डूपाण्ड्वामयज्वराः॥",
+      "transliteration": "rogāstasyopajāyante saṃtarpaṇanimittajāḥ/\npramehapiḍakākoṭhakaṇḍūpāṇḍvāmayajvarāḥ//",
       "pada_breaks": [
-        "रोगास्तस्योपजायन्ते संतर्पणनिमित्तजाः ।",
-        "प्रमेहपिडकाकोठकण्डूपाण्ड्वामयज्वराः ॥"
+        "रोगास्तस्योपजायन्ते संतर्पणनिमित्तजाः।",
+        "प्रमेहपिडकाकोठकण्डूपाण्ड्वामयज्वराः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.5 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "for him diseases born of santarpaṇa as their cause arise: prameha, piḍakā, koṭha, kaṇḍū, pāṇḍvāmaya and jvara —",
@@ -329,15 +327,15 @@
       "adhyaya": 23,
       "verse_number": "6",
       "sort_order": 6,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कुष्ठान्यामप्रदोषाश्च मूत्रकृच्छ्रमरोचकः ।\nतन्द्रा क्लैब्यमतिस्थौल्यमालस्यं गुरुगात्रता ॥",
-      "transliteration": "kuṣṭhānyāmapradoṣāśca mūtrakṛcchramarocakaḥ |\ntandrā klaibyamatisthaulyamālasyaṃ gurugātratā ||",
+      "sanskrit_devanagari": "कुष्ठान्यामप्रदोषाश्च मूत्रकृच्छ्रमरोचकः।\nतन्द्रा क्लैब्यमतिस्थौल्यमालस्यं गुरुगात्रता॥",
+      "transliteration": "kuṣṭhānyāmapradoṣāśca mūtrakṛcchramarocakaḥ/\ntandrā klaibyamatisthaulyamālasyaṃ gurugātratā//",
       "pada_breaks": [
-        "कुष्ठान्यामप्रदोषाश्च मूत्रकृच्छ्रमरोचकः ।",
-        "तन्द्रा क्लैब्यमतिस्थौल्यमालस्यं गुरुगात्रता ॥"
+        "कुष्ठान्यामप्रदोषाश्च मूत्रकृच्छ्रमरोचकः।",
+        "तन्द्रा क्लैब्यमतिस्थौल्यमालस्यं गुरुगात्रता॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.6 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "kuṣṭha, disorders of āma, mūtrakṛcchra, arocaka, tandrā, klaibya, excessive sthaulya, ālasya and heaviness of the body —",
@@ -398,15 +396,15 @@
       "adhyaya": 23,
       "verse_number": "7",
       "sort_order": 7,
-      "meter": "Padya",
-      "sanskrit_devanagari": "इन्द्रियस्रोतसां लेपो बुद्धेर्मोहः प्रमीलकः ।\nशोफाश्चैवंविधाश्चान्ये शीघ्रमप्रतिकुर्वतः ॥",
-      "transliteration": "indriyasrotasāṃ lepo buddhermohaḥ pramīlakaḥ |\nśophāścaivaṃvidhāścānye śīghramapratikurvataḥ ||",
+      "sanskrit_devanagari": "इन्द्रियस्रोतसां लेपो बुद्धेर्मोहः प्रमीलकः।\nशोफाश्चैवंविधाश्चान्ये शीघ्रमप्रतिकुर्वतः॥",
+      "transliteration": "indriyasrotasāṃ lepo buddhermohaḥ pramīlakaḥ/\nśophāścaivaṃvidhāścānye śīghramapratikurvataḥ//",
       "pada_breaks": [
-        "इन्द्रियस्रोतसां लेपो बुद्धेर्मोहः प्रमीलकः ।",
-        "शोफाश्चैवंविधाश्चान्ये शीघ्रमप्रतिकुर्वतः ॥"
+        "इन्द्रियस्रोतसां लेपो बुद्धेर्मोहः प्रमीलकः।",
+        "शोफाश्चैवंविधाश्चान्ये शीघ्रमप्रतिकुर्वतः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.7 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "coating of the channels of the senses, confusion of buddhi, pramīlaka, śopha, and other [diseases] of this kind, in one who does not promptly counteract [them].",
@@ -467,15 +465,15 @@
       "adhyaya": 23,
       "verse_number": "8",
       "sort_order": 8,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शस्तमुल्लेखनं तत्र विरेको रक्तमोक्षणम् ।\nव्यायामश्चोपवासश्च धूमाश्च स्वेदनानि च ॥",
-      "transliteration": "śastamullekhanaṃ tatra vireko raktamokṣaṇam |\nvyāyāmaścopavāsaśca dhūmāśca svedanāni ca ||",
+      "sanskrit_devanagari": "शस्तमुल्लेखनं तत्र विरेको रक्तमोक्षणम्।\nव्यायामश्चोपवासश्च धूमाश्च स्वेदनानि च॥",
+      "transliteration": "śastamullekhanaṃ tatra vireko raktamokṣaṇam/\nvyāyāmaścopavāsaśca dhūmāśca svedanāni ca//",
       "pada_breaks": [
-        "शस्तमुल्लेखनं तत्र विरेको रक्तमोक्षणम् ।",
-        "व्यायामश्चोपवासश्च धूमाश्च स्वेदनानि च ॥"
+        "शस्तमुल्लेखनं तत्र विरेको रक्तमोक्षणम्।",
+        "व्यायामश्चोपवासश्च धूमाश्च स्वेदनानि च॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.8 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "There, ullekhana is commended, vireka, raktamokṣaṇa, vyāyāma, upavāsa, dhūma and svedana.",
@@ -532,15 +530,15 @@
       "adhyaya": 23,
       "verse_number": "9",
       "sort_order": 9,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सक्षौद्रश्चाभयाप्राशः प्रायो रूक्षान्नसेवनम् ।\nचूर्णप्रदेहा ये चोक्ताः कण्डूकोठविनाशनाः ॥",
-      "transliteration": "sakṣaudraścābhayāprāśaḥ prāyo rūkṣānnasevanam |\ncūrṇapradehā ye coktāḥ kaṇḍūkoṭhavināśanāḥ ||",
+      "sanskrit_devanagari": "सक्षौद्रश्चाभयाप्राशः प्रायो रूक्षान्नसेवनम्।\nचूर्णप्रदेहा ये चोक्ताः कण्डूकोठविनाशनाः॥",
+      "transliteration": "sakṣaudraścābhayāprāśaḥ prāyo rūkṣānnasevanam/\ncūrṇapradehā ye coktāḥ kaṇḍūkoṭhavināśanāḥ//",
       "pada_breaks": [
-        "सक्षौद्रश्चाभयाप्राशः प्रायो रूक्षान्नसेवनम् ।",
-        "चूर्णप्रदेहा ये चोक्ताः कण्डूकोठविनाशनाः ॥"
+        "सक्षौद्रश्चाभयाप्राशः प्रायो रूक्षान्नसेवनम्।",
+        "चूर्णप्रदेहा ये चोक्ताः कण्डूकोठविनाशनाः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.9 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "the eating of abhayā with honey, mostly the use of dry food, and the powder-pastes that are stated to destroy kaṇḍū and koṭha.",
@@ -593,15 +591,15 @@
       "adhyaya": 23,
       "verse_number": "10",
       "sort_order": 10,
-      "meter": "Padya",
-      "sanskrit_devanagari": "त्रिफलारग्वधं पाठां सप्तपर्णं सवत्सकम् ।\nमुस्तं समदनं निम्बं जलेनोत्क्वथितं पिबेत् ॥",
-      "transliteration": "triphalāragvadhaṃ pāṭhāṃ saptaparṇaṃ savatsakam |\nmustaṃ samadanaṃ nimbaṃ jalenotkvathitaṃ pibet ||",
+      "sanskrit_devanagari": "त्रिफलारग्वधं पाठां सप्तपर्णं सवत्सकम्।\nमुस्तं समदनं निम्बं जलेनोत्क्वथितं पिबेत्॥",
+      "transliteration": "triphalāragvadhaṃ pāṭhāṃ saptaparṇaṃ savatsakam/\nmustaṃ samadanaṃ nimbaṃ jalenotkvathitaṃ pibet//",
       "pada_breaks": [
-        "त्रिफलारग्वधं पाठां सप्तपर्णं सवत्सकम् ।",
-        "मुस्तं समदनं निम्बं जलेनोत्क्वथितं पिबेत् ॥"
+        "त्रिफलारग्वधं पाठां सप्तपर्णं सवत्सकम्।",
+        "मुस्तं समदनं निम्बं जलेनोत्क्वथितं पिबेत्॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.10 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "One should drink triphalā, āragvadha, pāṭhā, saptaparṇa together with vatsaka, musta together with madana, and nimba, boiled in water.",
@@ -666,15 +664,15 @@
       "adhyaya": 23,
       "verse_number": "11",
       "sort_order": 11,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तेन मेहादयो यान्ति नाशमभ्यस्यतो ध्रुवम् ।\nमात्राकालप्रयुक्तेन संतर्पणसमुत्थिताः ॥",
-      "transliteration": "tena mehādayo yānti nāśamabhyasyato dhruvam |\nmātrākālaprayuktena saṃtarpaṇasamutthitāḥ ||",
+      "sanskrit_devanagari": "तेन मेहादयो यान्ति नाशमभ्यस्यतो ध्रुवम्।\nमात्राकालप्रयुक्तेन संतर्पणसमुत्थिताः॥",
+      "transliteration": "tena mehādayo yānti nāśamabhyasyato dhruvam/\nmātrākālaprayuktena saṃtarpaṇasamutthitāḥ//",
       "pada_breaks": [
-        "तेन मेहादयो यान्ति नाशमभ्यस्यतो ध्रुवम् ।",
-        "मात्राकालप्रयुक्तेन संतर्पणसमुत्थिताः ॥"
+        "तेन मेहादयो यान्ति नाशमभ्यस्यतो ध्रुवम्।",
+        "मात्राकालप्रयुक्तेन संतर्पणसमुत्थिताः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.11 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "By that, used according to measure and time, prameha and the rest arising from santarpaṇa certainly go to destruction for one who practises [it] regularly.",
@@ -727,15 +725,15 @@
       "adhyaya": 23,
       "verse_number": "12",
       "sort_order": 12,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मुस्तमारग्वधः पाठा त्रिफला देवदारु च ।\nश्वदंष्ट्रा खदिरो निम्बो हरिद्रे त्वक्च वत्सकात् ॥",
-      "transliteration": "mustamāragvadhaḥ pāṭhā triphalā devadāru ca |\nśvadaṃṣṭrā khadiro nimbo haridre tvakca vatsakāt ||",
+      "sanskrit_devanagari": "मुस्तमारग्वधः पाठा त्रिफला देवदारु च।\nश्वदंष्ट्रा खदिरो निम्बो हरिद्रे त्वक्च वत्सकात्॥",
+      "transliteration": "mustamāragvadhaḥ pāṭhā triphalā devadāru ca/\nśvadaṃṣṭrā khadiro nimbo haridre tvakca vatsakāt//",
       "pada_breaks": [
-        "मुस्तमारग्वधः पाठा त्रिफला देवदारु च ।",
-        "श्वदंष्ट्रा खदिरो निम्बो हरिद्रे त्वक्च वत्सकात् ॥"
+        "मुस्तमारग्वधः पाठा त्रिफला देवदारु च।",
+        "श्वदंष्ट्रा खदिरो निम्बो हरिद्रे त्वक्च वत्सकात्॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.12 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Musta, āragvadha, pāṭhā, triphalā, devadāru, śvadamṣṭrā, khadira, nimba, the two haridrā, and bark from vatsaka —",
@@ -804,15 +802,15 @@
       "adhyaya": 23,
       "verse_number": "13",
       "sort_order": 13,
-      "meter": "Padya",
-      "sanskrit_devanagari": "रसमेषां यथादोषं प्रातः प्रातः पिबन्नरः ।\nसंतर्पणकृतैः सर्वैर्व्याधिभिः संप्रमुच्यते ॥",
-      "transliteration": "rasameṣāṃ yathādoṣaṃ prātaḥ prātaḥ pibannaraḥ |\nsaṃtarpaṇakṛtaiḥ sarvairvyādhibhiḥ saṃpramucyate ||",
+      "sanskrit_devanagari": "रसमेषां यथादोषं प्रातः प्रातः पिबन्नरः।\nसंतर्पणकृतैः सर्वैर्व्याधिभिः संप्रमुच्यते॥",
+      "transliteration": "rasameṣāṃ yathādoṣaṃ prātaḥ prātaḥ pibannaraḥ/\nsaṃtarpaṇakṛtaiḥ sarvairvyādhibhiḥ saṃpramucyate//",
       "pada_breaks": [
-        "रसमेषां यथादोषं प्रातः प्रातः पिबन्नरः ।",
-        "संतर्पणकृतैः सर्वैर्व्याधिभिः संप्रमुच्यते ॥"
+        "रसमेषां यथादोषं प्रातः प्रातः पिबन्नरः।",
+        "संतर्पणकृतैः सर्वैर्व्याधिभिः संप्रमुच्यते॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.13 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "a man drinking the rasa of these morning after morning, according to doṣa, is freed from all diseases made by santarpaṇa.",
@@ -869,15 +867,15 @@
       "adhyaya": 23,
       "verse_number": "14",
       "sort_order": 14,
-      "meter": "Padya",
-      "sanskrit_devanagari": "एभिश्चोद्वर्तनोद्घर्षस्नानयोगोपयोजितैः ।\nत्वग्दोषाः प्रशमं यान्ति तथा स्नेहोपसंहितैः ॥",
-      "transliteration": "ebhiścodvartanodgharṣasnānayogopayojitaiḥ |\ntvagdoṣāḥ praśamaṃ yānti tathā snehopasaṃhitaiḥ ||",
+      "sanskrit_devanagari": "एभिश्चोद्वर्तनोद्घर्षस्नानयोगोपयोजितैः।\nत्वग्दोषाः प्रशमं यान्ति तथा स्नेहोपसंहितैः॥",
+      "transliteration": "ebhiścodvartanodgharṣasnānayogopayojitaiḥ/\ntvagdoṣāḥ praśamaṃ yānti tathā snehopasaṃhitaiḥ//",
       "pada_breaks": [
-        "एभिश्चोद्वर्तनोद्घर्षस्नानयोगोपयोजितैः ।",
-        "त्वग्दोषाः प्रशमं यान्ति तथा स्नेहोपसंहितैः ॥"
+        "एभिश्चोद्वर्तनोद्घर्षस्नानयोगोपयोजितैः।",
+        "त्वग्दोषाः प्रशमं यान्ति तथा स्नेहोपसंहितैः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.14 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "And by these same [drugs] used in applications of udvartana, udgharṣa and snāna, skin-disorders go to pacification, and likewise when combined with sneha.",
@@ -938,15 +936,15 @@
       "adhyaya": 23,
       "verse_number": "15",
       "sort_order": 15,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कुष्ठं गोमेदको हिङ्गु क्रौञ्चास्थि त्र्यूषणं वचा ।\nवृषकैले श्वदंष्ट्रा च खराह्वा चाश्मभेदकः ॥",
-      "transliteration": "kuṣṭhaṃ gomedako hiṅgu krauñcāsthi tryūṣaṇaṃ vacā |\nvṛṣakaile śvadaṃṣṭrā ca kharāhvā cāśmabhedakaḥ ||",
+      "sanskrit_devanagari": "कुष्ठं गोमेदको हिङ्गु क्रौञ्चास्थि त्र्यूषणं वचा।\nवृषकैले श्वदंष्ट्रा च खराह्वा चाश्मभेदकः॥",
+      "transliteration": "kuṣṭhaṃ gomedako hiṅgu krauñcāsthi tryūṣaṇaṃ vacā/\nvṛṣakaile śvadaṃṣṭrā ca kharāhvā cāśmabhedakaḥ//",
       "pada_breaks": [
-        "कुष्ठं गोमेदको हिङ्गु क्रौञ्चास्थि त्र्यूषणं वचा ।",
-        "वृषकैले श्वदंष्ट्रा च खराह्वा चाश्मभेदकः ॥"
+        "कुष्ठं गोमेदको हिङ्गु क्रौञ्चास्थि त्र्यूषणं वचा।",
+        "वृषकैले श्वदंष्ट्रा च खराह्वा चाश्मभेदकः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.15 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Kuṣṭha, gomedaka, hiṅgu, krauñcāsthi, tryūṣaṇa, vacā, vṛṣaka and elā, śvadamṣṭrā, kharāhvā and aśmabhedaka —",
@@ -1011,15 +1009,15 @@
       "adhyaya": 23,
       "verse_number": "16",
       "sort_order": 16,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तक्रेण दधिमण्डेन बदराम्लरसेन वा ।\nमूत्रकृच्छ्रं प्रमेहं च पीतमेतद्व्यपोहति ॥",
-      "transliteration": "takreṇa dadhimaṇḍena badarāmlarasena vā |\nmūtrakṛcchraṃ pramehaṃ ca pītametadvyapohati ||",
+      "sanskrit_devanagari": "तक्रेण दधिमण्डेन बदराम्लरसेन वा।\nमूत्रकृच्छ्रं प्रमेहं च पीतमेतद्व्यपोहति॥",
+      "transliteration": "takreṇa dadhimaṇḍena badarāmlarasena vā/\nmūtrakṛcchraṃ pramehaṃ ca pītametadvyapohati//",
       "pada_breaks": [
-        "तक्रेण दधिमण्डेन बदराम्लरसेन वा ।",
-        "मूत्रकृच्छ्रं प्रमेहं च पीतमेतद्व्यपोहति ॥"
+        "तक्रेण दधिमण्डेन बदराम्लरसेन वा।",
+        "मूत्रकृच्छ्रं प्रमेहं च पीतमेतद्व्यपोहति॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.16 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "this, drunk with takra, with dadhi-maṇḍa, or with the sour rasa of badara, removes mūtrakṛcchra and prameha.",
@@ -1080,15 +1078,15 @@
       "adhyaya": 23,
       "verse_number": "17",
       "sort_order": 17,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तक्राभयाप्रयोगैश्च त्रिफलायास्तथैव च ।\nअरिष्टानां प्रयोगैश्च यान्ति मेहादयः शमम् ॥",
-      "transliteration": "takrābhayāprayogaiśca triphalāyāstathaiva ca |\nariṣṭānāṃ prayogaiśca yānti mehādayaḥ śamam ||",
+      "sanskrit_devanagari": "तक्राभयाप्रयोगैश्च त्रिफलायास्तथैव च।\nअरिष्टानां प्रयोगैश्च यान्ति मेहादयः शमम्॥",
+      "transliteration": "takrābhayāprayogaiśca triphalāyāstathaiva ca/\nariṣṭānāṃ prayogaiśca yānti mehādayaḥ śamam//",
       "pada_breaks": [
-        "तक्राभयाप्रयोगैश्च त्रिफलायास्तथैव च ।",
-        "अरिष्टानां प्रयोगैश्च यान्ति मेहादयः शमम् ॥"
+        "तक्राभयाप्रयोगैश्च त्रिफलायास्तथैव च।",
+        "अरिष्टानां प्रयोगैश्च यान्ति मेहादयः शमम्॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.17 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "And by applications of takra and abhayā, and likewise of triphalā, and by applications of ariṣṭa, prameha and the rest go to pacification.",
@@ -1145,15 +1143,15 @@
       "adhyaya": 23,
       "verse_number": "18",
       "sort_order": 18,
-      "meter": "Padya",
-      "sanskrit_devanagari": "त्र्यूषणं त्रिफला क्षौद्रं क्रिमिघ्नमजमोदकः ।\nमन्थोऽयं सक्तवस्तैलं हितो लोहोदकाप्लुतः ॥",
-      "transliteration": "tryūṣaṇaṃ triphalā kṣaudraṃ krimighnamajamodakaḥ |\nmanthoayaṃ saktavastailaṃ hito lohodakāplutaḥ ||",
+      "sanskrit_devanagari": "त्र्यूषणं त्रिफला क्षौद्रं क्रिमिघ्नमजमोदकः।\nमन्थोऽयं सक्तवस्तैलं हितो लोहोदकाप्लुतः॥",
+      "transliteration": "tryūṣaṇaṃ triphalā kṣaudraṃ krimighnamajamodakaḥ/\nmantho 'ayaṃ saktavastailaṃ hito lohodakāplutaḥ//",
       "pada_breaks": [
-        "त्र्यूषणं त्रिफला क्षौद्रं क्रिमिघ्नमजमोदकः ।",
-        "मन्थोऽयं सक्तवस्तैलं हितो लोहोदकाप्लुतः ॥"
+        "त्र्यूषणं त्रिफला क्षौद्रं क्रिमिघ्नमजमोदकः।",
+        "मन्थोऽयं सक्तवस्तैलं हितो लोहोदकाप्लुतः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.18 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Tryūṣaṇa, triphalā, honey, krimighna, ajamodaka — this mantha, [with] saktu and taila, is beneficial, flooded with loha-udaka.",
@@ -1214,15 +1212,15 @@
       "adhyaya": 23,
       "verse_number": "19",
       "sort_order": 19,
-      "meter": "Padya",
-      "sanskrit_devanagari": "व्योषं विडङ्गं शिग्रूणि त्रिफलां कटुरोहिणीम् ।\nबृहत्यौ द्वे हरिद्रे द्वे पाठामतिविषां स्थिराम् ॥",
-      "transliteration": "vyoṣaṃ viḍaṅgaṃ śigrūṇi triphalāṃ kaṭurohiṇīm |\nbṛhatyau dve haridre dve pāṭhāmativiṣāṃ sthirām ||",
+      "sanskrit_devanagari": "व्योषं विडङ्गं शिग्रूणि त्रिफलां कटुरोहिणीम्।\nबृहत्यौ द्वे हरिद्रे द्वे पाठामतिविषां स्थिराम्॥",
+      "transliteration": "vyoṣaṃ viḍaṅgaṃ śigrūṇi triphalāṃ kaṭurohiṇīm/\nbṛhatyau dve haridre dve pāṭhāmativiṣāṃ sthirām//",
       "pada_breaks": [
-        "व्योषं विडङ्गं शिग्रूणि त्रिफलां कटुरोहिणीम् ।",
-        "बृहत्यौ द्वे हरिद्रे द्वे पाठामतिविषां स्थिराम् ॥"
+        "व्योषं विडङ्गं शिग्रूणि त्रिफलां कटुरोहिणीम्।",
+        "बृहत्यौ द्वे हरिद्रे द्वे पाठामतिविषां स्थिराम्॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.19 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Vyoṣa, viḍaṅga, śigru, triphalā, kaṭurohiṇī, the two bṛhatī, the two haridrā, pāṭhā, ativiṣā, sthirā —",
@@ -1283,15 +1281,15 @@
       "adhyaya": 23,
       "verse_number": "20",
       "sort_order": 20,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हिङ्गु केबुकमूलानि यवानीधान्यचित्रकान् ।\nसौवर्चलमजाजीं च हपुषां चेति चूर्णयेत् ॥",
-      "transliteration": "hiṅgu kebukamūlāni yavānīdhānyacitrakān |\nsauvarcalamajājīṃ ca hapuṣāṃ ceti cūrṇayet ||",
+      "sanskrit_devanagari": "हिङ्गु केबुकमूलानि यवानीधान्यचित्रकान्।\nसौवर्चलमजाजीं च हपुषां चेति चूर्णयेत्॥",
+      "transliteration": "hiṅgu kebukamūlāni yavānīdhānyacitrakān/\nsauvarcalamajājīṃ ca hapuṣāṃ ceti cūrṇayet//",
       "pada_breaks": [
-        "हिङ्गु केबुकमूलानि यवानीधान्यचित्रकान् ।",
-        "सौवर्चलमजाजीं च हपुषां चेति चूर्णयेत् ॥"
+        "हिङ्गु केबुकमूलानि यवानीधान्यचित्रकान्।",
+        "सौवर्चलमजाजीं च हपुषां चेति चूर्णयेत्॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.20 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "hiṅgu, roots of kebuka, yavānī, dhānya, citraka, sauvarcala, ajājī and hapuṣā — these one should powder.",
@@ -1356,15 +1354,15 @@
       "adhyaya": 23,
       "verse_number": "21",
       "sort_order": 21,
-      "meter": "Padya",
-      "sanskrit_devanagari": "चूर्णतैलघृतक्षौद्रभागाः स्युर्मानतः समाः ।\nसक्तूनां षोडशगुणो भागः संतर्पणं पिबेत् ॥",
-      "transliteration": "cūrṇatailaghṛtakṣaudrabhāgāḥ syurmānataḥ samāḥ |\nsaktūnāṃ ṣoḍaśaguṇo bhāgaḥ saṃtarpaṇaṃ pibet ||",
+      "sanskrit_devanagari": "चूर्णतैलघृतक्षौद्रभागाः स्युर्मानतः समाः।\nसक्तूनां षोडशगुणो भागः संतर्पणं पिबेत्॥",
+      "transliteration": "cūrṇatailaghṛtakṣaudrabhāgāḥ syurmānataḥ samāḥ/\nsaktūnāṃ ṣoḍaśaguṇo bhāgaḥ saṃtarpaṇaṃ pibet//",
       "pada_breaks": [
-        "चूर्णतैलघृतक्षौद्रभागाः स्युर्मानतः समाः ।",
-        "सक्तूनां षोडशगुणो भागः संतर्पणं पिबेत् ॥"
+        "चूर्णतैलघृतक्षौद्रभागाः स्युर्मानतः समाः।",
+        "सक्तूनां षोडशगुणो भागः संतर्पणं पिबेत्॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.21 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The parts of the powder, taila, ghṛta and honey should be equal in measure; the part of saktu sixteenfold. One should drink [this] santarpaṇa.",
@@ -1433,15 +1431,15 @@
       "adhyaya": 23,
       "verse_number": "22",
       "sort_order": 22,
-      "meter": "Padya",
-      "sanskrit_devanagari": "प्रयोगादस्य शाम्यन्ति रोगाः संतर्पणोत्थिताः ।\nप्रमेहा मूढवाताश्च कुष्ठान्यर्शांसि कामलाः ॥",
-      "transliteration": "prayogādasya śāmyanti rogāḥ saṃtarpaṇotthitāḥ |\npramehā mūḍhavātāśca kuṣṭhānyarśāṃsi kāmalāḥ ||",
+      "sanskrit_devanagari": "प्रयोगादस्य शाम्यन्ति रोगाः संतर्पणोत्थिताः।\nप्रमेहा मूढवाताश्च कुष्ठान्यर्शांसि कामलाः॥",
+      "transliteration": "prayogādasya śāmyanti rogāḥ saṃtarpaṇotthitāḥ/\npramehā mūḍhavātāśca kuṣṭhānyarśāṃsi kāmalāḥ//",
       "pada_breaks": [
-        "प्रयोगादस्य शाम्यन्ति रोगाः संतर्पणोत्थिताः ।",
-        "प्रमेहा मूढवाताश्च कुष्ठान्यर्शांसि कामलाः ॥"
+        "प्रयोगादस्य शाम्यन्ति रोगाः संतर्पणोत्थिताः।",
+        "प्रमेहा मूढवाताश्च कुष्ठान्यर्शांसि कामलाः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.22 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "By the use of this, diseases arisen from santarpaṇa subside: prameha, mūḍhavāta, kuṣṭha, arśas, kāmalā —",
@@ -1502,15 +1500,15 @@
       "adhyaya": 23,
       "verse_number": "23",
       "sort_order": 23,
-      "meter": "Padya",
-      "sanskrit_devanagari": "प्लीहा पाण्ड्वामयः शोफो मूत्रकृच्छ्रमरोचकः ।\nहृद्रोगो राजयक्ष्मा च कासः श्वासो गलग्रहः ॥",
-      "transliteration": "plīhā pāṇḍvāmayaḥ śopho mūtrakṛcchramarocakaḥ |\nhṛdrogo rājayakṣmā ca kāsaḥ śvāso galagrahaḥ ||",
+      "sanskrit_devanagari": "प्लीहा पाण्ड्वामयः शोफो मूत्रकृच्छ्रमरोचकः।\nहृद्रोगो राजयक्ष्मा च कासः श्वासो गलग्रहः॥",
+      "transliteration": "plīhā pāṇḍvāmayaḥ śopho mūtrakṛcchramarocakaḥ/\nhṛdrogo rājayakṣmā ca kāsaḥ śvāso galagrahaḥ//",
       "pada_breaks": [
-        "प्लीहा पाण्ड्वामयः शोफो मूत्रकृच्छ्रमरोचकः ।",
-        "हृद्रोगो राजयक्ष्मा च कासः श्वासो गलग्रहः ॥"
+        "प्लीहा पाण्ड्वामयः शोफो मूत्रकृच्छ्रमरोचकः।",
+        "हृद्रोगो राजयक्ष्मा च कासः श्वासो गलग्रहः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.23 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "plīhā, pāṇḍvāmaya, śopha, mūtrakṛcchra, arocaka, hṛdroga, rājayakṣmā, kāsa, śvāsa, galagraha —",
@@ -1571,15 +1569,15 @@
       "adhyaya": 23,
       "verse_number": "24",
       "sort_order": 24,
-      "meter": "Padya",
-      "sanskrit_devanagari": "क्रिमयो ग्रहणीदोषाः श्वैत्र्यं स्थौल्यमतीव च ।\nनराणां दीप्यते चाग्निः स्मृतिर्बुद्धिश्च वर्धते ॥",
-      "transliteration": "krimayo grahaṇīdoṣāḥ śvaitryaṃ sthaulyamatīva ca |\nnarāṇāṃ dīpyate cāgniḥ smṛtirbuddhiśca vardhate ||",
+      "sanskrit_devanagari": "क्रिमयो ग्रहणीदोषाः श्वैत्र्यं स्थौल्यमतीव च।\nनराणां दीप्यते चाग्निः स्मृतिर्बुद्धिश्च वर्धते॥",
+      "transliteration": "krimayo grahaṇīdoṣāḥ śvaitryaṃ sthaulyamatīva ca/\nnarāṇāṃ dīpyate cāgniḥ smṛtirbuddhiśca vardhate//",
       "pada_breaks": [
-        "क्रिमयो ग्रहणीदोषाः श्वैत्र्यं स्थौल्यमतीव च ।",
-        "नराणां दीप्यते चाग्निः स्मृतिर्बुद्धिश्च वर्धते ॥"
+        "क्रिमयो ग्रहणीदोषाः श्वैत्र्यं स्थौल्यमतीव च।",
+        "नराणां दीप्यते चाग्निः स्मृतिर्बुद्धिश्च वर्धते॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.24 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "krimi, grahaṇī-disorders, śvaitya and excessive sthaulya; and men's agni is kindled, and smṛti and buddhi increase.",
@@ -1644,15 +1642,15 @@
       "adhyaya": 23,
       "verse_number": "25",
       "sort_order": 25,
-      "meter": "Padya",
-      "sanskrit_devanagari": "व्यायामनित्यो जीर्णशी यवगोधूमभोजनः ।\nसंतर्पणकृतैर्दोषैः स्थौल्यं मुक्त्वा विमुच्यते ॥",
-      "transliteration": "vyāyāmanityo jīrṇaśī yavagodhūmabhojanaḥ |\nsaṃtarpaṇakṛtairdoṣaiḥ sthaulyaṃ muktvā vimucyate ||",
+      "sanskrit_devanagari": "व्यायामनित्यो जीर्णशी यवगोधूमभोजनः।\nसंतर्पणकृतैर्दोषैः स्थौल्यं मुक्त्वा विमुच्यते॥",
+      "transliteration": "vyāyāmanityo jīrṇaśī yavagodhūmabhojanaḥ/\nsaṃtarpaṇakṛtairdoṣaiḥ sthaulyaṃ muktvā vimucyate//",
       "pada_breaks": [
-        "व्यायामनित्यो जीर्णशी यवगोधूमभोजनः ।",
-        "संतर्पणकृतैर्दोषैः स्थौल्यं मुक्त्वा विमुच्यते ॥"
+        "व्यायामनित्यो जीर्णशी यवगोधूमभोजनः।",
+        "संतर्पणकृतैर्दोषैः स्थौल्यं मुक्त्वा विमुच्यते॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.25 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "One who exercises regularly, eats [only] after [the previous food] is digested, and whose food is barley and wheat, is freed from the doṣa made by santarpaṇa, except for sthaulya.",
@@ -1705,15 +1703,15 @@
       "adhyaya": 23,
       "verse_number": "26",
       "sort_order": 26,
-      "meter": "Padya",
-      "sanskrit_devanagari": "उक्तं संतर्पणोत्थानामपतर्पणमौषधम् ।\nवक्ष्यन्ते सौषधाश्चोर्ध्वमपतर्पणजा गदाः ॥",
-      "transliteration": "uktaṃ saṃtarpaṇotthānāmapatarpaṇamauṣadham |\nvakṣyante sauṣadhāścordhvamapatarpaṇajā gadāḥ ||",
+      "sanskrit_devanagari": "उक्तं संतर्पणोत्थानामपतर्पणमौषधम्।\nवक्ष्यन्ते सौषधाश्चोर्ध्वमपतर्पणजा गदाः॥",
+      "transliteration": "uktaṃ saṃtarpaṇotthānāmapatarpaṇamauṣadham/\nvakṣyante sauṣadhāścordhvamapatarpaṇajā gadāḥ//",
       "pada_breaks": [
-        "उक्तं संतर्पणोत्थानामपतर्पणमौषधम् ।",
-        "वक्ष्यन्ते सौषधाश्चोर्ध्वमपतर्पणजा गदाः ॥"
+        "उक्तं संतर्पणोत्थानामपतर्पणमौषधम्।",
+        "वक्ष्यन्ते सौषधाश्चोर्ध्वमपतर्पणजा गदाः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.26 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Apatarpaṇa as medicine for those arisen from santarpaṇa has been stated; henceforth the diseases born of apatarpaṇa, together with their medicine, will be stated.",
@@ -1770,15 +1768,15 @@
       "adhyaya": 23,
       "verse_number": "27",
       "sort_order": 27,
-      "meter": "Padya",
-      "sanskrit_devanagari": "देहाग्निबलवर्णौजःशुक्रमांसपरिक्षयः ।\nज्वरः कासानुबन्धश्च पार्श्वशूलमरोचकः ॥",
-      "transliteration": "dehāgnibalavarṇaujaḥśukramāṃsaparikṣayaḥ |\njvaraḥ kāsānubandhaśca pārśvaśūlamarocakaḥ ||",
+      "sanskrit_devanagari": "देहाग्निबलवर्णौजःशुक्रमांसपरिक्षयः।\nज्वरः कासानुबन्धश्च पार्श्वशूलमरोचकः॥",
+      "transliteration": "dehāgnibalavarṇaujaḥśukramāṃsaparikṣayaḥ/\njvaraḥ kāsānubandhaśca pārśvaśūlamarocakaḥ//",
       "pada_breaks": [
-        "देहाग्निबलवर्णौजःशुक्रमांसपरिक्षयः ।",
-        "ज्वरः कासानुबन्धश्च पार्श्वशूलमरोचकः ॥"
+        "देहाग्निबलवर्णौजःशुक्रमांसपरिक्षयः।",
+        "ज्वरः कासानुबन्धश्च पार्श्वशूलमरोचकः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.27 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Wasting of body, agni, bala, varṇa, ojas, śukra and māṃsa, jvara, persistent kāsa, pain in the sides and arocaka —",
@@ -1847,15 +1845,15 @@
       "adhyaya": 23,
       "verse_number": "28",
       "sort_order": 28,
-      "meter": "Padya",
-      "sanskrit_devanagari": "श्रोत्रदौर्बल्यमुन्मादः प्रलापो हृदयव्यथा ।\nविण्मूत्रसंग्रहः शूलं जङ्घोरुत्रिकसंश्रयम् ॥",
-      "transliteration": "śrotradaurbalyamunmādaḥ pralāpo hṛdayavyathā |\nviṇmūtrasaṃgrahaḥ śūlaṃ jaṅghorutrikasaṃśrayam ||",
+      "sanskrit_devanagari": "श्रोत्रदौर्बल्यमुन्मादः प्रलापो हृदयव्यथा।\nविण्मूत्रसंग्रहः शूलं जङ्घोरुत्रिकसंश्रयम्॥",
+      "transliteration": "śrotradaurbalyamunmādaḥ pralāpo hṛdayavyathā/\nviṇmūtrasaṃgrahaḥ śūlaṃ jaṅghorutrikasaṃśrayam//",
       "pada_breaks": [
-        "श्रोत्रदौर्बल्यमुन्मादः प्रलापो हृदयव्यथा ।",
-        "विण्मूत्रसंग्रहः शूलं जङ्घोरुत्रिकसंश्रयम् ॥"
+        "श्रोत्रदौर्बल्यमुन्मादः प्रलापो हृदयव्यथा।",
+        "विण्मूत्रसंग्रहः शूलं जङ्घोरुत्रिकसंश्रयम्॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.28 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "weakness of hearing, unmāda, pralāpa, pain in the heart, retention of faeces and urine, pain seated in the legs, thighs and trika —",
@@ -1912,15 +1910,15 @@
       "adhyaya": 23,
       "verse_number": "29",
       "sort_order": 29,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पर्वास्थिसन्धिमेदश्च ये चान्ये वातजा गदाः ।\nऊर्ध्ववातादयः सर्वे जायन्ते तेऽपतर्पणात् ॥",
-      "transliteration": "parvāsthisandhimedaśca ye cānye vātajā gadāḥ |\nūrdhvavātādayaḥ sarve jāyante teapatarpaṇāt ||",
+      "sanskrit_devanagari": "पर्वास्थिसन्धिमेदश्च ये चान्ये वातजा गदाः।\nऊर्ध्ववातादयः सर्वे जायन्ते तेऽपतर्पणात्॥",
+      "transliteration": "parvāsthisandhimedaśca ye cānye vātajā gadāḥ/\nūrdhvavātādayaḥ sarve jāyante te 'apatarpaṇāt//",
       "pada_breaks": [
-        "पर्वास्थिसन्धिमेदश्च ये चान्ये वातजा गदाः ।",
-        "ऊर्ध्ववातादयः सर्वे जायन्ते तेऽपतर्पणात् ॥"
+        "पर्वास्थिसन्धिमेदश्च ये चान्ये वातजा गदाः।",
+        "ऊर्ध्ववातादयः सर्वे जायन्ते तेऽपतर्पणात्॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.29 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "splitting [pain] of the joints, bones and junctions, and whatever other vāta-born diseases there are, ūrdhvavāta and the rest — all these arise from apatarpaṇa.",
@@ -1985,15 +1983,15 @@
       "adhyaya": 23,
       "verse_number": "30",
       "sort_order": 30,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तेषां संतर्पणं तज्ज्ञैः पुनराख्यातमौषधम् ।\nयत्तदात्वे समर्थं स्यादभ्यासे वा तदिष्यते ॥",
-      "transliteration": "teṣāṃ saṃtarpaṇaṃ tajjñaiḥ punarākhyātamauṣadham |\nyattadātve samarthaṃ syādabhyāse vā tadiṣyate ||",
+      "sanskrit_devanagari": "तेषां संतर्पणं तज्ज्ञैः पुनराख्यातमौषधम्।\nयत्तदात्वे समर्थं स्यादभ्यासे वा तदिष्यते॥",
+      "transliteration": "teṣāṃ saṃtarpaṇaṃ tajjñaiḥ punarākhyātamauṣadham/\nyattadātve samarthaṃ syādabhyāse vā tadiṣyate//",
       "pada_breaks": [
-        "तेषां संतर्पणं तज्ज्ञैः पुनराख्यातमौषधम् ।",
-        "यत्तदात्वे समर्थं स्यादभ्यासे वा तदिष्यते ॥"
+        "तेषां संतर्पणं तज्ज्ञैः पुनराख्यातमौषधम्।",
+        "यत्तदात्वे समर्थं स्यादभ्यासे वा तदिष्यते॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.30 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "For them, santarpaṇa is again declared by those who know it to be the medicine; what is capable [of acting] at once, or [what acts] in continued practice, that is desired.",
@@ -2062,15 +2060,15 @@
       "adhyaya": 23,
       "verse_number": "31",
       "sort_order": 31,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सद्यःक्षीणो हि सद्यो वै तर्पणेनोपचीयते ।\nनर्ते संतर्पणाभ्यासाच्चिरक्षीणस्तु पुष्यति ॥",
-      "transliteration": "sadyaḥkṣīṇo hi sadyo vai tarpaṇenopacīyate |\nnarte saṃtarpaṇābhyāsāccirakṣīṇastu puṣyati ||",
+      "sanskrit_devanagari": "सद्यःक्षीणो हि सद्यो वै तर्पणेनोपचीयते।\nनर्ते संतर्पणाभ्यासाच्चिरक्षीणस्तु पुष्यति॥",
+      "transliteration": "sadyaḥkṣīṇo hi sadyo vai tarpaṇenopacīyate/\nnarte saṃtarpaṇābhyāsāccirakṣīṇastu puṣyati//",
       "pada_breaks": [
-        "सद्यःक्षीणो हि सद्यो वै तर्पणेनोपचीयते ।",
-        "नर्ते संतर्पणाभ्यासाच्चिरक्षीणस्तु पुष्यति ॥"
+        "सद्यःक्षीणो हि सद्यो वै तर्पणेनोपचीयते।",
+        "नर्ते संतर्पणाभ्यासाच्चिरक्षीणस्तु पुष्यति॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.31 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "For one recently emaciated is indeed replenished at once by tarpaṇa, but one long emaciated does not thrive except by habitual santarpaṇa.",
@@ -2135,15 +2133,15 @@
       "adhyaya": 23,
       "verse_number": "32",
       "sort_order": 32,
-      "meter": "Padya",
-      "sanskrit_devanagari": "देहाग्निदोषभैषज्यमात्राकालानुवर्तिना ।\nकार्यमत्वरमाणेन भेषजं चिरदुर्बले ॥",
-      "transliteration": "dehāgnidoṣabhaiṣajyamātrākālānuvartinā |\nkāryamatvaramāṇena bheṣajaṃ ciradurbale ||",
+      "sanskrit_devanagari": "देहाग्निदोषभैषज्यमात्राकालानुवर्तिना।\nकार्यमत्वरमाणेन भेषजं चिरदुर्बले॥",
+      "transliteration": "dehāgnidoṣabhaiṣajyamātrākālānuvartinā/\nkāryamatvaramāṇena bheṣajaṃ ciradurbale//",
       "pada_breaks": [
-        "देहाग्निदोषभैषज्यमात्राकालानुवर्तिना ।",
-        "कार्यमत्वरमाणेन भेषजं चिरदुर्बले ॥"
+        "देहाग्निदोषभैषज्यमात्राकालानुवर्तिना।",
+        "कार्यमत्वरमाणेन भेषजं चिरदुर्बले॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.32 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "In one long weakened, treatment should be done without haste, by one who follows [the state of] body, agni, doṣa, medicine, measure and time.",
@@ -2208,15 +2206,15 @@
       "adhyaya": 23,
       "verse_number": "33",
       "sort_order": 33,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हिता मांसरसास्तस्मै पयांसि च घृतानि च ।\nस्नानानि बस्तयोऽभ्यङ्गास्तर्पणाश्च ये ॥",
-      "transliteration": "hitā māṃsarasāstasmai payāṃsi ca ghṛtāni ca |\nsnānāni bastayoabhyaṅgāstarpaṇāśca ye ||",
+      "sanskrit_devanagari": "हिता मांसरसास्तस्मै पयांसि च घृतानि च।\nस्नानानि बस्तयोऽभ्यङ्गास्तर्पणाश्च ये॥",
+      "transliteration": "hitā māṃsarasāstasmai payāṃsi ca ghṛtāni ca/\nsnānāni bastayo 'abhyaṅgāstarpaṇāśca ye//",
       "pada_breaks": [
-        "हिता मांसरसास्तस्मै पयांसि च घृतानि च ।",
-        "स्नानानि बस्तयोऽभ्यङ्गास्तर्पणाश्च ये ॥"
+        "हिता मांसरसास्तस्मै पयांसि च घृतानि च।",
+        "स्नानानि बस्तयोऽभ्यङ्गास्तर्पणाश्च ये॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.33 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "For him, meat-rasa, milks and ghṛta are beneficial, [and] baths, basti, abhyaṅga, and whatever tarpaṇa [preparations] there are.",
@@ -2281,15 +2279,15 @@
       "adhyaya": 23,
       "verse_number": "34",
       "sort_order": 34,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ज्वरकासप्रसक्तानां कृशानां मूत्रकृच्छ्रिणाम् ।\nतृष्यतामूर्ध्ववातानां वक्ष्यन्ते तर्पणा हिताः ॥",
-      "transliteration": "jvarakāsaprasaktānāṃ kṛśānāṃ mūtrakṛcchriṇām |\ntṛṣyatāmūrdhvavātānāṃ vakṣyante tarpaṇā hitāḥ ||",
+      "sanskrit_devanagari": "ज्वरकासप्रसक्तानां कृशानां मूत्रकृच्छ्रिणाम्।\nतृष्यतामूर्ध्ववातानां वक्ष्यन्ते तर्पणा हिताः॥",
+      "transliteration": "jvarakāsaprasaktānāṃ kṛśānāṃ mūtrakṛcchriṇām/\ntṛṣyatāmūrdhvavātānāṃ vakṣyante tarpaṇā hitāḥ//",
       "pada_breaks": [
-        "ज्वरकासप्रसक्तानां कृशानां मूत्रकृच्छ्रिणाम् ।",
-        "तृष्यतामूर्ध्ववातानां वक्ष्यन्ते तर्पणा हिताः ॥"
+        "ज्वरकासप्रसक्तानां कृशानां मूत्रकृच्छ्रिणाम्।",
+        "तृष्यतामूर्ध्ववातानां वक्ष्यन्ते तर्पणा हिताः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.34 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Beneficial tarpaṇa [preparations] will be stated for those afflicted with jvara and kāsa, for the emaciated, for those with mūtrakṛcchra, for the thirsty and for those with ūrdhvavāta.",
@@ -2342,15 +2340,15 @@
       "adhyaya": 23,
       "verse_number": "35",
       "sort_order": 35,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शर्करापिप्पलीतैलघृतक्षौद्रैः समांशकैः ।\nसक्तुद्विगुणितो वृष्यस्तेषां मन्थः प्रशस्यते ॥",
-      "transliteration": "śarkarāpippalītailaghṛtakṣaudraiḥ samāṃśakaiḥ |\nsaktudviguṇito vṛṣyasteṣāṃ manthaḥ praśasyate ||",
+      "sanskrit_devanagari": "शर्करापिप्पलीतैलघृतक्षौद्रैः समांशकैः।\nसक्तुद्विगुणितो वृष्यस्तेषां मन्थः प्रशस्यते॥",
+      "transliteration": "śarkarāpippalītailaghṛtakṣaudraiḥ samāṃśakaiḥ/\nsaktudviguṇito vṛṣyasteṣāṃ manthaḥ praśasyate//",
       "pada_breaks": [
-        "शर्करापिप्पलीतैलघृतक्षौद्रैः समांशकैः ।",
-        "सक्तुद्विगुणितो वृष्यस्तेषां मन्थः प्रशस्यते ॥"
+        "शर्करापिप्पलीतैलघृतक्षौद्रैः समांशकैः।",
+        "सक्तुद्विगुणितो वृष्यस्तेषां मन्थः प्रशस्यते॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.35 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "With śarkarā, pippalī, taila, ghṛta and honey in equal parts, and saktu doubled, the vṛṣya mantha is commended for them.",
@@ -2415,15 +2413,15 @@
       "adhyaya": 23,
       "verse_number": "36",
       "sort_order": 36,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सक्तवो मदिरा क्षौद्रं शर्करा चेति तर्पणम् ।\nपिबेन्मारुतविण्मूत्रकफपित्तानुलोमनम् ॥",
-      "transliteration": "saktavo madirā kṣaudraṃ śarkarā ceti tarpaṇam |\npibenmārutaviṇmūtrakaphapittānulomanam ||",
+      "sanskrit_devanagari": "सक्तवो मदिरा क्षौद्रं शर्करा चेति तर्पणम्।\nपिबेन्मारुतविण्मूत्रकफपित्तानुलोमनम्॥",
+      "transliteration": "saktavo madirā kṣaudraṃ śarkarā ceti tarpaṇam/\npibenmārutaviṇmūtrakaphapittānulomanam//",
       "pada_breaks": [
-        "सक्तवो मदिरा क्षौद्रं शर्करा चेति तर्पणम् ।",
-        "पिबेन्मारुतविण्मूत्रकफपित्तानुलोमनम् ॥"
+        "सक्तवो मदिरा क्षौद्रं शर्करा चेति तर्पणम्।",
+        "पिबेन्मारुतविण्मूत्रकफपित्तानुलोमनम्॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.36 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Saktu, madirā, honey and śarkarā: this tarpaṇa one should drink, [as it is] anulomana of māruta, faeces, urine, kapha and pitta.",
@@ -2488,15 +2486,15 @@
       "adhyaya": 23,
       "verse_number": "37",
       "sort_order": 37,
-      "meter": "Padya",
-      "sanskrit_devanagari": "फणितं सक्तवः सर्पिर्दधिमण्डोऽम्लकाञ्जिकम् ।\nतर्पणं मूत्रकृच्छ्रघ्नमुदावर्तहरं पिबेत् ॥",
-      "transliteration": "phaṇitaṃ saktavaḥ sarpirdadhimaṇḍoamlakāñjikam |\ntarpaṇaṃ mūtrakṛcchraghnamudāvartaharaṃ pibet ||",
+      "sanskrit_devanagari": "फणितं सक्तवः सर्पिर्दधिमण्डोऽम्लकाञ्जिकम्।\nतर्पणं मूत्रकृच्छ्रघ्नमुदावर्तहरं पिबेत्॥",
+      "transliteration": "phaṇitaṃ saktavaḥ sarpirdadhimaṇḍo 'amlakāñjikam/\ntarpaṇaṃ mūtrakṛcchraghnamudāvartaharaṃ pibet//",
       "pada_breaks": [
-        "फणितं सक्तवः सर्पिर्दधिमण्डोऽम्लकाञ्जिकम् ।",
-        "तर्पणं मूत्रकृच्छ्रघ्नमुदावर्तहरं पिबेत् ॥"
+        "फणितं सक्तवः सर्पिर्दधिमण्डोऽम्लकाञ्जिकम्।",
+        "तर्पणं मूत्रकृच्छ्रघ्नमुदावर्तहरं पिबेत्॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.37 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Phaṇita, saktu, sarpi, dadhi-maṇḍa and sour kāñjika: one should drink [this] tarpaṇa, destroying mūtrakṛcchra and removing udāvarta.",
@@ -2553,15 +2551,15 @@
       "adhyaya": 23,
       "verse_number": "38",
       "sort_order": 38,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मन्थः खर्जूरमृद्वीकावृक्षाम्लाम्लीकदाडिमैः ।\nपरूषकैः सामलकैर्युक्तो मद्यविकारनुत् ॥",
-      "transliteration": "manthaḥ kharjūramṛdvīkāvṛkṣāmlāmlīkadāḍimaiḥ |\nparūṣakaiḥ sāmalakairyukto madyavikāranut ||",
+      "sanskrit_devanagari": "मन्थः खर्जूरमृद्वीकावृक्षाम्लाम्लीकदाडिमैः।\nपरूषकैः सामलकैर्युक्तो मद्यविकारनुत्॥",
+      "transliteration": "manthaḥ kharjūramṛdvīkāvṛkṣāmlāmlīkadāḍimaiḥ/\nparūṣakaiḥ sāmalakairyukto madyavikāranut//",
       "pada_breaks": [
-        "मन्थः खर्जूरमृद्वीकावृक्षाम्लाम्लीकदाडिमैः ।",
-        "परूषकैः सामलकैर्युक्तो मद्यविकारनुत् ॥"
+        "मन्थः खर्जूरमृद्वीकावृक्षाम्लाम्लीकदाडिमैः।",
+        "परूषकैः सामलकैर्युक्तो मद्यविकारनुत्॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.38 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "A mantha joined with kharjūra, mṛdvīkā, vṛkṣāmla, amlīkā, dāḍima, parūṣaka and āmalaka removes disorders from madya.",
@@ -2622,15 +2620,15 @@
       "adhyaya": 23,
       "verse_number": "39",
       "sort_order": 39,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्वादुरम्लो जलकृतः सस्नेहो रूक्ष एव वा ।\nसद्यः संतर्पणो मन्थः स्थैर्यवर्णबलप्रदः ॥",
-      "transliteration": "svāduramlo jalakṛtaḥ sasneho rūkṣa eva vā |\nsadyaḥ saṃtarpaṇo manthaḥ sthairyavarṇabalapradaḥ ||",
+      "sanskrit_devanagari": "स्वादुरम्लो जलकृतः सस्नेहो रूक्ष एव वा।\nसद्यः संतर्पणो मन्थः स्थैर्यवर्णबलप्रदः॥",
+      "transliteration": "svāduramlo jalakṛtaḥ sasneho rūkṣa eva vā/\nsadyaḥ saṃtarpaṇo manthaḥ sthairyavarṇabalapradaḥ//",
       "pada_breaks": [
-        "स्वादुरम्लो जलकृतः सस्नेहो रूक्ष एव वा ।",
-        "सद्यः संतर्पणो मन्थः स्थैर्यवर्णबलप्रदः ॥"
+        "स्वादुरम्लो जलकृतः सस्नेहो रूक्ष एव वा।",
+        "सद्यः संतर्पणो मन्थः स्थैर्यवर्णबलप्रदः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.39 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Sweet, sour, made with water, with sneha or indeed dry, a mantha is at once santarpaṇa, giving stability, varṇa and bala.",
@@ -2691,16 +2689,16 @@
       "adhyaya": 23,
       "verse_number": "40",
       "sort_order": 40,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तत्र श्लोकः--- संतर्पणोत्था ये रोगा रोगा ये चापतर्पणात् ।\nसंतर्पणीये तेऽध्याये सौषधाः परिकीर्तिताः ॥",
-      "transliteration": "saṃtarpaṇotthā ye rogā rogā ye cāpatarpaṇāt |\nsaṃtarpaṇīye teadhyāye sauṣadhāḥ parikīrtitāḥ ||",
+      "sanskrit_devanagari": "तत्र श्लोकः —\nसंतर्पणोत्था ये रोगा रोगा ये चापतर्पणात्।\nसंतर्पणीये तेऽध्याये सौषधाः परिकीर्तिताः॥",
+      "transliteration": "tatra ślokaḥ---\nsaṃtarpaṇotthā ye rogā rogā ye cāpatarpaṇāt/\nsaṃtarpaṇīye te 'adhyāye sauṣadhāḥ parikīrtitāḥ//",
       "pada_breaks": [
-        "तत्र श्लोकः--- संतर्पणोत्था ये रोगा रोगा ये चापतर्पणात् ।",
-        "संतर्पणीये तेऽध्याये सौषधाः परिकीर्तिताः ॥"
+        "तत्र श्लोकः —",
+        "संतर्पणोत्था ये रोगा रोगा ये चापतर्पणात्।",
+        "संतर्पणीये तेऽध्याये सौषधाः परिकीर्तिताः॥"
       ],
-      "source_edition": "caraka.net (Sutra Sthana Ch. 23) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.23.40 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Rubric 'tatra ślokaḥ' excluded and stripped. Colophon excluded from verse count.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The diseases arisen from santarpaṇa and the diseases from apatarpaṇa — these, together with their medicine, have been proclaimed in the chapter on santarpaṇīya.",
@@ -2746,5 +2744,6 @@
         }
       }
     }
-  ]
+  ],
+  "summary_note": "Diseases of over-nourishment (santarpana) and under-nourishment (apatarpana) in the Yojana tetrad: how santarpana arises from unctuous, sweet, heavy and slimy food, new grains and wines, meats, dairy and flour preparations with inactivity and day sleep; the resulting disorders (prameha, pidaka, kotha, kandu, pandu, jvara, kushtha, mutrakrichra, sthaulya etc.); their apatarpana treatment — ullekhana, vireka, raktamokshana, vyayama, upavasa, dhuma, svedana, triphala-aragvadha and other decoctions, udvartana, compound powders and mantha preparations, and regimen; then apatarpana-born disorders (kshaya of deha-agni-bala-varna-ojas-shukra-mamsa, jvara, kasa, shula, unmada, vata disorders) and their santarpana management, gradual repletion of the chronically emaciated, and specific tarpana mantha recipes for fever, cough, emaciation, dysuria, thirst and urdhvavata. Complete verse set 1-40 as draft pending print verification; English draft translation with sandhi-vigraha word-by-word added (T11, draft-flagged)."
 }

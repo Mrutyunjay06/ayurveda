@@ -7,12 +7,11 @@
   "adhyaya": 4,
   "title_en": "Pramehanidanadhyaya",
   "title_sanskrit": "प्रमेहनिदानः अध्यायः",
-  "summary_note": "Diagnosis of prameha. Twenty pramehas from vitiation of the three doshas (v.3); the general principle of disease production from cause, dosha and dushya conjunction (v.4); shleshma-prameha: causes (v.5), dosha — shleshma with excess fluidity (v.6), dushyas (v.7), pathogenesis through medas, kleda and mamsa to the urinary channels (v.8), ten qualities giving the names (v.9), the ten shleshma pramehas named (v.10) and their curability (v.11), verses defining each (vv.12-23); pitta-prameha causes, names and qualities (vv.24-26), palliability (v.27) and defining verses (vv.28-35); vata-prameha causes and the four types — vasameha, majjameha, hastimeha, madhumeha (vv.36-37), incurability and names (vv.38-39), defining verses and close of the twenty (vv.40-46); common prodrome (v.47), complications and treatment direction for curable cases (vv.48-49); summary verses on susceptibility and regimen (vv.50-52) and chapter summary (vv.53-55). Complete verse set 1-55 as draft pending print verification; no translation included.",
-  "source_edition": "caraka.net, Nidana Sthana Ch. 4 (https://www.caraka.net/ch/2/4, API https://www.caraka.net/api/v1/chapter/2/4) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 20 grouped entries split into individual verses at '//' segment boundaries (55 segments), matching verse count 55 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/nidanasthana/4/ (retrieved live 2026-12-25); rubric verses vv.12, 28, 40 and closing prose units vv.23, 35, 45, 46 are numbered units in CSO/SARIT numbering and retained as such; attached rubrics 'bhavanti cātra' (v.50) and 'tatra ślokāḥ' (v.53) retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration; colophon excluded; Charaka Samhita Online Prameha Nidana page (https://www.carakasamhitaonline.com/index.php/Prameha_Nidana) cross-checked live 2026-12-25 — confirms numbering 1-55 including rubric/prose units, variant readings noted per-verse; no mula copied from CSO; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, so re-verify against NSP 1941/SARIT (CC BY-SA 3.0) and CSO terms before verified status or public release, as in earlier chapters.",
+  "source_edition": "SARIT TEI carakasamhita.xml (github.com/sarit/SARIT-corpus, Copyright 2014-2018 SARIT, CC BY-SA 3.0; based on NSP 1941 ed.), Nidana Sthana Ch. 4 — root mula IAST transcribed with parent-ID merge for sub-<p> splits; Devanagari generated deterministically from IAST; SARIT notes/variants retained per verse; footnote anchors (&/*) stripped from display text; replaces legacy caraka.net / Charaka Samhita Online draft (CC BY-NC-SA flag cleared); all entries draft pending NSP 1941 print verification.",
   "verification_status": "draft",
   "total_expected_verses": 55,
   "is_sample_subset": false,
-  "updated_at": "2026-12-25T00:00:00Z",
+  "updated_at": "2026-12-27T11:49:28Z",
   "shlokas": [
     {
       "id": "CS.NI.4.1",
@@ -21,14 +20,14 @@
       "adhyaya": 4,
       "verse_number": "1",
       "sort_order": 1,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "अथातः प्रमेहनिदानं व्याख्यास्यामः ॥",
-      "transliteration": "athātaḥ pramehanidānaṃ vyākhyāsyāmaḥ ||",
+      "sanskrit_devanagari": "अथातः प्रमेहनिदानं व्याख्यास्यामः॥",
+      "transliteration": "athātaḥ pramehanidānaṃ vyākhyāsyāmaḥ//",
       "pada_breaks": [
-        "अथातः प्रमेहनिदानं व्याख्यास्यामः ॥"
+        "अथातः प्रमेहनिदानं व्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.1 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Now, therefore, we shall expound the diagnosis (nidāna) of prameha [the urinary disorders characterised by profuse, abnormal urination].",
@@ -64,8 +63,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.2",
@@ -74,14 +72,14 @@
       "adhyaya": 4,
       "verse_number": "2",
       "sort_order": 2,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः ॥",
-      "transliteration": "iti ha smāha bhagavānātreyaḥ ||",
+      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः॥",
+      "transliteration": "iti ha smāha bhagavānātreyaḥ//",
       "pada_breaks": [
-        "इति ह स्माह भगवानात्रेयः ॥"
+        "इति ह स्माह भगवानात्रेयः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.2 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus indeed spoke the venerable Ātreya.",
@@ -117,8 +115,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.3",
@@ -127,14 +124,15 @@
       "adhyaya": 4,
       "verse_number": "3",
       "sort_order": 3,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "त्रिदोषकोपनिमित्ता विंशतिः प्रमेहा भवन्ति विकाराश्चापरेऽपरिसंख्येयाः । तत्र यथा त्रिदोषप्रकोपः प्रमेहानभिनिर्वर्तयति तथाअनुव्याख्यास्यामः ॥",
-      "transliteration": "tridoṣakopanimittā viṃśatiḥ pramehā bhavanti vikārāścāpareaparisaṃkhyeyāḥ | tatra yathā tridoṣaprakopaḥ pramehānabhinirvartayati tathāanuvyākhyāsyāmaḥ ||",
+      "sanskrit_devanagari": "त्रिदोषकोपनिमित्ता विंशतिः प्रमेहा भवन्ति विकाराश्चापरेऽपरिसंख्येयाः।\nतत्र यथा त्रिदोषप्रकोपः प्रमेहानभिनिर्वर्तयति तथा अनुव्याख्यास्यामः॥",
+      "transliteration": "tridoṣakopanimittā viṃśatiḥ pramehā bhavanti vikārāścāpare 'aparisaṃkhyeyāḥ/\ntatra yathā tridoṣaprakopaḥ pramehānabhinirvartayati tathā 'anuvyākhyāsyāmaḥ//",
       "pada_breaks": [
-        "त्रिदोषकोपनिमित्ता विंशतिः प्रमेहा भवन्ति विकाराश्चापरेऽपरिसंख्येयाः । तत्र यथा त्रिदोषप्रकोपः प्रमेहानभिनिर्वर्तयति तथाअनुव्याख्यास्यामः ॥"
+        "त्रिदोषकोपनिमित्ता विंशतिः प्रमेहा भवन्ति विकाराश्चापरेऽपरिसंख्येयाः।",
+        "तत्र यथा त्रिदोषप्रकोपः प्रमेहानभिनिर्वर्तयति तथा अनुव्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.3 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Twenty pramehas arise, caused by the aggravation (kopa) of the three doṣas, and other disorders besides are innumerable. Therein, we shall further explain in due order how the aggravation of the three doṣas brings the pramehas into being.",
@@ -222,8 +220,7 @@
             }
           ]
         }
-      },
-      "notes": "Avagraha rendered 'a' in vikārāścāpareaparisaṃkhyeyāḥ/tathāanuvyākhyāsyāmaḥ as sourced."
+      }
     },
     {
       "id": "CS.NI.4.4",
@@ -232,14 +229,15 @@
       "adhyaya": 4,
       "verse_number": "4",
       "sort_order": 4,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इह खलु निदानदोषदूष्यविशेषेभ्यो विकारविघातभावाभावप्रतिविशेषा भवन्ति । यदा ह्येते त्रयो निदानादिविशेषाः परस्परं नानुबध्नन्त्यथवा कालप्रकर्षादबलीयांसोऽथवाअनुबध्नन्ति न तदा विकाराभिनिर्वृत्तिः, चिराद्वाअप्यभिनिर्वर्तन्ते, तनवो वा भवन्त्ययथोक्तसर्वलिङ्गा वा; विपर्यये विपरीताः; इति सर्वविकारविघातभावाभावप्रतिविशेषाभिनिर्वृत्तिहेतुर्भवत्युक्तः ॥",
-      "transliteration": "iha khalu nidānadoṣadūṣyaviśeṣebhyo vikāravighātabhāvābhāvaprativiśeṣā bhavanti | yadā hyete trayo nidānādiviśeṣāḥ parasparaṃ nānubadhnantyathavā kālaprakarṣādabalīyāṃsoathavāanubadhnanti na tadā vikārābhinirvṛttiḥ, cirādvāapyabhinirvartante, tanavo vā bhavantyayathoktasarvaliṅgā vā; viparyaye viparītāḥ; iti sarvavikāravighātabhāvābhāvaprativiśeṣābhinirvṛttiheturbhavatyuktaḥ ||",
+      "sanskrit_devanagari": "इह खलु निदानदोषदूष्यविशेषेभ्यो विकारविघातभावाभावप्रतिविशेषा भवन्ति।\nयदा ह्येते त्रयो निदानादिविशेषाः परस्परं नानुबध्नन्त्यथवा कालप्रकर्षादबलीयांसोऽथवा अनुबध्नन्ति न तदा विकाराभिनिर्वृत्तिः, चिराद्वा अप्यभिनिर्वर्तन्ते, तनवो वा भवन्त्ययथोक्तसर्वलिङ्गा वा; विपर्यये विपरीताः; इति सर्वविकारविघातभावाभावप्रतिविशेषाभिनिर्वृत्तिहेतुर्भवत्युक्तः॥",
+      "transliteration": "iha khalu nidānadoṣadūṣyaviśeṣebhyo vikāravighātabhāvābhāvaprativiśeṣā bhavanti/\nyadā hyete trayo nidānādiviśeṣāḥ parasparaṃ nānubadhnantyathavā kālaprakarṣādabalīyāṃso 'athavā 'anubadhnanti na tadā vikārābhinirvṛttiḥ, cirādvā 'apyabhinirvartante, tanavo vā bhavantyayathoktasarvaliṅgā vā; viparyaye viparītāḥ; iti sarvavikāravighātabhāvābhāvaprativiśeṣābhinirvṛttiheturbhavatyuktaḥ//",
       "pada_breaks": [
-        "इह खलु निदानदोषदूष्यविशेषेभ्यो विकारविघातभावाभावप्रतिविशेषा भवन्ति । यदा ह्येते त्रयो निदानादिविशेषाः परस्परं नानुबध्नन्त्यथवा कालप्रकर्षादबलीयांसोऽथवाअनुबध्नन्ति न तदा विकाराभिनिर्वृत्तिः, चिराद्वाअप्यभिनिर्वर्तन्ते, तनवो वा भवन्त्ययथोक्तसर्वलिङ्गा वा; विपर्यये विपरीताः; इति सर्वविकारविघातभावाभावप्रतिविशेषाभिनिर्वृत्तिहेतुर्भवत्युक्तः ॥"
+        "इह खलु निदानदोषदूष्यविशेषेभ्यो विकारविघातभावाभावप्रतिविशेषा भवन्ति।",
+        "यदा ह्येते त्रयो निदानादिविशेषाः परस्परं नानुबध्नन्त्यथवा कालप्रकर्षादबलीयांसोऽथवा अनुबध्नन्ति न तदा विकाराभिनिर्वृत्तिः, चिराद्वा अप्यभिनिर्वर्तन्ते, तनवो वा भवन्त्ययथोक्तसर्वलिङ्गा वा; विपर्यये विपरीताः; इति सर्वविकारविघातभावाभावप्रतिविशेषाभिनिर्वृत्तिहेतुर्भवत्युक्तः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.4 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Here, indeed, from the particularities of cause (nidāna), doṣa and dūṣya [the tissue/element vitiated] arise the particularities in the occurrence or non-occurrence of the manifestation of a disorder. For when these three particularities — cause and the rest — do not bind themselves to one another, or, owing to lapse of time, are weak, or bind only [weakly], then there is no production of a disorder; or [disorders] are produced after a long time, or are slight, or do not bear all the signs as described; in the contrary case, the opposite [holds]. Thus the cause of the production of the particularities in the occurrence or non-occurrence of the manifestation of all disorders has been stated.",
@@ -451,8 +449,7 @@
             }
           ]
         }
-      },
-      "notes": "Avagraha rendered 'a' in abalīyāṃsoathavāanubadhnanti/cirādvāapyabhinirvartante as sourced; internal single dandas retained in prose."
+      }
     },
     {
       "id": "CS.NI.4.5",
@@ -461,14 +458,14 @@
       "adhyaya": 4,
       "verse_number": "5",
       "sort_order": 5,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्रेमे त्रयो निदानादिविशेषाः श्लेष्मनिमित्तानां प्रमेहाणामाश्वभिनिर्वृत्तिकरा भवन्ति; तद्यथा ---  हायनकयवकचीनकोद्दालकनैषधेत्कटमुकुन्दकमहाव्रीहिप्रमोदकसुगन्धकाना ं नवानामतिवेलमतिप्रमाणेन चोपयोगः, तथा सर्पिष्मतां नवहरेशुमाषसूप्यानां, ग्राम्यानूपौदकानां च मांसानां, शाकतिलपललपिष्टान्नपायसकृशराविलेपीक्षुविकाराणां, क्षीरनवमद्यमन्दकदधिद्रवमधुरतरुणप्रायाणां चोपयोगः, मृजाव्यायामवर्जनं, स्वप्नशयनासनप्रसङ्गः, यश्च कश्चिद्विधिरन्योऽपि श्लेष्ममेदोमूत्रसंजननः, स सर्वो निदानविशेषः ॥",
-      "transliteration": "tatreme trayo nidānādiviśeṣāḥ śleṣmanimittānāṃ pramehāṇāmāśvabhinirvṛttikarā bhavanti; tadyathā ---  hāyanakayavakacīnakoddālakanaiṣadhetkaṭamukundakamahāvrīhipramodakasugandhakānā ṃ navānāmativelamatipramāṇena copayogaḥ, tathā sarpiṣmatāṃ navahareśumāṣasūpyānāṃ, grāmyānūpaudakānāṃ ca māṃsānāṃ, śākatilapalalapiṣṭānnapāyasakṛśarāvilepīkṣuvikārāṇāṃ, kṣīranavamadyamandakadadhidravamadhurataruṇaprāyāṇāṃ copayogaḥ, mṛjāvyāyāmavarjanaṃ, svapnaśayanāsanaprasaṅgaḥ, yaśca kaścidvidhiranyoapi śleṣmamedomūtrasaṃjananaḥ, sa sarvo nidānaviśeṣaḥ ||",
+      "sanskrit_devanagari": "तत्रेमे त्रयो निदानादिविशेषाः श्लेष्मनिमित्तानां प्रमेहाणामाश्वभिनिर्वृत्तिकरा भवन्ति; तद्यथा — हायनकयवकचीनकोद्दालकनैषधेत्कटमुकुन्दकमहाव्रीहिप्रमोदकसुगन्धकानां नवानामतिवेलमतिप्रमाणेन चोपयोगः, तथा सर्पिष्मतां नवहरेशुमाषसूप्यानां, ग्राम्यानूपौदकानां च मांसानां, शाकतिलपललपिष्टान्नपायसकृशराविलेपीक्षुविकाराणां, क्षीरनवमद्यमन्दकदधिद्रवमधुरतरुणप्रायाणां चोपयोगः, मृजाव्यायामवर्जनं, स्वप्नशयनासनप्रसङ्गः, यश्च कश्चिद्विधिरन्योऽपि श्लेष्ममेदोमूत्रसंजननः, स सर्वो निदानविशेषः॥",
+      "transliteration": "tatreme trayo nidānādiviśeṣāḥ śleṣmanimittānāṃ pramehāṇāmāśvabhinirvṛttikarā bhavanti; tadyathā---hāyanakayavakacīnakoddālakanaiṣadhetkaṭamukundakamahāvrīhipramodakasugandhakānāṃ navānāmativelamatipramāṇena copayogaḥ, tathā sarpiṣmatāṃ navahareśumāṣasūpyānāṃ, grāmyānūpaudakānāṃ ca māṃsānāṃ, śākatilapalalapiṣṭānnapāyasakṛśarāvilepīkṣuvikārāṇāṃ, kṣīranavamadyamandakadadhidravamadhurataruṇaprāyāṇāṃ copayogaḥ, mṛjāvyāyāmavarjanaṃ, svapnaśayanāsanaprasaṅgaḥ, yaśca kaścidvidhiranyo 'api śleṣmamedomūtrasaṃjananaḥ, sa sarvo nidānaviśeṣaḥ//",
       "pada_breaks": [
-        "तत्रेमे त्रयो निदानादिविशेषाः श्लेष्मनिमित्तानां प्रमेहाणामाश्वभिनिर्वृत्तिकरा भवन्ति; तद्यथा ---  हायनकयवकचीनकोद्दालकनैषधेत्कटमुकुन्दकमहाव्रीहिप्रमोदकसुगन्धकाना ं नवानामतिवेलमतिप्रमाणेन चोपयोगः, तथा सर्पिष्मतां नवहरेशुमाषसूप्यानां, ग्राम्यानूपौदकानां च मांसानां, शाकतिलपललपिष्टान्नपायसकृशराविलेपीक्षुविकाराणां, क्षीरनवमद्यमन्दकदधिद्रवमधुरतरुणप्रायाणां चोपयोगः, मृजाव्यायामवर्जनं, स्वप्नशयनासनप्रसङ्गः, यश्च कश्चिद्विधिरन्योऽपि श्लेष्ममेदोमूत्रसंजननः, स सर्वो निदानविशेषः ॥"
+        "तत्रेमे त्रयो निदानादिविशेषाः श्लेष्मनिमित्तानां प्रमेहाणामाश्वभिनिर्वृत्तिकरा भवन्ति; तद्यथा — हायनकयवकचीनकोद्दालकनैषधेत्कटमुकुन्दकमहाव्रीहिप्रमोदकसुगन्धकानां नवानामतिवेलमतिप्रमाणेन चोपयोगः, तथा सर्पिष्मतां नवहरेशुमाषसूप्यानां, ग्राम्यानूपौदकानां च मांसानां, शाकतिलपललपिष्टान्नपायसकृशराविलेपीक्षुविकाराणां, क्षीरनवमद्यमन्दकदधिद्रवमधुरतरुणप्रायाणां चोपयोगः, मृजाव्यायामवर्जनं, स्वप्नशयनासनप्रसङ्गः, यश्च कश्चिद्विधिरन्योऽपि श्लेष्ममेदोमूत्रसंजननः, स सर्वो निदानविशेषः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.5 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Therein, these three particularities — cause and the rest — are productive of the speedy production of the pramehas caused by śleṣma (kapha); namely: the use, excessively often and in excessive quantity, of the new [grains] hāyanaka, yavaka, cīnaka, uddālaka, naiṣadha, itkaṭa, mukundaka, mahāvrīhi, pramodaka and sugandhaka; likewise the use of fresh hareṇu [peas], māṣa [black gram] and pulse-preparations rich in ghee; of the meats of domestic, marshy-land and aquatic animals; of vegetables, sesame, palala [sesame cake/paste], flour-foods, pāyasa [milk-and-rice preparation], kṛśarā [rice-and-pulse gruel], vilepī [thick gruel] and preparations of sugarcane; and the use of [foods] consisting predominantly of milk, fresh wine, immature curd, and liquid, sweet and fresh [substances]; the avoidance of cleansing and exercise; addiction to sleep, lying down and sitting; and whatever other regimen generates śleṣma, medas [fat] and urine — all that is the particularity of cause.",
@@ -808,8 +805,7 @@
             }
           ]
         }
-      },
-      "notes": "Source 'sugandhakānā ṃ' split retained; 'anyoapi' avagraha rendered 'a'."
+      }
     },
     {
       "id": "CS.NI.4.6",
@@ -818,14 +814,14 @@
       "adhyaya": 4,
       "verse_number": "6",
       "sort_order": 6,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "बहुद्रवः श्लेष्मा दोषविशेषः ॥",
-      "transliteration": "bahudravaḥ śleṣmā doṣaviśeṣaḥ ||",
+      "sanskrit_devanagari": "बहुद्रवः श्लेष्मा दोषविशेषः॥",
+      "transliteration": "bahudravaḥ śleṣmā doṣaviśeṣaḥ//",
       "pada_breaks": [
-        "बहुद्रवः श्लेष्मा दोषविशेषः ॥"
+        "बहुद्रवः श्लेष्मा दोषविशेषः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.6 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Śleṣma with abundant fluidity is the particularity of doṣa.",
@@ -857,8 +853,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.7",
@@ -867,14 +862,14 @@
       "adhyaya": 4,
       "verse_number": "7",
       "sort_order": 7,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "बह्वबद्धं मेदो मांसं शरीरजक्लेदः शुक्रं शोणितं वसा मज्जा लसीका रसश्चौजःसंख्यात इति दूष्यविशेषाः ॥",
-      "transliteration": "bahvabaddhaṃ medo māṃsaṃ śarīrajakledaḥ śukraṃ śoṇitaṃ vasā majjā lasīkā rasaścaujaḥsaṃkhyāta iti dūṣyaviśeṣāḥ ||",
+      "sanskrit_devanagari": "बह्वबद्धं मेदो मांसं शरीरजक्लेदः शुक्रं शोणितं वसा मज्जा लसीका रसश्चौजःसंख्यात इति दूष्यविशेषाः॥",
+      "transliteration": "bahvabaddhaṃ medo māṃsaṃ śarīrajakledaḥ śukraṃ śoṇitaṃ vasā majjā lasīkā rasaścaujaḥsaṃkhyāta iti dūṣyaviśeṣāḥ//",
       "pada_breaks": [
-        "बह्वबद्धं मेदो मांसं शरीरजक्लेदः शुक्रं शोणितं वसा मज्जा लसीका रसश्चौजःसंख्यात इति दूष्यविशेषाः ॥"
+        "बह्वबद्धं मेदो मांसं शरीरजक्लेदः शुक्रं शोणितं वसा मज्जा लसीका रसश्चौजःसंख्यात इति दूष्यविशेषाः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.7 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Medas [fat] in abundance and unbound [loose], māṃsa [flesh], the kleda [moisture/fluid waste] generated in the body, śukra [semen], śoṇita [blood], vasā [muscle-fat], majjā [marrow], lasīkā [lymph-like fluid], and rasa reckoned as ojas — these are the particularities of dūṣya.",
@@ -958,8 +953,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.8",
@@ -968,14 +962,14 @@
       "adhyaya": 4,
       "verse_number": "8",
       "sort_order": 8,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "त्रयाणामेषां निदानादिविशेषाणां सन्निपाते क्षिप्रं श्लेष्मा प्रकोपमापद्यते, प्रागतिभूयस्त्वात्; स प्रकुपितः क्षिप्रमेव शरीरे विसृप्तिं लभते, शरीरशैथिल्यात्; स विसर्पञ् शरीरे मेदसैवादितो मिश्रीभावं गच्छति, मेदसश्चैव बह्वबद्धत्वान्मेदसश्च गुणैः समानगुणभूयिष्ठत्वात्; स मेदसा मिश्रीभवन् दूषयत्येनत्, विकृतत्वात्; स विकृतो दुष्टेन मेदसोपहितः शरीरक्लेदमांसाभ्यां संसर्गं गच्छति, क्लेदमांसयोरतिप्रमाणाभिवृद्धत्वात्; स मांसे मांसप्रदोषात् पूतिमांसपिडकाः शराविकाकच्छपिकाद्याः संजनयति, अप्रकृतिभूतत्वात्; शरीरक्लेदं पुनर्दूषयन् मूत्रत्वेन परिणमयति, मूत्रवहानां च स्रोतसां वङ्क्षणबस्तिप्रभवाणां मेदःक्लेदोपहितानि गुरूणि मुखान्यासाद्य प्रतिरुध्यते; ततः प्रमेहांस्तेषां स्थैर्यमसाध्यतां वा जनयति, प्रकृतिविकृतिभूतत्वात् ॥",
-      "transliteration": "trayāṇāmeṣāṃ nidānādiviśeṣāṇāṃ sannipāte kṣipraṃ śleṣmā prakopamāpadyate, prāgatibhūyastvāt; sa prakupitaḥ kṣiprameva śarīre visṛptiṃ labhate, śarīraśaithilyāt; sa visarpañ śarīre medasaivādito miśrībhāvaṃ gacchati, medasaścaiva bahvabaddhatvānmedasaśca guṇaiḥ samānaguṇabhūyiṣṭhatvāt; sa medasā miśrībhavan dūṣayatyenat, vikṛtatvāt; sa vikṛto duṣṭena medasopahitaḥ śarīrakledamāṃsābhyāṃ saṃsargaṃ gacchati, kledamāṃsayoratipramāṇābhivṛddhatvāt; sa māṃse māṃsapradoṣāt pūtimāṃsapiḍakāḥ śarāvikākacchapikādyāḥ saṃjanayati, aprakṛtibhūtatvāt; śarīrakledaṃ punardūṣayan mūtratvena pariṇamayati, mūtravahānāṃ ca srotasāṃ vaṅkṣaṇabastiprabhavāṇāṃ medaḥkledopahitāni gurūṇi mukhānyāsādya pratirudhyate; tataḥ pramehāṃsteṣāṃ sthairyamasādhyatāṃ vā janayati, prakṛtivikṛtibhūtatvāt ||",
+      "sanskrit_devanagari": "त्रयाणामेषां निदानादिविशेषाणां सन्निपाते क्षिप्रं श्लेष्मा प्रकोपमापद्यते, प्रागतिभूयस्त्वात्; स प्रकुपितः क्षिप्रमेव शरीरे विसृप्तिं लभते, शरीरशैथिल्यात्; स विसर्पञ् शरीरे मेदसैवादितो मिश्रीभावं गच्छति, मेदसश्चैव बह्वबद्धत्वान्मेदसश्च गुणैः समानगुणभूयिष्ठत्वात्; स मेदसा मिश्रीभवन् दूषयत्येनत्, विकृतत्वात्; स विकृतो दुष्टेन मेदसोपहितः शरीरक्लेदमांसाभ्यां संसर्गं गच्छति, क्लेदमांसयोरतिप्रमाणाभिवृद्धत्वात्; स मांसे मांसप्रदोषात् पूतिमांसपिडकाः शराविकाकच्छपिकाद्याः संजनयति, अप्रकृतिभूतत्वात्; शरीरक्लेदं पुनर्दूषयन् मूत्रत्वेन परिणमयति, मूत्रवहानां च स्रोतसां वङ्क्षणबस्तिप्रभवाणां मेदःक्लेदोपहितानि गुरूणि मुखान्यासाद्य प्रतिरुध्यते; ततः प्रमेहांस्तेषां स्थैर्यमसाध्यतां वा जनयति, प्रकृतिविकृतिभूतत्वात्॥",
+      "transliteration": "trayāṇāmeṣāṃ nidānādiviśeṣāṇāṃ sannipāte kṣipraṃ śleṣmā prakopamāpadyate, prāgatibhūyastvāt; sa prakupitaḥ kṣiprameva śarīre visṛptiṃ labhate, śarīraśaithilyāt; sa visarpañ śarīre medasaivādito miśrībhāvaṃ gacchati, medasaścaiva bahvabaddhatvānmedasaśca guṇaiḥ samānaguṇabhūyiṣṭhatvāt; sa medasā miśrībhavan dūṣayatyenat, vikṛtatvāt; sa vikṛto duṣṭena medasopahitaḥ śarīrakledamāṃsābhyāṃ saṃsargaṃ gacchati, kledamāṃsayoratipramāṇābhivṛddhatvāt; sa māṃse māṃsapradoṣāt pūtimāṃsapiḍakāḥ śarāvikākacchapikādyāḥ saṃjanayati, aprakṛtibhūtatvāt; śarīrakledaṃ punardūṣayan mūtratvena pariṇamayati, mūtravahānāṃ ca srotasāṃ vaṅkṣaṇabastiprabhavāṇāṃ medaḥkledopahitāni gurūṇi mukhānyāsādya pratirudhyate; tataḥ pramehāṃsteṣāṃ sthairyamasādhyatāṃ vā janayati, prakṛtivikṛtibhūtatvāt//",
       "pada_breaks": [
-        "त्रयाणामेषां निदानादिविशेषाणां सन्निपाते क्षिप्रं श्लेष्मा प्रकोपमापद्यते, प्रागतिभूयस्त्वात्; स प्रकुपितः क्षिप्रमेव शरीरे विसृप्तिं लभते, शरीरशैथिल्यात्; स विसर्पञ् शरीरे मेदसैवादितो मिश्रीभावं गच्छति, मेदसश्चैव बह्वबद्धत्वान्मेदसश्च गुणैः समानगुणभूयिष्ठत्वात्; स मेदसा मिश्रीभवन् दूषयत्येनत्, विकृतत्वात्; स विकृतो दुष्टेन मेदसोपहितः शरीरक्लेदमांसाभ्यां संसर्गं गच्छति, क्लेदमांसयोरतिप्रमाणाभिवृद्धत्वात्; स मांसे मांसप्रदोषात् पूतिमांसपिडकाः शराविकाकच्छपिकाद्याः संजनयति, अप्रकृतिभूतत्वात्; शरीरक्लेदं पुनर्दूषयन् मूत्रत्वेन परिणमयति, मूत्रवहानां च स्रोतसां वङ्क्षणबस्तिप्रभवाणां मेदःक्लेदोपहितानि गुरूणि मुखान्यासाद्य प्रतिरुध्यते; ततः प्रमेहांस्तेषां स्थैर्यमसाध्यतां वा जनयति, प्रकृतिविकृतिभूतत्वात् ॥"
+        "त्रयाणामेषां निदानादिविशेषाणां सन्निपाते क्षिप्रं श्लेष्मा प्रकोपमापद्यते, प्रागतिभूयस्त्वात्; स प्रकुपितः क्षिप्रमेव शरीरे विसृप्तिं लभते, शरीरशैथिल्यात्; स विसर्पञ् शरीरे मेदसैवादितो मिश्रीभावं गच्छति, मेदसश्चैव बह्वबद्धत्वान्मेदसश्च गुणैः समानगुणभूयिष्ठत्वात्; स मेदसा मिश्रीभवन् दूषयत्येनत्, विकृतत्वात्; स विकृतो दुष्टेन मेदसोपहितः शरीरक्लेदमांसाभ्यां संसर्गं गच्छति, क्लेदमांसयोरतिप्रमाणाभिवृद्धत्वात्; स मांसे मांसप्रदोषात् पूतिमांसपिडकाः शराविकाकच्छपिकाद्याः संजनयति, अप्रकृतिभूतत्वात्; शरीरक्लेदं पुनर्दूषयन् मूत्रत्वेन परिणमयति, मूत्रवहानां च स्रोतसां वङ्क्षणबस्तिप्रभवाणां मेदःक्लेदोपहितानि गुरूणि मुखान्यासाद्य प्रतिरुध्यते; ततः प्रमेहांस्तेषां स्थैर्यमसाध्यतां वा जनयति, प्रकृतिविकृतिभूतत्वात्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.8 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "When these three particularities — cause and the rest — come together, śleṣma quickly undergoes aggravation, because of its prior great excess; aggravated, it quickly spreads through the body, because of the looseness of the body; spreading through the body, it first enters into mixture with medas itself, because medas is abundant and unbound and because [śleṣma] has qualities predominantly similar to the qualities of medas; mixing with medas, it vitiates it, because of [its own] deranged state; deranged and laden with the vitiated medas, it comes into contact with the bodily kleda and māṃsa, because kleda and māṃsa are increased beyond measure; in the māṃsa, from vitiation of the māṃsa, it generates putrid flesh-pustules such as śarāvikā and kacchapikā, because of [its] unnatural state; and further vitiating the bodily kleda, it transforms it into urine; and reaching the mouths of the urine-carrying channels (srotas), which arise from the groins and the bladder (basti) and are laden with medas and kleda and [so] heavy, it is obstructed; thereupon it generates the pramehas, or their persistence or incurability, because of [its] derangement of nature.",
@@ -1319,8 +1313,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.9",
@@ -1329,14 +1322,14 @@
       "adhyaya": 4,
       "verse_number": "9",
       "sort_order": 9,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "शरीरक्लेदस्तु श्लेष्ममेदोमिश्रः प्रविशन् मूत्राशयं मूत्रत्वमापद्यमानः श्लैष्मिकैरेभिर्दशभिर्गुणैरुपसृज्यते वैषम्ययुक्तैः; तद्यथा ---  श्वेतशीतमूर्तपिच्छिलाच्छस्निग्धगुरुमधुरसान्द्रप्रसादमन्दैः, तत्र येन गुणेनैकेनानेकेन वा भूयस्तरमुपसृज्यते तत्समाख्यं गौणं नामविशेषं प्राप्नोति ॥",
-      "transliteration": "śarīrakledastu śleṣmamedomiśraḥ praviśan mūtrāśayaṃ mūtratvamāpadyamānaḥ ślaiṣmikairebhirdaśabhirguṇairupasṛjyate vaiṣamyayuktaiḥ; tadyathā ---  śvetaśītamūrtapicchilācchasnigdhagurumadhurasāndraprasādamandaiḥ, tatra yena guṇenaikenānekena vā bhūyastaramupasṛjyate tatsamākhyaṃ gauṇaṃ nāmaviśeṣaṃ prāpnoti ||",
+      "sanskrit_devanagari": "शरीरक्लेदस्तु श्लेष्ममेदोमिश्रः प्रविशन् मूत्राशयं मूत्रत्वमापद्यमानः श्लैष्मिकैरेभिर्दशभिर्गुणैरुपसृज्यते वैषम्ययुक्तैः; तद्यथा — श्वेतशीतमूर्तपिच्छिलाच्छस्निग्धगुरुमधुरसान्द्रप्रसादमन्दैः, तत्र येन गुणेनैकेनानेकेन वा भूयस्तरमुपसृज्यते तत्समाख्यं गौणं नामविशेषं प्राप्नोति॥",
+      "transliteration": "śarīrakledastu śleṣmamedomiśraḥ praviśan mūtrāśayaṃ mūtratvamāpadyamānaḥ ślaiṣmikairebhirdaśabhirguṇairupasṛjyate vaiṣamyayuktaiḥ; tadyathā---śvetaśītamūrtapicchilācchasnigdhagurumadhurasāndraprasādamandaiḥ, tatra yena guṇenaikenānekena vā bhūyastaramupasṛjyate tatsamākhyaṃ gauṇaṃ nāmaviśeṣaṃ prāpnoti//",
       "pada_breaks": [
-        "शरीरक्लेदस्तु श्लेष्ममेदोमिश्रः प्रविशन् मूत्राशयं मूत्रत्वमापद्यमानः श्लैष्मिकैरेभिर्दशभिर्गुणैरुपसृज्यते वैषम्ययुक्तैः; तद्यथा ---  श्वेतशीतमूर्तपिच्छिलाच्छस्निग्धगुरुमधुरसान्द्रप्रसादमन्दैः, तत्र येन गुणेनैकेनानेकेन वा भूयस्तरमुपसृज्यते तत्समाख्यं गौणं नामविशेषं प्राप्नोति ॥"
+        "शरीरक्लेदस्तु श्लेष्ममेदोमिश्रः प्रविशन् मूत्राशयं मूत्रत्वमापद्यमानः श्लैष्मिकैरेभिर्दशभिर्गुणैरुपसृज्यते वैषम्ययुक्तैः; तद्यथा — श्वेतशीतमूर्तपिच्छिलाच्छस्निग्धगुरुमधुरसान्द्रप्रसादमन्दैः, तत्र येन गुणेनैकेनानेकेन वा भूयस्तरमुपसृज्यते तत्समाख्यं गौणं नामविशेषं प्राप्नोति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.9 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "The bodily kleda, however, mixed with śleṣma and medas, entering the urinary bladder (mūtrāśaya) and becoming urine, is assailed by these ten śleṣma-qualities, endowed with abnormality; namely: white, cold, solid/formed, slimy, clear, unctuous, heavy, sweet, dense-then-clearing (sāndraprasāda) and slow/mild. Therein, by whichever quality, one or many, it is predominantly assailed, it obtains the particular name, a secondary (guṇa-derived) designation corresponding to that [quality].",
@@ -1492,8 +1485,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.10",
@@ -1502,14 +1494,14 @@
       "adhyaya": 4,
       "verse_number": "10",
       "sort_order": 10,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "ते तु खल्विमे दश प्रमेहा नामविशेषेण भवन्ति; तद्यथा --- उदकमेहश्च, इक्षुवालिकारसमेहश्च, सान्द्रमेहश्च, सान्द्रप्रसादमेहश्च, शुक्लमेहश्च, शुक्रमेहश्च, शीतमेहश्च, सिकतामेहश्च, शनैर्मेहश्च, आलालमेहश्चेति ॥",
-      "transliteration": "te tu khalvime daśa pramehā nāmaviśeṣeṇa bhavanti; tadyathā --- udakamehaśca, ikṣuvālikārasamehaśca, sāndramehaśca, sāndraprasādamehaśca, śuklamehaśca, śukramehaśca, śītamehaśca, sikatāmehaśca, śanairmehaśca, ālālamehaśceti ||",
+      "sanskrit_devanagari": "ते तु खल्विमे दश प्रमेहा नामविशेषेण भवन्ति; तद्यथा — उदकमेहश्च, इक्षुवालिकारसमेहश्च, सान्द्रमेहश्च, सान्द्रप्रसादमेहश्च, शुक्लमेहश्च, शुक्रमेहश्च, शीतमेहश्च, सिकतामेहश्च, शनैर्मेहश्च, आलालमेहश्चेति॥",
+      "transliteration": "te tu khalvime daśa pramehā nāmaviśeṣeṇa bhavanti; tadyathā---udakamehaśca, ikṣuvālikārasamehaśca, sāndramehaśca, sāndraprasādamehaśca, śuklamehaśca, śukramehaśca, śītamehaśca, sikatāmehaśca, śanairmehaśca, ālālamehaśceti//",
       "pada_breaks": [
-        "ते तु खल्विमे दश प्रमेहा नामविशेषेण भवन्ति; तद्यथा --- उदकमेहश्च, इक्षुवालिकारसमेहश्च, सान्द्रमेहश्च, सान्द्रप्रसादमेहश्च, शुक्लमेहश्च, शुक्रमेहश्च, शीतमेहश्च, सिकतामेहश्च, शनैर्मेहश्च, आलालमेहश्चेति ॥"
+        "ते तु खल्विमे दश प्रमेहा नामविशेषेण भवन्ति; तद्यथा — उदकमेहश्च, इक्षुवालिकारसमेहश्च, सान्द्रमेहश्च, सान्द्रप्रसादमेहश्च, शुक्लमेहश्च, शुक्रमेहश्च, शीतमेहश्च, सिकतामेहश्च, शनैर्मेहश्च, आलालमेहश्चेति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.10 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "These ten pramehas, however, are [distinguished] by particular name; namely: udakameha, ikṣuvālikārasameha, sāndrameha, sāndraprasādameha, śuklameha, śukrameha, śītameha, sikatāmeha, śanairmeha and ālālameha.",
@@ -1601,8 +1593,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.11",
@@ -1611,14 +1602,14 @@
       "adhyaya": 4,
       "verse_number": "11",
       "sort_order": 11,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "ते दश प्रमेहाः साध्याः; समानगुणमेहःस्थानकत्वात्, कफस्य प्राधान्यात्, समक्रियत्वाच्च ॥",
-      "transliteration": "te daśa pramehāḥ sādhyāḥ; samānaguṇamehaḥsthānakatvāt, kaphasya prādhānyāt, samakriyatvācca ||",
+      "sanskrit_devanagari": "ते दश प्रमेहाः साध्याः; समानगुणमेहःस्थानकत्वात्, कफस्य प्राधान्यात्, समक्रियत्वाच्च॥",
+      "transliteration": "te daśa pramehāḥ sādhyāḥ; samānaguṇamehaḥsthānakatvāt, kaphasya prādhānyāt, samakriyatvācca//",
       "pada_breaks": [
-        "ते दश प्रमेहाः साध्याः; समानगुणमेहःस्थानकत्वात्, कफस्य प्राधान्यात्, समक्रियत्वाच्च ॥"
+        "ते दश प्रमेहाः साध्याः; समानगुणमेहःस्थानकत्वात्, कफस्य प्राधान्यात्, समक्रियत्वाच्च॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.11 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Those ten pramehas are curable (sādhya), because medas, [their] seat, is of like quality [to kapha], because kapha predominates, and because the treatment is the same [for doṣa and dūṣya].",
@@ -1678,8 +1669,7 @@
             }
           ]
         }
-      },
-      "notes": "Source 'samānaguṇamehaḥsthānakatvāt' retained (CSO: samānaguṇamedaḥsthānakatvāt); verify against print."
+      }
     },
     {
       "id": "CS.NI.4.12",
@@ -1688,14 +1678,14 @@
       "adhyaya": 4,
       "verse_number": "12",
       "sort_order": 12,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र श्लोकाः श्लेष्मप्रमेहविशेषविज्ञानार्था भवन्ति --- ॥",
-      "transliteration": "tatra ślokāḥ śleṣmapramehaviśeṣavijñānārthā bhavanti --- ||",
+      "sanskrit_devanagari": "तत्र श्लोकाः श्लेष्मप्रमेहविशेषविज्ञानार्था भवन्ति —॥",
+      "transliteration": "tatra ślokāḥ śleṣmapramehaviśeṣavijñānārthā bhavanti---//",
       "pada_breaks": [
-        "तत्र श्लोकाः श्लेष्मप्रमेहविशेषविज्ञानार्था भवन्ति --- ॥"
+        "तत्र श्लोकाः श्लेष्मप्रमेहविशेषविज्ञानार्था भवन्ति —॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.12 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Therein, verses for the ascertainment of the particularities of the śleṣma-pramehas follow.",
@@ -1739,8 +1729,7 @@
             }
           ]
         }
-      },
-      "notes": "Rubric verse numbered 12 in CSO/SARIT numbering (tatra ślokāḥ śleṣmapramehaviśeṣavijñānārthā bhavanti); retained as numbered prose unit, unlike attached rubrics elsewhere."
+      }
     },
     {
       "id": "CS.NI.4.13",
@@ -1749,15 +1738,15 @@
       "adhyaya": 4,
       "verse_number": "13",
       "sort_order": 13,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अच्छं बहु सितं शीतं निर्गन्धमुदकोपमम् ।\nश्लेष्मकोपान्नरो मूत्रमुदमेही प्रमेहति ॥",
-      "transliteration": "acchaṃ bahu sitaṃ śītaṃ nirgandhamudakopamam |\nśleṣmakopānnaro mūtramudamehī pramehati ||",
+      "sanskrit_devanagari": "अच्छं बहु सितं शीतं निर्गन्धमुदकोपमम्।\nश्लेष्मकोपान्नरो मूत्रमुदमेही प्रमेहति॥",
+      "transliteration": "acchaṃ bahu sitaṃ śītaṃ nirgandhamudakopamam/\nśleṣmakopānnaro mūtramudamehī pramehati//",
       "pada_breaks": [
-        "अच्छं बहु सितं शीतं निर्गन्धमुदकोपमम् ।",
-        "श्लेष्मकोपान्नरो मूत्रमुदमेही प्रमेहति ॥"
+        "अच्छं बहु सितं शीतं निर्गन्धमुदकोपमम्।",
+        "श्लेष्मकोपान्नरो मूत्रमुदमेही प्रमेहति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.13 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man with udakameha, from aggravation of śleṣma, passes urine that is clear, copious, white, cold, odourless and like water.",
@@ -1813,8 +1802,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.14",
@@ -1823,15 +1811,15 @@
       "adhyaya": 4,
       "verse_number": "14",
       "sort_order": 14,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अत्यर्थमधुरं शीतमीषत्पिच्छिलमाविलम् ।\nकाण्डेक्षुरससङ्काशं श्लेष्मकोपात् प्रमेहति ॥",
-      "transliteration": "atyarthamadhuraṃ śītamīṣatpicchilamāvilam |\nkāṇḍekṣurasasaṅkāśaṃ śleṣmakopāt pramehati ||",
+      "sanskrit_devanagari": "अत्यर्थमधुरं शीतमीषत्पिच्छिलमाविलम्।\nकाण्डेक्षुरससङ्काशं श्लेष्मकोपात् प्रमेहति॥",
+      "transliteration": "atyarthamadhuraṃ śītamīṣatpicchilamāvilam/\nkāṇḍekṣurasasaṅkāśaṃ śleṣmakopāt pramehati//",
       "pada_breaks": [
-        "अत्यर्थमधुरं शीतमीषत्पिच्छिलमाविलम् ।",
-        "काण्डेक्षुरससङ्काशं श्लेष्मकोपात् प्रमेहति ॥"
+        "अत्यर्थमधुरं शीतमीषत्पिच्छिलमाविलम्।",
+        "काण्डेक्षुरससङ्काशं श्लेष्मकोपात् प्रमेहति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.14 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "From aggravation of śleṣma, [the patient] passes [urine] exceedingly sweet, cold, slightly slimy, turbid, and resembling the juice of kāṇḍekṣu [a sugarcane variety].",
@@ -1883,8 +1871,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.15",
@@ -1893,15 +1880,15 @@
       "adhyaya": 4,
       "verse_number": "15",
       "sort_order": 15,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यस्य पर्युषितं मूत्रं सान्द्रीभवति भाजने ।\nपुरुषं कफकोपेन तमाहुः सान्द्रमेहिनम् ॥",
-      "transliteration": "yasya paryuṣitaṃ mūtraṃ sāndrībhavati bhājane |\npuruṣaṃ kaphakopena tamāhuḥ sāndramehinam ||",
+      "sanskrit_devanagari": "यस्य पर्युषितं मूत्रं सान्द्रीभवति भाजने।\nपुरुषं कफकोपेन तमाहुः सान्द्रमेहिनम्॥",
+      "transliteration": "yasya paryuṣitaṃ mūtraṃ sāndrībhavati bhājane/\npuruṣaṃ kaphakopena tamāhuḥ sāndramehinam//",
       "pada_breaks": [
-        "यस्य पर्युषितं मूत्रं सान्द्रीभवति भाजने ।",
-        "पुरुषं कफकोपेन तमाहुः सान्द्रमेहिनम् ॥"
+        "यस्य पर्युषितं मूत्रं सान्द्रीभवति भाजने।",
+        "पुरुषं कफकोपेन तमाहुः सान्द्रमेहिनम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.15 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man whose urine, kept standing, becomes dense in the vessel — him they call, from aggravation of kapha, a sāndrameha patient.",
@@ -1953,8 +1940,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.16",
@@ -1963,15 +1949,15 @@
       "adhyaya": 4,
       "verse_number": "16",
       "sort_order": 16,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यस्य संहन्यते मूत्रं किंचित् किंचित् प्रसीदति ।\nसान्द्रप्रसादमेहीति तमाहुः श्लेष्मकोपतः ॥",
-      "transliteration": "yasya saṃhanyate mūtraṃ kiṃcit kiṃcit prasīdati |\nsāndraprasādamehīti tamāhuḥ śleṣmakopataḥ ||",
+      "sanskrit_devanagari": "यस्य संहन्यते मूत्रं किंचित् किंचित् प्रसीदति।\nसान्द्रप्रसादमेहीति तमाहुः श्लेष्मकोपतः॥",
+      "transliteration": "yasya saṃhanyate mūtraṃ kiṃcit kiṃcit prasīdati/\nsāndraprasādamehīti tamāhuḥ śleṣmakopataḥ//",
       "pada_breaks": [
-        "यस्य संहन्यते मूत्रं किंचित् किंचित् प्रसीदति ।",
-        "सान्द्रप्रसादमेहीति तमाहुः श्लेष्मकोपतः ॥"
+        "यस्य संहन्यते मूत्रं किंचित् किंचित् प्रसीदति।",
+        "सान्द्रप्रसादमेहीति तमाहुः श्लेष्मकोपतः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.16 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man whose urine partly thickens and partly clears — him they call, from aggravation of śleṣma, a sāndraprasādameha patient.",
@@ -2023,8 +2009,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.17",
@@ -2033,15 +2018,15 @@
       "adhyaya": 4,
       "verse_number": "17",
       "sort_order": 17,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शुक्लं पिष्टनिभं मूत्रमभीक्ष्णं यः प्रमेहति ।\nपुरुषं कफकोपेन तमाहुः शुक्लमेहिनम् ॥",
-      "transliteration": "śuklaṃ piṣṭanibhaṃ mūtramabhīkṣṇaṃ yaḥ pramehati |\npuruṣaṃ kaphakopena tamāhuḥ śuklamehinam ||",
+      "sanskrit_devanagari": "शुक्लं पिष्टनिभं मूत्रमभीक्ष्णं यः प्रमेहति।\nपुरुषं कफकोपेन तमाहुः शुक्लमेहिनम्॥",
+      "transliteration": "śuklaṃ piṣṭanibhaṃ mūtramabhīkṣṇaṃ yaḥ pramehati/\npuruṣaṃ kaphakopena tamāhuḥ śuklamehinam//",
       "pada_breaks": [
-        "शुक्लं पिष्टनिभं मूत्रमभीक्ष्णं यः प्रमेहति ।",
-        "पुरुषं कफकोपेन तमाहुः शुक्लमेहिनम् ॥"
+        "शुक्लं पिष्टनिभं मूत्रमभीक्ष्णं यः प्रमेहति।",
+        "पुरुषं कफकोपेन तमाहुः शुक्लमेहिनम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.17 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who repeatedly passes urine that is white and like flour — him they call, from aggravation of kapha, a śuklameha patient.",
@@ -2097,8 +2082,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.18",
@@ -2107,15 +2091,15 @@
       "adhyaya": 4,
       "verse_number": "18",
       "sort_order": 18,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शुक्राभं शुक्रमिश्रं वा मुरुर्मेहति यो नरः ।\nशुक्रमेहिनमाहुस्तं पुरुषं श्लेष्मकोपतः ॥",
-      "transliteration": "śukrābhaṃ śukramiśraṃ vā mururmehati yo naraḥ |\nśukramehinamāhustaṃ puruṣaṃ śleṣmakopataḥ ||",
+      "sanskrit_devanagari": "शुक्राभं शुक्रमिश्रं वा मुरुर्मेहति यो नरः।\nशुक्रमेहिनमाहुस्तं पुरुषं श्लेष्मकोपतः॥",
+      "transliteration": "śukrābhaṃ śukramiśraṃ vā mururmehati yo naraḥ/\nśukramehinamāhustaṃ puruṣaṃ śleṣmakopataḥ//",
       "pada_breaks": [
-        "शुक्राभं शुक्रमिश्रं वा मुरुर्मेहति यो नरः ।",
-        "शुक्रमेहिनमाहुस्तं पुरुषं श्लेष्मकोपतः ॥"
+        "शुक्राभं शुक्रमिश्रं वा मुरुर्मेहति यो नरः।",
+        "शुक्रमेहिनमाहुस्तं पुरुषं श्लेष्मकोपतः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.18 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who repeatedly passes [urine] resembling śukra [semen] or mixed with śukra — him they call, from aggravation of śleṣma, a śukrameha patient.",
@@ -2175,8 +2159,7 @@
             }
           ]
         }
-      },
-      "notes": "Source 'mururmehati' retained (expected muhurmehati); verify against print."
+      }
     },
     {
       "id": "CS.NI.4.19",
@@ -2185,15 +2168,15 @@
       "adhyaya": 4,
       "verse_number": "19",
       "sort_order": 19,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अत्यर्थमधुरं शीतं मूत्रं मेहति यो भृशम् ।\nशीतमेहिनमाहुस्तं पुरुषं श्लेष्मकोपतः ॥",
-      "transliteration": "atyarthamadhuraṃ śītaṃ mūtraṃ mehati yo bhṛśam |\nśītamehinamāhustaṃ puruṣaṃ śleṣmakopataḥ ||",
+      "sanskrit_devanagari": "अत्यर्थमधुरं शीतं मूत्रं मेहति यो भृशम्।\nशीतमेहिनमाहुस्तं पुरुषं श्लेष्मकोपतः॥",
+      "transliteration": "atyarthamadhuraṃ śītaṃ mūtraṃ mehati yo bhṛśam/\nśītamehinamāhustaṃ puruṣaṃ śleṣmakopataḥ//",
       "pada_breaks": [
-        "अत्यर्थमधुरं शीतं मूत्रं मेहति यो भृशम् ।",
-        "शीतमेहिनमाहुस्तं पुरुषं श्लेष्मकोपतः ॥"
+        "अत्यर्थमधुरं शीतं मूत्रं मेहति यो भृशम्।",
+        "शीतमेहिनमाहुस्तं पुरुषं श्लेष्मकोपतः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.19 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who passes urine exceedingly sweet and cold, in great quantity — him they call, from aggravation of śleṣma, a śītameha patient.",
@@ -2249,8 +2232,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.20",
@@ -2259,15 +2241,15 @@
       "adhyaya": 4,
       "verse_number": "20",
       "sort_order": 20,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मूर्तान्मूत्रगतान् दोषानणूनमेहति यो नरः ।\nसिकतामेहिनं विद्यात्तं नरं श्लेष्मकोपतः ॥",
-      "transliteration": "mūrtānmūtragatān doṣānaṇūnamehati yo naraḥ |\nsikatāmehinaṃ vidyāttaṃ naraṃ śleṣmakopataḥ ||",
+      "sanskrit_devanagari": "मूर्तान्मूत्रगतान् दोषानणूनमेहति यो नरः।\nसिकतामेहिनं विद्यात्तं नरं श्लेष्मकोपतः॥",
+      "transliteration": "mūrtānmūtragatān doṣānaṇūnamehati yo naraḥ/\nsikatāmehinaṃ vidyāttaṃ naraṃ śleṣmakopataḥ//",
       "pada_breaks": [
-        "मूर्तान्मूत्रगतान् दोषानणूनमेहति यो नरः ।",
-        "सिकतामेहिनं विद्यात्तं नरं श्लेष्मकोपतः ॥"
+        "मूर्तान्मूत्रगतान् दोषानणूनमेहति यो नरः।",
+        "सिकतामेहिनं विद्यात्तं नरं श्लेष्मकोपतः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.20 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who passes small solid doṣa-particles gone into the urine — him one should know, from aggravation of śleṣma, as a sikatāmeha patient.",
@@ -2327,8 +2309,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.21",
@@ -2337,15 +2318,15 @@
       "adhyaya": 4,
       "verse_number": "21",
       "sort_order": 21,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मन्दं मन्दमवेगं तु कृच्छ्रं यो मूत्रयेच्छनैः ।\nशनैर्मेहिनमाहुस्तं पुरुषं श्लेष्मकोपतः ॥",
-      "transliteration": "mandaṃ mandamavegaṃ tu kṛcchraṃ yo mūtrayecchanaiḥ |\nśanairmehinamāhustaṃ puruṣaṃ śleṣmakopataḥ ||",
+      "sanskrit_devanagari": "मन्दं मन्दमवेगं तु कृच्छ्रं यो मूत्रयेच्छनैः।\nशनैर्मेहिनमाहुस्तं पुरुषं श्लेष्मकोपतः॥",
+      "transliteration": "mandaṃ mandamavegaṃ tu kṛcchraṃ yo mūtrayecchanaiḥ/\nśanairmehinamāhustaṃ puruṣaṃ śleṣmakopataḥ//",
       "pada_breaks": [
-        "मन्दं मन्दमवेगं तु कृच्छ्रं यो मूत्रयेच्छनैः ।",
-        "शनैर्मेहिनमाहुस्तं पुरुषं श्लेष्मकोपतः ॥"
+        "मन्दं मन्दमवेगं तु कृच्छ्रं यो मूत्रयेच्छनैः।",
+        "शनैर्मेहिनमाहुस्तं पुरुषं श्लेष्मकोपतः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.21 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who urinates slowly, sluggishly, without force, with difficulty — him they call, from aggravation of śleṣma, a śanairmeha patient.",
@@ -2405,8 +2386,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.22",
@@ -2415,15 +2395,15 @@
       "adhyaya": 4,
       "verse_number": "22",
       "sort_order": 22,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तन्तुबद्धमिवालालं पिच्छिलं यः प्रमेहति ।\nआलालमेहिनं विद्यात्तं नरं श्लेष्मकोपतः ॥",
-      "transliteration": "tantubaddhamivālālaṃ picchilaṃ yaḥ pramehati |\nālālamehinaṃ vidyāttaṃ naraṃ śleṣmakopataḥ ||",
+      "sanskrit_devanagari": "तन्तुबद्धमिवालालं पिच्छिलं यः प्रमेहति।\nआलालमेहिनं विद्यात्तं नरं श्लेष्मकोपतः॥",
+      "transliteration": "tantubaddhamivālālaṃ picchilaṃ yaḥ pramehati/\nālālamehinaṃ vidyāttaṃ naraṃ śleṣmakopataḥ//",
       "pada_breaks": [
-        "तन्तुबद्धमिवालालं पिच्छिलं यः प्रमेहति ।",
-        "आलालमेहिनं विद्यात्तं नरं श्लेष्मकोपतः ॥"
+        "तन्तुबद्धमिवालालं पिच्छिलं यः प्रमेहति।",
+        "आलालमेहिनं विद्यात्तं नरं श्लेष्मकोपतः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.22 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who passes [urine] slimy, like ālāla [saliva/viscid froth] bound with threads — him one should know, from aggravation of śleṣma, as an ālālameha patient.",
@@ -2479,8 +2459,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.23",
@@ -2489,14 +2468,14 @@
       "adhyaya": 4,
       "verse_number": "23",
       "sort_order": 23,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इत्येते दश प्रमेहाः श्लेष्मप्रकोपनिमित्ता व्याख्याता भवन्ति ॥",
-      "transliteration": "ityete daśa pramehāḥ śleṣmaprakopanimittā vyākhyātā bhavanti ||",
+      "sanskrit_devanagari": "इत्येते दश प्रमेहाः श्लेष्मप्रकोपनिमित्ता व्याख्याता भवन्ति॥",
+      "transliteration": "ityete daśa pramehāḥ śleṣmaprakopanimittā vyākhyātā bhavanti//",
       "pada_breaks": [
-        "इत्येते दश प्रमेहाः श्लेष्मप्रकोपनिमित्ता व्याख्याता भवन्ति ॥"
+        "इत्येते दश प्रमेहाः श्लेष्मप्रकोपनिमित्ता व्याख्याता भवन्ति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.23 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus these ten pramehas caused by aggravation of śleṣma have been explained.",
@@ -2536,8 +2515,7 @@
             }
           ]
         }
-      },
-      "notes": "Closing prose unit of the shleshma-prameha verse group, numbered 23 in CSO/SARIT."
+      }
     },
     {
       "id": "CS.NI.4.24",
@@ -2546,14 +2524,14 @@
       "adhyaya": 4,
       "verse_number": "24",
       "sort_order": 24,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "उष्णाम्ललवणक्षारकटुकाजीर्णभोजनोपसेविनस्तथाअतितीक्ष्णातपाग्निसंतापश्रमक्रोधविषमाहारोपसेविनश्च तथाविधशरीरस्यैव क्षिप्रं पित्तं प्रकोपमापद्यते, तत्तु प्रकुपितं तयैवानुपूर्व्या प्रमेहानिमान् षट् क्षिप्रतरमभिनिर्वर्तयति ॥",
-      "transliteration": "uṣṇāmlalavaṇakṣārakaṭukājīrṇabhojanopasevinastathāatitīkṣṇātapāgnisaṃtāpaśramakrodhaviṣamāhāropasevinaśca tathāvidhaśarīrasyaiva kṣipraṃ pittaṃ prakopamāpadyate, tattu prakupitaṃ tayaivānupūrvyā pramehānimān ṣaṭ kṣiprataramabhinirvartayati ||",
+      "sanskrit_devanagari": "उष्णाम्ललवणक्षारकटुकाजीर्णभोजनोपसेविनस्तथा अतितीक्ष्णातपाग्निसंतापश्रमक्रोधविषमाहारोपसेविनश्च तथाविधशरीरस्यैव क्षिप्रं पित्तं प्रकोपमापद्यते, तत्तु प्रकुपितं तयैवानुपूर्व्या प्रमेहानिमान् षट् क्षिप्रतरमभिनिर्वर्तयति॥",
+      "transliteration": "uṣṇāmlalavaṇakṣārakaṭukājīrṇabhojanopasevinastathā 'atitīkṣṇātapāgnisaṃtāpaśramakrodhaviṣamāhāropasevinaśca tathāvidhaśarīrasyaiva kṣipraṃ pittaṃ prakopamāpadyate, tattu prakupitaṃ tayaivānupūrvyā pramehānimān ṣaṭ kṣiprataramabhinirvartayati//",
       "pada_breaks": [
-        "उष्णाम्ललवणक्षारकटुकाजीर्णभोजनोपसेविनस्तथाअतितीक्ष्णातपाग्निसंतापश्रमक्रोधविषमाहारोपसेविनश्च तथाविधशरीरस्यैव क्षिप्रं पित्तं प्रकोपमापद्यते, तत्तु प्रकुपितं तयैवानुपूर्व्या प्रमेहानिमान् षट् क्षिप्रतरमभिनिर्वर्तयति ॥"
+        "उष्णाम्ललवणक्षारकटुकाजीर्णभोजनोपसेविनस्तथा अतितीक्ष्णातपाग्निसंतापश्रमक्रोधविषमाहारोपसेविनश्च तथाविधशरीरस्यैव क्षिप्रं पित्तं प्रकोपमापद्यते, तत्तु प्रकुपितं तयैवानुपूर्व्या प्रमेहानिमान् षट् क्षिप्रतरमभिनिर्वर्तयति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.24 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Of a man who habitually uses hot, sour, salty, alkaline, pungent and undigested food, and who likewise habitually resorts to excessively sharp sun-heat and fire-heat, exertion, anger and irregular diet — of such a body indeed pitta quickly undergoes aggravation; and that, aggravated, by the same sequence, very quickly produces these six pramehas.",
@@ -2705,8 +2683,7 @@
             }
           ]
         }
-      },
-      "notes": "Avagraha rendered 'a' in tathāatitīkṣṇa- as sourced."
+      }
     },
     {
       "id": "CS.NI.4.25",
@@ -2715,14 +2692,14 @@
       "adhyaya": 4,
       "verse_number": "25",
       "sort_order": 25,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तेषामपि तु खलु पित्तगुणविशेषेणैव नामविशेषा भवन्ति; तद्यथा --- क्षारमेहश्च, कालमेहश्च, नीलमेहश्च, लोहितमेहश्च, माञ्जिष्ठमेहश्च, हारिद्रमेहश्चेति ॥",
-      "transliteration": "teṣāmapi tu khalu pittaguṇaviśeṣeṇaiva nāmaviśeṣā bhavanti; tadyathā --- kṣāramehaśca, kālamehaśca, nīlamehaśca, lohitamehaśca, māñjiṣṭhamehaśca, hāridramehaśceti ||",
+      "sanskrit_devanagari": "तेषामपि तु खलु पित्तगुणविशेषेणैव नामविशेषा भवन्ति; तद्यथा — क्षारमेहश्च, कालमेहश्च, नीलमेहश्च, लोहितमेहश्च, माञ्जिष्ठमेहश्च, हारिद्रमेहश्चेति॥",
+      "transliteration": "teṣāmapi tu khalu pittaguṇaviśeṣeṇaiva nāmaviśeṣā bhavanti; tadyathā---kṣāramehaśca, kālamehaśca, nīlamehaśca, lohitamehaśca, māñjiṣṭhamehaśca, hāridramehaśceti//",
       "pada_breaks": [
-        "तेषामपि तु खलु पित्तगुणविशेषेणैव नामविशेषा भवन्ति; तद्यथा --- क्षारमेहश्च, कालमेहश्च, नीलमेहश्च, लोहितमेहश्च, माञ्जिष्ठमेहश्च, हारिद्रमेहश्चेति ॥"
+        "तेषामपि तु खलु पित्तगुणविशेषेणैव नामविशेषा भवन्ति; तद्यथा — क्षारमेहश्च, कालमेहश्च, नीलमेहश्च, लोहितमेहश्च, माञ्जिष्ठमेहश्च, हारिद्रमेहश्चेति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.25 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Of these too, indeed, the particular names arise from the particularity of the qualities of pitta; namely: kṣārameha, kālameha, nīlameha, lohitameha, māñjiṣṭhameha and hāridrameha.",
@@ -2798,8 +2775,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.26",
@@ -2808,14 +2784,14 @@
       "adhyaya": 4,
       "verse_number": "26",
       "sort_order": 26,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "ते षड्भिरेव क्षाराम्ललवणकटुकविस्रोष्णैः पित्तगुणैः पूर्ववद्युक्ता भवन्ति ॥",
-      "transliteration": "te ṣaḍbhireva kṣārāmlalavaṇakaṭukavisroṣṇaiḥ pittaguṇaiḥ pūrvavadyuktā bhavanti ||",
+      "sanskrit_devanagari": "ते षड्भिरेव क्षाराम्ललवणकटुकविस्रोष्णैः पित्तगुणैः पूर्ववद्युक्ता भवन्ति॥",
+      "transliteration": "te ṣaḍbhireva kṣārāmlalavaṇakaṭukavisroṣṇaiḥ pittaguṇaiḥ pūrvavadyuktā bhavanti//",
       "pada_breaks": [
-        "ते षड्भिरेव क्षाराम्ललवणकटुकविस्रोष्णैः पित्तगुणैः पूर्ववद्युक्ता भवन्ति ॥"
+        "ते षड्भिरेव क्षाराम्ललवणकटुकविस्रोष्णैः पित्तगुणैः पूर्ववद्युक्ता भवन्ति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.26 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "They are endowed, as before, with just six qualities of pitta: alkaline, sour, salty, pungent, visra [foul, raw-flesh-like odour] and hot.",
@@ -2883,8 +2859,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.27",
@@ -2893,14 +2868,14 @@
       "adhyaya": 4,
       "verse_number": "27",
       "sort_order": 27,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "सर्व एव ते याप्याः, संसृष्टदोषमेदःस्थानत्वाद्विरुद्धोपक्रमत्वाच्चेति ॥",
-      "transliteration": "sarva eva te yāpyāḥ, saṃsṛṣṭadoṣamedaḥsthānatvādviruddhopakramatvācceti ||",
+      "sanskrit_devanagari": "सर्व एव ते याप्याः, संसृष्टदोषमेदःस्थानत्वाद्विरुद्धोपक्रमत्वाच्चेति॥",
+      "transliteration": "sarva eva te yāpyāḥ, saṃsṛṣṭadoṣamedaḥsthānatvādviruddhopakramatvācceti//",
       "pada_breaks": [
-        "सर्व एव ते याप्याः, संसृष्टदोषमेदःस्थानत्वाद्विरुद्धोपक्रमत्वाच्चेति ॥"
+        "सर्व एव ते याप्याः, संसृष्टदोषमेदःस्थानत्वाद्विरुद्धोपक्रमत्वाच्चेति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.27 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "All of them are palliable only (yāpya), because the doṣa is combined [with kapha] and medas is the seat, and because the treatment is contradictory.",
@@ -2952,8 +2927,7 @@
             }
           ]
         }
-      },
-      "notes": "Prose unit numbered 27 in CSO/SARIT, preceding the pitta-prameha rubric verse 28."
+      }
     },
     {
       "id": "CS.NI.4.28",
@@ -2962,14 +2936,14 @@
       "adhyaya": 4,
       "verse_number": "28",
       "sort_order": 28,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र श्लोकाः पित्तप्रमेहविशेषविज्ञानार्था भवन्ति --- ॥",
-      "transliteration": "tatra ślokāḥ pittapramehaviśeṣavijñānārthā bhavanti --- ||",
+      "sanskrit_devanagari": "तत्र श्लोकाः पित्तप्रमेहविशेषविज्ञानार्था भवन्ति —॥",
+      "transliteration": "tatra ślokāḥ pittapramehaviśeṣavijñānārthā bhavanti---//",
       "pada_breaks": [
-        "तत्र श्लोकाः पित्तप्रमेहविशेषविज्ञानार्था भवन्ति --- ॥"
+        "तत्र श्लोकाः पित्तप्रमेहविशेषविज्ञानार्था भवन्ति —॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.28 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Therein, verses for the ascertainment of the particularities of the pitta-pramehas follow.",
@@ -2997,8 +2971,7 @@
             }
           ]
         }
-      },
-      "notes": "Rubric verse numbered 28 in CSO/SARIT numbering (tatra ślokāḥ pittapramehaviśeṣavijñānārthā bhavanti); retained as numbered prose unit."
+      }
     },
     {
       "id": "CS.NI.4.29",
@@ -3007,15 +2980,15 @@
       "adhyaya": 4,
       "verse_number": "29",
       "sort_order": 29,
-      "meter": "Padya",
-      "sanskrit_devanagari": "गन्धवर्णरसस्पर्शैर्यथा क्षारस्तथाविधम् ।\nपित्तकोपान्नरो मूत्रं क्षारमेही प्रमेहति ॥",
-      "transliteration": "gandhavarṇarasasparśairyathā kṣārastathāvidham |\npittakopānnaro mūtraṃ kṣāramehī pramehati ||",
+      "sanskrit_devanagari": "गन्धवर्णरसस्पर्शैर्यथा क्षारस्तथाविधम्।\nपित्तकोपान्नरो मूत्रं क्षारमेही प्रमेहति॥",
+      "transliteration": "gandhavarṇarasasparśairyathā kṣārastathāvidham/\npittakopānnaro mūtraṃ kṣāramehī pramehati//",
       "pada_breaks": [
-        "गन्धवर्णरसस्पर्शैर्यथा क्षारस्तथाविधम् ।",
-        "पित्तकोपान्नरो मूत्रं क्षारमेही प्रमेहति ॥"
+        "गन्धवर्णरसस्पर्शैर्यथा क्षारस्तथाविधम्।",
+        "पित्तकोपान्नरो मूत्रं क्षारमेही प्रमेहति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.29 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man with kṣārameha, from aggravation of pitta, passes urine of such a kind as alkali is in smell, colour, taste and touch.",
@@ -3079,8 +3052,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.30",
@@ -3089,15 +3061,15 @@
       "adhyaya": 4,
       "verse_number": "30",
       "sort_order": 30,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मसीवर्णमजस्रं यो मूत्रमुष्णं प्रमेहति ।\nपित्तस्य परिकोपेण तं विद्यात् कालमेहिनम् ॥",
-      "transliteration": "masīvarṇamajasraṃ yo mūtramuṣṇaṃ pramehati |\npittasya parikopeṇa taṃ vidyāt kālamehinam ||",
+      "sanskrit_devanagari": "मसीवर्णमजस्रं यो मूत्रमुष्णं प्रमेहति।\nपित्तस्य परिकोपेण तं विद्यात् कालमेहिनम्॥",
+      "transliteration": "masīvarṇamajasraṃ yo mūtramuṣṇaṃ pramehati/\npittasya parikopeṇa taṃ vidyāt kālamehinam//",
       "pada_breaks": [
-        "मसीवर्णमजस्रं यो मूत्रमुष्णं प्रमेहति ।",
-        "पित्तस्य परिकोपेण तं विद्यात् कालमेहिनम् ॥"
+        "मसीवर्णमजस्रं यो मूत्रमुष्णं प्रमेहति।",
+        "पित्तस्य परिकोपेण तं विद्यात् कालमेहिनम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.30 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who constantly passes urine black as ink and hot — him one should know, from severe aggravation of pitta, as a kālameha patient.",
@@ -3153,8 +3125,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.31",
@@ -3163,15 +3134,15 @@
       "adhyaya": 4,
       "verse_number": "31",
       "sort_order": 31,
-      "meter": "Padya",
-      "sanskrit_devanagari": "चाषपक्षनिभं मूत्रमम्लं मेहति यो नरः ।\nपित्तस्य परिकोपेण तं विद्यान्नीलमेहिनम् ॥",
-      "transliteration": "cāṣapakṣanibhaṃ mūtramamlaṃ mehati yo naraḥ |\npittasya parikopeṇa taṃ vidyānnīlamehinam ||",
+      "sanskrit_devanagari": "चाषपक्षनिभं मूत्रमम्लं मेहति यो नरः।\nपित्तस्य परिकोपेण तं विद्यान्नीलमेहिनम्॥",
+      "transliteration": "cāṣapakṣanibhaṃ mūtramamlaṃ mehati yo naraḥ/\npittasya parikopeṇa taṃ vidyānnīlamehinam//",
       "pada_breaks": [
-        "चाषपक्षनिभं मूत्रमम्लं मेहति यो नरः ।",
-        "पित्तस्य परिकोपेण तं विद्यान्नीलमेहिनम् ॥"
+        "चाषपक्षनिभं मूत्रमम्लं मेहति यो नरः।",
+        "पित्तस्य परिकोपेण तं विद्यान्नीलमेहिनम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.31 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who passes urine resembling the wing of the cāṣa [blue jay/roller] and sour — him one should know, from severe aggravation of pitta, as a nīlameha patient.",
@@ -3235,8 +3206,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.32",
@@ -3245,15 +3215,15 @@
       "adhyaya": 4,
       "verse_number": "32",
       "sort_order": 32,
-      "meter": "Padya",
-      "sanskrit_devanagari": "विस्रं लवणमुष्णं च रक्तं मेहति यो नरः ।\nपित्तस्य परिकोपेण तं विद्याद्रक्तमेहिनम् ॥",
-      "transliteration": "visraṃ lavaṇamuṣṇaṃ ca raktaṃ mehati yo naraḥ |\npittasya parikopeṇa taṃ vidyādraktamehinam ||",
+      "sanskrit_devanagari": "विस्रं लवणमुष्णं च रक्तं मेहति यो नरः।\nपित्तस्य परिकोपेण तं विद्याद्रक्तमेहिनम्॥",
+      "transliteration": "visraṃ lavaṇamuṣṇaṃ ca raktaṃ mehati yo naraḥ/\npittasya parikopeṇa taṃ vidyādraktamehinam//",
       "pada_breaks": [
-        "विस्रं लवणमुष्णं च रक्तं मेहति यो नरः ।",
-        "पित्तस्य परिकोपेण तं विद्याद्रक्तमेहिनम् ॥"
+        "विस्रं लवणमुष्णं च रक्तं मेहति यो नरः।",
+        "पित्तस्य परिकोपेण तं विद्याद्रक्तमेहिनम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.32 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who passes [urine] visra [foul-odoured], salty, hot and red/blood-like — him one should know, from severe aggravation of pitta, as a raktameha [lohitameha] patient.",
@@ -3313,8 +3283,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.33",
@@ -3323,15 +3292,15 @@
       "adhyaya": 4,
       "verse_number": "33",
       "sort_order": 33,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मञ्जिष्ठोदकसंकाशं भृशं विस्रं प्रमेहति ।\nपित्तस्य परिकोपात्तं विद्यान्माञ्जिष्ठमेहिनम् ॥",
-      "transliteration": "mañjiṣṭhodakasaṃkāśaṃ bhṛśaṃ visraṃ pramehati |\npittasya parikopāttaṃ vidyānmāñjiṣṭhamehinam ||",
+      "sanskrit_devanagari": "मञ्जिष्ठोदकसंकाशं भृशं विस्रं प्रमेहति।\nपित्तस्य परिकोपात्तं विद्यान्माञ्जिष्ठमेहिनम्॥",
+      "transliteration": "mañjiṣṭhodakasaṃkāśaṃ bhṛśaṃ visraṃ pramehati/\npittasya parikopāttaṃ vidyānmāñjiṣṭhamehinam//",
       "pada_breaks": [
-        "मञ्जिष्ठोदकसंकाशं भृशं विस्रं प्रमेहति ।",
-        "पित्तस्य परिकोपात्तं विद्यान्माञ्जिष्ठमेहिनम् ॥"
+        "मञ्जिष्ठोदकसंकाशं भृशं विस्रं प्रमेहति।",
+        "पित्तस्य परिकोपात्तं विद्यान्माञ्जिष्ठमेहिनम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.33 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who passes [urine] resembling mañjiṣṭhā-water and exceedingly visra [foul-odoured] — him one should know, from severe aggravation of pitta, as a māñjiṣṭhameha patient.",
@@ -3387,8 +3356,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.34",
@@ -3397,15 +3365,15 @@
       "adhyaya": 4,
       "verse_number": "34",
       "sort_order": 34,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हरिद्रोदकसङ्काशं कटुकं यः प्रमेहति ।\nपित्तस्य परिकोपात्तं विद्याद्धारिद्रमेहिनम् ॥",
-      "transliteration": "haridrodakasaṅkāśaṃ kaṭukaṃ yaḥ pramehati |\npittasya parikopāttaṃ vidyāddhāridramehinam ||",
+      "sanskrit_devanagari": "हरिद्रोदकसङ्काशं कटुकं यः प्रमेहति।\nपित्तस्य परिकोपात्तं विद्याद्धारिद्रमेहिनम्॥",
+      "transliteration": "haridrodakasaṅkāśaṃ kaṭukaṃ yaḥ pramehati/\npittasya parikopāttaṃ vidyāddhāridramehinam//",
       "pada_breaks": [
-        "हरिद्रोदकसङ्काशं कटुकं यः प्रमेहति ।",
-        "पित्तस्य परिकोपात्तं विद्याद्धारिद्रमेहिनम् ॥"
+        "हरिद्रोदकसङ्काशं कटुकं यः प्रमेहति।",
+        "पित्तस्य परिकोपात्तं विद्याद्धारिद्रमेहिनम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.34 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who passes [urine] resembling haridrā [turmeric]-water and pungent — him one should know, from severe aggravation of pitta, as a hāridrameha patient.",
@@ -3461,8 +3429,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.35",
@@ -3471,14 +3438,14 @@
       "adhyaya": 4,
       "verse_number": "35",
       "sort_order": 35,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इत्येते षट् प्रमेहाः पित्तप्रकोपनिमित्ता व्याख्याता भवन्ति ॥",
-      "transliteration": "ityete ṣaṭ pramehāḥ pittaprakopanimittā vyākhyātā bhavanti ||",
+      "sanskrit_devanagari": "इत्येते षट् प्रमेहाः पित्तप्रकोपनिमित्ता व्याख्याता भवन्ति॥",
+      "transliteration": "ityete ṣaṭ pramehāḥ pittaprakopanimittā vyākhyātā bhavanti//",
       "pada_breaks": [
-        "इत्येते षट् प्रमेहाः पित्तप्रकोपनिमित्ता व्याख्याता भवन्ति ॥"
+        "इत्येते षट् प्रमेहाः पित्तप्रकोपनिमित्ता व्याख्याता भवन्ति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.35 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus these six pramehas caused by aggravation of pitta have been explained.",
@@ -3518,8 +3485,7 @@
             }
           ]
         }
-      },
-      "notes": "Closing prose unit of the pitta-prameha verse group, numbered 35 in CSO/SARIT."
+      }
     },
     {
       "id": "CS.NI.4.36",
@@ -3528,14 +3494,14 @@
       "adhyaya": 4,
       "verse_number": "36",
       "sort_order": 36,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "कषायकटुतिक्तरूक्षलघुशीतव्यवायव्यायामवमनविरेचनास्थापनशिरोविरेचनातियोगस् अंधारणानशनाभिघातातपोद्वेगशोकशोणितातिषेकजागरणविषमशरीरन्यासानुपसेवम् आनस्य तथाविधशरीरस्यैव क्षिप्रं वातः प्रकोपमापद्यते ॥",
-      "transliteration": "kaṣāyakaṭutiktarūkṣalaghuśītavyavāyavyāyāmavamanavirecanāsthāpanaśirovirecanātiyogas aṃdhāraṇānaśanābhighātātapodvegaśokaśoṇitātiṣekajāgaraṇaviṣamaśarīranyāsānupasevam ānasya tathāvidhaśarīrasyaiva kṣipraṃ vātaḥ prakopamāpadyate ||",
+      "sanskrit_devanagari": "कषायकटुतिक्तरूक्षलघुशीतव्यवायव्यायामवमनविरेचनास्थापनशिरोविरेचनातियोगसंधारणानशनाभिघातातपोद्वेगशोकशोणितातिषेकजागरणविषमशरीरन्यासानुपसेवमानस्य तथाविधशरीरस्यैव क्षिप्रं वातः प्रकोपमापद्यते॥",
+      "transliteration": "kaṣāyakaṭutiktarūkṣalaghuśītavyavāyavyāyāmavamanavirecanāsthāpanaśirovirecanātiyogasaṃdhāraṇānaśanābhighātātapodvegaśokaśoṇitātiṣekajāgaraṇaviṣamaśarīranyāsānupasevamānasya tathāvidhaśarīrasyaiva kṣipraṃ vātaḥ prakopamāpadyate//",
       "pada_breaks": [
-        "कषायकटुतिक्तरूक्षलघुशीतव्यवायव्यायामवमनविरेचनास्थापनशिरोविरेचनातियोगस् अंधारणानशनाभिघातातपोद्वेगशोकशोणितातिषेकजागरणविषमशरीरन्यासानुपसेवम् आनस्य तथाविधशरीरस्यैव क्षिप्रं वातः प्रकोपमापद्यते ॥"
+        "कषायकटुतिक्तरूक्षलघुशीतव्यवायव्यायामवमनविरेचनास्थापनशिरोविरेचनातियोगसंधारणानशनाभिघातातपोद्वेगशोकशोणितातिषेकजागरणविषमशरीरन्यासानुपसेवमानस्य तथाविधशरीरस्यैव क्षिप्रं वातः प्रकोपमापद्यते॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.36 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Of a man who habitually resorts to astringent, pungent, bitter, dry, light and cold [substances], to sexual intercourse, exercise, emesis, purgation, āsthāpana [decoction enema] and śirovirecana [errhine], to excessive application [of these measures], suppression [of natural urges], fasting, injury, sun-heat, anxiety, grief, excessive letting of blood, keeping awake at night and irregular postures of the body — of such a body indeed vāta quickly undergoes aggravation.",
@@ -3667,8 +3633,7 @@
             }
           ]
         }
-      },
-      "notes": "Source 's aṃdhāraṇa' split retained (saṃdhāraṇa)."
+      }
     },
     {
       "id": "CS.NI.4.37",
@@ -3677,14 +3642,14 @@
       "adhyaya": 4,
       "verse_number": "37",
       "sort_order": 37,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "स प्रकुपितस्तथाविधे शरीरे विसर्पन् यदा वसामादाय मूत्रवहानि स्रोतांसि प्रतिपद्यते तदा वसामेहमभिनिर्वर्तयति; यदा पुनर्मज्जानं मूत्रबस्तावाकर्षति तदा मज्जमेहमभिनिर्वर्तयति; यदा तु लसीकां मूत्राशयेऽभिवहन्मूत्रमनुबन्धं च्योतयति लसीकातिबगुत्वाद्विक्षेपणाच्च वायोः खल्वस्यातिमूत्रप्रवृत्तिसङ्गं करोति, तदा स मत्त इव गजः क्षरत्यजस्रं मूत्रमवेगं, तं हस्तिमेहिनमाचक्षते; औजः पुनर्मधुरस्वभावं, तद् यदा रौक्ष्याद्वायुः कषायत्वेनाभिसंसृज्य मूत्राशयेऽभिवहति तदा मधुमेहं करोति ॥",
-      "transliteration": "sa prakupitastathāvidhe śarīre visarpan yadā vasāmādāya mūtravahāni srotāṃsi pratipadyate tadā vasāmehamabhinirvartayati; yadā punarmajjānaṃ mūtrabastāvākarṣati tadā majjamehamabhinirvartayati; yadā tu lasīkāṃ mūtrāśayeabhivahanmūtramanubandhaṃ cyotayati lasīkātibagutvādvikṣepaṇācca vāyoḥ khalvasyātimūtrapravṛttisaṅgaṃ karoti, tadā sa matta iva gajaḥ kṣaratyajasraṃ mūtramavegaṃ, taṃ hastimehinamācakṣate; aujaḥ punarmadhurasvabhāvaṃ, tad yadā raukṣyādvāyuḥ kaṣāyatvenābhisaṃsṛjya mūtrāśayeabhivahati tadā madhumehaṃ karoti ||",
+      "sanskrit_devanagari": "स प्रकुपितस्तथाविधे शरीरे विसर्पन् यदा वसामादाय मूत्रवहानि स्रोतांसि प्रतिपद्यते तदा वसामेहमभिनिर्वर्तयति; यदा पुनर्मज्जानं मूत्रबस्तावाकर्षति तदा मज्जमेहमभिनिर्वर्तयति; यदा तु लसीकां मूत्राशयेऽभिवहन्मूत्रमनुबन्धं च्योतयति लसीकातिबगुत्वाद्विक्षेपणाच्च वायोः खल्वस्यातिमूत्रप्रवृत्तिसङ्गं करोति, तदा स मत्त इव गजः क्षरत्यजस्रं मूत्रमवेगं, तं हस्तिमेहिनमाचक्षते; औजः पुनर्मधुरस्वभावं, तद् यदा रौक्ष्याद्वायुः कषायत्वेनाभिसंसृज्य मूत्राशयेऽभिवहति तदा मधुमेहं करोति॥",
+      "transliteration": "sa prakupitastathāvidhe śarīre visarpan yadā vasāmādāya mūtravahāni srotāṃsi pratipadyate tadā vasāmehamabhinirvartayati; yadā punarmajjānaṃ mūtrabastāvākarṣati tadā majjamehamabhinirvartayati; yadā tu lasīkāṃ mūtrāśaye 'abhivahanmūtramanubandhaṃ cyotayati lasīkātibagutvādvikṣepaṇācca vāyoḥ khalvasyātimūtrapravṛttisaṅgaṃ karoti, tadā sa matta iva gajaḥ kṣaratyajasraṃ mūtramavegaṃ, taṃ hastimehinamācakṣate; aujaḥ punarmadhurasvabhāvaṃ, tad yadā raukṣyādvāyuḥ kaṣāyatvenābhisaṃsṛjya mūtrāśaye 'abhivahati tadā madhumehaṃ karoti//",
       "pada_breaks": [
-        "स प्रकुपितस्तथाविधे शरीरे विसर्पन् यदा वसामादाय मूत्रवहानि स्रोतांसि प्रतिपद्यते तदा वसामेहमभिनिर्वर्तयति; यदा पुनर्मज्जानं मूत्रबस्तावाकर्षति तदा मज्जमेहमभिनिर्वर्तयति; यदा तु लसीकां मूत्राशयेऽभिवहन्मूत्रमनुबन्धं च्योतयति लसीकातिबगुत्वाद्विक्षेपणाच्च वायोः खल्वस्यातिमूत्रप्रवृत्तिसङ्गं करोति, तदा स मत्त इव गजः क्षरत्यजस्रं मूत्रमवेगं, तं हस्तिमेहिनमाचक्षते; औजः पुनर्मधुरस्वभावं, तद् यदा रौक्ष्याद्वायुः कषायत्वेनाभिसंसृज्य मूत्राशयेऽभिवहति तदा मधुमेहं करोति ॥"
+        "स प्रकुपितस्तथाविधे शरीरे विसर्पन् यदा वसामादाय मूत्रवहानि स्रोतांसि प्रतिपद्यते तदा वसामेहमभिनिर्वर्तयति; यदा पुनर्मज्जानं मूत्रबस्तावाकर्षति तदा मज्जमेहमभिनिर्वर्तयति; यदा तु लसीकां मूत्राशयेऽभिवहन्मूत्रमनुबन्धं च्योतयति लसीकातिबगुत्वाद्विक्षेपणाच्च वायोः खल्वस्यातिमूत्रप्रवृत्तिसङ्गं करोति, तदा स मत्त इव गजः क्षरत्यजस्रं मूत्रमवेगं, तं हस्तिमेहिनमाचक्षते; औजः पुनर्मधुरस्वभावं, तद् यदा रौक्ष्याद्वायुः कषायत्वेनाभिसंसृज्य मूत्राशयेऽभिवहति तदा मधुमेहं करोति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.37 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "That [vāta], aggravated, spreading in such a body, when it takes up vasā [muscle-fat] and reaches the urine-carrying channels, then produces vasāmeha; when, again, it draws majjā [marrow] into the urinary bladder, then it produces majjāmeha; when, however, carrying lasīkā into the urinary bladder, it makes the urine trickle continuously, and because of the great abundance of lasīkā and the scattering action of vāyu indeed brings about in him an unbroken excessive discharge of urine, then he, like a rutting elephant, constantly drips urine without force — him they call a hastimeha patient; ojas, again, is sweet by nature; when vāyu, from dryness, combining it with astringency, carries it into the urinary bladder, then it produces madhumeha.",
@@ -3948,8 +3913,7 @@
             }
           ]
         }
-      },
-      "notes": "Source readings retained: 'anupasevam ānasya' split in v.36 entry, 'lasīkātibagutvād' (expected -bahutvād), avagraha rendered 'a' in mūtrāśayeabhivahan; verify against print."
+      }
     },
     {
       "id": "CS.NI.4.38",
@@ -3958,14 +3922,14 @@
       "adhyaya": 4,
       "verse_number": "38",
       "sort_order": 38,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इमांश्चतुरः प्रमेहान् वातजानसाध्यानाचक्षते भिषजः, महात्ययिकत्वाद्विरुद्धोपक्रमत्वाच्चेति ॥",
-      "transliteration": "imāṃścaturaḥ pramehān vātajānasādhyānācakṣate bhiṣajaḥ, mahātyayikatvādviruddhopakramatvācceti ||",
+      "sanskrit_devanagari": "इमांश्चतुरः प्रमेहान् वातजानसाध्यानाचक्षते भिषजः, महात्ययिकत्वाद्विरुद्धोपक्रमत्वाच्चेति॥",
+      "transliteration": "imāṃścaturaḥ pramehān vātajānasādhyānācakṣate bhiṣajaḥ, mahātyayikatvādviruddhopakramatvācceti//",
       "pada_breaks": [
-        "इमांश्चतुरः प्रमेहान् वातजानसाध्यानाचक्षते भिषजः, महात्ययिकत्वाद्विरुद्धोपक्रमत्वाच्चेति ॥"
+        "इमांश्चतुरः प्रमेहान् वातजानसाध्यानाचक्षते भिषजः, महात्ययिकत्वाद्विरुद्धोपक्रमत्वाच्चेति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.38 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "These four vāta-born pramehas the physicians call incurable, because of their great dangerousness and because the treatment is contradictory.",
@@ -4021,8 +3985,7 @@
             }
           ]
         }
-      },
-      "notes": "Prose unit numbered 38 in CSO/SARIT."
+      }
     },
     {
       "id": "CS.NI.4.39",
@@ -4031,14 +3994,14 @@
       "adhyaya": 4,
       "verse_number": "39",
       "sort_order": 39,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तेषामपि पूर्ववद्गुणविशेषेण नामविशेषा भवन्ति; तद्यथा --- वसामेहश्च, मज्जमेहश्च, हस्तिमेहश्च, मधुमेहश्चेति ॥",
-      "transliteration": "teṣāmapi pūrvavadguṇaviśeṣeṇa nāmaviśeṣā bhavanti; tadyathā --- vasāmehaśca, majjamehaśca, hastimehaśca, madhumehaśceti ||",
+      "sanskrit_devanagari": "तेषामपि पूर्ववद्गुणविशेषेण नामविशेषा भवन्ति; तद्यथा — वसामेहश्च, मज्जमेहश्च, हस्तिमेहश्च, मधुमेहश्चेति॥",
+      "transliteration": "teṣāmapi pūrvavadguṇaviśeṣeṇa nāmaviśeṣā bhavanti; tadyathā---vasāmehaśca, majjamehaśca, hastimehaśca, madhumehaśceti//",
       "pada_breaks": [
-        "तेषामपि पूर्ववद्गुणविशेषेण नामविशेषा भवन्ति; तद्यथा --- वसामेहश्च, मज्जमेहश्च, हस्तिमेहश्च, मधुमेहश्चेति ॥"
+        "तेषामपि पूर्ववद्गुणविशेषेण नामविशेषा भवन्ति; तद्यथा — वसामेहश्च, मज्जमेहश्च, हस्तिमेहश्च, मधुमेहश्चेति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.39 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Of these too, as before, the particular names arise from the particularity of quality; namely: vasāmeha, majjāmeha, hastimeha and madhumeha.",
@@ -4098,8 +4061,7 @@
             }
           ]
         }
-      },
-      "notes": "Prose unit numbered 39 in CSO/SARIT."
+      }
     },
     {
       "id": "CS.NI.4.40",
@@ -4108,14 +4070,14 @@
       "adhyaya": 4,
       "verse_number": "40",
       "sort_order": 40,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र श्लोका वातप्रमेहविशेषविज्ञानार्था भवन्ति --- ॥",
-      "transliteration": "tatra ślokā vātapramehaviśeṣavijñānārthā bhavanti --- ||",
+      "sanskrit_devanagari": "तत्र श्लोका वातप्रमेहविशेषविज्ञानार्था भवन्ति —॥",
+      "transliteration": "tatra ślokā vātapramehaviśeṣavijñānārthā bhavanti---//",
       "pada_breaks": [
-        "तत्र श्लोका वातप्रमेहविशेषविज्ञानार्था भवन्ति --- ॥"
+        "तत्र श्लोका वातप्रमेहविशेषविज्ञानार्था भवन्ति —॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.40 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Therein, verses for the ascertainment of the particularities of the vāta-pramehas follow.",
@@ -4143,8 +4105,7 @@
             }
           ]
         }
-      },
-      "notes": "Rubric verse numbered 40 in CSO/SARIT numbering (tatra ślokā vātapramehaviśeṣavijñānārthā bhavanti); retained as numbered prose unit."
+      }
     },
     {
       "id": "CS.NI.4.41",
@@ -4153,15 +4114,15 @@
       "adhyaya": 4,
       "verse_number": "41",
       "sort_order": 41,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वसामिश्रं वसाभं वा मुहुर्मेहति यो नरः ।\nवसामेहिनमाहुस्तमसाध्यं वातकोपतः ॥",
-      "transliteration": "vasāmiśraṃ vasābhaṃ vā muhurmehati yo naraḥ |\nvasāmehinamāhustamasādhyaṃ vātakopataḥ ||",
+      "sanskrit_devanagari": "वसामिश्रं वसाभं वा मुहुर्मेहति यो नरः।\nवसामेहिनमाहुस्तमसाध्यं वातकोपतः॥",
+      "transliteration": "vasāmiśraṃ vasābhaṃ vā muhurmehati yo naraḥ/\nvasāmehinamāhustamasādhyaṃ vātakopataḥ//",
       "pada_breaks": [
-        "वसामिश्रं वसाभं वा मुहुर्मेहति यो नरः ।",
-        "वसामेहिनमाहुस्तमसाध्यं वातकोपतः ॥"
+        "वसामिश्रं वसाभं वा मुहुर्मेहति यो नरः।",
+        "वसामेहिनमाहुस्तमसाध्यं वातकोपतः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.41 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who repeatedly passes [urine] mixed with vasā or resembling vasā — him they call, from aggravation of vāta, an incurable vasāmeha patient.",
@@ -4221,8 +4182,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.42",
@@ -4231,15 +4191,15 @@
       "adhyaya": 4,
       "verse_number": "42",
       "sort_order": 42,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मज्जानं सह मूत्रेण मुहुर्मेहति यो नरः ।\nमज्जमेहिनमाहुस्तमसाध्यं वातकोपतः ॥",
-      "transliteration": "majjānaṃ saha mūtreṇa muhurmehati yo naraḥ |\nmajjamehinamāhustamasādhyaṃ vātakopataḥ ||",
+      "sanskrit_devanagari": "मज्जानं सह मूत्रेण मुहुर्मेहति यो नरः।\nमज्जमेहिनमाहुस्तमसाध्यं वातकोपतः॥",
+      "transliteration": "majjānaṃ saha mūtreṇa muhurmehati yo naraḥ/\nmajjamehinamāhustamasādhyaṃ vātakopataḥ//",
       "pada_breaks": [
-        "मज्जानं सह मूत्रेण मुहुर्मेहति यो नरः ।",
-        "मज्जमेहिनमाहुस्तमसाध्यं वातकोपतः ॥"
+        "मज्जानं सह मूत्रेण मुहुर्मेहति यो नरः।",
+        "मज्जमेहिनमाहुस्तमसाध्यं वातकोपतः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.42 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who repeatedly passes majjā [marrow] together with the urine — him they call, from aggravation of vāta, an incurable majjāmeha patient.",
@@ -4295,8 +4255,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.43",
@@ -4305,15 +4264,15 @@
       "adhyaya": 4,
       "verse_number": "43",
       "sort_order": 43,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हस्ती मत्त इवाजस्रं मूत्रं क्षरति यो भृशम् ।\nहस्तिमेहिनमाहुस्तमसाध्यं वातकोपतः ॥",
-      "transliteration": "hastī matta ivājasraṃ mūtraṃ kṣarati yo bhṛśam |\nhastimehinamāhustamasādhyaṃ vātakopataḥ ||",
+      "sanskrit_devanagari": "हस्ती मत्त इवाजस्रं मूत्रं क्षरति यो भृशम्।\nहस्तिमेहिनमाहुस्तमसाध्यं वातकोपतः॥",
+      "transliteration": "hastī matta ivājasraṃ mūtraṃ kṣarati yo bhṛśam/\nhastimehinamāhustamasādhyaṃ vātakopataḥ//",
       "pada_breaks": [
-        "हस्ती मत्त इवाजस्रं मूत्रं क्षरति यो भृशम् ।",
-        "हस्तिमेहिनमाहुस्तमसाध्यं वातकोपतः ॥"
+        "हस्ती मत्त इवाजस्रं मूत्रं क्षरति यो भृशम्।",
+        "हस्तिमेहिनमाहुस्तमसाध्यं वातकोपतः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.43 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who, like a rutting elephant, constantly drips urine in great quantity — him they call, from aggravation of vāta, an incurable hastimeha patient.",
@@ -4377,8 +4336,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.44",
@@ -4387,15 +4345,15 @@
       "adhyaya": 4,
       "verse_number": "44",
       "sort_order": 44,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कषायमधुरं पाण्डु रूक्षं मेहति यो नरः ।\nवातकोपादसाध्यं तं प्रतीयान्मधुमेहिनम् ॥",
-      "transliteration": "kaṣāyamadhuraṃ pāṇḍu rūkṣaṃ mehati yo naraḥ |\nvātakopādasādhyaṃ taṃ pratīyānmadhumehinam ||",
+      "sanskrit_devanagari": "कषायमधुरं पाण्डु रूक्षं मेहति यो नरः।\nवातकोपादसाध्यं तं प्रतीयान्मधुमेहिनम्॥",
+      "transliteration": "kaṣāyamadhuraṃ pāṇḍu rūkṣaṃ mehati yo naraḥ/\nvātakopādasādhyaṃ taṃ pratīyānmadhumehinam//",
       "pada_breaks": [
-        "कषायमधुरं पाण्डु रूक्षं मेहति यो नरः ।",
-        "वातकोपादसाध्यं तं प्रतीयान्मधुमेहिनम् ॥"
+        "कषायमधुरं पाण्डु रूक्षं मेहति यो नरः।",
+        "वातकोपादसाध्यं तं प्रतीयान्मधुमेहिनम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.44 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who passes [urine] astringent-sweet, pale and dry — him, incurable, from aggravation of vāta, one should recognise as a madhumeha patient.",
@@ -4451,8 +4409,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.45",
@@ -4461,14 +4418,14 @@
       "adhyaya": 4,
       "verse_number": "45",
       "sort_order": 45,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इत्येते चत्वारः प्रमेहा वातप्रकोपनिमित्ता व्याख्याता भवन्ति ॥",
-      "transliteration": "ityete catvāraḥ pramehā vātaprakopanimittā vyākhyātā bhavanti ||",
+      "sanskrit_devanagari": "इत्येते चत्वारः प्रमेहा वातप्रकोपनिमित्ता व्याख्याता भवन्ति॥",
+      "transliteration": "ityete catvāraḥ pramehā vātaprakopanimittā vyākhyātā bhavanti//",
       "pada_breaks": [
-        "इत्येते चत्वारः प्रमेहा वातप्रकोपनिमित्ता व्याख्याता भवन्ति ॥"
+        "इत्येते चत्वारः प्रमेहा वातप्रकोपनिमित्ता व्याख्याता भवन्ति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.45 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus these four pramehas caused by aggravation of vāta have been explained.",
@@ -4508,8 +4465,7 @@
             }
           ]
         }
-      },
-      "notes": "Closing prose unit of the vata-prameha verse group, numbered 45 in CSO/SARIT."
+      }
     },
     {
       "id": "CS.NI.4.46",
@@ -4518,14 +4474,14 @@
       "adhyaya": 4,
       "verse_number": "46",
       "sort_order": 46,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "एवं त्रिदोषप्रकोपनिमित्ता विंशतिः प्रमेहा व्याख्याता भवन्ति ॥",
-      "transliteration": "evaṃ tridoṣaprakopanimittā viṃśatiḥ pramehā vyākhyātā bhavanti ||",
+      "sanskrit_devanagari": "एवं त्रिदोषप्रकोपनिमित्ता विंशतिः प्रमेहा व्याख्याता भवन्ति॥",
+      "transliteration": "evaṃ tridoṣaprakopanimittā viṃśatiḥ pramehā vyākhyātā bhavanti//",
       "pada_breaks": [
-        "एवं त्रिदोषप्रकोपनिमित्ता विंशतिः प्रमेहा व्याख्याता भवन्ति ॥"
+        "एवं त्रिदोषप्रकोपनिमित्ता विंशतिः प्रमेहा व्याख्याता भवन्ति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.46 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus the twenty pramehas caused by aggravation of the three doṣas have been explained.",
@@ -4561,8 +4517,7 @@
             }
           ]
         }
-      },
-      "notes": "Closing prose unit numbered 46 in CSO/SARIT."
+      }
     },
     {
       "id": "CS.NI.4.47",
@@ -4571,14 +4526,14 @@
       "adhyaya": 4,
       "verse_number": "47",
       "sort_order": 47,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "त्रयस्तु खलु दोषाः प्रकुपिताः प्रमेहानभिनिर्वर्तयिष्यन्त इमानि पूर्वरूपाणि दर्शयन्ति; तद्यथा --- जटिलीभावं केशेषु, माधुर्यमास्यस्य, करपादयोः सुप्ततादाहौ, मुखतालुकण्ठशोषं, पिपासाम्, आलस्यं, मलं काये, कायच्छिद्रेषूपदेहं, परिदाहं सुप्ततां चाङ्गेषु, षट्पदपिपीलिकाभिश्च शरीरमूत्राभिसरणं, मूत्रे च मूत्रदोषान्, विस्रं शरीरगन्धं, निद्रां, तन्द्रा च सर्वकालमिति ॥",
-      "transliteration": "trayastu khalu doṣāḥ prakupitāḥ pramehānabhinirvartayiṣyanta imāni pūrvarūpāṇi darśayanti; tadyathā --- jaṭilībhāvaṃ keśeṣu, mādhuryamāsyasya, karapādayoḥ suptatādāhau, mukhatālukaṇṭhaśoṣaṃ, pipāsām, ālasyaṃ, malaṃ kāye, kāyacchidreṣūpadehaṃ, paridāhaṃ suptatāṃ cāṅgeṣu, ṣaṭpadapipīlikābhiśca śarīramūtrābhisaraṇaṃ, mūtre ca mūtradoṣān, visraṃ śarīragandhaṃ, nidrāṃ, tandrā ca sarvakālamiti ||",
+      "sanskrit_devanagari": "त्रयस्तु खलु दोषाः प्रकुपिताः प्रमेहानभिनिर्वर्तयिष्यन्त इमानि पूर्वरूपाणि दर्शयन्ति; तद्यथा — जटिलीभावं केशेषु, माधुर्यमास्यस्य, करपादयोः सुप्ततादाहौ, मुखतालुकण्ठशोषं, पिपासाम्, आलस्यं, मलं काये, कायच्छिद्रेषूपदेहं, परिदाहं सुप्ततां चाङ्गेषु, षट्पदपिपीलिकाभिश्च शरीरमूत्राभिसरणं, मूत्रे च मूत्रदोषान्, विस्रं शरीरगन्धं, निद्रां, तन्द्रा च सर्वकालमिति॥",
+      "transliteration": "trayastu khalu doṣāḥ prakupitāḥ pramehānabhinirvartayiṣyanta imāni pūrvarūpāṇi darśayanti; tadyathā---jaṭilībhāvaṃ keśeṣu, mādhuryamāsyasya, karapādayoḥ suptatādāhau, mukhatālukaṇṭhaśoṣaṃ, pipāsām, ālasyaṃ, malaṃ kāye, kāyacchidreṣūpadehaṃ, paridāhaṃ suptatāṃ cāṅgeṣu, ṣaṭpadapipīlikābhiśca śarīramūtrābhisaraṇaṃ, mūtre ca mūtradoṣān, visraṃ śarīragandhaṃ, nidrāṃ, tandrā ca sarvakālamiti//",
       "pada_breaks": [
-        "त्रयस्तु खलु दोषाः प्रकुपिताः प्रमेहानभिनिर्वर्तयिष्यन्त इमानि पूर्वरूपाणि दर्शयन्ति; तद्यथा --- जटिलीभावं केशेषु, माधुर्यमास्यस्य, करपादयोः सुप्ततादाहौ, मुखतालुकण्ठशोषं, पिपासाम्, आलस्यं, मलं काये, कायच्छिद्रेषूपदेहं, परिदाहं सुप्ततां चाङ्गेषु, षट्पदपिपीलिकाभिश्च शरीरमूत्राभिसरणं, मूत्रे च मूत्रदोषान्, विस्रं शरीरगन्धं, निद्रां, तन्द्रा च सर्वकालमिति ॥"
+        "त्रयस्तु खलु दोषाः प्रकुपिताः प्रमेहानभिनिर्वर्तयिष्यन्त इमानि पूर्वरूपाणि दर्शयन्ति; तद्यथा — जटिलीभावं केशेषु, माधुर्यमास्यस्य, करपादयोः सुप्ततादाहौ, मुखतालुकण्ठशोषं, पिपासाम्, आलस्यं, मलं काये, कायच्छिद्रेषूपदेहं, परिदाहं सुप्ततां चाङ्गेषु, षट्पदपिपीलिकाभिश्च शरीरमूत्राभिसरणं, मूत्रे च मूत्रदोषान्, विस्रं शरीरगन्धं, निद्रां, तन्द्रा च सर्वकालमिति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.47 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "The three doṣas, however, aggravated and about to produce the pramehas, show these prodromes (pūrvarūpa); namely: matting of the hair, sweetness of the mouth, numbness and burning of the hands and feet, dryness of mouth, palate and throat, thirst, lassitude, filth on the body, coating in the orifices of the body, burning and numbness in the limbs, swarming of bees and ants over the body and urine, defects of urine in the urine, a visra [foul] odour of the body, sleepiness and drowsiness at all times.",
@@ -4786,8 +4741,7 @@
             }
           ]
         }
-      },
-      "notes": "Prodrome list as sourced; CSO agrees (mādhuryamāsyasya)."
+      }
     },
     {
       "id": "CS.NI.4.48",
@@ -4796,14 +4750,14 @@
       "adhyaya": 4,
       "verse_number": "48",
       "sort_order": 48,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "उपद्रवास्तु खलु प्रमेहिणां तृष्णातीसारज्वरदाहदौर्बल्यारोचकाविपाकाः पूतिमांसपिडकालजीविद्रध्यादयश्च तत्प्रसङ्गाद्भवन्ति ॥",
-      "transliteration": "upadravāstu khalu pramehiṇāṃ tṛṣṇātīsārajvaradāhadaurbalyārocakāvipākāḥ pūtimāṃsapiḍakālajīvidradhyādayaśca tatprasaṅgādbhavanti ||",
+      "sanskrit_devanagari": "उपद्रवास्तु खलु प्रमेहिणां तृष्णातीसारज्वरदाहदौर्बल्यारोचकाविपाकाः पूतिमांसपिडकालजीविद्रध्यादयश्च तत्प्रसङ्गाद्भवन्ति॥",
+      "transliteration": "upadravāstu khalu pramehiṇāṃ tṛṣṇātīsārajvaradāhadaurbalyārocakāvipākāḥ pūtimāṃsapiḍakālajīvidradhyādayaśca tatprasaṅgādbhavanti//",
       "pada_breaks": [
-        "उपद्रवास्तु खलु प्रमेहिणां तृष्णातीसारज्वरदाहदौर्बल्यारोचकाविपाकाः पूतिमांसपिडकालजीविद्रध्यादयश्च तत्प्रसङ्गाद्भवन्ति ॥"
+        "उपद्रवास्तु खलु प्रमेहिणां तृष्णातीसारज्वरदाहदौर्बल्यारोचकाविपाकाः पूतिमांसपिडकालजीविद्रध्यादयश्च तत्प्रसङ्गाद्भवन्ति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.48 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "The complications, however, of prameha patients are thirst, diarrhoea, fever, burning, debility, anorexia and indigestion, and putrid flesh-pustules, alajī, vidradhi [abscess] and the like, arising in association with that [disease].",
@@ -4895,8 +4849,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.49",
@@ -4905,14 +4858,14 @@
       "adhyaya": 4,
       "verse_number": "49",
       "sort_order": 49,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र साध्यान् प्रमेहान् संशोधनोपशमनैर्यथार्हमुपपादयंश्चिकित्सेदिति ॥",
-      "transliteration": "tatra sādhyān pramehān saṃśodhanopaśamanairyathārhamupapādayaṃścikitsediti ||",
+      "sanskrit_devanagari": "तत्र साध्यान् प्रमेहान् संशोधनोपशमनैर्यथार्हमुपपादयंश्चिकित्सेदिति॥",
+      "transliteration": "tatra sādhyān pramehān saṃśodhanopaśamanairyathārhamupapādayaṃścikitsediti//",
       "pada_breaks": [
-        "तत्र साध्यान् प्रमेहान् संशोधनोपशमनैर्यथार्हमुपपादयंश्चिकित्सेदिति ॥"
+        "तत्र साध्यान् प्रमेहान् संशोधनोपशमनैर्यथार्हमुपपादयंश्चिकित्सेदिति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.49 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Therein, one should treat the curable pramehas, applying purificatory (saṃśodhana) and pacificatory (upaśamana) [measures] as appropriate.",
@@ -4964,8 +4917,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.50",
@@ -4974,15 +4926,15 @@
       "adhyaya": 4,
       "verse_number": "50",
       "sort_order": 50,
-      "meter": "Padya",
-      "sanskrit_devanagari": "भवन्ति चात्र ---  गृध्नुमभ्यवहार्येषु स्नानचङ्क्रमणद्विषम् ।\nप्रमेहः क्षिप्रमभ्येति नीडद्रुममिवाण्डजः ॥",
-      "transliteration": "gṛdhnumabhyavahāryeṣu snānacaṅkramaṇadviṣam |\npramehaḥ kṣipramabhyeti nīḍadrumamivāṇḍajaḥ ||",
+      "sanskrit_devanagari": "भवन्ति चात्र — गृध्नुमभ्यवहार्येषु स्नानचङ्क्रमणद्विषम्।\nप्रमेहः क्षिप्रमभ्येति नीडद्रुममिवाण्डजः॥",
+      "transliteration": "bhavanti cātra--- gṛdhnumabhyavahāryeṣu snānacaṅkramaṇadviṣam/\npramehaḥ kṣipramabhyeti nīḍadrumamivāṇḍajaḥ//",
       "pada_breaks": [
-        "भवन्ति चात्र ---  गृध्नुमभ्यवहार्येषु स्नानचङ्क्रमणद्विषम् ।",
-        "प्रमेहः क्षिप्रमभ्येति नीडद्रुममिवाण्डजः ॥"
+        "भवन्ति चात्र — गृध्नुमभ्यवहार्येषु स्नानचङ्क्रमणद्विषम्।",
+        "प्रमेहः क्षिप्रमभ्येति नीडद्रुममिवाण्डजः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.50 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Prameha quickly approaches the man greedy for eatables and averse to bathing and walking about, as a bird [approaches] the tree bearing its nest.",
@@ -5050,8 +5002,7 @@
             }
           ]
         }
-      },
-      "notes": "Rubric 'bhavanti cātra' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration, following earlier convention."
+      }
     },
     {
       "id": "CS.NI.4.51",
@@ -5060,15 +5011,15 @@
       "adhyaya": 4,
       "verse_number": "51",
       "sort_order": 51,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मन्दोत्साहमतिस्थूलमतिस्निग्धं महाशनम् ।\nमृत्युः प्रमेहरूपेण क्षिप्रमादाय गच्छति ॥",
-      "transliteration": "mandotsāhamatisthūlamatisnigdhaṃ mahāśanam |\nmṛtyuḥ prameharūpeṇa kṣipramādāya gacchati ||",
+      "sanskrit_devanagari": "मन्दोत्साहमतिस्थूलमतिस्निग्धं महाशनम्।\nमृत्युः प्रमेहरूपेण क्षिप्रमादाय गच्छति॥",
+      "transliteration": "mandotsāhamatisthūlamatisnigdhaṃ mahāśanam/\nmṛtyuḥ prameharūpeṇa kṣipramādāya gacchati//",
       "pada_breaks": [
-        "मन्दोत्साहमतिस्थूलमतिस्निग्धं महाशनम् ।",
-        "मृत्युः प्रमेहरूपेण क्षिप्रमादाय गच्छति ॥"
+        "मन्दोत्साहमतिस्थूलमतिस्निग्धं महाशनम्।",
+        "मृत्युः प्रमेहरूपेण क्षिप्रमादाय गच्छति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.51 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Death, in the form of prameha, quickly carries off the man of slack energy, excessively fat, excessively unctuous [in diet/body] and a great eater.",
@@ -5116,8 +5067,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.52",
@@ -5126,15 +5076,15 @@
       "adhyaya": 4,
       "verse_number": "52",
       "sort_order": 52,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यस्त्वाहारं शरीरस्य धातुसाम्यकरं नरः ।\nसेवते विविधाश्चान्याश्चेष्टाः स सुखमश्नुते ॥",
-      "transliteration": "yastvāhāraṃ śarīrasya dhātusāmyakaraṃ naraḥ |\nsevate vividhāścānyāśceṣṭāḥ sa sukhamaśnute ||",
+      "sanskrit_devanagari": "यस्त्वाहारं शरीरस्य धातुसाम्यकरं नरः।\nसेवते विविधाश्चान्याश्चेष्टाः स सुखमश्नुते॥",
+      "transliteration": "yastvāhāraṃ śarīrasya dhātusāmyakaraṃ naraḥ/\nsevate vividhāścānyāśceṣṭāḥ sa sukhamaśnute//",
       "pada_breaks": [
-        "यस्त्वाहारं शरीरस्य धातुसाम्यकरं नरः ।",
-        "सेवते विविधाश्चान्याश्चेष्टाः स सुखमश्नुते ॥"
+        "यस्त्वाहारं शरीरस्य धातुसाम्यकरं नरः।",
+        "सेवते विविधाश्चान्याश्चेष्टाः स सुखमश्नुते॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.52 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "But the man who resorts to food that maintains the equilibrium of the dhātus of the body, and to various other activities, attains happiness.",
@@ -5202,8 +5152,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.53",
@@ -5212,15 +5161,16 @@
       "adhyaya": 4,
       "verse_number": "53",
       "sort_order": 53,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तत्र श्लोकाः ---  हेतुर्व्याधिविशेषाणां प्रमेहाणां च कारणम् ।\nदोषधातुसमायोगो रूपं विविधमेव च ॥",
-      "transliteration": "heturvyādhiviśeṣāṇāṃ pramehāṇāṃ ca kāraṇam |\ndoṣadhātusamāyogo rūpaṃ vividhameva ca ||",
+      "sanskrit_devanagari": "तत्र श्लोकाः —\nहेतुर्व्याधिविशेषाणां प्रमेहाणां च कारणम्।\nदोषधातुसमायोगो रूपं विविधमेव च॥",
+      "transliteration": "tatra ślokāḥ---\nheturvyādhiviśeṣāṇāṃ pramehāṇāṃ ca kāraṇam/\ndoṣadhātusamāyogo rūpaṃ vividhameva ca//",
       "pada_breaks": [
-        "तत्र श्लोकाः ---  हेतुर्व्याधिविशेषाणां प्रमेहाणां च कारणम् ।",
-        "दोषधातुसमायोगो रूपं विविधमेव च ॥"
+        "तत्र श्लोकाः —",
+        "हेतुर्व्याधिविशेषाणां प्रमेहाणां च कारणम्।",
+        "दोषधातुसमायोगो रूपं विविधमेव च॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.53 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "[In summary:] the cause of the particular diseases, and the cause of the pramehas; the conjunction of doṣa and dhātu, and the manifold form [of the disease] —",
@@ -5272,8 +5222,7 @@
             }
           ]
         }
-      },
-      "notes": "Rubric 'tatra ślokāḥ' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration, following earlier convention."
+      }
     },
     {
       "id": "CS.NI.4.54",
@@ -5282,15 +5231,15 @@
       "adhyaya": 4,
       "verse_number": "54",
       "sort_order": 54,
-      "meter": "Padya",
-      "sanskrit_devanagari": "दश श्लेष्मकृता यस्मात् प्रमेहाः षट् च पित्तजाः ।\nयथा च वायुश्चतुरः प्रमेहान् कुरुते बली ॥",
-      "transliteration": "daśa śleṣmakṛtā yasmāt pramehāḥ ṣaṭ ca pittajāḥ |\nyathā ca vāyuścaturaḥ pramehān kurute balī ||",
+      "sanskrit_devanagari": "दश श्लेष्मकृता यस्मात् प्रमेहाः षट् च पित्तजाः।\nयथा च वायुश्चतुरः प्रमेहान् कुरुते बली॥",
+      "transliteration": "daśa śleṣmakṛtā yasmāt pramehāḥ ṣaṭ ca pittajāḥ/\nyathā ca vāyuścaturaḥ pramehān kurute balī//",
       "pada_breaks": [
-        "दश श्लेष्मकृता यस्मात् प्रमेहाः षट् च पित्तजाः ।",
-        "यथा च वायुश्चतुरः प्रमेहान् कुरुते बली ॥"
+        "दश श्लेष्मकृता यस्मात् प्रमेहाः षट् च पित्तजाः।",
+        "यथा च वायुश्चतुरः प्रमेहान् कुरुते बली॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.54 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "— how the ten pramehas are made by śleṣma and the six born of pitta, and how strong vāyu makes the four pramehas —",
@@ -5358,8 +5307,7 @@
             }
           ]
         }
-      },
-      "notes": null
+      }
     },
     {
       "id": "CS.NI.4.55",
@@ -5368,15 +5316,15 @@
       "adhyaya": 4,
       "verse_number": "55",
       "sort_order": 55,
-      "meter": "Padya",
-      "sanskrit_devanagari": "साध्यासाध्यविशेषाश्च पूर्वरूपाण्युपद्रवाः ।\nप्रमेहाणां निदानेऽस्मिन् क्रियासूत्रं च भाषितम् ॥",
-      "transliteration": "sādhyāsādhyaviśeṣāśca pūrvarūpāṇyupadravāḥ |\npramehāṇāṃ nidāneasmin kriyāsūtraṃ ca bhāṣitam ||",
+      "sanskrit_devanagari": "साध्यासाध्यविशेषाश्च पूर्वरूपाण्युपद्रवाः।\nप्रमेहाणां निदानेऽस्मिन् क्रियासूत्रं च भाषितम्॥",
+      "transliteration": "sādhyāsādhyaviśeṣāśca pūrvarūpāṇyupadravāḥ/\npramehāṇāṃ nidāne 'asmin kriyāsūtraṃ ca bhāṣitam//",
       "pada_breaks": [
-        "साध्यासाध्यविशेषाश्च पूर्वरूपाण्युपद्रवाः ।",
-        "प्रमेहाणां निदानेऽस्मिन् क्रियासूत्रं च भाषितम् ॥"
+        "साध्यासाध्यविशेषाश्च पूर्वरूपाण्युपद्रवाः।",
+        "प्रमेहाणां निदानेऽस्मिन् क्रियासूत्रं च भाषितम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 4) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.4.55 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "— and the particularities of curable and incurable, the prodromes and the complications, and the outline of treatment of the pramehas, have been stated in this [chapter on] diagnosis.",
@@ -5428,8 +5376,8 @@
             }
           ]
         }
-      },
-      "notes": "Colophon excluded from verse count (ityagniveśakṛte tantre carakapratisaṃskṛte nidānasthāne pramehanidānaṃ nāma caturtho'dhyāyaḥ follows in source colophons; source API name 'pramehavidhāna')."
+      }
     }
-  ]
+  ],
+  "summary_note": "Diagnosis of prameha. Twenty pramehas from vitiation of the three doshas (v.3); the general principle of disease production from cause, dosha and dushya conjunction (v.4); shleshma-prameha: causes (v.5), dosha — shleshma with excess fluidity (v.6), dushyas (v.7), pathogenesis through medas, kleda and mamsa to the urinary channels (v.8), ten qualities giving the names (v.9), the ten shleshma pramehas named (v.10) and their curability (v.11), verses defining each (vv.12-23); pitta-prameha causes, names and qualities (vv.24-26), palliability (v.27) and defining verses (vv.28-35); vata-prameha causes and the four types — vasameha, majjameha, hastimeha, madhumeha (vv.36-37), incurability and names (vv.38-39), defining verses and close of the twenty (vv.40-46); common prodrome (v.47), complications and treatment direction for curable cases (vv.48-49); summary verses on susceptibility and regimen (vv.50-52) and chapter summary (vv.53-55). Complete verse set 1-55 as draft pending print verification; no translation included."
 }

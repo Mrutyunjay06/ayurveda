@@ -7,12 +7,11 @@
   "adhyaya": 2,
   "title_en": "Pushpitakamindriyadhyaya",
   "title_sanskrit": "पुष्पितकमिन्द्रियः अध्यायः",
-  "summary_note": "Pushpita (flowered) arishta by gandha and rasa: pushpa-phala analogy (v.3), arishta never fruitless and death never without arishta (vv.4-5), prajnaparadha in misreading arishta (v.6), announcement (v.7); gandha signs — nana-pushpa-like odour day and night, death within a year (vv.8-9), single-flower, collective, and reversed shubha-ashubha odours (vv.10-12), chandana-kushtha-tagara-aguru-madhu-malya-mutra-purisha-mrita-kunapa odours (v.13), other odours by anumana (v.14), atidesha lakshana (v.15), viyoni-vidura gandha (v.16); rasa signs by anumana — vairasya vs atisvaduta (vv.17-20), flies/lice leaving the virasa body (v.21), flies swarming the atirasika body even after snana-anulepana (v.22); summary (v.23).",
-  "source_edition": "caraka.net, Indriya Sthana Ch. 2 (https://www.caraka.net/ch/5/2, API https://www.caraka.net/api/v1/chapter/5/2) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 9 grouped entries resolved into 23 verses (entries 4-5, 8-16, 17-22 split at '//' boundaries; v.7 source lacks closing '//', double danda supplied); matching verse count 23 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/indriyasthana/2/ (retrieved 2026-12-25, 'runs to 23 verses'); attached rubric 'tatra ślokaḥ' (v.23) retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration; colophon excluded and quoted in v.23 notes; Charaka Samhita Online Pushpitakam Indriyam Adhyaya page cross-checked 2026-12-25 (cached crawl, crawled 2026-12-25) — confirms numbering vv.1-23; no mula copied from CSO; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, SARIT is CC BY-SA 3.0, so re-verify against NSP 1941/SARIT and CSO terms before verified status or public release, as in earlier chapters.",
+  "source_edition": "SARIT TEI carakasamhita.xml (github.com/sarit/SARIT-corpus, Copyright 2014-2018 SARIT, CC BY-SA 3.0; based on NSP 1941 ed.), Indriya Sthana Ch. 2 — root mula IAST transcribed with parent-ID merge for sub-<p> splits; Devanagari generated deterministically from IAST; SARIT notes/variants retained per verse; footnote anchors (&/*) stripped from display text; replaces legacy caraka.net / Charaka Samhita Online draft (CC BY-NC-SA flag cleared); all entries draft pending NSP 1941 print verification.",
   "verification_status": "draft",
   "total_expected_verses": 23,
   "is_sample_subset": false,
-  "updated_at": "2026-12-25T00:00:00Z",
+  "updated_at": "2026-12-27T11:49:28Z",
   "shlokas": [
     {
       "id": "CS.IN.2.1",
@@ -21,15 +20,14 @@
       "adhyaya": 2,
       "verse_number": "1",
       "sort_order": 1,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "अथातः पुष्पितकमिन्द्रियं व्याख्यास्यामः॥",
       "transliteration": "athātaḥ puṣpitakamindriyaṃ vyākhyāsyāmaḥ//",
       "pada_breaks": [
         "अथातः पुष्पितकमिन्द्रियं व्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.1 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "CSO reads 'vyākhyāsyāmaha'; caraka.net 'vyākhyāsyāmaḥ' retained as sourced.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Now, therefore, we shall expound the Indriya [chapter] called Puṣpitaka, 'The flowering [man]'.",
@@ -66,15 +64,14 @@
       "adhyaya": 2,
       "verse_number": "2",
       "sort_order": 2,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः॥",
       "transliteration": "iti ha smāha bhagavānātreyaḥ//",
       "pada_breaks": [
         "इति ह स्माह भगवानात्रेयः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.2 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus indeed spoke the revered Ātreya.",
@@ -107,16 +104,15 @@
       "adhyaya": 2,
       "verse_number": "3",
       "sort_order": 3,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पुष्पं यथा पूर्वरूपं फलस्येह भविष्यतः। तथा लिङ्गमरिष्टाख्यं पूर्वरूपं मरिष्यतः॥",
-      "transliteration": "puṣpaṃ yathā pūrvarūpaṃ phalasyeha bhaviṣyataḥ/ tathā liṅgamariṣṭākhyaṃ pūrvarūpaṃ mariṣyataḥ//",
+      "sanskrit_devanagari": "पुष्पं यथा पूर्वरूपं फलस्येह भविष्यतः।\nतथा लिङ्गमरिष्टाख्यं पूर्वरूपं मरिष्यतः॥",
+      "transliteration": "puṣpaṃ yathā pūrvarūpaṃ phalasyeha bhaviṣyataḥ/\ntathā liṅgamariṣṭākhyaṃ pūrvarūpaṃ mariṣyataḥ//",
       "pada_breaks": [
         "पुष्पं यथा पूर्वरूपं फलस्येह भविष्यतः।",
         "तथा लिङ्गमरिष्टाख्यं पूर्वरूपं मरिष्यतः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.3 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "As a flower here is the prodrome of a future fruit, so a mark called ariṣṭa is the prodrome of one who will die.",
@@ -153,16 +149,15 @@
       "adhyaya": 2,
       "verse_number": "4",
       "sort_order": 4,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अप्येवं तु भवेत् पुष्पं फलेनाननुबन्धि यत्। फलं चापि भवेत् किञ्चिद्यस्य पुष्पं न पूर्वजम्॥",
-      "transliteration": "apyevaṃ tu bhavet puṣpaṃ phalenānanubandhi yat/ phalaṃ cāpi bhavet kiñcidyasya puṣpaṃ na pūrvajam//",
+      "sanskrit_devanagari": "अप्येवं तु भवेत् पुष्पं फलेनाननुबन्धि यत्।\nफलं चापि भवेत् किञ्चिद्यस्य पुष्पं न पूर्वजम्॥",
+      "transliteration": "apyevaṃ tu bhavet puṣpaṃ phalenānanubandhi yat/\nphalaṃ cāpi bhavet kiñcidyasya puṣpaṃ na pūrvajam//",
       "pada_breaks": [
         "अप्येवं तु भवेत् पुष्पं फलेनाननुबन्धि यत्।",
         "फलं चापि भवेत् किञ्चिद्यस्य पुष्पं न पूर्वजम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.4 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Yet a flower may be such that it is not followed by fruit, and some fruit may be such that its flower was not prior [to it].",
@@ -199,16 +194,15 @@
       "adhyaya": 2,
       "verse_number": "5",
       "sort_order": 5,
-      "meter": "Padya",
-      "sanskrit_devanagari": "न त्वरिष्टस्य जातस्य नाशोऽस्ति मरणादृते। मरणं चापि तन्नास्ति यन्नारिष्टपुरःसरम्॥",
-      "transliteration": "na tvariṣṭasya jātasya nāśoasti maraṇādṛte/ maraṇaṃ cāpi tannāsti yannāriṣṭapuraḥsaram//",
+      "sanskrit_devanagari": "न त्वरिष्टस्य जातस्य नाशोऽस्ति मरणादृते।\nमरणं चापि तन्नास्ति यन्नारिष्टपुरःसरम्॥",
+      "transliteration": "na tvariṣṭasya jātasya nāśo 'asti maraṇādṛte/\nmaraṇaṃ cāpi tannāsti yannāriṣṭapuraḥsaram//",
       "pada_breaks": [
         "न त्वरिष्टस्य जातस्य नाशोऽस्ति मरणादृते।",
         "मरणं चापि तन्नास्ति यन्नारिष्टपुरःसरम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.5 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'nāśoasti' (no avagraha) retained as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "But there is no destruction of an ariṣṭa that has arisen except by death, and there is no death that is not preceded by ariṣṭa.",
@@ -245,16 +239,15 @@
       "adhyaya": 2,
       "verse_number": "6",
       "sort_order": 6,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मिथ्यादृष्टमरिष्टाभमनरिष्टमजानता। अरिष्टं वाअप्यसंबुद्धमेतत् प्रज्ञापराधजम्॥",
-      "transliteration": "mithyādṛṣṭamariṣṭābhamanariṣṭamajānatā/ ariṣṭaṃ vāapyasaṃbuddhametat prajñāparādhajam//",
+      "sanskrit_devanagari": "मिथ्यादृष्टमरिष्टाभमनरिष्टमजानता।\nअरिष्टं वा अप्यसंबुद्धमेतत् प्रज्ञापराधजम्॥",
+      "transliteration": "mithyādṛṣṭamariṣṭābhamanariṣṭamajānatā/\nariṣṭaṃ vā 'apyasaṃbuddhametat prajñāparādhajam//",
       "pada_breaks": [
         "मिथ्यादृष्टमरिष्टाभमनरिष्टमजानता।",
-        "अरिष्टं वाअप्यसंबुद्धमेतत् प्रज्ञापराधजम्॥"
+        "अरिष्टं वा अप्यसंबुद्धमेतत् प्रज्ञापराधजम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.6 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'vāapyasaṃbuddham' (CSO vā'pyasambuddham) retained as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Ariṣṭa falsely seen, resembling ariṣṭa, by one not knowing non-ariṣṭa, or ariṣṭa not recognised — this is born of prajñāparādha (error of judgement).",
@@ -291,16 +284,15 @@
       "adhyaya": 2,
       "verse_number": "7",
       "sort_order": 7,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ज्ञानसंबोधनार्थं तु लिङ्गैर्मरणपूर्वजैः। पुष्पितानुपदेक्ष्यामो नरान् बहुविधैर्बहून्॥",
-      "transliteration": "jñānasaṃbodhanārthaṃ tu liṅgairmaraṇapūrvajaiḥ/ puṣpitānupadekṣyāmo narān bahuvidhairbahūn//",
+      "sanskrit_devanagari": "ज्ञानसंबोधनार्थं तु लिङ्गैर्मरणपूर्वजैः।\nपुष्पितानुपदेक्ष्यामो नरान् बहुविधैर्बहून्।",
+      "transliteration": "jñānasaṃbodhanārthaṃ tu liṅgairmaraṇapūrvajaiḥ/\npuṣpitānupadekṣyāmo narān bahuvidhairbahūn/",
       "pada_breaks": [
         "ज्ञानसंबोधनार्थं तु लिङ्गैर्मरणपूर्वजैः।",
-        "पुष्पितानुपदेक्ष्यामो नरान् बहुविधैर्बहून्॥"
+        "पुष्पितानुपदेक्ष्यामो नरान् बहुविधैर्बहून्।"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.7 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source verse ends single '/' with no closing '//'; double danda supplied. CSO reads 'saṃbodhanārthaṃ' for source 'jñānasaṃbodhanārthaṃ'; source retained.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "For the awakening of knowledge, however, by marks preceding death, we shall teach the many kinds of many 'flowering' men.",
@@ -337,16 +329,15 @@
       "adhyaya": 2,
       "verse_number": "8",
       "sort_order": 8,
-      "meter": "Padya",
-      "sanskrit_devanagari": "नानापुष्पोपमो गन्धो यस्य भाति दिवानिशम्। पुष्पितस्य वनस्येव नानाद्रुमलतावतः॥",
-      "transliteration": "nānāpuṣpopamo gandho yasya bhāti divāniśam/ puṣpitasya vanasyeva nānādrumalatāvataḥ//",
+      "sanskrit_devanagari": "नानापुष्पोपमो गन्धो यस्य भाति दिवानिशम्।\nपुष्पितस्य वनस्येव नानाद्रुमलतावतः॥",
+      "transliteration": "nānāpuṣpopamo gandho yasya bhāti divāniśam/\npuṣpitasya vanasyeva nānādrumalatāvataḥ//",
       "pada_breaks": [
         "नानापुष्पोपमो गन्धो यस्य भाति दिवानिशम्।",
         "पुष्पितस्य वनस्येव नानाद्रुमलतावतः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.8 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose smell, resembling various flowers, shines forth day and night, like that of a flowering forest furnished with various trees and creepers —",
@@ -383,16 +374,15 @@
       "adhyaya": 2,
       "verse_number": "9",
       "sort_order": 9,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तमाहुः पुष्पितं धीरा नरं मरणलक्षणैः। स ना संवत्सराद्देहं जहातीति विनिश्चयः॥",
-      "transliteration": "tamāhuḥ puṣpitaṃ dhīrā naraṃ maraṇalakṣaṇaiḥ/ sa nā saṃvatsarāddehaṃ jahātīti viniścayaḥ//",
+      "sanskrit_devanagari": "तमाहुः पुष्पितं धीरा नरं मरणलक्षणैः।\nस ना संवत्सराद्देहं जहातीति विनिश्चयः॥",
+      "transliteration": "tamāhuḥ puṣpitaṃ dhīrā naraṃ maraṇalakṣaṇaiḥ/\nsa nā saṃvatsarāddehaṃ jahātīti viniścayaḥ//",
       "pada_breaks": [
         "तमाहुः पुष्पितं धीरा नरं मरणलक्षणैः।",
         "स ना संवत्सराद्देहं जहातीति विनिश्चयः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.9 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'sa nā saṃvatsarāddehaṃ' (expected sa na saṃvatsarād dehaṃ; Devanagari contains replacement characters) retained as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "him the wise call 'flowering', by marks of death; it is certain that he does not abandon the body [only] after a year [i.e. within a year].",
@@ -429,16 +419,15 @@
       "adhyaya": 2,
       "verse_number": "10",
       "sort_order": 10,
-      "meter": "Padya",
-      "sanskrit_devanagari": "एवमेकैकशः पुष्पैर्यस्य गन्धः समो भवेत्। इष्टैर्वा यदि वाअनिष्टैः स च पुष्पित उच्यते॥",
-      "transliteration": "evamekaikaśaḥ puṣpairyasya gandhaḥ samo bhavet/ iṣṭairvā yadi vāaniṣṭaiḥ sa ca puṣpita ucyate//",
+      "sanskrit_devanagari": "एवमेकैकशः पुष्पैर्यस्य गन्धः समो भवेत्।\nइष्टैर्वा यदि वा अनिष्टैः स च पुष्पित उच्यते॥",
+      "transliteration": "evamekaikaśaḥ puṣpairyasya gandhaḥ samo bhavet/\niṣṭairvā yadi vā 'aniṣṭaiḥ sa ca puṣpita ucyate//",
       "pada_breaks": [
         "एवमेकैकशः पुष्पैर्यस्य गन्धः समो भवेत्।",
-        "इष्टैर्वा यदि वाअनिष्टैः स च पुष्पित उच्यते॥"
+        "इष्टैर्वा यदि वा अनिष्टैः स च पुष्पित उच्यते॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.10 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Likewise, whose smell is the same as flowers one by one, whether pleasant or unpleasant, he too is called 'flowering'.",
@@ -475,16 +464,15 @@
       "adhyaya": 2,
       "verse_number": "11",
       "sort_order": 11,
-      "meter": "Padya",
-      "sanskrit_devanagari": "समासेनाशुभान् गन्धानेकत्वेनाथवा पुनः। आजिघ्रेद्यस्य गात्रेषु तं विद्यात् पुष्पितं भिषक्॥",
-      "transliteration": "samāsenāśubhān gandhānekatvenāthavā punaḥ/ ājighredyasya gātreṣu taṃ vidyāt puṣpitaṃ bhiṣak//",
+      "sanskrit_devanagari": "समासेनाशुभान् गन्धानेकत्वेनाथवा पुनः।\nआजिघ्रेद्यस्य गात्रेषु तं विद्यात् पुष्पितं भिषक्॥",
+      "transliteration": "samāsenāśubhān gandhānekatvenāthavā punaḥ/\nājighredyasya gātreṣu taṃ vidyāt puṣpitaṃ bhiṣak//",
       "pada_breaks": [
         "समासेनाशुभान् गन्धानेकत्वेनाथवा पुनः।",
         "आजिघ्रेद्यस्य गात्रेषु तं विद्यात् पुष्पितं भिषक्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.11 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose inauspicious smells the physician smells in the limbs, in brief collectively or again singly, him the physician should know as 'flowering'.",
@@ -521,16 +509,15 @@
       "adhyaya": 2,
       "verse_number": "12",
       "sort_order": 12,
-      "meter": "Padya",
-      "sanskrit_devanagari": "आपुलुतानाप्लुते काये यस्य गन्धाः शुभाशुभाः। व्यत्यासेनानिमित्ताः स्युः स च पुष्पित उच्यते॥",
-      "transliteration": "āpulutānāplute kāye yasya gandhāḥ śubhāśubhāḥ/ vyatyāsenānimittāḥ syuḥ sa ca puṣpita ucyate//",
+      "sanskrit_devanagari": "आपुलुतानाप्लुते काये यस्य गन्धाः शुभाशुभाः।\nव्यत्यासेनानिमित्ताः स्युः स च पुष्पित उच्यते॥",
+      "transliteration": "āpulutānāplute kāye yasya gandhāḥ śubhāśubhāḥ/\nvyatyāsenānimittāḥ syuḥ sa ca puṣpita ucyate//",
       "pada_breaks": [
         "आपुलुतानाप्लुते काये यस्य गन्धाः शुभाशुभाः।",
         "व्यत्यासेनानिमित्ताः स्युः स च पुष्पित उच्यते॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.12 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "In whose body, bathed or unbathed, pleasant and unpleasant smells occur in alternation, causelessly, he too is called 'flowering'.",
@@ -567,16 +554,15 @@
       "adhyaya": 2,
       "verse_number": "13",
       "sort_order": 13,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तद्यथा-चन्दनं कुष्ठं तगरागुरुणी मधु। माल्यं मूत्रपुरीषे च मृतानि कुणपानि च॥",
-      "transliteration": "tadyathā-candanaṃ kuṣṭhaṃ tagarāguruṇī madhu/ mālyaṃ mūtrapurīṣe ca mṛtāni kuṇapāni ca//",
+      "sanskrit_devanagari": "तद्यथा-चन्दनं कुष्ठं तगरागुरुणी मधु।\nमाल्यं मूत्रपुरीषे च मृतानि कुणपानि च॥",
+      "transliteration": "tadyathā-candanaṃ kuṣṭhaṃ tagarāguruṇī madhu/\nmālyaṃ mūtrapurīṣe ca mṛtāni kuṇapāni ca//",
       "pada_breaks": [
         "तद्यथा-चन्दनं कुष्ठं तगरागुरुणी मधु।",
         "माल्यं मूत्रपुरीषे च मृतानि कुणपानि च॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.13 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Namely: candana (sandalwood), kuṣṭha, tagara, aguru, honey, garland, urine and faeces, and dead [bodies], corpses —",
@@ -625,16 +611,15 @@
       "adhyaya": 2,
       "verse_number": "14",
       "sort_order": 14,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ये चान्ये विविधात्मानो गन्धा विविधयोनयः। तेऽप्यनेनानुमानेन विज्ञेया विकृतिं गताः॥",
-      "transliteration": "ye cānye vividhātmāno gandhā vividhayonayaḥ/ teapyanenānumānena vijñeyā vikṛtiṃ gatāḥ//",
+      "sanskrit_devanagari": "ये चान्ये विविधात्मानो गन्धा विविधयोनयः।\nतेऽप्यनेनानुमानेन विज्ञेया विकृतिं गताः॥",
+      "transliteration": "ye cānye vividhātmāno gandhā vividhayonayaḥ/\nte 'apyanenānumānena vijñeyā vikṛtiṃ gatāḥ//",
       "pada_breaks": [
         "ये चान्ये विविधात्मानो गन्धा विविधयोनयः।",
         "तेऽप्यनेनानुमानेन विज्ञेया विकृतिं गताः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.14 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "and whatever other smells, of various natures and various sources, those too by this inference are to be known as having undergone morbid change.",
@@ -671,16 +656,15 @@
       "adhyaya": 2,
       "verse_number": "15",
       "sort_order": 15,
-      "meter": "Padya",
-      "sanskrit_devanagari": "इदं चाप्यतिदेशार्थं लक्षणं गन्धसंश्रयम्। वक्ष्यामो यदभिज्ञाय भिषङ्नरणमादिशेत्॥",
-      "transliteration": "idaṃ cāpyatideśārthaṃ lakṣaṇaṃ gandhasaṃśrayam/ vakṣyāmo yadabhijñāya bhiṣaṅnaraṇamādiśet//",
+      "sanskrit_devanagari": "इदं चाप्यतिदेशार्थं लक्षणं गन्धसंश्रयम्।\nवक्ष्यामो यदभिज्ञाय भिषङ्नरणमादिशेत्॥",
+      "transliteration": "idaṃ cāpyatideśārthaṃ lakṣaṇaṃ gandhasaṃśrayam/\nvakṣyāmo yadabhijñāya bhiṣaṅnaraṇamādiśet//",
       "pada_breaks": [
         "इदं चाप्यतिदेशार्थं लक्षणं गन्धसंश्रयम्।",
         "वक्ष्यामो यदभिज्ञाय भिषङ्नरणमादिशेत्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.15 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "And this mark residing in smell, for the sake of extension [to similar cases], we shall state, knowing which the physician should declare death.",
@@ -721,16 +705,15 @@
       "adhyaya": 2,
       "verse_number": "16",
       "sort_order": 16,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वियोनिर्विदुरो गन्धो यस्य गात्रेषु जायते। इष्टो वा यदि वाअनिष्टो न स जीवति तां समाम्॥",
-      "transliteration": "viyonirviduro gandho yasya gātreṣu jāyate/ iṣṭo vā yadi vāaniṣṭo na sa jīvati tāṃ samām//",
+      "sanskrit_devanagari": "वियोनिर्विदुरो गन्धो यस्य गात्रेषु जायते।\nइष्टो वा यदि वा अनिष्टो न स जीवति तां समाम्॥",
+      "transliteration": "viyonirviduro gandho yasya gātreṣu jāyate/\niṣṭo vā yadi vā 'aniṣṭo na sa jīvati tāṃ samām//",
       "pada_breaks": [
         "वियोनिर्विदुरो गन्धो यस्य गात्रेषु जायते।",
-        "इष्टो वा यदि वाअनिष्टो न स जीवति तां समाम्॥"
+        "इष्टो वा यदि वा अनिष्टो न स जीवति तां समाम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.16 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose smell arising in the limbs is of alien source and remote [from its proper source], whether pleasant or unpleasant, he does not live that year.",
@@ -767,16 +750,15 @@
       "adhyaya": 2,
       "verse_number": "17",
       "sort_order": 17,
-      "meter": "Padya",
-      "sanskrit_devanagari": "एतावद्गन्धविज्ञानं,रसज्ञानमतः परम्। आतुराणं शरीरेषु वक्ष्यते विधिपूर्वकम्॥",
-      "transliteration": "etāvadgandhavijñānaṃ,rasajñānamataḥ param/ āturāṇaṃ śarīreṣu vakṣyate vidhipūrvakam//",
+      "sanskrit_devanagari": "एतावद्गन्धविज्ञानं,रसज्ञानमतः परम्।\nआतुराणं शरीरेषु वक्ष्यते विधिपूर्वकम्॥",
+      "transliteration": "etāvadgandhavijñānaṃ,rasajñānamataḥ param/\nāturāṇaṃ śarīreṣu vakṣyate vidhipūrvakam//",
       "pada_breaks": [
         "एतावद्गन्धविज्ञानं,रसज्ञानमतः परम्।",
         "आतुराणं शरीरेषु वक्ष्यते विधिपूर्वकम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.17 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'gandhavijñānaṃ,rasajñānam' spacing retained as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "So much is knowledge of smell; knowledge of taste after this will be stated, in due order, in the bodies of patients.",
@@ -813,16 +795,15 @@
       "adhyaya": 2,
       "verse_number": "18",
       "sort_order": 18,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यो रसः प्रकृतिस्थानां नराणां देहसंभवः। स एषां चरमे काले विकारं भजते द्वयम्॥",
-      "transliteration": "yo rasaḥ prakṛtisthānāṃ narāṇāṃ dehasaṃbhavaḥ/ sa eṣāṃ carame kāle vikāraṃ bhajate dvayam//",
+      "sanskrit_devanagari": "यो रसः प्रकृतिस्थानां नराणां देहसंभवः।\nस एषां चरमे काले विकारं भजते द्वयम्॥",
+      "transliteration": "yo rasaḥ prakṛtisthānāṃ narāṇāṃ dehasaṃbhavaḥ/\nsa eṣāṃ carame kāle vikāraṃ bhajate dvayam//",
       "pada_breaks": [
         "यो रसः प्रकृतिस्थानां नराणां देहसंभवः।",
         "स एषां चरमे काले विकारं भजते द्वयम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.18 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The taste which is body-born in men whose [doṣas etc.] are in natural state, that in their final time undergoes a twofold morbid change.",
@@ -863,16 +844,15 @@
       "adhyaya": 2,
       "verse_number": "19",
       "sort_order": 19,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कश्चिदेवास्यवैरस्यमत्यर्थमुपपद्यते। स्वादुत्वमपरश्चापि विपुलं भजते रसः॥",
-      "transliteration": "kaścidevāsyavairasyamatyarthamupapadyate/ svādutvamaparaścāpi vipulaṃ bhajate rasaḥ//",
+      "sanskrit_devanagari": "कश्चिदेवास्यवैरस्यमत्यर्थमुपपद्यते।\nस्वादुत्वमपरश्चापि विपुलं भजते रसः॥",
+      "transliteration": "kaścidevāsyavairasyamatyarthamupapadyate/\nsvādutvamaparaścāpi vipulaṃ bhajate rasaḥ//",
       "pada_breaks": [
         "कश्चिदेवास्यवैरस्यमत्यर्थमुपपद्यते।",
         "स्वादुत्वमपरश्चापि विपुलं भजते रसः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.19 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "In some, extreme tastelessness of the mouth arises; and another taste assumes abundant sweetness.",
@@ -909,16 +889,15 @@
       "adhyaya": 2,
       "verse_number": "20",
       "sort_order": 20,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तमनेनानुमानेन विद्याद्विकृतिमागतम्। मनुष्यो हि मनुष्यस्य कथं रसमवाप्नुयात्॥",
-      "transliteration": "tamanenānumānena vidyādvikṛtimāgatam/ manuṣyo hi manuṣyasya kathaṃ rasamavāpnuyāt//",
+      "sanskrit_devanagari": "तमनेनानुमानेन विद्याद्विकृतिमागतम्।\nमनुष्यो हि मनुष्यस्य कथं रसमवाप्नुयात्॥",
+      "transliteration": "tamanenānumānena vidyādvikṛtimāgatam/\nmanuṣyo hi manuṣyasya kathaṃ rasamavāpnuyāt//",
       "pada_breaks": [
         "तमनेनानुमानेन विद्याद्विकृतिमागतम्।",
         "मनुष्यो हि मनुष्यस्य कथं रसमवाप्नुयात्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.20 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "By this inference one should know him to have undergone morbid change; for how could a man obtain [taste of] the taste of [another] man?",
@@ -955,16 +934,15 @@
       "adhyaya": 2,
       "verse_number": "21",
       "sort_order": 21,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मक्षिकाश्चैव यूकाश्च मशकैः सह। विरसादपसर्पन्ति जन्तोः कायान्मुमूर्षतः॥",
-      "transliteration": "makṣikāścaiva yūkāśca maśakaiḥ saha/ virasādapasarpanti jantoḥ kāyānmumūrṣataḥ//",
+      "sanskrit_devanagari": "मक्षिकाश्चैव यूकाश्च मशकैः सह।\nविरसादपसर्पन्ति जन्तोः कायान्मुमूर्षतः॥",
+      "transliteration": "makṣikāścaiva yūkāśca maśakaiḥ saha/\nvirasādapasarpanti jantoḥ kāyānmumūrṣataḥ//",
       "pada_breaks": [
         "मक्षिकाश्चैव यूकाश्च मशकैः सह।",
         "विरसादपसर्पन्ति जन्तोः कायान्मुमूर्षतः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.21 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Flies, lice and mosquitoes withdraw from the tasteless body of a creature about to die.",
@@ -1001,16 +979,15 @@
       "adhyaya": 2,
       "verse_number": "22",
       "sort_order": 22,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अत्यर्थरसिकं कायं कालपक्वस्य मक्षिकाः। अपि स्नातानुलिप्तस्य भृशमायान्ति सर्वशः॥",
-      "transliteration": "atyartharasikaṃ kāyaṃ kālapakvasya makṣikāḥ/ api snātānuliptasya bhṛśamāyānti sarvaśaḥ//",
+      "sanskrit_devanagari": "अत्यर्थरसिकं कायं कालपक्वस्य मक्षिकाः।\nअपि स्नातानुलिप्तस्य भृशमायान्ति सर्वशः॥",
+      "transliteration": "atyartharasikaṃ kāyaṃ kālapakvasya makṣikāḥ/\napi snātānuliptasya bhṛśamāyānti sarvaśaḥ//",
       "pada_breaks": [
         "अत्यर्थरसिकं कायं कालपक्वस्य मक्षिकाः।",
         "अपि स्नातानुलिप्तस्य भृशमायान्ति सर्वशः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.22 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Flies greatly come from all sides to the extremely tasty body of one ripened by time [kāla], even though bathed and anointed.",
@@ -1051,16 +1028,16 @@
       "adhyaya": 2,
       "verse_number": "23",
       "sort_order": 23,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तत्र श्लोकः--- सामान्येन मयोक्तानि लिङ्गानि रसगन्धयीः। पुष्पितस्य नरस्यैतत्फलं मरणमादिशेत्॥",
-      "transliteration": "sāmānyena mayoktāni liṅgāni rasagandhayīḥ/ puṣpitasya narasyaitatphalaṃ maraṇamādiśet//",
+      "sanskrit_devanagari": "तत्र श्लोकः —\nसामान्येन मयोक्तानि लिङ्गानि रसगन्धयीः।\nपुष्पितस्य नरस्यैतत्फलं मरणमादिशेत्॥",
+      "transliteration": "tatra ślokaḥ---\nsāmānyena mayoktāni liṅgāni rasagandhayīḥ/\npuṣpitasya narasyaitatphalaṃ maraṇamādiśet//",
       "pada_breaks": [
-        "तत्र श्लोकः--- सामान्येन मयोक्तानि लिङ्गानि रसगन्धयीः।",
+        "तत्र श्लोकः —",
+        "सामान्येन मयोक्तानि लिङ्गानि रसगन्धयीः।",
         "पुष्पितस्य नरस्यैतत्फलं मरणमादिशेत्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 2) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.2.23 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Attached rubric 'tatra ślokaḥ' retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration. Source 'rasagandhayīḥ' (expected rasagandhayoḥ) retained as sourced. Colophon excluded: 'ityagniveśakṛte tantre carakapratisaṃskṛte indriyasthāne puṣpitakamindriyaṃ nāma dvitīyo+adhyāyaḥ//2//'.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "In general I have stated the marks in taste and smell; of a 'flowering' man, this fruit — death — one should declare.",
@@ -1090,5 +1067,6 @@
         }
       }
     }
-  ]
+  ],
+  "summary_note": "Pushpita (flowered) arishta by gandha and rasa: pushpa-phala analogy (v.3), arishta never fruitless and death never without arishta (vv.4-5), prajnaparadha in misreading arishta (v.6), announcement (v.7); gandha signs — nana-pushpa-like odour day and night, death within a year (vv.8-9), single-flower, collective, and reversed shubha-ashubha odours (vv.10-12), chandana-kushtha-tagara-aguru-madhu-malya-mutra-purisha-mrita-kunapa odours (v.13), other odours by anumana (v.14), atidesha lakshana (v.15), viyoni-vidura gandha (v.16); rasa signs by anumana — vairasya vs atisvaduta (vv.17-20), flies/lice leaving the virasa body (v.21), flies swarming the atirasika body even after snana-anulepana (v.22); summary (v.23)."
 }

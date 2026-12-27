@@ -7,12 +7,11 @@
   "adhyaya": 1,
   "title_en": "Jvaranidanadhyaya",
   "title_sanskrit": "ज्वरनिदानाध्यायः अध्यायः",
-  "summary_note": "Opening chapter of Nidanasthana. Synonyms of nidana (hetu, nimitta, ayatana, karta, karana, pratyaya, samutthana) and its threefold division — asatmyendriyartha-samyoga, prajnaparadha, parinama (v.3); threefold somatic and twofold psychic diseases (v.4); synonyms of roga (v.5); the five means of knowing a disease — nidana, purvarupa, linga, upashaya, samprapti — each defined, with synonyms of linga and samprapti and the fivefold division of samprapti by sankhya, pradhanya, vidhi, vikalpa and bala-kala-vishesha (vv.6-13); the section's artha-sangraha and the eight diseases born of lobha, abhidroha and kopa to be expounded nidana-first with a sutra-sangraha of treatment (vv.14-15); jvara taken first among bodily disorders and its eight causes — vata, pitta, kapha, the three dvandvas, sannipata and the eighth, agantu (vv.16-18); for vata, pitta and kapha jvara in turn, the provoking factors, the samprapti through amashaya, ushma, rasa and the rasa-sveda channels, and the distinguishing lingas (vv.19-27); mixed-dosha causes and recognising dvandvaja/sannipatika jvara (vv.28-29); agantu jvara from abhighata, abhishanga, abhichara and abhishapa and its later dosha association (vv.30-31); jvara as one, santapa-lakshana, classified two-, three-, four- and sevenfold (v.32); purvarupas of jvara (v.33); jvara from Maheshvara's kopa, king of diseases, present at birth and death (vv.34-35); outline of management — laghu-ashana/apatarpana first, then kashaya-pana and the listed measures as appropriate, and ghrita praised in jirna-jvara with the reasons (vv.36-40); the rule that verse repetition of prose is not blameworthy (v.41); closing summary verses (vv.42-44). Complete verse set 1-44 as draft pending print verification; no translation included.",
-  "source_edition": "caraka.net, Nidana Sthana Ch. 1 (https://www.caraka.net/ch/2/1, API https://www.caraka.net/api/v1/chapter/2/1) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 40 grouped entries: single-numbered units 1-37 kept as numbered (v.12 is one long prose unit whose internal '//' sentence terminators are rendered as line-final single danda, matching CSO sub-numbering 12.1-12.5) and grouped entries 38-40 and 42-44 split by '//' segments into individual verses, giving exactly 44, matching verse count 44 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/nidanasthana/1/ (retrieved 2026-12-25); rubrics 'bhavanti catra' (v.38) and 'tatra shlokah' (v.42) retained in Devanagari with ' --- ', excluded from count, stripped from transliteration; colophon excluded; cross-checked against Charaka Samhita Online Jwara Nidana page (https://www.carakasamhitaonline.com//index.php/Jwara_Nidana, text-fetch retrieved 2026-12-25, page crawled 2026-12-25) for numbering and readings — divergences flagged per-verse, no mula copied from CSO; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, so re-verify against NSP 1941/SARIT (CC BY-SA 3.0) and CSO terms before verified status or public release, as in earlier chapters.",
+  "source_edition": "SARIT TEI carakasamhita.xml (github.com/sarit/SARIT-corpus, Copyright 2014-2018 SARIT, CC BY-SA 3.0; based on NSP 1941 ed.), Nidana Sthana Ch. 1 — root mula IAST transcribed with parent-ID merge for sub-<p> splits; Devanagari generated deterministically from IAST; SARIT notes/variants retained per verse; footnote anchors (&/*) stripped from display text; replaces legacy caraka.net / Charaka Samhita Online draft (CC BY-NC-SA flag cleared); all entries draft pending NSP 1941 print verification.",
   "verification_status": "draft",
   "total_expected_verses": 44,
   "is_sample_subset": false,
-  "updated_at": "2026-12-25T00:00:00Z",
+  "updated_at": "2026-12-27T11:49:28Z",
   "shlokas": [
     {
       "id": "CS.NI.1.1",
@@ -21,14 +20,14 @@
       "adhyaya": 1,
       "verse_number": "1",
       "sort_order": 1,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "अथातो ज्वरनिदानं व्याख्यास्यामः ॥",
-      "transliteration": "athāto jvaranidānaṃ vyākhyāsyāmaḥ ||",
+      "sanskrit_devanagari": "अथातो ज्वरनिदानं व्याख्यास्यामः॥",
+      "transliteration": "athāto jvaranidānaṃ vyākhyāsyāmaḥ//",
       "pada_breaks": [
-        "अथातो ज्वरनिदानं व्याख्यास्यामः ॥"
+        "अथातो ज्वरनिदानं व्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.1 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Now, therefore, we shall expound the nidāna (causation/diagnosis) of jvara (fever).",
@@ -73,14 +72,14 @@
       "adhyaya": 1,
       "verse_number": "2",
       "sort_order": 2,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः ॥",
-      "transliteration": "iti ha smāha bhagavānātreyaḥ ||",
+      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः॥",
+      "transliteration": "iti ha smāha bhagavānātreyaḥ//",
       "pada_breaks": [
-        "इति ह स्माह भगवानात्रेयः ॥"
+        "इति ह स्माह भगवानात्रेयः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.2 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus indeed said the blessed Ātreya (the revered sage-physician Ātreya).",
@@ -125,16 +124,15 @@
       "adhyaya": 1,
       "verse_number": "3",
       "sort_order": 3,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इह खलु हेतुर्निमित्तमायतनं कर्ता कारणं प्रत्ययः समुत्थानं निदानमित्यनर्थान्तरम् ।\nतन्त्रिविधम्---असात्म्येन्द्रियार्थसंयोगः, प्रज्ञापराधः, परिणामश्चेति ॥",
-      "transliteration": "iha khalu heturnimittamāyatanaṃ kartā kāraṇaṃ pratyayaḥ samutthānaṃ nidānamityanarthāntaram |\ntantrividham---asātmyendriyārthasaṃyogaḥ, prajñāparādhaḥ, pariṇāmaśceti ||",
+      "sanskrit_devanagari": "इह खलु हेतुर्निमित्तमायतनं कर्ता कारणं प्रत्ययः समुत्थानं निदानमित्यनर्थान्तरम्।\nतन्त्रिविधम् — असात्म्येन्द्रियार्थसंयोगः, प्रज्ञापराधः, परिणामश्चेति॥",
+      "transliteration": "iha khalu heturnimittamāyatanaṃ kartā kāraṇaṃ pratyayaḥ samutthānaṃ nidānamityanarthāntaram/\ntantrividham---asātmyendriyārthasaṃyogaḥ, prajñāparādhaḥ, pariṇāmaśceti//",
       "pada_breaks": [
-        "इह खलु हेतुर्निमित्तमायतनं कर्ता कारणं प्रत्ययः समुत्थानं निदानमित्यनर्थान्तरम् ।",
-        "तन्त्रिविधम्---असात्म्येन्द्रियार्थसंयोगः, प्रज्ञापराधः, परिणामश्चेति ॥"
+        "इह खलु हेतुर्निमित्तमायतनं कर्ता कारणं प्रत्ययः समुत्थानं निदानमित्यनर्थान्तरम्।",
+        "तन्त्रिविधम् — असात्म्येन्द्रियार्थसंयोगः, प्रज्ञापराधः, परिणामश्चेति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.3 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source reading 'tantrividham' retained as sourced (Charaka Samhita Online cross-check reads tattrividham); verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Here, indeed, hetu (cause), nimitta (occasioning cause), āyatana (source/abode), kartā (agent/doer), kāraṇa (cause/instrument), pratyaya (condition) and samutthāna (origination) are not different in meaning from nidāna (cause). That [nidāna] is threefold: asātmyendriyārtha-saṃyoga (unwholesome conjunction of the senses with their objects), prajñāparādha (error of judgement/intellect) and pariṇāma (transformation [of time/season]).",
@@ -255,14 +253,14 @@
       "adhyaya": 1,
       "verse_number": "4",
       "sort_order": 4,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "अतस्त्रिविधा व्याधयः प्रादुर्भवन्ति-आग्नेयाः, सौम्याः, वायव्याश्च; द्विविधाश्चापरे-राजसाः, तामसाश्च ॥",
-      "transliteration": "atastrividhā vyādhayaḥ prādurbhavanti-āgneyāḥ, saumyāḥ, vāyavyāśca; dvividhāścāpare-rājasāḥ, tāmasāśca ||",
+      "sanskrit_devanagari": "अतस्त्रिविधा व्याधयः प्रादुर्भवन्ति-आग्नेयाः, सौम्याः, वायव्याश्च; द्विविधाश्चापरे-राजसाः, तामसाश्च॥",
+      "transliteration": "atastrividhā vyādhayaḥ prādurbhavanti-āgneyāḥ, saumyāḥ, vāyavyāśca; dvividhāścāpare-rājasāḥ, tāmasāśca//",
       "pada_breaks": [
-        "अतस्त्रिविधा व्याधयः प्रादुर्भवन्ति-आग्नेयाः, सौम्याः, वायव्याश्च; द्विविधाश्चापरे-राजसाः, तामसाश्च ॥"
+        "अतस्त्रिविधा व्याधयः प्रादुर्भवन्ति-आग्नेयाः, सौम्याः, वायव्याश्च; द्विविधाश्चापरे-राजसाः, तामसाश्च॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.4 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "From these, diseases of three kinds arise — āgneya (fiery, pitta-natured), saumya (cool/moist, kapha-natured) and vāyavya (wind-natured, vāta-natured); and others of two kinds — rājasa (rajas-natured) and tāmasa (tamas-natured).",
@@ -339,14 +337,14 @@
       "adhyaya": 1,
       "verse_number": "5",
       "sort_order": 5,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र व्याधिरामयो गद आतङ्को यक्ष्मा ज्वरो विकारो रोग इत्यनर्थान्तरम् ॥",
-      "transliteration": "tatra vyādhirāmayo gada ātaṅko yakṣmā jvaro vikāro roga ityanarthāntaram ||",
+      "sanskrit_devanagari": "तत्र व्याधिरामयो गद आतङ्को यक्ष्मा ज्वरो विकारो रोग इत्यनर्थान्तरम्॥",
+      "transliteration": "tatra vyādhirāmayo gada ātaṅko yakṣmā jvaro vikāro roga ityanarthāntaram//",
       "pada_breaks": [
-        "तत्र व्याधिरामयो गद आतङ्को यक्ष्मा ज्वरो विकारो रोग इत्यनर्थान्तरम् ॥"
+        "तत्र व्याधिरामयो गद आतङ्को यक्ष्मा ज्वरो विकारो रोग इत्यनर्थान्तरम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.5 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "There, vyādhi (disease), āmaya (illness), gada (affliction), ātaṅka (distressing illness), yakṣma (wasting disease/consumption), jvara (fever), vikāra (disorder) and roga (disease) are not different in meaning.",
@@ -411,14 +409,14 @@
       "adhyaya": 1,
       "verse_number": "6",
       "sort_order": 6,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तस्योपलब्धिर्निदानपूर्वरूपलिङ्गोपशयसंप्राप्तितः ॥",
-      "transliteration": "tasyopalabdhirnidānapūrvarūpaliṅgopaśayasaṃprāptitaḥ ||",
+      "sanskrit_devanagari": "तस्योपलब्धिर्निदानपूर्वरूपलिङ्गोपशयसंप्राप्तितः॥",
+      "transliteration": "tasyopalabdhirnidānapūrvarūpaliṅgopaśayasaṃprāptitaḥ//",
       "pada_breaks": [
-        "तस्योपलब्धिर्निदानपूर्वरूपलिङ्गोपशयसंप्राप्तितः ॥"
+        "तस्योपलब्धिर्निदानपूर्वरूपलिङ्गोपशयसंप्राप्तितः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.6 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Knowledge of it [the disease] is from nidāna (cause), pūrvarūpa (premonitory signs), liṅga (manifest signs), upaśaya (relieving factors / therapeutic test) and saṃprāpti (pathogenesis).",
@@ -471,14 +469,14 @@
       "adhyaya": 1,
       "verse_number": "7",
       "sort_order": 7,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र निदानं कारणमित्युक्तमग्रे ॥",
-      "transliteration": "tatra nidānaṃ kāraṇamityuktamagre ||",
+      "sanskrit_devanagari": "तत्र निदानं कारणमित्युक्तमग्रे॥",
+      "transliteration": "tatra nidānaṃ kāraṇamityuktamagre//",
       "pada_breaks": [
-        "तत्र निदानं कारणमित्युक्तमग्रे ॥"
+        "तत्र निदानं कारणमित्युक्तमग्रे॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.7 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Of these, nidāna has already been stated to be kāraṇa (cause).",
@@ -523,14 +521,14 @@
       "adhyaya": 1,
       "verse_number": "8",
       "sort_order": 8,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "पूर्वरूपं प्रागुत्पत्ति लक्षणं व्याधेः ॥",
-      "transliteration": "pūrvarūpaṃ prāgutpatti lakṣaṇaṃ vyādheḥ ||",
+      "sanskrit_devanagari": "पूर्वरूपं प्रागुत्पत्ति लक्षणं व्याधेः॥",
+      "transliteration": "pūrvarūpaṃ prāgutpatti lakṣaṇaṃ vyādheḥ//",
       "pada_breaks": [
-        "पूर्वरूपं प्रागुत्पत्ति लक्षणं व्याधेः ॥"
+        "पूर्वरूपं प्रागुत्पत्ति लक्षणं व्याधेः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.8 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Pūrvarūpa (prodrome) is the sign of a disease before its manifestation.",
@@ -575,15 +573,14 @@
       "adhyaya": 1,
       "verse_number": "9",
       "sort_order": 9,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "प्रादुर्भूतलक्षणं पुनर्लिङ्गम् ।\nतत्र लिङ्गमाकृतिर्लक्षणं चिह्नं संस्थानं व्यञ्जनं रूपमित्यनर्थान्तरम् ॥",
-      "transliteration": "prādurbhūtalakṣaṇaṃ punarliṅgam |\ntatra liṅgamākṛtirlakṣaṇaṃ cihnaṃ saṃsthānaṃ vyañjanaṃ rūpamityanarthāntaram ||",
+      "sanskrit_devanagari": "प्रादुर्भूतलक्षणं पुनर्लिङ्गम्। तत्र लिङ्गमाकृतिर्लक्षणं चिह्नं संस्थानं व्यञ्जनं रूपमित्यनर्थान्तरम्॥",
+      "transliteration": "prādurbhūtalakṣaṇaṃ punarliṅgam/ tatra liṅgamākṛtirlakṣaṇaṃ cihnaṃ saṃsthānaṃ vyañjanaṃ rūpamityanarthāntaram//",
       "pada_breaks": [
-        "प्रादुर्भूतलक्षणं पुनर्लिङ्गम् ।",
-        "तत्र लिङ्गमाकृतिर्लक्षणं चिह्नं संस्थानं व्यञ्जनं रूपमित्यनर्थान्तरम् ॥"
+        "प्रादुर्भूतलक्षणं पुनर्लिङ्गम्। तत्र लिङ्गमाकृतिर्लक्षणं चिह्नं संस्थानं व्यञ्जनं रूपमित्यनर्थान्तरम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.9 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Liṅga (sign), on the other hand, is the sign once it has become manifest. There, liṅga, ākṛti (form/appearance), lakṣaṇa (characteristic mark), cihna (mark), saṃsthāna (configuration), vyañjana (manifesting sign) and rūpa (form/sign) are not different in meaning.",
@@ -664,14 +661,14 @@
       "adhyaya": 1,
       "verse_number": "10",
       "sort_order": 10,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "उपशयः पुनर्हेतुव्याधिविपरीतानां विपरीतार्थकारिणां चौषधाहारविहाराणामुपयोगः सुखानुबन्धः ॥",
-      "transliteration": "upaśayaḥ punarhetuvyādhiviparītānāṃ viparītārthakāriṇāṃ cauṣadhāhāravihārāṇāmupayogaḥ sukhānubandhaḥ ||",
+      "sanskrit_devanagari": "उपशयः पुनर्हेतुव्याधिविपरीतानां विपरीतार्थकारिणां चौषधाहारविहाराणामुपयोगः सुखानुबन्धः॥",
+      "transliteration": "upaśayaḥ punarhetuvyādhiviparītānāṃ viparītārthakāriṇāṃ cauṣadhāhāravihārāṇāmupayogaḥ sukhānubandhaḥ//",
       "pada_breaks": [
-        "उपशयः पुनर्हेतुव्याधिविपरीतानां विपरीतार्थकारिणां चौषधाहारविहाराणामुपयोगः सुखानुबन्धः ॥"
+        "उपशयः पुनर्हेतुव्याधिविपरीतानां विपरीतार्थकारिणां चौषधाहारविहाराणामुपयोगः सुखानुबन्धः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.10 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Upaśaya (relief/therapeutic test), on the other hand, is the use — resulting in ease — of medicines, foods and regimens that are opposite to the cause and to the disease, and also of those that act in a manner opposite [in effect, though seemingly similar].",
@@ -764,15 +761,14 @@
       "adhyaya": 1,
       "verse_number": "11",
       "sort_order": 11,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "संप्राप्तिर्जतिरागतिरित्यनर्थान्तरं व्याधेः ॥",
-      "transliteration": "saṃprāptirjatirāgatirityanarthāntaraṃ vyādheḥ ||",
+      "sanskrit_devanagari": "संप्राप्तिर्जतिरागतिरित्यनर्थान्तरं व्याधेः॥",
+      "transliteration": "saṃprāptirjatirāgatirityanarthāntaraṃ vyādheḥ//",
       "pada_breaks": [
-        "संप्राप्तिर्जतिरागतिरित्यनर्थान्तरं व्याधेः ॥"
+        "संप्राप्तिर्जतिरागतिरित्यनर्थान्तरं व्याधेः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.11 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source reading 'jatir' retained as sourced (CSO cross-check reads jātir); verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Saṃprāpti (pathogenesis), jāti (origination/arising) and āgati (coming into being) of a disease are not different in meaning.",
@@ -817,21 +813,21 @@
       "adhyaya": 1,
       "verse_number": "12",
       "sort_order": 12,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "सा संख्याप्राधान्यविधिविकल्पबलकालविशेषैर्भिद्यते ।\nसंख्या तावद्यथा---अष्टौ ज्वराः, पञ्च गुल्माः, सप्त कुष्ठान्येवमादिः ।\nप्राधान्यं पुनर्दोषाणां तरतमाभ्यामुपलभ्यते ।\nतत्र द्वयोस्तरः, त्रिषु तम इति ।\nविधिर्नाम---द्विविधा व्याधयो जिजागन्तुभेदेन, त्रिविधास्त्रिदोषभेदेन, चतुर्विधाः साध्यासाध्यमृदुदारुणभेदेन ।\nसमवेतानां पुनर्दोषाणामंशांशबलविकल्पो विकल्पोऽस्मिन्नर्थे ।\nबलकालविशेषः पुनर्व्याधीनामृत्वहोरात्राहारकालविधिविनियतो भवति ॥",
-      "transliteration": "sā saṃkhyāprādhānyavidhivikalpabalakālaviśeṣairbhidyate |\nsaṃkhyā tāvadyathā---aṣṭau jvarāḥ, pañca gulmāḥ, sapta kuṣṭhānyevamādiḥ |\nprādhānyaṃ punardoṣāṇāṃ taratamābhyāmupalabhyate |\ntatra dvayostaraḥ, triṣu tama iti |\nvidhirnāma---dvividhā vyādhayo jijāgantubhedena, trividhāstridoṣabhedena, caturvidhāḥ sādhyāsādhyamṛdudāruṇabhedena |\nsamavetānāṃ punardoṣāṇāmaṃśāṃśabalavikalpo vikalpoasminnarthe |\nbalakālaviśeṣaḥ punarvyādhīnāmṛtvahorātrāhārakālavidhiviniyato bhavati ||",
+      "sanskrit_devanagari": "सा संख्याप्राधान्यविधिविकल्पबलकालविशेषैर्भिद्यते॥\nसंख्या तावद्यथा — अष्टौ ज्वराः, पञ्च गुल्माः, सप्त कुष्ठान्येवमादिः॥\nप्राधान्यं पुनर्दोषाणां तरतमाभ्यामुपलभ्यते।\nतत्र द्वयोस्तरः, त्रिषु तम इति॥\nविधिर्नाम — द्विविधा व्याधयो जिजागन्तुभेदेन, त्रिविधास्त्रिदोषभेदेन, चतुर्विधाः साध्यासाध्यमृदुदारुणभेदेन॥\nसमवेतानां पुनर्दोषाणामंशांशबलविकल्पो विकल्पोऽस्मिन्नर्थे॥\nबलकालविशेषः पुनर्व्याधीनामृत्वहोरात्राहारकालविधिविनियतो भवति॥",
+      "transliteration": "sā saṃkhyāprādhānyavidhivikalpabalakālaviśeṣairbhidyate//\nsaṃkhyā tāvadyathā---aṣṭau jvarāḥ, pañca gulmāḥ, sapta kuṣṭhānyevamādiḥ//\nprādhānyaṃ punardoṣāṇāṃ taratamābhyāmupalabhyate/\ntatra dvayostaraḥ, triṣu tama iti//\nvidhirnāma---dvividhā vyādhayo jijāgantubhedena, trividhāstridoṣabhedena, caturvidhāḥ sādhyāsādhyamṛdudāruṇabhedena//\nsamavetānāṃ punardoṣāṇāmaṃśāṃśabalavikalpo vikalpo 'asminnarthe//\nbalakālaviśeṣaḥ punarvyādhīnāmṛtvahorātrāhārakālavidhiviniyato bhavati//",
       "pada_breaks": [
-        "सा संख्याप्राधान्यविधिविकल्पबलकालविशेषैर्भिद्यते ।",
-        "संख्या तावद्यथा---अष्टौ ज्वराः, पञ्च गुल्माः, सप्त कुष्ठान्येवमादिः ।",
-        "प्राधान्यं पुनर्दोषाणां तरतमाभ्यामुपलभ्यते ।",
-        "तत्र द्वयोस्तरः, त्रिषु तम इति ।",
-        "विधिर्नाम---द्विविधा व्याधयो जिजागन्तुभेदेन, त्रिविधास्त्रिदोषभेदेन, चतुर्विधाः साध्यासाध्यमृदुदारुणभेदेन ।",
-        "समवेतानां पुनर्दोषाणामंशांशबलविकल्पो विकल्पोऽस्मिन्नर्थे ।",
-        "बलकालविशेषः पुनर्व्याधीनामृत्वहोरात्राहारकालविधिविनियतो भवति ॥"
+        "सा संख्याप्राधान्यविधिविकल्पबलकालविशेषैर्भिद्यते॥",
+        "संख्या तावद्यथा — अष्टौ ज्वराः, पञ्च गुल्माः, सप्त कुष्ठान्येवमादिः॥",
+        "प्राधान्यं पुनर्दोषाणां तरतमाभ्यामुपलभ्यते।",
+        "तत्र द्वयोस्तरः, त्रिषु तम इति॥",
+        "विधिर्नाम — द्विविधा व्याधयो जिजागन्तुभेदेन, त्रिविधास्त्रिदोषभेदेन, चतुर्विधाः साध्यासाध्यमृदुदारुणभेदेन॥",
+        "समवेतानां पुनर्दोषाणामंशांशबलविकल्पो विकल्पोऽस्मिन्नर्थे॥",
+        "बलकालविशेषः पुनर्व्याधीनामृत्वहोरात्राहारकालविधिविनियतो भवति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.12-1 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Single numbered prose unit as sourced and as numbered in CSO (sub-parts 12.1-12.5 there): internal '//' sentence terminators rendered as line-final single danda, final segment closing with double danda, not split into separate verses. Source reading 'jijāgantubhedena' retained as sourced (CSO cross-check reads nijāgantubhedena); verify against print.",
+      "meter": "Gadya (Prose)",
+      "notes": "SARIT sub-unit/ID merged: Ca.2.1.12-1 | SARIT sub-unit/ID merged: Ca.2.1.12-2 | SARIT sub-unit/ID merged: Ca.2.1.12-3 | SARIT sub-unit/ID merged: Ca.2.1.12-4 | SARIT sub-unit/ID merged: Ca.2.1.12-5",
       "translations": {
         "en": {
           "text": "It [saṃprāpti] is differentiated by the distinctions of saṅkhyā (number), prādhānya (predominance), vidhi (type), vikalpa (combination/proportion) and bala-kāla (strength and time). Saṅkhyā (number) is, for example: eight jvaras (fevers), five gulmas (abdominal swellings/masses), seven kuṣṭhas (skin diseases), and so on. Prādhānya (predominance), on the other hand, is known from the comparative degrees (tara and tama) of the doṣas: there, tara (the comparative, 'more') is [used] for two, and tama (the superlative, 'most') for three. Vidhi (type) means: diseases are twofold by the distinction of nija (endogenous) and āgantu (exogenous); threefold by the distinction of the three doṣas; fourfold by the distinction of sādhya (curable), asādhya (incurable), mṛdu (mild) and dāruṇa (severe). Vikalpa, in this context, is the variation in the strength of the component parts (aṃśāṃśa) of doṣas that have come together. Bala-kāla-viśeṣa (distinction of strength and time), on the other hand, is regulated for diseases by the manner of season, day-and-night and time of food.",
@@ -1144,14 +1140,14 @@
       "adhyaya": 1,
       "verse_number": "13",
       "sort_order": 13,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तस्माद्व्याधीन् भिषगनुपहतसत्त्वबुद्धिर्हेत्वादिभिर्भावैर्यथावदनुबुद्ध्येत ॥",
-      "transliteration": "tasmādvyādhīn bhiṣaganupahatasattvabuddhirhetvādibhirbhāvairyathāvadanubuddhyeta ||",
+      "sanskrit_devanagari": "तस्माद्व्याधीन् भिषगनुपहतसत्त्वबुद्धिर्हेत्वादिभिर्भावैर्यथावदनुबुद्ध्येत॥",
+      "transliteration": "tasmādvyādhīn bhiṣaganupahatasattvabuddhirhetvādibhirbhāvairyathāvadanubuddhyeta//",
       "pada_breaks": [
-        "तस्माद्व्याधीन् भिषगनुपहतसत्त्वबुद्धिर्हेत्वादिभिर्भावैर्यथावदनुबुद्ध्येत ॥"
+        "तस्माद्व्याधीन् भिषगनुपहतसत्त्वबुद्धिर्हेत्वादिभिर्भावैर्यथावदनुबुद्ध्येत॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.13 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Therefore, a physician whose sattva (mind) and buddhi (intellect) are unimpaired should understand diseases properly through factors beginning with hetu (cause).",
@@ -1224,15 +1220,15 @@
       "adhyaya": 1,
       "verse_number": "14",
       "sort_order": 14,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इत्यर्थसंग्रहो निदानस्थानस्योद्दिष्टो भवति ।\nतं विस्तरेणोपदिशन्तो भूयस्तरमतोऽनुव्याख्यास्यामः ॥",
-      "transliteration": "ityarthasaṃgraho nidānasthānasyoddiṣṭo bhavati |\ntaṃ vistareṇopadiśanto bhūyastaramatoanuvyākhyāsyāmaḥ ||",
+      "sanskrit_devanagari": "इत्यर्थसंग्रहो निदानस्थानस्योद्दिष्टो भवति।\nतं विस्तरेणोपदिशन्तो भूयस्तरमतोऽनुव्याख्यास्यामः॥",
+      "transliteration": "ityarthasaṃgraho nidānasthānasyoddiṣṭo bhavati/\ntaṃ vistareṇopadiśanto bhūyastaramato 'anuvyākhyāsyāmaḥ//",
       "pada_breaks": [
-        "इत्यर्थसंग्रहो निदानस्थानस्योद्दिष्टो भवति ।",
-        "तं विस्तरेणोपदिशन्तो भूयस्तरमतोऽनुव्याख्यास्यामः ॥"
+        "इत्यर्थसंग्रहो निदानस्थानस्योद्दिष्टो भवति।",
+        "तं विस्तरेणोपदिशन्तो भूयस्तरमतोऽनुव्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.14 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus the artha-saṅgraha (compendium of topics) of the Nidānasthāna has been indicated. Expounding it in detail, we shall explain it further from here onwards.",
@@ -1305,15 +1301,15 @@
       "adhyaya": 1,
       "verse_number": "15",
       "sort_order": 15,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र प्रथमत एव तावदाद्यांल्लोभाभिद्रोहकोपप्रभवानष्टौ व्याधीन्निदानपूर्वेण क्रमेण व्याख्यास्यामः, तथा सूत्रसंग्रहमात्रं चिकित्सायाः ।\nचिकित्सितेषु चोत्तरकालं यथोपचितविकाराननुव्याख्यास्यामः ॥",
-      "transliteration": "tatra prathamata eva tāvadādyāṃllobhābhidrohakopaprabhavānaṣṭau vyādhīnnidānapūrveṇa krameṇa vyākhyāsyāmaḥ, tathā sūtrasaṃgrahamātraṃ cikitsāyāḥ |\ncikitsiteṣu cottarakālaṃ yathopacitavikārānanuvyākhyāsyāmaḥ ||",
+      "sanskrit_devanagari": "तत्र प्रथमत एव तावदाद्यांल्लोभाभिद्रोहकोपप्रभवानष्टौ व्याधीन्निदानपूर्वेण क्रमेण व्याख्यास्यामः, तथा सूत्रसंग्रहमात्रं चिकित्सायाः।\nचिकित्सितेषु चोत्तरकालं यथोपचितविकाराननुव्याख्यास्यामः॥",
+      "transliteration": "tatra prathamata eva tāvadādyāṃllobhābhidrohakopaprabhavānaṣṭau vyādhīnnidānapūrveṇa krameṇa vyākhyāsyāmaḥ, tathā sūtrasaṃgrahamātraṃ cikitsāyāḥ/\ncikitsiteṣu cottarakālaṃ yathopacitavikārānanuvyākhyāsyāmaḥ//",
       "pada_breaks": [
-        "तत्र प्रथमत एव तावदाद्यांल्लोभाभिद्रोहकोपप्रभवानष्टौ व्याधीन्निदानपूर्वेण क्रमेण व्याख्यास्यामः, तथा सूत्रसंग्रहमात्रं चिकित्सायाः ।",
-        "चिकित्सितेषु चोत्तरकालं यथोपचितविकाराननुव्याख्यास्यामः ॥"
+        "तत्र प्रथमत एव तावदाद्यांल्लोभाभिद्रोहकोपप्रभवानष्टौ व्याधीन्निदानपूर्वेण क्रमेण व्याख्यास्यामः, तथा सूत्रसंग्रहमात्रं चिकित्सायाः।",
+        "चिकित्सितेषु चोत्तरकालं यथोपचितविकाराननुव्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.15 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "There, first of all, we shall expound the first eight diseases arising from lobha (greed), abhidroha (malice/hostility) and kopa (anger), in an order beginning with nidāna (cause), and likewise merely a sūtra-saṅgraha (compendium of aphorisms) of treatment. Later, in the Cikitsita [section], we shall explain the disorders as they have accumulated/developed.",
@@ -1454,14 +1450,14 @@
       "adhyaya": 1,
       "verse_number": "16",
       "sort_order": 16,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इह खलु ज्वर एवादौ विकाराणामुपदिश्यते, तत्प्रथमत्वाच्छारीराणाम् ॥",
-      "transliteration": "iha khalu jvara evādau vikārāṇāmupadiśyate, tatprathamatvācchārīrāṇām ||",
+      "sanskrit_devanagari": "इह खलु ज्वर एवादौ विकाराणामुपदिश्यते, तत्प्रथमत्वाच्छारीराणाम्॥",
+      "transliteration": "iha khalu jvara evādau vikārāṇāmupadiśyate, tatprathamatvācchārīrāṇām//",
       "pada_breaks": [
-        "इह खलु ज्वर एवादौ विकाराणामुपदिश्यते, तत्प्रथमत्वाच्छारीराणाम् ॥"
+        "इह खलु ज्वर एवादौ विकाराणामुपदिश्यते, तत्प्रथमत्वाच्छारीराणाम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.16 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Here, indeed, jvara (fever) alone is taught first among disorders, because it is the first of the bodily [disorders].",
@@ -1526,15 +1522,14 @@
       "adhyaya": 1,
       "verse_number": "17",
       "sort_order": 17,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "अथ खल्वष्टाभ्यः कारणेभ्यो ज्वरः संजायते मनुष्याणां; तद्यथा---वातात्, पित्तात्, कफात्, वातपित्ताभ्यां, वातकफाभ्यां, पित्तकफभ्यां, वातपित्तकफभ्यः, आगन्तोरष्टमात् कारणात् ॥",
-      "transliteration": "atha khalvaṣṭābhyaḥ kāraṇebhyo jvaraḥ saṃjāyate manuṣyāṇāṃ; tadyathā---vātāt, pittāt, kaphāt, vātapittābhyāṃ, vātakaphābhyāṃ, pittakaphabhyāṃ, vātapittakaphabhyaḥ, āgantoraṣṭamāt kāraṇāt ||",
+      "sanskrit_devanagari": "अथ खल्वष्टाभ्यः कारणेभ्यो ज्वरः संजायते मनुष्याणां; तद्यथा — वातात्, पित्तात्, कफात्, वातपित्ताभ्यां, वातकफाभ्यां, पित्तकफभ्यां, वातपित्तकफभ्यः, आगन्तोरष्टमात् कारणात्॥",
+      "transliteration": "atha khalvaṣṭābhyaḥ kāraṇebhyo jvaraḥ saṃjāyate manuṣyāṇāṃ; tadyathā---vātāt, pittāt, kaphāt, vātapittābhyāṃ, vātakaphābhyāṃ, pittakaphabhyāṃ, vātapittakaphabhyaḥ, āgantoraṣṭamāt kāraṇāt//",
       "pada_breaks": [
-        "अथ खल्वष्टाभ्यः कारणेभ्यो ज्वरः संजायते मनुष्याणां; तद्यथा---वातात्, पित्तात्, कफात्, वातपित्ताभ्यां, वातकफाभ्यां, पित्तकफभ्यां, वातपित्तकफभ्यः, आगन्तोरष्टमात् कारणात् ॥"
+        "अथ खल्वष्टाभ्यः कारणेभ्यो ज्वरः संजायते मनुष्याणां; तद्यथा — वातात्, पित्तात्, कफात्, वातपित्ताभ्यां, वातकफाभ्यां, पित्तकफभ्यां, वातपित्तकफभ्यः, आगन्तोरष्टमात् कारणात्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.17 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source reading 'vātapittakaphabhyaḥ' retained as sourced (CSO cross-check reads vātapittakaphebhyaḥ); source Devanagari also carries replacement characters in 'vātapittābhyāṃ' where the IAST is intact, retained as sourced; verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Now, indeed, jvara (fever) arises in human beings from eight causes, namely: from vāta, from pitta, from kapha, from vāta-and-pitta, from vāta-and-kapha, from pitta-and-kapha, from vāta-pitta-and-kapha, and from āgantu (exogenous cause) as the eighth cause.",
@@ -1627,14 +1622,14 @@
       "adhyaya": 1,
       "verse_number": "18",
       "sort_order": 18,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तस्य निदानपूर्वरूपलिङ्गोपशयविशेषाननुव्याख्यास्यामः ॥",
-      "transliteration": "tasya nidānapūrvarūpaliṅgopaśayaviśeṣānanuvyākhyāsyāmaḥ ||",
+      "sanskrit_devanagari": "तस्य निदानपूर्वरूपलिङ्गोपशयविशेषाननुव्याख्यास्यामः॥",
+      "transliteration": "tasya nidānapūrvarūpaliṅgopaśayaviśeṣānanuvyākhyāsyāmaḥ//",
       "pada_breaks": [
-        "तस्य निदानपूर्वरूपलिङ्गोपशयविशेषाननुव्याख्यास्यामः ॥"
+        "तस्य निदानपूर्वरूपलिङ्गोपशयविशेषाननुव्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.18 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "We shall explain in sequence its particular nidāna (cause), pūrvarūpa (prodrome), liṅga (signs) and upaśaya (relieving factors).",
@@ -1687,15 +1682,14 @@
       "adhyaya": 1,
       "verse_number": "19",
       "sort_order": 19,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "रूक्षलघुशीतवमनविरेचनास्थापनशिरोविरेचनातियोगव्यायामवेगसंधारणानशना भिघातव्यवायोद्वेगशोकशोणितातिषेकजागरणविषमशरीरन्यासेभ्योऽतिसेवितेभ्यो वायुः प्रकोपमापद्यते ॥",
-      "transliteration": "rūkṣalaghuśītavamanavirecanāsthāpanaśirovirecanātiyogavyāyāmavegasaṃdhāraṇānaśanā bhighātavyavāyodvegaśokaśoṇitātiṣekajāgaraṇaviṣamaśarīranyāsebhyoatisevitebhyo vāyuḥ prakopamāpadyate ||",
+      "sanskrit_devanagari": "रूक्षलघुशीतवमनविरेचनास्थापनशिरोविरेचनातियोगव्यायामवेगसंधारणानशनाभिघातव्यवायोद्वेगशोकशोणितातिषेकजागरणविषमशरीरन्यासेभ्योऽतिसेवितेभ्यो वायुः प्रकोपमापद्यते॥",
+      "transliteration": "rūkṣalaghuśītavamanavirecanāsthāpanaśirovirecanātiyogavyāyāmavegasaṃdhāraṇānaśanābhighātavyavāyodvegaśokaśoṇitātiṣekajāgaraṇaviṣamaśarīranyāsebhyo 'atisevitebhyo vāyuḥ prakopamāpadyate//",
       "pada_breaks": [
-        "रूक्षलघुशीतवमनविरेचनास्थापनशिरोविरेचनातियोगव्यायामवेगसंधारणानशना भिघातव्यवायोद्वेगशोकशोणितातिषेकजागरणविषमशरीरन्यासेभ्योऽतिसेवितेभ्यो वायुः प्रकोपमापद्यते ॥"
+        "रूक्षलघुशीतवमनविरेचनास्थापनशिरोविरेचनातियोगव्यायामवेगसंधारणानशनाभिघातव्यवायोद्वेगशोकशोणितातिषेकजागरणविषमशरीरन्यासेभ्योऽतिसेवितेभ्यो वायुः प्रकोपमापद्यते॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.19 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source spacing 'anaśanā bhighāta...' retained as sourced (CSO cross-check joins anaśanābhighāta...); verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "From excessive use of dry, light and cold [foods/substances]; excessive application of vamana (emesis), virecana (purgation), āsthāpana (decoction enema) and śirovirecana (head-purgation/nasal evacuation); exercise; suppression of urges; fasting; injury/trauma; sexual intercourse; agitation/anxiety; grief; excessive letting of blood; keeping awake [at night]; and uneven/awkward postures of the body — vāyu (vāta) undergoes provocation.",
@@ -1844,15 +1838,14 @@
       "adhyaya": 1,
       "verse_number": "20",
       "sort_order": 20,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "स यदा प्रकुपितः प्रविश्यामाशयमूष्मणा सह मिश्रीभूयाद्यमाहारपरिणामधातुं रसनामानमन्ववेत्य रसस्वेदवाहानि स्रोतांसि पिधायाग्निमुपहत्य पक्तिस्थानादूष्माणं बहिर्निरस्य केवलं शरीरमनुप्रपद्यते, तदा ज्वरमभिनिर्वर्तयति ॥",
-      "transliteration": "sa yadā prakupitaḥ praviśyāmāśayamūṣmaṇā saha miśrībhūyādyamāhārapariṇāmadhātuṃ rasanāmānamanvavetya rasasvedavāhāni srotāṃsi pidhāyāgnimupahatya paktisthānādūṣmāṇaṃ bahirnirasya kevalaṃ śarīramanuprapadyate, tadā jvaramabhinirvartayati ||",
+      "sanskrit_devanagari": "स यदा प्रकुपितः प्रविश्यामाशयमूष्मणा सह मिश्रीभूयाद्यमाहारपरिणामधातुं रसनामानमन्ववेत्य रसस्वेदवाहानि स्रोतांसि पिधायाग्निमुपहत्य पक्तिस्थानादूष्माणं बहिर्निरस्य केवलं शरीरमनुप्रपद्यते, तदा ज्वरमभिनिर्वर्तयति॥",
+      "transliteration": "sa yadā prakupitaḥ praviśyāmāśayamūṣmaṇā saha miśrībhūyādyamāhārapariṇāmadhātuṃ rasanāmānamanvavetya rasasvedavāhāni srotāṃsi pidhāyāgnimupahatya paktisthānādūṣmāṇaṃ bahirnirasya kevalaṃ śarīramanuprapadyate, tadā jvaramabhinirvartayati//",
       "pada_breaks": [
-        "स यदा प्रकुपितः प्रविश्यामाशयमूष्मणा सह मिश्रीभूयाद्यमाहारपरिणामधातुं रसनामानमन्ववेत्य रसस्वेदवाहानि स्रोतांसि पिधायाग्निमुपहत्य पक्तिस्थानादूष्माणं बहिर्निरस्य केवलं शरीरमनुप्रपद्यते, तदा ज्वरमभिनिर्वर्तयति ॥"
+        "स यदा प्रकुपितः प्रविश्यामाशयमूष्मणा सह मिश्रीभूयाद्यमाहारपरिणामधातुं रसनामानमन्ववेत्य रसस्वेदवाहानि स्रोतांसि पिधायाग्निमुपहत्य पक्तिस्थानादूष्माणं बहिर्निरस्य केवलं शरीरमनुप्रपद्यते, तदा ज्वरमभिनिर्वर्तयति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.20 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source reading 'rasasvedavāhāni' retained as sourced (CSO cross-check reads rasasvedavahāni; cf. vv.23, 26 in source); verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "When it, provoked, enters the āmāśaya (stomach/upper digestive tract), mingles with ūṣman (heat), follows the first dhātu (tissue/element) resulting from the transformation of food, called rasa, blocks the channels carrying rasa and sveda (sweat), impairs agni (digestive fire), expels ūṣman (heat) outward from the place of digestion, and spreads through the whole body — then it produces jvara (fever).",
@@ -2013,15 +2006,14 @@
       "adhyaya": 1,
       "verse_number": "21",
       "sort_order": 21,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तस्येमानि लिङ्गानि भवन्ति; तद्यथा---विषमारम्भविसर्गित्वम्, ऊष्मणो वैषम्यं, तीव्रतनुभावानवस्थानानि ज्वरस्य, जरणान्ते दिवसान्ते निशान्ते घर्मान्ते वा ज्वरस्याभ्यागमनमभिवृद्धिर्वा, विशेषेण परषारुणवर्णत्वं नखनयनवदनमूत्रपुरीषत्वचामत्यर्थं कॢप्तीभावश्च; अनेकविधोपमाश्चलाचलाश्च वेदनास्तेषां तेषामङ्गावयवानां; तद्यथा---पादयोः सुप्तता, पिण्डिकयोरुद्वेष्टनं, जानुनोः केवलानां च सन्धीनां विश्लेषणम्, ऊर्वोः सादः, कटीपार्श्वपृष्ठस्कन्धबाह्वंसोरसां च भग्नरुग्णमृदितमथितचटितावपाटितावनुन्नत्वमिव, हन्वोश्चाप्रसिद्धिः, स्वनश्च कर्णयोः, शङ्खयोर्निस्तोदः, कषायास्यता आस्यवैरस्यं वा, मुखतालुकण्ठशोषः, पिपासा, हृदयग्रहः, शुष्कच्छर्दिः, शुष्ककासः, क्षवथूद्नारविनिग्रहः, अन्नरसखेदः, प्रसेकारोचकाविपाकाः, विषादजृम्भाविनामवेपथुश्रमभ्रमप्रलापप्रजागररोमहर्षदन्तहर्षाः, उष्णाभिप्रायता, निदानोक्तानामनुपशयो विपरीतोपशयश्चेति वातज्वरस्य लिङ्गानि भवन्ति ॥",
-      "transliteration": "tasyemāni liṅgāni bhavanti; tadyathā---viṣamārambhavisargitvam, ūṣmaṇo vaiṣamyaṃ, tīvratanubhāvānavasthānāni jvarasya, jaraṇānte divasānte niśānte gharmānte vā jvarasyābhyāgamanamabhivṛddhirvā, viśeṣeṇa paraṣāruṇavarṇatvaṃ nakhanayanavadanamūtrapurīṣatvacāmatyarthaṃ kḷptībhāvaśca; anekavidhopamāścalācalāśca vedanāsteṣāṃ teṣāmaṅgāvayavānāṃ; tadyathā---pādayoḥ suptatā, piṇḍikayorudveṣṭanaṃ, jānunoḥ kevalānāṃ ca sandhīnāṃ viśleṣaṇam, ūrvoḥ sādaḥ, kaṭīpārśvapṛṣṭhaskandhabāhvaṃsorasāṃ ca bhagnarugṇamṛditamathitacaṭitāvapāṭitāvanunnatvamiva, hanvoścāprasiddhiḥ, svanaśca karṇayoḥ, śaṅkhayornistodaḥ, kaṣāyāsyatā āsyavairasyaṃ vā, mukhatālukaṇṭhaśoṣaḥ, pipāsā, hṛdayagrahaḥ, śuṣkacchardiḥ, śuṣkakāsaḥ, kṣavathūdnāravinigrahaḥ, annarasakhedaḥ, prasekārocakāvipākāḥ, viṣādajṛmbhāvināmavepathuśramabhramapralāpaprajāgararomaharṣadantaharṣāḥ, uṣṇābhiprāyatā, nidānoktānāmanupaśayo viparītopaśayaśceti vātajvarasya liṅgāni bhavanti ||",
+      "sanskrit_devanagari": "तस्येमानि लिङ्गानि भवन्ति; तद्यथा — विषमारम्भविसर्गित्वम्, ऊष्मणो वैषम्यं, तीव्रतनुभावानवस्थानानि ज्वरस्य, जरणान्ते दिवसान्ते निशान्ते घर्मान्ते वा ज्वरस्याभ्यागमनमभिवृद्धिर्वा, विशेषेण परषारुणवर्णत्वं नखनयनवदनमूत्रपुरीषत्वचामत्यर्थं कॢप्तीभावश्च; अनेकविधोपमाश्चलाचलाश्च वेदनास्तेषां तेषामङ्गावयवानां; तद्यथा — पादयोः सुप्तता, पिण्डिकयोरुद्वेष्टनं, जानुनोः केवलानां च सन्धीनां विश्लेषणम्, ऊर्वोः सादः, कटीपार्श्वपृष्ठस्कन्धबाह्वंसोरसां च भग्नरुग्णमृदितमथितचटितावपाटितावनुन्नत्वमिव, हन्वोश्चाप्रसिद्धिः, स्वनश्च कर्णयोः, शङ्खयोर्निस्तोदः, कषायास्यता आस्यवैरस्यं वा, मुखतालुकण्ठशोषः, पिपासा, हृदयग्रहः, शुष्कच्छर्दिः, शुष्ककासः, क्षवथूद्नारविनिग्रहः, अन्नरसखेदः, प्रसेकारोचकाविपाकाः, विषादजृम्भाविनामवेपथुश्रमभ्रमप्रलापप्रजागररोमहर्षदन्तहर्षाः, उष्णाभिप्रायता, निदानोक्तानामनुपशयो विपरीतोपशयश्चेति वातज्वरस्य लिङ्गानि भवन्ति॥",
+      "transliteration": "tasyemāni liṅgāni bhavanti; tadyathā---viṣamārambhavisargitvam, ūṣmaṇo vaiṣamyaṃ, tīvratanubhāvānavasthānāni jvarasya, jaraṇānte divasānte niśānte gharmānte vā jvarasyābhyāgamanamabhivṛddhirvā, viśeṣeṇa paraṣāruṇavarṇatvaṃ nakhanayanavadanamūtrapurīṣatvacāmatyarthaṃ kḷptībhāvaśca; anekavidhopamāścalācalāśca vedanāsteṣāṃ teṣāmaṅgāvayavānāṃ; tadyathā---pādayoḥ suptatā, piṇḍikayorudveṣṭanaṃ, jānunoḥ kevalānāṃ ca sandhīnāṃ viśleṣaṇam, ūrvoḥ sādaḥ, kaṭīpārśvapṛṣṭhaskandhabāhvaṃsorasāṃ ca bhagnarugṇamṛditamathitacaṭitāvapāṭitāvanunnatvamiva, hanvoścāprasiddhiḥ, svanaśca karṇayoḥ, śaṅkhayornistodaḥ, kaṣāyāsyatā āsyavairasyaṃ vā, mukhatālukaṇṭhaśoṣaḥ, pipāsā, hṛdayagrahaḥ, śuṣkacchardiḥ, śuṣkakāsaḥ, kṣavathūdnāravinigrahaḥ, annarasakhedaḥ, prasekārocakāvipākāḥ, viṣādajṛmbhāvināmavepathuśramabhramapralāpaprajāgararomaharṣadantaharṣāḥ, uṣṇābhiprāyatā, nidānoktānāmanupaśayo viparītopaśayaśceti vātajvarasya liṅgāni bhavanti//",
       "pada_breaks": [
-        "तस्येमानि लिङ्गानि भवन्ति; तद्यथा---विषमारम्भविसर्गित्वम्, ऊष्मणो वैषम्यं, तीव्रतनुभावानवस्थानानि ज्वरस्य, जरणान्ते दिवसान्ते निशान्ते घर्मान्ते वा ज्वरस्याभ्यागमनमभिवृद्धिर्वा, विशेषेण परषारुणवर्णत्वं नखनयनवदनमूत्रपुरीषत्वचामत्यर्थं कॢप्तीभावश्च; अनेकविधोपमाश्चलाचलाश्च वेदनास्तेषां तेषामङ्गावयवानां; तद्यथा---पादयोः सुप्तता, पिण्डिकयोरुद्वेष्टनं, जानुनोः केवलानां च सन्धीनां विश्लेषणम्, ऊर्वोः सादः, कटीपार्श्वपृष्ठस्कन्धबाह्वंसोरसां च भग्नरुग्णमृदितमथितचटितावपाटितावनुन्नत्वमिव, हन्वोश्चाप्रसिद्धिः, स्वनश्च कर्णयोः, शङ्खयोर्निस्तोदः, कषायास्यता आस्यवैरस्यं वा, मुखतालुकण्ठशोषः, पिपासा, हृदयग्रहः, शुष्कच्छर्दिः, शुष्ककासः, क्षवथूद्नारविनिग्रहः, अन्नरसखेदः, प्रसेकारोचकाविपाकाः, विषादजृम्भाविनामवेपथुश्रमभ्रमप्रलापप्रजागररोमहर्षदन्तहर्षाः, उष्णाभिप्रायता, निदानोक्तानामनुपशयो विपरीतोपशयश्चेति वातज्वरस्य लिङ्गानि भवन्ति ॥"
+        "तस्येमानि लिङ्गानि भवन्ति; तद्यथा — विषमारम्भविसर्गित्वम्, ऊष्मणो वैषम्यं, तीव्रतनुभावानवस्थानानि ज्वरस्य, जरणान्ते दिवसान्ते निशान्ते घर्मान्ते वा ज्वरस्याभ्यागमनमभिवृद्धिर्वा, विशेषेण परषारुणवर्णत्वं नखनयनवदनमूत्रपुरीषत्वचामत्यर्थं कॢप्तीभावश्च; अनेकविधोपमाश्चलाचलाश्च वेदनास्तेषां तेषामङ्गावयवानां; तद्यथा — पादयोः सुप्तता, पिण्डिकयोरुद्वेष्टनं, जानुनोः केवलानां च सन्धीनां विश्लेषणम्, ऊर्वोः सादः, कटीपार्श्वपृष्ठस्कन्धबाह्वंसोरसां च भग्नरुग्णमृदितमथितचटितावपाटितावनुन्नत्वमिव, हन्वोश्चाप्रसिद्धिः, स्वनश्च कर्णयोः, शङ्खयोर्निस्तोदः, कषायास्यता आस्यवैरस्यं वा, मुखतालुकण्ठशोषः, पिपासा, हृदयग्रहः, शुष्कच्छर्दिः, शुष्ककासः, क्षवथूद्नारविनिग्रहः, अन्नरसखेदः, प्रसेकारोचकाविपाकाः, विषादजृम्भाविनामवेपथुश्रमभ्रमप्रलापप्रजागररोमहर्षदन्तहर्षाः, उष्णाभिप्रायता, निदानोक्तानामनुपशयो विपरीतोपशयश्चेति वातज्वरस्य लिङ्गानि भवन्ति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.21 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source readings 'paraṣāruṇavarṇatvam', 'kḷptībhāvaśca' and 'kṣavathūdnāravinigrahaḥ' retained as sourced (CSO cross-check reads paruṣāruṇavarṇatvam, klṛptībhāvaśca and kṣavathūdgāravinigrahaḥ); verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Its signs are these, namely: irregularity of onset and remission; irregularity of ūṣman (heat); unsettled states of the fever as intense or mild; onset or increase of the fever especially at the end of digestion, at the end of the day, at the end of the night, or at the end of summer; especially rough and reddish-brown colour of the nails, eyes, face, urine, faeces and skin, and excessive cracking/roughness [of them]; and pains in the various parts of the limbs, of many kinds of likeness, moving and fixed — namely: numbness of the feet; cramping/twisting of the calves; loosening of the knees and of all the joints; lassitude of the thighs; a feeling as if the waist, flanks, back, shoulders, arms, shoulder-blades and chest were broken, pained, crushed, churned, cracked, torn apart and pressed down; stiffness/immobility of the jaws; ringing in the ears; pricking pain in the temples; astringent taste in the mouth, or tastelessness of the mouth; dryness of mouth, palate and throat; thirst; constriction/seizing of the heart region; dry vomiting/retching; dry cough; suppression of sneezing and belching; aversion/distress toward food and tastes; [excessive] salivation, anorexia and indigestion; dejection, yawning, bending/flexion [of the body], trembling, fatigue, giddiness, incoherent speech, wakefulness, horripilation and tingling/sensitivity of the teeth; desire for warmth; non-relief by the factors stated as causes and relief by opposite factors — these are the signs of vāta-jvara (fever from vāta).",
@@ -2642,14 +2634,14 @@
       "adhyaya": 1,
       "verse_number": "22",
       "sort_order": 22,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "उष्णाम्ललवणक्षारकटुकाजीर्णभोजनेभ्योऽतिसेवितेभ्यस्तथा तीक्ष्णातपाग्निसंतापश्रमक्रोधविषमाहारेभ्यश्च पित्तं प्रकोपमापद्यते ॥",
-      "transliteration": "uṣṇāmlalavaṇakṣārakaṭukājīrṇabhojanebhyoatisevitebhyastathā tīkṣṇātapāgnisaṃtāpaśramakrodhaviṣamāhārebhyaśca pittaṃ prakopamāpadyate ||",
+      "sanskrit_devanagari": "उष्णाम्ललवणक्षारकटुकाजीर्णभोजनेभ्योऽतिसेवितेभ्यस्तथा तीक्ष्णातपाग्निसंतापश्रमक्रोधविषमाहारेभ्यश्च पित्तं प्रकोपमापद्यते॥",
+      "transliteration": "uṣṇāmlalavaṇakṣārakaṭukājīrṇabhojanebhyo 'atisevitebhyastathā tīkṣṇātapāgnisaṃtāpaśramakrodhaviṣamāhārebhyaśca pittaṃ prakopamāpadyate//",
       "pada_breaks": [
-        "उष्णाम्ललवणक्षारकटुकाजीर्णभोजनेभ्योऽतिसेवितेभ्यस्तथा तीक्ष्णातपाग्निसंतापश्रमक्रोधविषमाहारेभ्यश्च पित्तं प्रकोपमापद्यते ॥"
+        "उष्णाम्ललवणक्षारकटुकाजीर्णभोजनेभ्योऽतिसेवितेभ्यस्तथा तीक्ष्णातपाग्निसंतापश्रमक्रोधविषमाहारेभ्यश्च पित्तं प्रकोपमापद्यते॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.22 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "From excessive use of hot, sour, salty, alkaline and pungent [foods], and of eating during indigestion, and likewise from sharp sun-heat, fire-heat, exertion, anger and irregular food — pitta undergoes provocation.",
@@ -2770,14 +2762,14 @@
       "adhyaya": 1,
       "verse_number": "23",
       "sort_order": 23,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तद्यदा प्रकुपितमामाशयादूष्माणमुपसृज्याद्यमाहारपरिणामधातुं रसनामानमन्ववेत्य रसस्वेदवहानि स्रोतांसि पिधाय द्रवत्वादग्निमुपहत्य पक्तिस्थानादूष्माणं बहिर्निरस्य प्रपीडयत् केवलं शरीरमनुप्रपद्यते, तदा ज्वरमभिनिर्वर्तयति ॥",
-      "transliteration": "tadyadā prakupitamāmāśayādūṣmāṇamupasṛjyādyamāhārapariṇāmadhātuṃ rasanāmānamanvavetya rasasvedavahāni srotāṃsi pidhāya dravatvādagnimupahatya paktisthānādūṣmāṇaṃ bahirnirasya prapīḍayat kevalaṃ śarīramanuprapadyate, tadā jvaramabhinirvartayati ||",
+      "sanskrit_devanagari": "तद्यदा प्रकुपितमामाशयादूष्माणमुपसृज्याद्यमाहारपरिणामधातुं रसनामानमन्ववेत्य रसस्वेदवहानि स्रोतांसि पिधाय द्रवत्वादग्निमुपहत्य पक्तिस्थानादूष्माणं बहिर्निरस्य प्रपीडयत् केवलं शरीरमनुप्रपद्यते, तदा ज्वरमभिनिर्वर्तयति॥",
+      "transliteration": "tadyadā prakupitamāmāśayādūṣmāṇamupasṛjyādyamāhārapariṇāmadhātuṃ rasanāmānamanvavetya rasasvedavahāni srotāṃsi pidhāya dravatvādagnimupahatya paktisthānādūṣmāṇaṃ bahirnirasya prapīḍayat kevalaṃ śarīramanuprapadyate, tadā jvaramabhinirvartayati//",
       "pada_breaks": [
-        "तद्यदा प्रकुपितमामाशयादूष्माणमुपसृज्याद्यमाहारपरिणामधातुं रसनामानमन्ववेत्य रसस्वेदवहानि स्रोतांसि पिधाय द्रवत्वादग्निमुपहत्य पक्तिस्थानादूष्माणं बहिर्निरस्य प्रपीडयत् केवलं शरीरमनुप्रपद्यते, तदा ज्वरमभिनिर्वर्तयति ॥"
+        "तद्यदा प्रकुपितमामाशयादूष्माणमुपसृज्याद्यमाहारपरिणामधातुं रसनामानमन्ववेत्य रसस्वेदवहानि स्रोतांसि पिधाय द्रवत्वादग्निमुपहत्य पक्तिस्थानादूष्माणं बहिर्निरस्य प्रपीडयत् केवलं शरीरमनुप्रपद्यते, तदा ज्वरमभिनिर्वर्तयति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.23 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "When it, provoked, releases ūṣman (heat) from the āmāśaya (stomach/upper digestive tract), follows the first dhātu resulting from the transformation of food, called rasa, blocks the channels carrying rasa and sveda (sweat), impairs agni (digestive fire) by its fluidity, expels ūṣman outward from the place of digestion, and, afflicting/pressing, spreads through the whole body — then it produces jvara (fever).",
@@ -2910,15 +2902,14 @@
       "adhyaya": 1,
       "verse_number": "24",
       "sort_order": 24,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तस्येमानि लिङ्गानि भवन्ति; तद्यथा---युगपदेव केवले शरीरे ज्वरस्याभ्यागमनमभिवृद्धिर्वा भुक्तस्य विदाहकाले मध्यन्दिनेऽर्धरात्रे शरदि वा विशेषेण, कटुकास्यता, घ्राणमुखकण्ठौष्ठतालुपाकः, तृष्णा, मदो, भ्रमो, मूर्च्छा, पित्तच्छ्र्दनम्, अतीसारः, अन्नद्वेषः, सदनं, खेदः, प्रलापः, रक्तकोठाभिनिर्वृत्तिः शरीरे, हरितहारिद्रत्वं नखनयनवदनमूत्रपुरीषत्वचाम्, अत्यर्थमूष्मणस्तीव्रभावः, अतिमात्रं दाहः, शीताभिप्रायता, निदानोक्तानुपशयो विपरीतोपशयश्चेति पित्तज्वरलिङ्गानि भवन्ति ॥",
-      "transliteration": "tasyemāni liṅgāni bhavanti; tadyathā---yugapadeva kevale śarīre jvarasyābhyāgamanamabhivṛddhirvā bhuktasya vidāhakāle madhyandineardharātre śaradi vā viśeṣeṇa, kaṭukāsyatā, ghrāṇamukhakaṇṭhauṣṭhatālupākaḥ, tṛṣṇā, mado, bhramo, mūrcchā, pittacchrdanam, atīsāraḥ, annadveṣaḥ, sadanaṃ, khedaḥ, pralāpaḥ, raktakoṭhābhinirvṛttiḥ śarīre, haritahāridratvaṃ nakhanayanavadanamūtrapurīṣatvacām, atyarthamūṣmaṇastīvrabhāvaḥ, atimātraṃ dāhaḥ, śītābhiprāyatā, nidānoktānupaśayo viparītopaśayaśceti pittajvaraliṅgāni bhavanti ||",
+      "sanskrit_devanagari": "तस्येमानि लिङ्गानि भवन्ति; तद्यथा — युगपदेव केवले शरीरे ज्वरस्याभ्यागमनमभिवृद्धिर्वा भुक्तस्य विदाहकाले मध्यन्दिनेऽर्धरात्रे शरदि वा विशेषेण, कटुकास्यता, घ्राणमुखकण्ठौष्ठतालुपाकः, तृष्णा, मदो, भ्रमो, मूर्च्छा, पित्तच्छ्र्दनम्, अतीसारः, अन्नद्वेषः, सदनं, खेदः, प्रलापः, रक्तकोठाभिनिर्वृत्तिः शरीरे, हरितहारिद्रत्वं नखनयनवदनमूत्रपुरीषत्वचाम्, अत्यर्थमूष्मणस्तीव्रभावः, अतिमात्रं दाहः, शीताभिप्रायता, निदानोक्तानुपशयो विपरीतोपशयश्चेति पित्तज्वरलिङ्गानि भवन्ति॥",
+      "transliteration": "tasyemāni liṅgāni bhavanti; tadyathā---yugapadeva kevale śarīre jvarasyābhyāgamanamabhivṛddhirvā bhuktasya vidāhakāle madhyandine 'ardharātre śaradi vā viśeṣeṇa, kaṭukāsyatā, ghrāṇamukhakaṇṭhauṣṭhatālupākaḥ, tṛṣṇā, mado, bhramo, mūrcchā, pittacchrdanam, atīsāraḥ, annadveṣaḥ, sadanaṃ, khedaḥ, pralāpaḥ, raktakoṭhābhinirvṛttiḥ śarīre, haritahāridratvaṃ nakhanayanavadanamūtrapurīṣatvacām, atyarthamūṣmaṇastīvrabhāvaḥ, atimātraṃ dāhaḥ, śītābhiprāyatā, nidānoktānupaśayo viparītopaśayaśceti pittajvaraliṅgāni bhavanti//",
       "pada_breaks": [
-        "तस्येमानि लिङ्गानि भवन्ति; तद्यथा---युगपदेव केवले शरीरे ज्वरस्याभ्यागमनमभिवृद्धिर्वा भुक्तस्य विदाहकाले मध्यन्दिनेऽर्धरात्रे शरदि वा विशेषेण, कटुकास्यता, घ्राणमुखकण्ठौष्ठतालुपाकः, तृष्णा, मदो, भ्रमो, मूर्च्छा, पित्तच्छ्र्दनम्, अतीसारः, अन्नद्वेषः, सदनं, खेदः, प्रलापः, रक्तकोठाभिनिर्वृत्तिः शरीरे, हरितहारिद्रत्वं नखनयनवदनमूत्रपुरीषत्वचाम्, अत्यर्थमूष्मणस्तीव्रभावः, अतिमात्रं दाहः, शीताभिप्रायता, निदानोक्तानुपशयो विपरीतोपशयश्चेति पित्तज्वरलिङ्गानि भवन्ति ॥"
+        "तस्येमानि लिङ्गानि भवन्ति; तद्यथा — युगपदेव केवले शरीरे ज्वरस्याभ्यागमनमभिवृद्धिर्वा भुक्तस्य विदाहकाले मध्यन्दिनेऽर्धरात्रे शरदि वा विशेषेण, कटुकास्यता, घ्राणमुखकण्ठौष्ठतालुपाकः, तृष्णा, मदो, भ्रमो, मूर्च्छा, पित्तच्छ्र्दनम्, अतीसारः, अन्नद्वेषः, सदनं, खेदः, प्रलापः, रक्तकोठाभिनिर्वृत्तिः शरीरे, हरितहारिद्रत्वं नखनयनवदनमूत्रपुरीषत्वचाम्, अत्यर्थमूष्मणस्तीव्रभावः, अतिमात्रं दाहः, शीताभिप्रायता, निदानोक्तानुपशयो विपरीतोपशयश्चेति पित्तज्वरलिङ्गानि भवन्ति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.24 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source reading 'pittacchrdanam' retained as sourced (CSO cross-check reads pittacchardanam); source Devanagari also carries replacement characters in 'abhivṛddhirvā' where the IAST is intact, retained as sourced; verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Its signs are these, namely: onset or increase of the fever simultaneously in the whole body, especially at the time of vidāha (burning/acid transformation) of what has been eaten, at midday, at midnight, or in autumn; pungent taste in the mouth; pāka (inflammation/suppuration) of the nose, mouth, throat, lips and palate; thirst; intoxication-like confusion (mada); giddiness; fainting; vomiting of pitta (bile); diarrhoea; aversion to food; lassitude; distress/sweating weariness (kheda); incoherent speech; appearance of red koṭha (raised patches/wheals) on the body; green and turmeric-yellow colour of the nails, eyes, face, urine, faeces and skin; excessive intensity of ūṣman (heat); burning in great measure; desire for cold; non-relief by the factors stated as causes and relief by opposite factors — these are the signs of pitta-jvara (fever from pitta).",
@@ -3215,14 +3206,14 @@
       "adhyaya": 1,
       "verse_number": "25",
       "sort_order": 25,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "स्निग्धगुरुमधुरपिच्छिलशीताम्ललवणदिवास्वप्नहर्षाव्यायामेभ्योऽतिसेवितेभ्यः श्लेष्मा प्रकोपमापद्यते ॥",
-      "transliteration": "snigdhagurumadhurapicchilaśītāmlalavaṇadivāsvapnaharṣāvyāyāmebhyoatisevitebhyaḥ śleṣmā prakopamāpadyate ||",
+      "sanskrit_devanagari": "स्निग्धगुरुमधुरपिच्छिलशीताम्ललवणदिवास्वप्नहर्षाव्यायामेभ्योऽतिसेवितेभ्यः श्लेष्मा प्रकोपमापद्यते॥",
+      "transliteration": "snigdhagurumadhurapicchilaśītāmlalavaṇadivāsvapnaharṣāvyāyāmebhyo 'atisevitebhyaḥ śleṣmā prakopamāpadyate//",
       "pada_breaks": [
-        "स्निग्धगुरुमधुरपिच्छिलशीताम्ललवणदिवास्वप्नहर्षाव्यायामेभ्योऽतिसेवितेभ्यः श्लेष्मा प्रकोपमापद्यते ॥"
+        "स्निग्धगुरुमधुरपिच्छिलशीताम्ललवणदिवास्वप्नहर्षाव्यायामेभ्योऽतिसेवितेभ्यः श्लेष्मा प्रकोपमापद्यते॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.25 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "From excessive use of unctuous, heavy, sweet, slimy, cold, sour and salty [foods], daytime sleep, delight/exhilaration and lack of exercise — śleṣman (kapha) undergoes provocation.",
@@ -3311,15 +3302,14 @@
       "adhyaya": 1,
       "verse_number": "26",
       "sort_order": 26,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "स यदा प्रकुपितः प्रविश्यामाशयमूष्मणा सह मिश्रीभूयाद्यमाहारपरिणामधातुं रसनामानमन्बवेत्य रसस्वेदवहानि स्रोतांसि पिधायाग्निमुपहत्य पक्तिस्थानादूष्माणं बहिर्निरस्य प्रपीडयन् केवलं शरीरमनुप्रपद्यते, तदा ज्वरमभिनिर्वर्तयति ॥",
-      "transliteration": "sa yadā prakupitaḥ praviśyāmāśayamūṣmaṇā saha miśrībhūyādyamāhārapariṇāmadhātuṃ rasanāmānamanbavetya rasasvedavahāni srotāṃsi pidhāyāgnimupahatya paktisthānādūṣmāṇaṃ bahirnirasya prapīḍayan kevalaṃ śarīramanuprapadyate, tadā jvaramabhinirvartayati ||",
+      "sanskrit_devanagari": "स यदा प्रकुपितः प्रविश्यामाशयमूष्मणा सह मिश्रीभूयाद्यमाहारपरिणामधातुं रसनामानमन्बवेत्य रसस्वेदवहानि स्रोतांसि पिधायाग्निमुपहत्य पक्तिस्थानादूष्माणं बहिर्निरस्य प्रपीडयन् केवलं शरीरमनुप्रपद्यते, तदा ज्वरमभिनिर्वर्तयति॥",
+      "transliteration": "sa yadā prakupitaḥ praviśyāmāśayamūṣmaṇā saha miśrībhūyādyamāhārapariṇāmadhātuṃ rasanāmānamanbavetya rasasvedavahāni srotāṃsi pidhāyāgnimupahatya paktisthānādūṣmāṇaṃ bahirnirasya prapīḍayan kevalaṃ śarīramanuprapadyate, tadā jvaramabhinirvartayati//",
       "pada_breaks": [
-        "स यदा प्रकुपितः प्रविश्यामाशयमूष्मणा सह मिश्रीभूयाद्यमाहारपरिणामधातुं रसनामानमन्बवेत्य रसस्वेदवहानि स्रोतांसि पिधायाग्निमुपहत्य पक्तिस्थानादूष्माणं बहिर्निरस्य प्रपीडयन् केवलं शरीरमनुप्रपद्यते, तदा ज्वरमभिनिर्वर्तयति ॥"
+        "स यदा प्रकुपितः प्रविश्यामाशयमूष्मणा सह मिश्रीभूयाद्यमाहारपरिणामधातुं रसनामानमन्बवेत्य रसस्वेदवहानि स्रोतांसि पिधायाग्निमुपहत्य पक्तिस्थानादूष्माणं बहिर्निरस्य प्रपीडयन् केवलं शरीरमनुप्रपद्यते, तदा ज्वरमभिनिर्वर्तयति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.26 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source reading 'rasanāmānamanbavetya' retained as sourced (CSO cross-check reads rasanāmānamanvavetya); verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "When it, provoked, enters the āmāśaya (stomach/upper digestive tract), mingles with ūṣman (heat), follows the first dhātu resulting from the transformation of food, called rasa, blocks the channels carrying rasa and sveda (sweat), impairs agni (digestive fire), expels ūṣman outward from the place of digestion, and, afflicting/pressing, spreads through the whole body — then it produces jvara (fever).",
@@ -3448,15 +3438,14 @@
       "adhyaya": 1,
       "verse_number": "27",
       "sort_order": 27,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तस्येमानि लिङ्गानि भवन्ति; तद्यथा---युगपदेव केवले शरीरे ज्वरस्याभ्यागमनमभिवृद्धिर्वा भुक्तमात्रे पूर्वाह्णे पूर्वरात्रे वसन्तकाले वा विशेषेण, गुरुगात्रत्वम्, अनन्नाभिलाषः, श्लेष्मप्रसेकः, मुखमाधुर्यं, हृल्लासः, हृदयोपलेपः, स्तिमितत्वं, छिर्दिः, मृद्वग्निता, निद्राधिक्यं, स्तम्भः, तन्द्रा, कासः, श्वासः, प्रतिश्यायः, शैत्यं, श्वैत्यं च नखनयनवदनमूत्रपुरीषत्वचाम्, अत्यर्थं च शीतपिडका भृशमङ्गेभ्य उत्तिष्ठन्ति, उष्णाभिप्रायता, निदानोक्तानुपशयो निपरीतोपशयश्च; इति (श्लेष्मज्वरलिङ्गानि भवन्ति) ॥",
-      "transliteration": "tasyemāni liṅgāni bhavanti; tadyathā---yugapadeva kevale śarīre jvarasyābhyāgamanamabhivṛddhirvā bhuktamātre pūrvāhṇe pūrvarātre vasantakāle vā viśeṣeṇa, gurugātratvam, anannābhilāṣaḥ, śleṣmaprasekaḥ, mukhamādhuryaṃ, hṛllāsaḥ, hṛdayopalepaḥ, stimitatvaṃ, chirdiḥ, mṛdvagnitā, nidrādhikyaṃ, stambhaḥ, tandrā, kāsaḥ, śvāsaḥ, pratiśyāyaḥ, śaityaṃ, śvaityaṃ ca nakhanayanavadanamūtrapurīṣatvacām, atyarthaṃ ca śītapiḍakā bhṛśamaṅgebhya uttiṣṭhanti, uṣṇābhiprāyatā, nidānoktānupaśayo niparītopaśayaśca; iti (śleṣmajvaraliṅgāni bhavanti) ||",
+      "sanskrit_devanagari": "तस्येमानि लिङ्गानि भवन्ति; तद्यथा — युगपदेव केवले शरीरे ज्वरस्याभ्यागमनमभिवृद्धिर्वा भुक्तमात्रे पूर्वाह्णे पूर्वरात्रे वसन्तकाले वा विशेषेण, गुरुगात्रत्वम्, अनन्नाभिलाषः, श्लेष्मप्रसेकः, मुखमाधुर्यं, हृल्लासः, हृदयोपलेपः, स्तिमितत्वं, छिर्दिः, मृद्वग्निता, निद्राधिक्यं, स्तम्भः, तन्द्रा, कासः, श्वासः, प्रतिश्यायः, शैत्यं, श्वैत्यं च नखनयनवदनमूत्रपुरीषत्वचाम्, अत्यर्थं च शीतपिडका भृशमङ्गेभ्य उत्तिष्ठन्ति, उष्णाभिप्रायता, निदानोक्तानुपशयो निपरीतोपशयश्च; इति (श्लेष्मज्वरलिङ्गानि भवन्ति)॥",
+      "transliteration": "tasyemāni liṅgāni bhavanti; tadyathā---yugapadeva kevale śarīre jvarasyābhyāgamanamabhivṛddhirvā bhuktamātre pūrvāhṇe pūrvarātre vasantakāle vā viśeṣeṇa, gurugātratvam, anannābhilāṣaḥ, śleṣmaprasekaḥ, mukhamādhuryaṃ, hṛllāsaḥ, hṛdayopalepaḥ, stimitatvaṃ, chirdiḥ, mṛdvagnitā, nidrādhikyaṃ, stambhaḥ, tandrā, kāsaḥ, śvāsaḥ, pratiśyāyaḥ, śaityaṃ, śvaityaṃ ca nakhanayanavadanamūtrapurīṣatvacām, atyarthaṃ ca śītapiḍakā bhṛśamaṅgebhya uttiṣṭhanti, uṣṇābhiprāyatā, nidānoktānupaśayo niparītopaśayaśca; iti (śleṣmajvaraliṅgāni bhavanti)//",
       "pada_breaks": [
-        "तस्येमानि लिङ्गानि भवन्ति; तद्यथा---युगपदेव केवले शरीरे ज्वरस्याभ्यागमनमभिवृद्धिर्वा भुक्तमात्रे पूर्वाह्णे पूर्वरात्रे वसन्तकाले वा विशेषेण, गुरुगात्रत्वम्, अनन्नाभिलाषः, श्लेष्मप्रसेकः, मुखमाधुर्यं, हृल्लासः, हृदयोपलेपः, स्तिमितत्वं, छिर्दिः, मृद्वग्निता, निद्राधिक्यं, स्तम्भः, तन्द्रा, कासः, श्वासः, प्रतिश्यायः, शैत्यं, श्वैत्यं च नखनयनवदनमूत्रपुरीषत्वचाम्, अत्यर्थं च शीतपिडका भृशमङ्गेभ्य उत्तिष्ठन्ति, उष्णाभिप्रायता, निदानोक्तानुपशयो निपरीतोपशयश्च; इति (श्लेष्मज्वरलिङ्गानि भवन्ति) ॥"
+        "तस्येमानि लिङ्गानि भवन्ति; तद्यथा — युगपदेव केवले शरीरे ज्वरस्याभ्यागमनमभिवृद्धिर्वा भुक्तमात्रे पूर्वाह्णे पूर्वरात्रे वसन्तकाले वा विशेषेण, गुरुगात्रत्वम्, अनन्नाभिलाषः, श्लेष्मप्रसेकः, मुखमाधुर्यं, हृल्लासः, हृदयोपलेपः, स्तिमितत्वं, छिर्दिः, मृद्वग्निता, निद्राधिक्यं, स्तम्भः, तन्द्रा, कासः, श्वासः, प्रतिश्यायः, शैत्यं, श्वैत्यं च नखनयनवदनमूत्रपुरीषत्वचाम्, अत्यर्थं च शीतपिडका भृशमङ्गेभ्य उत्तिष्ठन्ति, उष्णाभिप्रायता, निदानोक्तानुपशयो निपरीतोपशयश्च; इति (श्लेष्मज्वरलिङ्गानि भवन्ति)॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.27 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source readings 'chirdiḥ' and 'niparītopaśayaśca' retained as sourced (CSO cross-check reads chardiḥ and viparītopaśayaśca); parenthetical closing '(śleṣmajvaraliṅgāni bhavanti)' retained as sourced (also parenthesised in CSO); verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Its signs are these, namely: onset or increase of the fever simultaneously in the whole body, especially immediately after eating, in the forenoon, in the early night, or in spring; heaviness of the body; no desire for food; discharge of śleṣman (kapha/phlegm); sweetness in the mouth; nausea (hṛllāsa); coating/heaviness of the heart region; stiffness/wet immobility (stimitatva); vomiting; slowness/weakness of agni (digestive fire); excessive sleep; stiffness/obstruction; drowsiness; cough; breathlessness; coryza/common cold; coldness; and whiteness of the nails, eyes, face, urine, faeces and skin; and cold piḍakās (eruptions/pustules) rise excessively and severely from the limbs; desire for warmth; non-relief by the factors stated as causes and relief by opposite factors — these are the signs of śleṣma-jvara (fever from kapha).",
@@ -3725,15 +3714,14 @@
       "adhyaya": 1,
       "verse_number": "28",
       "sort_order": 28,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "विषमाशनादनशनादन्नपरिवर्ताद्दतुव्यापत्तेरसात्म्यगन्धोपघ्राणाद्विषोपहतस्य् अ चोदकस्योपयोगाद्गरेभ्यो गिरीणां चोपश्लेषात् स्नेहस्वेदवमनविरेचनास्थापनानुवासनशिरोविरेचनानामयथावत्प्रयोगात् मिथ्यासंसर्जनाद्वा स्त्रीणां च विषमप्रजननात् प्रजातानां च मिथ्योपचाराद् यथोक्तानां च हेतूनां मिश्रीभवाद्यथानिदानं द्वन्द्वानामन्यतमः सर्वे वा त्रयो दोषा युगपत् प्रकोपमापद्यन्ते, ते प्रकुपितास्तयैवानुपूर्व्या ज्वरमभिनिर्वर्तयन्ति ॥",
-      "transliteration": "viṣamāśanādanaśanādannaparivartāddatuvyāpatterasātmyagandhopaghrāṇādviṣopahatasy a codakasyopayogādgarebhyo girīṇāṃ copaśleṣāt snehasvedavamanavirecanāsthāpanānuvāsanaśirovirecanānāmayathāvatprayogāt mithyāsaṃsarjanādvā strīṇāṃ ca viṣamaprajananāt prajātānāṃ ca mithyopacārād yathoktānāṃ ca hetūnāṃ miśrībhavādyathānidānaṃ dvandvānāmanyatamaḥ sarve vā trayo doṣā yugapat prakopamāpadyante, te prakupitāstayaivānupūrvyā jvaramabhinirvartayanti ||",
+      "sanskrit_devanagari": "विषमाशनादनशनादन्नपरिवर्ताद्दतुव्यापत्तेरसात्म्यगन्धोपघ्राणाद्विषोपहतस्य चोदकस्योपयोगाद्गरेभ्यो गिरीणां चोपश्लेषात् स्नेहस्वेदवमनविरेचनास्थापनानुवासनशिरोविरेचनानामयथावत्प्रयोगात् मिथ्यासंसर्जनाद्वा स्त्रीणां च विषमप्रजननात् प्रजातानां च मिथ्योपचाराद् यथोक्तानां च हेतूनां मिश्रीभवाद्यथानिदानं द्वन्द्वानामन्यतमः सर्वे वा त्रयो दोषा युगपत् प्रकोपमापद्यन्ते, ते प्रकुपितास्तयैवानुपूर्व्या ज्वरमभिनिर्वर्तयन्ति॥",
+      "transliteration": "viṣamāśanādanaśanādannaparivartāddatuvyāpatterasātmyagandhopaghrāṇādviṣopahatasya codakasyopayogādgarebhyo girīṇāṃ copaśleṣāt snehasvedavamanavirecanāsthāpanānuvāsanaśirovirecanānāmayathāvatprayogāt mithyāsaṃsarjanādvā strīṇāṃ ca viṣamaprajananāt prajātānāṃ ca mithyopacārād yathoktānāṃ ca hetūnāṃ miśrībhavādyathānidānaṃ dvandvānāmanyatamaḥ sarve vā trayo doṣā yugapat prakopamāpadyante, te prakupitāstayaivānupūrvyā jvaramabhinirvartayanti//",
       "pada_breaks": [
-        "विषमाशनादनशनादन्नपरिवर्ताद्दतुव्यापत्तेरसात्म्यगन्धोपघ्राणाद्विषोपहतस्य् अ चोदकस्योपयोगाद्गरेभ्यो गिरीणां चोपश्लेषात् स्नेहस्वेदवमनविरेचनास्थापनानुवासनशिरोविरेचनानामयथावत्प्रयोगात् मिथ्यासंसर्जनाद्वा स्त्रीणां च विषमप्रजननात् प्रजातानां च मिथ्योपचाराद् यथोक्तानां च हेतूनां मिश्रीभवाद्यथानिदानं द्वन्द्वानामन्यतमः सर्वे वा त्रयो दोषा युगपत् प्रकोपमापद्यन्ते, ते प्रकुपितास्तयैवानुपूर्व्या ज्वरमभिनिर्वर्तयन्ति ॥"
+        "विषमाशनादनशनादन्नपरिवर्ताद्दतुव्यापत्तेरसात्म्यगन्धोपघ्राणाद्विषोपहतस्य चोदकस्योपयोगाद्गरेभ्यो गिरीणां चोपश्लेषात् स्नेहस्वेदवमनविरेचनास्थापनानुवासनशिरोविरेचनानामयथावत्प्रयोगात् मिथ्यासंसर्जनाद्वा स्त्रीणां च विषमप्रजननात् प्रजातानां च मिथ्योपचाराद् यथोक्तानां च हेतूनां मिश्रीभवाद्यथानिदानं द्वन्द्वानामन्यतमः सर्वे वा त्रयो दोषा युगपत् प्रकोपमापद्यन्ते, ते प्रकुपितास्तयैवानुपूर्व्या ज्वरमभिनिर्वर्तयन्ति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.28 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source readings 'annaparivartāddatuvyāpatter' and broken spacing 'viṣopahatasy a codakasyopayogāt' retained as sourced (CSO cross-check reads annaparivartādṛtuvyāpatter and viṣopahatasya codakasyopayogāt); verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "From irregular eating, from fasting, from change of food, from derangement of season, from smelling unwholesome odours, from use of water spoiled by poison, from garas (compounded/artificial poisons), from close contact with mountains, from improper application of snehana (oleation), svedana (sudation), vamana (emesis), virecana (purgation), āsthāpana (decoction enema), anuvāsana (oil enema) and śirovirecana (head-purgation), from faulty saṃsarjana (post-purification dietary regimen), from abnormal delivery in women, from improper care of women who have delivered, and from the mingling of the causes as stated — according to the cause, one or other of the pairs (dvandva, two doṣas together), or all three doṣas together, undergo provocation simultaneously; provoked, they produce jvara (fever) in that very sequence.",
@@ -4018,14 +4006,14 @@
       "adhyaya": 1,
       "verse_number": "29",
       "sort_order": 29,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र तथोक्तानां ज्वरलिङ्गानां मिश्रीभावविशेषदर्शनाद्द्वान्द्विकमन्यतमं ज्वरं सान्निपातिकं वा विद्यात् ॥",
-      "transliteration": "tatra tathoktānāṃ jvaraliṅgānāṃ miśrībhāvaviśeṣadarśanāddvāndvikamanyatamaṃ jvaraṃ sānnipātikaṃ vā vidyāt ||",
+      "sanskrit_devanagari": "तत्र तथोक्तानां ज्वरलिङ्गानां मिश्रीभावविशेषदर्शनाद्द्वान्द्विकमन्यतमं ज्वरं सान्निपातिकं वा विद्यात्॥",
+      "transliteration": "tatra tathoktānāṃ jvaraliṅgānāṃ miśrībhāvaviśeṣadarśanāddvāndvikamanyatamaṃ jvaraṃ sānnipātikaṃ vā vidyāt//",
       "pada_breaks": [
-        "तत्र तथोक्तानां ज्वरलिङ्गानां मिश्रीभावविशेषदर्शनाद्द्वान्द्विकमन्यतमं ज्वरं सान्निपातिकं वा विद्यात् ॥"
+        "तत्र तथोक्तानां ज्वरलिङ्गानां मिश्रीभावविशेषदर्शनाद्द्वान्द्विकमन्यतमं ज्वरं सान्निपातिकं वा विद्यात्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.29 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "There, from seeing the particular mingling of the fever-signs as stated, one should recognise one or other dvandvaja (two-doṣa) fever, or a sānnipātika (all-three-doṣa) fever.",
@@ -4098,16 +4086,16 @@
       "adhyaya": 1,
       "verse_number": "30",
       "sort_order": 30,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "अभिघाताभिषङ्गाभिचाराभिशापेभ्य आगन्तुर्हि व्यथापूर्वोऽष्टमो ज्वरो भवति ।\nस किंचित्कालमागन्तुः केवलो भूत्वा पश्चाद्दोषैरनुबध्यते ।\nतत्राभिघातजो वायुना दुष्टशोणिताधिष्ठानेन, अभिषङ्गजः पुनर्वातपित्ताभ्याम्, अभिचाराभिशापजौ तु सन्निपातेनानुबध्येते ॥",
-      "transliteration": "abhighātābhiṣaṅgābhicārābhiśāpebhya āganturhi vyathāpūrvoaṣṭamo jvaro bhavati |\nsa kiṃcitkālamāgantuḥ kevalo bhūtvā paścāddoṣairanubadhyate |\ntatrābhighātajo vāyunā duṣṭaśoṇitādhiṣṭhānena, abhiṣaṅgajaḥ punarvātapittābhyām, abhicārābhiśāpajau tu sannipātenānubadhyete ||",
+      "sanskrit_devanagari": "अभिघाताभिषङ्गाभिचाराभिशापेभ्य आगन्तुर्हि व्यथापूर्वोऽष्टमो ज्वरो भवति।\nस किंचित्कालमागन्तुः केवलो भूत्वा पश्चाद्दोषैरनुबध्यते।\nतत्राभिघातजो वायुना दुष्टशोणिताधिष्ठानेन, अभिषङ्गजः पुनर्वातपित्ताभ्याम्, अभिचाराभिशापजौ तु सन्निपातेनानुबध्येते॥",
+      "transliteration": "abhighātābhiṣaṅgābhicārābhiśāpebhya āganturhi vyathāpūrvo 'aṣṭamo jvaro bhavati/\nsa kiṃcitkālamāgantuḥ kevalo bhūtvā paścāddoṣairanubadhyate/\ntatrābhighātajo vāyunā duṣṭaśoṇitādhiṣṭhānena, abhiṣaṅgajaḥ punarvātapittābhyām, abhicārābhiśāpajau tu sannipātenānubadhyete//",
       "pada_breaks": [
-        "अभिघाताभिषङ्गाभिचाराभिशापेभ्य आगन्तुर्हि व्यथापूर्वोऽष्टमो ज्वरो भवति ।",
-        "स किंचित्कालमागन्तुः केवलो भूत्वा पश्चाद्दोषैरनुबध्यते ।",
-        "तत्राभिघातजो वायुना दुष्टशोणिताधिष्ठानेन, अभिषङ्गजः पुनर्वातपित्ताभ्याम्, अभिचाराभिशापजौ तु सन्निपातेनानुबध्येते ॥"
+        "अभिघाताभिषङ्गाभिचाराभिशापेभ्य आगन्तुर्हि व्यथापूर्वोऽष्टमो ज्वरो भवति।",
+        "स किंचित्कालमागन्तुः केवलो भूत्वा पश्चाद्दोषैरनुबध्यते।",
+        "तत्राभिघातजो वायुना दुष्टशोणिताधिष्ठानेन, अभिषङ्गजः पुनर्वातपित्ताभ्याम्, अभिचाराभिशापजौ तु सन्निपातेनानुबध्येते॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.30 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "From abhighāta (trauma/injury), abhiṣaṅga (affliction by external influence/possession-like seizure), abhicāra (hostile ritual act/sorcery) and abhiśāpa (curse), indeed, the eighth jvara (fever), āgantu (exogenous), arises, preceded by vyathā (pain/distress). For some time it remains āgantu alone, and afterwards becomes associated with the doṣas. There, the one arising from abhighāta becomes associated with vāyu, whose seat is vitiated blood; the one arising from abhiṣaṅga, on the other hand, with vāta and pitta; and the two arising from abhicāra and abhiśāpa become associated with sannipāta (all three doṣas together).",
@@ -4268,15 +4256,15 @@
       "adhyaya": 1,
       "verse_number": "31",
       "sort_order": 31,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "स सप्तविधाज्ज्वराद्विशिष्टलिङ्गोपक्रमसमुत्थानत्वाद्विशिष्टो वेदितव्यः, कर्मणा साधारणेन चोपचर्यते ।\nइत्यष्टविधा ज्वरप्रकृतिरुक्ता ॥",
-      "transliteration": "sa saptavidhājjvarādviśiṣṭaliṅgopakramasamutthānatvādviśiṣṭo veditavyaḥ, karmaṇā sādhāraṇena copacaryate |\nityaṣṭavidhā jvaraprakṛtiruktā ||",
+      "sanskrit_devanagari": "स सप्तविधाज्ज्वराद्विशिष्टलिङ्गोपक्रमसमुत्थानत्वाद्विशिष्टो वेदितव्यः, कर्मणा साधारणेन चोपचर्यते।\nइत्यष्टविधा ज्वरप्रकृतिरुक्ता॥",
+      "transliteration": "sa saptavidhājjvarādviśiṣṭaliṅgopakramasamutthānatvādviśiṣṭo veditavyaḥ, karmaṇā sādhāraṇena copacaryate/\nityaṣṭavidhā jvaraprakṛtiruktā//",
       "pada_breaks": [
-        "स सप्तविधाज्ज्वराद्विशिष्टलिङ्गोपक्रमसमुत्थानत्वाद्विशिष्टो वेदितव्यः, कर्मणा साधारणेन चोपचर्यते ।",
-        "इत्यष्टविधा ज्वरप्रकृतिरुक्ता ॥"
+        "स सप्तविधाज्ज्वराद्विशिष्टलिङ्गोपक्रमसमुत्थानत्वाद्विशिष्टो वेदितव्यः, कर्मणा साधारणेन चोपचर्यते।",
+        "इत्यष्टविधा ज्वरप्रकृतिरुक्ता॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.31 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "It should be known as distinct from the sevenfold jvara (fever), because its signs, treatment and origination are distinct, and it is treated by ordinary/general management. Thus the eightfold prakṛti (nature/classification) of jvara has been stated.",
@@ -4369,16 +4357,16 @@
       "adhyaya": 1,
       "verse_number": "32",
       "sort_order": 32,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "ज्वरस्त्वेक एव संतापलक्षणः ।\nतमेवाभिप्रायविशेषाद्द्विविधमाचक्षते, निजागन्तुविशेषाच्च ।\nतत्र निजं द्विविधं त्रिविधं चतुर्विधं सप्तविधं चाहुर्भिषजो वातादिविकल्पात् ॥",
-      "transliteration": "jvarastveka eva saṃtāpalakṣaṇaḥ |\ntamevābhiprāyaviśeṣāddvividhamācakṣate, nijāgantuviśeṣācca |\ntatra nijaṃ dvividhaṃ trividhaṃ caturvidhaṃ saptavidhaṃ cāhurbhiṣajo vātādivikalpāt ||",
+      "sanskrit_devanagari": "ज्वरस्त्वेक एव संतापलक्षणः।\nतमेवाभिप्रायविशेषाद्द्विविधमाचक्षते, निजागन्तुविशेषाच्च।\nतत्र निजं द्विविधं त्रिविधं चतुर्विधं सप्तविधं चाहुर्भिषजो वातादिविकल्पात्॥",
+      "transliteration": "jvarastveka eva saṃtāpalakṣaṇaḥ/\ntamevābhiprāyaviśeṣāddvividhamācakṣate, nijāgantuviśeṣācca/\ntatra nijaṃ dvividhaṃ trividhaṃ caturvidhaṃ saptavidhaṃ cāhurbhiṣajo vātādivikalpāt//",
       "pada_breaks": [
-        "ज्वरस्त्वेक एव संतापलक्षणः ।",
-        "तमेवाभिप्रायविशेषाद्द्विविधमाचक्षते, निजागन्तुविशेषाच्च ।",
-        "तत्र निजं द्विविधं त्रिविधं चतुर्विधं सप्तविधं चाहुर्भिषजो वातादिविकल्पात् ॥"
+        "ज्वरस्त्वेक एव संतापलक्षणः।",
+        "तमेवाभिप्रायविशेषाद्द्विविधमाचक्षते, निजागन्तुविशेषाच्च।",
+        "तत्र निजं द्विविधं त्रिविधं चतुर्विधं सप्तविधं चाहुर्भिषजो वातादिविकल्पात्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.32 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Jvara (fever), however, is one alone, characterised by santāpa (heat/distress). That very one they call twofold, by distinction of viewpoint/intention and by distinction of nija (endogenous) and āgantu (exogenous). There, physicians call the nija (endogenous) [fever] twofold, threefold, fourfold and sevenfold, by the combinations of vāta and the others.",
@@ -4519,14 +4507,14 @@
       "adhyaya": 1,
       "verse_number": "33",
       "sort_order": 33,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तस्येमानि पूर्वरूपाणि भवन्ति; तद्यथा---मुखवैरस्यं, गुरुगात्रत्वम्, अनन्नाभिलाषः, चक्षुषोराकुलत्वम्, अश्र्वागमनं, निद्राधिक्यम्, अरतिः,जृम्भा, विनामः, वेपथुः, श्रमभ्रमप्रलापजागरणरोमहर्षदन्तहर्षाः, शब्दशीतवातातपसहत्वासहत्वम्, अरोचकाविपाकौ, दौर्बल्यम्, अङ्गमर्दः, सदनम्, अल्पप्राणता, दीर्घसूत्रता, आलस्यम्, उचितस्य कर्मणो हानिः, प्रतीपता स्वकार्येषु, गुरूणां वाक्येष्वभ्यसूया, बालेभ्यः प्रद्वेषः, स्वधर्मेष्वचिन्ता, माल्यानुलेपनभोजनपरिक्लेशनं, मधुरेभ्यश्च भक्षेभ्यः प्रद्वेषः, अम्ललवणकटुकप्रियता च, इति ज्वरस्य पूर्वरूपाणि भवन्ति प्राक्संतापात्; अपि चैनं संतापार्तमनुबध्नन्ति ॥",
-      "transliteration": "tasyemāni pūrvarūpāṇi bhavanti; tadyathā---mukhavairasyaṃ, gurugātratvam, anannābhilāṣaḥ, cakṣuṣorākulatvam, aśrvāgamanaṃ, nidrādhikyam, aratiḥ,jṛmbhā, vināmaḥ, vepathuḥ, śramabhramapralāpajāgaraṇaromaharṣadantaharṣāḥ, śabdaśītavātātapasahatvāsahatvam, arocakāvipākau, daurbalyam, aṅgamardaḥ, sadanam, alpaprāṇatā, dīrghasūtratā, ālasyam, ucitasya karmaṇo hāniḥ, pratīpatā svakāryeṣu, gurūṇāṃ vākyeṣvabhyasūyā, bālebhyaḥ pradveṣaḥ, svadharmeṣvacintā, mālyānulepanabhojanaparikleśanaṃ, madhurebhyaśca bhakṣebhyaḥ pradveṣaḥ, amlalavaṇakaṭukapriyatā ca, iti jvarasya pūrvarūpāṇi bhavanti prāksaṃtāpāt; api cainaṃ saṃtāpārtamanubadhnanti ||",
+      "sanskrit_devanagari": "तस्येमानि पूर्वरूपाणि भवन्ति; तद्यथा — मुखवैरस्यं, गुरुगात्रत्वम्, अनन्नाभिलाषः, चक्षुषोराकुलत्वम्, अश्र्वागमनं, निद्राधिक्यम्, अरतिः,जृम्भा, विनामः, वेपथुः, श्रमभ्रमप्रलापजागरणरोमहर्षदन्तहर्षाः, शब्दशीतवातातपसहत्वासहत्वम्, अरोचकाविपाकौ, दौर्बल्यम्, अङ्गमर्दः, सदनम्, अल्पप्राणता, दीर्घसूत्रता, आलस्यम्, उचितस्य कर्मणो हानिः, प्रतीपता स्वकार्येषु, गुरूणां वाक्येष्वभ्यसूया, बालेभ्यः प्रद्वेषः, स्वधर्मेष्वचिन्ता, माल्यानुलेपनभोजनपरिक्लेशनं, मधुरेभ्यश्च भक्षेभ्यः प्रद्वेषः, अम्ललवणकटुकप्रियता च, इति ज्वरस्य पूर्वरूपाणि भवन्ति प्राक्संतापात्; अपि चैनं संतापार्तमनुबध्नन्ति॥",
+      "transliteration": "tasyemāni pūrvarūpāṇi bhavanti; tadyathā---mukhavairasyaṃ, gurugātratvam, anannābhilāṣaḥ, cakṣuṣorākulatvam, aśrvāgamanaṃ, nidrādhikyam, aratiḥ,jṛmbhā, vināmaḥ, vepathuḥ, śramabhramapralāpajāgaraṇaromaharṣadantaharṣāḥ, śabdaśītavātātapasahatvāsahatvam, arocakāvipākau, daurbalyam, aṅgamardaḥ, sadanam, alpaprāṇatā, dīrghasūtratā, ālasyam, ucitasya karmaṇo hāniḥ, pratīpatā svakāryeṣu, gurūṇāṃ vākyeṣvabhyasūyā, bālebhyaḥ pradveṣaḥ, svadharmeṣvacintā, mālyānulepanabhojanaparikleśanaṃ, madhurebhyaśca bhakṣebhyaḥ pradveṣaḥ, amlalavaṇakaṭukapriyatā ca, iti jvarasya pūrvarūpāṇi bhavanti prāksaṃtāpāt; api cainaṃ saṃtāpārtamanubadhnanti//",
       "pada_breaks": [
-        "तस्येमानि पूर्वरूपाणि भवन्ति; तद्यथा---मुखवैरस्यं, गुरुगात्रत्वम्, अनन्नाभिलाषः, चक्षुषोराकुलत्वम्, अश्र्वागमनं, निद्राधिक्यम्, अरतिः,जृम्भा, विनामः, वेपथुः, श्रमभ्रमप्रलापजागरणरोमहर्षदन्तहर्षाः, शब्दशीतवातातपसहत्वासहत्वम्, अरोचकाविपाकौ, दौर्बल्यम्, अङ्गमर्दः, सदनम्, अल्पप्राणता, दीर्घसूत्रता, आलस्यम्, उचितस्य कर्मणो हानिः, प्रतीपता स्वकार्येषु, गुरूणां वाक्येष्वभ्यसूया, बालेभ्यः प्रद्वेषः, स्वधर्मेष्वचिन्ता, माल्यानुलेपनभोजनपरिक्लेशनं, मधुरेभ्यश्च भक्षेभ्यः प्रद्वेषः, अम्ललवणकटुकप्रियता च, इति ज्वरस्य पूर्वरूपाणि भवन्ति प्राक्संतापात्; अपि चैनं संतापार्तमनुबध्नन्ति ॥"
+        "तस्येमानि पूर्वरूपाणि भवन्ति; तद्यथा — मुखवैरस्यं, गुरुगात्रत्वम्, अनन्नाभिलाषः, चक्षुषोराकुलत्वम्, अश्र्वागमनं, निद्राधिक्यम्, अरतिः,जृम्भा, विनामः, वेपथुः, श्रमभ्रमप्रलापजागरणरोमहर्षदन्तहर्षाः, शब्दशीतवातातपसहत्वासहत्वम्, अरोचकाविपाकौ, दौर्बल्यम्, अङ्गमर्दः, सदनम्, अल्पप्राणता, दीर्घसूत्रता, आलस्यम्, उचितस्य कर्मणो हानिः, प्रतीपता स्वकार्येषु, गुरूणां वाक्येष्वभ्यसूया, बालेभ्यः प्रद्वेषः, स्वधर्मेष्वचिन्ता, माल्यानुलेपनभोजनपरिक्लेशनं, मधुरेभ्यश्च भक्षेभ्यः प्रद्वेषः, अम्ललवणकटुकप्रियता च, इति ज्वरस्य पूर्वरूपाणि भवन्ति प्राक्संतापात्; अपि चैनं संतापार्तमनुबध्नन्ति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.33 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Its pūrvarūpas (premonitory signs) are these, namely: tastelessness in the mouth; heaviness of the body; no desire for food; distress/uneasiness of the eyes; watering of the eyes; excessive sleep; restlessness; yawning; bending/flexion [of the body]; trembling; fatigue, giddiness, incoherent speech, wakefulness, horripilation and tingling of the teeth; intolerance, and [at times] tolerance, of sound, cold, wind and sun-heat; anorexia and indigestion; weakness; body-ache; lassitude; scantiness of prāṇa (vital force/breath); slowness/procrastination in action (dīrghasūtratā); laziness; loss of [capacity for] one's accustomed work; aversion toward one's own tasks; resentment toward the words of elders/teachers; aversion toward children; indifference toward one's own duties; distress from garlands, unguents and food; aversion toward sweet eatables; and liking for sour, salty and pungent [things] — these are the pūrvarūpas of jvara before santāpa (heat); and they also continue to afflict one tormented by santāpa.",
@@ -4875,14 +4863,14 @@
       "adhyaya": 1,
       "verse_number": "34",
       "sort_order": 34,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इत्येतान्येकैकशो ज्वरलिङ्गानि व्याख्यातानि भवन्ति विस्तरसमासाभ्याम् ॥",
-      "transliteration": "ityetānyekaikaśo jvaraliṅgāni vyākhyātāni bhavanti vistarasamāsābhyām ||",
+      "sanskrit_devanagari": "इत्येतान्येकैकशो ज्वरलिङ्गानि व्याख्यातानि भवन्ति विस्तरसमासाभ्याम्॥",
+      "transliteration": "ityetānyekaikaśo jvaraliṅgāni vyākhyātāni bhavanti vistarasamāsābhyām//",
       "pada_breaks": [
-        "इत्येतान्येकैकशो ज्वरलिङ्गानि व्याख्यातानि भवन्ति विस्तरसमासाभ्याम् ॥"
+        "इत्येतान्येकैकशो ज्वरलिङ्गानि व्याख्यातानि भवन्ति विस्तरसमासाभ्याम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.34 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus these signs of jvara (fever) have been expounded one by one, in detail and in brief.",
@@ -4939,16 +4927,16 @@
       "adhyaya": 1,
       "verse_number": "35",
       "sort_order": 35,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "ज्वरस्तु खलु महेश्वरकोपप्रभवः, सर्वप्राणभृतां प्राणहरो, देहेन्द्रियमनस्तापकरः, प्रज्ञाबलवर्णहर्षोत्साहह्रासकरः, श्रमक्लममोहाहारोपरोधसंजननः; ज्वरयति शरीराणीति ज्वरः, नान्ये व्याधयस्तथा दारुणा बहूपद्रवा दुश्चिकित्स्याश्च यथाअयम् ।\nस सर्वरोगाधिपतिः, नानातिर्यग्योनिषु च बहुविधैः शब्दैरभिधीयते ।\nसर्वे प्राणभृतः सज्वरा एव जायन्ते सज्वरा एव म्रियन्ते च; स महामोहः, तेनाभिभूताः प्राग्दैहिकं देहिनः कर्म किंचिदपि न स्मरन्ति, सर्वप्राणभृतां च ज्वर एवान्ते प्राणानादत्ते ॥",
-      "transliteration": "jvarastu khalu maheśvarakopaprabhavaḥ, sarvaprāṇabhṛtāṃ prāṇaharo, dehendriyamanastāpakaraḥ, prajñābalavarṇaharṣotsāhahrāsakaraḥ, śramaklamamohāhāroparodhasaṃjananaḥ; jvarayati śarīrāṇīti jvaraḥ, nānye vyādhayastathā dāruṇā bahūpadravā duścikitsyāśca yathāayam |\nsa sarvarogādhipatiḥ, nānātiryagyoniṣu ca bahuvidhaiḥ śabdairabhidhīyate |\nsarve prāṇabhṛtaḥ sajvarā eva jāyante sajvarā eva mriyante ca; sa mahāmohaḥ, tenābhibhūtāḥ prāgdaihikaṃ dehinaḥ karma kiṃcidapi na smaranti, sarvaprāṇabhṛtāṃ ca jvara evānte prāṇānādatte ||",
+      "sanskrit_devanagari": "ज्वरस्तु खलु महेश्वरकोपप्रभवः, सर्वप्राणभृतां प्राणहरो, देहेन्द्रियमनस्तापकरः, प्रज्ञाबलवर्णहर्षोत्साहह्रासकरः, श्रमक्लममोहाहारोपरोधसंजननः; ज्वरयति शरीराणीति ज्वरः, नान्ये व्याधयस्तथा दारुणा बहूपद्रवा दुश्चिकित्स्याश्च यथा अयम्।\nस सर्वरोगाधिपतिः, नानातिर्यग्योनिषु च बहुविधैः शब्दैरभिधीयते।\nसर्वे प्राणभृतः सज्वरा एव जायन्ते सज्वरा एव म्रियन्ते च; स महामोहः, तेनाभिभूताः प्राग्दैहिकं देहिनः कर्म किंचिदपि न स्मरन्ति, सर्वप्राणभृतां च ज्वर एवान्ते प्राणानादत्ते॥",
+      "transliteration": "jvarastu khalu maheśvarakopaprabhavaḥ, sarvaprāṇabhṛtāṃ prāṇaharo, dehendriyamanastāpakaraḥ, prajñābalavarṇaharṣotsāhahrāsakaraḥ, śramaklamamohāhāroparodhasaṃjananaḥ; jvarayati śarīrāṇīti jvaraḥ, nānye vyādhayastathā dāruṇā bahūpadravā duścikitsyāśca yathā 'ayam/\nsa sarvarogādhipatiḥ, nānātiryagyoniṣu ca bahuvidhaiḥ śabdairabhidhīyate/\nsarve prāṇabhṛtaḥ sajvarā eva jāyante sajvarā eva mriyante ca; sa mahāmohaḥ, tenābhibhūtāḥ prāgdaihikaṃ dehinaḥ karma kiṃcidapi na smaranti, sarvaprāṇabhṛtāṃ ca jvara evānte prāṇānādatte//",
       "pada_breaks": [
-        "ज्वरस्तु खलु महेश्वरकोपप्रभवः, सर्वप्राणभृतां प्राणहरो, देहेन्द्रियमनस्तापकरः, प्रज्ञाबलवर्णहर्षोत्साहह्रासकरः, श्रमक्लममोहाहारोपरोधसंजननः; ज्वरयति शरीराणीति ज्वरः, नान्ये व्याधयस्तथा दारुणा बहूपद्रवा दुश्चिकित्स्याश्च यथाअयम् ।",
-        "स सर्वरोगाधिपतिः, नानातिर्यग्योनिषु च बहुविधैः शब्दैरभिधीयते ।",
-        "सर्वे प्राणभृतः सज्वरा एव जायन्ते सज्वरा एव म्रियन्ते च; स महामोहः, तेनाभिभूताः प्राग्दैहिकं देहिनः कर्म किंचिदपि न स्मरन्ति, सर्वप्राणभृतां च ज्वर एवान्ते प्राणानादत्ते ॥"
+        "ज्वरस्तु खलु महेश्वरकोपप्रभवः, सर्वप्राणभृतां प्राणहरो, देहेन्द्रियमनस्तापकरः, प्रज्ञाबलवर्णहर्षोत्साहह्रासकरः, श्रमक्लममोहाहारोपरोधसंजननः; ज्वरयति शरीराणीति ज्वरः, नान्ये व्याधयस्तथा दारुणा बहूपद्रवा दुश्चिकित्स्याश्च यथा अयम्।",
+        "स सर्वरोगाधिपतिः, नानातिर्यग्योनिषु च बहुविधैः शब्दैरभिधीयते।",
+        "सर्वे प्राणभृतः सज्वरा एव जायन्ते सज्वरा एव म्रियन्ते च; स महामोहः, तेनाभिभूताः प्राग्दैहिकं देहिनः कर्म किंचिदपि न स्मरन्ति, सर्वप्राणभृतां च ज्वर एवान्ते प्राणानादत्ते॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.35 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Jvara (fever), indeed, arises from the anger of Maheśvara (Śiva); it takes the life of all living beings; it causes heat/distress to body, senses and mind; it diminishes discernment, strength, complexion, joy and enthusiasm; it produces fatigue, weariness, delusion and obstruction to food. 'It makes bodies fevered/heated' — therefore [it is called] jvara. No other diseases are so severe, so full of complications, and so difficult to treat as this one. It is the lord of all diseases, and among the various animal species it is designated by many different names. All living beings are born with jvara and die with jvara. It is great delusion (mahāmoha); overwhelmed by it, embodied beings do not remember any action of a previous body, and at the end jvara alone takes the lives of all living beings.",
@@ -5277,15 +5265,14 @@
       "adhyaya": 1,
       "verse_number": "36",
       "sort_order": 36,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र पूर्वरूपदर्शने ज्वरादौ वा हितं लघ्वशनमपतर्पणं वा, ज्वरस्यामाशयसमुत्थत्वात्; ततः कषायपानाभ्यङ्गस्नेहस्वेदप्रदेहपरिषेकानुलेपनवमनविरेचनास्थापनानुवास नोपशमननस्तःकर्मधूपधूमपानाञ्जनक्षीरभोजनविधानं च यथास्वं युक्त्या प्रयोज्यम् ॥",
-      "transliteration": "tatra pūrvarūpadarśane jvarādau vā hitaṃ laghvaśanamapatarpaṇaṃ vā, jvarasyāmāśayasamutthatvāt; tataḥ kaṣāyapānābhyaṅgasnehasvedapradehapariṣekānulepanavamanavirecanāsthāpanānuvāsa nopaśamananastaḥkarmadhūpadhūmapānāñjanakṣīrabhojanavidhānaṃ ca yathāsvaṃ yuktyā prayojyam ||",
+      "sanskrit_devanagari": "तत्र पूर्वरूपदर्शने ज्वरादौ वा हितं लघ्वशनमपतर्पणं वा, ज्वरस्यामाशयसमुत्थत्वात्; ततः कषायपानाभ्यङ्गस्नेहस्वेदप्रदेहपरिषेकानुलेपनवमनविरेचनास्थापनानुवासनोपशमननस्तःकर्मधूपधूमपानाञ्जनक्षीरभोजनविधानं च यथास्वं युक्त्या प्रयोज्यम्॥",
+      "transliteration": "tatra pūrvarūpadarśane jvarādau vā hitaṃ laghvaśanamapatarpaṇaṃ vā, jvarasyāmāśayasamutthatvāt; tataḥ kaṣāyapānābhyaṅgasnehasvedapradehapariṣekānulepanavamanavirecanāsthāpanānuvāsanopaśamananastaḥkarmadhūpadhūmapānāñjanakṣīrabhojanavidhānaṃ ca yathāsvaṃ yuktyā prayojyam//",
       "pada_breaks": [
-        "तत्र पूर्वरूपदर्शने ज्वरादौ वा हितं लघ्वशनमपतर्पणं वा, ज्वरस्यामाशयसमुत्थत्वात्; ततः कषायपानाभ्यङ्गस्नेहस्वेदप्रदेहपरिषेकानुलेपनवमनविरेचनास्थापनानुवास नोपशमननस्तःकर्मधूपधूमपानाञ्जनक्षीरभोजनविधानं च यथास्वं युक्त्या प्रयोज्यम् ॥"
+        "तत्र पूर्वरूपदर्शने ज्वरादौ वा हितं लघ्वशनमपतर्पणं वा, ज्वरस्यामाशयसमुत्थत्वात्; ततः कषायपानाभ्यङ्गस्नेहस्वेदप्रदेहपरिषेकानुलेपनवमनविरेचनास्थापनानुवासनोपशमननस्तःकर्मधूपधूमपानाञ्जनक्षीरभोजनविधानं च यथास्वं युक्त्या प्रयोज्यम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.36 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source broken spacing 'anuvāsa nopaśamana...' retained as sourced in both scripts (CSO cross-check joins anuvāsanopaśamana...); verify against print.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "There, on seeing the pūrvarūpa (prodrome) or at the beginning of jvara (fever), light eating or apatarpaṇa (depletive/reducing therapy, fasting) is beneficial, because jvara arises from the āmāśaya (stomach/upper digestive tract). Thereafter, the administration of kaṣāya-pāna (drinking decoctions), abhyaṅga (oil massage/anointing), sneha (oleation), sveda (sudation), pradeha (warm paste application), pariṣeka (pouring/sprinkling of liquids), anulepana (anointing with paste), vamana (emesis), virecana (purgation), āsthāpana (decoction enema), anuvāsana (oil enema), upaśamana (pacifying measures), nastaḥ-karma (nasal therapy), dhūpa (fumigation), dhūma-pāna (medicated smoking), añjana (collyrium) and kṣīra-bhojana (milk diet) is to be applied, each as appropriate, with proper reasoning.",
@@ -5482,14 +5469,14 @@
       "adhyaya": 1,
       "verse_number": "37",
       "sort_order": 37,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "जीर्णज्वरेषु तु सर्वेष्वेव सर्पिषः पानं प्रशस्यते यथास्वौषधसिद्धस्य; सर्पिर्हि स्नेहाद्वातं शमयति, संस्कारात् कफं, शैत्यात् पित्तमूष्माणं च; तस्माज्जीर्णज्वरेषु सर्वेष्वेव सर्पिर्हितमुदकमिवाग्निप्लुष्टेषु द्रव्येष्विति ॥",
-      "transliteration": "jīrṇajvareṣu tu sarveṣveva sarpiṣaḥ pānaṃ praśasyate yathāsvauṣadhasiddhasya; sarpirhi snehādvātaṃ śamayati, saṃskārāt kaphaṃ, śaityāt pittamūṣmāṇaṃ ca; tasmājjīrṇajvareṣu sarveṣveva sarpirhitamudakamivāgnipluṣṭeṣu dravyeṣviti ||",
+      "sanskrit_devanagari": "जीर्णज्वरेषु तु सर्वेष्वेव सर्पिषः पानं प्रशस्यते यथास्वौषधसिद्धस्य; सर्पिर्हि स्नेहाद्वातं शमयति, संस्कारात् कफं, शैत्यात् पित्तमूष्माणं च; तस्माज्जीर्णज्वरेषु सर्वेष्वेव सर्पिर्हितमुदकमिवाग्निप्लुष्टेषु द्रव्येष्विति॥",
+      "transliteration": "jīrṇajvareṣu tu sarveṣveva sarpiṣaḥ pānaṃ praśasyate yathāsvauṣadhasiddhasya; sarpirhi snehādvātaṃ śamayati, saṃskārāt kaphaṃ, śaityāt pittamūṣmāṇaṃ ca; tasmājjīrṇajvareṣu sarveṣveva sarpirhitamudakamivāgnipluṣṭeṣu dravyeṣviti//",
       "pada_breaks": [
-        "जीर्णज्वरेषु तु सर्वेष्वेव सर्पिषः पानं प्रशस्यते यथास्वौषधसिद्धस्य; सर्पिर्हि स्नेहाद्वातं शमयति, संस्कारात् कफं, शैत्यात् पित्तमूष्माणं च; तस्माज्जीर्णज्वरेषु सर्वेष्वेव सर्पिर्हितमुदकमिवाग्निप्लुष्टेषु द्रव्येष्विति ॥"
+        "जीर्णज्वरेषु तु सर्वेष्वेव सर्पिषः पानं प्रशस्यते यथास्वौषधसिद्धस्य; सर्पिर्हि स्नेहाद्वातं शमयति, संस्कारात् कफं, शैत्यात् पित्तमूष्माणं च; तस्माज्जीर्णज्वरेषु सर्वेष्वेव सर्पिर्हितमुदकमिवाग्निप्लुष्टेषु द्रव्येष्विति॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.37 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "In all jīrṇa-jvaras (chronic/old fevers), however, drinking sarpi (ghee) prepared with the appropriate medicines is commended. For sarpi, by its unctuousness, pacifies vāta; by its saṃskāra (processing with drugs), kapha; by its coldness, pitta and ūṣman (heat). Therefore in all jīrṇa-jvaras sarpi is beneficial, like water on substances scorched by fire.",
@@ -5642,16 +5629,16 @@
       "adhyaya": 1,
       "verse_number": "38",
       "sort_order": 38,
-      "meter": "Padya",
-      "sanskrit_devanagari": "भवन्ति चात्र --- यथा प्रज्वलितं वेश्म परिषिञ्चन्ति वारिणा ।\nनराः शान्तिमभिप्रेत्य तथा जीर्णज्वरे घृतम् ॥",
-      "transliteration": "yathā prajvalitaṃ veśma pariṣiñcanti vāriṇā |\nnarāḥ śāntimabhipretya tathā jīrṇajvare ghṛtam ||",
+      "sanskrit_devanagari": "भवन्ति चात्र —\nयथा प्रज्वलितं वेश्म परिषिञ्चन्ति वारिणा।\nनराः शान्तिमभिप्रेत्य तथा जीर्णज्वरे घृतम्॥",
+      "transliteration": "bhavanti cātra---\nyathā prajvalitaṃ veśma pariṣiñcanti vāriṇā/\nnarāḥ śāntimabhipretya tathā jīrṇajvare ghṛtam//",
       "pada_breaks": [
-        "भवन्ति चात्र --- यथा प्रज्वलितं वेश्म परिषिञ्चन्ति वारिणा ।",
-        "नराः शान्तिमभिप्रेत्य तथा जीर्णज्वरे घृतम् ॥"
+        "भवन्ति चात्र —",
+        "यथा प्रज्वलितं वेश्म परिषिञ्चन्ति वारिणा।",
+        "नराः शान्तिमभिप्रेत्य तथा जीर्णज्वरे घृतम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.38 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Rubric 'bhavanti cātra' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration, following earlier convention.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "As people sprinkle a blazing house with water, desiring its pacification, so [is] ghṛta (ghee) in jīrṇa-jvara (chronic fever).",
@@ -5716,15 +5703,15 @@
       "adhyaya": 1,
       "verse_number": "39",
       "sort_order": 39,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्नेहाद्वातं शमयति, शैत्यात् पित्तं नियच्छति ।\nघृतं तुल्यगुणं दोषं संस्कारात्तु जयेत् कफम् ॥",
-      "transliteration": "snehādvātaṃ śamayati, śaityāt pittaṃ niyacchati |\nghṛtaṃ tulyaguṇaṃ doṣaṃ saṃskārāttu jayet kapham ||",
+      "sanskrit_devanagari": "स्नेहाद्वातं शमयति, शैत्यात् पित्तं नियच्छति।\nघृतं तुल्यगुणं दोषं संस्कारात्तु जयेत् कफम्॥",
+      "transliteration": "snehādvātaṃ śamayati, śaityāt pittaṃ niyacchati/\nghṛtaṃ tulyaguṇaṃ doṣaṃ saṃskārāttu jayet kapham//",
       "pada_breaks": [
-        "स्नेहाद्वातं शमयति, शैत्यात् पित्तं नियच्छति ।",
-        "घृतं तुल्यगुणं दोषं संस्कारात्तु जयेत् कफम् ॥"
+        "स्नेहाद्वातं शमयति, शैत्यात् पित्तं नियच्छति।",
+        "घृतं तुल्यगुणं दोषं संस्कारात्तु जयेत् कफम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.39 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Ghṛta (ghee) pacifies vāta by its unctuousness and restrains pitta by its coldness; but a doṣa of similar qualities — kapha — it conquers by saṃskāra (processing with drugs).",
@@ -5805,15 +5792,15 @@
       "adhyaya": 1,
       "verse_number": "40",
       "sort_order": 40,
-      "meter": "Padya",
-      "sanskrit_devanagari": "नान्यः स्नेहस्तथा कश्चित् संस्कारमनुवर्तते ।\nयथा सर्पिरतः सर्पिः सर्वस्नेहोत्तमं मतम् ॥",
-      "transliteration": "nānyaḥ snehastathā kaścit saṃskāramanuvartate |\nyathā sarpirataḥ sarpiḥ sarvasnehottamaṃ matam ||",
+      "sanskrit_devanagari": "नान्यः स्नेहस्तथा कश्चित् संस्कारमनुवर्तते।\nयथा सर्पिरतः सर्पिः सर्वस्नेहोत्तमं मतम्॥",
+      "transliteration": "nānyaḥ snehastathā kaścit saṃskāramanuvartate/\nyathā sarpirataḥ sarpiḥ sarvasnehottamaṃ matam//",
       "pada_breaks": [
-        "नान्यः स्नेहस्तथा कश्चित् संस्कारमनुवर्तते ।",
-        "यथा सर्पिरतः सर्पिः सर्वस्नेहोत्तमं मतम् ॥"
+        "नान्यः स्नेहस्तथा कश्चित् संस्कारमनुवर्तते।",
+        "यथा सर्पिरतः सर्पिः सर्वस्नेहोत्तमं मतम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.40 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "No other sneha (unctuous substance) follows saṃskāra (processing) as sarpi (ghee) does; therefore sarpi is regarded as the best of all snehās.",
@@ -5898,15 +5885,15 @@
       "adhyaya": 1,
       "verse_number": "41",
       "sort_order": 41,
-      "meter": "Padya",
-      "sanskrit_devanagari": "गद्योक्तो यः पुनः श्लोकैरर्थः समनुगीयते ।\nतद्व्यक्तिव्यवसायार्थं द्विरुक्तं तन्न गर्ह्यते ॥",
-      "transliteration": "gadyokto yaḥ punaḥ ślokairarthaḥ samanugīyate |\ntadvyaktivyavasāyārthaṃ dviruktaṃ tanna garhyate ||",
+      "sanskrit_devanagari": "गद्योक्तो यः पुनः श्लोकैरर्थः समनुगीयते।\nतद्व्यक्तिव्यवसायार्थं द्विरुक्तं तन्न गर्ह्यते॥",
+      "transliteration": "gadyokto yaḥ punaḥ ślokairarthaḥ samanugīyate/\ntadvyaktivyavasāyārthaṃ dviruktaṃ tanna garhyate//",
       "pada_breaks": [
-        "गद्योक्तो यः पुनः श्लोकैरर्थः समनुगीयते ।",
-        "तद्व्यक्तिव्यवसायार्थं द्विरुक्तं तन्न गर्ह्यते ॥"
+        "गद्योक्तो यः पुनः श्लोकैरर्थः समनुगीयते।",
+        "तद्व्यक्तिव्यवसायार्थं द्विरुक्तं तन्न गर्ह्यते॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.41 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "A meaning stated in prose that is then sung again in verses — that repetition is not censured, [since it serves] for clarity and for firm ascertainment.",
@@ -5995,16 +5982,16 @@
       "adhyaya": 1,
       "verse_number": "42",
       "sort_order": 42,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तत्र श्लोकाः --- त्रिविधं नामपर्यायैर्हेतुं पञ्चविधं गदम् ।\nगदलक्षणपर्यायान् व्याधेः पञ्चविधं ग्रहम् ॥",
-      "transliteration": "trividhaṃ nāmaparyāyairhetuṃ pañcavidhaṃ gadam |\ngadalakṣaṇaparyāyān vyādheḥ pañcavidhaṃ graham ||",
+      "sanskrit_devanagari": "तत्र श्लोकाः —\nत्रिविधं नामपर्यायैर्हेतुं पञ्चविधं गदम्।\nगदलक्षणपर्यायान् व्याधेः पञ्चविधं ग्रहम्॥",
+      "transliteration": "tatra ślokāḥ---\ntrividhaṃ nāmaparyāyairhetuṃ pañcavidhaṃ gadam/\ngadalakṣaṇaparyāyān vyādheḥ pañcavidhaṃ graham//",
       "pada_breaks": [
-        "तत्र श्लोकाः --- त्रिविधं नामपर्यायैर्हेतुं पञ्चविधं गदम् ।",
-        "गदलक्षणपर्यायान् व्याधेः पञ्चविधं ग्रहम् ॥"
+        "तत्र श्लोकाः —",
+        "त्रिविधं नामपर्यायैर्हेतुं पञ्चविधं गदम्।",
+        "गदलक्षणपर्यायान् व्याधेः पञ्चविधं ग्रहम्॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.42 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Rubric 'tatra ślokāḥ' retained in Devanagari with ' --- ' separator, excluded from verse count and stripped from transliteration, following earlier convention.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "[He expounded] the threefold hetu (cause) together with its synonyms, the fivefold gada (disease) [means of knowledge], the synonyms of the signs of disease, and the fivefold grasping/ascertainment of disease.",
@@ -6081,15 +6068,15 @@
       "adhyaya": 1,
       "verse_number": "43",
       "sort_order": 43,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ज्वरमष्टविधं तस्य प्रकृष्टासन्नकारणम् ।\nपूर्वरूपं च रूपं च भेषजं संग्रहेण च ॥",
-      "transliteration": "jvaramaṣṭavidhaṃ tasya prakṛṣṭāsannakāraṇam |\npūrvarūpaṃ ca rūpaṃ ca bheṣajaṃ saṃgraheṇa ca ||",
+      "sanskrit_devanagari": "ज्वरमष्टविधं तस्य प्रकृष्टासन्नकारणम्।\nपूर्वरूपं च रूपं च भेषजं संग्रहेण च॥",
+      "transliteration": "jvaramaṣṭavidhaṃ tasya prakṛṣṭāsannakāraṇam/\npūrvarūpaṃ ca rūpaṃ ca bheṣajaṃ saṃgraheṇa ca//",
       "pada_breaks": [
-        "ज्वरमष्टविधं तस्य प्रकृष्टासन्नकारणम् ।",
-        "पूर्वरूपं च रूपं च भेषजं संग्रहेण च ॥"
+        "ज्वरमष्टविधं तस्य प्रकृष्टासन्नकारणम्।",
+        "पूर्वरूपं च रूपं च भेषजं संग्रहेण च॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.43 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "[And] the eightfold jvara (fever), its distant and proximate causes, its pūrvarūpa (prodrome) and rūpa (manifest signs), and its medicine, in brief.",
@@ -6166,16 +6153,15 @@
       "adhyaya": 1,
       "verse_number": "44",
       "sort_order": 44,
-      "meter": "Padya",
-      "sanskrit_devanagari": "व्याजहार ज्वरस्याग्रे निदाने विगतज्वरः ।\nभगवानग्नेवेशाय प्रणताय पुनर्वसुः ॥",
-      "transliteration": "vyājahāra jvarasyāgre nidāne vigatajvaraḥ |\nbhagavānagneveśāya praṇatāya punarvasuḥ ||",
+      "sanskrit_devanagari": "व्याजहार ज्वरस्याग्रे निदाने विगतज्वरः।\nभगवानग्नेवेशाय प्रणताय पुनर्वसुः॥",
+      "transliteration": "vyājahāra jvarasyāgre nidāne vigatajvaraḥ/\nbhagavānagneveśāya praṇatāya punarvasuḥ//",
       "pada_breaks": [
-        "व्याजहार ज्वरस्याग्रे निदाने विगतज्वरः ।",
-        "भगवानग्नेवेशाय प्रणताय पुनर्वसुः ॥"
+        "व्याजहार ज्वरस्याग्रे निदाने विगतज्वरः।",
+        "भगवानग्नेवेशाय प्रणताय पुनर्वसुः॥"
       ],
-      "source_edition": "caraka.net (Nidana Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.2.1.44 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source reading 'agneveśāya' retained as sourced (CSO cross-check reads agniveśāya); verify against print. Colophon excluded from verse count (chapter colophon follows in print/CSO; not present in source API entry).",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The blessed Punarvasu, free from jvara (fever), declared this first, in the Nidāna [section], concerning jvara, to the reverent Agniveśa.",
@@ -6225,5 +6211,6 @@
         }
       }
     }
-  ]
+  ],
+  "summary_note": "Opening chapter of Nidanasthana. Synonyms of nidana (hetu, nimitta, ayatana, karta, karana, pratyaya, samutthana) and its threefold division — asatmyendriyartha-samyoga, prajnaparadha, parinama (v.3); threefold somatic and twofold psychic diseases (v.4); synonyms of roga (v.5); the five means of knowing a disease — nidana, purvarupa, linga, upashaya, samprapti — each defined, with synonyms of linga and samprapti and the fivefold division of samprapti by sankhya, pradhanya, vidhi, vikalpa and bala-kala-vishesha (vv.6-13); the section's artha-sangraha and the eight diseases born of lobha, abhidroha and kopa to be expounded nidana-first with a sutra-sangraha of treatment (vv.14-15); jvara taken first among bodily disorders and its eight causes — vata, pitta, kapha, the three dvandvas, sannipata and the eighth, agantu (vv.16-18); for vata, pitta and kapha jvara in turn, the provoking factors, the samprapti through amashaya, ushma, rasa and the rasa-sveda channels, and the distinguishing lingas (vv.19-27); mixed-dosha causes and recognising dvandvaja/sannipatika jvara (vv.28-29); agantu jvara from abhighata, abhishanga, abhichara and abhishapa and its later dosha association (vv.30-31); jvara as one, santapa-lakshana, classified two-, three-, four- and sevenfold (v.32); purvarupas of jvara (v.33); jvara from Maheshvara's kopa, king of diseases, present at birth and death (vv.34-35); outline of management — laghu-ashana/apatarpana first, then kashaya-pana and the listed measures as appropriate, and ghrita praised in jirna-jvara with the reasons (vv.36-40); the rule that verse repetition of prose is not blameworthy (v.41); closing summary verses (vv.42-44). Complete verse set 1-44 as draft pending print verification; no translation included."
 }

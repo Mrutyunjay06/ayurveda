@@ -293,13 +293,20 @@ function renderResearchPanels() {
         ${RESEARCH_LAYER_PLACEHOLDERS.map((pl) => {
           const comCount = (state.manifest.commentaries || []).reduce((a, c) => a + (c.record_count || 0), 0);
           const isCom = pl.id === 'commentaries' && comCount > 0;
+          const comByCommentator = {};
+          for (const c of state.manifest.commentaries || []) {
+            const k = `${c.commentator} (${c.work}) on ${c.grantha_code}`;
+            comByCommentator[k] = comByCommentator[k] || { records: 0, chapters: 0 };
+            comByCommentator[k].records += c.record_count || 0;
+            comByCommentator[k].chapters += 1;
+          }
           const detail = isCom
-            ? `${comCount} commentary records bundled (draft): ${(state.manifest.commentaries || []).map((c) => `${c.commentator} on ${c.grantha_code}.${c.sthana_code}.${c.adhyaya} (${c.record_count})`).join('; ')}. Open a verse drawer → Tika tab.`
+            ? `${comCount} commentary records bundled (draft): ${Object.entries(comByCommentator).map(([k, v]) => `${k} — ${v.records} records / ${v.chapters} chapters`).join('; ')}. Open a verse drawer → Tika tab.`
             : pl.detail;
           return `<div style="border:1px solid var(--hairline);border-radius:10px;padding:0.65rem 0.85rem;background:var(--bg);">
             <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.2rem;">
               <strong style="font-family:var(--font-serif);font-size:0.94rem;">${escapeHtml(pl.title)}</strong>
-              <span class="badge ${isCom ? 'accent' : 'draft'}">${isCom ? 'Pilot bundled' : 'Planned'}</span>
+              <span class="badge ${isCom ? 'accent' : 'draft'}">${isCom ? 'Bundled (draft)' : 'Planned'}</span>
             </div>
             <p style="margin:0;font-size:0.8rem;color:var(--ink-muted);line-height:1.45;">${escapeHtml(detail)}</p>
           </div>`;
@@ -879,7 +886,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
           </div>`
         )
         .join('<hr style="border:none;border-top:1px solid var(--hairline);margin:0.75rem 0;">')
-    : `<p style="margin:0;color:var(--ink-muted);font-size:0.84rem;">No tika bundled for this verse yet. Commentary layer pilot: Aruṇadatta + Hemādri on AH.SU.1.</p>`;
+    : `<p style="margin:0;color:var(--ink-muted);font-size:0.84rem;">No tika bundled for this verse yet. Commentary layer: Aruṇadatta on all Aṣṭāṅgahṛdaya chapters, Hemādri where extant in the eTexts edition.</p>`;
 
   let drawerBody = '';
   if (drawerTab === 'tika') {

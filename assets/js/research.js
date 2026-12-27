@@ -122,7 +122,7 @@ export const RESEARCH_LAYER_PLACEHOLDERS = [
     id: 'commentaries',
     title: 'Commentaries & Variants',
     status: 'planned',
-    detail: 'Commentary layer pilot bundled: Aruṇadatta + Hemādri on AH.SU.1 (see manifest count). Target: Cakrapāṇi, Ḍalhaṇa & pāṭhabheda notes.',
+    detail: 'Commentary layer bundled: Aruṇadatta on all 120 Aṣṭāṅgahṛdaya chapters + Hemādri on 49 (see manifest count). Target: Cakrapāṇi, Ḍalhaṇa & pāṭhabheda notes.',
   },
   {
     id: 'glossary',

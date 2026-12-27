@@ -47,16 +47,15 @@ following source attributions and status flags (see docs/LICENSING.md):
    Source: SARIT TEI astangasangraha.xml (github.com/sarit/SARIT-corpus).
    Copyright 2014-2018 SARIT. License: CC BY-SA 3.0.
 
-4. Charaka Samhita (120 chapters, 9,540 shlokas) — REVIEW PENDING
-   - 13 chapters (CS.SU.1-13) list Charaka Samhita Online (CSO) as primary mula
-     source. CSO carries a CC BY-NC-SA licence notice (conflicts with
-     CC-BY-SA-4.0 if non-public-domain editorial material is included).
-     CS.SU.3 currently lacks any license tag in source_edition.
-   - 107 chapters (CS.SU.14-30 and remaining sthanas) list caraka.net as
-     primary mula source; reuse terms are queued for confirmation.
-   - 116 chapters cross-check boundaries against SARIT (CC BY-SA 3.0).
-   - 4,217 English translation entries are tagged "AI-generated draft"
-     (generated from mula; 0 human/CSO translations copied).
+4. Charaka Samhita (120 chapters, 9,540 shlokas)
+   Source: SARIT TEI carakasamhita.xml (github.com/sarit/SARIT-corpus),
+   Copyright 2014-2018 SARIT, based on NSP 1941 edition (migrated in PR #39).
+   License: CC BY-SA 3.0.
+   Note: 0 legacy Charaka Samhita Online (CSO / CC BY-NC-SA) or caraka.net
+   primary sources remain. 4,217 English translation entries are tagged
+   "AI-generated draft" (generated from mula; 0 human/CSO translations copied).
+   Active verbatim SARIT OCR notes include CS.NI.7.21, CS.NI.8.22, CS.SA.3.4
+   (CS.CI.13.124 cured in PR #39 and pruned in PR #40).
 
 5. Bhela Samhita (98 of 120 planned chapters, 2,819 shlokas)
    Source: SARIT TEI bhelasamhita.xml (github.com/sarit/SARIT-corpus),

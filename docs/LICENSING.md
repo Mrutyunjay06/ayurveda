@@ -19,8 +19,8 @@ AI-generated draft translations, or starter Question Bank items.
 | `data/samhita/sushruta/` (186 ch, 8,322 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `susrutasamhita.xml` (Yamashita & Muroya, Acharya NSP 1931/1938). **Draft** (0 verified). |
 | `data/samhita/ashtanga-hridaya/` (120 ch, 7,726 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `astangahrdayasamhita.xml` (Das & Emmerick), cross-checked vs. Sushruta Project eTexts `astangahrdaya-mula.xml` (**CC0**, Kunte et al. 1939). **Draft** (0 verified). |
 | `data/samhita/ashtanga-sangraha/` (150 ch, 9,385 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `astangasangraha.xml` (Copyright 2014–2018 SARIT). **Draft** (0 verified). |
-| `data/samhita/charaka/` (120 ch, 9,540 shlokas) | **Mixed / Review Pending** | See Section 2 below (`CS.SU.1–13` CSO-primary, `CC BY-NC-SA` conflict note, `CS.SU.3` missing license tag). **Draft** (0 verified). |
-| `data/samhita/charaka/**/translations.en` (4,217 entries) | **AI-generated draft** | Generated strictly from *mūla*; **0** non-AI translations exist in the corpus. Pending human review. |
+| `data/samhita/charaka/` (120 ch, 9,540 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `carakasamhita.xml` (Copyright 2014–2018 SARIT, NSP 1941 ed.; migrated in PR #39). **0** legacy CSO/`caraka.net` sources remain. **Draft** (0 verified). |
+| `data/samhita/charaka/**/translations.en` (4,217 entries) | **AI-generated draft** | Generated strictly from *mūla*; **0** non-AI translations exist in the corpus. Pending human review (including 77 entries with major *mūla* drift vs. pre-SARIT baseline). |
 | `data/samhita/bhela/` (98 of 120 ch, 2,819 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `bhelasamhita.xml` (Yamashita, Sastri & Sarma 1977, single Thanjavur manuscript). **Draft** (0 verified). |
 | `data/samhita/madhava-nidana/` (70 ch, 1,579 records) | **CC0 1.0** | Sushruta Project eTexts `madhavanidana-mula.xml` (NIIMH/CCRAS digitization, Acharya 1955). **Draft** (0 verified). |
 | `data/samhita/sharangadhara/` (32 ch, 2,430 records) | **CC0 1.0** | Sushruta Project eTexts `sarngadharasamhita-mula.xml` (CCRAS digitization; no print editor/year in TEI header). **Draft** (0 verified). |
@@ -67,15 +67,12 @@ AI-generated draft translations, or starter Question Bank items.
 ### Bhela Samhita (`BH` — 98 of 120 chapters, 2,819 shlokas)
 - Primary source: SARIT TEI `bhelasamhita.xml`, **CC BY-SA 3.0** (Yamashita transcription of Sastri & Sarma, CCRIH 1977, single Thanjavur manuscript); missing chapters/lacunae flagged.
 
-### Charaka Samhita (`CS` — 120 chapters, 9,540 shlokas) — **Pending Clearance**
-- **13 chapters (`CS.SU.1–13`)** list Charaka Samhita Online (CSO) as primary *mūla* source.
-- **107 chapters (`CS.SU.14–30` + Nidana, Vimana, Sharira, Indriya, Chikitsa, Kalpa, Siddhi)** list `caraka.net` as primary *mūla* source.
-- **`CC BY-NC-SA` conflict flag:** `115/120` Charaka chapters carry a licensing warning noting that CSO content is licensed under **CC BY-NC-SA**, which conflicts with **CC-BY-SA-4.0** / commercial-permissive redistribution if any non-public-domain editorial material or ordering were carried over.
-  - Note: `CS.SU.14–17` (4 chapters) list `caraka.net` as primary with CSO unreachable at retrieval time (no `CC BY-NC-SA` flag).
-- **`CS.SU.3` missing license tag:** `data/samhita/charaka/sutrasthana/chapter-03.json` is the **only chapter across all 576 corpus files** whose `source_edition` field currently lacks any license marker string.
-- **116/120** chapters reference SARIT (`CC BY-SA 3.0`) for boundary/verse cross-checks.
-- **Translations (`4,217` `en` entries):** Every translation entry in `data/samhita/charaka/` is tagged `AI-generated draft` (0 human or CSO translations copied).
-- `caraka.net` reuse terms for structured *mūla* remain queued for confirmation before redistribution under `CC-BY-SA-4.0`.
+### Charaka Samhita (`CS` — 120 chapters, 9,540 shlokas) — **SARIT Migrated (PR #39)**
+- **120 / 120 chapters (`9,540 / 9,540` shlokas):** Primary *mūla* source is SARIT TEI `carakasamhita.xml` (`github.com/sarit/SARIT-corpus`, Copyright 2014–2018 SARIT, based on NSP 1941 ed.), **CC BY-SA 3.0**.
+- **Legacy sources cleared:** `0` Charaka Samhita Online (`CSO` / `CC BY-NC-SA`) and `0` `caraka.net` primary chapter/shloka entries remain after PR #39.
+- **`CS.SU.3` and 11 SARIT-supplied verses normalized:** All 120 chapters and all 9,540 shlokas (including `CS.SU.3` and the 11 previously incomplete SARIT-supplied verses: `CS.VI.7.8`, `CS.CI.1.3-8`, `CS.CI.6.61`, `CS.CI.15.244–249`, `CS.KA.1.2`, `CS.SI.12.55`) carry explicit `CC BY-SA 3.0` tags.
+- **Allowlist enforcement:** `scripts/validate-corpus.mjs` and `scripts/import-samhita.mjs` enforce `APPROVED_SOURCE_RULES` / `BLOCKED_SOURCE_PATTERNS` (blocking `caraka.net`, CSO, `CC BY-NC*`, GRETIL, and modern copyrighted commentaries on ingestion) and keep `0` items `"verified"`.
+- **Translations (`4,217` `en` entries):** Migrated verbatim by canonical ID as `AI-generated draft` (`0` human or CSO translations copied). Print/SARIT drift review remains queued (`77` major *mūla* diffs, `589` minor diffs vs. pre-SARIT baseline).
 
 ## 3. Verification Status (Corpus & Q-Bank)
 - **All `44,115` shlokas/records** across `800` chapters remain strictly `verification_status: "draft"` (`0` `"verified"`).
@@ -101,15 +98,14 @@ AI-generated draft translations, or starter Question Bank items.
   Provenance fields make this a minutes-long operation per source.
 
 ## 4. Queued Follow-Up Backlog (Separate PR)
-The following items are intentionally tracked without modifying `data/samhita/` or `data/qbank/` in this licensing PR:
-1. Normalize `source_edition` license tags on Charaka `CS.SU.1–4, 7, 14–19` (especially `CS.SU.3`) and review `CS.SU.1–13` against `caraka.net` / SARIT NSP 1941 if eliminating CSO dependency.
-2. Print-edition review of the **3 remaining Charaka OCR glyphs**: `CS.NI.8.22` (`Y`), `CS.SA.3.4` (`Y`), `CS.CI.13.124` (`I`).
-3. Print-edition review of the **12 remaining ASCII-digit records**: `CS.SU.18.7`, `CS.SU.19.4`, `CS.NI.7.7`, `CS.CI.1.1-75`, `CS.CI.1.2-23`, `CS.CI.1.3-3`, `CS.CI.2.1-5`, `CS.CI.2.1-7`, `CS.CI.2.1-9`, `CS.CI.2.1-33`, `CS.KA.2.9`, `SS.KA.4.34`.
+The following items remain tracked for print-edition and editorial review:
+1. Print-edition review of the **3 active verbatim SARIT Charaka OCR `Y` glyphs** (`CS.NI.7.21` `पित्Yन्नापि`, `CS.NI.8.22` `न्Yणां`, `CS.SA.3.4` `दुहित्Yर्वा`) plus `CS.SU.18.7` (`ṃrduḥ`) and `CS.SU.21.4` (`sngidha`). Note: `CS.CI.13.124` (`I`), `CS.SU.18.37` (`U+FFFD`), `CS.SU.21.4` (`U+FFFD`), `CS.NI.4.5`, `CS.SA.8.47`, and `CS.VI.8.144` were cured by PR #39 and pruned from `KNOWN_DRAFT_DEFECT_ALLOWLIST` in PR #40.
+2. Print-edition review of residual inline editorial/variant notes inside `sanskrit_devanagari` (e.g. `CS.SA.2.8` `['विबद्धं इति पा+]`, `CS.SU.27.249` `(=सू.सू.45.142च्द्)`, `SS.SU.39.10` `{??}`).
+3. Reconcile the `77` major-drift (and spot-check `589` minor-drift) Charaka `translations.en` draft entries against the PR #39 SARIT *mūla*.
 4. Verify or clear the **7 uncited starter PYQ years** (`source_ref: null`).
 5. Confirm actual authoring origin (`human` vs. `ai_assisted`) for the **19 `"draft"` starter Q-Bank items**.
-6. Confirm `caraka.net` reuse terms and review `data/manifest.json` `"license"` text once Charaka provenance is finalized.
 
 ## 5. Compatibility Reminder
 - Application code (`MIT`) may be reused under the MIT License in [`LICENSE`](../LICENSE).
 - Bundled fonts require preserving their respective `SIL OFL 1.1` license files.
-- Corpus files derived from SARIT (`SS`, `AH`, `AS`) carry `CC BY-SA 3.0` attribution and ShareAlike obligations (note: `CC BY-SA 3.0` is compatible with `CC BY-SA 4.0` under the Creative Commons one-way compatibility terms when redistributing the adapted dataset).
+- All four classical corpus datasets (`CS`, `SS`, `AH`, `AS`) derived from SARIT carry `CC BY-SA 3.0` attribution and ShareAlike obligations (note: `CC BY-SA 3.0` is compatible with `CC BY-SA 4.0` under the Creative Commons one-way compatibility terms when redistributing the adapted dataset).

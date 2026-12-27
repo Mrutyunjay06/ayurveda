@@ -2845,4 +2845,85 @@ await test('Commentary layer: Chakrapani all CS chapters + Arunadatta all AH cha
   assert.ok(appJs.includes('comByCommentator'), 'research panel summarises commentary by commentator');
 });
 
+await test('sr_queue backup import preserves pre-log SM-2 state when later review_log events exist', async () => {
+  installMemoryIndexedDB();
+  const dbMod = await import('../assets/js/db.js');
+  await dbMod.wipeAllLocalData();
+
+  const preLogIso = '2026-12-01T09:00:00.000Z';
+  const postLogIso = '2026-12-20T09:00:00.000Z';
+  const qid = 'Q.AIAPGET.CS.SU.1.PRELOG';
+
+  // Seed a migrated v1/v2 card with 156-day interval and NO review_log yet
+  await dbMod.putOne('sr_queue', {
+    question_id: qid,
+    reps: 5,
+    interval_days: 156,
+    ease_factor: 2.5,
+    due_at: '2027-05-06T09:00:00.000Z',
+    last_reviewed_at: preLogIso,
+    answer_key_sig: 'sig-1',
+  });
+
+  // Merge a v3 backup that adds ONE later review_log event (quality: 4) after preLogIso
+  const payloadWithLaterEvent = {
+    app: 'ayurveda-pwa',
+    app_version: '3.5.0',
+    backup_version: 3,
+    exported_at: postLogIso,
+    data: {
+      bookmarks: [],
+      notes: [],
+      recents: [],
+      progress: [],
+      translations_cache: [],
+      settings: [],
+      attempt_history: [],
+      mistake_bank: [],
+      sr_queue: [],
+      mnemonics: [],
+      review_log: [
+        {
+          event_id: '11111111-1111-4111-8111-111111111111',
+          question_id: qid,
+          answer_key_sig: 'sig-1',
+          quality: 4,
+          confidence: 'normal',
+          is_correct: true,
+          exam_mode: 'sprint',
+          reviewed_at: postLogIso,
+          updated_at: postLogIso,
+          deleted: false,
+        },
+      ],
+    },
+  };
+
+  await dbMod.importBackup(payloadWithLaterEvent, { mode: 'merge' });
+  const afterFirst = await dbMod.getOne('sr_queue', qid);
+  assert.equal(afterFirst.reps, 6, `expected reps=6 seeded from pre-log 5, got ${afterFirst.reps}`);
+  assert.equal(
+    afterFirst.interval_days,
+    Math.round(156 * 2.5),
+    `expected interval_days=390 from pre-log 156 * 2.5, got ${afterFirst.interval_days}`
+  );
+
+  // Exporting and re-importing the app's own backup MUST remain idempotent (must NOT reset to 1 day!)
+  const selfBackup = await dbMod.exportBackup();
+  await dbMod.importBackup(selfBackup, { mode: 'merge' });
+  const afterSecond = await dbMod.getOne('sr_queue', qid);
+  assert.equal(afterSecond.reps, 6, `idempotent re-import must keep reps=6, got ${afterSecond.reps}`);
+  assert.equal(afterSecond.interval_days, 390, `idempotent re-import must keep interval_days=390, got ${afterSecond.interval_days}`);
+
+  // Replace rating on that later event from 4 -> 5 via replaceReviewLogQuality must also preserve pre-log base
+  await dbMod.replaceReviewLogQuality('11111111-1111-4111-8111-111111111111', 5, {
+    questionId: qid,
+    answerKeySig: 'sig-1',
+    nowMs: Date.parse(postLogIso) + 60_000,
+  });
+  const afterRerate = await dbMod.getOne('sr_queue', qid);
+  assert.equal(afterRerate.reps, 6, `re-rating post-log event must keep reps=6, got ${afterRerate.reps}`);
+  assert.ok(afterRerate.interval_days >= 390, `re-rating quality 4->5 must keep interval >= 390, got ${afterRerate.interval_days}`);
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

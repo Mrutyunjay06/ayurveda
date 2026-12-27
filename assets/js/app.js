@@ -328,20 +328,43 @@ function renderLibrary(route) {
       : '';
   const continueHtml = dashboardHtml + savedPreviewHtml;
 
-  const tabsHtml = granthas
-    .map((g) => {
-      const isActive = g.id === activeGrantha.id;
-      const shortName =
-        g.id === 'ashtanga-hridaya'
-          ? 'Ashtanga Hridaya'
-          : g.id === 'ashtanga-sangraha'
-            ? 'Ashtanga Sangraha'
-            : g.title_en.replace(' Samhita', '');
-      return `<button type="button" class="pill-tab ${isActive ? 'active' : ''}" data-grantha="${escapeHtml(g.id)}">
+  // Library display grouping (manifest `phase` stays internal data, never shown).
+  const LIBRARY_GROUPS = [
+    { label: 'Brihat Trayi', ids: ['charaka', 'sushruta', 'ashtanga-hridaya', 'ashtanga-sangraha', 'bhela'] },
+    { label: 'Laghu Trayi', ids: ['madhava-nidana', 'sharangadhara', 'bhavaprakasha'] },
+    { label: 'Rasashastra', ids: ['rasa-ratna-samuccaya', 'rasarnava', 'rasaratnakara', 'rasa-hridaya-tantra'] },
+    { label: 'Chikitsa & Other', ids: ['chakradatta', 'siddhayoga', 'kalyanakaraka', 'ayurvedasutram'] },
+  ];
+  const DISPLAY_NAMES = {
+    siddhayoga: 'Siddhayoga',
+    rasaratnakara: 'Rasaratnakara',
+    ayurvedasutram: 'Ayurvedasutram',
+  };
+  // Works bundled only in part; detail stays in the grantha description inside.
+  const PARTIAL_IDS = new Set(['rasaratnakara', 'ayurvedasutram']);
+  const pillHtml = (g) => {
+    const isActive = g.id === activeGrantha.id;
+    const shortName = DISPLAY_NAMES[g.id] || g.title_en.replace(' Samhita', '');
+    return `<button type="button" class="pill-tab ${isActive ? 'active' : ''}" data-grantha="${escapeHtml(g.id)}">
         <span>${escapeHtml(shortName)}</span>
-        ${g.phase === 2 ? `<span class="phase-tag">Phase 2</span>` : ''}
+        ${PARTIAL_IDS.has(g.id) ? `<span class="partial-tag">partial</span>` : ''}
       </button>`;
-    })
+  };
+  const groupedIds = new Set(LIBRARY_GROUPS.flatMap((grp) => grp.ids));
+  const tabsHtml = [
+    ...LIBRARY_GROUPS.map((grp) => ({
+      label: grp.label,
+      items: grp.ids.map((id) => granthas.find((g) => g.id === id)).filter(Boolean),
+    })),
+    { label: 'Other', items: granthas.filter((g) => !groupedIds.has(g.id)) },
+  ]
+    .filter((grp) => grp.items.length > 0)
+    .map(
+      (grp) => `<div class="grantha-group">
+        <span class="grantha-group-label">${escapeHtml(grp.label)}</span>
+        <div class="grantha-group-pills">${grp.items.map(pillHtml).join('')}</div>
+      </div>`
+    )
     .join('');
 
   const sthanaCardsHtml = activeGrantha.sthanas
@@ -486,15 +509,10 @@ function renderLibrary(route) {
     </details>
 
     ${
-      (activeGrantha.phase === 2 || (Array.isArray(state.manifest.tiers) && state.manifest.tiers.length > 0))
+      (Array.isArray(state.manifest.tiers) && state.manifest.tiers.length > 0)
         ? `<details class="info-details" style="margin-top:0.85rem;" aria-label="About and planned texts">
              <summary>About &amp; planned texts</summary>
              <div class="info-details-body">
-               ${
-                 activeGrantha.phase === 2
-                   ? `<p style="margin:0 0 0.7rem;"><strong>Phase 2 optional:</strong> Ashtanga Sangraha is staged in the manifest and will grow chapter by chapter.</p>`
-                   : ''
-               }
                ${
                  Array.isArray(state.manifest.tiers) && state.manifest.tiers.length > 0
                    ? `<div style="display:grid;gap:0.6rem;">
@@ -904,7 +922,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
         .join('<hr style="border:none;border-top:1px solid var(--hairline);margin:0.75rem 0;">')
     : `<div class="translation-queued">
          <div>
-           <strong style="font-size:0.84rem;">Queued for Phase 2 · Bring-your-own-cache</strong>
+           <strong style="font-size:0.84rem;">Bring-your-own-cache</strong>
            <p style="margin:0.25rem 0 0;color:var(--ink-muted);font-size:0.8rem;">Live full-chapter translation is intentionally omitted in v1 to keep focus on the canonical Sanskrit text. You can store a personal cached note/translation locally for this verse.</p>
          </div>
        </div>`;
@@ -2300,7 +2318,7 @@ function openLocalTranslationSheet(shloka, onSaved) {
   const existing = state.translationsCache.get(`${shloka.id}::en`);
   openSheet(
     `Local Translation Cache · ${shloka.id}`,
-    `<p style="font-size:0.84rem;color:var(--ink-muted);line-height:1.55;margin-top:0;">Bring-your-own-cache slot for Phase 2. Stored strictly in IndexedDB alongside the shloka ID — never uploaded.</p>
+    `<p style="font-size:0.84rem;color:var(--ink-muted);line-height:1.55;margin-top:0;">Bring-your-own-cache slot. Stored strictly in IndexedDB alongside the shloka ID — never uploaded.</p>
      <label class="control-label" for="tr-lang">Language Code</label>
      <input type="text" id="tr-lang" class="search-input" style="padding-left:0.9rem;margin-bottom:0.75rem;" value="en" />
      <label class="control-label" for="tr-source">Source / Edition</label>

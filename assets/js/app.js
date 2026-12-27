@@ -426,6 +426,7 @@ function renderLibrary(route) {
             { id: 'siddhayoga', label: 'SY' },
             { id: 'rasa-ratna-samuccaya', label: 'RR' },
             { id: 'rasarnava', label: 'RA' },
+            { id: 'rasaratnakara', label: 'RK' },
           ]
             .map(
               (f) =>

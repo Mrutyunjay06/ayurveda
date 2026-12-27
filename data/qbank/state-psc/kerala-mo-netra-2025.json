@@ -2162,14 +2162,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 7,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.7.14"
+      ],
       "prompt": "As per Susrutha, 'sa ekam manyathe dwitha' (diplopia) is a feature when dosha situated",
       "options": [
         "Parswastha in drushti",
@@ -2197,6 +2199,14 @@
           "q_no": 51,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-12/123-2025%20Final.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-12/123-2025%20Final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.7.14",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) manyath, susruth and answer term(s) madhyagat"
         }
       ]
     },
@@ -2936,14 +2946,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 28,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.28.44"
+      ],
       "prompt": "Choose the Avileena shalya (non-dissolvable) among the following:",
       "options": [
         "Kanaka, rajata",
@@ -2971,6 +2983,14 @@
           "q_no": 69,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-12/123-2025%20Final.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-12/123-2025%20Final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.28.44",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dant, saly, visan (score 15.2, margin 6.3)"
         }
       ]
     },

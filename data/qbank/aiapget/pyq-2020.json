@@ -313,14 +313,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 4,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SA.4.21"
+      ],
       "prompt": "According to Charak, in which month of Garbhavakranti “ Mamsa Shonita upachaya” is observed?",
       "options": [
         "Third",
@@ -349,6 +351,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SA.4.21",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Garbha mamsa-shonita upachaya month"
+        }
       ]
     },
     {
@@ -356,14 +366,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 7,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.7.8"
+      ],
       "prompt": "According to Sushruta, “Varna” and “Sparshagyana” are the functions of which Sira?",
       "options": [
         "Vatavaha",
@@ -392,6 +404,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.7.8",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Raktavaha sira karma"
+        }
       ]
     },
     {
@@ -399,14 +419,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 5,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.5.8"
+      ],
       "prompt": "Given below are two statements:‐ Statement I: According to Sushruta, Moolasthanas of Shukravahasrotasa are Stana and Vrishana. Statement II: According to Charak, Moolasthana of Medovaha Srotasa are Vrikka and Vapavahan. In light of the above statements, choose the most appropriate answer from the options given below:‐",
       "options": [
         "Both Statement I and Statement II are correct",
@@ -434,6 +456,14 @@
           "q_no": 10,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.5.8",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens srotas, sukravahasrotas, vapavah (score 26.3, margin 2.1, grantha named in prompt)"
         }
       ]
     },
@@ -528,14 +558,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 7,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.7.61"
+      ],
       "prompt": "According to Charak, Consumption of Dadhi (Curd) in the night causes which of the following disease?",
       "options": [
         "Pakshaghata",
@@ -564,6 +596,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.7.61",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Dadhi at night"
+        }
       ]
     },
     {
@@ -571,14 +611,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 1,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "BP.NI.1.155"
+      ],
       "prompt": "As per Bhavaprakash, which of the following is the Abhava pratinidhi dravya of “Ativisha”?",
       "options": [
         "Kutaja",
@@ -606,6 +648,14 @@
           "q_no": 14,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "BP.NI.1.155",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens abhav, ativis (score 17.4, margin 8.5, grantha named in prompt)"
         }
       ]
     },
@@ -700,14 +750,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 41,
       "subject": "kriya-sharira",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.41.6"
+      ],
       "prompt": "As per Sushruta, what is the Panchabhautika composition of Virechana Dravya?",
       "options": [
         "Vayu",
@@ -735,6 +787,14 @@
           "q_no": 17,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.41.6",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Virechana dravya panchabhautika"
         }
       ]
     },
@@ -958,14 +1018,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "kalpasthana",
+      "adhyaya": 2,
       "subject": "agada-tantra",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.KA.2.10"
+      ],
       "prompt": "According to Sushruta, Phenagam, Vidbheda and Gurujihwata are the features of which type of Visha?",
       "options": [
         "Kanda",
@@ -993,6 +1055,14 @@
           "q_no": 23,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.KA.2.10",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens gurujihvat, vidbhed (score 19.3, margin 10.4, grantha named in prompt)"
         }
       ]
     },
@@ -1388,14 +1458,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 1,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.1.25"
+      ],
       "prompt": "According to Charaka, ‘Shariramupachinoti’ has been mentioned as a result of which of the following?",
       "options": [
         "Ushnamashniyat",
@@ -1423,6 +1495,14 @@
           "q_no": 33,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.1.25",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) sariramupacinot and answer term(s) snigdhamasniy"
         }
       ]
     },
@@ -1474,14 +1554,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 8,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.8.12"
+      ],
       "prompt": "According to Charaka, which of the following is the correct option in context to Indriya Buddhi?",
       "options": [
         "Kshanika",
@@ -1509,6 +1591,14 @@
           "q_no": 35,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.8.12",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) buddh, indriy and answer term(s) ksanik"
         }
       ]
     },
@@ -1560,14 +1650,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 17,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.17.53"
+      ],
       "prompt": "“Raktaika Lochana” is a sign of which Shvasa?",
       "options": [
         "Tamaka",
@@ -1596,6 +1688,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.17.53",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Chhinna shvasa sign"
+        }
       ]
     },
     {
@@ -1603,14 +1703,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.25.40"
+      ],
       "prompt": "A 45 year old male patient reports with complaints of severe pain in Vankshana, Basti, Medhra and frequent micturition but less quantity of urine. The Single drug of choice from Charaka Agrya Samgraha will be:‐",
       "options": [
         "Pushkarmula",
@@ -1639,6 +1741,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.25.40",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Charaka agrya-sangraha list"
+        }
       ]
     },
     {
@@ -1646,14 +1756,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 21,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.21.27"
+      ],
       "prompt": "Given below are two statements, one is labelled as Assertion A and the other is labelled as Reason R Assertion A: Dwitiyah Kriyakalah – Annadwesha hridayotkledau Reason R: Kaphasya prakopa lingam In light of the above statements, choose the correct answer from the options given below:‐",
       "options": [
         "Both A and R are true and R is the correct explanation of A",
@@ -1681,6 +1793,14 @@
           "q_no": 39,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.21.27",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens annadves, dvitiy, kriyakal, prakop (score 30.8, margin 12.6)"
         }
       ]
     },
@@ -2248,14 +2368,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 2,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.UT.2.46"
+      ],
       "prompt": "As per Ashtangahridaya ‘Snigdha Shukla Mukhekshanah’ is the clinical feature of which of the following Vyadhi?",
       "options": [
         "Ulvaka",
@@ -2283,6 +2405,14 @@
           "q_no": 53,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.UT.2.46",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "quoted Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },
@@ -2549,14 +2679,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 15,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.15.75"
+      ],
       "prompt": "As per Charaka “Leenampakvashayastham Vaapyamam Sravyam Sandeepanaih | Shariranugate Same Rase Langhana Pachanam” || is the Chikitsa Sutra of which of the following Condition?",
       "options": [
         "Amajeerna",
@@ -2584,6 +2716,14 @@
           "q_no": 60,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.15.75",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens langhan, linampakvasayasth, rase, same, sariranugat, sravy (score 44.6, margin 27.8, grantha named in prompt)"
         }
       ]
     },
@@ -2850,14 +2990,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.16.97"
+      ],
       "prompt": "According to Charaka, which of the following is Anupana of Darvyadi Leha described for the treatment of Kamala and Pandu?",
       "options": [
         "Madhu – Sarpi",
@@ -2885,6 +3027,14 @@
           "q_no": 67,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.16.97",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Darvyadi leha (Pandu/Kamala)"
         }
       ]
     },
@@ -3022,14 +3172,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.13.39"
+      ],
       "prompt": "According to Charaka, which of the following Sneha Matra is indicated in Jwara, Atisara and Kasa for Snehana?",
       "options": [
         "Uttama Matra",
@@ -3057,6 +3209,14 @@
           "q_no": 71,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.13.39",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) atisar, snehan and answer term(s) hrasv"
         }
       ]
     },
@@ -3581,14 +3741,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.13.12"
+      ],
       "prompt": "According to Sushruta, which of the following is a ‘Nirvish Jalauka’?",
       "options": [
         "Samudrika",
@@ -3617,6 +3779,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.13.12",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) jalauk, nirvis and answer term(s) savarik"
+        }
       ]
     },
     {
@@ -3624,14 +3794,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 16,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.16.5"
+      ],
       "prompt": "As per Sushruta, ’Manya‐Stambh’ results due to Karna‐Vedhan of which Sira?",
       "options": [
         "Lohitika",
@@ -3659,6 +3831,14 @@
           "q_no": 85,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.16.5",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) stambh, vedh and answer term(s) lohitik"
         }
       ]
     },
@@ -3710,14 +3890,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 5,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.5.16"
+      ],
       "prompt": "As per Sushruta, Patient is kept nil orally before surgery in which of the following disease? A. Bhagandara B. Arsha C. Vidradhi D. Mukha‐roga E. Kanda‐bhagna Choose the correct answer from the options given below",
       "options": [
         "A and B only",
@@ -3745,6 +3927,14 @@
           "q_no": 87,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.5.16",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Abhuktavata karma indications (Sushruta)"
         }
       ]
     },
@@ -3796,14 +3986,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 16,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.16.31"
+      ],
       "prompt": "According to Sushruta, Vaktram Vakram’ is the clinical feature of which dantaroga?",
       "options": [
         "Bhanjanaka",
@@ -3831,6 +4023,14 @@
           "q_no": 89,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.16.31",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) dantarog, vakr and answer term(s) bhanjanak"
         }
       ]
     },
@@ -4054,14 +4254,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 16,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.16.40"
+      ],
       "prompt": "The above reference has been mentioned in context of which talugata roga?",
       "options": [
         "Upajihvha",
@@ -4089,6 +4291,14 @@
           "q_no": 95,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.16.40",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) talugat and answer term(s) galasundik"
         }
       ]
     },
@@ -4484,14 +4694,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 19,
       "subject": "swasthavritta",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.19.81"
+      ],
       "prompt": "According to Astanga Hridaya, what is the correct sequence of Regimen for Asanna Parasava Paricharya? A. Abhyanga‐Mardana B. Jrimbhana‐Chankramana C. Ushna Jala Snana D. Peya with Ghrita for Pana E. Uttana Shayana with Sakthi flexed (Lying in lithotomy position) Choose the correct answer from the options given below:",
       "options": [
         "B, E, D, A, C",
@@ -4519,6 +4731,14 @@
           "q_no": 105,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.19.81",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens sakth, sayan, uttan (score 22.4, margin 5.6, grantha named in prompt)"
         }
       ]
     },
@@ -4914,14 +5134,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 38,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.38.13"
+      ],
       "prompt": "Match List I with List II List I List II A. Arkadi gana/ I. Shukradoshahara B. Virtarvadi gana/ II. Kaphamedo vishoshana C.Shalasaradi gana/ III. Ashmari sharkarahara D. Mushkakadi gana/ IV. Vrana shodhana Choose the correct answer from the options given below:",
       "options": [
         "A­III, B­II, C­I, D­IV",
@@ -4949,6 +5171,14 @@
           "q_no": 115,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.38.13",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kafamedo, salasarad, visosan (score 25.0, margin 6.6)"
         }
       ]
     },
@@ -5000,14 +5230,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 26,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "MN.NI.26.16"
+      ],
       "prompt": "Match List I with List II: List I List II (A) Bastau Hrit Prashwa Prishtheshu Sashoolah (B) Kukshau Hrinnabhi Madhyeshu Sahoolah (II) Kapha Vatikah (C) Daha Jwarakaro Ghoro/ (III) Parinamajam (D) Bhukte jeeryati yat Shoolam/ (IV) Vata Paitikah Choose the correct answer from the option givens below:",
       "options": [
         "A­II, B­III, C­ I, D ­ IV",
@@ -5035,6 +5267,14 @@
           "q_no": 117,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "MN.NI.26.16",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bhukt, jiryat, parinamaj (score 21.9, margin 2.0)"
         }
       ]
     },
@@ -5086,14 +5326,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.3.201"
+      ],
       "prompt": "According to Charaka, which Kashaya is specifically advised in different types of Jvara? Match List I with List II: List I List II (Kashaya) (Jwara) A. Nimba, Patola, Triphala, Mridwika, Musta, Vatsaka B. Patola, Sariva, Musta, Patha, Katukarohini C. Guduchi, Amala, Musta ,, III. Triteeyaka D. Kiratatikta, Amrita, Chandana, Vishwabheshaja Choose the correct answer from the options given below:",
       "options": [
         "(A)‐(III), (B)‐(II), (C)‐(I), (D)‐(IV)",
@@ -5121,6 +5363,14 @@
           "q_no": 119,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.3.201",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens katukaroh, must, nimb, path, patol, sariv, trifal, vatsak (score 54.2, margin 20.9, grantha named in prompt)"
         }
       ]
     },

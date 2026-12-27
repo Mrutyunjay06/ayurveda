@@ -1,6 +1,6 @@
 # Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
 
-A zero-login, ad-free, offline-capable Progressive Web App (**v3.33.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
+A zero-login, ad-free, offline-capable Progressive Web App (**v3.34.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
 
 ## Core Philosophy ("Original Text First" + Tiered Corpus)
 - **Tier 1 — `brihat_trayi` (`active` — 576 chapters / 34,973 draft shlokas):**

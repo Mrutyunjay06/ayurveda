@@ -872,14 +872,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 1,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "BP.NI.1.204"
+      ],
       "prompt": "Which of the following statements is/are true regarding Gurvadi guna? i. It is twenty in number. ii. 10 gunas are termed as karmanyaguna in Rasavaiseshika text. iii. Bhavaprakasa included sushka guna. iv. Mrudu-teekshna pair is included in Susrutha samhita.",
       "options": [
         "i and iv are true",
@@ -907,6 +909,14 @@
           "q_no": 21,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2022-04/f-ky.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2022-04/f-ky.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "BP.NI.1.204",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens guna, susruth, tiksn (score 19.0, margin 6.7, grantha named in prompt)"
         }
       ]
     },
@@ -1732,14 +1742,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.25.40"
+      ],
       "prompt": "Which of the following is the Agrya-oushadha (best drug) for Kushta as per Charaka samhita?",
       "options": [
         "Khadira",
@@ -1767,6 +1779,14 @@
           "q_no": 41,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2022-04/f-ky.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2022-04/f-ky.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.25.40",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Charaka agrya-sangraha list"
         }
       ]
     },
@@ -2420,14 +2440,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "dhanvantari-nighantu",
+      "sthana": "nighantu",
+      "adhyaya": 1,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "DN.VA.1.33"
+      ],
       "prompt": "Which of the following statements are true regarding KIRATATIKTA as per Ayurveda Pharmacopeia of India? i. Kirata, Kirataka, Bhunimba are the synonyms. ii. It is small, erect, annual, herbaceous plant, 0.6-1.25 m high. iii. The whole plant of Swertia chirata is taken as Kiratatikta. iv. The whole plant of Andrographis paniculata is taken as Kiratatikta.",
       "options": [
         "i and iv are true",
@@ -2455,6 +2477,14 @@
           "q_no": 57,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2022-04/f-ky.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2022-04/f-ky.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "DN.VA.1.33",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bhunimb, kiratak, kiratatikt (score 25.2, margin 7.5)"
         }
       ]
     },
@@ -2506,14 +2536,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.25.40"
+      ],
       "prompt": "Which of the following is the Agrya-oushadha (best drug) having Vrishya and Vathahara property as per Charaka samhita?",
       "options": [
         "Eranda",
@@ -2541,6 +2573,14 @@
           "q_no": 59,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2022-04/f-ky.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2022-04/f-ky.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.25.40",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Charaka agrya-sangraha list"
         }
       ]
     },

@@ -270,14 +270,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 26,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.26.8"
+      ],
       "prompt": "Swadurhita is considered as a rasa by",
       "options": [
         "Kumarashira Bharadwaja",
@@ -305,6 +307,14 @@
           "q_no": 7,
           "kind": "official",
           "source_ref": "paper: http://www.keralapsc.gov.in/sites/default/files/2023-03/fky-47-23.pdf ; final key: http://www.keralapsc.gov.in/sites/default/files/2023-03/fky-47-23.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.26.8",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) svadurhit and answer term(s) hiranyaks, kausik"
         }
       ]
     },
@@ -356,14 +366,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.1.13"
+      ],
       "prompt": "\"Bhootebhyo hi param yasmat naasti chinta chikitsite\" is from",
       "options": [
         "Charaka Samhita",
@@ -391,6 +403,14 @@
           "q_no": 9,
           "kind": "official",
           "source_ref": "paper: http://www.keralapsc.gov.in/sites/default/files/2023-03/fky-47-23.pdf ; final key: http://www.keralapsc.gov.in/sites/default/files/2023-03/fky-47-23.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.1.13",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bhutebhyo, cikitsit, cint (score 23.7, margin 8.5)"
         }
       ]
     },
@@ -442,14 +462,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.4.8"
+      ],
       "prompt": "______ is not mentioned in Mootra virajaneeya, maha kashaya by charaka.",
       "options": [
         "Vasuka",
@@ -477,6 +499,14 @@
           "q_no": 11,
           "kind": "official",
           "source_ref": "paper: http://www.keralapsc.gov.in/sites/default/files/2023-03/fky-47-23.pdf ; final key: http://www.keralapsc.gov.in/sites/default/files/2023-03/fky-47-23.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.4.8",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Panchasat Mahakashaya enumeration"
         }
       ]
     },
@@ -2334,14 +2364,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.25.40"
+      ],
       "prompt": "________ is agryoushadha among \"Bhedaneeya Deepaneeya Anulomika Vata sleshama haraanaam\".",
       "options": [
         "Hinguniryasa",
@@ -2369,6 +2401,14 @@
           "q_no": 55,
           "kind": "official",
           "source_ref": "paper: http://www.keralapsc.gov.in/sites/default/files/2023-03/fky-47-23.pdf ; final key: http://www.keralapsc.gov.in/sites/default/files/2023-03/fky-47-23.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.25.40",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens anulomik, bhedaniy, dipaniy, slesam (score 35.5, margin 8.9)"
         }
       ]
     },
@@ -2420,14 +2460,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.4.8"
+      ],
       "prompt": "Chardinigrahana mahakashaya includes",
       "options": [
         "Ela",
@@ -2455,6 +2497,14 @@
           "q_no": 57,
           "kind": "official",
           "source_ref": "paper: http://www.keralapsc.gov.in/sites/default/files/2023-03/fky-47-23.pdf ; final key: http://www.keralapsc.gov.in/sites/default/files/2023-03/fky-47-23.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.4.8",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Panchasat Mahakashaya enumeration"
         }
       ]
     },

@@ -394,6 +394,70 @@ await testAsync('Q-Bank validator catches broken shloka_refs and invalid options
   assert.ok(errors.some((e) => e.includes('not found inside loaded chapter CS.SU.1')));
 });
 
+await testAsync('shloka_links provenance validation and heat-map validation', async () => {
+  const { validateQBankShard, validateHeatMap } = await import('../scripts/validate-corpus.mjs');
+  const baseQ = {
+    id: 'Q.AIAPGET.CS.SU.1.41',
+    exam_tracks: ['AIAPGET'],
+    grantha: 'charaka',
+    sthana: 'sutrasthana',
+    adhyaya: 1,
+    subject: 'test',
+    question_type: 'direct_ref',
+    shloka_refs: ['CS.SU.1.41'],
+    shloka_links: [{ ref: 'CS.SU.1.41', confidence: 'high', method: 'quoted_text', basis: 'quoted phrase in mula' }],
+    prompt: 'Linked ref test?',
+    options: ['A', 'B', 'C', 'D'],
+    correct_index: 0,
+    explanation: 'Link rationale.',
+    verification_status: 'draft',
+  };
+  const shard = (q) => ({
+    schema_version: '1.0.0', exam: 'aiapget', subject: 'test', title: 'Test Shard',
+    source_note: 'Unit test', verification_status: 'draft', questions: [q],
+  });
+  const known = new Set(['CS.SU.1.41']);
+  const chapters = new Set(['CS.SU.1']);
+  const okErrs = [];
+  validateQBankShard(shard(baseQ), 'unit-links', okErrs, new Map(), known, chapters);
+  assert.equal(okErrs.length, 0, okErrs.join('; '));
+
+  const cases = [
+    [{ ...baseQ, shloka_links: [{ ref: 'CS.SU.1.999', confidence: 'high', method: 'quoted_text', basis: 'x' }] }, 'wrong_verse_link'],
+    [{ ...baseQ, shloka_links: [{ ref: 'CS.SU.1.41', confidence: 'sure', method: 'quoted_text', basis: 'x' }] }, 'invalid confidence'],
+    [{ ...baseQ, shloka_links: [{ ref: 'CS.SU.1.41', confidence: 'high', method: 'vibes', basis: 'x' }] }, 'invalid method'],
+    [{ ...baseQ, shloka_links: [{ ref: 'CS.SU.1.41', confidence: 'high', method: 'quoted_text', basis: '' }] }, 'basis must be non-empty'],
+    [{ ...baseQ, shloka_refs: [] }, 'link_ref_mismatch'],
+    [{ ...baseQ, shloka_links: [...baseQ.shloka_links, ...baseQ.shloka_links] }, 'duplicate refs'],
+  ];
+  for (const [q, needle] of cases) {
+    const errs = [];
+    validateQBankShard(shard(q), 'unit-links-bad', errs, new Map(), known, chapters);
+    assert.ok(errs.some((e) => e.includes(needle)), `${needle}: ${errs.join('; ')}`);
+  }
+
+  const heat = {
+    schema_version: '1.0.0', generated_by: 'scripts/link-pyq-verses.py', notes: 'test',
+    total_questions: 10, linked_questions: 2,
+    linked_by_exam: { aiapget: 2 }, total_by_exam: { aiapget: 10 },
+    links_by_method: { quoted_text: 2 },
+    chapters: [{
+      grantha: 'charaka', sthana: 'sutrasthana', adhyaya: 1, title: 'Dirghanjivitiya',
+      chapter_ref: 'CS.SU.1', linked_questions: 2,
+      by_exam: { aiapget: 2 }, by_year: { 2021: 2 },
+    }],
+  };
+  const heatErrs = [];
+  validateHeatMap(heat, 'heat-test', heatErrs, 10);
+  assert.equal(heatErrs.length, 0, heatErrs.join('; '));
+  const badHeatErrs = [];
+  validateHeatMap({ ...heat, linked_questions: 3 }, 'heat-test-bad', badHeatErrs, 10);
+  assert.ok(badHeatErrs.some((e) => e.includes('linked_by_exam must sum')), badHeatErrs.join('; '));
+  const staleHeatErrs = [];
+  validateHeatMap(heat, 'heat-test-stale', staleHeatErrs, 11);
+  assert.ok(staleHeatErrs.some((e) => e.includes('total_questions')), staleHeatErrs.join('; '));
+});
+
 await testAsync('exam-engine computes +4/-1 scoring, skip-vs-guess breakdown, SM-2 intervals, and daily streak', async () => {
   const engine = await import('../assets/js/exam-engine.js');
   const q1 = { id: 'Q1', correct_index: 1 };
@@ -1430,9 +1494,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.33.0 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.34.0 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.33.0');
+  assert.equal(exp.app_version, '3.34.0');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -1998,13 +2062,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.33.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.34.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.33.0');
+  assert.equal(dbMod.APP_VERSION, '3.34.0');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2241,12 +2305,12 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.33.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
+await test('v3.34.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.33.0');
+  assert.equal(pkg.version, '3.34.0');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
 

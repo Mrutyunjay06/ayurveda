@@ -227,14 +227,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2019,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.1.24"
+      ],
       "prompt": "According to Sushruta Samhita, \"अविदग्धः शमं याति विदग्धः पाकमेति च\" is related to which of the following Upakrama?",
       "options": [
         "Vimlapana",
@@ -262,6 +264,14 @@
           "q_no": 6,
           "kind": "official",
           "source_ref": "paper (mirror of NTA print): https://files.freshersnow.com/wp-content/uploads/2022/04/AIAPGET-Ayurveda-Model-Paper.pdf ; provisional key (mirror): https://www.scribd.com/document/425581816/aiapget-2018 ; NTA key-challenge notice: https://nta.ac.in/Download/Notice/20190719100900.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.1.24",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -1087,14 +1097,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 10,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2019,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.10.65"
+      ],
       "prompt": "According to Charaka Samhita, fill in the blank. दुश्चिकित्स्यो ह्यपस्मारश्चिरकारी कृतास्पदः । तस्मात् ................. एनं प्रायशः समुपाचरेत् ॥",
       "options": [
         "Rasayanaih",
@@ -1122,6 +1134,14 @@
           "q_no": 26,
           "kind": "official",
           "source_ref": "paper (mirror of NTA print): https://files.freshersnow.com/wp-content/uploads/2022/04/AIAPGET-Ayurveda-Model-Paper.pdf ; provisional key (mirror): https://www.scribd.com/document/425581816/aiapget-2018 ; NTA key-challenge notice: https://nta.ac.in/Download/Notice/20190719100900.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.10.65",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -1431,14 +1451,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 15,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2019,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.15.11"
+      ],
       "prompt": "As per Charaka, which of the following is indicated by \"Sveda Pradurbhava\" after the intake of Vamaka Aushadhi?",
       "options": [
         "Dosham Pravilayanam",
@@ -1466,6 +1488,14 @@
           "q_no": 34,
           "kind": "official",
           "source_ref": "paper (mirror of NTA print): https://files.freshersnow.com/wp-content/uploads/2022/04/AIAPGET-Ayurveda-Model-Paper.pdf ; provisional key (mirror): https://www.scribd.com/document/425581816/aiapget-2018 ; NTA key-challenge notice: https://nta.ac.in/Download/Notice/20190719100900.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.15.11",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) ausadh, pradurbhav, vamak and answer term(s) pracalit"
         }
       ]
     },
@@ -1517,14 +1547,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 5,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2019,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.5.16"
+      ],
       "prompt": "According to Charaka, VARUNYASHCHATISEVANAT' (वारुण्याश्चातिसेवनात्) is the causative factor of which of the following Srotodushti?",
       "options": [
         "Mamsavaha Srotodushti",
@@ -1552,6 +1584,14 @@
           "q_no": 36,
           "kind": "official",
           "source_ref": "paper (mirror of NTA print): https://files.freshersnow.com/wp-content/uploads/2022/04/AIAPGET-Ayurveda-Model-Paper.pdf ; provisional key (mirror): https://www.scribd.com/document/425581816/aiapget-2018 ; NTA key-challenge notice: https://nta.ac.in/Download/Notice/20190719100900.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.5.16",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -1603,14 +1643,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 10,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2019,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.10.11"
+      ],
       "prompt": "'Hetavah Poorvaroopani Roopanyalpani Yasyacha' (हेतवः पूर्वरूपाणि रूपाण्यल्पानि यस्य च।) is related to?",
       "options": [
         "SUKHASADHYA VYADHI",
@@ -1638,6 +1680,14 @@
           "q_no": 38,
           "kind": "official",
           "source_ref": "paper (mirror of NTA print): https://files.freshersnow.com/wp-content/uploads/2022/04/AIAPGET-Ayurveda-Model-Paper.pdf ; provisional key (mirror): https://www.scribd.com/document/425581816/aiapget-2018 ; NTA key-challenge notice: https://nta.ac.in/Download/Notice/20190719100900.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.10.11",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -1861,14 +1911,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2019,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.4.16"
+      ],
       "prompt": "ARJUNA is included under which Dashemani of Charak ?",
       "options": [
         "Hridya",
@@ -1896,6 +1948,14 @@
           "q_no": 44,
           "kind": "official",
           "source_ref": "paper (mirror of NTA print): https://files.freshersnow.com/wp-content/uploads/2022/04/AIAPGET-Ayurveda-Model-Paper.pdf ; provisional key (mirror): https://www.scribd.com/document/425581816/aiapget-2018 ; NTA key-challenge notice: https://nta.ac.in/Download/Notice/20190719100900.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.4.16",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) arjun, dasem and answer term(s) svasahar"
         }
       ]
     },
@@ -3323,14 +3383,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2019,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.1.32"
+      ],
       "prompt": "According to Ashtangahridaya, the Shastradi Sadhya Roga are considered as ........",
       "options": [
         "Sukha Sadhya",
@@ -3358,6 +3420,14 @@
           "q_no": 78,
           "kind": "official",
           "source_ref": "paper (mirror of NTA print): https://files.freshersnow.com/wp-content/uploads/2022/04/AIAPGET-Ayurveda-Model-Paper.pdf ; provisional key (mirror): https://www.scribd.com/document/425581816/aiapget-2018 ; NTA key-challenge notice: https://nta.ac.in/Download/Notice/20190719100900.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.1.32",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) astangahrid, sastrad and answer term(s) yapy"
         }
       ]
     },
@@ -3502,7 +3572,9 @@
       "question_type": "pyq",
       "year": 2019,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.8.107"
+      ],
       "prompt": "The individuals who are Mahotsahi, Kriyavanta, Kleshasaha,Sarasthira Shareera and Ayushman (महोत्साही, क्रियावंतः, क्लेशसहा, सारस्थिर शरीर and आयुष्मान) belong to which Sara?",
       "options": [
         "Medasara",
@@ -3530,6 +3602,14 @@
           "q_no": 82,
           "kind": "official",
           "source_ref": "paper (mirror of NTA print): https://files.freshersnow.com/wp-content/uploads/2022/04/AIAPGET-Ayurveda-Model-Paper.pdf ; provisional key (mirror): https://www.scribd.com/document/425581816/aiapget-2018 ; NTA key-challenge notice: https://nta.ac.in/Download/Notice/20190719100900.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.8.107",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens asthisar, klesasah, kriyavant, mahotsah, sarasthir (score 44.0, margin 26.6)"
         }
       ]
     },
@@ -3624,14 +3704,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 7,
       "subject": "swasthavritta",
       "question_type": "pyq",
       "year": 2019,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.7.33"
+      ],
       "prompt": "According to Acharya Charak, which one is NOT Vyayama Lakshana?",
       "options": [
         "Swedagamah",
@@ -3659,6 +3741,14 @@
           "q_no": 85,
           "kind": "official",
           "source_ref": "paper (mirror of NTA print): https://files.freshersnow.com/wp-content/uploads/2022/04/AIAPGET-Ayurveda-Model-Paper.pdf ; provisional key (mirror): https://www.scribd.com/document/425581816/aiapget-2018 ; NTA key-challenge notice: https://nta.ac.in/Download/Notice/20190719100900.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.7.33",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) vyayam and answer term(s) svedagam"
         }
       ]
     },
@@ -4183,14 +4273,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 28,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2019,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.28.25"
+      ],
       "prompt": "According to Charaka, fill in the blank. \"रसजानां विकाराणां सर्वं ________ औषधम्\" |",
       "options": [
         "Dipanam",
@@ -4218,6 +4310,14 @@
           "q_no": 98,
           "kind": "official",
           "source_ref": "paper (mirror of NTA print): https://files.freshersnow.com/wp-content/uploads/2022/04/AIAPGET-Ayurveda-Model-Paper.pdf ; provisional key (mirror): https://www.scribd.com/document/425581816/aiapget-2018 ; NTA key-challenge notice: https://nta.ac.in/Download/Notice/20190719100900.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.28.25",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -4269,14 +4369,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2019,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.8.103"
+      ],
       "prompt": "According to Charaka Samhita, Sitopaladi Choorna is mentioned in which of the following Chikitsa Adhyaya (Rogadhikara)",
       "options": [
         "Pandu",
@@ -4304,6 +4406,14 @@
           "q_no": 100,
           "kind": "official",
           "source_ref": "paper (mirror of NTA print): https://files.freshersnow.com/wp-content/uploads/2022/04/AIAPGET-Ayurveda-Model-Paper.pdf ; provisional key (mirror): https://www.scribd.com/document/425581816/aiapget-2018 ; NTA key-challenge notice: https://nta.ac.in/Download/Notice/20190719100900.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.8.103",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Sitopaladi churna (Charaka, Rajayakshma)"
         }
       ]
     }

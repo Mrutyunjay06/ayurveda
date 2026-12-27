@@ -485,14 +485,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.1.2-13"
+      ],
       "prompt": "Duration of Sahasrabhallataka rasayana according to Charaka",
       "options": [
         "19 days",
@@ -520,6 +522,14 @@
           "q_no": 12,
           "kind": "official",
           "source_ref": "paper: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf ; final key: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.1.2-13",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Bhallataka rasayana"
         }
       ]
     },
@@ -743,14 +753,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 10,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.CI.10.13"
+      ],
       "prompt": "Number of Hareetaki in Vasishta rasayana",
       "options": [
         "100",
@@ -778,6 +790,14 @@
           "q_no": 18,
           "kind": "official",
           "source_ref": "paper: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf ; final key: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.CI.10.13",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens haritak, rasayan, vasist (score 25.3, margin 7.6)"
         }
       ]
     },
@@ -1173,14 +1193,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "nidanasthana",
+      "adhyaya": 4,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.NI.4.32"
+      ],
       "prompt": "\"Mahamoola mahasabda mahavega mahabala\" which is the disease that Ashtanga sangraha mentions",
       "options": [
         "Mahaswasa",
@@ -1208,6 +1230,14 @@
           "q_no": 28,
           "kind": "official",
           "source_ref": "paper: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf ; final key: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.NI.4.32",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "quoted Sanskrit phrase (4 contiguous words) in mula"
         }
       ]
     },
@@ -1302,14 +1332,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 13,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.NI.13.64"
+      ],
       "prompt": "\"Twakmamsasnayusamkledo rektakledadhi jayate\" which disease ?",
       "options": [
         "Vidradi",
@@ -1337,6 +1369,14 @@
           "q_no": 31,
           "kind": "official",
           "source_ref": "paper: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf ; final key: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.NI.13.64",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) rektakledadh, tvakmamsasnayusamkledo and answer term(s) visarp"
         }
       ]
     },
@@ -1646,14 +1686,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "nidanasthana",
+      "adhyaya": 1,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.NI.1.7"
+      ],
       "prompt": "Pratyaya is a synonym of",
       "options": [
         "Rupa",
@@ -1681,6 +1723,14 @@
           "q_no": 39,
           "kind": "official",
           "source_ref": "paper: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf ; final key: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.NI.1.7",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) praty and answer term(s) nidan"
         }
       ]
     },
@@ -2033,14 +2083,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.CI.21.69"
+      ],
       "prompt": "\"Krure koshte snehanam rechanam cha\" which is the medicine ?",
       "options": [
         "Neelini grita",
@@ -2068,6 +2120,14 @@
           "q_no": 48,
           "kind": "official",
           "source_ref": "paper: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf ; final key: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.CI.21.69",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens krur, mahavajrak, recan, sneh (score 25.5, margin 6.2)"
         }
       ]
     },
@@ -2463,14 +2523,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 23,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.CI.23.33"
+      ],
       "prompt": "Lepa with Karanjaphala and Sarshapa in Gomutra is advised in",
       "options": [
         "Vatakapha Vatasonita",
@@ -2498,6 +2560,14 @@
           "q_no": 58,
           "kind": "official",
           "source_ref": "paper: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf ; final key: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.CI.23.33",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens gomutr, karanjafal, sarsap, urustambh (score 32.8, margin 12.1)"
         }
       ]
     },
@@ -3065,14 +3135,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 10,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.UT.10.9"
+      ],
       "prompt": "\"Panam tailasya madysya tayoreva cha mehanam\" is the poorvaroopa mentioned in",
       "options": [
         "Ikshumeha",
@@ -3100,6 +3172,14 @@
           "q_no": 72,
           "kind": "official",
           "source_ref": "paper: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf ; final key: http://www.keralapsc.gov.in/sites/default/files/2023-03/final_answer_key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.UT.10.9",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens mehan, panam, tayorev (score 22.5, margin 9.2)"
         }
       ]
     },

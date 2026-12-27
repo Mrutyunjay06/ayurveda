@@ -485,14 +485,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 6,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.CI.6.42"
+      ],
       "prompt": "\"Ethanyeva cha varjyani hridrogeshu\", which are they to be consumed in the consecutive order",
       "options": [
         "Ksheeram, Dadhi, Guda, Sarpi, Oudhaka, Anupa Amisham",
@@ -520,6 +522,14 @@
           "q_no": 12,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-05/final_key__asst_pro.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-05/final_key__asst_pro.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.CI.6.42",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens amis, dadh, varjy (score 17.2, margin 5.2)"
         }
       ]
     },
@@ -872,14 +882,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 2,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.CI.2.45"
+      ],
       "prompt": "Ksheeramashu jwarapaham which medicine is used along with this",
       "options": [
         "Simshapasarasidham",
@@ -907,6 +919,14 @@
           "q_no": 21,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-05/final_key__asst_pro.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-05/final_key__asst_pro.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.CI.2.45",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens jvarapah, ksiramas (score 18.1, margin 9.2)"
         }
       ]
     },
@@ -1732,14 +1752,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 11,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.CI.11.9"
+      ],
       "prompt": "\"Yavanam vikrithi: ksharam kalaseyam cha seelayet\" in which dosha predominant Mutrakrichra i, t is beneﬁcial",
       "options": [
         "Vatika",
@@ -1767,6 +1789,14 @@
           "q_no": 41,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-05/final_key__asst_pro.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-05/final_key__asst_pro.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.CI.11.9",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kalasey, ksar, silayet, yavan (score 28.0, margin 11.5)"
         }
       ]
     },

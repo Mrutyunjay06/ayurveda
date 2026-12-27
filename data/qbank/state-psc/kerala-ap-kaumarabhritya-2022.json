@@ -1087,14 +1087,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 2,
       "subject": "kaumarabhritya",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.UT.2.23"
+      ],
       "prompt": "'Tatraasu dhathrim baalam cha vamanena upapaadhayeth' which disease is mentioned here?",
       "options": [
         "Kshiraja phakka",
@@ -1122,6 +1124,14 @@
           "q_no": 26,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2022-05/final_key_0.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2022-05/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.UT.2.23",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) tatras and answer term(s) ksiralasak"
         }
       ]
     },

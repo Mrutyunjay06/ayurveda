@@ -614,14 +614,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 6,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.6.24"
+      ],
       "prompt": "According to Susruta Samhita, Pakshaghata can occur due to an injury to",
       "options": [
         "Kakshadhara Marma",
@@ -649,6 +651,14 @@
           "q_no": 15,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.6.24",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) paksaghat and answer term(s) kaksadhar"
         }
       ]
     },
@@ -1259,14 +1269,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 5,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.5.27"
+      ],
       "prompt": "Regarding Mandala sandhi which of the following is more correct? i. Prishtavamsam and Greeva ii. Hridayam and Kandam iii. Klomanadi and netram iv. Netram and Hridayam",
       "options": [
         "i and ii",
@@ -1294,6 +1306,14 @@
           "q_no": 30,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.5.27",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens klomanad, mandal, sandh (score 24.3, margin 6.6)"
         }
       ]
     },
@@ -3882,14 +3902,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sharirasthana",
+      "adhyaya": 5,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.SA.5.63"
+      ],
       "prompt": "Which of the following statement is/are correct about Anjali Pramana? i. Anjali Pramana of mutra and artava are 4 ii. Anjali Pramana of stanya is 2 iii. Anjali Pramana of sukra is 1",
       "options": [
         "Only i",
@@ -3917,6 +3939,14 @@
           "q_no": 91,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.SA.5.63",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens mutr, praman, stany, sukr (score 24.9, margin 5.9)"
         }
       ]
     },
@@ -4011,14 +4041,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 7,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SA.7.5"
+      ],
       "prompt": "Which of the following is called shadangam? i. Shaakha, madhyam, shiras ii. Baahu, sakthini, shirogreeva, antharadi iii. Shiras, antharadi, baahu",
       "options": [
         "Only i",
@@ -4046,6 +4078,14 @@
           "q_no": 94,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SA.7.5",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bahu, sadang, sakth, sirogriv (score 31.7, margin 9.4)"
         }
       ]
     },
@@ -4269,14 +4309,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 35,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.35.12"
+      ],
       "prompt": "Which of the following anguli pramana described by susruta is/are true? i. Padangushta and pradeshini are both 2 angula in length ii. Length of jangha is 32 angula iii. Distance between manibandha and koorpara is 16 angula.",
       "options": [
         "Only i",
@@ -4304,6 +4346,14 @@
           "q_no": 100,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.35.12",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens jangh, kurpar, manibandh, padangust, prades, praman (score 52.5, margin 34.4, grantha named in prompt)"
         }
       ]
     }

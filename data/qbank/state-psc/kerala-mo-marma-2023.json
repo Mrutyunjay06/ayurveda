@@ -98,14 +98,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 15,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.15.16"
+      ],
       "prompt": "Which among the following statement is correct as per susrutha? (i) Tarunasthi - bhajyanthae (ii) Nalakaani - namyanthae (iii) Kapalaani - vibindyanthae (iv) Ruchakaani - sphudanthi",
       "options": [
         "Statement i, ii and iii only are correct",
@@ -133,6 +135,14 @@
           "q_no": 3,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.15.16",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bhajyantha, nalak, namyantha, tarunasth (score 34.7, margin 19.4, grantha named in prompt)"
         }
       ]
     },
@@ -270,14 +280,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 1,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.1.26"
+      ],
       "prompt": "Choose the incorrect statement regarding dathu - ashritha vata as per Susrutha. (i) Rakta dathu ashritha vata will produce 'vrana' (ii) 'grandheen mandraujo avrana' is feature of medo dathu ashritha vata (iii) Twak dathu ashritha vata will produce 'kamba' (iv) Snayu dathu ashritha vata will produce 'aakshepana'",
       "options": [
         "Statements ii and iv only are incorrect",
@@ -305,6 +317,14 @@
           "q_no": 7,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.1.26",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens avran, grandhin (score 18.9, margin 7.4, grantha named in prompt)"
         }
       ]
     },
@@ -442,14 +462,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.1.29"
+      ],
       "prompt": "Choose the most correct option: \"Sa-sophae kadinae dhyamae sarakthae vedanaavathi Samrabdhae vishamae chaapi vranae ___________ hitham\" (i) Susrutha explains the context in which shonitha-mokshana has to be done in vrana (ii) The above sloka explains the context in which visravana has to be done in vrana (iii) Acharya indicates the context in which jaloukavacharana has to be done in vrana (iv) As per Dalhana here samradha means 'mahamoola'",
       "options": [
         "Statement i and iv only are correct",
@@ -477,6 +499,14 @@
           "q_no": 11,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.1.29",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens capi, samrabdha, visravan, vran (score 24.7, margin 7.0, grantha named in prompt)"
         }
       ]
     },
@@ -528,14 +558,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.1.123"
+      ],
       "prompt": "\"Deerghakaala _______________________ brimhaneeyo vidhim sarvam kayaagnim parirakshatha\" Above treatment principle is mentioned by susrutha in context of treatment of",
       "options": [
         "vrana",
@@ -564,6 +596,14 @@
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.1.123",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dirghakal, kayagnim, pariraksath (score 25.7, margin 9.8, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -571,14 +611,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 12,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.12.22"
+      ],
       "prompt": "Choose the incorrect statement regarding agni dagdha.",
       "options": [
         "Sheetha and ushna kriya is indicated in dur - dagdha",
@@ -607,6 +649,14 @@
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.12.22",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens durdagdh, karayeth, sitanev (score 17.0, margin 3.3)"
+        }
       ]
     },
     {
@@ -614,14 +664,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 2,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.2.14"
+      ],
       "prompt": "Choose the correct option from sadyovrana chiktsitham chapter in susrutha samhitha \"Mutramarga gudasyebhyo raktham ghraanascha gachathi\". This is mentioned by susrutha in the context of",
       "options": [
         "raktha poorna koshta",
@@ -649,6 +701,14 @@
           "q_no": 15,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.2.14",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens gudasyebhyo, mutramarg (score 17.0, margin 7.5, grantha named in prompt)"
         }
       ]
     },
@@ -786,14 +846,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 12,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.12.6"
+      ],
       "prompt": "'Talaphala prakaasha' is feature mentioned by susrutha in which type of vridhri",
       "options": [
         "medoja",
@@ -821,6 +883,14 @@
           "q_no": 19,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.12.6",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens prakas, talafal (score 17.7, margin 8.0, grantha named in prompt)"
         }
       ]
     },
@@ -1173,14 +1243,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 6,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.6.3"
+      ],
       "prompt": "Karma indicated in arsas with feature - mridu prasrutha avagaada uchrithaani - as per susrutha is",
       "options": [
         "Sastra",
@@ -1208,6 +1280,14 @@
           "q_no": 28,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.6.3",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens arsas, avagad, ksar (score 19.5, margin 10.7, grantha named in prompt)"
         }
       ]
     },
@@ -1861,14 +1941,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 8,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.8.20"
+      ],
       "prompt": "\"Chala hyetha swabhavathah\". Which among has chala swabhava as per surutha",
       "options": [
         "snayu",
@@ -1897,6 +1979,14 @@
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.8.20",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens cala, svabhav, svabhavath (score 21.3, margin 3.5)"
+        }
       ]
     },
     {
@@ -1904,14 +1994,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 14,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.14.43"
+      ],
       "prompt": "\"Sesha doshae yatho rakthae na vyaadhir adhivarthathae Saavaseshae tataha stheyam na tu kuryaathathikramam\" Acharya susrutha describes above principle in which chapter",
       "options": [
         "Susrutha samhitha sootrasthana chapter 14",
@@ -1939,6 +2031,14 @@
           "q_no": 45,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.14.43",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens savasesa, sthey, vyadhir (score 26.9, margin 14.8, grantha named in prompt)"
         }
       ]
     },
@@ -3151,14 +3251,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 15,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.15.7"
+      ],
       "prompt": "'Sandi vishlesha teevra rujatwam' is feature of",
       "options": [
         "Ulpishta",
@@ -3186,6 +3288,14 @@
           "q_no": 74,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.15.7",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens avaksipt, rujatv, visles (score 24.5, margin 8.9)"
         }
       ]
     },
@@ -3323,14 +3433,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.3.30"
+      ],
       "prompt": "'Thailapoornam kadaahae vaa dronyaam vaa shaayayennaram' This is indicated by susrutha in the context of which bhagna",
       "options": [
         "Greeva",
@@ -3358,6 +3470,14 @@
           "q_no": 78,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.3.30",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens drony, sayayennar (score 19.1, margin 10.2, grantha named in prompt)"
         }
       ]
     },

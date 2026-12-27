@@ -12,14 +12,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.1.48"
+      ],
       "prompt": "According to Charakacharyas Dravya Nirvachana which of these deﬁnition is suitable?",
       "options": [
         "Dravyameva rasadeenam sreshtam thehi thadasraya",
@@ -47,6 +49,14 @@
           "q_no": 1,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-04/31-2025-OL.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-04/31-2025-OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.1.48",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens disasc, dravy, kalo (score 18.2, margin 7.3, grantha named in prompt)"
         }
       ]
     },
@@ -1732,14 +1742,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.4.8"
+      ],
       "prompt": "Which is the drug that is included in the maximum number of Mahakashaya ganas of Charaka Samhitha?",
       "options": [
         "Madhuyashti",
@@ -1767,6 +1779,14 @@
           "q_no": 41,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-04/31-2025-OL.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-04/31-2025-OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.4.8",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Panchasat Mahakashaya enumeration"
         }
       ]
     },
@@ -1818,14 +1838,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.4.8"
+      ],
       "prompt": "Prishniparni is not included in this gana of Mahakashaya",
       "options": [
         "Angamardha prashamanam",
@@ -1853,6 +1875,14 @@
           "q_no": 43,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-04/31-2025-OL.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-04/31-2025-OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.4.8",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Panchasat Mahakashaya enumeration"
         }
       ]
     },
@@ -2076,14 +2106,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.KA.1.12"
+      ],
       "prompt": "Which part of Aragwadha is used as Sramsana?",
       "options": [
         "Pushpa",
@@ -2111,6 +2143,14 @@
           "q_no": 49,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-04/31-2025-OL.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-04/31-2025-OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.KA.1.12",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) aragvadh, sramsan and answer term(s) falamajj"
         }
       ]
     },
@@ -2291,14 +2331,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "raja-nighantu",
+      "sthana": "nighantu",
+      "adhyaya": 22,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "RN.VA.22.32"
+      ],
       "prompt": "Which one of the combination is panchagavya?",
       "options": [
         "Gomoothram, Gomaya, Goksheeram, Gokhritham, Godadhi",
@@ -2326,6 +2368,14 @@
           "q_no": 54,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-04/31-2025-OL.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-04/31-2025-OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "RN.VA.22.32",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) pancagavy and answer term(s) godadh, goksir, gomay"
         }
       ]
     },

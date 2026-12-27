@@ -98,14 +98,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 4,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SA.4.39"
+      ],
       "prompt": "According to Charak SarvaBuddhayangaHeena is the symptom of which Mansika Prakruti?",
       "options": [
         "Pashava Satva",
@@ -133,6 +135,14 @@
           "q_no": 3,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SA.4.39",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Vanaspatya satva"
         }
       ]
     },
@@ -184,14 +194,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
       "subject": "kriya-sharira",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.8.96"
+      ],
       "prompt": "Match List I with List II List I (Charakokta Prakriti Lakshana) List II (Responsible Guna as per Charaka ) A. Prasanna Darshana, Aanana I. Ruksha B. Sphutita anga avayava II. Ushna C. Jagaruka III. Vishada D. Sukumara IV. Achha V. Madhura A. पस न दशन , आनन I. B. फुिटत अंग II. उ ण C. जाग क III. िवशद D. सुकम",
       "options": [
         "A ‐ III, B ‐ II, C ‐ IV, D ‐ V",
@@ -220,6 +232,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.8.96",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens darsan, madhur, prasann, sukumar (score 35.5, margin 8.9, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -227,14 +247,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 5,
       "subject": "kriya-sharira",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.5.8"
+      ],
       "prompt": "Match List I with List II according to Charak Samhita. List I (Srotas) List II (Moola sthana) A. Mamsavaha srotasI. Asthi & Sandhi B. Medovaha srotas II. Vrukka & Vapawahan C. Asthivaha srotas III. Snayu & twak D. Majjavaha srotas IV. Meda & Jaghan A. मांसवह सोतस I. अि थ एवं संिध B. मेदोवह सोतस II. वृ क एवं वपावहन C. अि थवह सोतस III. नायू एवं वक D. म जावह सोतस IV. मेद एवं जघन",
       "options": [
         "A ‐ IV, B ‐ I, C ‐ III, D ‐ II",
@@ -262,6 +284,14 @@
           "q_no": 6,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.5.8",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens asthivah, jagh, majjavah, mamsavah, srotas, tvak, vapavah (score 63.5, margin 47.6, grantha named in prompt)"
         }
       ]
     },
@@ -313,14 +343,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 6,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.6.24"
+      ],
       "prompt": "According to Sushrut Samhita, which marma injury manifests into 'Kunthata'?",
       "options": [
         "Kurpara",
@@ -349,6 +381,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.6.24",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) kunthat and answer term(s) manibandh"
+        }
       ]
     },
     {
@@ -356,14 +396,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 2,
       "subject": "swasthavritta",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.2.8"
+      ],
       "prompt": "Match List I with List II (according to Ashtang Hridaya) List I List II Dinacharyaa Karma Phala of the Dinacharyaa Karma A. Abhyanga I. Medasah Kshaya B. Vyayama II. Sthirikaranam Anganam C. Udvartana III. Balapradam D. Snana IV. Sutvakatva A. अ यंग I. मेदस: य B. यायाम II. ि थरीकरणं अंगानाम C. उ तन III. बलपदम D. नान IV. सु वक व",
       "options": [
         "A ‐II, B ‐ III, C ‐ I, D ‐ IV",
@@ -392,6 +434,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.2.8",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Dinacharya karma-phala: abhyanga (AH)"
+        }
       ]
     },
     {
@@ -399,14 +449,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 3,
       "subject": "swasthavritta",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.3.26"
+      ],
       "prompt": "Given below are two statements, one is labelled as Assertion A and the other is labelled as Reason R Assertion A: According to Ashtanga Hridaya, Madhura, Laghu, Snigdha, Hima and Drava diet is to be taken in Grishma Ritu. Reason R: In Grishma ritu sun by virtue of itsTikshna rays absorbs Snehamsha; hence Shleshma gets decrease and Vata gets increase. In light of the above statements, choose the correct answer from the options given below",
       "options": [
         "Both A and R are true and R is the correct explanation of A",
@@ -434,6 +486,14 @@
           "q_no": 10,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.3.26",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens grism, madhur, snigdh (score 23.0, margin 7.7, grantha named in prompt)"
         }
       ]
     },
@@ -485,14 +545,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 2,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "BP.NI.2.144"
+      ],
       "prompt": "Given below are two statements ( According to Bhavaprakash) Statement I: 'Vidarikanda' is a substitute for 'Jeevaka' and 'Rishabhaka' Statement II: 'Ashwagandha' is a substitute for 'Meda' and 'Mahameda' In light of the above statements, choose the most appropriate answer from the options given below",
       "options": [
         "Both Statement I and Statement II are correct",
@@ -520,6 +582,14 @@
           "q_no": 12,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "BP.NI.2.144",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens asvagandh, jivak, meda (score 24.3, margin 9.3, grantha named in prompt)"
         }
       ]
     },
@@ -829,14 +899,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 1,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "BP.NI.1.155"
+      ],
       "prompt": "Match List I with List II (According to Bhavaprakash) List I List II Original drugs Substitute drug A. Draksha I. Musta B. Rakta Chandan II. Padmakeshara C. Ativisha III. Shatavari D. Nagapuspa IV. Gambhari V. Navaushira Choose the correct answer from the options given below: A. दा ा I. मु ता B. र चंदन II. प केशर C. अितिवषा III. शतावरी D. नागपु प IV. गंभारी",
       "options": [
         "A ‐ IV, B ‐ V, C ‐ I, D ‐ II",
@@ -865,6 +937,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "BP.NI.1.155",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens ativis, must, nagapusp, padmakesar (score 30.8, margin 21.1, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -872,14 +952,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
       "subject": "agada-tantra",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.1.22"
+      ],
       "prompt": "According to Sushruta, Which Adhishthan of Sthavara Visha causes Hritpidana, Moorcha, Talu daha (",
       "options": [
         "Phala",
@@ -908,6 +990,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.1.22",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens adhisth, sthavar (score 17.4, margin 8.5, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -915,14 +1005,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "kalpasthana",
+      "adhyaya": 2,
       "subject": "agada-tantra",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.KA.2.50"
+      ],
       "prompt": "According to Sushruta Samhita, Kalpasthana, which of the following is NOT the ingredient of Dushivishari Agada?",
       "options": [
         "Jatamansi (Nardostachys jatamansi)",
@@ -950,6 +1042,14 @@
           "q_no": 22,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.KA.2.50",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Dushivishari agada (Sushruta)"
         }
       ]
     },
@@ -1732,14 +1832,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 15,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.15.26-27"
+      ],
       "prompt": "‐‐‐, Sandhi Vishlesha, Gatra sadana, Dosha chyavana, Kriya sannirodha are the characteristic features of",
       "options": [
         "Ojo kshaya",
@@ -1767,6 +1869,14 @@
           "q_no": 41,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.15.26-27",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens gatr, kriy, sadan, sannirodh, visles, visrams (score 42.0, margin 15.9)"
         }
       ]
     },
@@ -2157,6 +2267,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.2.18",
+          "confidence": "high",
+          "method": "manual_existing",
+          "basis": "pre-existing shloka_refs link, retained"
+        }
       ]
     },
     {
@@ -2293,14 +2411,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 21,
       "subject": "kriya-sharira",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.21.4"
+      ],
       "prompt": "Given below are two statements, one is labelled as Assertion A and the other is labelled as Reason R Assertion A: As per Acharya Charaka, Kricchra Vyavayata is produced in Atisthula Vyakti Reason R: As per Acharya Charaka, the Tikshnagni is produced due to Vatavriddhi in Atisthula Vyakti In light of the above statements, choose the correct answer from the options given below",
       "options": [
         "Both A and R are true and R is the correct explanation of A",
@@ -2328,6 +2448,14 @@
           "q_no": 54,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.21.4",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens atisthul, tiksnagn, vyavayat (score 26.7, margin 16.6, grantha named in prompt)"
         }
       ]
     },
@@ -2637,14 +2765,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 15,
       "subject": "prasuti-tantra",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.15.14"
+      ],
       "prompt": "Acc.to Sushruta 'Garbha Aspandana', and 'Annunata kuskhita' are the feature of which of the following?",
       "options": [
         "Garbhakshaya",
@@ -2672,6 +2802,14 @@
           "q_no": 62,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.15.14",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) aspandan and answer term(s) garbhaks"
         }
       ]
     },
@@ -3970,14 +4108,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 7,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.7.14"
+      ],
       "prompt": "According to Sushrut, which of the following 'Shalaka Yantra' is used to perform Agnikarma?",
       "options": [
         "Kolasthidalamatra Mukha",
@@ -4005,6 +4145,14 @@
           "q_no": 93,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.7.14",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) agnikarm, salak and answer term(s) ankusavadan"
         }
       ]
     },
@@ -4142,14 +4290,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 13,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.13.12"
+      ],
       "prompt": "According to Sushruta Samhita, Which one of the following is a symptom seen in 'Panasika'?",
       "options": [
         "Padmapushkaravat",
@@ -4177,6 +4327,14 @@
           "q_no": 97,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.13.12",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) panasik and answer term(s) salukav"
         }
       ]
     },
@@ -4314,14 +4472,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 10,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.UT.10.3"
+      ],
       "prompt": "According to Vagbhata, 'Kshara budbudakopam' and 'Prathu mula' are the features found in which of the following condition?",
       "options": [
         "Upanaha",
@@ -4349,6 +4509,14 @@
           "q_no": 101,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.UT.10.3",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens budbudakop, ksar, mula (score 20.4, margin 8.9, grantha named in prompt)"
         }
       ]
     },
@@ -4400,14 +4568,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 3,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.3.21"
+      ],
       "prompt": "Match the List I with List II ‐ (According to Sushruta) List I List II 1. Shyava Vartma a) Kandu nistoda bhuyishtham 2. Klinna Vartma b) Daha Kandu Rujopeta 3. Aklinna Vartma c) Daha Kandu Parikledi 4. Vartmarsha d) Vartnanyaparipakvani Choose the correct option:",
       "options": [
         "1 ‐ c, 2 ‐ a, 3 ‐ d, 4 ‐ b",
@@ -4435,6 +4605,14 @@
           "q_no": 103,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.3.21",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bhuyisth, klinn, nistod (score 25.5, margin 10.1, grantha named in prompt)"
         }
       ]
     },
@@ -5168,6 +5346,14 @@
           "q_no": 120,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.4.13",
+          "confidence": "high",
+          "method": "manual_existing",
+          "basis": "pre-existing shloka_refs link, retained"
         }
       ]
     }

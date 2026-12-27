@@ -2592,14 +2592,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "kalpasthana",
+      "adhyaya": 5,
       "subject": "agada-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.KA.5.65"
+      ],
       "prompt": "During the preparation of 'Ajitha agada' indicated for the treatment of sthavara and jangama visha by Susrutha, the powdered drugs after mixing with honey should be kept for ________________ days before intake.",
       "options": [
         "01 day",
@@ -2627,6 +2629,14 @@
           "q_no": 61,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-07/fky-43-23.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-07/fky-43-23.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.KA.5.65",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens agad, jangam, sthavar (score 22.3, margin 4.5, grantha named in prompt)"
         }
       ]
     },

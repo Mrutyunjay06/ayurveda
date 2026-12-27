@@ -313,14 +313,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 3,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.3.18"
+      ],
       "prompt": "According to Sushrula, given below are two statements, one labelled as Assertion (A) and the other is labelled as Reason (R) : Assertion (A) : Chaturthe sarvanga pratyanga vibhag pravyakto bhavati. Reason (R) : Saptame sarvanga pratyanga vibhag pravyaktarah bhavati. In the light of the above statements, choose the correct answer from the options given below :",
       "options": [
         "Both A and R are true and R is the correct explanation of A",
@@ -349,6 +351,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.3.18",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens caturth, pratyang, pravyakto, sarvang, vibhag (score 45.1, margin 4.1, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -356,14 +366,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 6,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.6.8"
+      ],
       "prompt": "According to Sushruta, match List-I with List-II : List-I: (A) Sadya pranahara marma (B) Kalanatara pranahara marma (C) Vishalyaghna marma (D) Vaikalyakara marma. List-II: (I) Saumya (II) Saumya and agneya (III) Agneya (IV) Vayavya. Choose the correct answer from the options given below :",
       "options": [
         "(A)-(III); (B)-(IV); (C)-(I); (D)-(II)",
@@ -391,6 +403,14 @@
           "q_no": 9,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.6.8",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens marm, pranahar, vaikalyakar, visalyaghn (score 34.0, margin 9.2, grantha named in prompt)"
         }
       ]
     },
@@ -829,14 +849,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 45,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.45.227"
+      ],
       "prompt": "Match List-I with List-II (As per Sushruta Samhita) : List-I (Mutra): (A) Mahisha Mutra (B) Karabha Mutra (C) Ashva Mutra (D) Gardabha Mutra. List-II (Properties): (I) Unmadanashaka (II) Panduroganashaka (III) Garachetovikaraghnam (IV) Vatachetovikaranuta. Choose the correct answer from the options given below :",
       "options": [
         "(A)-(I); (B)-(II); (C)-(III); (D)-(IV)",
@@ -865,6 +887,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.45.227",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens garacetovikaraghn, gardabh, mutr (score 23.2, margin 5.4, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -872,14 +902,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 46,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.46.272"
+      ],
       "prompt": "Which of the following shaka is mentioned as 'Garadoshahara' by Acharya Sushruta?",
       "options": [
         "Patola",
@@ -907,6 +939,14 @@
           "q_no": 21,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.46.272",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) garadosahar and answer term(s) kalasak"
         }
       ]
     },
@@ -1431,14 +1471,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "madhyamakhanda",
+      "adhyaya": 2,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.MA.2.158"
+      ],
       "prompt": "According to Sharangdhara Samhita, choose correct answer with the following drugs in case of 'Shadanga paneeya'?",
       "options": [
         "Musta, Parpata, Ushira, Shwetachandana, Raktachandana, Yashthimadhu",
@@ -1466,6 +1508,14 @@
           "q_no": 34,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.MA.2.158",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Shadanga paniya (Sharangadhara)"
         }
       ]
     },
@@ -1517,14 +1567,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 4,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.4.8"
+      ],
       "prompt": "Match List-I with List-II in reference to Anuman Praman, (As per Charaka Samhita) : List-I: (A) Dhruti (B) Medha (C) Dwesha (D) Krodha. List-II: (I) Grahana (II) Abhidroha (III) Alaulya (IV) Pratishedha. Choose the correct answer from the options given below :",
       "options": [
         "(A)-(I); (B)-(IV); (C)-(III); (D)-(II)",
@@ -1553,6 +1605,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.4.8",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens abhidroh, alauly, dves, grahan, medh, pratisedh (score 51.3, margin 33.5, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -1560,14 +1620,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 6,
       "subject": "swasthavritta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SA.6.12"
+      ],
       "prompt": "As per Charaka Samhita, which of the following are considered as 'Sharira vriddhikara bhavas'?",
       "options": [
         "Kalayoga, Parinama, Samayoga, Swabhavoparama",
@@ -1595,6 +1657,14 @@
           "q_no": 37,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SA.6.12",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens avighat, bhavas, kalayog, samsiddh, sausthav, svabhav (score 40.4, margin 12.4, grantha named in prompt)"
         }
       ]
     },
@@ -1775,14 +1845,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 17,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.17.89"
+      ],
       "prompt": "According to Charak, \"Mahati Neela Pidaka\" is observed in which Prameha Pidaka?",
       "options": [
         "Alaji",
@@ -1810,6 +1882,14 @@
           "q_no": 42,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.17.89",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Vinata prameha-pidaka"
         }
       ]
     },
@@ -1904,14 +1984,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 6,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.6.7"
+      ],
       "prompt": "Given below are two statements, one is labelled as Assertion (A) and the other is labelled as Reason (R) (As per Charak) : Assertion (A) : In context to Prameha Roga, it is mentioned that 10 types of Kaphaja Prameha are Sadhya, 6 types of Pittaja Prameha are yapya and 4 types of Vataja Prameha are asadhya. Reason (R) : Because of samakriyatva (समक्रियत्वात्) of kaphaja prameha, vishama kriyatva (विषमक्रियत्वात्) of pittaja prameha, and Mahatyayatvat (महात्ययत्वात्) in vataja prameha—leads to sadhya, yapya and asadhya respectively. In the light of the above statements, choose the most appropriate answer from the options given below :",
       "options": [
         "Both A and R are true and R is the correct explanation of A",
@@ -1940,6 +2022,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.6.7",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kriyatv, mahatyayatv, pittaj, sadhy, samakriyatv, yapy (score 45.8, margin 16.2, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -1947,14 +2037,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 7,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.7.25"
+      ],
       "prompt": "Match List-I with List-II (As per Charak) : List-I (Lakshana): (A) Shvet-Aruna Shyavah Kandulah pidaka (B) Sakandu sasphotam sarug dalati (C) Sakanduh pidaka shyava (D) Svetarunabhaso tanutvachah. List-II (Disease): (I) Pama (II) Charmadala (III) Vicharchika (IV) Visphota. Choose the correct answer from the options given below :",
       "options": [
         "(A)-(I); (B)-(II); (C)-(III); (D)-(IV)",
@@ -1982,6 +2074,14 @@
           "q_no": 46,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.7.25",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kandul, pama, pidak, svetarunabhaso, tanutvac, visfot (score 50.2, margin 13.3, grantha named in prompt)"
         }
       ]
     },
@@ -2033,14 +2133,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 16,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "BP.NI.16.12"
+      ],
       "prompt": "Match List-I with List-II (as per Bhavaprakasha) : List-I (Takra and Anupana): (A) Amla takra with Shunthi and saindhava lavana (B) Swadu takra with sita (C) Takra with trikatu (D) Ghola with Hingu, Jiraka saindhava Lavana. List-II (Effect): (I) Pittahara (II) Vataghna (III) Vatahara, Arshatisarahara, Ruchikara, Pushtikara, Balya, Bastishulahara (IV) Kaphahara. Choose the correct answer from the options given below :",
       "options": [
         "(A)-(I); (B)-(II); (C)-(III); (D)-(IV)",
@@ -2068,6 +2170,14 @@
           "q_no": 48,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "BP.NI.16.12",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens ghol, saindhav, vataghn (score 23.2, margin 3.3, grantha named in prompt)"
         }
       ]
     },
@@ -2377,14 +2487,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 10,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.10.11"
+      ],
       "prompt": "According to Sushruta, which of the following is advised for 'yonidhupan' in 'garbhasanga' chikitsa?",
       "options": [
         "Krishnasarp Nirmok",
@@ -2413,6 +2525,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.10.11",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) cikits, garbhasang, yonidhup and answer term(s) nirmok"
+        }
       ]
     },
     {
@@ -2420,14 +2540,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 2,
       "subject": "prasuti-tantra",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SA.2.23"
+      ],
       "prompt": "Given below are two statements : Statement-I : As per Sushruta Samhita shrama, glani, pipasa, sakthisadan, etc. are mentioned as sadyogruhit garbhalingani. Statement-II : As per Charak Samhita nishthivika, gaurav, angasad, tandra etc. are mentioned as sadyonugat garbha lingani. In the light of the above statements, choose the correct answer from the option given below :",
       "options": [
         "Both Statement I and Statement II are true",
@@ -2455,6 +2577,14 @@
           "q_no": 57,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SA.2.23",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens angasad, garbh, gaurav, ling, nisthivik (score 38.3, margin 13.3, grantha named in prompt)"
         }
       ]
     },
@@ -2549,14 +2679,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 8,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.8.4"
+      ],
       "prompt": "Keel, Pratikhur, Bijaka and Parigha—these four types of mudhagarbha are explained by which of the following?",
       "options": [
         "Charaka",
@@ -2585,6 +2717,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.8.4",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bijak, parigh, pratikhur (score 28.2, margin 8.2)"
+        }
       ]
     },
     {
@@ -2592,14 +2732,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 8,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SA.8.32"
+      ],
       "prompt": "Match List-I with List-II (As per Charak) : List-I (Garbhini lakshan) (A) Gurugatratvam (B) Karshyam (C) Klantatama (D) Balavarna hani ; List-II (Month of Sagarbhavastha) (I) Garbhini saptam mas (II) Garbhini chaturth mas (III) Garbhini pancham mas (IV) Garbhini shastham mas. Choose the correct answer from the options given below :",
       "options": [
         "(A)-(I); (B)-(II); (C)-(III); (D)-(IV)",
@@ -2628,6 +2770,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SA.8.32",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens balavarn, caturth, garbh, sasth (score 27.1, margin 6.3, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -2635,14 +2785,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 10,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.10.60"
+      ],
       "prompt": "Match List-I with List-II (As per Sushruta) : List-I (Garbhastrav chikitsa masanumasik kashay-name) (A) Madhuk, Shakbeej, Payasya, Suradaru (B) Ashmantak, Tila, Krishna, Tamravalli, Satavari (C) Vrikshadani, Payasya, Lata, Sariva (Utpal) (D) Ananta, Sariva, Rasna, Padma, Madhuk ; List-II (Month of sagarbhavastha) (I) Tritiya mas (II) Pratham mas (III) Chaturth mas (IV) Dwitiya mas. Choose the correct answer from the options given below :",
       "options": [
         "(A)-(I); (B)-(II); (C)-(III); (D)-(IV)",
@@ -2670,6 +2822,14 @@
           "q_no": 62,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.10.60",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens anant, lata, madhuk, padm, payasy, rasn, sariv (score 46.2, margin 3.3, grantha named in prompt)"
         }
       ]
     },
@@ -3108,14 +3268,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 10,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.KA.10.7"
+      ],
       "prompt": "According to Charak 'सद्योहरति दोषाणां महान्तमपि संचयम्' is mentioned for which of the following virechana Dravya?",
       "options": [
         "Trivruta",
@@ -3143,6 +3305,14 @@
           "q_no": 73,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.KA.10.7",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -3280,14 +3450,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 4,
       "subject": "rasashastra-bhaishajya",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.4.4"
+      ],
       "prompt": "According to Sushruta Samhita, 'Shleepada' sets manifested in which layer of Twak?",
       "options": [
         "Lohita",
@@ -3315,6 +3487,14 @@
           "q_no": 77,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.4.4",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) slipad and answer term(s) rohin"
         }
       ]
     },
@@ -3409,14 +3589,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.NI.6.18"
+      ],
       "prompt": "According to Vagbhata, 'प्रेतैश्च सह भाषते' is the lakshana of",
       "options": [
         "Vataja Unmada",
@@ -3445,6 +3627,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.NI.6.18",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
+        }
       ]
     },
     {
@@ -3452,14 +3642,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 15,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.NI.15.30"
+      ],
       "prompt": "According to Vagbhata 'krichrat Charvana Bhashanam' is the lakshana of",
       "options": [
         "Jihwagata vata",
@@ -3487,6 +3679,14 @@
           "q_no": 81,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.NI.15.30",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bhas, carvan (score 17.7, margin 7.9, grantha named in prompt)"
         }
       ]
     },
@@ -3538,14 +3738,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "madhyamakhanda",
+      "adhyaya": 1,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.MA.1.36"
+      ],
       "prompt": "According to Sharangadhara, Bibhitaka Putapaka is NOT indicated in",
       "options": [
         "Kasa",
@@ -3573,6 +3775,14 @@
           "q_no": 83,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.MA.1.36",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bibhitak, putapak (score 17.7, margin 8.9, grantha named in prompt)"
         }
       ]
     },
@@ -3624,14 +3834,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
       "subject": "rasashastra-bhaishajya",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.8.103"
+      ],
       "prompt": "Match List-I with List-II (As per Charak) : List-I (Bheshaja) (A) Sitopaladi churna (B) Hingwadi churna Gutika (C) Madwasava (D) Kamsa Haritaki ; List-II (Vyadhi adhikara) (I) Shwayathu Chikitsa (II) Kustha chikitsa (III) Rajayakshma chikitsa (IV) Gulma chikitsa. Choose the correct answer from the options given below :",
       "options": [
         "(A)-(IV); (B)-(I); (C)-(III); (D)-(II)",
@@ -3659,6 +3871,14 @@
           "q_no": 85,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.8.103",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Sitopaladi churna (Charaka, Rajayakshma)"
         }
       ]
     },
@@ -3753,14 +3973,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 14,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.14.38"
+      ],
       "prompt": "According to Charak, In context to phalashruti of upanaha 'रात्रौ बद्धं दिवा मुञ्चेन्मुञ्चेद्रात्रौ दिवा कृतम्' is indicated for which of the following conditions?",
       "options": [
         "Shoola pariharartham",
@@ -3788,6 +4010,14 @@
           "q_no": 88,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.14.38",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -3839,14 +4069,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.13.34"
+      ],
       "prompt": "According to Charaka Samhita which of the following 'matra of snehapana' is mentioned as 'Doshanukarshini'?",
       "options": [
         "Rhaswa matra",
@@ -3875,6 +4107,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.13.34",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dosanukars, matr (score 19.3, margin 10.4, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -3882,14 +4122,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 35,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.35.32"
+      ],
       "prompt": "Consider the following : A. Klama vyapad is caused when Mridu sheeta and Alpa Basti is given to a patient having krusakoshtha, Tivradosha and Durbalata. B. When Alpa veerya Basti in given to patient having mahadosha Rukshata, krurakoshtha causes Adhmana vyapad. C. Parisrava vyapad is caused when Mridu Niruhu Basti is given in Amashesha Avastha. D. Pravahika vyapad is caused when Mridu and Alpa Bheshaja Basti is given to a patient having mahadosha and undergone snehana, svedan. Choose the correct answer from the options given below :",
       "options": [
         "A and B only",
@@ -3917,6 +4159,14 @@
           "q_no": 91,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.35.32",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens parisrav, pravahik, ruksat, vyapad (score 32.1, margin 5.4)"
         }
       ]
     },
@@ -4140,14 +4390,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.25.17"
+      ],
       "prompt": "According to Sushruta 'Seevana karma' is indicated in which of the following vranas?",
       "options": [
         "Ksharagnivishairjushta",
@@ -4175,6 +4427,14 @@
           "q_no": 97,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.25.17",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) sivan, vranas and answer term(s) calasandhivyapasrit"
         }
       ]
     },
@@ -4269,14 +4529,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 8,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.8.4"
+      ],
       "prompt": "According to Sushruta, which Shastra is used for Lekhana karma?",
       "options": [
         "Vriddhipatra",
@@ -4305,6 +4567,14 @@
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.8.4",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens lekhan, mandalagr, sastr (score 19.1, margin 6.3, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -4312,14 +4582,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 14,
       "subject": "kriya-sharira",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.14.21"
+      ],
       "prompt": "According to Sushruta 'Gairikodaka pratikasham' is the feature of Rakta vitiated by which one of the following Doshas?",
       "options": [
         "Vata",
@@ -4347,6 +4619,14 @@
           "q_no": 101,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.14.21",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens gairikodak, pratikas (score 17.7, margin 8.9, grantha named in prompt)"
         }
       ]
     },
@@ -4828,14 +5108,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.8.37"
+      ],
       "prompt": "In Charaka Samhita the concept of nidana, vyadhi, chikitsa of sadhya vyadhi are used as example of _____",
       "options": [
         "Pratitantra siddhanta",
@@ -4863,6 +5145,14 @@
           "q_no": 113,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.8.37",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens nidan, sarvatantr, siddhant, vyadh (score 26.1, margin 11.6, grantha named in prompt)"
         }
       ]
     },

@@ -442,14 +442,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 31,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.31.11"
+      ],
       "prompt": "According to Sushruta which sneha paka is suitable for Nasya and Abhyanga?",
       "options": [
         "Mridu paka",
@@ -477,6 +479,14 @@
           "q_no": 11,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.31.11",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) abhyang and answer term(s) madhyam"
         }
       ]
     },
@@ -829,14 +839,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 14,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.14.61"
+      ],
       "prompt": "Which type of sweda is \"Dhitikanam thu karishanam pradeepayeth\"?",
       "options": [
         "Bhooswedam",
@@ -864,6 +876,14 @@
           "q_no": 20,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.14.61",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dhitik, karis, pradipayeth (score 26.6, margin 17.3)"
         }
       ]
     },
@@ -1689,14 +1709,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 27,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.SU.27.37"
+      ],
       "prompt": "\"Jeerne anne vamanam yojyam kaphe jeerne virechanam\" is told by which Acharya?",
       "options": [
         "Sushruta",
@@ -1725,6 +1747,14 @@
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.SU.27.37",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens jirn, kafe, vaman, virec, yojy (score 27.0, margin 8.3)"
+        }
       ]
     },
     {
@@ -1732,14 +1762,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 34,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.34.8"
+      ],
       "prompt": "Kapha pitta utklesha is seen in",
       "options": [
         "Ayoga of virechana",
@@ -1767,6 +1799,14 @@
           "q_no": 41,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.34.8",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) utkles and answer term(s) ayog, virecan"
         }
       ]
     },
@@ -2033,14 +2073,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "siddhisthana",
+      "adhyaya": 9,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SI.9.7"
+      ],
       "prompt": "How many Asthapana Skantha dravyas are enlisted in Charaka Vimana sthana?",
       "options": [
         "6",
@@ -2068,6 +2110,14 @@
           "q_no": 48,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SI.9.7",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens asthapan, viman (score 16.1, margin 6.4, grantha named in prompt)"
         }
       ]
     },
@@ -2119,14 +2169,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 40,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.40.5"
+      ],
       "prompt": "Length of Prayogika Dhoomanetra according to Acharya Sushruta",
       "options": [
         "36",
@@ -2154,6 +2206,14 @@
           "q_no": 50,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.40.5",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dhumanetr, prayogik (score 17.0, margin 9.2, grantha named in prompt)"
         }
       ]
     },
@@ -2205,14 +2265,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 10,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.CI.10.73"
+      ],
       "prompt": "Udavarthahara chikitsa has to be adopted in which sneha vasti vyapat?",
       "options": [
         "Vataavritha",
@@ -2240,6 +2302,14 @@
           "q_no": 52,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.CI.10.73",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens sneh, udavarthahar, vast (score 17.6, margin 3.9)"
         }
       ]
     },
@@ -3108,14 +3178,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 22,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.CI.22.64"
+      ],
       "prompt": "Sarvaroga prasamanam sarveshu ritushu yougika is mentioned in the context of",
       "options": [
         "Ksheeravasti",
@@ -3143,6 +3215,14 @@
           "q_no": 73,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/Final%20key%20Asst%20Proff%20Panchakarma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.CI.22.64",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) prasam, sarvarog and answer term(s) yapan"
         }
       ]
     },

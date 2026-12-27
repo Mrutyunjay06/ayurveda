@@ -141,14 +141,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 16,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.16.11"
+      ],
       "prompt": "According to Ashtanga Hridaya, which of the following snehadravya is indicated for 'sandhi asthi marma koshta ruja'",
       "options": [
         "Taila",
@@ -176,6 +178,14 @@
           "q_no": 4,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.16.11",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens asth, marm, vasa (score 17.8, margin 3.2, grantha named in prompt)"
         }
       ]
     },
@@ -700,14 +710,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 22,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "KK.PA.22.86"
+      ],
       "prompt": "Sleshma prasekam is a vamana vyapat, corresponding virechana vyapat is",
       "options": [
         "Pravahika",
@@ -735,6 +747,14 @@
           "q_no": 17,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "KK.PA.22.86",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens parisrav, prasek, vaman, virecan (score 26.1, margin 5.2)"
         }
       ]
     },
@@ -872,14 +892,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.CI.1.118"
+      ],
       "prompt": "Which of the following panchakarma will be apt for a person with kshina kapha and pitta, trika prishta kati graham, agnideepti, baddha sakrit?",
       "options": [
         "Virechanam",
@@ -907,6 +929,14 @@
           "q_no": 21,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.CI.1.118",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens anuvas, baddh, grah, kati, trik (score 32.2, margin 11.8)"
         }
       ]
     },
@@ -1044,14 +1074,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 31,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.31.11"
+      ],
       "prompt": "\"Madhuchishtam iva visadam avilepi\" is the snehapaka lakshana of",
       "options": [
         "Ama paka",
@@ -1079,6 +1111,14 @@
           "q_no": 25,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.31.11",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens avilep, madhyam, snehapak (score 23.9, margin 10.9)"
         }
       ]
     },
@@ -1130,14 +1170,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 31,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.31.11"
+      ],
       "prompt": "According to Susrutha, which of the following snehapaka is best for 'abhyavahara'?",
       "options": [
         "Mridu paka",
@@ -1165,6 +1207,14 @@
           "q_no": 27,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.31.11",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens abhyavahar, snehapak (score 17.7, margin 8.9, grantha named in prompt)"
         }
       ]
     },
@@ -1517,14 +1567,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 43,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.43.3"
+      ],
       "prompt": "'Antarnakha mushti pramana' is mentioned as the dose of which of the following vamanoushadhas?",
       "options": [
         "Madana phala pippali, jeemuthaka",
@@ -1553,6 +1605,14 @@
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.43.3",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens antarnakh, dose, pippal (score 21.5, margin 3.7)"
+        }
       ]
     },
     {
@@ -1560,14 +1620,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.SU.25.35"
+      ],
       "prompt": "Which of the following helps in the digestion of undigested fat, disintegrates kapha and produce vata anulomana?",
       "options": [
         "Rukshana dravya",
@@ -1595,6 +1657,14 @@
           "q_no": 37,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.SU.25.35",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) anuloman and answer term(s) usnodak"
         }
       ]
     },
@@ -1646,14 +1716,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.CI.18.2"
+      ],
       "prompt": "\"Sa yashti indrayavam phalam\" is a vamana yoga mentioned in the context of which of the following disease?",
       "options": [
         "Visarpam",
@@ -1681,6 +1753,14 @@
           "q_no": 39,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.CI.18.2",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens falam, indrayav, visarp (score 18.5, margin 3.4)"
         }
       ]
     },
@@ -2119,14 +2199,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 23,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.CI.23.30"
+      ],
       "prompt": "Nasyam and outhara bhakthika snehapana is indicated in the treatment of which of the following disease?",
       "options": [
         "Amsa sosha",
@@ -2154,6 +2236,14 @@
           "q_no": 50,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.CI.23.30",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) snehapan and answer term(s) apabahuk"
         }
       ]
     },
@@ -2291,14 +2381,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 34,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.34.3"
+      ],
       "prompt": "Administration of virechana oushadha in a person, who does not undergo vamana result in the complication of _________",
       "options": [
         "Amadosha",
@@ -2326,6 +2418,14 @@
           "q_no": 54,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.34.3",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens pravahik, vaman, virecan (score 18.8, margin 3.7)"
         }
       ]
     },
@@ -2377,14 +2477,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 33,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.33.3"
+      ],
       "prompt": "Match the following: A. Dosha ksheena i. Prasamanam B. Dosha kopam ii. Brimhanam C. Dosha vriddi iii. Paripalanam D. Dosha samam iv. Nirharana",
       "options": [
         "A-ii, B-iii, C-iv, D-i",
@@ -2412,6 +2514,14 @@
           "q_no": 56,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.33.3",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens ksin, paripal, prasam (score 23.4, margin 8.6)"
         }
       ]
     },
@@ -2807,14 +2917,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "bhela",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "BH.SU.22.16"
+      ],
       "prompt": "Swedana by means of heated bolus of dravya with or without covering with cloths is known as",
       "options": [
         "Sankara sweda",
@@ -2842,6 +2954,14 @@
           "q_no": 66,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "BH.SU.22.16",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) svedan and answer term(s) sankar"
         }
       ]
     },
@@ -3065,14 +3185,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 15,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.15.1"
+      ],
       "prompt": "Find out the correct statement about Sodhanadi gana by Vagbhata: A. Dugdam and mutram included in virechana gana. B. Lavana is included in Chardana gana and nirooha gana. C. Kana is included in sirovirechana and nirooha gana.",
       "options": [
         "Both A and B are correct",
@@ -3100,6 +3222,14 @@
           "q_no": 72,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.15.1",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Shodhanadi gana (AH)"
         }
       ]
     },
@@ -3194,14 +3324,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.4.13"
+      ],
       "prompt": "Which of the following not comes under swedopaga dasemani of Charaka?",
       "options": [
         "Eranda",
@@ -3229,6 +3361,14 @@
           "q_no": 75,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.4.13",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dasem, sarsap, svedopag (score 25.0, margin 10.0, grantha named in prompt)"
         }
       ]
     },
@@ -4097,14 +4237,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "uttarakhanda",
+      "adhyaya": 8,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.UT.8.63"
+      ],
       "prompt": "'Vamanam rechanam nasyam niroohascha anuvasanam ethani panchakarmani kathitani muneeswarai' Which of the following chapter contain the above said sloka?",
       "options": [
         "Charaka samhita sutrasthana 4th chapter",
@@ -4132,6 +4274,14 @@
           "q_no": 96,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.UT.8.63",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens anuvas, kathit, munisvara, nasy, niruhasc, recan, vaman (score 46.8, margin 21.1)"
         }
       ]
     },

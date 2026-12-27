@@ -700,14 +700,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2026,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.3.10"
+      ],
       "prompt": "According to Acharya Sushruta which kind of Bandhan should be done in cases of Bhagna?",
       "options": [
         "Atishithila",
@@ -735,6 +737,14 @@
           "q_no": 17,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.3.10",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bandh, bhagn, sadharan (score 18.2, margin 4.7, grantha named in prompt)"
         }
       ]
     },
@@ -1818,14 +1828,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2026,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.3.10"
+      ],
       "prompt": "Which of these is the best Bandha for Bhagna as per Sushruta Samhita?",
       "options": [
         "Sadharana",
@@ -1854,6 +1866,14 @@
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.3.10",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bandh, bhagn, sadharan (score 18.2, margin 4.7, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -1861,14 +1881,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 15,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2026,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.15.6"
+      ],
       "prompt": "Which of these are Sandhimukta Lakshana as per Sushruta Samhita?",
       "options": [
         "Vivartana",
@@ -1897,6 +1919,14 @@
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.15.6",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) sandhimukt and answer term(s) vivartan"
+        }
       ]
     },
     {
@@ -1904,14 +1934,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 15,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2026,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.15.16"
+      ],
       "prompt": "According to Sushruta Samhita, match the following in regards to type of Asthi and its deformity: i. Nalakaasthi (नलकाथ) a. Vibhidhyante (िवभते) ii. Tarunaasthi (तणाथ) b. Sphutanti (फु टत) iii. Kapalaasthi (कापालाथ) c. Bhajyante (भयते) iv. Ruchakaasthi (चकाथ) d. Namyante (नयते)",
       "options": [
         "i-b, ii-a, iii-d, iv-c",
@@ -1939,6 +1971,14 @@
           "q_no": 45,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.15.16",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bhajyant, namyant, tarunasth (score 28.4, margin 19.2, grantha named in prompt)"
         }
       ]
     },
@@ -2764,14 +2804,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 13,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2026,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.13.48"
+      ],
       "prompt": "'Manaeradhasthaath koshascha granthiroopena lambathe'-select the context.",
       "options": [
         "Vatavridhi",
@@ -2799,6 +2841,14 @@
           "q_no": 65,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.13.48",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens granthirup, kosasc, lambath (score 27.6, margin 2.5)"
         }
       ]
     },
@@ -3409,14 +3459,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 4,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2026,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.4.5"
+      ],
       "prompt": "As per susrutha nidana sthana, Mamsashonitha prasooshana will result in formation of ________ colour pidaka, which can later convert to shataponaka bhagandara.",
       "options": [
         "aruna",
@@ -3444,6 +3496,14 @@
           "q_no": 80,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.4.5",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bhagandar, mamsasonith, pidak, sataponak (score 29.3, margin 7.7, grantha named in prompt)"
         }
       ]
     },
@@ -3667,14 +3727,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2026,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.13.3"
+      ],
       "prompt": "According to Sushruta Samhita for - 'nripa (नृप), aadhya (आ), baal (बाल), sthavir (थिवर), bhiru (भी), durbala (दबु ल), naaree (नारी) and sukumar (सुकुमार), parama sukumar (परम सुकुमार) method of raktamokshana (र मोण) is",
       "options": [
         "Shringa (ृग ं )",
@@ -3702,6 +3764,14 @@
           "q_no": 86,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.13.3",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens durbal, sthavir, sukumar (score 26.6, margin 8.9, grantha named in prompt)"
         }
       ]
     },
@@ -3753,14 +3823,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 8,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2026,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.8.3"
+      ],
       "prompt": "Consider following statements in context to Shiravedha (शरावेध)according to Sushruta Samhita Sharir Sthana siravyadhvidhhi adhyaya (सुुत संिहत शारीर थान शरायधिवध अयाय) 1. Shiravedha (शरावेध) is indicated in case of Vamit, virikta, asthapita, anuvasita, aakshepaka, pakshaghata (विमत, िवर, आथािपत, अनुवासत, आेपक, पाघात) 2. It is indicated to perform Shiravedha (शरावेध) in avedhya shira (अवेय शरा) in case of visha-upasarga and aatayaika avasth (िवषोपसग एवं आययक अवथा) Which option is correct answer?",
       "options": [
         "Only statement 1 is correct",
@@ -3788,6 +3860,14 @@
           "q_no": 88,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.8.3",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens aksepak, anuvasit, asthapit, paksaghat, virikt (score 44.3, margin 8.9, grantha named in prompt)"
         }
       ]
     },

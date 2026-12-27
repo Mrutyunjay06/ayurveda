@@ -141,14 +141,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 2,
       "subject": "swasthavritta",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.2.22"
+      ],
       "prompt": "Which of the following choices come under 'dasha vidha papa karmas' ? i. Himsa, anythakama, paishunya, vyapada, abhidhya ii. Himsa, parusha, anrita, sambhinnalapa, drik viparyaya iii. Himsa, asteya, anyathakama, vyapada, sambhinnalapa",
       "options": [
         "Only (ii and iii)",
@@ -176,6 +178,14 @@
           "q_no": 4,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.2.22",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens abhidhy, dasa, sambhinnalap, vipary, vyapad (score 39.3, margin 2.7)"
         }
       ]
     },
@@ -786,14 +796,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 64,
       "subject": "swasthavritta",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.64.56"
+      ],
       "prompt": "Which among the following groups contains qualities that are not listed under Dwadasha Ashana Pravichara ?",
       "options": [
         "Rooksha, ushna, snigdha",
@@ -821,6 +833,14 @@
           "q_no": 19,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.64.56",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dvadas, pravicar, snigdh (score 23.9, margin 6.2)"
         }
       ]
     },

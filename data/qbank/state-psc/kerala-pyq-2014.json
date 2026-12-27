@@ -786,14 +786,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "siddhisthana",
+      "adhyaya": 2,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2014,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SI.2.9"
+      ],
       "prompt": "Vamana is sukumara sareera results :",
       "options": [
         "Vatha vridhi",
@@ -821,6 +823,14 @@
           "q_no": 19,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2018-08/Q66-2014.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2018-09/66_2014_medical_officer-_ayurveda-1.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SI.2.9",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) sukumar and answer term(s) pakarsan"
         }
       ]
     },
@@ -1044,14 +1054,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2014,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.3.14"
+      ],
       "prompt": "The remote cause (Viprakrishta nidana) of Jwara is :",
       "options": [
         "Abhishanga",
@@ -1079,6 +1091,14 @@
           "q_no": 25,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2018-08/Q66-2014.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2018-09/66_2014_medical_officer-_ayurveda-1.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.3.14",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) nidan and answer term(s) rudrakop"
         }
       ]
     },
@@ -1259,14 +1279,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 17,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2014,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.17.53"
+      ],
       "prompt": "In which disease, red color in one eye (Raktha eka lochana) is one of the symptom:",
       "options": [
         "Kshathaja Kasa",
@@ -1295,6 +1317,14 @@
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2018-08/Q66-2014.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2018-09/66_2014_medical_officer-_ayurveda-1.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.17.53",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Chhinna shvasa raktaika-lochana"
+        }
       ]
     },
     {
@@ -1302,14 +1332,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 52,
       "subject": "kriya-sharira",
       "question_type": "pyq",
       "year": 2014,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "MN.NI.52.22"
+      ],
       "prompt": "The type of Visarpa having cadaveric (savagandhi) smell is :",
       "options": [
         "Paithika Visarpa",
@@ -1337,6 +1369,14 @@
           "q_no": 31,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2018-08/Q66-2014.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2018-09/66_2014_medical_officer-_ayurveda-1.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "MN.NI.52.22",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Kardama visarpa savagandhi"
         }
       ]
     },
@@ -1517,14 +1557,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 9,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2014,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.9.48"
+      ],
       "prompt": "Mahapaisachika ghritham is indicated in :",
       "options": [
         "Graha",
@@ -1552,6 +1594,14 @@
           "q_no": 36,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2018-08/Q66-2014.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2018-09/66_2014_medical_officer-_ayurveda-1.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.9.48",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Mahapaisachika ghrita (Charaka Unmada)"
         }
       ]
     },
@@ -1603,14 +1653,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2014,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.8.42"
+      ],
       "prompt": "In which disease retention of faeces (pureesharakshana) is very important :",
       "options": [
         "Athisara",
@@ -1638,6 +1690,14 @@
           "q_no": 38,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2018-08/Q66-2014.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2018-09/66_2014_medical_officer-_ayurveda-1.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.8.42",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Purisha-rakshana in Rajayakshma"
         }
       ]
     },
@@ -2334,14 +2394,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "madhyamakhanda",
+      "adhyaya": 10,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2014,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.MA.10.77"
+      ],
       "prompt": "In which Rogadhikara Dashamoolarishta mentioned :",
       "options": [
         "Udara Roga",
@@ -2369,6 +2431,14 @@
           "q_no": 55,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2018-08/Q66-2014.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2018-09/66_2014_medical_officer-_ayurveda-1.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.MA.10.77",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Dashamoolarishta (Sharangadhara)"
         }
       ]
     },
@@ -2463,14 +2533,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "bhela",
+      "sthana": "chikitsasthana",
+      "adhyaya": 4,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2014,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "BH.CI.4.38"
+      ],
       "prompt": "Sarpirguda indicated in :",
       "options": [
         "Kasa",
@@ -2498,6 +2570,14 @@
           "q_no": 58,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2018-08/Q66-2014.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2018-09/66_2014_medical_officer-_ayurveda-1.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "BH.CI.4.38",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Sarpirguda (Charaka Kshatakshina)"
         }
       ]
     },
@@ -2678,14 +2758,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2014,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.16.71"
+      ],
       "prompt": "Navayasa Churna indicated in :",
       "options": [
         "Kasa",
@@ -2713,6 +2795,14 @@
           "q_no": 63,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2018-08/Q66-2014.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2018-09/66_2014_medical_officer-_ayurveda-1.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.16.71",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Navayasa churna (Charaka Pandu)"
         }
       ]
     },

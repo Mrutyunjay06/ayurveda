@@ -3194,14 +3194,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "kalpasthana",
+      "adhyaya": 8,
       "subject": "agada-tantra",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.KA.8.26"
+      ],
       "prompt": "As per susrutha Trikantaka kanabha causes which of the following clinical features",
       "options": [
         "Severe pain",
@@ -3229,6 +3231,14 @@
           "q_no": 75,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2024-04/Final%20Answer%20key-%20medical%20Officer%20Visha.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/Final%20Answer%20key-%20medical%20Officer%20Visha.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.KA.8.26",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kanabh, trikantak (score 18.5, margin 9.7, grantha named in prompt)"
         }
       ]
     },
@@ -3753,14 +3763,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "kalpasthana",
+      "adhyaya": 2,
       "subject": "agada-tantra",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.KA.2.50"
+      ],
       "prompt": "Dooshivishari agada mixed with madhu and dadhi is recommended speciﬁcally in which visha",
       "options": [
         "Pakvasaya visha",
@@ -3788,6 +3800,14 @@
           "q_no": 88,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2024-04/Final%20Answer%20key-%20medical%20Officer%20Visha.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/Final%20Answer%20key-%20medical%20Officer%20Visha.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.KA.2.50",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Dushivishari agada (Sushruta)"
         }
       ]
     },

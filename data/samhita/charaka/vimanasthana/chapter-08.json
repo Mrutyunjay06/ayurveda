@@ -7911,7 +7911,8 @@
             }
           ]
         }
-      }
+      },
+      "notes": "Uncertain SARIT reading retained verbatim ((ए?)); confirm against NSP 1941 print."
     },
     {
       "id": "CS.VI.8.88",
@@ -15394,7 +15395,9 @@
               "term": "vibhāgaśaḥ",
               "gloss": "in divisions"
             }
-          ]
+          ],
+          "drift_status": "major_drift",
+          "drift_note": "Major mūla length drift vs d447494 after SARIT TEI re-import (old 72 vs new 155 Devanagari chars, Δ=83, ratio=0.535); hidden in UI pending recheck."
         }
       }
     }

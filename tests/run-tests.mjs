@@ -2990,7 +2990,6 @@ await test('sr_queue backup import preserves pre-log SM-2 state when later revie
   assert.ok(afterRerate.interval_days >= 390, `re-rating quality 4->5 must keep interval >= 390, got ${afterRerate.interval_days}`);
 });
 
-
 await test('v3.33 UI: home search/continue first, collapsed groups, plain words, desktop split, source-shloka button', async () => {
   const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
   const practiceJs = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
@@ -3070,6 +3069,130 @@ await test('v3.36 IAST toggle: default off, clear On/Off toolbar+sticky toggle, 
   // Translation stays behind its own button/drawer, untouched by IAST toggle
   assert.ok(appJs.includes('data-action="drawer-tab" data-tab="translation"'), 'translation button unchanged');
   assert.ok(appJs.includes('data-action="drawer-tab" data-tab="tika"'), 'tika button unchanged');
+});
+
+await test('Charaka inline editorial markers extracted to notes & uncertain tokens retained verbatim', () => {
+  const readVerse = (rel, id) => {
+    const ch = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+    const v = ch.shlokas.find((x) => x.id === id);
+    assert.ok(v, `missing ${id} in ${rel}`);
+    return v;
+  };
+
+  const sa28 = readVerse('data/samhita/charaka/sharirasthana/chapter-02.json', 'CS.SA.2.8');
+  assert.ok(!sa28.sanskrit_devanagari.includes('विबद्धं इति पा+'), 'CS.SA.2.8 inline bracket removed from mūla');
+  assert.ok(!sa28.transliteration.includes('vibaddhaṃ'), 'CS.SA.2.8 inline bracket removed from transliteration');
+  assert.ok((sa28.notes || '').includes('विबद्धं इति पा+'), 'CS.SA.2.8 note preserved verbatim');
+
+  const su27249 = readVerse('data/samhita/charaka/sutrasthana/chapter-27.json', 'CS.SU.27.249');
+  assert.ok(!su27249.sanskrit_devanagari.includes('=सू.सू.45.142च्द्'), 'CS.SU.27.249 inline ref removed from mūla');
+  assert.ok(su27249.sanskrit_devanagari.includes('वर्गोऽयं'), 'CS.SU.27.249 avagraha word preserved');
+  assert.ok((su27249.notes || '').includes('Sū.sū.45.142cd'), 'CS.SU.27.249 cross-ref preserved in notes');
+
+  const ci3188 = readVerse('data/samhita/charaka/chikitsasthana/chapter-03.json', 'CS.CI.3.188');
+  assert.ok(!ci3188.sanskrit_devanagari.includes('चोम्मेन्तर्य्'), 'CS.CI.3.188 transliterated English note removed from mūla');
+  assert.ok((ci3188.notes || '').includes('cakrapānidatta'), 'CS.CI.3.188 commentary note preserved in notes');
+  assert.ok(!ci3188.translations?.en?.drift_status, 'CS.CI.3.188 cured to identical — must not stay flagged major_drift');
+
+  const uncertainTargets = [
+    ['data/samhita/charaka/chikitsasthana/chapter-06.json', 'CS.CI.6.41', '(यवानीम्?)'],
+    ['data/samhita/charaka/chikitsasthana/chapter-07.json', 'CS.CI.7.13', '(-विस्फोटक-?)'],
+    ['data/samhita/charaka/sharirasthana/chapter-08.json', 'CS.SA.8.5', '(?)'],
+    ['data/samhita/charaka/sharirasthana/chapter-08.json', 'CS.SA.8.38', '(न्?)'],
+    ['data/samhita/charaka/sharirasthana/chapter-08.json', 'CS.SA.8.47', '(अनुजागृयुर्?)'],
+    ['data/samhita/charaka/sharirasthana/chapter-08.json', 'CS.SA.8.51', '(न्?)'],
+    ['data/samhita/charaka/sharirasthana/chapter-08.json', 'CS.SA.8.55', '(च्छ्?)'],
+    ['data/samhita/charaka/vimanasthana/chapter-08.json', 'CS.VI.8.87', '(ए?)'],
+    ['data/samhita/sushruta/sutrasthana/chapter-39.json', 'SS.SU.39.10', '{??}'],
+  ];
+  for (const [rel, id, tok] of uncertainTargets) {
+    const v = readVerse(rel, id);
+    assert.ok(v.sanskrit_devanagari.includes(tok), `${id} must retain uncertain token ${tok}`);
+    assert.ok(typeof v.notes === 'string' && v.notes.trim().length > 0, `${id} must carry a notes flag`);
+  }
+});
+
+await test('Charaka drift flags preserve all 4,217 en translations, validate schema, and hide major_drift in UI', () => {
+  const charakaDir = path.join(ROOT, 'data/samhita/charaka');
+  let totalEn = 0;
+  let majorFlagged = 0;
+  let verifiedEn = 0;
+
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.startsWith('chapter-') && entry.name.endsWith('.json')) {
+        const ch = JSON.parse(fs.readFileSync(full, 'utf8'));
+        for (const v of ch.shlokas) {
+          const en = v.translations?.en;
+          if (!en) continue;
+          totalEn += 1;
+          assert.ok(typeof en.text === 'string' && en.text.trim().length > 0, `${v.id} en text must remain intact`);
+          if (en.verification_status === 'verified' || en.translation_status === 'verified') verifiedEn += 1;
+          if (en.drift_status === 'major_drift') {
+            majorFlagged += 1;
+            assert.ok(typeof en.drift_note === 'string' && en.drift_note.trim().length > 0, `${v.id} needs drift_note`);
+          }
+        }
+      }
+    }
+  };
+  walk(charakaDir);
+
+  assert.equal(totalEn, 4217, `all 4,217 Charaka en translations must be preserved, got ${totalEn}`);
+  assert.equal(verifiedEn, 0, '0 Charaka en translations may be verified');
+  assert.equal(majorFlagged, 76, `expected 76 post-extraction major_drift entries, got ${majorFlagged}`);
+  assert.ok(fs.existsSync(path.join(ROOT, 'docs/charaka-translation-drift-report.md')), 'drift report exists');
+
+  // Validator accepts valid drift_status and rejects invalid values
+  const mkChapter = (driftStatus) => ({
+    schema_version: '1.0.0',
+    grantha: 'charaka',
+    grantha_code: 'CS',
+    sthana: 'sutrasthana',
+    sthana_code: 'SU',
+    adhyaya: 1,
+    title_en: 'Test',
+    title_sanskrit: 'परीक्षा',
+    source_edition: 'SARIT TEI XML (CC BY-SA 3.0)',
+    verification_status: 'draft',
+    shlokas: [
+      {
+        id: 'CS.SU.1.1',
+        grantha: 'charaka',
+        sthana: 'sutrasthana',
+        adhyaya: 1,
+        verse_number: 1,
+        sanskrit_devanagari: 'अथातः',
+        source_edition: 'SARIT TEI XML (CC BY-SA 3.0)',
+        verification_status: 'draft',
+        translations: {
+          en: {
+            text: 'Draft text',
+            source: 'test',
+            updated_at: '2026-12-27T00:00:00Z',
+            verification_status: 'draft',
+            drift_status: driftStatus,
+            drift_note: 'Length drift check',
+          },
+        },
+      },
+    ],
+  });
+  const okErrors = [];
+  validateChapterObject(mkChapter('major_drift'), 'test-ok', okErrors, new Map());
+  assert.equal(okErrors.length, 0, `expected valid drift_status to pass: ${okErrors.join('; ')}`);
+
+  const badErrors = [];
+  validateChapterObject(mkChapter('invalid_flag'), 'test-bad', badErrors, new Map());
+  assert.ok(badErrors.some((e) => e.includes('invalid drift_status')), `expected invalid drift_status error, got ${badErrors.join('; ')}`);
+
+  // Reader UI hides only corpus major_drift entries and keeps info sheet metadata
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appJs.includes("e.origin === 'corpus' && e.drift_status === 'major_drift'"), 'UI checks corpus major_drift flag');
+  assert.ok(appJs.includes('Draft translation hidden pending recheck'), 'UI renders honest hidden notice');
+  assert.ok(appJs.includes("['Drift Flag', driftLabel]"), 'info sheet surfaces drift flag');
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

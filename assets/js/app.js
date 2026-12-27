@@ -202,6 +202,37 @@ function wireStatusStrip() {
   });
 }
 
+const IAST_TITLE_MAP = {
+  'Charaka Samhita': 'Caraka Saṃhitā',
+  'Sushruta Samhita': 'Suśruta Saṃhitā',
+  'Ashtanga Hridaya': 'Aṣṭāṅga Hṛdaya',
+  'Ashtanga Sangraha': 'Aṣṭāṅga Saṅgraha',
+  Sutrasthana: 'Sūtrasthāna',
+  Nidanasthana: 'Nidānasthāna',
+  Vimanasthana: 'Vimānasthāna',
+  Sharirasthana: 'Śārīrasthāna',
+  Indriyasthana: 'Indriyasthāna',
+  Chikitsasthana: 'Cikitsāsthāna',
+  Kalpasthana: 'Kalpasthāna',
+  Siddhisthana: 'Siddhisthāna',
+  Uttaratantra: 'Uttaratantra',
+  Uttarasthana: 'Uttarasthāna',
+  Dirghanjivitiyadhyaya: 'Dīrghañjīvitīyādhyāya',
+  Apamargatanduliyadhyaya: 'Apāmārgataṇḍulīyādhyāya',
+  Aragvadhiyadhyaya: 'Āragvadhīyādhyāya',
+  Shadvirechanashatashritiyadhyaya: 'Ṣaḍvirecanaśatāśritīyādhyāya',
+  Vedotpattiyadhyaya: 'Vedotpattiyādhyāya',
+  Shishyopanayaniyadhyaya: 'Śiṣyopanayanīyādhyāya',
+  Ayuskamiyadhyaya: 'Āyuṣkāmīyādhyāya',
+  Ayushkamiyadhyaya: 'Āyuṣkāmīyādhyāya',
+  Dinacharyadhyaya: 'Dinacaryādhyāya',
+};
+
+function formatIastTitle(title) {
+  const key = String(title || '').trim();
+  return IAST_TITLE_MAP[key] || key;
+}
+
 /* ---- View: Library (Grantha Switcher → Sthana Grid) ---- */
 function renderLibrary(route) {
   setActiveNav('library');
@@ -320,7 +351,7 @@ function renderLibrary(route) {
               : `<span class="badge">Coming soon</span>`
           }
         </div>
-        <h3 class="sthana-title">${escapeHtml(st.title_en)}</h3>
+        <h3 class="sthana-title">${escapeHtml(formatIastTitle(st.title_en))}</h3>
         <p class="sthana-deva">${escapeHtml(st.title_sanskrit)}</p>
         <p class="sthana-desc">${escapeHtml(st.description || '')}</p>
         <div class="sthana-foot">
@@ -350,12 +381,11 @@ function renderLibrary(route) {
     <section class="grantha-meta">
       <div>
         <p class="grantha-sanskrit">${escapeHtml(activeGrantha.title_sanskrit)}</p>
-        <h2>${escapeHtml(activeGrantha.title_en)}</h2>
+        <h2>${escapeHtml(formatIastTitle(activeGrantha.title_en))}</h2>
         <p class="grantha-author">${escapeHtml(activeGrantha.author)}</p>
       </div>
-      <div class="edition-chip" title="${escapeHtml(activeGrantha.edition_provenance.verification_note)}">
-        <span>${escapeHtml(activeGrantha.edition_provenance.publisher || 'Edition')}</span>
-        ${activeGrantha.edition_provenance.year ? `<span>(${escapeHtml(activeGrantha.edition_provenance.year)})</span>` : ''}
+      <div class="edition-chip" title="${escapeHtml(activeGrantha.edition_provenance.verification_note || 'Draft transcription — pending print verification.')}">
+        <span>Draft · Pending print verification</span>
       </div>
     </section>
 
@@ -451,7 +481,7 @@ async function renderSthana(granthaId, sthanaId) {
       rows.push(`<button type="button" class="chapter-row" data-adhyaya="${i}">
         <span class="chapter-num">${String(i).padStart(2, '0')}</span>
         <div class="chapter-info">
-          <div class="chapter-title-en">${escapeHtml(meta.title_en)}</div>
+          <div class="chapter-title-en">${escapeHtml(formatIastTitle(meta.title_en))}</div>
           <div class="chapter-title-sa">${escapeHtml(meta.title_sanskrit)}</div>
           <div class="row" style="margin-top:0.35rem;">
             <span class="badge ${meta.verification_status === 'verified' ? 'accent' : 'draft'}">${escapeHtml(meta.verification_status)}</span>
@@ -480,15 +510,15 @@ async function renderSthana(granthaId, sthanaId) {
   appEl.innerHTML = `
     ${renderStatusStrip()}
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <button type="button" data-crumb="#/grantha/${escapeHtml(grantha.id)}">${escapeHtml(grantha.title_en)}</button>
+      <button type="button" data-crumb="#/grantha/${escapeHtml(grantha.id)}">${escapeHtml(formatIastTitle(grantha.title_en))}</button>
       <span>/</span>
-      <span>${escapeHtml(sthana.title_en)}</span>
+      <span>${escapeHtml(formatIastTitle(sthana.title_en))}</span>
     </nav>
 
     <section class="sthana-header">
       <div>
         <p class="eyebrow">${escapeHtml(grantha.code)}.${escapeHtml(sthana.code)} · ${sthana.available_chapters} of ${sthana.chapter_count} chapters available</p>
-        <h1 class="page-title">${escapeHtml(sthana.title_en)}</h1>
+        <h1 class="page-title">${escapeHtml(formatIastTitle(sthana.title_en))}</h1>
         <p class="grantha-sanskrit" style="margin:0;">${escapeHtml(sthana.title_sanskrit)}</p>
       </div>
       ${
@@ -898,16 +928,16 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
     <div class="reader-shell">
       ${renderStatusStrip()}
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <button type="button" data-crumb="#/grantha/${escapeHtml(grantha.id)}">${escapeHtml(grantha.title_en)}</button>
+        <button type="button" data-crumb="#/grantha/${escapeHtml(grantha.id)}">${escapeHtml(formatIastTitle(grantha.title_en))}</button>
         <span>/</span>
-        <button type="button" data-crumb="#/sthana/${escapeHtml(grantha.id)}/${escapeHtml(sthana.id)}">${escapeHtml(sthana.title_en)}</button>
+        <button type="button" data-crumb="#/sthana/${escapeHtml(grantha.id)}/${escapeHtml(sthana.id)}">${escapeHtml(formatIastTitle(sthana.title_en))}</button>
         <span>/</span>
         <span>Adhyāya ${adhyaya}</span>
       </nav>
 
       <header class="reader-header">
         <p class="eyebrow">${escapeHtml(grantha.code)}.${escapeHtml(sthana.code)}.${adhyaya}</p>
-        <h1 class="reader-title-en">${escapeHtml(chapter.title_en)}</h1>
+        <h1 class="reader-title-en">${escapeHtml(formatIastTitle(chapter.title_en))}</h1>
         <p class="reader-title-sa" lang="sa">${escapeHtml(chapter.title_sanskrit)}</p>
         <div class="reader-meta-row">
           <span class="badge ${chapter.verification_status === 'verified' ? 'accent' : 'draft'}">${chapter.verification_status === 'verified' ? 'Verified' : 'Draft'}</span>

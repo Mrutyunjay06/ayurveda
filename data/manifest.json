@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T14:58:37.921Z",
-  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/AY-partial/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA/RK/RH/KK) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE).",
-  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL), Rasa Hridaya Tantra 19/19, Kalyanakaraka 25 paricchedas + appendix, Ayurvedasutram chapters 1-5 of 16 (PARTIAL) bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs.",
+  "generated_at": "2026-12-27T15:07:24.635Z",
+  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/AY-partial/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA/RK/RH/KK) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE); commentary layer data/commentary/ eTexts CC0 1.0 (Arunadatta/Hemadri on AH.SU.1 pilot, draft).",
+  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL), Rasa Hridaya Tantra 19/19, Kalyanakaraka 25 paricchedas + appendix, Ayurvedasutram chapters 1-5 of 16 (PARTIAL) bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs. Commentary layer (separate, not counted in mula totals): Arunadatta Sarvangasundara + Hemadri Ayurvedarasayana on AH.SU.1 pilot, 107 draft tika records, eTexts CC0.",
   "granthas": [
     {
       "id": "charaka",
@@ -11691,6 +11691,42 @@
           "phase": 3
         }
       ]
+    }
+  ],
+  "commentaries": [
+    {
+      "grantha": "ashtanga-hridaya",
+      "grantha_code": "AH",
+      "commentator": "Aruṇadatta",
+      "commentator_id": "arunadatta",
+      "work": "Sarvāṅgasundarā",
+      "sthana": "sutrasthana",
+      "sthana_code": "SU",
+      "adhyaya": 1,
+      "path": "commentary/ashtanga-hridaya/arunadatta/sutrasthana/chapter-01.json",
+      "record_count": 54,
+      "mapped_count": 52,
+      "unmapped_count": 2,
+      "verification_status": "draft",
+      "sha256": "35b70ee81b7a2b4d7bddf021755df71179eebf2717bb920fd2df3a67cb3ba64c",
+      "bytes": 270088
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "grantha_code": "AH",
+      "commentator": "Hemādri",
+      "commentator_id": "hemadri",
+      "work": "Āyurvedarasāyana",
+      "sthana": "sutrasthana",
+      "sthana_code": "SU",
+      "adhyaya": 1,
+      "path": "commentary/ashtanga-hridaya/hemadri/sutrasthana/chapter-01.json",
+      "record_count": 53,
+      "mapped_count": 52,
+      "unmapped_count": 1,
+      "verification_status": "draft",
+      "sha256": "3788fd1b1edb31a77ed3f3f23a7b910363b6f1e170b63e9e15849fdc494de30e",
+      "bytes": 194904
     }
   ]
 }

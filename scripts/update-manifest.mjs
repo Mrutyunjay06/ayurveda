@@ -86,6 +86,52 @@ export function updateQBankManifest({ rootDir = ROOT, write = true } = {}) {
   return { qManifest, totalShards: shards.length, totalQuestions };
 }
 
+/**
+ * Commentary (tika) layer index: scans data/commentary/<grantha>/<commentator>/
+ * <sthana>/chapter-XX.json and rebuilds manifest.commentaries. Separate layer:
+ * records are never counted in mula chapter/verse totals.
+ */
+export function updateCommentaryManifest(manifest, { rootDir = ROOT } = {}) {
+  const dataDir = path.join(rootDir, 'data');
+  const root = path.join(dataDir, 'commentary');
+  const entries = [];
+  let totalRecords = 0;
+  if (fs.existsSync(root)) {
+    const walk = (dir) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) walk(full);
+        else if (/^chapter-\d{2,3}\.json$/.test(e.name)) {
+          const { sha256, bytes, raw } = sha256File(full);
+          const doc = JSON.parse(raw);
+          const records = Array.isArray(doc.records) ? doc.records : [];
+          entries.push({
+            grantha: doc.grantha,
+            grantha_code: doc.grantha_code,
+            commentator: doc.commentator,
+            commentator_id: doc.commentator_id,
+            work: doc.work,
+            sthana: doc.sthana,
+            sthana_code: doc.sthana_code,
+            adhyaya: doc.adhyaya,
+            path: path.relative(dataDir, full).split(path.sep).join('/'),
+            record_count: records.length,
+            mapped_count: records.filter((r) => Array.isArray(r.verse_refs) && r.verse_refs.length > 0).length,
+            unmapped_count: records.filter((r) => !Array.isArray(r.verse_refs) || r.verse_refs.length === 0).length,
+            verification_status: deriveVerificationStatus(records),
+            sha256,
+            bytes,
+          });
+          totalRecords += records.length;
+        }
+      }
+    };
+    walk(root);
+  }
+  manifest.commentaries = entries;
+  return { entries, totalRecords };
+}
+
 export function updateManifest({ rootDir = ROOT, write = true } = {}) {
   const dataDir = path.join(rootDir, 'data');
   const manifestPath = path.join(dataDir, 'manifest.json');
@@ -133,6 +179,7 @@ export function updateManifest({ rootDir = ROOT, write = true } = {}) {
     }
   }
 
+  const commentary = updateCommentaryManifest(manifest, { rootDir });
   manifest.generated_at = new Date().toISOString();
 
   if (write) {
@@ -140,11 +187,12 @@ export function updateManifest({ rootDir = ROOT, write = true } = {}) {
   }
 
   const qbank = updateQBankManifest({ rootDir, write });
-  return { manifest, totalFiles, totalVerses, qbank };
+  return { manifest, totalFiles, totalVerses, qbank, commentary };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { totalFiles, totalVerses, qbank } = updateManifest({ write: true });
+  const { totalFiles, totalVerses, qbank, commentary } = updateManifest({ write: true });
   console.log(`Updated data/manifest.json: ${totalFiles} chapter files, ${totalVerses} shlokas indexed.`);
+  console.log(`Commentary layer: ${commentary.entries.length} chapter file(s), ${commentary.totalRecords} tika records indexed (not counted in mula totals).`);
   console.log(`Updated data/qbank/manifest.json: ${qbank.totalShards} shard files, ${qbank.totalQuestions} questions indexed.`);
 }

@@ -1,6 +1,6 @@
 # Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
 
-A zero-login, ad-free, offline-capable Progressive Web App (**v3.13.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
+A zero-login, ad-free, offline-capable Progressive Web App (**v3.20.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
 
 ## Core Philosophy ("Original Text First" + Tiered Corpus)
 - **Tier 1 — `brihat_trayi` (`active` — 576 chapters / 34,973 draft shlokas):**
@@ -13,6 +13,7 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.13.0**) designe
 - **Tier 3 — `other_samhita` (`active` for Bhela):** **Bhela Samhita (`BH`):** 98 of 120 planned chapters · 2,819 draft shlokas (SARIT TEI `CC BY-SA 3.0`, 1977 Sastri & Sarma edition, single Thanjavur manuscript; missing chapters/lacunae flagged, never renumbered). Kashyapa, Harita, Yogaratnakara, Bhaishajya Ratnavali, Nighantus (*Planned / Not yet bundled*).
   - **Ayurvedasutram (`AY`):** PARTIAL — chapters 1–5 of 16 only · 460 draft sutras (SARIT TEI `CC BY-SA 3.0`, Shamasastry Mysore 1922; commentary not digitized, numbering gaps/corrupt readings flagged verbatim).
   - **Corpus total:** 1,065 chapters / 63,273 draft shlokas, 0 verified.
+  - **Commentary (tika) layer pilot:** Arunadatta + Hemadri on AH.SU.1, 107 draft records (eTexts `CC0 1.0`), verse drawer Tika tab; separate layer, not counted in mula totals.
 - **Exam Prep Engine (AIAPGET / UPSC MO / State PSC):**
   - Shloka-linked Q-Bank (starter prototype: **3 shards / 21 draft questions**; **PYQ schema v2** supports nullable/`"modern"` `grantha`, nullable `sthana`/`adhyaya`, `pyq_occurrences[]`, and default exclusion of `disputed`/`retired` items).
   - Practice modes with **shuffled options** (preserving `original_correct_index` for stable SM-2 signatures), **Clear Response**, **in-app Submit / Replace / Discard confirmation sheets**, **Mistake Bank** (single lucky guess keeps mistakes active; `Wrong (2)` / `Correct guess (3)` post-answer ratings revert mastery to active), **single-event SM-2 replacement** (`replaceReviewLogQuality`), and **write-before-clear** idempotent mock commits.
@@ -20,7 +21,7 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.13.0**) designe
   - **Locked header:** `Ayurveda` / `आयुर्वेदोऽमृतानाम्` with calm `#FAF8F5` / `#121212` / `#E86A33` theming (`#B84718` light-mode AA accent text, `#1C1917` dark ink on coral buttons, `#69625B` AA muted text on `--surface`).
   - **Locally bundled fonts:** Variable WOFF2 **Lora** and **JetBrains Mono** (+ SIL OFL 1.1 texts) served from `./assets/fonts/` — zero external Google Fonts requests.
   - **3-tab primary navigation:** `Library` (with **Dashboard strip**: `Continue Reading`, `Daily Set`, `Weak / Revision Queue` + 3-item recent Bookmarks/Notes preview), `Practice`, and consolidated **`You` hub** (`Saved Study`, `Offline Packs` with selective per-*sthana* cache/remove and exact MB from `manifest.json`, `Defaults`, and `Backup & Data`).
-  - **Wave B Reader drawer:** Per-verse collapsible drawer cleanly separated into **Translation** (draft/queued + local BYO cache), **Source & Edition** (verification status, variant notes, provenance), and **Linked Qs** (`Open Chapter Micro-Quiz`).
+  - **Wave B Reader drawer:** Per-verse collapsible drawer cleanly separated into **Translation** (draft/queued + local BYO cache), **Tika** (commentary layer), **Source & Edition** (verification status, variant notes, provenance), and **Linked Qs** (`Open Chapter Micro-Quiz`).
 - **Zero accounts · Zero ads · Zero trackers:** All study data lives exclusively in IndexedDB (`ayurveda_db` v3, 11 stores) with LWW timestamp merge on **all 11 stores** and portable `v1`/`v2`/`v3` JSON export/import backup.
 
 ## Repository Structure

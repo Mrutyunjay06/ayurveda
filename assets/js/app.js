@@ -83,12 +83,13 @@ const state = {
   mnemonics: new Map(),
   cachedChapters: new Set(),
   currentChapter: null,
+  currentCommentary: [], // tika records for current chapter (separate layer)
   currentSthanaIndex: [],
   currentSthanaSearchKey: '',
   singleIndex: 0,
   activeVerseRef: '',
   expandedTranslations: new Set(),
-  drawerTabs: new Map(), // verseId -> 'translation' | 'source' | 'linked'
+  drawerTabs: new Map(), // verseId -> 'translation' | 'tika' | 'source' | 'linked'
   youTab: 'saved', // saved | packs | defaults | backup
   savedTab: 'bookmarks', // bookmarks | notes | mnemonics | recents
   crossSearchFilter: 'ALL',
@@ -466,15 +467,20 @@ function renderLibrary(route) {
               : `<p style="margin:0;font-size:0.8rem;color:var(--ink-muted);">No saved research collections yet. Open any verse drawer → <em>Source &amp; Edition</em> → <strong>+ Collection</strong>.</p>`
           }
         </div>
-        ${RESEARCH_LAYER_PLACEHOLDERS.map(
-          (p) => `<div style="border:1px solid var(--hairline);border-radius:10px;padding:0.65rem 0.85rem;background:var(--bg);">
+        ${RESEARCH_LAYER_PLACEHOLDERS.map((p) => {
+          const comCount = (state.manifest.commentaries || []).reduce((a, c) => a + (c.record_count || 0), 0);
+          const isCom = p.id === 'commentaries' && comCount > 0;
+          const detail = isCom
+            ? `${comCount} commentary records bundled (draft): ${(state.manifest.commentaries || []).map((c) => `${c.commentator} on ${c.grantha_code}.${c.sthana_code}.${c.adhyaya} (${c.record_count})`).join('; ')}. Open a verse drawer → Tika tab.`
+            : p.detail;
+          return `<div style="border:1px solid var(--hairline);border-radius:10px;padding:0.65rem 0.85rem;background:var(--bg);">
             <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.2rem;">
               <strong style="font-family:var(--font-serif);font-size:0.94rem;">${escapeHtml(p.title)}</strong>
-              <span class="badge draft">Planned</span>
+              <span class="badge ${isCom ? 'accent' : 'draft'}">${isCom ? 'Pilot bundled' : 'Planned'}</span>
             </div>
-            <p style="margin:0;font-size:0.8rem;color:var(--ink-muted);line-height:1.45;">${escapeHtml(p.detail)}</p>
-          </div>`
-        ).join('')}
+            <p style="margin:0;font-size:0.8rem;color:var(--ink-muted);line-height:1.45;">${escapeHtml(detail)}</p>
+          </div>`;
+        }).join('')}
         <p style="margin:0;font-size:0.74rem;color:var(--ink-muted);">Schema spec: <code>docs/research-layer-schema.md</code> · No fabricated commentaries or glossary entries.</p>
       </div>
     </details>
@@ -929,8 +935,32 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
   const drawerTab = state.drawerTabs.get(shloka.id) || 'translation';
   const hasInfo = Boolean(shloka.source_edition || shloka.notes);
 
+  const tikaRecords = (state.currentCommentary || []).filter(
+    (r) => Array.isArray(r.verse_refs) && r.verse_refs.includes(shloka.id)
+  );
+  const tikaContent = tikaRecords.length
+    ? tikaRecords
+        .map(
+          (r) => `<div style="margin-bottom:0.85rem;">
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;margin-bottom:0.35rem;">
+              <strong style="font-family:var(--font-serif);">${escapeHtml(r.commentator)}</strong>
+              <span style="color:var(--ink-muted);font-size:0.8rem;">${escapeHtml(r.work)}</span>
+              <span class="badge draft">Draft</span>
+              <span class="badge">${escapeHtml(r.alignment_confidence)}${r.verse_refs.length > 1 ? ` · ${escapeHtml(r.verse_refs[0])}–${escapeHtml(r.verse_refs[r.verse_refs.length - 1])}` : ''}</span>
+            </div>
+            <div lang="sa" style="line-height:1.75;">${escapeHtml(r.text_devanagari)}</div>
+            ${state.settings.showTransliteration ? `<div class="shloka-translit" style="margin-top:0.4rem;">${escapeHtml(r.text_iast)}</div>` : ''}
+            ${r.notes ? `<div style="margin-top:0.35rem;color:var(--ink-muted);font-size:0.78rem;">${escapeHtml(r.notes)}</div>` : ''}
+            <div class="tr-source">Source: eTexts CC0 1.0 · ${escapeHtml(r.id)}</div>
+          </div>`
+        )
+        .join('<hr style="border:none;border-top:1px solid var(--hairline);margin:0.75rem 0;">')
+    : `<p style="margin:0;color:var(--ink-muted);font-size:0.84rem;">No tika bundled for this verse yet. Commentary layer pilot: Aruṇadatta + Hemādri on AH.SU.1.</p>`;
+
   let drawerBody = '';
-  if (drawerTab === 'source') {
+  if (drawerTab === 'tika') {
+    drawerBody = tikaContent;
+  } else if (drawerTab === 'source') {
     const reviewerText = shloka.reviewer
       ? `Reviewer: ${escapeHtml(shloka.reviewer)}${shloka.reviewed_at ? ` (${escapeHtml(shloka.reviewed_at)})` : ''}`
       : 'Reviewer: Unassigned (pending human print-edition review)';
@@ -992,7 +1022,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
 
     <div class="translation-slot verse-info-details">
       <button type="button" class="translation-toggle" data-action="toggle-tr" data-id="${escapeHtml(shloka.id)}" aria-expanded="${trOpen}">
-        <span>Details · Translation${trLangs.length ? ` (${trLangs.length})` : ''}${hasInfo ? ' · Source' : ''} · Linked Qs</span>
+        <span>Details · Translation${trLangs.length ? ` (${trLangs.length})` : ''} · Tika${tikaRecords.length ? ` (${tikaRecords.length})` : ''}${hasInfo ? ' · Source' : ''} · Linked Qs</span>
         <span>${trOpen ? 'Hide' : 'Show'}</span>
       </button>
       ${
@@ -1000,6 +1030,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
           ? `<div class="translation-panel">
                <div class="row" role="tablist" aria-label="Verse detail tabs" style="gap:0.35rem;flex-wrap:wrap;margin-bottom:0.75rem;">
                  <button type="button" class="btn sm ${drawerTab === 'translation' ? 'primary' : ''}" data-action="drawer-tab" data-tab="translation" data-id="${escapeHtml(shloka.id)}">Translation${trLangs.length ? ` (${trLangs.length})` : ''}</button>
+                 <button type="button" class="btn sm ${drawerTab === 'tika' ? 'primary' : ''}" data-action="drawer-tab" data-tab="tika" data-id="${escapeHtml(shloka.id)}">Tika${tikaRecords.length ? ` (${tikaRecords.length})` : ''}</button>
                  <button type="button" class="btn sm ${drawerTab === 'source' ? 'primary' : ''}" data-action="drawer-tab" data-tab="source" data-id="${escapeHtml(shloka.id)}">Source &amp; Edition</button>
                  <button type="button" class="btn sm ${drawerTab === 'linked' ? 'primary' : ''}" data-action="drawer-tab" data-tab="linked" data-id="${escapeHtml(shloka.id)}">Linked Qs</button>
                </div>
@@ -1056,6 +1087,22 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
       navigate(`#/sthana/${grantha.id}/${sthana.id}`)
     );
     return;
+  }
+  if (myToken !== activeRenderToken) return;
+
+  // Commentary (tika) layer for this chapter, if bundled. Separate from
+  // mula: never counted in chapter verse totals, excluded from search.
+  state.currentCommentary = [];
+  const comMetas = (state.manifest.commentaries || []).filter(
+    (c) => c.grantha === granthaId && c.sthana === sthanaId && c.adhyaya === adhyaya
+  );
+  for (const meta of comMetas) {
+    try {
+      const doc = await loadChapter(meta.path, meta.sha256);
+      if (Array.isArray(doc.records)) state.currentCommentary.push(...doc.records);
+    } catch {
+      // Offline/missing tika shard: reader still works, Tika tab shows empty state.
+    }
   }
   if (myToken !== activeRenderToken) return;
 

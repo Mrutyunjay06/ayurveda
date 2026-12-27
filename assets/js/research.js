@@ -15,6 +15,7 @@ const GRANTHA_IAST = {
   sharangadhara: 'Śārṅgadharasaṃhitā',
   bhela: 'Bhela Saṃhitā',
   bhavaprakasha: 'Bhāvaprakāśa Nighaṇṭu',
+  'chakradatta': 'Cakradatta',
 };
 
 const STHANA_IAST = {

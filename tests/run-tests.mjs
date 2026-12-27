@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { validateCorpus, validateChapterObject } from '../scripts/validate-corpus.mjs';
+import { validateCorpus, validateChapterObject, validateQBankShard } from '../scripts/validate-corpus.mjs';
 import { buildSthanaIndex, searchSthanaIndex, highlightMatch } from '../assets/js/search.js';
 import { validateBackupPayload } from '../assets/js/db.js';
 
@@ -2232,6 +2232,148 @@ await test('v3.4.0 parity: package.json, README, Android contract & Playwright C
 
   const e2eWf = fs.readFileSync(path.join(ROOT, '.github/workflows/playwright-e2e.yml'), 'utf8');
   assert.ok(e2eWf.includes('python3 tests/browser-e2e.py'));
+});
+
+await test('CSV audit gates: 8 hard validators catch defects and 13 metadata fixes hold', () => {
+  // 1) Verify the 4 fixed Q-Bank verse links and 7 cleared uncited years on disk
+  const readShard = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')).questions;
+  const allQ = [
+    ...readShard('data/qbank/aiapget/samhita-siddhanta.json'),
+    ...readShard('data/qbank/state-psc/brihat-trayi-core.json'),
+    ...readShard('data/qbank/upsc/swasthavritta-clinical.json'),
+  ];
+  const byId = new Map(allQ.map((q) => [q.id, q]));
+  assert.deepEqual(byId.get('Q.UPSC.CS.SU.2.001')?.shloka_refs, ['CS.SU.2.16']);
+  assert.deepEqual(byId.get('Q.UPSC.AH.SU.1.001')?.shloka_refs, ['AH.SU.1.7']);
+  assert.deepEqual(byId.get('Q.STATEPSC.AH.SU.1.001')?.shloka_refs, ['AH.SU.1.15']);
+  assert.deepEqual(byId.get('Q.AIAPGET.AH.SU.1.003')?.shloka_refs, ['AH.SU.1.14', 'AH.SU.1.15']);
+  for (const id of [
+    'Q.AIAPGET.CS.SU.1.002',
+    'Q.AIAPGET.SS.SU.1.001',
+    'Q.AIAPGET.AH.SU.1.003',
+    'Q.STATEPSC.CS.SU.2.001',
+    'Q.STATEPSC.SS.SU.1.001',
+    'Q.STATEPSC.CS.SU.1.001',
+    'Q.UPSC.AH.SU.2.001',
+  ]) {
+    assert.equal(byId.get(id)?.year, null, `${id} should have year=null when uncited`);
+  }
+
+  // 2) Chapter-level hard checks: missing_licence_tag, replacement_char, latin_letter, orphan_vowel_sign, broken_word
+  const baseChapter = {
+    schema_version: '1.0.0',
+    grantha: 'charaka',
+    grantha_code: 'CS',
+    sthana: 'sutrasthana',
+    sthana_code: 'SU',
+    adhyaya: 99,
+    title_en: 'Test',
+    title_sanskrit: 'परीक्षा',
+    source_edition: 'Public domain test fixture',
+    verification_status: 'draft',
+    shlokas: [
+      {
+        id: 'CS.SU.99.1',
+        grantha: 'charaka',
+        sthana: 'sutrasthana',
+        adhyaya: 99,
+        verse_number: '1',
+        sanskrit_devanagari: 'आयुर्वेदः सन्त\uFFFD न्Yणां ंआंसं मोकषः',
+        source_edition: 'Public domain test fixture',
+        verification_status: 'draft',
+      },
+    ],
+  };
+  const chErrors = [];
+  validateChapterObject(
+    { ...baseChapter, source_edition: 'Unlicensed raw web dump' },
+    'test/bad-ch.json',
+    chErrors,
+    new Map()
+  );
+  for (const tag of ['[missing_licence_tag]', '[replacement_char]', '[latin_letter]', '[orphan_vowel_sign]', '[broken_word]']) {
+    assert.ok(chErrors.some((e) => e.includes(tag)), `expected ${tag} in chapter errors, got: ${chErrors.join(' | ')}`);
+  }
+
+  // Allowlisted ID must still fail HARD if flipped to "verified"
+  const verifiedAllowErrors = [];
+  validateChapterObject(
+    {
+      ...baseChapter,
+      adhyaya: 18,
+      shlokas: [{
+        ...baseChapter.shlokas[0],
+        id: 'CS.SU.18.37',
+        adhyaya: 18,
+        verse_number: '37',
+        sanskrit_devanagari: 'सन्त\uFFFD',
+        verification_status: 'verified',
+      }],
+    },
+    'test/verified-allow.json',
+    verifiedAllowErrors,
+    new Map()
+  );
+  assert.ok(verifiedAllowErrors.some((e) => e.includes('[replacement_char]')), 'verified verse must fail replacement_char even if allowlisted');
+
+  // 3) Q-Bank link checks: wrong_verse_link & incomplete_verse_link
+  const qErrors = [];
+  validateQBankShard(
+    {
+      schema_version: '1.0.0',
+      exam: 'upsc',
+      subject: 'test',
+      title: 'Test',
+      source_note: 'Test',
+      verification_status: 'draft',
+      questions: [
+        {
+          id: 'Q.UPSC.TEST.1',
+          exam_tracks: ['UPSC'],
+          grantha: 'charaka',
+          sthana: 'sutrasthana',
+          adhyaya: 2,
+          subject: 'test',
+          question_type: 'direct_ref',
+          shloka_refs: ['CS.SU.2.15'],
+          prompt: 'Which principle of yukti?',
+          options: ['A', 'B', 'C', 'D'],
+          correct_index: 0,
+          explanation: 'See CS.SU.2.15 and CS.SU.2.16.',
+          verification_status: 'draft',
+        },
+      ],
+    },
+    'test/bad-q.json',
+    qErrors,
+    new Map(),
+    new Set(['CS.SU.2.15', 'CS.SU.2.16']),
+    new Set(['CS.SU.2'])
+  );
+  assert.ok(qErrors.some((e) => e.includes('[wrong_verse_link]')), `expected [wrong_verse_link], got: ${qErrors.join(' | ')}`);
+  assert.ok(qErrors.some((e) => e.includes('[incomplete_verse_link]')), `expected [incomplete_verse_link], got: ${qErrors.join(' | ')}`);
+
+  // 4) licence_mismatch check on temp corpus with docs/LICENSING.md
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ayurveda-lic-gate-'));
+  try {
+    fs.mkdirSync(path.join(tmpDir, 'docs'), { recursive: true });
+    fs.mkdirSync(path.join(tmpDir, 'data'), { recursive: true });
+    fs.writeFileSync(path.join(tmpDir, 'docs/LICENSING.md'), '# Licensing\n');
+    fs.writeFileSync(
+      path.join(tmpDir, 'data/manifest.json'),
+      JSON.stringify({
+        schema_version: '1.0.0',
+        corpus_version: '0.1.0',
+        generated_at: '2026-12-26T00:00:00Z',
+        license: 'Public domain classical texts; structured JSON dataset CC-BY-SA-4.0.',
+        granthas: [{ id: 'charaka', code: 'CS', total_chapters: 0, sthanas: [{ id: 'sutrasthana', order: 1, chapter_count: 0, available_chapters: 0, chapters: [] }] }],
+      })
+    );
+    const licRes = validateCorpus({ rootDir: tmpDir });
+    assert.ok(licRes.errors.some((e) => e.includes('[licence_mismatch]')), `expected [licence_mismatch], got: ${licRes.errors.join(' | ')}`);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

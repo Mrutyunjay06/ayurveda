@@ -52,7 +52,79 @@ function isPlainObject(v) {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
 
-export function validateChapterObject(chapter, context, errors, seenGlobalIds) {
+const LICENCE_TAG_RE = /\b(?:cc[\s-]by|cc0|public[\s-]domain|licen[cs](?:e|ed|ing))\b/i;
+const ORPHAN_VOWEL_SIGN_RE = /(?:^|[\s।॥,.;:!?()[\]{}"'\-–—])[\u093E-\u094C\u094E\u094F\u0955-\u0957\u0962\u0963\u0901-\u0903]/;
+const LATIN_LETTER_RE = /\p{Script=Latin}/u;
+const BROKEN_WORD_CHECKS = [
+  { label: 'mokaṣa (expected mokṣa)', re: /मोकष/ },
+  { label: 'sngidha (expected snigdha)', re: /स्न्गिध/ },
+  { label: 'double virama', re: /\u094D\u094D/ },
+  { label: 'whitespace before virama', re: /\s\u094D/ },
+  { label: 'danda inside Devanagari word', re: /[\u0915-\u0939][।॥][\u0915-\u0939]/ },
+];
+
+// Audited draft-only baseline so unverified source OCR artifacts remain visible
+// as warnings (and fail --strict-verified), while any NEW defect or any defect
+// inside a "verified" verse fails hard immediately.
+const KNOWN_DRAFT_DEFECT_ALLOWLIST = {
+  replacement_char: new Set(['CS.SU.18.37', 'CS.SU.21.4']),
+  latin_letter: new Set(['CS.NI.8.22', 'CS.SA.3.4', 'CS.CI.13.124']),
+  orphan_vowel_sign: new Set(['AH.CI.7.70', 'CS.NI.4.5', 'CS.SA.8.47', 'CS.SU.18.7', 'CS.VI.8.144', 'SS.SU.46.134']),
+  broken_word: new Set(['SS.SU.1.14', 'AS.UT.20.5', 'CS.SU.21.4', 'SS.CI.34.11', 'SS.CI.40.59', 'SS.SU.46.79']),
+};
+
+const SHIFTED_VERSE_GUARDS = [
+  {
+    wrongRef: 'CS.SU.2.15',
+    expectedRef: 'CS.SU.2.16',
+    pattern: /mātrākālāśrayā|matra-kalashraya|yukti/i,
+    reason: 'matra-kalashraya yukti is CS.SU.2.16 (CS.SU.2.15 is pañcakarmāṇi)',
+  },
+  {
+    wrongRef: 'AH.SU.1.6',
+    expectedRef: 'AH.SU.1.7',
+    pattern: /vikṛtā|vikritavikrita|ghnanti te vartayanti/i,
+    reason: 'vikṛtāvikṛtā dehaṃ ghnanti is AH.SU.1.7 (AH.SU.1.6 lists doshas/aṅgas)',
+  },
+  {
+    wrongRef: 'AH.SU.1.14',
+    expectedRef: 'AH.SU.1.15',
+    pattern: /dravyam\s+āśritāḥ|dravyam\s+ashrita/i,
+    reason: 'ṣaḍ dravyam āśritāḥ is AH.SU.1.15 (AH.SU.1.14 names the six rasas)',
+  },
+];
+
+function extractCitedVerseRefs(text) {
+  const refs = new Set();
+  const str = String(text || '');
+  // Match canonical IDs and short ranges like AH.SU.1.14–15 or CS.SU.2.15-16
+  const re = /\b((?:CS|SS|AH|AS)\.[A-Z]{2,3}\.\d+)\.(\d+)(?:\s*[–-]\s*(\d+))?\b/g;
+  for (const m of str.matchAll(re)) {
+    const prefix = m[1];
+    const start = Number.parseInt(m[2], 10);
+    const end = m[3] ? Number.parseInt(m[3], 10) : start;
+    if (Number.isInteger(start) && Number.isInteger(end) && end >= start && end - start <= 10) {
+      for (let n = start; n <= end; n++) {
+        refs.add(`${prefix}.${n}`);
+      }
+    } else {
+      refs.add(`${prefix}.${m[2]}`);
+    }
+  }
+  return [...refs];
+}
+
+function recordTextDefect(rule, shloka, sCtx, detail, errors, warnings) {
+  const msg = `${sCtx} [${rule}]: ${shloka.id} — ${detail}`;
+  const allow = KNOWN_DRAFT_DEFECT_ALLOWLIST[rule];
+  if (shloka.verification_status === 'draft' && allow && allow.has(shloka.id)) {
+    if (warnings) warnings.push(`known draft baseline ${msg}`);
+  } else {
+    errors.push(msg);
+  }
+}
+
+export function validateChapterObject(chapter, context, errors, seenGlobalIds, warnings = null) {
   if (!isPlainObject(chapter)) {
     errors.push(`${context}: root must be an object`);
     return;
@@ -106,6 +178,9 @@ export function validateChapterObject(chapter, context, errors, seenGlobalIds) {
   if (!isNonEmptyString(chapter.title_en)) errors.push(`${context}: title_en must be non-empty`);
   if (!isNonEmptyString(chapter.title_sanskrit)) errors.push(`${context}: title_sanskrit must be non-empty`);
   if (!isNonEmptyString(chapter.source_edition)) errors.push(`${context}: source_edition must be non-empty`);
+  else if (!LICENCE_TAG_RE.test(chapter.source_edition)) {
+    errors.push(`${context} [missing_licence_tag]: source_edition must declare a license/rights/PD marker`);
+  }
   if (!CHAPTER_STATUS_ENUM.has(chapter.verification_status)) {
     errors.push(`${context}: invalid verification_status "${chapter.verification_status}"`);
   }
@@ -175,6 +250,24 @@ export function validateChapterObject(chapter, context, errors, seenGlobalIds) {
     }
     if (!isNonEmptyString(s.sanskrit_devanagari)) {
       errors.push(`${sCtx}: sanskrit_devanagari must be non-empty`);
+    } else {
+      const devTxt = s.sanskrit_devanagari;
+      if (devTxt.includes('\uFFFD')) {
+        recordTextDefect('replacement_char', s, sCtx, 'contains U+FFFD replacement character', errors, warnings);
+      }
+      if (LATIN_LETTER_RE.test(devTxt)) {
+        const found = (devTxt.match(/\p{Script=Latin}+/gu) || []).slice(0, 5).join(', ');
+        recordTextDefect('latin_letter', s, sCtx, `contains Latin letter(s) [${found}] in Devanagari text`, errors, warnings);
+      }
+      if (ORPHAN_VOWEL_SIGN_RE.test(devTxt)) {
+        recordTextDefect('orphan_vowel_sign', s, sCtx, 'contains detached Devanagari vowel/anusvara/visarga sign', errors, warnings);
+      }
+      for (const chk of BROKEN_WORD_CHECKS) {
+        if (chk.re.test(devTxt)) {
+          recordTextDefect('broken_word', s, sCtx, chk.label, errors, warnings);
+          break;
+        }
+      }
     }
     if ('transliteration' in s && s.transliteration !== null && typeof s.transliteration !== 'string') {
       errors.push(`${sCtx}: transliteration must be a string or null`);
@@ -436,7 +529,20 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
         const [gCode, sCode, chNum] = ref.split('.');
         const chapterKey = `${gCode}.${sCode}.${chNum}`;
         if (loadedChapterKeys && loadedChapterKeys.has(chapterKey) && knownShlokaIds && !knownShlokaIds.has(ref)) {
-          errors.push(`${qCtx}: shloka_ref "${ref}" not found inside loaded chapter ${chapterKey}`);
+          errors.push(`${qCtx} [wrong_verse_link]: shloka_ref "${ref}" not found inside loaded chapter ${chapterKey}`);
+        }
+      }
+      const refSet = new Set(q.shloka_refs);
+      const qText = `${q.prompt || ''} ${q.explanation || ''}`;
+      for (const guard of SHIFTED_VERSE_GUARDS) {
+        if (refSet.has(guard.wrongRef) && !refSet.has(guard.expectedRef) && guard.pattern.test(qText)) {
+          errors.push(`${qCtx} [wrong_verse_link]: ${q.id} links "${guard.wrongRef}" (${guard.reason})`);
+        }
+      }
+      const citedRefs = extractCitedVerseRefs(qText);
+      for (const cited of citedRefs) {
+        if (!refSet.has(cited)) {
+          errors.push(`${qCtx} [incomplete_verse_link]: ${q.id} cites "${cited}" in prompt/explanation without including it in shloka_refs`);
         }
       }
     }
@@ -487,6 +593,12 @@ export function validateCorpus({ rootDir = ROOT, strictVerified = false, strictP
   if (!SEMVER_RE.test(String(manifest.schema_version || ''))) errors.push('manifest.json: invalid schema_version');
   if (!SEMVER_RE.test(String(manifest.corpus_version || ''))) errors.push('manifest.json: invalid corpus_version');
   if (!ISO_DATE_RE.test(String(manifest.generated_at || ''))) warnings.push('manifest.json: generated_at should be ISO-8601 UTC');
+  if (fs.existsSync(path.join(rootDir, 'docs', 'LICENSING.md'))) {
+    const mLic = String(manifest.license || '');
+    if (!mLic.includes('docs/LICENSING.md') || (/CC-BY-SA-4\.0/i.test(mLic) && !/split licensing/i.test(mLic))) {
+      errors.push('manifest.json [licence_mismatch]: license field must align with split licensing in docs/LICENSING.md (avoid unqualified blanket CC-BY-SA-4.0)');
+    }
+  }
   if (!Array.isArray(manifest.granthas) || manifest.granthas.length === 0) {
     return { ok: false, errors: [...errors, 'manifest.json: granthas must be a non-empty array'], warnings, stats: {} };
   }
@@ -592,7 +704,7 @@ export function validateCorpus({ rootDir = ROOT, strictVerified = false, strictP
           continue;
         }
 
-        validateChapterObject(chJson, `data/${chMeta.path}`, errors, seenGlobalIds);
+        validateChapterObject(chJson, `data/${chMeta.path}`, errors, seenGlobalIds, warnings);
         loadedChapterKeys.add(`${chJson.grantha_code}.${chJson.sthana_code}.${chJson.adhyaya}`);
 
         if (chJson.grantha !== grantha.id || chJson.sthana !== sthana.id || chJson.adhyaya !== chMeta.adhyaya) {

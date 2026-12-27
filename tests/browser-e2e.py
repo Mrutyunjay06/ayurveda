@@ -96,14 +96,14 @@ def main():
                 assert label.upper() in body_text, f"Missing study-next card: {label}"
             print("PASS  Library texts-only; Practice study-next strip renders")
 
-            # 4) Reader drawer (Translation / Tika / Linked Qs; source behind info sheet)
+            # 4) Reader drawer (Translation / Tika / Linked questions; source behind info sheet)
             page.goto(f"{base_url}/#/read/charaka/sutrasthana/1", wait_until="domcontentloaded")
             page.wait_for_selector('[data-verse-id="CS.SU.1.1"]')
             card = page.locator('[data-verse-id="CS.SU.1.1"]')
             card.locator('[data-action="drawer-tab"][data-tab="translation"]').click()
             page.wait_for_selector('[data-verse-id="CS.SU.1.1"] [data-action="drawer-tab"][data-tab="translation"]')
             card = page.locator('[data-verse-id="CS.SU.1.1"]')
-            for tab_label in ("Translation", "Tika", "Linked Qs"):
+            for tab_label in ("Translation", "Tika", "Linked questions"):
                 assert tab_label in card.inner_text(), f"Missing drawer tab: {tab_label}"
             assert card.locator('[data-action="drawer-tab"][data-tab="source"]').count() == 0
             card.locator('[data-action="verse-info"]').click()
@@ -114,7 +114,7 @@ def main():
             page.wait_for_selector('[data-verse-id="CS.SU.1.1"] [data-action="chapter-quiz"]')
             card = page.locator('[data-verse-id="CS.SU.1.1"]')
             assert "Open Chapter Micro-Quiz" in card.inner_text()
-            print("PASS  Reader drawer Translation / Tika / Linked Qs + verse info sheet")
+            print("PASS  Reader drawer Translation / Tika / Linked questions + verse info sheet")
 
 
             # 4b) IAST toggle (AH.SU.3.1): default off = Devanagari only,
@@ -136,6 +136,7 @@ def main():
             page.wait_for_selector("#btn-quick-translit")
             assert page.locator("#btn-quick-translit").inner_text().strip() == "IAST: On", "IAST choice must persist across sessions"
             page.goto(f"{base_url}/#/read/ashtanga-hridaya/sutrasthana/4", wait_until="domcontentloaded")
+            page.wait_for_selector('[data-verse-id="AH.SU.4.1"]')
             page.wait_for_selector("#btn-sticky-translit")
             assert page.locator("#btn-sticky-translit").inner_text().strip() == "IAST: On", "IAST choice must persist across chapters"
             page.locator("#btn-sticky-translit").click()

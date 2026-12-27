@@ -37,6 +37,9 @@ const VALID_GRANTHAS = new Map([
   ['rasa-hridaya-tantra', 'RH'],
   ['kalyanakaraka', 'KK'],
   ['ayurvedasutram', 'AY'],
+  ['raja-nighantu', 'RN'],
+  ['dhanvantari-nighantu', 'DN'],
+  ['madanapala-nighantu', 'MP'],
 ]);
 
 const VERIFICATION_ENUM = new Set(['verified', 'draft']);
@@ -53,7 +56,7 @@ const SHA256_RE = /^[a-f0-9]{64}$/;
 const STHANA_ID_RE = /^[a-z0-9-]+$/;
 const STHANA_CODE_RE = /^[A-Z]{2,3}$/;
 const CHAPTER_FILE_RE = /^chapter-\d{2,3}\.json$/;
-const SHLOKA_ID_RE = /^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY|RR|RA|RK|RH|KK|AY)\.[A-Z]{2,3}\.\d+\.[A-Za-z0-9-]+$/;
+const SHLOKA_ID_RE = /^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP)\.[A-Z]{2,3}\.\d+\.[A-Za-z0-9-]+$/;
 const QUESTION_ID_RE = /^Q\.[A-Z0-9-]+\.[A-Z0-9.-]+$/;
 
 function isNonEmptyString(v) {
@@ -106,6 +109,16 @@ export const APPROVED_SOURCE_RULES = [
     test: (s) => /^Sanskrit Wikisource\b/i.test(s) && /\bCC[\s-]BY[\s-]SA[\s-]4\.0\b/i.test(s),
   },
   {
+    // Narrow DCS rule (2026-12-27): Digital Corpus of Sanskrit CoNLL-U
+    // dump. Licence discrepancy must be flagged in source string:
+    // GitHub dump CC BY 4.0 vs DCS impressum CC BY 3.0.
+    id: 'dcs_cc_by_flagged',
+    label: 'DCS CoNLL-U (CC BY 4.0 dump / CC BY 3.0 impressum, flagged)',
+    test: (s) =>
+      /^DCS CoNLL-U\b/i.test(s) &&
+      /CC BY 4\.0 per GitHub dump \/ CC BY 3\.0 per DCS impressum/i.test(s),
+  },
+  {
     id: 'public_domain_explicit',
     label: 'Explicit Public Domain / CC0 / CC BY-SA (non-blocked source)',
     test: (s) =>
@@ -148,7 +161,7 @@ export function checkSourceAllowance(sourceText, { relPath = null, allowLegacyDr
     if ((rule.id === 'sarit_cc_by_sa_3' || rule.id === 'sarit_cc_by_sa_4') && rule.test(s)) {
       return { ok: true, legacy: false, rule: rule.id };
     }
-    if ((rule.id === 'sushruta_project_cc0' || rule.id === 'wikisource_cc_by_sa_4' || rule.id === 'sarit_ayuryog_rrs_pending') && rule.test(s)) {
+    if ((rule.id === 'sushruta_project_cc0' || rule.id === 'wikisource_cc_by_sa_4' || rule.id === 'sarit_ayuryog_rrs_pending' || rule.id === 'dcs_cc_by_flagged') && rule.test(s)) {
       return { ok: true, legacy: false, rule: rule.id };
     }
   }

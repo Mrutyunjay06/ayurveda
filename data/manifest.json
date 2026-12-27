@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T14:07:55.441Z",
+  "generated_at": "2026-12-27T14:12:23.316Z",
   "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY) and SARIT CC BY-SA 3.0 (RR partial) (see docs/LICENSING.md and NOTICE).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela bundled draft 98/120, rest planned). Checksums auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -9439,6 +9439,847 @@
           ]
         }
       ]
+    },
+    {
+      "id": "siddhayoga",
+      "code": "SY",
+      "title_en": "Siddhayoga (Vrinda Madhava)",
+      "title_sanskrit": "सिद्धयोगः",
+      "author": "Vrinda",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Siddhayoga (Vrinda Madhava) — 81 TEI divs of 82 claimed adhikaras from SARIT TEI (CC BY-SA 4.0, Anandashrama 1894); div numbering quirks recorded. Draft mula only.",
+      "total_chapters": 82,
+      "edition_provenance": {
+        "primary_edition": "Siddhayoga, Anandashrama Pune 1894 (Granthavali 27), via SARIT TEI siddhayoga.xml (CC BY-SA 4.0)",
+        "year": "1894",
+        "publisher": "Anandashrama, Pune (via SARIT)",
+        "verification_note": "Draft transcription; Kusumavali commentary not digitized; TEI divs 1-39,44,41-44,45-75,77-82 (40 misnumbered 44, 75/76 merged); sequence filing with TEI n in notes."
+      },
+      "sthanas": [
+        {
+          "id": "adhikara",
+          "code": "AD",
+          "order": 1,
+          "title_en": "Adhikara",
+          "title_sanskrit": "अधिकारः",
+          "description": "Filed as adhikara chapters; IDs SY.AD.<chapter>.<verse>.",
+          "chapter_count": 82,
+          "available_chapters": 81,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Adhikara 1",
+              "title_sanskrit": "अधिकारः 1",
+              "path": "samhita/siddhayoga/adhikara/chapter-01.json",
+              "verse_count": 274,
+              "verification_status": "draft",
+              "sha256": "86638459081ff320528d4c643b52fb231414feb3e1962cf46fab84c1e0b335fe",
+              "bytes": 296842
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Adhikara 2",
+              "title_sanskrit": "अधिकारः 2",
+              "path": "samhita/siddhayoga/adhikara/chapter-02.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "655deef073b2222ba52c7fbd2eda8d1c0fa26566da69e48cd04b3a56e8d857fa",
+              "bytes": 25846
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Adhikara 3",
+              "title_sanskrit": "अधिकारः 3",
+              "path": "samhita/siddhayoga/adhikara/chapter-03.json",
+              "verse_count": 74,
+              "verification_status": "draft",
+              "sha256": "b517d90f5187d529c0d04cb02b36f441daa968ef2d3861f284a6e64581d0c8a3",
+              "bytes": 81097
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Adhikara 4",
+              "title_sanskrit": "अधिकारः 4",
+              "path": "samhita/siddhayoga/adhikara/chapter-04.json",
+              "verse_count": 43,
+              "verification_status": "draft",
+              "sha256": "512ca24acda37edf59daf45d7caeab86ecf74b446b50df52fbc8ffb5bc58c118",
+              "bytes": 48268
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Adhikara 5",
+              "title_sanskrit": "अधिकारः 5",
+              "path": "samhita/siddhayoga/adhikara/chapter-05.json",
+              "verse_count": 128,
+              "verification_status": "draft",
+              "sha256": "2c9b2bd62b98cb319b0bd8a824e4b7bb4cb245ecdd18533a0815d57c4d682db5",
+              "bytes": 140102
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Adhikara 6",
+              "title_sanskrit": "अधिकारः 6",
+              "path": "samhita/siddhayoga/adhikara/chapter-06.json",
+              "verse_count": 67,
+              "verification_status": "draft",
+              "sha256": "c7f03d1df9686f19be071be840be13c9a5b1b223f568045a5416dec0acef19dd",
+              "bytes": 78403
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Adhikara 7",
+              "title_sanskrit": "अधिकारः 7",
+              "path": "samhita/siddhayoga/adhikara/chapter-07.json",
+              "verse_count": 14,
+              "verification_status": "draft",
+              "sha256": "d9a8425a33da5ee7b2adea5701eb2466ead6604150f98a5bb799cd1c58a3fde8",
+              "bytes": 16383
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Adhikara 8",
+              "title_sanskrit": "अधिकारः 8",
+              "path": "samhita/siddhayoga/adhikara/chapter-08.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "eeee6a7cead614a9ad890c3cb1a226cc60a12f41cb865893d2237f71802c8afb",
+              "bytes": 41255
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Adhikara 9",
+              "title_sanskrit": "अधिकारः 9",
+              "path": "samhita/siddhayoga/adhikara/chapter-09.json",
+              "verse_count": 86,
+              "verification_status": "draft",
+              "sha256": "95af93c764ecfcbd6905cfbec182971f2f20990b13ec70711070c91a97449bde",
+              "bytes": 93525
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Adhikara 10",
+              "title_sanskrit": "अधिकारः 10",
+              "path": "samhita/siddhayoga/adhikara/chapter-10.json",
+              "verse_count": 86,
+              "verification_status": "draft",
+              "sha256": "e0dcec2ff507f677ce8eff40ef48ea288edcb0719401b5facc7808e112d0e43a",
+              "bytes": 95863
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Adhikara 11",
+              "title_sanskrit": "अधिकारः 11",
+              "path": "samhita/siddhayoga/adhikara/chapter-11.json",
+              "verse_count": 51,
+              "verification_status": "draft",
+              "sha256": "5277b8d74b2f4a4b081605fa8d0b7a40b343d7a6014b11db4460b8ab8b7a963c",
+              "bytes": 56204
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Adhikara 12",
+              "title_sanskrit": "अधिकारः 12",
+              "path": "samhita/siddhayoga/adhikara/chapter-12.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "1fb699eecce57286ef003fd4f12319376b4c2c9b23ef29e4d4fab5c096ecd179",
+              "bytes": 38826
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Adhikara 13",
+              "title_sanskrit": "अधिकारः 13",
+              "path": "samhita/siddhayoga/adhikara/chapter-13.json",
+              "verse_count": 8,
+              "verification_status": "draft",
+              "sha256": "a4e216dc6ea7044cf1bc046899e62f8f52e6ecfe58fac028c4eb6d41c95113bd",
+              "bytes": 10069
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Adhikara 14",
+              "title_sanskrit": "अधिकारः 14",
+              "path": "samhita/siddhayoga/adhikara/chapter-14.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "9f20379b90fe7028bb8a5061b226c481a13d773263d76bfb9176ce0680a4baf4",
+              "bytes": 19333
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Adhikara 15",
+              "title_sanskrit": "अधिकारः 15",
+              "path": "samhita/siddhayoga/adhikara/chapter-15.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "2ea62d873d0ae2de58861de70c4ac040e80c1ef20ca2afa45be422d250a8edc3",
+              "bytes": 35281
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Adhikara 16",
+              "title_sanskrit": "अधिकारः 16",
+              "path": "samhita/siddhayoga/adhikara/chapter-16.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "4712c7563412932361b8bbb29b7022df83bb0a0d4bea16aa1bed3a0c7bc017de",
+              "bytes": 29417
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Adhikara 17",
+              "title_sanskrit": "अधिकारः 17",
+              "path": "samhita/siddhayoga/adhikara/chapter-17.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "107286feadf0bda01b78098126af71764016e3f753b5dfff0b1ed16482bf4adb",
+              "bytes": 11260
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Adhikara 18",
+              "title_sanskrit": "अधिकारः 18",
+              "path": "samhita/siddhayoga/adhikara/chapter-18.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "5b19261cd14c824c2a64954ef8d438fbbd6d4a6debcdfc1f8929b9e86599e9ae",
+              "bytes": 20027
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Adhikara 19",
+              "title_sanskrit": "अधिकारः 19",
+              "path": "samhita/siddhayoga/adhikara/chapter-19.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "bab34b116375f3737f06aeddf949dfea3366ce70d0c6317029849f1a86423084",
+              "bytes": 10897
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Adhikara 20",
+              "title_sanskrit": "अधिकारः 20",
+              "path": "samhita/siddhayoga/adhikara/chapter-20.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "2e72bce0c2222c1f368f4ba768c9edda03a7983d2a13bd162124745e871486f6",
+              "bytes": 34150
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Adhikara 21",
+              "title_sanskrit": "अधिकारः 21",
+              "path": "samhita/siddhayoga/adhikara/chapter-21.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "2b67aa0cd494a1db6be7a3a84101df907ef4c59f825295186cddedf27c3da10e",
+              "bytes": 26187
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Adhikara 22",
+              "title_sanskrit": "अधिकारः 22",
+              "path": "samhita/siddhayoga/adhikara/chapter-22.json",
+              "verse_count": 182,
+              "verification_status": "draft",
+              "sha256": "f161c5f1186d2e5787ecbf654d32513245e6beccdb06dd04a42cddcd627a1eed",
+              "bytes": 203821
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Adhikara 23",
+              "title_sanskrit": "अधिकारः 23",
+              "path": "samhita/siddhayoga/adhikara/chapter-23.json",
+              "verse_count": 62,
+              "verification_status": "draft",
+              "sha256": "c868e4748c626e4ff119aa99bb4eb5c0fd4ae552a66baf5c8fbdace8de90d04b",
+              "bytes": 68992
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Adhikara 24",
+              "title_sanskrit": "अधिकारः 24",
+              "path": "samhita/siddhayoga/adhikara/chapter-24.json",
+              "verse_count": 14,
+              "verification_status": "draft",
+              "sha256": "005bd7df14a9ce6a655488e661723a8a3edafc3953ca11153b9ed5a4ad2e01a8",
+              "bytes": 16255
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Adhikara 25",
+              "title_sanskrit": "अधिकारः 25",
+              "path": "samhita/siddhayoga/adhikara/chapter-25.json",
+              "verse_count": 72,
+              "verification_status": "draft",
+              "sha256": "d9eb6cc5a81bdf29e6b49b27e68ece0c28b4cf4af05853eadaf1323ca6708676",
+              "bytes": 77879
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Adhikara 26",
+              "title_sanskrit": "अधिकारः 26",
+              "path": "samhita/siddhayoga/adhikara/chapter-26.json",
+              "verse_count": 60,
+              "verification_status": "draft",
+              "sha256": "e0500786063c2f8d6e3d312af90aec7fd7c8e866b01e8fa42cdfdb140897e1a3",
+              "bytes": 67389
+            },
+            {
+              "adhyaya": 27,
+              "title_en": "Adhikara 27",
+              "title_sanskrit": "अधिकारः 27",
+              "path": "samhita/siddhayoga/adhikara/chapter-27.json",
+              "verse_count": 58,
+              "verification_status": "draft",
+              "sha256": "0e0879c7dbbd15cbe47a71040bf96439e5fae70f5af17845f515a0aa185cfbf6",
+              "bytes": 64829
+            },
+            {
+              "adhyaya": 28,
+              "title_en": "Adhikara 28",
+              "title_sanskrit": "अधिकारः 28",
+              "path": "samhita/siddhayoga/adhikara/chapter-28.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "d1748a7a149cc48428e40fde124fb7d3efc7a364d0d6bc293378f0540757814c",
+              "bytes": 26213
+            },
+            {
+              "adhyaya": 29,
+              "title_en": "Adhikara 29",
+              "title_sanskrit": "अधिकारः 29",
+              "path": "samhita/siddhayoga/adhikara/chapter-29.json",
+              "verse_count": 8,
+              "verification_status": "draft",
+              "sha256": "7548d7bdf97b6443982d74a76cffe2a179943c1dc32097f10cea4d4e248df138",
+              "bytes": 10273
+            },
+            {
+              "adhyaya": 30,
+              "title_en": "Adhikara 30",
+              "title_sanskrit": "अधिकारः 30",
+              "path": "samhita/siddhayoga/adhikara/chapter-30.json",
+              "verse_count": 60,
+              "verification_status": "draft",
+              "sha256": "4c053dbb6002088bc5e3a790d557712b195a5f45548e2261e219c672bbd9a972",
+              "bytes": 66658
+            },
+            {
+              "adhyaya": 31,
+              "title_en": "Adhikara 31",
+              "title_sanskrit": "अधिकारः 31",
+              "path": "samhita/siddhayoga/adhikara/chapter-31.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "3b63a17dae4a79e0f9304368f8152a01f9d34498e478f26daa9d2e20a6edabc7",
+              "bytes": 32755
+            },
+            {
+              "adhyaya": 32,
+              "title_en": "Adhikara 32",
+              "title_sanskrit": "अधिकारः 32",
+              "path": "samhita/siddhayoga/adhikara/chapter-32.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "47ab99c1c6c863397ec12a7c00b5e0195d5afb41ea4fff96af538832af760938",
+              "bytes": 29952
+            },
+            {
+              "adhyaya": 33,
+              "title_en": "Adhikara 33",
+              "title_sanskrit": "अधिकारः 33",
+              "path": "samhita/siddhayoga/adhikara/chapter-33.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "792dbb15e06179c17c73a522d57c161da0883dc5f06b63674e325849dcc6ed1a",
+              "bytes": 23540
+            },
+            {
+              "adhyaya": 34,
+              "title_en": "Adhikara 34",
+              "title_sanskrit": "अधिकारः 34",
+              "path": "samhita/siddhayoga/adhikara/chapter-34.json",
+              "verse_count": 39,
+              "verification_status": "draft",
+              "sha256": "fcfbde1b0874addb1bd89cab6bddd3183f4383da1df7fd825ca1bc2c622aec19",
+              "bytes": 43591
+            },
+            {
+              "adhyaya": 35,
+              "title_en": "Adhikara 35",
+              "title_sanskrit": "अधिकारः 35",
+              "path": "samhita/siddhayoga/adhikara/chapter-35.json",
+              "verse_count": 48,
+              "verification_status": "draft",
+              "sha256": "0dfe5c29cc4212480509d2ecc20eb6a2e2d78d9967e8c8bd3cd39b4aa9f6b612",
+              "bytes": 53232
+            },
+            {
+              "adhyaya": 36,
+              "title_en": "Adhikara 36",
+              "title_sanskrit": "अधिकारः 36",
+              "path": "samhita/siddhayoga/adhikara/chapter-36.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "3c25da365d1bf445af2699b6bf697bbebe97480da832441ad467e4bbd232d4dd",
+              "bytes": 24454
+            },
+            {
+              "adhyaya": 37,
+              "title_en": "Adhikara 37",
+              "title_sanskrit": "अधिकारः 37",
+              "path": "samhita/siddhayoga/adhikara/chapter-37.json",
+              "verse_count": 70,
+              "verification_status": "draft",
+              "sha256": "33302efd8ae3dd07ef4b00f51388fe6868ae63838553d32b213a58898016a818",
+              "bytes": 77327
+            },
+            {
+              "adhyaya": 38,
+              "title_en": "Adhikara 38",
+              "title_sanskrit": "अधिकारः 38",
+              "path": "samhita/siddhayoga/adhikara/chapter-38.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "f9b9b93656b2b156d3e5ab32827bb83669187dd028fc8a8c5b3af47665a59d3f",
+              "bytes": 12057
+            },
+            {
+              "adhyaya": 39,
+              "title_en": "Adhikara 39",
+              "title_sanskrit": "अधिकारः 39",
+              "path": "samhita/siddhayoga/adhikara/chapter-39.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "63a273ecf16a42f18b66a85ba3ccd6351ed28995bcc806a69ce34895ad3f7a63",
+              "bytes": 48640
+            },
+            {
+              "adhyaya": 40,
+              "title_en": "Adhikara 40",
+              "title_sanskrit": "अधिकारः 40",
+              "path": "samhita/siddhayoga/adhikara/chapter-40.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "801f83e44f0aa194ad631b1f0279a2ca0f78153f36207bedc0f2590265b1322e",
+              "bytes": 31502
+            },
+            {
+              "adhyaya": 41,
+              "title_en": "Adhikara 41",
+              "title_sanskrit": "अधिकारः 41",
+              "path": "samhita/siddhayoga/adhikara/chapter-41.json",
+              "verse_count": 55,
+              "verification_status": "draft",
+              "sha256": "2bcc1f16a6aceee51e4a62e280cc88d22f06f02777b83e0991385e64fb27d3ed",
+              "bytes": 63223
+            },
+            {
+              "adhyaya": 42,
+              "title_en": "Adhikara 42",
+              "title_sanskrit": "अधिकारः 42",
+              "path": "samhita/siddhayoga/adhikara/chapter-42.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "f514a49f6fd09f3ae6e763291d83197d83050ddeaafa3a91b27dab32b3c19a96",
+              "bytes": 32567
+            },
+            {
+              "adhyaya": 43,
+              "title_en": "Adhikara 43",
+              "title_sanskrit": "अधिकारः 43",
+              "path": "samhita/siddhayoga/adhikara/chapter-43.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "1f18c6b2710a37be3dc73cb83d62cf7339251a2f954e097a09976d53368fb951",
+              "bytes": 18110
+            },
+            {
+              "adhyaya": 44,
+              "title_en": "Adhikara 44",
+              "title_sanskrit": "अधिकारः 44",
+              "path": "samhita/siddhayoga/adhikara/chapter-44.json",
+              "verse_count": 55,
+              "verification_status": "draft",
+              "sha256": "683d0b6740f60ac978a5ee710e9fbb3442a75c5fee5e28c356c8b84a386321eb",
+              "bytes": 59121
+            },
+            {
+              "adhyaya": 45,
+              "title_en": "Adhikara 45",
+              "title_sanskrit": "अधिकारः 45",
+              "path": "samhita/siddhayoga/adhikara/chapter-45.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "335208163c9945c556ca6c9afa9e1dcf3fdcbcdec12265f1d88419705cc3ee28",
+              "bytes": 36233
+            },
+            {
+              "adhyaya": 46,
+              "title_en": "Adhikara 46",
+              "title_sanskrit": "अधिकारः 46",
+              "path": "samhita/siddhayoga/adhikara/chapter-46.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "d3250365f3bf893f8abefbb33e82992de61aa52016cc5d8caa4d419e83ca5991",
+              "bytes": 17630
+            },
+            {
+              "adhyaya": 47,
+              "title_en": "Adhikara 47",
+              "title_sanskrit": "अधिकारः 47",
+              "path": "samhita/siddhayoga/adhikara/chapter-47.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "e3ed69b25955fd284b923bf8dfa0a9da2f047901becfe8526bc4767badbfeb3a",
+              "bytes": 25214
+            },
+            {
+              "adhyaya": 48,
+              "title_en": "Adhikara 48",
+              "title_sanskrit": "अधिकारः 48",
+              "path": "samhita/siddhayoga/adhikara/chapter-48.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "5326a48a6be151a28781e395660d37baa43f18c3a397df29ac7ced90c27ea137",
+              "bytes": 20730
+            },
+            {
+              "adhyaya": 49,
+              "title_en": "Adhikara 49",
+              "title_sanskrit": "अधिकारः 49",
+              "path": "samhita/siddhayoga/adhikara/chapter-49.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "ec6db045a0a5a4def07c225fd498f2558a0d9998d98a5efdec034bf5de00daa6",
+              "bytes": 15198
+            },
+            {
+              "adhyaya": 50,
+              "title_en": "Adhikara 50",
+              "title_sanskrit": "अधिकारः 50",
+              "path": "samhita/siddhayoga/adhikara/chapter-50.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "d60fabe2910f66158581b64f65941249e3e200e67192625e05fd8b081354af42",
+              "bytes": 13308
+            },
+            {
+              "adhyaya": 51,
+              "title_en": "Adhikara 51",
+              "title_sanskrit": "अधिकारः 51",
+              "path": "samhita/siddhayoga/adhikara/chapter-51.json",
+              "verse_count": 140,
+              "verification_status": "draft",
+              "sha256": "45154fce424853d07724a392a96297e27033375d1137c2cc785ae982f6a94be7",
+              "bytes": 159976
+            },
+            {
+              "adhyaya": 52,
+              "title_en": "Adhikara 52",
+              "title_sanskrit": "अधिकारः 52",
+              "path": "samhita/siddhayoga/adhikara/chapter-52.json",
+              "verse_count": 14,
+              "verification_status": "draft",
+              "sha256": "358d8921f661716689a631ff4530e4b317e45a9b98649b50941994d342af1ab7",
+              "bytes": 16659
+            },
+            {
+              "adhyaya": 53,
+              "title_en": "Adhikara 53",
+              "title_sanskrit": "अधिकारः 53",
+              "path": "samhita/siddhayoga/adhikara/chapter-53.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "a99412f77fc78f6203d74245cb4960298ce5f694f581008e9fa0d6e429803acd",
+              "bytes": 35383
+            },
+            {
+              "adhyaya": 54,
+              "title_en": "Adhikara 54",
+              "title_sanskrit": "अधिकारः 54",
+              "path": "samhita/siddhayoga/adhikara/chapter-54.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "86e177a3f744f44f6b4b6d5d8842c955221a25f6aae785c652625eeb66a38a2a",
+              "bytes": 23861
+            },
+            {
+              "adhyaya": 55,
+              "title_en": "Adhikara 55",
+              "title_sanskrit": "अधिकारः 55",
+              "path": "samhita/siddhayoga/adhikara/chapter-55.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "b7fb42dd6b7fdd76020a6b28a88829a87f8c246750a3aac4231a3fef1ebb6735",
+              "bytes": 22417
+            },
+            {
+              "adhyaya": 56,
+              "title_en": "Adhikara 56",
+              "title_sanskrit": "अधिकारः 56",
+              "path": "samhita/siddhayoga/adhikara/chapter-56.json",
+              "verse_count": 40,
+              "verification_status": "draft",
+              "sha256": "80060feaa18ff87586f6bea1c127fce4224b46ff00a502b25b7a33251211f6e0",
+              "bytes": 45180
+            },
+            {
+              "adhyaya": 57,
+              "title_en": "Adhikara 57",
+              "title_sanskrit": "अधिकारः 57",
+              "path": "samhita/siddhayoga/adhikara/chapter-57.json",
+              "verse_count": 97,
+              "verification_status": "draft",
+              "sha256": "36c7be40520780d52f60691f162e037e410e8c2df77b5b20a7acdbdd8fb9825b",
+              "bytes": 104957
+            },
+            {
+              "adhyaya": 58,
+              "title_en": "Adhikara 58",
+              "title_sanskrit": "अधिकारः 58",
+              "path": "samhita/siddhayoga/adhikara/chapter-58.json",
+              "verse_count": 106,
+              "verification_status": "draft",
+              "sha256": "5bb3ecfa4991d39e731c66111a5566bd4399373c2a1ab5234ce3000b2588d6c0",
+              "bytes": 117086
+            },
+            {
+              "adhyaya": 59,
+              "title_en": "Adhikara 59",
+              "title_sanskrit": "अधिकारः 59",
+              "path": "samhita/siddhayoga/adhikara/chapter-59.json",
+              "verse_count": 50,
+              "verification_status": "draft",
+              "sha256": "da090d730336463eb90eb8197fe9d5cdccfbb124cc2ab2f468dd84d885a3454b",
+              "bytes": 55022
+            },
+            {
+              "adhyaya": 60,
+              "title_en": "Adhikara 60",
+              "title_sanskrit": "अधिकारः 60",
+              "path": "samhita/siddhayoga/adhikara/chapter-60.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "9a3e51027d87f0ff8ad5632942f3182189f084b3b47a0c42e038218d1787ee80",
+              "bytes": 32767
+            },
+            {
+              "adhyaya": 61,
+              "title_en": "Adhikara 61",
+              "title_sanskrit": "अधिकारः 61",
+              "path": "samhita/siddhayoga/adhikara/chapter-61.json",
+              "verse_count": 261,
+              "verification_status": "draft",
+              "sha256": "46e7512eec0358a0cf929662ea26675ef2ef0a80daddacea9ecbced6fc80f786",
+              "bytes": 288145
+            },
+            {
+              "adhyaya": 62,
+              "title_en": "Adhikara 62",
+              "title_sanskrit": "अधिकारः 62",
+              "path": "samhita/siddhayoga/adhikara/chapter-62.json",
+              "verse_count": 55,
+              "verification_status": "draft",
+              "sha256": "8be20e4ff9a9480fc47d65301d0e3db9ff817f588bcd568e30e4873a0253b462",
+              "bytes": 60491
+            },
+            {
+              "adhyaya": 63,
+              "title_en": "Adhikara 63",
+              "title_sanskrit": "अधिकारः 63",
+              "path": "samhita/siddhayoga/adhikara/chapter-63.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "2ab8c5dd79366fdd98f6f996d21c605f3d6bf21cc9ef84ab5522a30af098bc9e",
+              "bytes": 37139
+            },
+            {
+              "adhyaya": 64,
+              "title_en": "Adhikara 64",
+              "title_sanskrit": "अधिकारः 64",
+              "path": "samhita/siddhayoga/adhikara/chapter-64.json",
+              "verse_count": 37,
+              "verification_status": "draft",
+              "sha256": "59e45c0eb95cb0fb81c9fd487c67bde348a8747acfd7809f5cf3615b9aa96a2d",
+              "bytes": 42057
+            },
+            {
+              "adhyaya": 65,
+              "title_en": "Adhikara 65",
+              "title_sanskrit": "अधिकारः 65",
+              "path": "samhita/siddhayoga/adhikara/chapter-65.json",
+              "verse_count": 37,
+              "verification_status": "draft",
+              "sha256": "c374bbf6c6effcc2b2f446bc9474c62c8376951d383e196e50aa20c02435d0bc",
+              "bytes": 40641
+            },
+            {
+              "adhyaya": 66,
+              "title_en": "Adhikara 66",
+              "title_sanskrit": "अधिकारः 66",
+              "path": "samhita/siddhayoga/adhikara/chapter-66.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "b841c2b38c9d1efcab7dddbb0b6e345469bb05ac57127bb47a33903bd46bcd71",
+              "bytes": 33669
+            },
+            {
+              "adhyaya": 67,
+              "title_en": "Adhikara 67",
+              "title_sanskrit": "अधिकारः 67",
+              "path": "samhita/siddhayoga/adhikara/chapter-67.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "640e54b4cbdc9e92f5f75caac08412501d1de1d2b550a2643a24753e8c83d9aa",
+              "bytes": 14387
+            },
+            {
+              "adhyaya": 68,
+              "title_en": "Adhikara 68",
+              "title_sanskrit": "अधिकारः 68",
+              "path": "samhita/siddhayoga/adhikara/chapter-68.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "4cec9259ee32e20f9cc68eb33ffe1a2fbadeb9adbe9f1b64f07b7a086b8fcf28",
+              "bytes": 29566
+            },
+            {
+              "adhyaya": 69,
+              "title_en": "Adhikara 69",
+              "title_sanskrit": "अधिकारः 69",
+              "path": "samhita/siddhayoga/adhikara/chapter-69.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "fb051d387a581913241451270f60677cce6f8df6fdaed22762423243f48b5dfe",
+              "bytes": 42351
+            },
+            {
+              "adhyaya": 70,
+              "title_en": "Adhikara 70",
+              "title_sanskrit": "अधिकारः 70",
+              "path": "samhita/siddhayoga/adhikara/chapter-70.json",
+              "verse_count": 50,
+              "verification_status": "draft",
+              "sha256": "ccefd21332afa9363a6a1165323948e1dc25d1d7e5d3dc79666e41fbacfc4874",
+              "bytes": 57110
+            },
+            {
+              "adhyaya": 71,
+              "title_en": "Adhikara 71",
+              "title_sanskrit": "अधिकारः 71",
+              "path": "samhita/siddhayoga/adhikara/chapter-71.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "34a7a5caf02fa45a77c2aec0ef40be0eb397d1460034385d0bfc0ac71a24e56c",
+              "bytes": 28741
+            },
+            {
+              "adhyaya": 72,
+              "title_en": "Adhikara 72",
+              "title_sanskrit": "अधिकारः 72",
+              "path": "samhita/siddhayoga/adhikara/chapter-72.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "c0bb99dd6084e2e69391a60149d8f6ded6706e21fb44ae428fb45a2700f462df",
+              "bytes": 21851
+            },
+            {
+              "adhyaya": 73,
+              "title_en": "Adhikara 73",
+              "title_sanskrit": "अधिकारः 73",
+              "path": "samhita/siddhayoga/adhikara/chapter-73.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "5bfe5dd6bc1e5215346017c422c3578e8abc5c13e584f7036b5ed529794b24f2",
+              "bytes": 28513
+            },
+            {
+              "adhyaya": 74,
+              "title_en": "Adhikara 74",
+              "title_sanskrit": "अधिकारः 74",
+              "path": "samhita/siddhayoga/adhikara/chapter-74.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "00d8edf994546766da2211a98011738cdfbefa92bbef21b66d79be65016e2bf9",
+              "bytes": 41695
+            },
+            {
+              "adhyaya": 75,
+              "title_en": "Adhikara 75",
+              "title_sanskrit": "अधिकारः 75",
+              "path": "samhita/siddhayoga/adhikara/chapter-75.json",
+              "verse_count": 95,
+              "verification_status": "draft",
+              "sha256": "e52e0da0931a390dc8aab12b37a66b98ef1b80d1bf6f7407dd6d8466aef75edf",
+              "bytes": 108236
+            },
+            {
+              "adhyaya": 76,
+              "title_en": "Adhikara 76",
+              "title_sanskrit": "अधिकारः 76",
+              "path": "samhita/siddhayoga/adhikara/chapter-76.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "307ca9af69d004e3262c93ce26cc7876a2eef75d06ce0692a69cde4a30574329",
+              "bytes": 11650
+            },
+            {
+              "adhyaya": 77,
+              "title_en": "Adhikara 77",
+              "title_sanskrit": "अधिकारः 77",
+              "path": "samhita/siddhayoga/adhikara/chapter-77.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "8147890f29382a5ea5c9b7fcf805083f6ccc960bb81cb0d47d9538b0860a64f2",
+              "bytes": 22736
+            },
+            {
+              "adhyaya": 78,
+              "title_en": "Adhikara 78",
+              "title_sanskrit": "अधिकारः 78",
+              "path": "samhita/siddhayoga/adhikara/chapter-78.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "197216aeadc6259c3308776e15cac330b7508ce11c259bf5a5dfaf0a0f23c68a",
+              "bytes": 14481
+            },
+            {
+              "adhyaya": 79,
+              "title_en": "Adhikara 79",
+              "title_sanskrit": "अधिकारः 79",
+              "path": "samhita/siddhayoga/adhikara/chapter-79.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "5fe770f90d187a486bf2ab6ce78018cca6c209972b50047b43eb243da11c04df",
+              "bytes": 39296
+            },
+            {
+              "adhyaya": 80,
+              "title_en": "Adhikara 80",
+              "title_sanskrit": "अधिकारः 80",
+              "path": "samhita/siddhayoga/adhikara/chapter-80.json",
+              "verse_count": 92,
+              "verification_status": "draft",
+              "sha256": "0bd8fdc93ddc1c1a2161df45a2e39f48911f74a2e7006bcf8876e2eb885e576d",
+              "bytes": 98508
+            },
+            {
+              "adhyaya": 81,
+              "title_en": "Adhikara 81",
+              "title_sanskrit": "अधिकारः 81",
+              "path": "samhita/siddhayoga/adhikara/chapter-81.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "a47f4a1bda020a58f72a006192da0610d9a28c10c2b78ec111e4b22cf6047525",
+              "bytes": 32392
+            }
+          ]
+        }
+      ]
     }
   ],
   "tiers": [
@@ -9552,6 +10393,13 @@
           "title_en": "Chakradatta",
           "status": "optional",
           "note": "Bundled draft: 78 adhikaras, 4,708 records from SARIT TEI (CC BY-SA 4.0, Nirnayasagara 1893).",
+          "phase": 3
+        },
+        {
+          "id": "siddhayoga",
+          "title_en": "Siddhayoga (Vrinda Madhava)",
+          "status": "optional",
+          "note": "Bundled draft: 81 divs/82 claimed adhikaras, 3,732 records from SARIT TEI (CC BY-SA 4.0, Anandashrama 1894).",
           "phase": 3
         }
       ]

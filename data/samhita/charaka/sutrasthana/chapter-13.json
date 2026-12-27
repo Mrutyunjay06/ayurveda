@@ -7,12 +7,11 @@
   "adhyaya": 13,
   "title_en": "Snehadhyaya",
   "title_sanskrit": "स्नेहाध्यायः अध्यायः",
-  "summary_note": "Oleation (snehana), opening the Kalpana tetrad: Agnivesha's questions, the two sources of unctuous substances and the four chief snehas (ghrita, taila, vasa, majja) with their properties, seasons, times of day and after-drinks, the twenty-four pravicharana forms and sixty-four rasa combinations, the three dose sizes and who suits each dose and each sneha, the three-to-seven-night duration, who should and should not be oleated, signs of inadequate, proper and excessive oleation, regimen before, during and after, soft- and hard-bowel types, complications of faulty oleation and their management, timing of emesis and purgation afterwards, oleating recipes (vicharana) for those averse to fat and for special conditions, and the sequence oleation, then sudation, then purification, closing with a summary verse. Complete verse set 1-100 as draft pending print verification. English translation + sandhi-vigraha word-by-word added 2026-12-25 (batch T7, all verses translation_status draft, unverified).",
-  "source_edition": "Charaka Samhita Online, Snehadhyaya (Sutra Sthana Ch. 13), https://www.carakasamhitaonline.com/index.php/Sneha_Adhyaya — Sanskrit mula transcribed 2026-12-25, cross-checked against caraka.net IAST (https://www.caraka.net/ch/1/13) for verse boundaries/numbering and readings (variants noted per-verse; Charaka Samhita Online readings retained where they differ); verse count 100 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/sutrasthana/13/; pending verification against NSP 1941 print edition. Licensing flag: Charaka Samhita Online content is CC BY-NC-SA and repo dataset is CC-BY-SA-4.0; mula is ancient/public-domain and no translation/commentary copied, but re-verify against NSP 1941/SARIT (CC BY-SA 3.0) before public release, as in chapter-03.",
+  "source_edition": "SARIT TEI carakasamhita.xml (github.com/sarit/SARIT-corpus, Copyright 2014-2018 SARIT, CC BY-SA 3.0; based on NSP 1941 ed.), Sutra Sthana Ch. 13 — root mula IAST transcribed with parent-ID merge for sub-<p> splits; Devanagari generated deterministically from IAST; SARIT notes/variants retained per verse; footnote anchors (&/*) stripped from display text; replaces legacy caraka.net / Charaka Samhita Online draft (CC BY-NC-SA flag cleared); all entries draft pending NSP 1941 print verification.",
   "verification_status": "draft",
   "total_expected_verses": 100,
   "is_sample_subset": false,
-  "updated_at": "2026-12-25T00:00:00Z",
+  "updated_at": "2026-12-27T11:49:28Z",
   "shlokas": [
     {
       "id": "CS.SU.13.1",
@@ -21,14 +20,14 @@
       "adhyaya": 13,
       "verse_number": "1",
       "sort_order": 1,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "अथातः स्नेहाध्यायं व्याख्यास्यामः ॥",
-      "transliteration": "athātaḥ snehādhyāyaṃ vyākhyāsyāmaḥ ||",
+      "sanskrit_devanagari": "अथातः स्नेहाध्यायं व्याख्यास्यामः॥",
+      "transliteration": "athātaḥ snehādhyāyaṃ vyākhyāsyāmaḥ //",
       "pada_breaks": [
-        "अथातः स्नेहाध्यायं व्याख्यास्यामः ॥"
+        "अथातः स्नेहाध्यायं व्याख्यास्यामः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.1 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Now, therefore, we shall expound the chapter on sneha (oleation / unctuous substances).",
@@ -65,14 +64,14 @@
       "adhyaya": 13,
       "verse_number": "2",
       "sort_order": 2,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः ॥",
-      "transliteration": "iti ha smāha bhagavānātreyaḥ ||",
+      "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः॥",
+      "transliteration": "iti ha smāha bhagavānātreyaḥ //",
       "pada_breaks": [
-        "इति ह स्माह भगवानात्रेयः ॥"
+        "इति ह स्माह भगवानात्रेयः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.2 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus indeed said the venerable Ātreya.",
@@ -113,16 +112,15 @@
       "adhyaya": 13,
       "verse_number": "3",
       "sort_order": 3,
-      "meter": "Padya",
-      "sanskrit_devanagari": "साङ्ख्यैः सङ्ख्यातसङ्ख्येयैः सहासीनं पुनर्वसुम् ।\nजगद्धितार्थं पप्रच्छ वह्निवेशः स्वसंशयम् ॥",
-      "transliteration": "sāṅkhyaiḥ saṅkhyātasaṅkhyeyaiḥ sahāsīnaṃ punarvasum |\njagaddhitārthaṃ papraccha vahniveśaḥ svasaṃśayam ||",
+      "sanskrit_devanagari": "सांख्यैः संख्यातसंख्येयैः सहासीनं पुनर्वसुम्।\nजगद्धितार्थं पप्रच्छ वह्निवेशः स्वसंशयम्॥",
+      "transliteration": "sāṃkhyaiḥ saṃkhyātasaṃkhyeyaiḥ sahāsīnaṃ punarvasum/\njagaddhitārthaṃ papraccha vahniveśaḥ svasaṃśayam //",
       "pada_breaks": [
-        "साङ्ख्यैः सङ्ख्यातसङ्ख्येयैः सहासीनं पुनर्वसुम् ।",
-        "जगद्धितार्थं पप्रच्छ वह्निवेशः स्वसंशयम् ॥"
+        "सांख्यैः संख्यातसंख्येयैः सहासीनं पुनर्वसुम्।",
+        "जगद्धितार्थं पप्रच्छ वह्निवेशः स्वसंशयम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.3ab — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "sāṅkhyaiḥ saṅkhyāta- per Charaka Samhita Online; caraka.net writes sāṃkhyaiḥ saṃkhyāta- — orthographic anusvara variant, verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Agniveśa asked Punarvasu, who was seated with the Sāṅkhyas, who had enumerated the enumerables, about his own doubt, for the welfare of the world.",
@@ -175,15 +173,15 @@
       "adhyaya": 13,
       "verse_number": "4",
       "sort_order": 4,
-      "meter": "Padya",
-      "sanskrit_devanagari": "किंयोनयः कति स्नेहाः के च स्नेहगुणाः पृथक् ।\nकालानुपाने के कस्य कति काश्च विचारणाः ॥",
-      "transliteration": "kiṃyonayaḥ kati snehāḥ ke ca snehaguṇāḥ pṛthak |\nkālānupāne ke kasya kati kāśca vicāraṇāḥ ||",
+      "sanskrit_devanagari": "किंयोनयः कति स्नेहाः के च स्नेहगुणाः पृथक्।\nकालानुपाने के कस्य कति काश्च विचारणाः॥",
+      "transliteration": "kiṃyonayaḥ kati snehāḥ ke ca snehaguṇāḥ pṛthak/\nkālānupāne ke kasya kati kāśca vicāraṇāḥ//",
       "pada_breaks": [
-        "किंयोनयः कति स्नेहाः के च स्नेहगुणाः पृथक् ।",
-        "कालानुपाने के कस्य कति काश्च विचारणाः ॥"
+        "किंयोनयः कति स्नेहाः के च स्नेहगुणाः पृथक्।",
+        "कालानुपाने के कस्य कति काश्च विचारणाः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.4 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Of what origin are the snehas? How many are they? And what are the properties of the snehas severally? What are the times and after-drinks, for whom, how many and which are the vicāraṇās (forms of administration)?",
@@ -244,16 +242,15 @@
       "adhyaya": 13,
       "verse_number": "5",
       "sort_order": 5,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कति मात्राः कथम्मानाः का च केषूपदिश्यते ।\nकश्च केभ्यो हितः स्नेहः प्रकर्षः स्नेहने च कः ॥",
-      "transliteration": "kati mātrāḥ kathammānāḥ kā ca keṣūpadiśyate |\nkaśca kebhyo hitaḥ snehaḥ prakarṣaḥ snehane ca kaḥ ||",
+      "sanskrit_devanagari": "कति मात्राः कथंमानाः का च केषूपदिश्यते।\nकश्च केभ्यो हितः स्नेहः प्रकर्षः स्नेहने च कः॥",
+      "transliteration": "kati mātrāḥ kathaṃmānāḥ kā ca keṣūpadiśyate/\nkaśca kebhyo hitaḥ snehaḥ prakarṣaḥ snehane ca kaḥ//",
       "pada_breaks": [
-        "कति मात्राः कथम्मानाः का च केषूपदिश्यते ।",
-        "कश्च केभ्यो हितः स्नेहः प्रकर्षः स्नेहने च कः ॥"
+        "कति मात्राः कथंमानाः का च केषूपदिश्यते।",
+        "कश्च केभ्यो हितः स्नेहः प्रकर्षः स्नेहने च कः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.5 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "kathammānāḥ per Charaka Samhita Online; caraka.net reads kathaṃmānāḥ — verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "How many are the doses, of what measure, and which is prescribed for whom? And which sneha is beneficial for whom, and what is the maximum extent in oleation?",
@@ -314,16 +311,15 @@
       "adhyaya": 13,
       "verse_number": "6",
       "sort_order": 6,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्नेह्याः के के न च स्निग्धास्निग्धातिस्निग्धलक्षणम् ।\nकिं पानात् प्रथमं पीते जीर्णे किञ्च हिताहितम् ॥",
-      "transliteration": "snehyāḥ ke ke na ca snigdhāsnigdhātisnigdhalakṣaṇam |\nkiṃ pānāt prathamaṃ pīte jīrṇe kiñca hitāhitam ||",
+      "sanskrit_devanagari": "स्नेह्याः के के न च स्निग्धास्निग्धातिस्निग्धलक्षणम्।\nकिं पानात् प्रथमं पीते जीर्णे किंच हिताहितम्॥",
+      "transliteration": "snehyāḥ ke ke na ca snigdhāsnigdhātisnigdhalakṣaṇam/\nkiṃ pānāt prathamaṃ pīte jīrṇe kiṃca hitāhitam//",
       "pada_breaks": [
-        "स्नेह्याः के के न च स्निग्धास्निग्धातिस्निग्धलक्षणम् ।",
-        "किं पानात् प्रथमं पीते जीर्णे किञ्च हिताहितम् ॥"
+        "स्नेह्याः के के न च स्निग्धास्निग्धातिस्निग्धलक्षणम्।",
+        "किं पानात् प्रथमं पीते जीर्णे किंच हिताहितम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.6 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "kiñca per Charaka Samhita Online; caraka.net writes kiṃca — orthographic variant, verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Who are to be oleated, and who are not? [What are] the signs of the oleated, the unoleated and the excessively oleated? What is beneficial and harmful before drinking [sneha], when it has just been drunk, and when it is digested?",
@@ -380,15 +376,15 @@
       "adhyaya": 13,
       "verse_number": "7",
       "sort_order": 7,
-      "meter": "Padya",
-      "sanskrit_devanagari": "के मृदुक्रूरकोष्ठाः का व्यापदः सिद्धयश्च काः ।\nअच्छे संशोधने चैव स्नेहे का वृत्तिरिष्यते ॥",
-      "transliteration": "ke mṛdukrūrakoṣṭhāḥ kā vyāpadaḥ siddhayaśca kāḥ |\nacche saṃśodhane caiva snehe kā vṛttiriṣyate ||",
+      "sanskrit_devanagari": "के मृदुक्रूरकोष्ठाः का व्यापदः सिद्धयश्च काः।\nअच्छे संशोधने चैव स्नेहे का वृत्तिरिष्यते॥",
+      "transliteration": "ke mṛdukrūrakoṣṭhāḥ kā vyāpadaḥ siddhayaśca kāḥ/\nacche saṃśodhane caiva snehe kā vṛttiriṣyate//",
       "pada_breaks": [
-        "के मृदुक्रूरकोष्ठाः का व्यापदः सिद्धयश्च काः ।",
-        "अच्छे संशोधने चैव स्नेहे का वृत्तिरिष्यते ॥"
+        "के मृदुक्रूरकोष्ठाः का व्यापदः सिद्धयश्च काः।",
+        "अच्छे संशोधने चैव स्नेहे का वृत्तिरिष्यते॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.7 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Who have soft bowels and who hard bowels? What are the complications, and what the successful outcomes? And what regimen is desired in pure (accha) sneha and in saṃśodhana (purification)?",
@@ -441,16 +437,15 @@
       "adhyaya": 13,
       "verse_number": "8",
       "sort_order": 8,
-      "meter": "Padya",
-      "sanskrit_devanagari": "विचारणाः केषु योज्या विधिना केन तत् प्रभो! ।\nस्नेहस्यामितविज्ञान ज्ञानमिच्छामि वेदितुम् ॥",
-      "transliteration": "vicāraṇāḥ keṣu yojyā vidhinā kena tat prabho! |\nsnehasyāmitavijñāna jñānamicchāmi veditum ||",
+      "sanskrit_devanagari": "विचारणाः केषु योज्या विधिना केन तत् प्रभो!।\nस्नेहस्यामितविज्ञान ज्ञानमिच्छामि वेदितुम्॥",
+      "transliteration": "vicāraṇāḥ keṣu yojyā vidhinā kena tat prabho!/\nsnehasyāmitavijñāna jñānamicchāmi veditum//",
       "pada_breaks": [
-        "विचारणाः केषु योज्या विधिना केन तत् प्रभो! ।",
-        "स्नेहस्यामितविज्ञान ज्ञानमिच्छामि वेदितुम् ॥"
+        "विचारणाः केषु योज्या विधिना केन तत् प्रभो!।",
+        "स्नेहस्यामितविज्ञान ज्ञानमिच्छामि वेदितुम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.8 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "snehasyāmitavijñāna (no sandhi junction) retained as in both sources.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "In whom are vicāraṇās to be employed, and by what method, O lord? O you of immeasurable knowledge, I wish to know the knowledge of sneha.",
@@ -507,15 +502,15 @@
       "adhyaya": 13,
       "verse_number": "9",
       "sort_order": 9,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अथ तत्संशयच्छेत्ता प्रत्युवाच पुनर्वसुः ।\nस्नेहानां द्विविधा सौम्य योनिः स्थावरजङ्गमा ॥",
-      "transliteration": "atha tatsaṃśayacchettā pratyuvāca punarvasuḥ |\nsnehānāṃ dvividhā saumya yoniḥ sthāvarajaṅgamā ||",
+      "sanskrit_devanagari": "अथ तत्संशयच्छेत्ता प्रत्युवाच पुनर्वसुः।\nस्नेहानां द्विविधा सौम्य योनिः स्थावरजङ्गमा॥",
+      "transliteration": "atha tatsaṃśayacchettā pratyuvāca punarvasuḥ/\nsnehānāṃ dvividhā saumya yoniḥ sthāvarajaṅgamā//",
       "pada_breaks": [
-        "अथ तत्संशयच्छेत्ता प्रत्युवाच पुनर्वसुः ।",
-        "स्नेहानां द्विविधा सौम्य योनिः स्थावरजङ्गमा ॥"
+        "अथ तत्संशयच्छेत्ता प्रत्युवाच पुनर्वसुः।",
+        "स्नेहानां द्विविधा सौम्य योनिः स्थावरजङ्गमा॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.9 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Then Punarvasu, the dispeller of that doubt, replied: 'O gentle one, the source of snehas is twofold: stationary (sthāvara) and moving (jaṅgama).",
@@ -572,16 +567,15 @@
       "adhyaya": 13,
       "verse_number": "10",
       "sort_order": 10,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तिलः प्रियालाभिषुकौ बिभीतकश्चित्राभयैरण्डमधूकसर्षपाः ।\nकुसुम्भबिल्वारुकमूलकातसीनिकोचकाक्षोडकरञ्जशिग्रुकाः ॥",
-      "transliteration": "tilaḥ priyālābhiṣukau bibhītakaścitrābhayairaṇḍamadhūkasarṣapāḥ |\nkusumbhabilvārukamūlakātasīnikocakākṣoḍakarañjaśigrukāḥ ||",
+      "sanskrit_devanagari": "तिलः प्रियालाभिषुकौ बिभीतकश्चित्राभयैरण्डमधूकसर्षपाः।\nकुसुम्भबिल्वारुकमूलकातसीनिकोचकाक्षोडकरञ्जशिग्रुकाः॥",
+      "transliteration": "tilaḥ priyālābhiṣukau bibhītakaścitrābhayairaṇḍamadhūkasarṣapāḥ/\nkusumbhabilvārukamūlakātasīnikocakākṣoḍakarañjaśigrukāḥ//",
       "pada_breaks": [
-        "तिलः प्रियालाभिषुकौ बिभीतकश्चित्राभयैरण्डमधूकसर्षपाः ।",
-        "कुसुम्भबिल्वारुकमूलकातसीनिकोचकाक्षोडकरञ्जशिग्रुकाः ॥"
+        "तिलः प्रियालाभिषुकौ बिभीतकश्चित्राभयैरण्डमधूकसर्षपाः।",
+        "कुसुम्भबिल्वारुकमूलकातसीनिकोचकाक्षोडकरञ्जशिग्रुकाः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.10 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Long (non-anuṣṭubh) lines as in source; meter left generic Padya.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Sesame, priyāla, abhiṣuka, bibhītaka, citrā, abhayā, eraṇḍa, madhūka, sarṣapa, kusumbha, bilva, āruka, mūlaka, atasī, nikocaka, akṣoḍa, karañja and śigru —",
@@ -622,16 +616,15 @@
       "adhyaya": 13,
       "verse_number": "11",
       "sort_order": 11,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्नेहाशयाः स्थावरसञ्ज्ञितास्तथा स्युर्जङ्गमा मत्स्यमृगाः सपक्षिणः ।\nतेषां दधिक्षीरघृतामिषं वसा स्नेहेषु मज्जा च तथोपदिश्यते ॥",
-      "transliteration": "snehāśayāḥ sthāvarasañjñitāstathā syurjaṅgamā matsyamṛgāḥ sapakṣiṇaḥ |\nteṣāṃ dadhikṣīraghṛtāmiṣaṃ vasā sneheṣu majjā ca tathopadiśyate ||",
+      "sanskrit_devanagari": "स्नेहाशयाः स्थावरसंज्ञितास्तथा स्युर्जङ्गमा मत्स्यमृगाः सपक्षिणः।\nतेषां दधिक्षीरघृतामिषं वसा स्नेहेषु मज्जा च तथोपदिश्यते॥",
+      "transliteration": "snehāśayāḥ sthāvarasaṃjñitāstathā syurjaṅgamā matsyamṛgāḥ sapakṣiṇaḥ/\nteṣāṃ dadhikṣīraghṛtāmiṣaṃ vasā sneheṣu majjā ca tathopadiśyate//",
       "pada_breaks": [
-        "स्नेहाशयाः स्थावरसञ्ज्ञितास्तथा स्युर्जङ्गमा मत्स्यमृगाः सपक्षिणः ।",
-        "तेषां दधिक्षीरघृतामिषं वसा स्नेहेषु मज्जा च तथोपदिश्यते ॥"
+        "स्नेहाशयाः स्थावरसंज्ञितास्तथा स्युर्जङ्गमा मत्स्यमृगाः सपक्षिणः।",
+        "तेषां दधिक्षीरघृतामिषं वसा स्नेहेषु मज्जा च तथोपदिश्यते॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.11 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "sthāvarasañjñitās per Charaka Samhita Online; caraka.net writes sthāvarasaṃjñitās — orthographic variant, verify against NSP 1941/SARIT. Long lines as in source.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "these are called stationary sources of sneha; likewise the moving ones are fish, animals and birds. Of them, curd, milk, ghee, meat, vasā (muscle fat), and likewise majjā (marrow), are prescribed among snehas.",
@@ -692,16 +685,17 @@
       "adhyaya": 13,
       "verse_number": "12",
       "sort_order": 12,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सर्वेषां तैलजातानां तिलतैलं विशिष्यते ।\nबलार्थे स्नेहने चाग्र्यमैरण्डं तु विरेचने ॥",
-      "transliteration": "sarveṣāṃ tailajātānāṃ tilatailaṃ viśiṣyate |\nbalārthe snehane cāgryamairaṇḍaṃ tu virecane ||",
+      "sanskrit_devanagari": "सर्वेषां तैलजातानां तिलतैलं विशिष्यते।\nबलार्थे स्नेहने चाग्र्यमैरण्डं तु विरेचने॥\n(कटूष्णं तैलमैरण्डं वातश्लेष्महरं गुरु।\nकषायस्वादुतिक्तैश्च योजितं पित्तहन्त्रपि॥1॥)",
+      "transliteration": "sarveṣāṃ tailajātānāṃ tilatailaṃ viśiṣyate/\nbalārthe snehane cāgryamairaṇḍaṃ tu virecane//\n(kaṭūṣṇaṃ tailamairaṇḍaṃ vātaśleṣmaharaṃ guru/\nkaṣāyasvādutiktaiśca yojitaṃ pittahantrapi//1//)",
       "pada_breaks": [
-        "सर्वेषां तैलजातानां तिलतैलं विशिष्यते ।",
-        "बलार्थे स्नेहने चाग्र्यमैरण्डं तु विरेचने ॥"
+        "सर्वेषां तैलजातानां तिलतैलं विशिष्यते।",
+        "बलार्थे स्नेहने चाग्र्यमैरण्डं तु विरेचने॥",
+        "(कटूष्णं तैलमैरण्डं वातश्लेष्महरं गुरु।",
+        "कषायस्वादुतिक्तैश्च योजितं पित्तहन्त्रपि॥1॥)"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.12 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Parenthetical interpolated verse following in both sources (kaṭūṣṇaṃ tailamairaṇḍaṃ vātaśleṣmaharaṃ guru | kaṣāyasvādutiktaiśca yojitaṃ pittahantrapi ||1||) excluded from verse count, as numbered in both sources; verify status against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Among all kinds of oil, sesame oil is distinguished as foremost for strength and for oleation; eraṇḍa [oil] is foremost for purgation.",
@@ -754,15 +748,15 @@
       "adhyaya": 13,
       "verse_number": "13",
       "sort_order": 13,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सर्पिस्तैलं वसा मज्जा सर्वस्नेहोत्तमा मताः ।\nएषु चैवोत्तमं सर्पिः संस्कारस्यानुवर्तनात् ॥",
-      "transliteration": "sarpistailaṃ vasā majjā sarvasnehottamā matāḥ |\neṣu caivottamaṃ sarpiḥ saṃskārasyānuvartanāt ||",
+      "sanskrit_devanagari": "सर्पिस्तैलं वसा मज्जा सर्वस्नेहोत्तमा मताः।\nएषु चैवोत्तमं सर्पिः संस्कारस्यानुवर्तनात्॥",
+      "transliteration": "sarpistailaṃ vasā majjā sarvasnehottamā matāḥ/\neṣu caivottamaṃ sarpiḥ saṃskārasyānuvartanāt//",
       "pada_breaks": [
-        "सर्पिस्तैलं वसा मज्जा सर्वस्नेहोत्तमा मताः ।",
-        "एषु चैवोत्तमं सर्पिः संस्कारस्यानुवर्तनात् ॥"
+        "सर्पिस्तैलं वसा मज्जा सर्वस्नेहोत्तमा मताः।",
+        "एषु चैवोत्तमं सर्पिः संस्कारस्यानुवर्तनात्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.13 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Ghee, oil, vasā and majjā are considered the best of all snehas; and among these ghee is the best, because it follows (assimilates) saṃskāra (processing).",
@@ -803,15 +797,15 @@
       "adhyaya": 13,
       "verse_number": "14",
       "sort_order": 14,
-      "meter": "Padya",
-      "sanskrit_devanagari": "घृतं पित्तानिलहरं रसशुक्रौजसां हितम् ।\nनिर्वापणं मृदुकरं स्वरवर्णप्रसादनम् ॥",
-      "transliteration": "ghṛtaṃ pittānilaharaṃ rasaśukraujasāṃ hitam |\nnirvāpaṇaṃ mṛdukaraṃ svaravarṇaprasādanam ||",
+      "sanskrit_devanagari": "घृतं पित्तानिलहरं रसशुक्रौजसां हितम्।\nनिर्वापणं मृदुकरं स्वरवर्णप्रसादनम्॥",
+      "transliteration": "ghṛtaṃ pittānilaharaṃ rasaśukraujasāṃ hitam/\nnirvāpaṇaṃ mṛdukaraṃ svaravarṇaprasādanam//",
       "pada_breaks": [
-        "घृतं पित्तानिलहरं रसशुक्रौजसां हितम् ।",
-        "निर्वापणं मृदुकरं स्वरवर्णप्रसादनम् ॥"
+        "घृतं पित्तानिलहरं रसशुक्रौजसां हितम्।",
+        "निर्वापणं मृदुकरं स्वरवर्णप्रसादनम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.14 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Ghee removes pitta and vāta, is beneficial for rasa, śukra and ojas, is cooling/soothing (nirvāpaṇa), softening, and clarifies voice and complexion.",
@@ -856,15 +850,15 @@
       "adhyaya": 13,
       "verse_number": "15",
       "sort_order": 15,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मारुतघ्नं न च श्लेष्मवर्धनं बलवर्धनम् ।\nत्वच्यमुष्णं स्थिरकरं तैलं योनिविशोधनम् ॥",
-      "transliteration": "mārutaghnaṃ na ca śleṣmavardhanaṃ balavardhanam |\ntvacyamuṣṇaṃ sthirakaraṃ tailaṃ yoniviśodhanam ||",
+      "sanskrit_devanagari": "मारुतघ्नं न च श्लेष्मवर्धनं बलवर्धनम्।\nत्वच्यमुष्णं स्थिरकरं तैलं योनिविशोधनम्॥",
+      "transliteration": "mārutaghnaṃ na ca śleṣmavardhanaṃ balavardhanam/\ntvacyamuṣṇaṃ sthirakaraṃ tailaṃ yoniviśodhanam//",
       "pada_breaks": [
-        "मारुतघ्नं न च श्लेष्मवर्धनं बलवर्धनम् ।",
-        "त्वच्यमुष्णं स्थिरकरं तैलं योनिविशोधनम् ॥"
+        "मारुतघ्नं न च श्लेष्मवर्धनं बलवर्धनम्।",
+        "त्वच्यमुष्णं स्थिरकरं तैलं योनिविशोधनम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.15 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Oil removes vāta, does not increase śleṣman, increases strength, is good for the skin, is hot, makes [the body] firm, and purifies the yoni (female genital tract).",
@@ -917,15 +911,15 @@
       "adhyaya": 13,
       "verse_number": "16",
       "sort_order": 16,
-      "meter": "Padya",
-      "sanskrit_devanagari": "विद्धभग्नाहतभ्रष्टयोनिकर्णशिरोरुजि ।\nपौरुषोपचये स्नेहे व्यायामे चेष्यते वसा ॥",
-      "transliteration": "viddhabhagnāhatabhraṣṭayonikarṇaśiroruji |\npauruṣopacaye snehe vyāyāme ceṣyate vasā ||",
+      "sanskrit_devanagari": "विद्धभग्नाहतभ्रष्टयोनिकर्णशिरोरुजि।\nपौरुषोपचये स्नेहे व्यायामे चेष्यते वसा॥",
+      "transliteration": "viddhabhagnāhatabhraṣṭayonikarṇaśiroruji/\npauruṣopacaye snehe vyāyāme ceṣyate vasā//",
       "pada_breaks": [
-        "विद्धभग्नाहतभ्रष्टयोनिकर्णशिरोरुजि ।",
-        "पौरुषोपचये स्नेहे व्यायामे चेष्यते वसा ॥"
+        "विद्धभग्नाहतभ्रष्टयोनिकर्णशिरोरुजि।",
+        "पौरुषोपचये स्नेहे व्यायामे चेष्यते वसा॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.16 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Vasā is desired in piercing, fracture, injury, prolapse/displacement, pain in yoni, ear and head, in increasing virility, in oleation, and in exercise.",
@@ -970,15 +964,15 @@
       "adhyaya": 13,
       "verse_number": "17",
       "sort_order": 17,
-      "meter": "Padya",
-      "sanskrit_devanagari": "बलशुक्ररसश्लेष्ममेदोमज्जविवर्धनः ।\nमज्जा विशेषतोऽस्थ्नां च बलकृत् स्नेहने हितः ॥",
-      "transliteration": "balaśukrarasaśleṣmamedomajjavivardhanaḥ |\nmajjā viśeṣato’sthnāṃ ca balakṛt snehane hitaḥ ||",
+      "sanskrit_devanagari": "बलशुक्ररसश्लेष्ममेदोमज्जविवर्धनः।\nमज्जा विशेषतोऽस्थ्नां च बलकृत् स्नेहने हितः॥",
+      "transliteration": "balaśukrarasaśleṣmamedomajjavivardhanaḥ/\nmajjā viśeṣato 'asthnāṃ ca balakṛt snehane hitaḥ//",
       "pada_breaks": [
-        "बलशुक्ररसश्लेष्ममेदोमज्जविवर्धनः ।",
-        "मज्जा विशेषतोऽस्थ्नां च बलकृत् स्नेहने हितः ॥"
+        "बलशुक्ररसश्लेष्ममेदोमज्जविवर्धनः।",
+        "मज्जा विशेषतोऽस्थ्नां च बलकृत् स्नेहने हितः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.17 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Majjā increases strength, śukra, rasa, śleṣman, medas and majjā, and especially gives strength to the bones; it is beneficial in oleation.",
@@ -1019,15 +1013,15 @@
       "adhyaya": 13,
       "verse_number": "18",
       "sort_order": 18,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सर्पिः शरदि पातव्यं वसा मज्जा च माधवे ।\nतैलं प्रावृषि नात्युष्णशीते स्नेहं पिबेन्नरः ॥",
-      "transliteration": "sarpiḥ śaradi pātavyaṃ vasā majjā ca mādhave |\ntailaṃ prāvṛṣi nātyuṣṇaśīte snehaṃ pibennaraḥ ||",
+      "sanskrit_devanagari": "सर्पिः शरदि पातव्यं वसा मज्जा च माधवे।\nतैलं प्रावृषि नात्युष्णशीते स्नेहं पिबेन्नरः॥",
+      "transliteration": "sarpiḥ śaradi pātavyaṃ vasā majjā ca mādhave/\ntailaṃ prāvṛṣi nātyuṣṇaśīte snehaṃ pibennaraḥ//",
       "pada_breaks": [
-        "सर्पिः शरदि पातव्यं वसा मज्जा च माधवे ।",
-        "तैलं प्रावृषि नात्युष्णशीते स्नेहं पिबेन्नरः ॥"
+        "सर्पिः शरदि पातव्यं वसा मज्जा च माधवे।",
+        "तैलं प्रावृषि नात्युष्णशीते स्नेहं पिबेन्नरः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.18 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Ghee should be drunk in autumn (śarad), vasā and majjā in spring (mādhava), oil in the rainy season (prāvṛṣ); a man should drink sneha when it is neither too hot nor too cold.",
@@ -1068,15 +1062,15 @@
       "adhyaya": 13,
       "verse_number": "19",
       "sort_order": 19,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वातपित्ताधिको रात्रावुष्णे चापि पिबेन्नरः ।\nश्लेष्माधिको दिवा शीते पिबेच्चामलभास्करे ॥",
-      "transliteration": "vātapittādhiko rātrāvuṣṇe cāpi pibennaraḥ |\nśleṣmādhiko divā śīte pibeccāmalabhāskare ||",
+      "sanskrit_devanagari": "वातपित्ताधिको रात्रावुष्णे चापि पिबेन्नरः।\nश्लेष्माधिको दिवा शीते पिबेच्चामलभास्करे॥",
+      "transliteration": "vātapittādhiko rātrāvuṣṇe cāpi pibennaraḥ/\nśleṣmādhiko divā śīte pibeccāmalabhāskare//",
       "pada_breaks": [
-        "वातपित्ताधिको रात्रावुष्णे चापि पिबेन्नरः ।",
-        "श्लेष्माधिको दिवा शीते पिबेच्चामलभास्करे ॥"
+        "वातपित्ताधिको रात्रावुष्णे चापि पिबेन्नरः।",
+        "श्लेष्माधिको दिवा शीते पिबेच्चामलभास्करे॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.19 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "A man in whom vāta and pitta predominate should drink [sneha] at night and in heat; one in whom śleṣman predominates should drink by day, in cold, when the sun is clear.",
@@ -1129,16 +1123,15 @@
       "adhyaya": 13,
       "verse_number": "20",
       "sort_order": 20,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अत्युष्णे वा दिवा पीतो वातपित्ताधिकेन वा ।\nमूर्च्छां पिपासामुन्मादं कामलां वा समीरयेत् ॥",
-      "transliteration": "atyuṣṇe vā divā pīto vātapittādhikena vā |\nmūrcchāṃ pipāsāmunmādaṃ kāmalāṃ vā samīrayet ||",
+      "sanskrit_devanagari": "अत्युष्णे वा दिवा पीतो वातपित्ताधिकेन व।\nमूर्च्छां पिपासामुन्मादं कामलां वा समीरयेत्॥",
+      "transliteration": "atyuṣṇe vā divā pīto vātapittādhikena va/\nmūrcchāṃ pipāsāmunmādaṃ kāmalāṃ vā samīrayet//",
       "pada_breaks": [
-        "अत्युष्णे वा दिवा पीतो वातपित्ताधिकेन वा ।",
-        "मूर्च्छां पिपासामुन्मादं कामलां वा समीरयेत् ॥"
+        "अत्युष्णे वा दिवा पीतो वातपित्ताधिकेन व।",
+        "मूर्च्छां पिपासामुन्मादं कामलां वा समीरयेत्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.20 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Final vā per Charaka Samhita Online; caraka.net reads va (short) — verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "[Sneha] drunk by day in excessive heat, or by one with predominance of vāta and pitta, may provoke fainting, thirst, insanity (unmāda) or jaundice (kāmalā).",
@@ -1187,15 +1180,15 @@
       "adhyaya": 13,
       "verse_number": "21",
       "sort_order": 21,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शीते रात्रौ पिबन् स्नेहं नरः श्लेष्माधिकोऽपि वा ।\nआनाहमरुचिं शूलं पाण्डुतां वा समृच्छति ॥",
-      "transliteration": "śīte rātrau piban snehaṃ naraḥ śleṣmādhiko’pi vā |\nānāhamaruciṃ śūlaṃ pāṇḍutāṃ vā samṛcchati ||",
+      "sanskrit_devanagari": "शीते रात्रौ पिबन् स्नेहं नरः श्लेष्माधिकोऽपि वा।\nआनाहमरुचिं शूलं पाण्डुतां वा समृच्छति॥",
+      "transliteration": "śīte rātrau piban snehaṃ naraḥ śleṣmādhiko 'api vā/\nānāhamaruciṃ śūlaṃ pāṇḍutāṃ vā samṛcchati//",
       "pada_breaks": [
-        "शीते रात्रौ पिबन् स्नेहं नरः श्लेष्माधिकोऽपि वा ।",
-        "आनाहमरुचिं शूलं पाण्डुतां वा समृच्छति ॥"
+        "शीते रात्रौ पिबन् स्नेहं नरः श्लेष्माधिकोऽपि वा।",
+        "आनाहमरुचिं शूलं पाण्डुतां वा समृच्छति॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.21 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "A man with predominance of śleṣman drinking sneha at night in cold attains ānāha (distension), anorexia, colic (śūla) or pallor.",
@@ -1244,15 +1237,15 @@
       "adhyaya": 13,
       "verse_number": "22",
       "sort_order": 22,
-      "meter": "Padya",
-      "sanskrit_devanagari": "जलमुष्णं घृते पेयं यूषस्तैलेऽनु शस्यते ।\nवसामज्ज्ञोस्तु मण्डः स्यात् सर्वेषूष्णमथाम्बु वा ॥",
-      "transliteration": "jalamuṣṇaṃ ghṛte peyaṃ yūṣastaile’nu śasyate |\nvasāmajjñostu maṇḍaḥ syāt sarveṣūṣṇamathāmbu vā ||",
+      "sanskrit_devanagari": "जलमुष्णं घृते पेयं यूषस्तैलेऽनु शस्यते।\nवसामज्ज्ञोस्तु मण्डः स्यात् सर्वेषूष्णमथाम्बु वा॥",
+      "transliteration": "jalamuṣṇaṃ ghṛte peyaṃ yūṣastaile 'anu śasyate/\nvasāmajjñostu maṇḍaḥ syāt sarveṣūṣṇamathāmbu vā//",
       "pada_breaks": [
-        "जलमुष्णं घृते पेयं यूषस्तैलेऽनु शस्यते ।",
-        "वसामज्ज्ञोस्तु मण्डः स्यात् सर्वेषूष्णमथाम्बु वा ॥"
+        "जलमुष्णं घृते पेयं यूषस्तैलेऽनु शस्यते।",
+        "वसामज्ज्ञोस्तु मण्डः स्यात् सर्वेषूष्णमथाम्बु वा॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.22 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Hot water should be drunk after ghee; yūṣa (soup) is recommended after oil; after vasā and majjā, maṇḍa (thin gruel water) should be [taken]; or in all [cases] hot water.",
@@ -1301,15 +1294,15 @@
       "adhyaya": 13,
       "verse_number": "23",
       "sort_order": 23,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ओदनश्च विलेपी च रसो मांसं पयो दधि ।\nयवागूः सूपशाकौ च यूषः काम्बलिकः खडः ॥",
-      "transliteration": "odanaśca vilepī ca raso māṃsaṃ payo dadhi |\nyavāgūḥ sūpaśākau ca yūṣaḥ kāmbalikaḥ khaḍaḥ ||",
+      "sanskrit_devanagari": "ओदनश्च विलेपी च रसो मांसं पयो दधि।\nयवागूः सूपशाकौ च यूषः काम्बलिकः खडः॥",
+      "transliteration": "odanaśca vilepī ca raso māṃsaṃ payo dadhi/\nyavāgūḥ sūpaśākau ca yūṣaḥ kāmbalikaḥ khaḍaḥ//",
       "pada_breaks": [
-        "ओदनश्च विलेपी च रसो मांसं पयो दधि ।",
-        "यवागूः सूपशाकौ च यूषः काम्बलिकः खडः ॥"
+        "ओदनश्च विलेपी च रसो मांसं पयो दधि।",
+        "यवागूः सूपशाकौ च यूषः काम्बलिकः खडः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.23 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Rice (odana), vilepī (thick gruel), meat soup (rasa), meat, milk, curd, yavāgū (gruel), soup and vegetable, yūṣa, kāmbalika, khaḍa,",
@@ -1354,15 +1347,15 @@
       "adhyaya": 13,
       "verse_number": "24",
       "sort_order": 24,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सक्तवस्तिलपिष्टं च मद्यं लेहास्तथैव च ।\nभक्ष्यमभ्यञ्जनं बस्तिस्तथा चोत्तरबस्तयः ॥",
-      "transliteration": "saktavastilapiṣṭaṃ ca madyaṃ lehāstathaiva ca |\nbhakṣyamabhyañjanaṃ bastistathā cottarabastayaḥ ||",
+      "sanskrit_devanagari": "सक्तवस्तिलपिष्टं च मद्यं लेहास्तथैव च।\nभक्ष्यमभ्यञ्जनं बस्तिस्तथा चोत्तरबस्तयः॥",
+      "transliteration": "saktavastilapiṣṭaṃ ca madyaṃ lehāstathaiva ca/\nbhakṣyamabhyañjanaṃ bastistathā cottarabastayaḥ//",
       "pada_breaks": [
-        "सक्तवस्तिलपिष्टं च मद्यं लेहास्तथैव च ।",
-        "भक्ष्यमभ्यञ्जनं बस्तिस्तथा चोत्तरबस्तयः ॥"
+        "सक्तवस्तिलपिष्टं च मद्यं लेहास्तथैव च।",
+        "भक्ष्यमभ्यञ्जनं बस्तिस्तथा चोत्तरबस्तयः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.24 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "saktu (roasted flour), sesame paste, wine, confections (leha), food to be chewed (bhakṣya), unction (abhyañjana), enema (basti) and likewise uttara-bastis,",
@@ -1415,16 +1408,15 @@
       "adhyaya": 13,
       "verse_number": "25",
       "sort_order": 25,
-      "meter": "Padya",
-      "sanskrit_devanagari": "गण्डूषः कर्णतैलं च नस्तःकर्णाक्षितर्पणम् ।\nचतुर्विंशतिरित्येताः स्नेहस्य प्रविचारणाः ॥",
-      "transliteration": "gaṇḍūṣaḥ karṇatailaṃ ca nastaḥkarṇākṣitarpaṇam |\ncaturviṃśatirityetāḥ snehasya pravicāraṇāḥ ||",
+      "sanskrit_devanagari": "गण्डूषः कर्णतैलं च नस्तःकर्णाक्षितर्पणम्।\nचतुर्विंशतिरित्येताः स्नेहस्य प्रविचारणाः॥",
+      "transliteration": "gaṇḍūṣaḥ karṇatailaṃ ca nastaḥkarṇākṣitarpaṇam/\ncaturviṃśatirityetāḥ snehasya pravicāraṇāḥ//",
       "pada_breaks": [
-        "गण्डूषः कर्णतैलं च नस्तःकर्णाक्षितर्पणम् ।",
-        "चतुर्विंशतिरित्येताः स्नेहस्य प्रविचारणाः ॥"
+        "गण्डूषः कर्णतैलं च नस्तःकर्णाक्षितर्पणम्।",
+        "चतुर्विंशतिरित्येताः स्नेहस्य प्रविचारणाः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.25 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Charaka Samhita Online Devanagari has corrupt glyphs in caturviṃśati-; restored from its transliteration.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "gargle (gaṇḍūṣa), ear oil, nasal medication (nasya), and filling of ear and eye (tarpaṇa) — these are the twenty-four pravicāraṇās of sneha.",
@@ -1473,15 +1465,15 @@
       "adhyaya": 13,
       "verse_number": "26",
       "sort_order": 26,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अच्छपेयस्तु यः स्नेहो न तामाहुर्विचारणाम् ।\nस्नेहस्य स भिषग्दृष्टः कल्पः प्राथमकल्पिकः ॥",
-      "transliteration": "acchapeyastu yaḥ sneho na tāmāhurvicāraṇām |\nsnehasya sa bhiṣagdṛṣṭaḥ kalpaḥ prāthamakalpikaḥ ||",
+      "sanskrit_devanagari": "अच्छपेयस्तु यः स्नेहो न तामाहुर्विचारणाम्।\nस्नेहस्य स भिषग्दृष्टः कल्पः प्राथमकल्पिकः॥",
+      "transliteration": "acchapeyastu yaḥ sneho na tāmāhurvicāraṇām/\nsnehasya sa bhiṣagdṛṣṭaḥ kalpaḥ prāthamakalpikaḥ//",
       "pada_breaks": [
-        "अच्छपेयस्तु यः स्नेहो न तामाहुर्विचारणाम् ।",
-        "स्नेहस्य स भिषग्दृष्टः कल्पः प्राथमकल्पिकः ॥"
+        "अच्छपेयस्तु यः स्नेहो न तामाहुर्विचारणाम्।",
+        "स्नेहस्य स भिषग्दृष्टः कल्पः प्राथमकल्पिकः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.26 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "But the sneha that is to be drunk pure (accha) — that they do not call a vicāraṇā. That is the primary (prāthamakalpika) form of sneha, seen [approved] by physicians.",
@@ -1522,16 +1514,15 @@
       "adhyaya": 13,
       "verse_number": "27",
       "sort_order": 27,
-      "meter": "Padya",
-      "sanskrit_devanagari": "रसैश्चोपहितः स्नेहः समासव्यासयोगिभिः ।\nषड्भिस्त्रिषष्टिधा सङ्ख्यां प्राप्नोत्येकश्च केवलः ॥",
-      "transliteration": "rasaiścopahitaḥ snehaḥ samāsavyāsayogibhiḥ |\nṣaḍbhistriṣaṣṭidhā saṅkhyāṃ prāpnotyekaśca kevalaḥ ||",
+      "sanskrit_devanagari": "रसैश्चोपहितः स्नेहः समासव्यासयोगिभिः।\nषड्भिस्त्रिषष्टिधा संख्यां प्राप्नोत्येकश्च केवलः॥",
+      "transliteration": "rasaiścopahitaḥ snehaḥ samāsavyāsayogibhiḥ/\nṣaḍbhistriṣaṣṭidhā saṃkhyāṃ prāpnotyekaśca kevalaḥ//",
       "pada_breaks": [
-        "रसैश्चोपहितः स्नेहः समासव्यासयोगिभिः ।",
-        "षड्भिस्त्रिषष्टिधा सङ्ख्यां प्राप्नोत्येकश्च केवलः ॥"
+        "रसैश्चोपहितः स्नेहः समासव्यासयोगिभिः।",
+        "षड्भिस्त्रिषष्टिधा संख्यां प्राप्नोत्येकश्च केवलः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.27 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "saṅkhyāṃ per Charaka Samhita Online; caraka.net writes saṃkhyāṃ — orthographic variant, verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Sneha combined with the six rasas (tastes), employed singly and in combination, attains the number sixty-three; and one [more] is the pure [sneha] alone.",
@@ -1572,16 +1563,15 @@
       "adhyaya": 13,
       "verse_number": "28",
       "sort_order": 28,
-      "meter": "Padya",
-      "sanskrit_devanagari": "एवमेताश्चतुःषष्टिः स्नेहानां प्रविचारणा ।\nओकर्तुव्याधिपुरुषान् प्रयोज्या जानता भवेत् ॥",
-      "transliteration": "evametāścatuḥṣaṣṭiḥ snehānāṃ pravicāraṇā |\nokartuvyādhipuruṣān prayojyā jānatā bhavet ||",
+      "sanskrit_devanagari": "एवमेताश्चतुःषष्टिः स्नेहानां प्रविचारणा।\nओकर्तुव्याधिपुरुषान् प्रयोज्या जानता भवेत्॥",
+      "transliteration": "evametāścatuḥṣaṣṭiḥ snehānāṃ pravicāraṇā/\nokartuvyādhipuruṣān prayojyā jānatā bhavet//",
       "pada_breaks": [
-        "एवमेताश्चतुःषष्टिः स्नेहानां प्रविचारणा ।",
-        "ओकर्तुव्याधिपुरुषान् प्रयोज्या जानता भवेत् ॥"
+        "एवमेताश्चतुःषष्टिः स्नेहानां प्रविचारणा।",
+        "ओकर्तुव्याधिपुरुषान् प्रयोज्या जानता भवेत्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.28 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "okartu- (for oka-ṛtu-) and pravicāraṇā without visarga retained as in both sources.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Thus these sixty-four pravicāraṇās of snehas should be employed by one who knows suitability (oka), season, disease and person.",
@@ -1622,15 +1612,15 @@
       "adhyaya": 13,
       "verse_number": "29",
       "sort_order": 29,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अहोरात्रमहः कृत्स्नमर्धाहं च प्रतीक्षते ।\nप्रधाना मध्यमा ह्रस्वा स्नेहमात्रा जरां प्रति ॥",
-      "transliteration": "ahorātramahaḥ kṛtsnamardhāhaṃ ca pratīkṣate |\npradhānā madhyamā hrasvā snehamātrā jarāṃ prati ||",
+      "sanskrit_devanagari": "अहोरात्रमहः कृत्स्नमर्धाहं च प्रतीक्षते।\nप्रधाना मध्यमा ह्रस्वा स्नेहमात्रा जरां प्रति॥",
+      "transliteration": "ahorātramahaḥ kṛtsnamardhāhaṃ ca pratīkṣate/\npradhānā madhyamā hrasvā snehamātrā jarāṃ prati//",
       "pada_breaks": [
-        "अहोरात्रमहः कृत्स्नमर्धाहं च प्रतीक्षते ।",
-        "प्रधाना मध्यमा ह्रस्वा स्नेहमात्रा जरां प्रति ॥"
+        "अहोरात्रमहः कृत्स्नमर्धाहं च प्रतीक्षते।",
+        "प्रधाना मध्यमा ह्रस्वा स्नेहमात्रा जरां प्रति॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.29 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The principal, middle and small doses of sneha wait for digestion for a day-and-night, a whole day, and half a day respectively.",
@@ -1679,15 +1669,15 @@
       "adhyaya": 13,
       "verse_number": "30",
       "sort_order": 30,
-      "meter": "Padya",
-      "sanskrit_devanagari": "इति तिस्रः समुद्दिष्टा मात्राः स्नेहस्य मानतः ।\nतासां प्रयोगान् वक्ष्यामि पुरुषं पुरुषं प्रति ॥",
-      "transliteration": "iti tisraḥ samuddiṣṭā mātrāḥ snehasya mānataḥ |\ntāsāṃ prayogān vakṣyāmi puruṣaṃ puruṣaṃ prati ||",
+      "sanskrit_devanagari": "इति तिस्रः समुद्दिष्टा मात्राः स्नेहस्य मानतः।\nतासां प्रयोगान् वक्ष्यामि पुरुषं पुरुषं प्रति॥",
+      "transliteration": "iti tisraḥ samuddiṣṭā mātrāḥ snehasya mānataḥ/\ntāsāṃ prayogān vakṣyāmi puruṣaṃ puruṣaṃ prati//",
       "pada_breaks": [
-        "इति तिस्रः समुद्दिष्टा मात्राः स्नेहस्य मानतः ।",
-        "तासां प्रयोगान् वक्ष्यामि पुरुषं पुरुषं प्रति ॥"
+        "इति तिस्रः समुद्दिष्टा मात्राः स्नेहस्य मानतः।",
+        "तासां प्रयोगान् वक्ष्यामि पुरुषं पुरुषं प्रति॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.30 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Thus three doses of sneha are declared according to measure. I shall state their applications, person by person.",
@@ -1724,15 +1714,15 @@
       "adhyaya": 13,
       "verse_number": "31",
       "sort_order": 31,
-      "meter": "Padya",
-      "sanskrit_devanagari": "प्रभूतस्नेहनित्या ये क्षुत्पिपासासहा नराः ।\nपावकश्चोत्तमबलो येषां ये चोत्तमा बले ॥",
-      "transliteration": "prabhūtasnehanityā ye kṣutpipāsāsahā narāḥ |\npāvakaścottamabalo yeṣāṃ ye cottamā bale ||",
+      "sanskrit_devanagari": "प्रभूतस्नेहनित्या ये क्षुत्पिपासासहा नराः।\nपावकश्चोत्तमबलो येषां ये चोत्तमा बले॥",
+      "transliteration": "prabhūtasnehanityā ye kṣutpipāsāsahā narāḥ/\npāvakaścottamabalo yeṣāṃ ye cottamā bale//",
       "pada_breaks": [
-        "प्रभूतस्नेहनित्या ये क्षुत्पिपासासहा नराः ।",
-        "पावकश्चोत्तमबलो येषां ये चोत्तमा बले ॥"
+        "प्रभूतस्नेहनित्या ये क्षुत्पिपासासहा नराः।",
+        "पावकश्चोत्तमबलो येषां ये चोत्तमा बले॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.31 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Men who habitually take abundant sneha, who can bear hunger and thirst, whose digestive fire is of the best strength, and who are best in strength,",
@@ -1769,15 +1759,15 @@
       "adhyaya": 13,
       "verse_number": "32",
       "sort_order": 32,
-      "meter": "Padya",
-      "sanskrit_devanagari": "गुल्मिनः सर्पदष्टाश्च विसर्पोपहताश्च ये ।\nउन्मत्ताः कृच्छ्रमूत्राश्च गाढवर्चस एव च ॥",
-      "transliteration": "gulminaḥ sarpadaṣṭāśca visarpopahatāśca ye |\nunmattāḥ kṛcchramūtrāśca gāḍhavarcasa eva ca ||",
+      "sanskrit_devanagari": "गुल्मिनः सर्पदष्टाश्च विसर्पोपहताश्च ये।\nउन्मत्ताः कृच्छ्रमूत्राश्च गाढवर्चस एव च॥",
+      "transliteration": "gulminaḥ sarpadaṣṭāśca visarpopahatāśca ye/\nunmattāḥ kṛcchramūtrāśca gāḍhavarcasa eva ca//",
       "pada_breaks": [
-        "गुल्मिनः सर्पदष्टाश्च विसर्पोपहताश्च ये ।",
-        "उन्मत्ताः कृच्छ्रमूत्राश्च गाढवर्चस एव च ॥"
+        "गुल्मिनः सर्पदष्टाश्च विसर्पोपहताश्च ये।",
+        "उन्मत्ताः कृच्छ्रमूत्राश्च गाढवर्चस एव च॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.32 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "those with gulma, bitten by snakes, afflicted with visarpa, the insane, those with difficult urination, and those with hard stools —",
@@ -1822,16 +1812,15 @@
       "adhyaya": 13,
       "verse_number": "33",
       "sort_order": 33,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पिबेयुरुत्तमां मात्रां तस्याः पाने गुणाञ्छृणु ।\nविकाराञ्छमयत्येषां शीघ्रं सम्यक्प्रयोजिता ॥",
-      "transliteration": "pibeyuruttamāṃ mātrāṃ tasyāḥ pāne guṇāñchṛṇu |\nvikārāñchamayatyeṣāṃ śīghraṃ samyakprayojitā ||",
+      "sanskrit_devanagari": "पिबेयुरुत्तमां मात्रां तस्याः पाने गुणाञ्छृणु।\nविकाराञ्छमयत्येषा शीघ्रं सम्यक्प्रयोजिता॥",
+      "transliteration": "pibeyuruttamāṃ mātrāṃ tasyāḥ pāne guṇāñchṛṇu/\nvikārāñchamayatyeṣā śīghraṃ samyakprayojitā//",
       "pada_breaks": [
-        "पिबेयुरुत्तमां मात्रां तस्याः पाने गुणाञ्छृणु ।",
-        "विकाराञ्छमयत्येषां शीघ्रं सम्यक्प्रयोजिता ॥"
+        "पिबेयुरुत्तमां मात्रां तस्याः पाने गुणाञ्छृणु।",
+        "विकाराञ्छमयत्येषा शीघ्रं सम्यक्प्रयोजिता॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.33 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "vikārāñchamayaty eṣāṃ per Charaka Samhita Online; caraka.net reads vikārāñchamayaty eṣā — verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "should drink the principal dose. Hear the benefits in drinking it: properly employed, it quickly pacifies their disorders.",
@@ -1872,15 +1861,15 @@
       "adhyaya": 13,
       "verse_number": "34",
       "sort_order": 34,
-      "meter": "Padya",
-      "sanskrit_devanagari": "दोषानुकर्षिणी मात्रा सर्वमार्गानुसारिणी ।\nबल्या पुनर्नवकरी शरीरेन्द्रियचेतसाम् ॥",
-      "transliteration": "doṣānukarṣiṇī mātrā sarvamārgānusāriṇī |\nbalyā punarnavakarī śarīrendriyacetasām ||",
+      "sanskrit_devanagari": "दोषानुकर्षिणी मात्रा सर्वमार्गानुसारिणी।\nबल्या पुनर्नवकरी शरीरेन्द्रियचेतसाम्॥",
+      "transliteration": "doṣānukarṣiṇī mātrā sarvamārgānusāriṇī/\nbalyā punarnavakarī śarīrendriyacetasām//",
       "pada_breaks": [
-        "दोषानुकर्षिणी मात्रा सर्वमार्गानुसारिणी ।",
-        "बल्या पुनर्नवकरी शरीरेन्द्रियचेतसाम् ॥"
+        "दोषानुकर्षिणी मात्रा सर्वमार्गानुसारिणी।",
+        "बल्या पुनर्नवकरी शरीरेन्द्रियचेतसाम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.34 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "[This] dose draws out the doṣas, follows all channels, gives strength, and makes body, senses and mind renewed.",
@@ -1921,16 +1910,15 @@
       "adhyaya": 13,
       "verse_number": "35",
       "sort_order": 35,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अरुष्कस्फोटपिडकाकण्डूपामाभिरर्दिताः ।\nकुष्ठिनश्च प्रमीढाश्च वातशोणितिकाश्च ये ॥",
-      "transliteration": "aruṣkasphoṭapiḍakākaṇḍūpāmābhirarditāḥ |\nkuṣṭhinaśca pramīḍhāśca vātaśoṇitikāśca ye ||",
+      "sanskrit_devanagari": "अरुष्कस्फोटपिडकाकण्डूपमाभिरर्दिताः।\nकुष्ठिनश्च प्रमीढाश्च वातशोणितिकाश्च ये॥",
+      "transliteration": "aruṣkasphoṭapiḍakākaṇḍūpamābhirarditāḥ/\nkuṣṭhinaśca pramīḍhāśca vātaśoṇitikāśca ye//",
       "pada_breaks": [
-        "अरुष्कस्फोटपिडकाकण्डूपामाभिरर्दिताः ।",
-        "कुष्ठिनश्च प्रमीढाश्च वातशोणितिकाश्च ये ॥"
+        "अरुष्कस्फोटपिडकाकण्डूपमाभिरर्दिताः।",
+        "कुष्ठिनश्च प्रमीढाश्च वातशोणितिकाश्च ये॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.35 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "kaṇḍūpāmābhiḥ per Charaka Samhita Online; caraka.net reads kaṇḍūpamābhiḥ — verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Those afflicted with eruptions (aruṣka), blisters, pimples, itching and pāmā (scabies), those with kuṣṭha, those with prameha, and those with vāta-śoṇita (vātarakta),",
@@ -1967,15 +1955,15 @@
       "adhyaya": 13,
       "verse_number": "36",
       "sort_order": 36,
-      "meter": "Padya",
-      "sanskrit_devanagari": "नातिबह्वाशिनश्चैव मृदुकोष्ठास्तथैव च ।\nपिबेयुर्मध्यमां मात्रां मध्यमाश्चापि ये बले ॥",
-      "transliteration": "nātibahvāśinaścaiva mṛdukoṣṭhāstathaiva ca |\npibeyurmadhyamāṃ mātrāṃ madhyamāścāpi ye bale ||",
+      "sanskrit_devanagari": "नातिबह्वाशिनश्चैव मृदुकोष्ठास्तथैव च।\nपिबेयुर्मध्यमां मात्रां मध्यमाश्चापि ये बले॥",
+      "transliteration": "nātibahvāśinaścaiva mṛdukoṣṭhāstathaiva ca/\npibeyurmadhyamāṃ mātrāṃ madhyamāścāpi ye bale//",
       "pada_breaks": [
-        "नातिबह्वाशिनश्चैव मृदुकोष्ठास्तथैव च ।",
-        "पिबेयुर्मध्यमां मात्रां मध्यमाश्चापि ये बले ॥"
+        "नातिबह्वाशिनश्चैव मृदुकोष्ठास्तथैव च।",
+        "पिबेयुर्मध्यमां मात्रां मध्यमाश्चापि ये बले॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.36 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "those who do not eat very much, those with soft bowels, and those who are middle in strength should drink the middle dose.",
@@ -2012,15 +2000,15 @@
       "adhyaya": 13,
       "verse_number": "37",
       "sort_order": 37,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मात्रैषा मन्दविभ्रंशा न चातिबलहारिणी ।\nसुखेन च स्नेहयति शोधनार्थे च युज्यते ॥",
-      "transliteration": "mātraiṣā mandavibhraṃśā na cātibalahāriṇī |\nsukhena ca snehayati śodhanārthe ca yujyate ||",
+      "sanskrit_devanagari": "मात्रैषा मन्दविभ्रंशा न चातिबलहारिणी।\nसुखेन च स्नेहयति शोधनार्थे च युज्यते॥",
+      "transliteration": "mātraiṣā mandavibhraṃśā na cātibalahāriṇī/\nsukhena ca snehayati śodhanārthe ca yujyate//",
       "pada_breaks": [
-        "मात्रैषा मन्दविभ्रंशा न चातिबलहारिणी ।",
-        "सुखेन च स्नेहयति शोधनार्थे च युज्यते ॥"
+        "मात्रैषा मन्दविभ्रंशा न चातिबलहारिणी।",
+        "सुखेन च स्नेहयति शोधनार्थे च युज्यते॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.37 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "This dose causes little disturbance, does not greatly take away strength, oleates comfortably, and is employed for the purpose of purification.",
@@ -2061,15 +2049,15 @@
       "adhyaya": 13,
       "verse_number": "38",
       "sort_order": 38,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ये तु वृद्धाश्च बालाश्च सुकुमाराः सुखोचिताः ।\nरिक्तकोष्ठत्वमहितं येषां मन्दाग्नयश्च ये ॥",
-      "transliteration": "ye tu vṛddhāśca bālāśca sukumārāḥ sukhocitāḥ |\nriktakoṣṭhatvamahitaṃ yeṣāṃ mandāgnayaśca ye ||",
+      "sanskrit_devanagari": "ये तु वृद्धाश्च बालाश्च सुकुमाराः सुखोचिताः।\nरिक्तकोष्ठत्वमहितं येषां मन्दाग्नयश्च ये॥",
+      "transliteration": "ye tu vṛddhāśca bālāśca sukumārāḥ sukhocitāḥ/\nriktakoṣṭhatvamahitaṃ yeṣāṃ mandāgnayaśca ye//",
       "pada_breaks": [
-        "ये तु वृद्धाश्च बालाश्च सुकुमाराः सुखोचिताः ।",
-        "रिक्तकोष्ठत्वमहितं येषां मन्दाग्नयश्च ये ॥"
+        "ये तु वृद्धाश्च बालाश्च सुकुमाराः सुखोचिताः।",
+        "रिक्तकोष्ठत्वमहितं येषां मन्दाग्नयश्च ये॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.38 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "But those who are old, children, delicate, accustomed to comfort, for whom an empty bowel is harmful, and those with weak digestive fire,",
@@ -2106,15 +2094,15 @@
       "adhyaya": 13,
       "verse_number": "39",
       "sort_order": 39,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ज्वरातीसारकासाश्च येषां चिरसमुत्थिताः ।\nस्नेहमात्रां पिबेयुस्ते ह्रस्वां ये चावरा बले ॥",
-      "transliteration": "jvarātīsārakāsāśca yeṣāṃ cirasamutthitāḥ |\nsnehamātrāṃ pibeyuste hrasvāṃ ye cāvarā bale ||",
+      "sanskrit_devanagari": "ज्वरातीसारकासाश्च येषां चिरसमुत्थिताः।\nस्नेहमात्रां पिबेयुस्ते ह्रस्वां ये चावरा बले॥",
+      "transliteration": "jvarātīsārakāsāśca yeṣāṃ cirasamutthitāḥ/\nsnehamātrāṃ pibeyuste hrasvāṃ ye cāvarā bale//",
       "pada_breaks": [
-        "ज्वरातीसारकासाश्च येषां चिरसमुत्थिताः ।",
-        "स्नेहमात्रां पिबेयुस्ते ह्रस्वां ये चावरा बले ॥"
+        "ज्वरातीसारकासाश्च येषां चिरसमुत्थिताः।",
+        "स्नेहमात्रां पिबेयुस्ते ह्रस्वां ये चावरा बले॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.39 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "those whose fever, diarrhoea and cough have arisen long ago, and those inferior in strength, should drink the small dose of sneha.",
@@ -2151,15 +2139,15 @@
       "adhyaya": 13,
       "verse_number": "40",
       "sort_order": 40,
-      "meter": "Padya",
-      "sanskrit_devanagari": "परिहारे सुखा चैषा मात्रा स्नेहनबृंहणी ।\nवृष्या बल्या निराबाधा चिरं चाप्यनुवर्तते ॥",
-      "transliteration": "parihāre sukhā caiṣā mātrā snehanabṛṃhaṇī |\nvṛṣyā balyā nirābādhā ciraṃ cāpyanuvartate ||",
+      "sanskrit_devanagari": "परिहारे सुखा चैषा मात्रा स्नेहनबृंहणी।\nवृष्या बल्या निराबाधा चिरं चाप्यनुवर्तते॥",
+      "transliteration": "parihāre sukhā caiṣā mātrā snehanabṛṃhaṇī/\nvṛṣyā balyā nirābādhā ciraṃ cāpyanuvartate//",
       "pada_breaks": [
-        "परिहारे सुखा चैषा मात्रा स्नेहनबृंहणी ।",
-        "वृष्या बल्या निराबाधा चिरं चाप्यनुवर्तते ॥"
+        "परिहारे सुखा चैषा मात्रा स्नेहनबृंहणी।",
+        "वृष्या बल्या निराबाधा चिरं चाप्यनुवर्तते॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.40 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "This dose is comfortable in regimen/restriction, oleating and nourishing, virilifying, strength-giving, free from harm, and can be continued for long.",
@@ -2200,16 +2188,15 @@
       "adhyaya": 13,
       "verse_number": "41",
       "sort_order": 41,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वातपित्तप्रकृतयो वातपित्तविकारिणः ।\nचक्षुःकामाः क्षताः क्षीणा वृद्धा बालास्तथाऽबलाः ॥",
-      "transliteration": "vātapittaprakṛtayo vātapittavikāriṇaḥ |\ncakṣuḥkāmāḥ kṣatāḥ kṣīṇā vṛddhā bālāstathā’balāḥ ||",
+      "sanskrit_devanagari": "वातपित्तप्रकृतयो वातपित्तविकारिणः।\nचक्षुःकामाः क्षताः क्षीणा वृद्धा बालास्तथा अबलाः॥",
+      "transliteration": "vātapittaprakṛtayo vātapittavikāriṇaḥ/\ncakṣuḥkāmāḥ kṣatāḥ kṣīṇā vṛddhā bālāstathā 'abalāḥ//",
       "pada_breaks": [
-        "वातपित्तप्रकृतयो वातपित्तविकारिणः ।",
-        "चक्षुःकामाः क्षताः क्षीणा वृद्धा बालास्तथाऽबलाः ॥"
+        "वातपित्तप्रकृतयो वातपित्तविकारिणः।",
+        "चक्षुःकामाः क्षताः क्षीणा वृद्धा बालास्तथा अबलाः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.41 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Charaka Samhita Online Devanagari breaks vātapittaprakṛtayo (वातपित्तप्रकृत यो); restored from its transliteration.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Those of vāta-pitta constitution, those with vāta-pitta disorders, those desiring [good] eyes, the wounded, the emaciated, the old, children, and the weak,",
@@ -2250,15 +2237,15 @@
       "adhyaya": 13,
       "verse_number": "42",
       "sort_order": 42,
-      "meter": "Padya",
-      "sanskrit_devanagari": "आयुःप्रकर्षकामाश्च बलवर्णस्वरार्थिनः ।\nपुष्टिकामाः प्रजाकामाः सौकुमार्यार्थिनश्च ये ॥",
-      "transliteration": "āyuḥprakarṣakāmāśca balavarṇasvarārthinaḥ |\npuṣṭikāmāḥ prajākāmāḥ saukumāryārthinaśca ye ||",
+      "sanskrit_devanagari": "आयुःप्रकर्षकामाश्च बलवर्णस्वरार्थिनः।\nपुष्टिकामाः प्रजाकामाः सौकुमार्यार्थिनश्च ये॥",
+      "transliteration": "āyuḥprakarṣakāmāśca balavarṇasvarārthinaḥ/\npuṣṭikāmāḥ prajākāmāḥ saukumāryārthinaśca ye//",
       "pada_breaks": [
-        "आयुःप्रकर्षकामाश्च बलवर्णस्वरार्थिनः ।",
-        "पुष्टिकामाः प्रजाकामाः सौकुमार्यार्थिनश्च ये ॥"
+        "आयुःप्रकर्षकामाश्च बलवर्णस्वरार्थिनः।",
+        "पुष्टिकामाः प्रजाकामाः सौकुमार्यार्थिनश्च ये॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.42 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "those desiring length of life, those seeking strength, complexion and voice, those desiring nourishment, those desiring progeny, and those seeking delicacy,",
@@ -2299,15 +2286,15 @@
       "adhyaya": 13,
       "verse_number": "43",
       "sort_order": 43,
-      "meter": "Padya",
-      "sanskrit_devanagari": "दीप्त्योजःस्मृतिमेधाग्निबुद्धीन्द्रियबलार्थिनः ।\nपिबेयुः सर्पिरार्ताश्च दाहशस्त्रविषाग्निभिः ॥",
-      "transliteration": "dīptyojaḥsmṛtimedhāgnibuddhīndriyabalārthinaḥ |\npibeyuḥ sarpirārtāśca dāhaśastraviṣāgnibhiḥ ||",
+      "sanskrit_devanagari": "दीप्त्योजःस्मृतिमेधाग्निबुद्धीन्द्रियबलार्थिनः।\nपिबेयुः सर्पिरार्ताश्च दाहशस्त्रविषाग्निभिः॥",
+      "transliteration": "dīptyojaḥsmṛtimedhāgnibuddhīndriyabalārthinaḥ/\npibeyuḥ sarpirārtāśca dāhaśastraviṣāgnibhiḥ//",
       "pada_breaks": [
-        "दीप्त्योजःस्मृतिमेधाग्निबुद्धीन्द्रियबलार्थिनः ।",
-        "पिबेयुः सर्पिरार्ताश्च दाहशस्त्रविषाग्निभिः ॥"
+        "दीप्त्योजःस्मृतिमेधाग्निबुद्धीन्द्रियबलार्थिनः।",
+        "पिबेयुः सर्पिरार्ताश्च दाहशस्त्रविषाग्निभिः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.43 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "those seeking brilliance, ojas, memory, intellect, digestive fire, understanding, senses and strength, and those afflicted by burning, weapons, poison and fire, should drink ghee.",
@@ -2344,15 +2331,15 @@
       "adhyaya": 13,
       "verse_number": "44",
       "sort_order": 44,
-      "meter": "Padya",
-      "sanskrit_devanagari": "प्रवृद्धश्लेष्ममेदस्काश्चलस्थूलगलोदराः ।\nवातव्याधिभिराविष्टा वातप्रकृतयश्च ये ॥",
-      "transliteration": "pravṛddhaśleṣmamedaskāścalasthūlagalodarāḥ |\nvātavyādhibhirāviṣṭā vātaprakṛtayaśca ye ||",
+      "sanskrit_devanagari": "प्रवृद्धश्लेष्ममेदस्काश्चलस्थूलगलोदराः।\nवातव्याधिभिराविष्टा वातप्रकृतयश्च ये॥",
+      "transliteration": "pravṛddhaśleṣmamedaskāścalasthūlagalodarāḥ/\nvātavyādhibhirāviṣṭā vātaprakṛtayaśca ye//",
       "pada_breaks": [
-        "प्रवृद्धश्लेष्ममेदस्काश्चलस्थूलगलोदराः ।",
-        "वातव्याधिभिराविष्टा वातप्रकृतयश्च ये ॥"
+        "प्रवृद्धश्लेष्ममेदस्काश्चलस्थूलगलोदराः।",
+        "वातव्याधिभिराविष्टा वातप्रकृतयश्च ये॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.44 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Those with increased śleṣman and medas, with loose, bulky neck and abdomen, afflicted by vāta disorders, and those of vāta constitution,",
@@ -2389,15 +2376,15 @@
       "adhyaya": 13,
       "verse_number": "45",
       "sort_order": 45,
-      "meter": "Padya",
-      "sanskrit_devanagari": "बलं तनुत्वं लघुतां दृढतां स्थिरगात्रताम् ।\nस्निग्धश्लक्ष्णतनुत्वक्तां ये च काङ्क्षन्ति देहिनः ॥",
-      "transliteration": "balaṃ tanutvaṃ laghutāṃ dṛḍhatāṃ sthiragātratām |\nsnigdhaślakṣṇatanutvaktāṃ ye ca kāṅkṣanti dehinaḥ ||",
+      "sanskrit_devanagari": "बलं तनुत्वं लघुतां दृढतां स्थिरगात्रताम्।\nस्निग्धश्लक्ष्णतनुत्वक्तां ये च काङ्क्षन्ति देहिनः॥",
+      "transliteration": "balaṃ tanutvaṃ laghutāṃ dṛḍhatāṃ sthiragātratām/\nsnigdhaślakṣṇatanutvaktāṃ ye ca kāṅkṣanti dehinaḥ//",
       "pada_breaks": [
-        "बलं तनुत्वं लघुतां दृढतां स्थिरगात्रताम् ।",
-        "स्निग्धश्लक्ष्णतनुत्वक्तां ये च काङ्क्षन्ति देहिनः ॥"
+        "बलं तनुत्वं लघुतां दृढतां स्थिरगात्रताम्।",
+        "स्निग्धश्लक्ष्णतनुत्वक्तां ये च काङ्क्षन्ति देहिनः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.45 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "and persons who desire strength, thinness, lightness, firmness, stable limbs, and unctuous, smooth, thin skin,",
@@ -2434,15 +2421,15 @@
       "adhyaya": 13,
       "verse_number": "46",
       "sort_order": 46,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कृमिकोष्ठाः क्रूरकोष्ठास्तथा नाडीभिरर्दिताः ।\nपिबेयुः शीतले काले तैलं तैलोचिताश्च ये ॥",
-      "transliteration": "kṛmikoṣṭhāḥ krūrakoṣṭhāstathā nāḍībhirarditāḥ |\npibeyuḥ śītale kāle tailaṃ tailocitāśca ye ||",
+      "sanskrit_devanagari": "कृमिकोष्ठाः क्रूरकोष्ठास्तथा नाडीभिरर्दिताः।\nपिबेयुः शीतले काले तैलं तैलोचिताश्च ये॥",
+      "transliteration": "kṛmikoṣṭhāḥ krūrakoṣṭhāstathā nāḍībhirarditāḥ/\npibeyuḥ śītale kāle tailaṃ tailocitāśca ye//",
       "pada_breaks": [
-        "कृमिकोष्ठाः क्रूरकोष्ठास्तथा नाडीभिरर्दिताः ।",
-        "पिबेयुः शीतले काले तैलं तैलोचिताश्च ये ॥"
+        "कृमिकोष्ठाः क्रूरकोष्ठास्तथा नाडीभिरर्दिताः।",
+        "पिबेयुः शीतले काले तैलं तैलोचिताश्च ये॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.46 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "those with worms in the bowel, hard bowels, afflicted with nāḍī (sinus), and those accustomed to oil, should drink oil in the cool season.",
@@ -2483,15 +2470,15 @@
       "adhyaya": 13,
       "verse_number": "47",
       "sort_order": 47,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वातातपसहा ये च रूक्षा भाराध्वकर्शिताः ।\nसंशुष्करेतोरुधिरा निष्पीतकफमेदसः ॥",
-      "transliteration": "vātātapasahā ye ca rūkṣā bhārādhvakarśitāḥ |\nsaṃśuṣkaretorudhirā niṣpītakaphamedasaḥ ||",
+      "sanskrit_devanagari": "वातातपसहा ये च रूक्षा भाराध्वकर्शिताः।\nसंशुष्करेतोरुधिरा निष्पीतकफमेदसः॥",
+      "transliteration": "vātātapasahā ye ca rūkṣā bhārādhvakarśitāḥ/\nsaṃśuṣkaretorudhirā niṣpītakaphamedasaḥ//",
       "pada_breaks": [
-        "वातातपसहा ये च रूक्षा भाराध्वकर्शिताः ।",
-        "संशुष्करेतोरुधिरा निष्पीतकफमेदसः ॥"
+        "वातातपसहा ये च रूक्षा भाराध्वकर्शिताः।",
+        "संशुष्करेतोरुधिरा निष्पीतकफमेदसः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.47 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Those who can bear vāta and sun, the dry, those emaciated by burden and travel, those with dried-up semen and blood, those with kapha and medas depleted,",
@@ -2532,15 +2519,15 @@
       "adhyaya": 13,
       "verse_number": "48",
       "sort_order": 48,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अस्थिसन्धिसिरास्नायुमर्मकोष्ठमहारुजः ।\nबलवान्मारुतो येषां खानि चावृत्य तिष्ठति ॥",
-      "transliteration": "asthisandhisirāsnāyumarmakoṣṭhamahārujaḥ |\nbalavānmāruto yeṣāṃ khāni cāvṛtya tiṣṭhati ||",
+      "sanskrit_devanagari": "अस्थिसन्धिसिरास्नायुमर्मकोष्ठमहारुजः।\nबलवान्मारुतो येषां खानि चावृत्य तिष्ठति॥",
+      "transliteration": "asthisandhisirāsnāyumarmakoṣṭhamahārujaḥ/\nbalavānmāruto yeṣāṃ khāni cāvṛtya tiṣṭhati//",
       "pada_breaks": [
-        "अस्थिसन्धिसिरास्नायुमर्मकोष्ठमहारुजः ।",
-        "बलवान्मारुतो येषां खानि चावृत्य तिष्ठति ॥"
+        "अस्थिसन्धिसिरास्नायुमर्मकोष्ठमहारुजः।",
+        "बलवान्मारुतो येषां खानि चावृत्य तिष्ठति॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.48 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "those with great pain in bones, joints, vessels, ligaments, vital points and bowel, and in whom strong vāta stands covering the channels,",
@@ -2573,15 +2560,15 @@
       "adhyaya": 13,
       "verse_number": "49",
       "sort_order": 49,
-      "meter": "Padya",
-      "sanskrit_devanagari": "महच्चाग्निबलं येषां वसासात्म्याश्च ये नराः ।\nतेषां स्नेहयितव्यानां वसापानं विधीयते ॥",
-      "transliteration": "mahaccāgnibalaṃ yeṣāṃ vasāsātmyāśca ye narāḥ |\nteṣāṃ snehayitavyānāṃ vasāpānaṃ vidhīyate ||",
+      "sanskrit_devanagari": "महच्चाग्निबलं येषां वसासात्म्याश्च ये नराः।\nतेषां स्नेहयितव्यानां वसापानं विधीयते॥",
+      "transliteration": "mahaccāgnibalaṃ yeṣāṃ vasāsātmyāśca ye narāḥ/\nteṣāṃ snehayitavyānāṃ vasāpānaṃ vidhīyate//",
       "pada_breaks": [
-        "महच्चाग्निबलं येषां वसासात्म्याश्च ये नराः ।",
-        "तेषां स्नेहयितव्यानां वसापानं विधीयते ॥"
+        "महच्चाग्निबलं येषां वसासात्म्याश्च ये नराः।",
+        "तेषां स्नेहयितव्यानां वसापानं विधीयते॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.49 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "those whose digestive-fire strength is great, and men accustomed to vasā — for them, when they are to be oleated, drinking of vasā is prescribed.",
@@ -2618,16 +2605,15 @@
       "adhyaya": 13,
       "verse_number": "50",
       "sort_order": 50,
-      "meter": "Padya",
-      "sanskrit_devanagari": "दीप्ताग्नयः क्लेशसहा घस्मराः स्नेहसेविनः ।\nवातार्ताः क्रूरकोष्ठाश्च स्नेह्या मज्जानमाप्नुयुः ॥",
-      "transliteration": "dīptāgnayaḥ kleśasahā ghasmarāḥ snehasevinaḥ |\nvātārtāḥ krūrakoṣṭhāśca snehyā majjānamāpnuyuḥ ||",
+      "sanskrit_devanagari": "दीप्ताग्नयः क्लेशसहा घस्मराः स्नेहसेविनः।\nवातार्ताः क्रूरकोष्ठाश्च स्नेह्या मज्जानमाप्नुयुः॥",
+      "transliteration": "dīptāgnayaḥ kleśasahā ghasmarāḥ snehasevinaḥ/\nvātārtāḥ krūrakoṣṭhāśca snehyā majjānamāpnuyuḥ//",
       "pada_breaks": [
-        "दीप्ताग्नयः क्लेशसहा घस्मराः स्नेहसेविनः ।",
-        "वातार्ताः क्रूरकोष्ठाश्च स्नेह्या मज्जानमाप्नुयुः ॥"
+        "दीप्ताग्नयः क्लेशसहा घस्मराः स्नेहसेविनः।",
+        "वातार्ताः क्रूरकोष्ठाश्च स्नेह्या मज्जानमाप्नुयुः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.50 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Charaka Samhita Online Devanagari corrupt at dīptāgnayaḥ (यःदीप्ताग्न); restored from its transliteration and caraka.net.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Those with kindled digestive fire, who bear hardship, who eat much, who habitually take sneha, those afflicted by vāta and hard-bowelled, when to be oleated, should take majjā.",
@@ -2676,16 +2662,15 @@
       "adhyaya": 13,
       "verse_number": "51",
       "sort_order": 51,
-      "meter": "Padya",
-      "sanskrit_devanagari": "येभ्यो येभ्यो हितो यो यः स्नेहः स परिकीर्तितः ।\nस्नेहनस्य प्रकर्षौ तु सप्तरात्रत्रिरात्रकौ ॥",
-      "transliteration": "yebhyo yebhyo hito yo yaḥ snehaḥ sa parikīrtitaḥ |\nsnehanasya prakarṣau tu saptarātratrirātrakau ||",
+      "sanskrit_devanagari": "येभ्यो येभ्यो हितो यो यः स्नेहः स परिकीर्तितः।\nस्नेहनस्य प्रकर्षौ तु सप्तरात्रत्रिरात्रकौ॥",
+      "transliteration": "yebhyo yebhyo hito yo yaḥ snehaḥ sa parikīrtitaḥ/\nsnehanasya prakarṣau tu saptarātratrirātrakau//",
       "pada_breaks": [
-        "येभ्यो येभ्यो हितो यो यः स्नेहः स परिकीर्तितः ।",
-        "स्नेहनस्य प्रकर्षौ तु सप्तरात्रत्रिरात्रकौ ॥"
+        "येभ्यो येभ्यो हितो यो यः स्नेहः स परिकीर्तितः।",
+        "स्नेहनस्य प्रकर्षौ तु सप्तरात्रत्रिरात्रकौ॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.51 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Two half-verses each separately headed 51 in Charaka Samhita Online combined as verse 51, matching caraka.net 1.13.51.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Which sneha is beneficial for whom has been declared. But the maximum extents of oleation are seven nights and three nights.",
@@ -2722,15 +2707,15 @@
       "adhyaya": 13,
       "verse_number": "52",
       "sort_order": 52,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्वेद्याः शोधयितव्याश्च रूक्षा वातविकारिणः ।\nव्यायाममद्यस्त्रीनित्याः स्नेह्याः स्युर्ये च चिन्तकाः ॥",
-      "transliteration": "svedyāḥ śodhayitavyāśca rūkṣā vātavikāriṇaḥ |\nvyāyāmamadyastrīnityāḥ snehyāḥ syurye ca cintakāḥ ||",
+      "sanskrit_devanagari": "स्वेद्याः शोधयितव्याश्च रूक्षा वातविकारिणः।\nव्यायाममद्यस्त्रीनित्याः स्नेह्याः स्युर्ये च चिन्तकाः॥",
+      "transliteration": "svedyāḥ śodhayitavyāśca rūkṣā vātavikāriṇaḥ/\nvyāyāmamadyastrīnityāḥ snehyāḥ syurye ca cintakāḥ//",
       "pada_breaks": [
-        "स्वेद्याः शोधयितव्याश्च रूक्षा वातविकारिणः ।",
-        "व्यायाममद्यस्त्रीनित्याः स्नेह्याः स्युर्ये च चिन्तकाः ॥"
+        "स्वेद्याः शोधयितव्याश्च रूक्षा वातविकारिणः।",
+        "व्यायाममद्यस्त्रीनित्याः स्नेह्याः स्युर्ये च चिन्तकाः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.52 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Those to be sudated and purified, the dry, those with vāta disorders, those habitually given to exercise, wine and women, and those who think much, should be oleated.",
@@ -2771,16 +2756,15 @@
       "adhyaya": 13,
       "verse_number": "53",
       "sort_order": 53,
-      "meter": "Padya",
-      "sanskrit_devanagari": "संशोधनादृते येषां रूक्षणं सम्प्रवक्ष्यते ।\nन तेषां स्नेहनं शस्तमुत्सन्नकफमेदसाम् ॥",
-      "transliteration": "saṃśodhanādṛte yeṣāṃ rūkṣaṇaṃ sampravakṣyate |\nna teṣāṃ snehanaṃ śastamutsannakaphamedasām ||",
+      "sanskrit_devanagari": "संशोधनादृते येषां रूक्षणं संप्रवक्ष्यते।\nन तेषां स्नेहनं शस्तमुत्सन्नकफमेदसाम्॥",
+      "transliteration": "saṃśodhanādṛte yeṣāṃ rūkṣaṇaṃ saṃpravakṣyate/\nna teṣāṃ snehanaṃ śastamutsannakaphamedasām//",
       "pada_breaks": [
-        "संशोधनादृते येषां रूक्षणं सम्प्रवक्ष्यते ।",
-        "न तेषां स्नेहनं शस्तमुत्सन्नकफमेदसाम् ॥"
+        "संशोधनादृते येषां रूक्षणं संप्रवक्ष्यते।",
+        "न तेषां स्नेहनं शस्तमुत्सन्नकफमेदसाम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.53 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "sampravakṣyate per Charaka Samhita Online; caraka.net writes saṃpravakṣyate — orthographic variant, verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Those for whom drying (rūkṣaṇa), apart from purification, will be declared, and who have excess kapha and medas — oleation is not praised for them.",
@@ -2817,15 +2801,15 @@
       "adhyaya": 13,
       "verse_number": "54",
       "sort_order": 54,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अभिष्यण्णाननगुदा नित्यमन्दाग्नयश्च ये ।\nतृष्णामूर्च्छापरीताश्च गर्भिण्यस्तालुशोषिणः ॥",
-      "transliteration": "abhiṣyaṇṇānanagudā nityamandāgnayaśca ye |\ntṛṣṇāmūrcchāparītāśca garbhiṇyastāluśoṣiṇaḥ ||",
+      "sanskrit_devanagari": "अभिष्यण्णाननगुदा नित्यमन्दाग्नयश्च ये।\nतृष्णामूर्च्छापरीताश्च गर्भिण्यस्तालुशोषिणः॥",
+      "transliteration": "abhiṣyaṇṇānanagudā nityamandāgnayaśca ye/\ntṛṣṇāmūrcchāparītāśca garbhiṇyastāluśoṣiṇaḥ//",
       "pada_breaks": [
-        "अभिष्यण्णाननगुदा नित्यमन्दाग्नयश्च ये ।",
-        "तृष्णामूर्च्छापरीताश्च गर्भिण्यस्तालुशोषिणः ॥"
+        "अभिष्यण्णाननगुदा नित्यमन्दाग्नयश्च ये।",
+        "तृष्णामूर्च्छापरीताश्च गर्भिण्यस्तालुशोषिणः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.54 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Those with excessive secretion in mouth and anus, habitually weak digestive fire, overcome by thirst and fainting, pregnant women, and those with dry palate,",
@@ -2866,15 +2850,15 @@
       "adhyaya": 13,
       "verse_number": "55",
       "sort_order": 55,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अन्नद्विषश्छर्दयन्तो जठरामगरार्दिताः ।\nदुर्बलाश्च प्रतान्ताश्च स्नेहग्लाना मदातुराः ॥",
-      "transliteration": "annadviṣaśchardayanto jaṭharāmagarārditāḥ |\ndurbalāśca pratāntāśca snehaglānā madāturāḥ ||",
+      "sanskrit_devanagari": "अन्नद्विषश्छर्दयन्तो जठरामगरार्दिताः।\nदुर्बलाश्च प्रतान्ताश्च स्नेहग्लाना मदातुराः॥",
+      "transliteration": "annadviṣaśchardayanto jaṭharāmagarārditāḥ/\ndurbalāśca pratāntāśca snehaglānā madāturāḥ//",
       "pada_breaks": [
-        "अन्नद्विषश्छर्दयन्तो जठरामगरार्दिताः ।",
-        "दुर्बलाश्च प्रतान्ताश्च स्नेहग्लाना मदातुराः ॥"
+        "अन्नद्विषश्छर्दयन्तो जठरामगरार्दिताः।",
+        "दुर्बलाश्च प्रतान्ताश्च स्नेहग्लाना मदातुराः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.55 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "those averse to food, vomiting, afflicted with abdominal disease, āma and poison, the weak, the exhausted, those disgusted by sneha, and those afflicted by intoxication,",
@@ -2919,16 +2903,15 @@
       "adhyaya": 13,
       "verse_number": "56",
       "sort_order": 56,
-      "meter": "Padya",
-      "sanskrit_devanagari": "न स्नेह्या वर्तमानेषु न नस्तो बस्तिकर्मसु ।\nस्नेहपानात् प्रजायन्ते तेषां रोगाः सुदारुणाः ॥",
-      "transliteration": "na snehyā vartamāneṣu na nasto bastikarmasu |\nsnehapānāt prajāyante teṣāṃ rogāḥ sudāruṇāḥ ||",
+      "sanskrit_devanagari": "न स्नेह्या वर्तमानेषु न नस्तोबस्तिकर्मसु।\nस्नेहपानात् प्रजायन्ते तेषां रोगाः सुदारुणाः॥",
+      "transliteration": "na snehyā vartamāneṣu na nastobastikarmasu/\nsnehapānāt prajāyante teṣāṃ rogāḥ sudāruṇāḥ//",
       "pada_breaks": [
-        "न स्नेह्या वर्तमानेषु न नस्तो बस्तिकर्मसु ।",
-        "स्नेहपानात् प्रजायन्ते तेषां रोगाः सुदारुणाः ॥"
+        "न स्नेह्या वर्तमानेषु न नस्तोबस्तिकर्मसु।",
+        "स्नेहपानात् प्रजायन्ते तेषां रोगाः सुदारुणाः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.56 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "na nasto bastikarmasu spacing per Charaka Samhita Online; caraka.net joins nastobastikarmasu — verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "should not be oleated while nasya and basti procedures are in progress; from drinking sneha, terrible diseases arise in them.",
@@ -2969,15 +2952,15 @@
       "adhyaya": 13,
       "verse_number": "57",
       "sort_order": 57,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पुरीषं ग्रथितं रूक्षं वायुरप्रगुणो मृदुः ।\nपक्ता खरत्वं रौक्ष्यं च गात्रस्यास्निग्धलक्षणम् ॥",
-      "transliteration": "purīṣaṃ grathitaṃ rūkṣaṃ vāyurapraguṇo mṛduḥ |\npaktā kharatvaṃ raukṣyaṃ ca gātrasyāsnigdhalakṣaṇam ||",
+      "sanskrit_devanagari": "पुरीषं ग्रथितं रूक्षं वायुरप्रगुणो मृदुः।\nपक्ता खरत्वं रौक्ष्यं च गात्रस्यास्निग्धलक्षणम्॥",
+      "transliteration": "purīṣaṃ grathitaṃ rūkṣaṃ vāyurapraguṇo mṛduḥ/\npaktā kharatvaṃ raukṣyaṃ ca gātrasyāsnigdhalakṣaṇam//",
       "pada_breaks": [
-        "पुरीषं ग्रथितं रूक्षं वायुरप्रगुणो मृदुः ।",
-        "पक्ता खरत्वं रौक्ष्यं च गात्रस्यास्निग्धलक्षणम् ॥"
+        "पुरीषं ग्रथितं रूक्षं वायुरप्रगुणो मृदुः।",
+        "पक्ता खरत्वं रौक्ष्यं च गात्रस्यास्निग्धलक्षणम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.57 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Hard, dry stool, vāta not moving favourably (downward), weak digestive fire, roughness and dryness of the body — [this is] the sign of the unoleated.",
@@ -3018,15 +3001,15 @@
       "adhyaya": 13,
       "verse_number": "58",
       "sort_order": 58,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वातानुलोम्यं दीप्तोऽग्निर्वर्चः स्निग्धमसंहतम् ।\nमार्दवं स्निग्धता चाङ्गे स्निग्धानामुपजायते ॥",
-      "transliteration": "vātānulomyaṃ dīpto’gnirvarcaḥ snigdhamasaṃhatam |\nmārdavaṃ snigdhatā cāṅge snigdhānāmupajāyate ||",
+      "sanskrit_devanagari": "वातानुलोम्यं दीप्तोऽग्निर्वर्चः स्निग्धमसंहतम्।\nमार्दवं स्निग्धता चाङ्गे स्निग्धानामुपजायते॥",
+      "transliteration": "vātānulomyaṃ dīpto 'agnirvarcaḥ snigdhamasaṃhatam/\nmārdavaṃ snigdhatā cāṅge snigdhānāmupajāyate//",
       "pada_breaks": [
-        "वातानुलोम्यं दीप्तोऽग्निर्वर्चः स्निग्धमसंहतम् ।",
-        "मार्दवं स्निग्धता चाङ्गे स्निग्धानामुपजायते ॥"
+        "वातानुलोम्यं दीप्तोऽग्निर्वर्चः स्निग्धमसंहतम्।",
+        "मार्दवं स्निग्धता चाङ्गे स्निग्धानामुपजायते॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.58 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Downward movement of vāta, kindled digestive fire, unctuous, unformed stool, softness and unctuousness in the body arise in the oleated.",
@@ -3067,15 +3050,15 @@
       "adhyaya": 13,
       "verse_number": "59",
       "sort_order": 59,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पाण्डुता गौरवं जाड्यं पुरीषस्याविपक्वता ।\nतन्द्रीररुचिरुत्केशः स्यादतिस्निग्धलक्षणम् ॥",
-      "transliteration": "pāṇḍutā gauravaṃ jāḍyaṃ purīṣasyāvipakvatā |\ntandrīrarucirutkeśaḥ syādatisnigdhalakṣaṇam ||",
+      "sanskrit_devanagari": "पाण्डुता गौरवं जाड्यं पुरीषस्याविपक्वता।\nतन्द्रीररुचिरुत्केशः स्यादतिस्निग्धलक्षणम्॥",
+      "transliteration": "pāṇḍutā gauravaṃ jāḍyaṃ purīṣasyāvipakvatā/\ntandrīrarucirutkeśaḥ syādatisnigdhalakṣaṇam//",
       "pada_breaks": [
-        "पाण्डुता गौरवं जाड्यं पुरीषस्याविपक्वता ।",
-        "तन्द्रीररुचिरुत्केशः स्यादतिस्निग्धलक्षणम् ॥"
+        "पाण्डुता गौरवं जाड्यं पुरीषस्याविपक्वता।",
+        "तन्द्रीररुचिरुत्केशः स्यादतिस्निग्धलक्षणम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.59 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Pallor, heaviness, dullness, undigested stool, drowsiness, anorexia and nausea — this would be the sign of the excessively oleated.",
@@ -3112,16 +3095,15 @@
       "adhyaya": 13,
       "verse_number": "60",
       "sort_order": 60,
-      "meter": "Padya",
-      "sanskrit_devanagari": "द्रवोष्णमनभिष्यन्दि भोज्यमन्नं प्रमाणतः ।\nनातिस्निग्धमसङ्कीर्णं श्वः स्नेहं पातुमिच्छता ॥",
-      "transliteration": "dravoṣṇamanabhiṣyandi bhojyamannaṃ pramāṇataḥ |\nnātisnigdhamasaṅkīrṇaṃ śvaḥ snehaṃ pātumicchatā ||",
+      "sanskrit_devanagari": "द्रवोष्णमनभिष्यन्दि भोज्यमन्नं प्रमाणतः।\nनातिस्निग्धमसंकीर्णं श्वः स्नेहं पातुमिच्छता॥",
+      "transliteration": "dravoṣṇamanabhiṣyandi bhojyamannaṃ pramāṇataḥ/\nnātisnigdhamasaṃkīrṇaṃ śvaḥ snehaṃ pātumicchatā//",
       "pada_breaks": [
-        "द्रवोष्णमनभिष्यन्दि भोज्यमन्नं प्रमाणतः ।",
-        "नातिस्निग्धमसङ्कीर्णं श्वः स्नेहं पातुमिच्छता ॥"
+        "द्रवोष्णमनभिष्यन्दि भोज्यमन्नं प्रमाणतः।",
+        "नातिस्निग्धमसंकीर्णं श्वः स्नेहं पातुमिच्छता॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.60 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "asaṅkīrṇaṃ per Charaka Samhita Online; caraka.net writes asaṃkīrṇaṃ — orthographic variant, verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "One wishing to drink sneha tomorrow should eat food that is liquid, hot, non-obstructing (anabhiṣyandi), in measure, not too unctuous, and not mixed [incompatible].",
@@ -3166,16 +3148,15 @@
       "adhyaya": 13,
       "verse_number": "61",
       "sort_order": 61,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पिबेत् संशमनं स्नेहमन्नकाले प्रकाङ्क्षितः ।\nशुद्ध्यर्थं पुनराहारे नैशे जीर्णे पिबेन्नरः ॥",
-      "transliteration": "pibet saṃśamanaṃ snehamannakāle prakāṅkṣitaḥ |\nśuddhyarthaṃ punarāhāre naiśe jīrṇe pibennaraḥ ||",
+      "sanskrit_devanagari": "पिबेत् संशमनं स्नेहमन्नकाले प्रकांक्षितः।\nशुद्ध्यर्थं पुनराहारे नैशे जीर्णे पिबेन्नरः॥",
+      "transliteration": "pibet saṃśamanaṃ snehamannakāle prakāṃkṣitaḥ/\nśuddhyarthaṃ punarāhāre naiśe jīrṇe pibennaraḥ//",
       "pada_breaks": [
-        "पिबेत् संशमनं स्नेहमन्नकाले प्रकाङ्क्षितः ।",
-        "शुद्ध्यर्थं पुनराहारे नैशे जीर्णे पिबेन्नरः ॥"
+        "पिबेत् संशमनं स्नेहमन्नकाले प्रकांक्षितः।",
+        "शुद्ध्यर्थं पुनराहारे नैशे जीर्णे पिबेन्नरः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.61 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Charaka Samhita Online Devanagari has corrupt glyphs in śuddhyarthaṃ; restored from its transliteration. prakāṅkṣitaḥ vs caraka.net prakāṃkṣitaḥ — orthographic variant.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "One desiring [food] should drink pacifying (saṃśamana) sneha at meal time; but for purification, a man should drink [sneha] again when the night meal is digested.",
@@ -3216,15 +3197,15 @@
       "adhyaya": 13,
       "verse_number": "62",
       "sort_order": 62,
-      "meter": "Padya",
-      "sanskrit_devanagari": "उष्णोदकोपचारी स्याद्ब्रह्मचारी क्षपाशयः ।\nशकृन्मूत्रानिलोद्गारानुदीर्णांश्च न धारयेत् ॥",
-      "transliteration": "uṣṇodakopacārī syādbrahmacārī kṣapāśayaḥ |\nśakṛnmūtrānilodgārānudīrṇāṃśca na dhārayet ||",
+      "sanskrit_devanagari": "उष्णोदकोपचारी स्याद्ब्रह्मचारी क्षपाशयः।\nशकृन्मूत्रानिलोद्गारानुदीर्णांश्च न धारयेत्॥",
+      "transliteration": "uṣṇodakopacārī syādbrahmacārī kṣapāśayaḥ/\nśakṛnmūtrānilodgārānudīrṇāṃśca na dhārayet//",
       "pada_breaks": [
-        "उष्णोदकोपचारी स्याद्ब्रह्मचारी क्षपाशयः ।",
-        "शकृन्मूत्रानिलोद्गारानुदीर्णांश्च न धारयेत् ॥"
+        "उष्णोदकोपचारी स्याद्ब्रह्मचारी क्षपाशयः।",
+        "शकृन्मूत्रानिलोद्गारानुदीर्णांश्च न धारयेत्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.62 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "One should use hot water, be celibate, sleep at night, and should not suppress the urges of stool, urine, vāta and eructation when arisen.",
@@ -3265,15 +3246,15 @@
       "adhyaya": 13,
       "verse_number": "63",
       "sort_order": 63,
-      "meter": "Padya",
-      "sanskrit_devanagari": "व्यायाममुच्चैर्वचनं क्रोधशोकौ हिमातपौ ।\nवर्जयेदप्रवातं च सेवेत शयनासनम् ॥",
-      "transliteration": "vyāyāmamuccairvacanaṃ krodhaśokau himātapau |\nvarjayedapravātaṃ ca seveta śayanāsanam ||",
+      "sanskrit_devanagari": "व्यायाममुच्चैर्वचनं क्रोधशोकौ हिमातपौ।\nवर्जयेदप्रवातं च सेवेत शयनासनम्॥",
+      "transliteration": "vyāyāmamuccairvacanaṃ krodhaśokau himātapau/\nvarjayedapravātaṃ ca seveta śayanāsanam//",
       "pada_breaks": [
-        "व्यायाममुच्चैर्वचनं क्रोधशोकौ हिमातपौ ।",
-        "वर्जयेदप्रवातं च सेवेत शयनासनम् ॥"
+        "व्यायाममुच्चैर्वचनं क्रोधशोकौ हिमातपौ।",
+        "वर्जयेदप्रवातं च सेवेत शयनासनम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.63 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "He should avoid exercise, loud speaking, anger and grief, cold and sun; and should resort to a bed and seat free from draught.",
@@ -3318,15 +3299,15 @@
       "adhyaya": 13,
       "verse_number": "64",
       "sort_order": 64,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्नेहं पीत्वा नरः स्नेहं प्रतिभुञ्जान एव च ।\nस्नेहमिथ्योपचाराद्धि जायन्ते दारुणा गदाः ॥",
-      "transliteration": "snehaṃ pītvā naraḥ snehaṃ pratibhuñjāna eva ca |\nsnehamithyopacārāddhi jāyante dāruṇā gadāḥ ||",
+      "sanskrit_devanagari": "स्नेहं पीत्वा नरः स्नेहं प्रतिभुञ्जान एव च।\nस्नेहमिथ्योपचाराद्धि जायन्ते दारुणा गदाः॥",
+      "transliteration": "snehaṃ pītvā naraḥ snehaṃ pratibhuñjāna eva ca/\nsnehamithyopacārāddhi jāyante dāruṇā gadāḥ//",
       "pada_breaks": [
-        "स्नेहं पीत्वा नरः स्नेहं प्रतिभुञ्जान एव च ।",
-        "स्नेहमिथ्योपचाराद्धि जायन्ते दारुणा गदाः ॥"
+        "स्नेहं पीत्वा नरः स्नेहं प्रतिभुञ्जान एव च।",
+        "स्नेहमिथ्योपचाराद्धि जायन्ते दारुणा गदाः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.64 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "A man who has drunk sneha, and likewise one eating [food] again [after sneha] — from improper use of sneha, terrible diseases arise.",
@@ -3363,16 +3344,15 @@
       "adhyaya": 13,
       "verse_number": "65",
       "sort_order": 65,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मृदुकोष्ठस्त्रिरात्रेण स्निह्यत्यच्छोपसेवया ।\nस्निह्यति क्रूरक्रोष्ठस्तु सप्तरात्रेण मानवः ॥",
-      "transliteration": "mṛdukoṣṭhastrirātreṇa snihyatyacchopasevayā |\nsnihyati krūrakroṣṭhastu saptarātreṇa mānavaḥ ||",
+      "sanskrit_devanagari": "मृदुकोष्ठस्त्रिरात्रेण स्निह्यत्यच्छोपसेवया।\nस्निह्यति क्रूरक्रोष्ठस्तु सप्तरात्रेण मानवः॥",
+      "transliteration": "mṛdukoṣṭhastrirātreṇa snihyatyacchopasevayā/\nsnihyati krūrakroṣṭhastu saptarātreṇa mānavaḥ//",
       "pada_breaks": [
-        "मृदुकोष्ठस्त्रिरात्रेण स्निह्यत्यच्छोपसेवया ।",
-        "स्निह्यति क्रूरक्रोष्ठस्तु सप्तरात्रेण मानवः ॥"
+        "मृदुकोष्ठस्त्रिरात्रेण स्निह्यत्यच्छोपसेवया।",
+        "स्निह्यति क्रूरक्रोष्ठस्तु सप्तरात्रेण मानवः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.65 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "krūrakroṣṭha- as printed in both Charaka Samhita Online and caraka.net (expected krūrakoṣṭha-); retained — verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "One with soft bowel becomes oleated in three nights by use of pure [sneha]; a man with hard bowel becomes oleated in seven nights.",
@@ -3409,15 +3389,15 @@
       "adhyaya": 13,
       "verse_number": "66",
       "sort_order": 66,
-      "meter": "Padya",
-      "sanskrit_devanagari": "गुडमिक्षुरसं मस्तु क्षीरमुल्लोडितं दधि ।\nपायसं कृशरां सर्पिः काश्मर्यत्रिफलारसम् ॥",
-      "transliteration": "guḍamikṣurasaṃ mastu kṣīramulloḍitaṃ dadhi |\npāyasaṃ kṛśarāṃ sarpiḥ kāśmaryatriphalārasam ||",
+      "sanskrit_devanagari": "गुडमिक्षुरसं मस्तु क्षीरमुल्लोडितं दधि।\nपायसं कृशरां सर्पिः काश्मर्यत्रिफलारसम्॥",
+      "transliteration": "guḍamikṣurasaṃ mastu kṣīramulloḍitaṃ dadhi/\npāyasaṃ kṛśarāṃ sarpiḥ kāśmaryatriphalārasam//",
       "pada_breaks": [
-        "गुडमिक्षुरसं मस्तु क्षीरमुल्लोडितं दधि ।",
-        "पायसं कृशरां सर्पिः काश्मर्यत्रिफलारसम् ॥"
+        "गुडमिक्षुरसं मस्तु क्षीरमुल्लोडितं दधि।",
+        "पायसं कृशरां सर्पिः काश्मर्यत्रिफलारसम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.66 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Jaggery, sugarcane juice, whey (mastu), milk, churned curd, pāyasa, kṛśarā, ghee, juice of kāśmarī and triphalā,",
@@ -3454,15 +3434,15 @@
       "adhyaya": 13,
       "verse_number": "67",
       "sort_order": 67,
-      "meter": "Padya",
-      "sanskrit_devanagari": "द्राक्षारसं पीलुरसं जलमुष्णमथापि वा ।\nमद्यं वा तरुणं पीत्वा मृदुकोष्ठो विरिच्यते ॥",
-      "transliteration": "drākṣārasaṃ pīlurasaṃ jalamuṣṇamathāpi vā |\nmadyaṃ vā taruṇaṃ pītvā mṛdukoṣṭho viricyate ||",
+      "sanskrit_devanagari": "द्राक्षारसं पीलुरसं जलमुष्णमथापि वा।\nमद्यं वा तरुणं पीत्वा मृदुकोष्ठो विरिच्यते॥",
+      "transliteration": "drākṣārasaṃ pīlurasaṃ jalamuṣṇamathāpi vā/\nmadyaṃ vā taruṇaṃ pītvā mṛdukoṣṭho viricyate//",
       "pada_breaks": [
-        "द्राक्षारसं पीलुरसं जलमुष्णमथापि वा ।",
-        "मद्यं वा तरुणं पीत्वा मृदुकोष्ठो विरिच्यते ॥"
+        "द्राक्षारसं पीलुरसं जलमुष्णमथापि वा।",
+        "मद्यं वा तरुणं पीत्वा मृदुकोष्ठो विरिच्यते॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.67 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "grape juice, pīlu juice, or hot water, or fresh wine — having drunk [these], one with soft bowel is purged.",
@@ -3499,15 +3479,15 @@
       "adhyaya": 13,
       "verse_number": "68",
       "sort_order": 68,
-      "meter": "Padya",
-      "sanskrit_devanagari": "विरेचयन्ति नैतानि क्रूरकोष्ठं कदाचन ।\nभवति क्रूरकोष्ठस्य ग्रहण्यत्युल्बणानिला ॥",
-      "transliteration": "virecayanti naitāni krūrakoṣṭhaṃ kadācana |\nbhavati krūrakoṣṭhasya grahaṇyatyulbaṇānilā ||",
+      "sanskrit_devanagari": "विरेचयन्ति नैतानि क्रूरकोष्ठं कदाचन।\nभवति क्रूरकोष्ठस्य ग्रहण्यत्युल्बणानिला॥",
+      "transliteration": "virecayanti naitāni krūrakoṣṭhaṃ kadācana/\nbhavati krūrakoṣṭhasya grahaṇyatyulbaṇānilā//",
       "pada_breaks": [
-        "विरेचयन्ति नैतानि क्रूरकोष्ठं कदाचन ।",
-        "भवति क्रूरकोष्ठस्य ग्रहण्यत्युल्बणानिला ॥"
+        "विरेचयन्ति नैतानि क्रूरकोष्ठं कदाचन।",
+        "भवति क्रूरकोष्ठस्य ग्रहण्यत्युल्बणानिला॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.68 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "These never purge one with hard bowel; the grahaṇī of the hard-bowelled has excessively strong vāta.",
@@ -3544,15 +3524,15 @@
       "adhyaya": 13,
       "verse_number": "69",
       "sort_order": 69,
-      "meter": "Padya",
-      "sanskrit_devanagari": "उदीर्णपित्ताऽल्पकफा ग्रहणी मन्दमारुता ।\nमृदुकोष्ठस्य तस्मात् स सुविरेच्यो नरः स्मृतः ॥",
-      "transliteration": "udīrṇapittā’lpakaphā grahaṇī mandamārutā |\nmṛdukoṣṭhasya tasmāt sa suvirecyo naraḥ smṛtaḥ ||",
+      "sanskrit_devanagari": "उदीर्णपित्ता अल्पकफा ग्रहणी मन्दमारुता।\nमृदुकोष्ठस्य तस्मात् स सुविरेच्यो नरः स्मृतः॥",
+      "transliteration": "udīrṇapittā 'alpakaphā grahaṇī mandamārutā/\nmṛdukoṣṭhasya tasmāt sa suvirecyo naraḥ smṛtaḥ//",
       "pada_breaks": [
-        "उदीर्णपित्ताऽल्पकफा ग्रहणी मन्दमारुता ।",
-        "मृदुकोष्ठस्य तस्मात् स सुविरेच्यो नरः स्मृतः ॥"
+        "उदीर्णपित्ता अल्पकफा ग्रहणी मन्दमारुता।",
+        "मृदुकोष्ठस्य तस्मात् स सुविरेच्यो नरः स्मृतः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.69 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The grahaṇī of the soft-bowelled has excited pitta, little kapha and slow vāta; therefore that man is remembered as easily purged.",
@@ -3589,15 +3569,15 @@
       "adhyaya": 13,
       "verse_number": "70",
       "sort_order": 70,
-      "meter": "Padya",
-      "sanskrit_devanagari": "उदीर्णपित्ता ग्रहणी यस्य चाग्निबलं महत् ।\nभस्मीभवति तस्याशु स्नेहः पीतोऽग्नितेजसा ॥",
-      "transliteration": "udīrṇapittā grahaṇī yasya cāgnibalaṃ mahat |\nbhasmībhavati tasyāśu snehaḥ pīto’gnitejasā ||",
+      "sanskrit_devanagari": "उदीर्णपित्ता ग्रहणी यस्य चाग्निबलं महत्।\nभस्मीभवति तस्याशु स्नेहः पीतोऽग्नितेजसा॥",
+      "transliteration": "udīrṇapittā grahaṇī yasya cāgnibalaṃ mahat/\nbhasmībhavati tasyāśu snehaḥ pīto 'agnitejasā//",
       "pada_breaks": [
-        "उदीर्णपित्ता ग्रहणी यस्य चाग्निबलं महत् ।",
-        "भस्मीभवति तस्याशु स्नेहः पीतोऽग्नितेजसा ॥"
+        "उदीर्णपित्ता ग्रहणी यस्य चाग्निबलं महत्।",
+        "भस्मीभवति तस्याशु स्नेहः पीतोऽग्नितेजसा॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.70 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "In one whose grahaṇī has excited pitta and whose digestive-fire strength is great, sneha drunk quickly becomes ashes by the heat of [his] fire.",
@@ -3634,15 +3614,15 @@
       "adhyaya": 13,
       "verse_number": "71",
       "sort_order": 71,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स जग्ध्वा स्नेहमात्रां तामोजः प्रक्षारयन् बली ।\nस्नेहाग्निरुत्तमां तृष्णां सोपसर्गामुदीरयेत् ॥",
-      "transliteration": "sa jagdhvā snehamātrāṃ tāmojaḥ prakṣārayan balī |\nsnehāgniruttamāṃ tṛṣṇāṃ sopasargāmudīrayet ||",
+      "sanskrit_devanagari": "स जग्ध्वा स्नेहमात्रां तामोजः प्रक्षारयन् बली।\nस्नेहाग्निरुत्तमां तृष्णां सोपसर्गामुदीरयेत्॥",
+      "transliteration": "sa jagdhvā snehamātrāṃ tāmojaḥ prakṣārayan balī/\nsnehāgniruttamāṃ tṛṣṇāṃ sopasargāmudīrayet//",
       "pada_breaks": [
-        "स जग्ध्वा स्नेहमात्रां तामोजः प्रक्षारयन् बली ।",
-        "स्नेहाग्निरुत्तमां तृष्णां सोपसर्गामुदीरयेत् ॥"
+        "स जग्ध्वा स्नेहमात्रां तामोजः प्रक्षारयन् बली।",
+        "स्नेहाग्निरुत्तमां तृष्णां सोपसर्गामुदीरयेत्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.71 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "That strong [fire], having consumed that dose of sneha and depleting ojas, the sneha-fire, would provoke supreme thirst with complications.",
@@ -3679,17 +3659,16 @@
       "adhyaya": 13,
       "verse_number": "72",
       "sort_order": 72,
-      "meter": "Padya",
-      "sanskrit_devanagari": "नालं स्नेहसमृद्धस्य शमायान्नं सुगुर्वपि ।\nस चेत् सुशीतं सलिलं नासादयति दह्यते ।\nयथैवाशीविषः कक्षमध्यगः स्वविषाग्निना ॥",
-      "transliteration": "nālaṃ snehasamṛddhasya śamāyānnaṃ sugurvapi |\nsa cet suśītaṃ salilaṃ nāsādayati dahyate |\nyathaivāśīviṣaḥ kakṣamadhyagaḥ svaviṣāgninā ||",
+      "sanskrit_devanagari": "नालं स्नेहसमृद्धस्य शमायान्नं सुगुर्वपि।\nस चेत् सुशीतं सलिलं नासादयति दह्यते।\nयथैवाशीविषः कक्षमध्यगः स्वविषाग्निना॥",
+      "transliteration": "nālaṃ snehasamṛddhasya śamāyānnaṃ sugurvapi/\nsa cet suśītaṃ salilaṃ nāsādayati dahyate/\nyathaivāśīviṣaḥ kakṣamadhyagaḥ svaviṣāgninā//",
       "pada_breaks": [
-        "नालं स्नेहसमृद्धस्य शमायान्नं सुगुर्वपि ।",
-        "स चेत् सुशीतं सलिलं नासादयति दह्यते ।",
-        "यथैवाशीविषः कक्षमध्यगः स्वविषाग्निना ॥"
+        "नालं स्नेहसमृद्धस्य शमायान्नं सुगुर्वपि।",
+        "स चेत् सुशीतं सलिलं नासादयति दह्यते।",
+        "यथैवाशीविषः कक्षमध्यगः स्वविषाग्निना॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.72 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Three-line verse as numbered in both sources.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Food, even very heavy, is not enough to pacify one overwhelmed by sneha; if he does not obtain very cold water, he burns, just as a venomous snake in the midst of dry grass [burns] by its own venom-fire.",
@@ -3734,15 +3713,15 @@
       "adhyaya": 13,
       "verse_number": "73",
       "sort_order": 73,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अजीर्णे यदि तु स्नेहे तृष्णा स्याच्छर्दयेद्भिषक् ।\nशीतोदकं पुनः पीत्वा भुक्त्वा रूक्षान्नमुल्लिखेत् ॥",
-      "transliteration": "ajīrṇe yadi tu snehe tṛṣṇā syācchardayedbhiṣak |\nśītodakaṃ punaḥ pītvā bhuktvā rūkṣānnamullikhet ||",
+      "sanskrit_devanagari": "अजीर्णे यदि तु स्नेहे तृष्णा स्याच्छर्दयेद्भिषक्।\nशीतोदकं पुनः पीत्वा भुक्त्वा रूक्षान्नमुल्लिखेत्॥",
+      "transliteration": "ajīrṇe yadi tu snehe tṛṣṇā syācchardayedbhiṣak/\nśītodakaṃ punaḥ pītvā bhuktvā rūkṣānnamullikhet//",
       "pada_breaks": [
-        "अजीर्णे यदि तु स्नेहे तृष्णा स्याच्छर्दयेद्भिषक् ।",
-        "शीतोदकं पुनः पीत्वा भुक्त्वा रूक्षान्नमुल्लिखेत् ॥"
+        "अजीर्णे यदि तु स्नेहे तृष्णा स्याच्छर्दयेद्भिषक्।",
+        "शीतोदकं पुनः पीत्वा भुक्त्वा रूक्षान्नमुल्लिखेत्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.73 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "But if thirst arises while sneha is undigested, the physician should cause vomiting; having drunk cold water again and eaten dry food, he should vomit [it] out.",
@@ -3783,16 +3762,15 @@
       "adhyaya": 13,
       "verse_number": "74",
       "sort_order": 74,
-      "meter": "Padya",
-      "sanskrit_devanagari": "न सर्पिः केवलं पित्ते पेयं सामे विशेषतः ।\nसर्वं ह्यनुरजेद्देहं हत्वा सञ्ज्ञां च मारयेत् ॥",
-      "transliteration": "na sarpiḥ kevalaṃ pitte peyaṃ sāme viśeṣataḥ |\nsarvaṃ hyanurajeddehaṃ hatvā sañjñāṃ ca mārayet ||",
+      "sanskrit_devanagari": "न सर्पिः केवलं पित्ते सामे विशेषतः।\nसर्वं ह्यनुरजेद्देहं हन्त्वा संज्ञां च मारयेत्॥",
+      "transliteration": "na sarpiḥ kevalaṃ pitte sāme viśeṣataḥ/\nsarvaṃ hyanurajeddehaṃ hantvā saṃjñāṃ ca mārayet//",
       "pada_breaks": [
-        "न सर्पिः केवलं पित्ते पेयं सामे विशेषतः ।",
-        "सर्वं ह्यनुरजेद्देहं हत्वा सञ्ज्ञां च मारयेत् ॥"
+        "न सर्पिः केवलं पित्ते सामे विशेषतः।",
+        "सर्वं ह्यनुरजेद्देहं हन्त्वा संज्ञां च मारयेत्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.74 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "peyaṃ sāme viśeṣataḥ and hatvā per Charaka Samhita Online; caraka.net reads sāme viśeṣataḥ (no peyaṃ) and hantvā saṃjñāṃ — genuine variants, verify against NSP 1941/SARIT. Footnote marker [1] after dehaṃ in Charaka Samhita Online omitted.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Pure ghee should not be drunk in pitta, especially when sāma (with āma); for it would spread through the whole body and, destroying consciousness, would kill.",
@@ -3829,16 +3807,15 @@
       "adhyaya": 13,
       "verse_number": "75",
       "sort_order": 75,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तन्द्रा सोत्क्लेश आनाहो ज्वरः स्तम्भो विसञ्ज्ञता ।\nकुष्ठानि कण्डूः पाण्डुत्वं शोफार्शांस्यरुचिस्तृषा ॥",
-      "transliteration": "tandrā sotkleśa ānāho jvaraḥ stambho visañjñatā |\nkuṣṭhāni kaṇḍūḥ pāṇḍutvaṃ śophārśāṃsyarucistṛṣā ||",
+      "sanskrit_devanagari": "तन्द्रा सोत्क्लेश आनाहो ज्वरः स्तम्भो विसंज्ञता।\nकुष्ठानि कण्डूः पाण्डुत्वं शोफार्शांस्यरुचिस्तृषा॥",
+      "transliteration": "tandrā sotkleśa ānāho jvaraḥ stambho visaṃjñatā/\nkuṣṭhāni kaṇḍūḥ pāṇḍutvaṃ śophārśāṃsyarucistṛṣā//",
       "pada_breaks": [
-        "तन्द्रा सोत्क्लेश आनाहो ज्वरः स्तम्भो विसञ्ज्ञता ।",
-        "कुष्ठानि कण्डूः पाण्डुत्वं शोफार्शांस्यरुचिस्तृषा ॥"
+        "तन्द्रा सोत्क्लेश आनाहो ज्वरः स्तम्भो विसंज्ञता।",
+        "कुष्ठानि कण्डूः पाण्डुत्वं शोफार्शांस्यरुचिस्तृषा॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.75 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "visañjñatā per Charaka Samhita Online; caraka.net writes visaṃjñatā — orthographic variant. Footnote marker [2] after tandrā omitted.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Drowsiness, nausea, ānāha, fever, stiffness, unconsciousness, kuṣṭhas, itching, pallor, swelling, piles, anorexia, thirst,",
@@ -3875,15 +3852,15 @@
       "adhyaya": 13,
       "verse_number": "76",
       "sort_order": 76,
-      "meter": "Padya",
-      "sanskrit_devanagari": "जठरं ग्रहणीदोषाः स्तैमित्यं वाक्यनिग्रहः ।\nशूलमामप्रदोषाश्च जायन्ते स्नेहविभ्रमात् ॥",
-      "transliteration": "jaṭharaṃ grahaṇīdoṣāḥ staimityaṃ vākyanigrahaḥ |\nśūlamāmapradoṣāśca jāyante snehavibhramāt ||",
+      "sanskrit_devanagari": "जठरं ग्रहणीदोषाः स्तैमित्यं वाक्यनिग्रहः।\nशूलमामप्रदोषाश्च जायन्ते स्नेहविभ्रमात्॥",
+      "transliteration": "jaṭharaṃ grahaṇīdoṣāḥ staimityaṃ vākyanigrahaḥ/\nśūlamāmapradoṣāśca jāyante snehavibhramāt//",
       "pada_breaks": [
-        "जठरं ग्रहणीदोषाः स्तैमित्यं वाक्यनिग्रहः ।",
-        "शूलमामप्रदोषाश्च जायन्ते स्नेहविभ्रमात् ॥"
+        "जठरं ग्रहणीदोषाः स्तैमित्यं वाक्यनिग्रहः।",
+        "शूलमामप्रदोषाश्च जायन्ते स्नेहविभ्रमात्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.76 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "abdominal disease, grahaṇī disorders, dullness/wetness (staimitya), obstruction of speech, colic and āma disorders arise from faulty use of sneha.",
@@ -3924,16 +3901,15 @@
       "adhyaya": 13,
       "verse_number": "77",
       "sort_order": 77,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तत्राप्युल्लेखनं शस्तं स्वेदः कालप्रतीक्षणम् ।\nप्रति प्रति व्याधिबलं बुद्ध्वा स्रंसनमेव च ॥",
-      "transliteration": "tatrāpyullekhanaṃ śastaṃ svedaḥ kālapratīkṣaṇam |\nprati prati vyādhibalaṃ buddhvā sraṃsanameva ca ||",
+      "sanskrit_devanagari": "तत्रप्युल्लेखनं शस्तं स्वेदः कालप्रतीक्षणम्।\nप्रति प्रति व्याधिबलं बुद्ध्वा स्रंसनमेव च॥",
+      "transliteration": "tatrapyullekhanaṃ śastaṃ svedaḥ kālapratīkṣaṇam/\nprati prati vyādhibalaṃ buddhvā sraṃsanameva ca//",
       "pada_breaks": [
-        "तत्राप्युल्लेखनं शस्तं स्वेदः कालप्रतीक्षणम् ।",
-        "प्रति प्रति व्याधिबलं बुद्ध्वा स्रंसनमेव च ॥"
+        "तत्रप्युल्लेखनं शस्तं स्वेदः कालप्रतीक्षणम्।",
+        "प्रति प्रति व्याधिबलं बुद्ध्वा स्रंसनमेव च॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.77 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "tatrāpyullekhanam per Charaka Samhita Online; caraka.net reads tatrapyullekhanam — verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "There too, vomiting (ullekhaṇa) is praised, sudation, waiting for the [right] time, and also purgation (sraṃsana), having understood the strength of disease in each case.",
@@ -3970,15 +3946,15 @@
       "adhyaya": 13,
       "verse_number": "78",
       "sort_order": 78,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तक्रारिष्टप्रयोगश्च रूक्षपानान्नसेवनम् ।\nमूत्राणां त्रिफलायाश्च स्नेहव्यापत्तिभेषजम् ॥",
-      "transliteration": "takrāriṣṭaprayogaśca rūkṣapānānnasevanam |\nmūtrāṇāṃ triphalāyāśca snehavyāpattibheṣajam ||",
+      "sanskrit_devanagari": "तक्रारिष्टप्रयोगश्च रूक्षपानान्नसेवनम्।\nमूत्राणां त्रिफलायाश्च स्नेहव्यापत्तिभेषजम्॥",
+      "transliteration": "takrāriṣṭaprayogaśca rūkṣapānānnasevanam/\nmūtrāṇāṃ triphalāyāśca snehavyāpattibheṣajam//",
       "pada_breaks": [
-        "तक्रारिष्टप्रयोगश्च रूक्षपानान्नसेवनम् ।",
-        "मूत्राणां त्रिफलायाश्च स्नेहव्यापत्तिभेषजम् ॥"
+        "तक्रारिष्टप्रयोगश्च रूक्षपानान्नसेवनम्।",
+        "मूत्राणां त्रिफलायाश्च स्नेहव्यापत्तिभेषजम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.78 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Use of buttermilk and ariṣṭa, resort to dry drink and food, [use] of urines and triphalā — [this is] the remedy for complications of sneha.",
@@ -4015,15 +3991,15 @@
       "adhyaya": 13,
       "verse_number": "79",
       "sort_order": 79,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अकाले चाहितश्चैव मात्रया न च योजितः ।\nस्नेहो मिथ्योपचाराच्च व्यापद्येतातिसेवितः ॥",
-      "transliteration": "akāle cāhitaścaiva mātrayā na ca yojitaḥ |\nsneho mithyopacārācca vyāpadyetātisevitaḥ ||",
+      "sanskrit_devanagari": "अकाले चाहितश्चैव मात्रया न च योजितः।\nस्नेहो मिथ्योपचाराच्च व्यापद्येतातिसेवितः॥",
+      "transliteration": "akāle cāhitaścaiva mātrayā na ca yojitaḥ/\nsneho mithyopacārācca vyāpadyetātisevitaḥ//",
       "pada_breaks": [
-        "अकाले चाहितश्चैव मात्रया न च योजितः ।",
-        "स्नेहो मिथ्योपचाराच्च व्यापद्येतातिसेवितः ॥"
+        "अकाले चाहितश्चैव मात्रया न च योजितः।",
+        "स्नेहो मिथ्योपचाराच्च व्यापद्येतातिसेवितः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.79 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Sneha employed at the wrong time, unsuitable, not in [proper] dose, from improper regimen, and excessively used, would cause complications.",
@@ -4060,15 +4036,15 @@
       "adhyaya": 13,
       "verse_number": "80",
       "sort_order": 80,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्नेहात् प्रस्कन्दनं जन्तुस्त्रिरात्रोपरतः पिबेत् ।\nस्नेहवद्द्रवमुष्णं च त्र्यहं भुक्त्वा रसौदनम् ॥",
-      "transliteration": "snehāt praskandanaṃ jantustrirātroparataḥ pibet |\nsnehavaddravamuṣṇaṃ ca tryahaṃ bhuktvā rasaudanam ||",
+      "sanskrit_devanagari": "स्नेहात् प्रस्कन्दनं जन्तुस्त्रिरात्रोपरतः पिबेत्।\nस्नेहवद्द्रवमुष्णं च त्र्यहं भुक्त्वा रसौदनम्॥",
+      "transliteration": "snehāt praskandanaṃ jantustrirātroparataḥ pibet/\nsnehavaddravamuṣṇaṃ ca tryahaṃ bhuktvā rasaudanam//",
       "pada_breaks": [
-        "स्नेहात् प्रस्कन्दनं जन्तुस्त्रिरात्रोपरतः पिबेत् ।",
-        "स्नेहवद्द्रवमुष्णं च त्र्यहं भुक्त्वा रसौदनम् ॥"
+        "स्नेहात् प्रस्कन्दनं जन्तुस्त्रिरात्रोपरतः पिबेत्।",
+        "स्नेहवद्द्रवमुष्णं च त्र्यहं भुक्त्वा रसौदनम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.80 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "After oleation, a person desiring purgation (praskandana) should drink [purgative] after resting three nights; and having eaten meat-soup rice (rasaudana) that is liquid, hot and with sneha, for three days,",
@@ -4105,15 +4081,15 @@
       "adhyaya": 13,
       "verse_number": "81",
       "sort_order": 81,
-      "meter": "Padya",
-      "sanskrit_devanagari": "एकाहोपरतस्तद्वद्भुक्त्वा प्रच्छर्दनं पिबेत् ।\nस्यात्त्वसंशोधनार्थीये वृत्तिः स्नेहे विरिक्तवत् ॥",
-      "transliteration": "ekāhoparatastadvadbhuktvā pracchardanaṃ pibet |\nsyāttvasaṃśodhanārthīye vṛttiḥ snehe viriktavat ||",
+      "sanskrit_devanagari": "एकाहोपरतस्तद्वद्भुक्त्वा प्रच्छर्दनं पिबेत्।\nस्यात्त्वसंशोधनार्थीये वृत्तिः स्नेहे विरिक्तवत्॥",
+      "transliteration": "ekāhoparatastadvadbhuktvā pracchardanaṃ pibet/\nsyāttvasaṃśodhanārthīye vṛttiḥ snehe viriktavat//",
       "pada_breaks": [
-        "एकाहोपरतस्तद्वद्भुक्त्वा प्रच्छर्दनं पिबेत् ।",
-        "स्यात्त्वसंशोधनार्थीये वृत्तिः स्नेहे विरिक्तवत् ॥"
+        "एकाहोपरतस्तद्वद्भुक्त्वा प्रच्छर्दनं पिबेत्।",
+        "स्यात्त्वसंशोधनार्थीये वृत्तिः स्नेहे विरिक्तवत्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.81 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "likewise, one desiring emesis should drink [emetic] after resting one day and eating [such food]. In sneha [for purification], the regimen should be as for one purged.",
@@ -4150,16 +4126,15 @@
       "adhyaya": 13,
       "verse_number": "82",
       "sort_order": 82,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्नेहद्विषः स्नेहनित्या मृदुकोष्ठाश्च ये नराः ।\nक्लेशासहा मद्यनित्यास्तेषामिष्टा विचारणा ॥",
-      "transliteration": "snehadviṣaḥ snehanityā mṛdukoṣṭhāśca ye narāḥ |\nkleśāsahā madyanityāsteṣāmiṣṭā vicāraṇā ||",
+      "sanskrit_devanagari": "स्नेहद्विषः स्नेहवित्या मृदुकोष्ठाश्च ये नराः।\nक्लेशासहा मद्यनित्यास्तेषामिष्टा विचारणा॥",
+      "transliteration": "snehadviṣaḥ snehavityā mṛdukoṣṭhāśca ye narāḥ/\nkleśāsahā madyanityāsteṣāmiṣṭā vicāraṇā//",
       "pada_breaks": [
-        "स्नेहद्विषः स्नेहनित्या मृदुकोष्ठाश्च ये नराः ।",
-        "क्लेशासहा मद्यनित्यास्तेषामिष्टा विचारणा ॥"
+        "स्नेहद्विषः स्नेहवित्या मृदुकोष्ठाश्च ये नराः।",
+        "क्लेशासहा मद्यनित्यास्तेषामिष्टा विचारणा॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.82 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "snehanityā per Charaka Samhita Online; caraka.net reads snehavityā — genuine variant, verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "For those who dislike sneha, who habitually take sneha [as read], who have soft bowels, who cannot bear hardship, and who habitually take wine, vicāraṇā is desired.",
@@ -4204,16 +4179,15 @@
       "adhyaya": 13,
       "verse_number": "83",
       "sort_order": 83,
-      "meter": "Padya",
-      "sanskrit_devanagari": "लावतैत्तिरमायूरहांसवाराहकौक्कुटाः ।\nगव्याजौरभ्रमात्स्याश्च रसाः स्युः स्नेहने हिताः ॥",
-      "transliteration": "lāvataittiramāyūrahāṃsavārāhakaukkuṭāḥ |\ngavyājaurabhramātsyāśca rasāḥ syuḥ snehane hitāḥ ||",
+      "sanskrit_devanagari": "लावतैत्तिरमायूरहांसवाराहकौक्कुटाः।\nगव्याजैरभ्रमात्स्याश्च रसाः स्युः स्नेहने हिताः॥",
+      "transliteration": "lāvataittiramāyūrahāṃsavārāhakaukkuṭāḥ/\ngavyājairabhramātsyāśca rasāḥ syuḥ snehane hitāḥ//",
       "pada_breaks": [
-        "लावतैत्तिरमायूरहांसवाराहकौक्कुटाः ।",
-        "गव्याजौरभ्रमात्स्याश्च रसाः स्युः स्नेहने हिताः ॥"
+        "लावतैत्तिरमायूरहांसवाराहकौक्कुटाः।",
+        "गव्याजैरभ्रमात्स्याश्च रसाः स्युः स्नेहने हिताः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.83 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "gavyājaurabhra- per Charaka Samhita Online; caraka.net reads gavyājairabhra- — genuine variant, verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Meat soups of lāva, tittira, peacock, swan, boar and cock, and of cow, goat, sheep and fish, are beneficial for oleation.",
@@ -4246,16 +4220,15 @@
       "adhyaya": 13,
       "verse_number": "84",
       "sort_order": 84,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यवकोलकुलत्थाश्च स्नेहाः सगुडशर्कराः ।\nदाडिमं दधि सव्योषं रससंयोगसङ्ग्रहः ॥",
-      "transliteration": "yavakolakulatthāśca snehāḥ saguḍaśarkarāḥ |\ndāḍimaṃ dadhi savyoṣaṃ rasasaṃyogasaṅgrahaḥ ||",
+      "sanskrit_devanagari": "यवकोलकुलत्थाश्च स्नेहाः सगुडशर्कराः।\nदाडिमं दधि सव्योषं रससंयोगसंग्रहः॥",
+      "transliteration": "yavakolakulatthāśca snehāḥ saguḍaśarkarāḥ/\ndāḍimaṃ dadhi savyoṣaṃ rasasaṃyogasaṃgrahaḥ//",
       "pada_breaks": [
-        "यवकोलकुलत्थाश्च स्नेहाः सगुडशर्कराः ।",
-        "दाडिमं दधि सव्योषं रससंयोगसङ्ग्रहः ॥"
+        "यवकोलकुलत्थाश्च स्नेहाः सगुडशर्कराः।",
+        "दाडिमं दधि सव्योषं रससंयोगसंग्रहः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.84 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "rasasaṃyogasaṅgrahaḥ per Charaka Samhita Online; caraka.net writes rasasaṃyogasaṃgrahaḥ — orthographic variant, verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Barley, kola and kulattha, snehas with jaggery and sugar, pomegranate, curd with vyoṣa — [this is] a collection of rasa combinations.",
@@ -4292,15 +4265,15 @@
       "adhyaya": 13,
       "verse_number": "85",
       "sort_order": 85,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्नेहयन्ति तिलाः पूर्वं जग्धाः सस्नेहफाणिताः ।\nकृशराश्च बहुस्नेहास्तिलकाम्बलिकास्तथा ॥",
-      "transliteration": "snehayanti tilāḥ pūrvaṃ jagdhāḥ sasnehaphāṇitāḥ |\nkṛśarāśca bahusnehāstilakāmbalikāstathā ||",
+      "sanskrit_devanagari": "स्नेहयन्ति तिलाः पूर्वं जग्धाः सस्नेहफाणिताः।\nकृशराश्चबहुस्नेहास्तिलकाम्बलिकास्तथा॥",
+      "transliteration": "snehayanti tilāḥ pūrvaṃ jagdhāḥ sasnehaphāṇitāḥ/\nkṛśarāścabahusnehāstilakāmbalikāstathā//",
       "pada_breaks": [
-        "स्नेहयन्ति तिलाः पूर्वं जग्धाः सस्नेहफाणिताः ।",
-        "कृशराश्च बहुस्नेहास्तिलकाम्बलिकास्तथा ॥"
+        "स्नेहयन्ति तिलाः पूर्वं जग्धाः सस्नेहफाणिताः।",
+        "कृशराश्चबहुस्नेहास्तिलकाम्बलिकास्तथा॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.85 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Sesame eaten first with sneha and phāṇita oleates; and kṛśarā with abundant sneha, and likewise sesame kāmbalika.",
@@ -4337,15 +4310,15 @@
       "adhyaya": 13,
       "verse_number": "86",
       "sort_order": 86,
-      "meter": "Padya",
-      "sanskrit_devanagari": "फाणितं शृङ्गवेरं च तैलं च सुरया सह ।\nपिबेद्रूक्षो भृतैर्मांसैर्जीर्णेऽश्नीयाच्च भोजनम् ॥",
-      "transliteration": "phāṇitaṃ śṛṅgaveraṃ ca tailaṃ ca surayā saha |\npibedrūkṣo bhṛtairmāṃsairjīrṇe’śnīyācca bhojanam ||",
+      "sanskrit_devanagari": "फाणितं शृङ्गवेरं च तैलं च सुरया सह।\nपिबेद्रूक्षो भृतैर्मांसैर्जीर्णेऽश्नीयाच्च भोजनम्॥",
+      "transliteration": "phāṇitaṃ śṛṅgaveraṃ ca tailaṃ ca surayā saha/\npibedrūkṣo bhṛtairmāṃsairjīrṇe 'aśnīyācca bhojanam//",
       "pada_breaks": [
-        "फाणितं शृङ्गवेरं च तैलं च सुरया सह ।",
-        "पिबेद्रूक्षो भृतैर्मांसैर्जीर्णेऽश्नीयाच्च भोजनम् ॥"
+        "फाणितं शृङ्गवेरं च तैलं च सुरया सह।",
+        "पिबेद्रूक्षो भृतैर्मांसैर्जीर्णेऽश्नीयाच्च भोजनम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.86 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "A dry person should drink phāṇita, ginger and oil with surā (wine), with roasted meats; and when digested, should eat food.",
@@ -4382,15 +4355,15 @@
       "adhyaya": 13,
       "verse_number": "87",
       "sort_order": 87,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तैलं सुराया मण्डेन वसां मज्जानमेव वा ।\nपिबन् सफाणितं क्षीरं नरः स्निह्यति वातिकः ॥",
-      "transliteration": "tailaṃ surāyā maṇḍena vasāṃ majjānameva vā |\npiban saphāṇitaṃ kṣīraṃ naraḥ snihyati vātikaḥ ||",
+      "sanskrit_devanagari": "तैलं सुराया मण्डेन वसां मज्जानमेव वा।\nपिबन् सफाणितं क्षीरं नरः स्निह्यति वातिकः॥",
+      "transliteration": "tailaṃ surāyā maṇḍena vasāṃ majjānameva vā/\npiban saphāṇitaṃ kṣīraṃ naraḥ snihyati vātikaḥ//",
       "pada_breaks": [
-        "तैलं सुराया मण्डेन वसां मज्जानमेव वा ।",
-        "पिबन् सफाणितं क्षीरं नरः स्निह्यति वातिकः ॥"
+        "तैलं सुराया मण्डेन वसां मज्जानमेव वा।",
+        "पिबन् सफाणितं क्षीरं नरः स्निह्यति वातिकः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.87 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "A vātika man drinking oil with the scum/upper part (maṇḍa) of surā, or vasā and majjā, [or] milk with phāṇita, becomes oleated.",
@@ -4427,15 +4400,15 @@
       "adhyaya": 13,
       "verse_number": "88",
       "sort_order": 88,
-      "meter": "Padya",
-      "sanskrit_devanagari": "धारोष्णं स्नेहसंयुक्तं पीत्वा सशर्करं पयः ।\nनरः स्निह्यति पीत्वा वा सरं दध्नः सफाणितम् ॥",
-      "transliteration": "dhāroṣṇaṃ snehasaṃyuktaṃ pītvā saśarkaraṃ payaḥ |\nnaraḥ snihyati pītvā vā saraṃ dadhnaḥ saphāṇitam ||",
+      "sanskrit_devanagari": "धारोष्णं स्नेहसंयुक्तं पीत्वा सशर्करं पयः।\nनरः स्निह्यति पीत्वा वा सरं दध्नः सफाणितम्॥",
+      "transliteration": "dhāroṣṇaṃ snehasaṃyuktaṃ pītvā saśarkaraṃ payaḥ/\nnaraḥ snihyati pītvā vā saraṃ dadhnaḥ saphāṇitam//",
       "pada_breaks": [
-        "धारोष्णं स्नेहसंयुक्तं पीत्वा सशर्करं पयः ।",
-        "नरः स्निह्यति पीत्वा वा सरं दध्नः सफाणितम् ॥"
+        "धारोष्णं स्नेहसंयुक्तं पीत्वा सशर्करं पयः।",
+        "नरः स्निह्यति पीत्वा वा सरं दध्नः सफाणितम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.88 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Having drunk milk that is warm from the udder (dhāroṣṇa), combined with sneha and with sugar, a man becomes oleated; or having drunk the cream (sara) of curd with phāṇita.",
@@ -4472,15 +4445,15 @@
       "adhyaya": 13,
       "verse_number": "89",
       "sort_order": 89,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पाञ्चप्रसृतिकी पेया पायसो माषमिश्रकः ।\nक्षीरसिद्धो बहुस्नेहः स्नेहयेदचिरान्नरम् ॥",
-      "transliteration": "pāñcaprasṛtikī peyā pāyaso māṣamiśrakaḥ |\nkṣīrasiddho bahusnehaḥ snehayedacirānnaram ||",
+      "sanskrit_devanagari": "पाञ्चप्रसृतिकी पेया पायसो माषमिश्रकः।\nक्षीरसिद्धो बहुस्नेहः स्नेहयेदचिरान्नरम्॥",
+      "transliteration": "pāñcaprasṛtikī peyā pāyaso māṣamiśrakaḥ/\nkṣīrasiddho bahusnehaḥ snehayedacirānnaram//",
       "pada_breaks": [
-        "पाञ्चप्रसृतिकी पेया पायसो माषमिश्रकः ।",
-        "क्षीरसिद्धो बहुस्नेहः स्नेहयेदचिरान्नरम् ॥"
+        "पाञ्चप्रसृतिकी पेया पायसो माषमिश्रकः।",
+        "क्षीरसिद्धो बहुस्नेहः स्नेहयेदचिरान्नरम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.89 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Pāñcaprasṛtikī peyā (gruel), pāyasa mixed with māṣa, cooked in milk with abundant sneha, oleates a man quickly.",
@@ -4517,16 +4490,17 @@
       "adhyaya": 13,
       "verse_number": "90",
       "sort_order": 90,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सर्पिस्तैलवसामज्जातण्डुलप्रसृतैः शृ(कृ)ता ।\nपाञ्चप्रसृतिकी पेया पेया स्नेहनमिच्छता ॥",
-      "transliteration": "sarpistailavasāmajjātaṇḍulaprasṛtaiḥ śṛ(kṛ)tā |\npāñcaprasṛtikī peyā peyā snehanamicchatā ||",
+      "sanskrit_devanagari": "सर्पिस्तैलवसामज्जातण्डुलप्रसृतैः शृ(कृ)ता।\nपाञ्चप्रसृतिकी पेया पेया स्नेहनमिच्छता॥\n(शौकरो वा रसः स्निग्धः सर्पिर्लवणसंयुतः।\nपीतो द्विर्वासरे यत्नात् स्नेहयेदचिरान्नरम्॥1॥)",
+      "transliteration": "sarpistailavasāmajjātaṇḍulaprasṛtaiḥ śṛ(kṛ)tā/\npāñcaprasṛtikī peyā peyā snehanamicchatā//\n(śaukaro vā rasaḥ snigdhaḥ sarpirlavaṇasaṃyutaḥ/\npīto dvirvāsare yatnāt snehayedacirānnaram//1//)",
       "pada_breaks": [
-        "सर्पिस्तैलवसामज्जातण्डुलप्रसृतैः शृ(कृ)ता ।",
-        "पाञ्चप्रसृतिकी पेया पेया स्नेहनमिच्छता ॥"
+        "सर्पिस्तैलवसामज्जातण्डुलप्रसृतैः शृ(कृ)ता।",
+        "पाञ्चप्रसृतिकी पेया पेया स्नेहनमिच्छता॥",
+        "(शौकरो वा रसः स्निग्धः सर्पिर्लवणसंयुतः।",
+        "पीतो द्विर्वासरे यत्नात् स्नेहयेदचिरान्नरम्॥1॥)"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.90 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Parenthetical (kṛ) in śṛ(kṛ)tā retained as printed in both sources. Parenthetical interpolated verse following in both sources (śaukaro vā rasaḥ snigdhaḥ sarpirlavaṇasaṃyutaḥ | pīto dvirvāsare yatnāt snehayedacirānnaram ||1||) excluded from verse count; verify status against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Pāñcaprasṛtikī peyā cooked with prasṛtas of ghee, oil, vasā, majjā and rice should be drunk by one desiring oleation.",
@@ -4559,15 +4533,15 @@
       "adhyaya": 13,
       "verse_number": "91",
       "sort_order": 91,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ग्राम्यानूपौदकं मांसं गुडं दधि पयस्तिलान् ।\nकुष्ठी शोथी प्रमेही च स्नेहने न प्रयोजयेत् ॥",
-      "transliteration": "grāmyānūpaudakaṃ māṃsaṃ guḍaṃ dadhi payastilān |\nkuṣṭhī śothī pramehī ca snehane na prayojayet ||",
+      "sanskrit_devanagari": "ग्राम्यानूपौदकं मांसं गुडं दधि पयस्तिलान्।\nकुष्ठी शोथी प्रमेही च स्नेहने न प्रयोजयेत्॥",
+      "transliteration": "grāmyānūpaudakaṃ māṃsaṃ guḍaṃ dadhi payastilān/\nkuṣṭhī śothī pramehī ca snehane na prayojayet//",
       "pada_breaks": [
-        "ग्राम्यानूपौदकं मांसं गुडं दधि पयस्तिलान् ।",
-        "कुष्ठी शोथी प्रमेही च स्नेहने न प्रयोजयेत् ॥"
+        "ग्राम्यानूपौदकं मांसं गुडं दधि पयस्तिलान्।",
+        "कुष्ठी शोथी प्रमेही च स्नेहने न प्रयोजयेत्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.91 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "One with kuṣṭha, swelling or prameha should not employ for oleation meat of domestic, marshy and aquatic [animals], jaggery, curd, milk and sesame.",
@@ -4604,15 +4578,15 @@
       "adhyaya": 13,
       "verse_number": "92",
       "sort_order": 92,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्नेहैर्यथार्हं तान् सिद्धैः स्नेहयेदविकारिभिः ।\nपिप्पलीभिर्हरीतक्या सिद्धैस्त्रिफलयाऽपि वा ॥",
-      "transliteration": "snehairyathārhaṃ tān siddhaiḥ snehayedavikāribhiḥ |\npippalībhirharītakyā siddhaistriphalayā’pi vā ||",
+      "sanskrit_devanagari": "स्नेहैर्यथार्हं तान् सिद्धैः स्नेहयेदविकारिभिः।\nपिप्पलीभिर्हरीतक्या सिद्धैस्त्रिफलया अपि वा॥",
+      "transliteration": "snehairyathārhaṃ tān siddhaiḥ snehayedavikāribhiḥ/\npippalībhirharītakyā siddhaistriphalayā 'api vā//",
       "pada_breaks": [
-        "स्नेहैर्यथार्हं तान् सिद्धैः स्नेहयेदविकारिभिः ।",
-        "पिप्पलीभिर्हरीतक्या सिद्धैस्त्रिफलयाऽपि वा ॥"
+        "स्नेहैर्यथार्हं तान् सिद्धैः स्नेहयेदविकारिभिः।",
+        "पिप्पलीभिर्हरीतक्या सिद्धैस्त्रिफलया अपि वा॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.92 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "He should oleate them, as appropriate, with snehas cooked with non-harmful [substances], with pippalīs, with harītakī, or cooked with triphalā.",
@@ -4649,15 +4623,15 @@
       "adhyaya": 13,
       "verse_number": "93",
       "sort_order": 93,
-      "meter": "Padya",
-      "sanskrit_devanagari": "द्राक्षामलकयूषाभ्यां दध्ना चाम्लेन साधयेत् ।\nव्योषगर्भं भिषक् स्नेहं पीत्वा स्निह्यति तं नरः ॥",
-      "transliteration": "drākṣāmalakayūṣābhyāṃ dadhnā cāmlena sādhayet |\nvyoṣagarbhaṃ bhiṣak snehaṃ pītvā snihyati taṃ naraḥ ||",
+      "sanskrit_devanagari": "द्राक्षामलकयूषाभ्यां दध्ना चाम्लेन साधयेत्।\nव्योषगर्भं भिषक् स्नेहं पीत्वा स्निह्यति तं नरः॥",
+      "transliteration": "drākṣāmalakayūṣābhyāṃ dadhnā cāmlena sādhayet/\nvyoṣagarbhaṃ bhiṣak snehaṃ pītvā snihyati taṃ naraḥ//",
       "pada_breaks": [
-        "द्राक्षामलकयूषाभ्यां दध्ना चाम्लेन साधयेत् ।",
-        "व्योषगर्भं भिषक् स्नेहं पीत्वा स्निह्यति तं नरः ॥"
+        "द्राक्षामलकयूषाभ्यां दध्ना चाम्लेन साधयेत्।",
+        "व्योषगर्भं भिषक् स्नेहं पीत्वा स्निह्यति तं नरः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.93 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The physician should prepare sneha with grape and āmalaka soups and sour curd, containing vyoṣa inside; having drunk it, that man becomes oleated.",
@@ -4694,15 +4668,15 @@
       "adhyaya": 13,
       "verse_number": "94",
       "sort_order": 94,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यवकोलकुलत्थानां रसाः क्षारः सुरा दधि ।\nक्षीरसर्पिश्च तत् सिद्धं स्नेहनीयं घृतोत्तमम् ॥",
-      "transliteration": "yavakolakulatthānāṃ rasāḥ kṣāraḥ surā dadhi |\nkṣīrasarpiśca tat siddhaṃ snehanīyaṃ ghṛtottamam ||",
+      "sanskrit_devanagari": "यवकोलकुलत्थानां रसाः क्षारः सुरा दधि।\nक्षीरसर्पिश्च तत् सिद्धं स्नेहनीयं घृतोत्तमम्॥",
+      "transliteration": "yavakolakulatthānāṃ rasāḥ kṣāraḥ surā dadhi/\nkṣīrasarpiśca tat siddhaṃ snehanīyaṃ ghṛtottamam//",
       "pada_breaks": [
-        "यवकोलकुलत्थानां रसाः क्षारः सुरा दधि ।",
-        "क्षीरसर्पिश्च तत् सिद्धं स्नेहनीयं घृतोत्तमम् ॥"
+        "यवकोलकुलत्थानां रसाः क्षारः सुरा दधि।",
+        "क्षीरसर्पिश्च तत् सिद्धं स्नेहनीयं घृतोत्तमम्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.94 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Soups of barley, kola and kulattha, alkali (kṣāra), surā, curd, milk and ghee — ghee cooked with that is the best ghee for oleation.",
@@ -4739,15 +4713,15 @@
       "adhyaya": 13,
       "verse_number": "95",
       "sort_order": 95,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तैलमज्जवसासर्पिर्बदरत्रिफलारसैः ।\nयोनिशुक्रप्रदोषेषु साधयित्वा प्रयोजयेत् ॥",
-      "transliteration": "tailamajjavasāsarpirbadaratriphalārasaiḥ |\nyoniśukrapradoṣeṣu sādhayitvā prayojayet ||",
+      "sanskrit_devanagari": "तैलमज्जवसासर्पिर्बदरत्रिफलारसैः।\nयोनिशुक्रप्रदोषेषु साधयित्वा प्रयोजयेत्॥",
+      "transliteration": "tailamajjavasāsarpirbadaratriphalārasaiḥ/\nyoniśukrapradoṣeṣu sādhayitvā prayojayet//",
       "pada_breaks": [
-        "तैलमज्जवसासर्पिर्बदरत्रिफलारसैः ।",
-        "योनिशुक्रप्रदोषेषु साधयित्वा प्रयोजयेत् ॥"
+        "तैलमज्जवसासर्पिर्बदरत्रिफलारसैः।",
+        "योनिशुक्रप्रदोषेषु साधयित्वा प्रयोजयेत्॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.95 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Having prepared oil, majjā, vasā and ghee with juices of badara and triphalā, he should employ [them] in disorders of yoni and śukra.",
@@ -4784,15 +4758,15 @@
       "adhyaya": 13,
       "verse_number": "96",
       "sort_order": 96,
-      "meter": "Padya",
-      "sanskrit_devanagari": "गृह्णात्यम्बु यथा वस्त्रं प्रस्रवत्यधिकं यथा ।\nयथाग्नि जीर्यति स्नेहस्तथा स्रवति चाधिकः ॥",
-      "transliteration": "gṛhṇātyambu yathā vastraṃ prasravatyadhikaṃ yathā |\nyathāgni jīryati snehastathā sravati cādhikaḥ ||",
+      "sanskrit_devanagari": "गृह्णात्यम्बु यथा वस्त्रं प्रस्रवत्यधिकं यथा।\nयथाग्नि जीर्यति स्नेहस्तथा स्रवति चाधिकः॥",
+      "transliteration": "gṛhṇātyambu yathā vastraṃ prasravatyadhikaṃ yathā/\nyathāgni jīryati snehastathā sravati cādhikaḥ//",
       "pada_breaks": [
-        "गृह्णात्यम्बु यथा वस्त्रं प्रस्रवत्यधिकं यथा ।",
-        "यथाग्नि जीर्यति स्नेहस्तथा स्रवति चाधिकः ॥"
+        "गृह्णात्यम्बु यथा वस्त्रं प्रस्रवत्यधिकं यथा।",
+        "यथाग्नि जीर्यति स्नेहस्तथा स्रवति चाधिकः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.96 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "As cloth takes up water and lets the excess flow out, so sneha is digested by fire and the excess flows out.",
@@ -4829,16 +4803,15 @@
       "adhyaya": 13,
       "verse_number": "97",
       "sort_order": 97,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यथा वाऽऽक्लेद्य मृत्पिण्डमासिक्तं त्वरया जलम् ।\nस्रवति स्रंसते स्नेहस्तथा त्वरितसेवितः ॥",
-      "transliteration": "yathā vā’’kledya mṛtpiṇḍamāsiktaṃ tvarayā jalam |\nsravati sraṃsate snehastathā tvaritasevitaḥ ||",
+      "sanskrit_devanagari": "यथा वा++आक्लेद्य मृत्पिण्डमासिक्तं त्वरया जलम्।\nस्रवति स्रंसते स्नेहस्तथा त्वरितसेवितः॥",
+      "transliteration": "yathā vā++ākledya mṛtpiṇḍamāsiktaṃ tvarayā jalam/\nsravati sraṃsate snehastathā tvaritasevitaḥ//",
       "pada_breaks": [
-        "यथा वाऽऽक्लेद्य मृत्पिण्डमासिक्तं त्वरया जलम् ।",
-        "स्रवति स्रंसते स्नेहस्तथा त्वरितसेवितः ॥"
+        "यथा वा++आक्लेद्य मृत्पिण्डमासिक्तं त्वरया जलम्।",
+        "स्रवति स्रंसते स्नेहस्तथा त्वरितसेवितः॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.97 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "vā’’kledya per Charaka Samhita Online Devanagari (its transliteration is corrupt here); caraka.net writes vāākledya — verify against NSP 1941/SARIT.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Or as water poured hastily on a lump of earth flows out without wetting [it], so sneha used hastily slips out.",
@@ -4875,15 +4848,15 @@
       "adhyaya": 13,
       "verse_number": "98",
       "sort_order": 98,
-      "meter": "Padya",
-      "sanskrit_devanagari": "लवणोपहिताः स्नेहाः स्नेहयन्त्यचिरान्नरम् ।\nतद्ध्यभिष्यन्द्यरूक्षं च सूक्ष्ममुष्णं व्यवायि च ॥",
-      "transliteration": "lavaṇopahitāḥ snehāḥ snehayantyacirānnaram |\ntaddhyabhiṣyandyarūkṣaṃ ca sūkṣmamuṣṇaṃ vyavāyi ca ||",
+      "sanskrit_devanagari": "लवणोपहिताः स्नेहाः स्नेहयन्त्यचिरान्नरम्।\nतद्ध्यभिष्यन्द्यरूक्षं च सूक्ष्ममुष्णं व्यवायि च॥",
+      "transliteration": "lavaṇopahitāḥ snehāḥ snehayantyacirānnaram/\ntaddhyabhiṣyandyarūkṣaṃ ca sūkṣmamuṣṇaṃ vyavāyi ca//",
       "pada_breaks": [
-        "लवणोपहिताः स्नेहाः स्नेहयन्त्यचिरान्नरम् ।",
-        "तद्ध्यभिष्यन्द्यरूक्षं च सूक्ष्ममुष्णं व्यवायि च ॥"
+        "लवणोपहिताः स्नेहाः स्नेहयन्त्यचिरान्नरम्।",
+        "तद्ध्यभिष्यन्द्यरूक्षं च सूक्ष्ममुष्णं व्यवायि च॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.98 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Snehas combined with salt oleate a man quickly; for that [salt] is abhiṣyandi (secretion-causing), not dry, subtle, hot and vyavāyi (quickly spreading).",
@@ -4920,16 +4893,16 @@
       "adhyaya": 13,
       "verse_number": "99",
       "sort_order": 99,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्नेहमग्रे प्रयुञ्जीत ततः स्वेदमनन्तरम् ।\nस्नेहस्वेदोपपन्नस्य संशोधनमथेतरत् ॥",
-      "transliteration": "snehamagre prayuñjīta tataḥ svedamanantaram |\nsnehasvedopapannasya saṃśodhanamathetarat ||",
+      "sanskrit_devanagari": "स्नेहमग्रे प्रयुञ्जीत ततः स्वेदमनन्तरम्।\nस्नेहस्वेदोपपन्नस्य संशोधनमथेतरत्॥\nतत्र श्लोकः —",
+      "transliteration": "snehamagre prayuñjīta tataḥ svedamanantaram/\nsnehasvedopapannasya saṃśodhanamathetarat//\ntatra ślokaḥ---",
       "pada_breaks": [
-        "स्नेहमग्रे प्रयुञ्जीत ततः स्वेदमनन्तरम् ।",
-        "स्नेहस्वेदोपपन्नस्य संशोधनमथेतरत् ॥"
+        "स्नेहमग्रे प्रयुञ्जीत ततः स्वेदमनन्तरम्।",
+        "स्नेहस्वेदोपपन्नस्य संशोधनमथेतरत्॥",
+        "तत्र श्लोकः —"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.99 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Footnote marker [1] after athetarat in Charaka Samhita Online omitted.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "One should employ sneha first, then sudation thereafter; for one endowed with oleation and sudation, purification is then the other [step].",
@@ -4966,16 +4939,15 @@
       "adhyaya": 13,
       "verse_number": "100",
       "sort_order": 100,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्नेहाः स्नेहविधिः कृत्स्नव्यापत्सिद्धिः सभेषजा ।\nयथाप्रश्नं भगवता व्याहृतं चान्द्रभागिना ॥",
-      "transliteration": "snehāḥ snehavidhiḥ kṛtsnavyāpatsiddhiḥ sabheṣajā |\nyathāpraśnaṃ bhagavatā vyāhṛtaṃ cāndrabhāginā ||",
+      "sanskrit_devanagari": "स्नेहाः स्नेहविधिः कृत्स्नव्यापत्सिद्धिः सभेषजा।\nयथाप्रश्नं भगवता व्याहृतं चान्द्रभागिना॥",
+      "transliteration": "snehāḥ snehavidhiḥ kṛtsnavyāpatsiddhiḥ sabheṣajā/\nyathāpraśnaṃ bhagavatā vyāhṛtaṃ cāndrabhāginā//",
       "pada_breaks": [
-        "स्नेहाः स्नेहविधिः कृत्स्नव्यापत्सिद्धिः सभेषजा ।",
-        "यथाप्रश्नं भगवता व्याहृतं चान्द्रभागिना ॥"
+        "स्नेहाः स्नेहविधिः कृत्स्नव्यापत्सिद्धिः सभेषजा।",
+        "यथाप्रश्नं भगवता व्याहृतं चान्द्रभागिना॥"
       ],
-      "source_edition": "Charaka Samhita Online (Snehadhyaya) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.13.100 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Closing summary verse preceded by tatra ślokaḥ- in source (not counted as a verse); colophon excluded.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Snehas, the whole procedure of oleation, complications and successful outcomes with remedies, have been spoken by the venerable Cāndrabhāgin according to the questions.",
@@ -5005,5 +4977,6 @@
         }
       }
     }
-  ]
+  ],
+  "summary_note": "Oleation (snehana), opening the Kalpana tetrad: Agnivesha's questions, the two sources of unctuous substances and the four chief snehas (ghrita, taila, vasa, majja) with their properties, seasons, times of day and after-drinks, the twenty-four pravicharana forms and sixty-four rasa combinations, the three dose sizes and who suits each dose and each sneha, the three-to-seven-night duration, who should and should not be oleated, signs of inadequate, proper and excessive oleation, regimen before, during and after, soft- and hard-bowel types, complications of faulty oleation and their management, timing of emesis and purgation afterwards, oleating recipes (vicharana) for those averse to fat and for special conditions, and the sequence oleation, then sudation, then purification, closing with a summary verse. Complete verse set 1-100 as draft pending print verification. English translation + sandhi-vigraha word-by-word added 2026-12-25 (batch T7, all verses translation_status draft, unverified)."
 }

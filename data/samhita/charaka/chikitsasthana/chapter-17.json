@@ -7,12 +7,11 @@
   "adhyaya": 17,
   "title_en": "Hikkashvasachikitsitadhyaya",
   "title_sanskrit": "हिक्काश्वासचिकित्सिताध्यायः",
-  "summary_note": "Hikka-Shvasa Chikitsa: Agnivesha questions; samanya nidana of hikka and shvasa, purvarupa; panchavidha hikka (mahahikka, gambhira, vyapeta, kshudra, annaja) and panchavidha shvasa (maha, urdhva, chhinna, tamaka with pratamaka/samtamaka, kshudra) with lakshana and sadhya-yapya-varjya viveka; eka chikitsa for both from karana-sthana-mula aikya: snehana-svedana, vamana, dhumapana, nasya, leha and ghrita yogas (tejovatyadi, manahshiladi), shatyadya and muktaadya churna, pathya ahara-pana, vata-kapha shamana and brimhana upakrama by bala; summary verse (tatra shloka).",
-  "source_edition": "caraka.net, Chikitsa Sthana Ch. 17 (https://www.caraka.net/ch/6/17, API https://www.caraka.net/api/v1/chapter/6/17) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 38 grouped entries resolved into 151 verses with boundaries/numbering cross-checked against SARIT TEI e-text of NSP 1941 per-verse records via vedicsamhita.in /ayurveda/caraka/6/17 (151 records, retrieved 2026-12-25); caraka.net token stream aligned to SARIT boundaries; no SARIT supply needed; 29 verses carry notes (SARIT-divergence, mostly avagraha spacing, caraka.net retained; rubrics); iti formula/type-name rubrics retained in parentheses, uncounted: v.26 (iti mahāhikkā/), v.30 (iti gambhīrā hikkā/), v.33 (iti vyapetā hikkā/), v.37 (iti kṣudrahikkā/), v.48 (iti mahāśvāsaḥ/), v.54 (iti chinnaśvāsaḥ/), v.62 (iti tamakaśvāsaḥ/), v.64 (iti pratamakasaṃtamakaśvāsau/), v.124 (iti śaṭyādya cūrṇa//), v.128 (iti muktādyaṃ cūrṇam/), v.144 (iti tejovatyādighṛtam/), v.145 (iti manaḥśilādighṛtam/); summary rubric retained in Devanagari with ---, stripped from transliteration, uncounted; meter from SARIT prose/verse class (Gadya vv.1, 2, 151; generic Padya otherwise, not individually scanned); CSO cross-check not performed this batch, live re-check queued; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, SARIT is CC BY-SA 3.0, so re-verify against NSP 1941/SARIT and CSO terms before verified status or public release, as in earlier chapters.",
+  "source_edition": "SARIT TEI carakasamhita.xml (github.com/sarit/SARIT-corpus, Copyright 2014-2018 SARIT, CC BY-SA 3.0; based on NSP 1941 ed.), Chikitsa Sthana Ch. 17 — root mula IAST transcribed with parent-ID merge for sub-<p> splits; Devanagari generated deterministically from IAST; SARIT notes/variants retained per verse; footnote anchors (&/*) stripped from display text; replaces legacy caraka.net / Charaka Samhita Online draft (CC BY-NC-SA flag cleared); all entries draft pending NSP 1941 print verification.",
   "verification_status": "draft",
   "total_expected_verses": 151,
   "is_sample_subset": false,
-  "updated_at": "2026-12-25T00:00:00Z",
+  "updated_at": "2026-12-27T11:49:28Z",
   "shlokas": [
     {
       "id": "CS.CI.17.1",
@@ -21,15 +20,14 @@
       "adhyaya": 17,
       "verse_number": "1",
       "sort_order": 1,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "अथातो हिक्काश्वासचिकित्सितं व्याख्यास्यामः॥",
       "transliteration": "athāto hikkāśvāsacikitsitaṃ vyākhyāsyāmaḥ//",
       "pada_breaks": [
         "अथातो हिक्काश्वासचिकित्सितं व्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.1 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Gadya (Prose)"
     },
     {
       "id": "CS.CI.17.2",
@@ -38,15 +36,14 @@
       "adhyaya": 17,
       "verse_number": "2",
       "sort_order": 2,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः॥",
       "transliteration": "iti ha smāha bhagavānātreyaḥ//",
       "pada_breaks": [
         "इति ह स्माह भगवानात्रेयः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.2 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Gadya (Prose)"
     },
     {
       "id": "CS.CI.17.3",
@@ -55,16 +52,15 @@
       "adhyaya": 17,
       "verse_number": "3",
       "sort_order": 3,
-      "meter": "Padya",
-      "sanskrit_devanagari": "देवलोकार्थतत्त्वज्ञमात्रेयमृषिमुत्तमम्। अपृच्छत् संशयं धीमानग्निवेशः कृताञ्जलिः॥",
-      "transliteration": "devalokārthatattvajñamātreyamṛṣimuttamam/ apṛcchat saṃśayaṃ dhīmānagniveśaḥ kṛtāñjaliḥ//",
+      "sanskrit_devanagari": "देवलोकार्थतत्त्वज्ञमात्रेयमृषिमुत्तमम्।\nअपृच्छत् संशयं धीमानग्निवेशः कृताञ्जलिः॥",
+      "transliteration": "devalokārthatattvajñamātreyamṛṣimuttamam/\napṛcchat saṃśayaṃ dhīmānagniveśaḥ kṛtāñjaliḥ//",
       "pada_breaks": [
         "देवलोकार्थतत्त्वज्ञमात्रेयमृषिमुत्तमम्।",
         "अपृच्छत् संशयं धीमानग्निवेशः कृताञ्जलिः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.3 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.4",
@@ -73,16 +69,15 @@
       "adhyaya": 17,
       "verse_number": "4",
       "sort_order": 4,
-      "meter": "Padya",
-      "sanskrit_devanagari": "य इमे द्विविधाः प्रोक्तास्त्रिदोषास्त्रिप्रकोपणाः। रोगा नानात्मकास्तेषां कस्को भवति दुर्जयः॥",
-      "transliteration": "ya ime dvividhāḥ proktāstridoṣāstriprakopaṇāḥ/ rogā nānātmakāsteṣāṃ kasko bhavati durjayaḥ//",
+      "sanskrit_devanagari": "य इमे द्विविधाः प्रोक्तास्त्रिदोषास्त्रिप्रकोपणाः।\nरोगा नानात्मकास्तेषां कस्को भवति दुर्जयः॥",
+      "transliteration": "ya ime dvividhāḥ proktāstridoṣāstriprakopaṇāḥ/\nrogā nānātmakāsteṣāṃ kasko bhavati durjayaḥ//",
       "pada_breaks": [
         "य इमे द्विविधाः प्रोक्तास्त्रिदोषास्त्रिप्रकोपणाः।",
         "रोगा नानात्मकास्तेषां कस्को भवति दुर्जयः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.4 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.5",
@@ -91,16 +86,15 @@
       "adhyaya": 17,
       "verse_number": "5",
       "sort_order": 5,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अग्निवेशस्य तद्वाक्यं श्रुत्वा मतिमतां वरः। उवाच परमप्रीतः परमार्थविनिश्चयम्॥",
-      "transliteration": "agniveśasya tadvākyaṃ śrutvā matimatāṃ varaḥ/ uvāca paramaprītaḥ paramārthaviniścayam//",
+      "sanskrit_devanagari": "अग्निवेशस्य तद्वाक्यं श्रुत्वा मतिमतां वरः।\nउवाच परमप्रीतः परमार्थविनिश्चयम्॥",
+      "transliteration": "agniveśasya tadvākyaṃ śrutvā matimatāṃ varaḥ/\nuvāca paramaprītaḥ paramārthaviniścayam//",
       "pada_breaks": [
         "अग्निवेशस्य तद्वाक्यं श्रुत्वा मतिमतां वरः।",
         "उवाच परमप्रीतः परमार्थविनिश्चयम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.5 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.6",
@@ -109,16 +103,15 @@
       "adhyaya": 17,
       "verse_number": "6",
       "sort_order": 6,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कामं प्राणहरा रोगा बहवो न तु ते तथा। यथा श्वासश्च हिक्का च प्राणानाशु निकृन्ततः॥",
-      "transliteration": "kāmaṃ prāṇaharā rogā bahavo na tu te tathā/ yathā śvāsaśca hikkā ca prāṇānāśu nikṛntataḥ//",
+      "sanskrit_devanagari": "कामं प्राणहरा रोगा बहवो न तु ते तथा।\nयथा श्वासश्च हिक्का च प्राणानाशु निकृन्ततः॥",
+      "transliteration": "kāmaṃ prāṇaharā rogā bahavo na tu te tathā/\nyathā śvāsaśca hikkā ca prāṇānāśu nikṛntataḥ//",
       "pada_breaks": [
         "कामं प्राणहरा रोगा बहवो न तु ते तथा।",
         "यथा श्वासश्च हिक्का च प्राणानाशु निकृन्ततः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.6 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.7",
@@ -127,16 +120,15 @@
       "adhyaya": 17,
       "verse_number": "7",
       "sort_order": 7,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अन्यैरप्युपसृष्टस्य रोगैर्जन्तोः पृथग्विधैः। अन्ते संजायते हिक्का श्वासो वा तीव्रवेदनः॥",
-      "transliteration": "anyairapyupasṛṣṭasya rogairjantoḥ pṛthagvidhaiḥ/ ante saṃjāyate hikkā śvāso vā tīvravedanaḥ//",
+      "sanskrit_devanagari": "अन्यैरप्युपसृष्टस्य रोगैर्जन्तोः पृथग्विधैः।\nअन्ते संजायते हिक्का श्वासो वा तीव्रवेदनः॥",
+      "transliteration": "anyairapyupasṛṣṭasya rogairjantoḥ pṛthagvidhaiḥ/\nante saṃjāyate hikkā śvāso vā tīvravedanaḥ//",
       "pada_breaks": [
         "अन्यैरप्युपसृष्टस्य रोगैर्जन्तोः पृथग्विधैः।",
         "अन्ते संजायते हिक्का श्वासो वा तीव्रवेदनः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.7 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.8",
@@ -145,16 +137,15 @@
       "adhyaya": 17,
       "verse_number": "8",
       "sort_order": 8,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कफवातात्मकावेतौ पित्तस्थानसमुद्भवौ। हृदयस्य रसादीनां धातूनां चोपशोषणौ॥",
-      "transliteration": "kaphavātātmakāvetau pittasthānasamudbhavau/ hṛdayasya rasādīnāṃ dhātūnāṃ copaśoṣaṇau//",
+      "sanskrit_devanagari": "कफवातात्मकावेतौ पित्तस्थानसमुद्भवौ।\nहृदयस्य रसादीनां धातूनां चोपशोषणौ॥",
+      "transliteration": "kaphavātātmakāvetau pittasthānasamudbhavau/\nhṛdayasya rasādīnāṃ dhātūnāṃ copaśoṣaṇau//",
       "pada_breaks": [
         "कफवातात्मकावेतौ पित्तस्थानसमुद्भवौ।",
         "हृदयस्य रसादीनां धातूनां चोपशोषणौ॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.8 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.9",
@@ -163,16 +154,15 @@
       "adhyaya": 17,
       "verse_number": "9",
       "sort_order": 9,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तस्मात् साधारणावेतौ मतौ परमदुर्जयौ। मिथ्योपचरितौ क्रुद्धौ हत आशीविषाविव॥",
-      "transliteration": "tasmāt sādhāraṇāvetau matau paramadurjayau/ mithyopacaritau kruddhau hata āśīviṣāviva//",
+      "sanskrit_devanagari": "तस्मात् साधारणावेतौ मतौ परमदुर्जयौ।\nमिथ्योपचरितौ क्रुद्धौ हत आशीविषाविव॥",
+      "transliteration": "tasmāt sādhāraṇāvetau matau paramadurjayau/\nmithyopacaritau kruddhau hata āśīviṣāviva//",
       "pada_breaks": [
         "तस्मात् साधारणावेतौ मतौ परमदुर्जयौ।",
         "मिथ्योपचरितौ क्रुद्धौ हत आशीविषाविव॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.9 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.10",
@@ -181,16 +171,15 @@
       "adhyaya": 17,
       "verse_number": "10",
       "sort_order": 10,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पृथक् पञ्चविधावेतौ निर्दिष्टौ रोगसंग्रहे। तयोः शृणु समुत्थानं लिङ्गं च सभिषग्जितम्॥",
-      "transliteration": "pṛthak pañcavidhāvetau nirdiṣṭau rogasaṃgrahe/ tayoḥ śṛṇu samutthānaṃ liṅgaṃ ca sabhiṣagjitam//",
+      "sanskrit_devanagari": "पृथक् पञ्चविधावेतौ निर्दिष्टौ रोगसंग्रहे।\nतयोः शृणु समुत्थानं लिङ्गं च सभिषग्जितम्॥",
+      "transliteration": "pṛthak pañcavidhāvetau nirdiṣṭau rogasaṃgrahe/\ntayoḥ śṛṇu samutthānaṃ liṅgaṃ ca sabhiṣagjitam//",
       "pada_breaks": [
         "पृथक् पञ्चविधावेतौ निर्दिष्टौ रोगसंग्रहे।",
         "तयोः शृणु समुत्थानं लिङ्गं च सभिषग्जितम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.10 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.11",
@@ -199,16 +188,15 @@
       "adhyaya": 17,
       "verse_number": "11",
       "sort_order": 11,
-      "meter": "Padya",
-      "sanskrit_devanagari": "रजसा धूमवाताभ्यां शीतस्थानाम्बुसेवनात्। व्यायामाद्ग्राम्यधर्माध्वरूक्षान्नविषमाशनात्॥",
-      "transliteration": "rajasā dhūmavātābhyāṃ śītasthānāmbusevanāt/ vyāyāmādgrāmyadharmādhvarūkṣānnaviṣamāśanāt//",
+      "sanskrit_devanagari": "रजसा धूमवाताभ्यां शीतस्थानाम्बुसेवनात्।\nव्यायामाद्ग्राम्यधर्माध्वरूक्षान्नविषमाशनात्॥",
+      "transliteration": "rajasā dhūmavātābhyāṃ śītasthānāmbusevanāt/\nvyāyāmādgrāmyadharmādhvarūkṣānnaviṣamāśanāt//",
       "pada_breaks": [
         "रजसा धूमवाताभ्यां शीतस्थानाम्बुसेवनात्।",
         "व्यायामाद्ग्राम्यधर्माध्वरूक्षान्नविषमाशनात्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.11 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.12",
@@ -217,16 +205,15 @@
       "adhyaya": 17,
       "verse_number": "12",
       "sort_order": 12,
-      "meter": "Padya",
-      "sanskrit_devanagari": "आमप्रदोषादानाहाद्रौक्ष्यादत्यपतर्पणात्। दौर्बल्यान्मर्मणो घाताद्द्वन्द्वाच्छुद्ध्यतियोगतः॥",
-      "transliteration": "āmapradoṣādānāhādraukṣyādatyapatarpaṇāt/ daurbalyānmarmaṇo ghātāddvandvācchuddhyatiyogataḥ//",
+      "sanskrit_devanagari": "आमप्रदोषादानाहाद्रौक्ष्यादत्यपतर्पणात्।\nदौर्बल्यान्मर्मणो घाताद्द्वन्द्वाच्छुद्ध्यतियोगतः॥",
+      "transliteration": "āmapradoṣādānāhādraukṣyādatyapatarpaṇāt/\ndaurbalyānmarmaṇo ghātāddvandvācchuddhyatiyogataḥ//",
       "pada_breaks": [
         "आमप्रदोषादानाहाद्रौक्ष्यादत्यपतर्पणात्।",
         "दौर्बल्यान्मर्मणो घाताद्द्वन्द्वाच्छुद्ध्यतियोगतः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.12 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.13",
@@ -235,16 +222,15 @@
       "adhyaya": 17,
       "verse_number": "13",
       "sort_order": 13,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अतीसारज्वरच्छर्दिप्रतिश्यायक्षतक्षयात्। रक्तपित्तादुदावर्ताद्विसूच्यलसकादपि॥",
-      "transliteration": "atīsārajvaracchardipratiśyāyakṣatakṣayāt/ raktapittādudāvartādvisūcyalasakādapi//",
+      "sanskrit_devanagari": "अतीसारज्वरच्छर्दिप्रतिश्यायक्षतक्षयात्।\nरक्तपित्तादुदावर्ताद्विसूच्यलसकादपि॥",
+      "transliteration": "atīsārajvaracchardipratiśyāyakṣatakṣayāt/\nraktapittādudāvartādvisūcyalasakādapi//",
       "pada_breaks": [
         "अतीसारज्वरच्छर्दिप्रतिश्यायक्षतक्षयात्।",
         "रक्तपित्तादुदावर्ताद्विसूच्यलसकादपि॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.13 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.14",
@@ -253,16 +239,15 @@
       "adhyaya": 17,
       "verse_number": "14",
       "sort_order": 14,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पाण्डुरोगाद्विषाच्चैव प्रवर्तेते गदाविमौ। निष्पावमाषपिण्याकतिलतैलनिषेवणात्॥",
-      "transliteration": "pāṇḍurogādviṣāccaiva pravartete gadāvimau/ niṣpāvamāṣapiṇyākatilatailaniṣevaṇāt//",
+      "sanskrit_devanagari": "पाण्डुरोगाद्विषाच्चैव प्रवर्तेते गदाविमौ।\nनिष्पावमाषपिण्याकतिलतैलनिषेवणात्॥",
+      "transliteration": "pāṇḍurogādviṣāccaiva pravartete gadāvimau/\nniṣpāvamāṣapiṇyākatilatailaniṣevaṇāt//",
       "pada_breaks": [
         "पाण्डुरोगाद्विषाच्चैव प्रवर्तेते गदाविमौ।",
         "निष्पावमाषपिण्याकतिलतैलनिषेवणात्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.14 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.15",
@@ -271,16 +256,15 @@
       "adhyaya": 17,
       "verse_number": "15",
       "sort_order": 15,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पिष्टशालूकविष्टम्भिविदाहिगुरुभोजनात्। जलजानूपपिशितदध्यामक्षीरसेवनात्॥",
-      "transliteration": "piṣṭaśālūkaviṣṭambhividāhigurubhojanāt/ jalajānūpapiśitadadhyāmakṣīrasevanāt//",
+      "sanskrit_devanagari": "पिष्टशालूकविष्टम्भिविदाहिगुरुभोजनात्।\nजलजानूपपिशितदध्यामक्षीरसेवनात्॥",
+      "transliteration": "piṣṭaśālūkaviṣṭambhividāhigurubhojanāt/\njalajānūpapiśitadadhyāmakṣīrasevanāt//",
       "pada_breaks": [
         "पिष्टशालूकविष्टम्भिविदाहिगुरुभोजनात्।",
         "जलजानूपपिशितदध्यामक्षीरसेवनात्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.15 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.16",
@@ -289,16 +273,15 @@
       "adhyaya": 17,
       "verse_number": "16",
       "sort_order": 16,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अभिष्यन्द्युपचाराच्च श्लेष्मलानां च सेवनात्। कण्ठोरसः प्रतीघाताद्विबन्धैश्च पृथग्विधैः॥",
-      "transliteration": "abhiṣyandyupacārācca śleṣmalānāṃ ca sevanāt/ kaṇṭhorasaḥ pratīghātādvibandhaiśca pṛthagvidhaiḥ//",
+      "sanskrit_devanagari": "अभिष्यन्द्युपचाराच्च श्लेष्मलानां च सेवनात्।\nकण्ठोरसः प्रतीघाताद्विबन्धैश्च पृथग्विधैः॥",
+      "transliteration": "abhiṣyandyupacārācca śleṣmalānāṃ ca sevanāt/\nkaṇṭhorasaḥ pratīghātādvibandhaiśca pṛthagvidhaiḥ//",
       "pada_breaks": [
         "अभिष्यन्द्युपचाराच्च श्लेष्मलानां च सेवनात्।",
         "कण्ठोरसः प्रतीघाताद्विबन्धैश्च पृथग्विधैः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.16 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.17",
@@ -307,16 +290,15 @@
       "adhyaya": 17,
       "verse_number": "17",
       "sort_order": 17,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मारुतः प्राणवाहीनि स्रोतांस्याविश्य कुप्यति। उरःस्थः कफमुद्धूय हिक्काश्वासान् करोति सः॥",
-      "transliteration": "mārutaḥ prāṇavāhīni srotāṃsyāviśya kupyati/ uraḥsthaḥ kaphamuddhūya hikkāśvāsān karoti saḥ//",
+      "sanskrit_devanagari": "मारुतः प्राणवाहीनि स्रोतांस्याविश्य कुप्यति।\nउरःस्थः कफमुद्धूय हिक्काश्वासान् करोति सः॥",
+      "transliteration": "mārutaḥ prāṇavāhīni srotāṃsyāviśya kupyati/\nuraḥsthaḥ kaphamuddhūya hikkāśvāsān karoti saḥ//",
       "pada_breaks": [
         "मारुतः प्राणवाहीनि स्रोतांस्याविश्य कुप्यति।",
         "उरःस्थः कफमुद्धूय हिक्काश्वासान् करोति सः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.17 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.18",
@@ -325,16 +307,15 @@
       "adhyaya": 17,
       "verse_number": "18",
       "sort_order": 18,
-      "meter": "Padya",
-      "sanskrit_devanagari": "घोरान् प्राणोपरोधाय प्राणिनां पञ्च पञ्च च। उभयोः पूर्वरूपाणि शृणु वक्ष्याम्यतः परम्॥",
-      "transliteration": "ghorān prāṇoparodhāya prāṇināṃ pañca pañca ca/ ubhayoḥ pūrvarūpāṇi śṛṇu vakṣyāmyataḥ param//",
+      "sanskrit_devanagari": "घोरान् प्राणोपरोधाय प्राणिनां पञ्च पञ्च च।\nउभयोः पूर्वरूपाणि शृणु वक्ष्याम्यतः परम्॥",
+      "transliteration": "ghorān prāṇoparodhāya prāṇināṃ pañca pañca ca/\nubhayoḥ pūrvarūpāṇi śṛṇu vakṣyāmyataḥ param//",
       "pada_breaks": [
         "घोरान् प्राणोपरोधाय प्राणिनां पञ्च पञ्च च।",
         "उभयोः पूर्वरूपाणि शृणु वक्ष्याम्यतः परम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.18 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.19",
@@ -343,16 +324,15 @@
       "adhyaya": 17,
       "verse_number": "19",
       "sort_order": 19,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कण्ठोरसोर्गुरुत्वं च वदनस्य कषायता। हिक्कानां पूर्वरूपाणि कुक्षेराटोप एव च॥",
-      "transliteration": "kaṇṭhorasorgurutvaṃ ca vadanasya kaṣāyatā/ hikkānāṃ pūrvarūpāṇi kukṣerāṭopa eva ca//",
+      "sanskrit_devanagari": "कण्ठोरसोर्गुरुत्वं च वदनस्य कषायता।\nहिक्कानां पूर्वरूपाणि कुक्षेराटोप एव च॥",
+      "transliteration": "kaṇṭhorasorgurutvaṃ ca vadanasya kaṣāyatā/\nhikkānāṃ pūrvarūpāṇi kukṣerāṭopa eva ca//",
       "pada_breaks": [
         "कण्ठोरसोर्गुरुत्वं च वदनस्य कषायता।",
         "हिक्कानां पूर्वरूपाणि कुक्षेराटोप एव च॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.19 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.20",
@@ -361,16 +341,15 @@
       "adhyaya": 17,
       "verse_number": "20",
       "sort_order": 20,
-      "meter": "Padya",
-      "sanskrit_devanagari": "आनाहः पार्श्वशूलं च पीडनं हृदयस्य च। प्राणस्य च विलोमत्वं श्वासानां पूर्वलक्षणम्॥",
-      "transliteration": "ānāhaḥ pārśvaśūlaṃ ca pīḍanaṃ hṛdayasya ca/ prāṇasya ca vilomatvaṃ śvāsānāṃ pūrvalakṣaṇam//",
+      "sanskrit_devanagari": "आनाहः पार्श्वशूलं च पीडनं हृदयस्य च।\nप्राणस्य च विलोमत्वं श्वासानां पूर्वलक्षणम्॥",
+      "transliteration": "ānāhaḥ pārśvaśūlaṃ ca pīḍanaṃ hṛdayasya ca/\nprāṇasya ca vilomatvaṃ śvāsānāṃ pūrvalakṣaṇam//",
       "pada_breaks": [
         "आनाहः पार्श्वशूलं च पीडनं हृदयस्य च।",
         "प्राणस्य च विलोमत्वं श्वासानां पूर्वलक्षणम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.20 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.21",
@@ -379,16 +358,15 @@
       "adhyaya": 17,
       "verse_number": "21",
       "sort_order": 21,
-      "meter": "Padya",
-      "sanskrit_devanagari": "प्राणोदकान्नवाहीनि स्रोतांसि सकफोऽनिलः। हिक्काः करोति संरुध्य तासां लिङ्गं पृथक् शृणु॥",
-      "transliteration": "prāṇodakānnavāhīni srotāṃsi sakaphoanilaḥ/ hikkāḥ karoti saṃrudhya tāsāṃ liṅgaṃ pṛthak śṛṇu//",
+      "sanskrit_devanagari": "प्राणोदकान्नवाहीनि स्रोतांसि सकफोऽनिलः।\nहिक्काः करोति संरुध्य तासां लिङ्गं पृथक् शृणु॥",
+      "transliteration": "prāṇodakānnavāhīni srotāṃsi sakapho 'anilaḥ/\nhikkāḥ karoti saṃrudhya tāsāṃ liṅgaṃ pṛthak śṛṇu//",
       "pada_breaks": [
         "प्राणोदकान्नवाहीनि स्रोतांसि सकफोऽनिलः।",
         "हिक्काः करोति संरुध्य तासां लिङ्गं पृथक् शृणु॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.21 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): sakaphoanilaḥ/ vs SARIT sakapho 'nilaḥ|."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.22",
@@ -397,16 +375,15 @@
       "adhyaya": 17,
       "verse_number": "22",
       "sort_order": 22,
-      "meter": "Padya",
-      "sanskrit_devanagari": "क्षीणमांसबलप्राणतेजसः सकफोऽनिलः। गृहीत्वा सहसा कण्ठमुच्चैर्घोषवतीं भृशम्॥",
-      "transliteration": "kṣīṇamāṃsabalaprāṇatejasaḥ sakaphoanilaḥ/ gṛhītvā sahasā kaṇṭhamuccairghoṣavatīṃ bhṛśam//",
+      "sanskrit_devanagari": "क्षीणमांसबलप्राणतेजसः सकफोऽनिलः।\nगृहीत्वा सहसा कण्ठमुच्चैर्घोषवतीं भृशम्॥",
+      "transliteration": "kṣīṇamāṃsabalaprāṇatejasaḥ sakapho 'anilaḥ/\ngṛhītvā sahasā kaṇṭhamuccairghoṣavatīṃ bhṛśam//",
       "pada_breaks": [
         "क्षीणमांसबलप्राणतेजसः सकफोऽनिलः।",
         "गृहीत्वा सहसा कण्ठमुच्चैर्घोषवतीं भृशम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.22 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): sakaphoanilaḥ/ vs SARIT sakapho 'nilaḥ|."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.23",
@@ -415,16 +392,15 @@
       "adhyaya": 17,
       "verse_number": "23",
       "sort_order": 23,
-      "meter": "Padya",
-      "sanskrit_devanagari": "करोति सततं हिक्कामेकद्वित्रिगुणां तथा। प्राणः स्रोतांसि मर्माणि संरुध्योष्माणमेव च॥",
-      "transliteration": "karoti satataṃ hikkāmekadvitriguṇāṃ tathā/ prāṇaḥ srotāṃsi marmāṇi saṃrudhyoṣmāṇameva ca//",
+      "sanskrit_devanagari": "करोति सततं हिक्कामेकद्वित्रिगुणां तथा।\nप्राणः स्रोतांसि मर्माणि संरुध्योष्माणमेव च॥",
+      "transliteration": "karoti satataṃ hikkāmekadvitriguṇāṃ tathā/\nprāṇaḥ srotāṃsi marmāṇi saṃrudhyoṣmāṇameva ca//",
       "pada_breaks": [
         "करोति सततं हिक्कामेकद्वित्रिगुणां तथा।",
         "प्राणः स्रोतांसि मर्माणि संरुध्योष्माणमेव च॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.23 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.24",
@@ -433,16 +409,15 @@
       "adhyaya": 17,
       "verse_number": "24",
       "sort_order": 24,
-      "meter": "Padya",
-      "sanskrit_devanagari": "संज्ञां मुष्णाति गात्राणां स्तम्भं संजनयत्यपि। मार्गं चैवान्नपानानां रुणद्ध्युपहतस्मृतेः॥",
-      "transliteration": "saṃjñāṃ muṣṇāti gātrāṇāṃ stambhaṃ saṃjanayatyapi/ mārgaṃ caivānnapānānāṃ ruṇaddhyupahatasmṛteḥ//",
+      "sanskrit_devanagari": "संज्ञां मुष्णाति गात्राणां स्तम्भं संजनयत्यपि।\nमार्गं चैवान्नपानानां रुणद्ध्युपहतस्मृतेः॥",
+      "transliteration": "saṃjñāṃ muṣṇāti gātrāṇāṃ stambhaṃ saṃjanayatyapi/\nmārgaṃ caivānnapānānāṃ ruṇaddhyupahatasmṛteḥ//",
       "pada_breaks": [
         "संज्ञां मुष्णाति गात्राणां स्तम्भं संजनयत्यपि।",
         "मार्गं चैवान्नपानानां रुणद्ध्युपहतस्मृतेः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.24 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.25",
@@ -451,16 +426,15 @@
       "adhyaya": 17,
       "verse_number": "25",
       "sort_order": 25,
-      "meter": "Padya",
-      "sanskrit_devanagari": "साश्रुविप्लुतनेत्रस्य स्तब्धशङ्खच्युतभ्रुवः। सक्तजल्पप्रलापस्य निर्वृतिं नाधिगच्छतः॥",
-      "transliteration": "sāśruviplutanetrasya stabdhaśaṅkhacyutabhruvaḥ/ saktajalpapralāpasya nirvṛtiṃ nādhigacchataḥ//",
+      "sanskrit_devanagari": "साश्रुविप्लुतनेत्रस्य स्तब्धशङ्खच्युतभ्रुवः।\nसक्तजल्पप्रलापस्य निर्वृतिं नाधिगच्छतः॥",
+      "transliteration": "sāśruviplutanetrasya stabdhaśaṅkhacyutabhruvaḥ/\nsaktajalpapralāpasya nirvṛtiṃ nādhigacchataḥ//",
       "pada_breaks": [
         "साश्रुविप्लुतनेत्रस्य स्तब्धशङ्खच्युतभ्रुवः।",
         "सक्तजल्पप्रलापस्य निर्वृतिं नाधिगच्छतः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.25 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.26",
@@ -469,17 +443,16 @@
       "adhyaya": 17,
       "verse_number": "26",
       "sort_order": 26,
-      "meter": "Padya",
-      "sanskrit_devanagari": "महामूला महावेगा महाशब्दा महाबला। महाहिक्केति सा नॄणां सद्यः प्राणहरा मता॥ (इति महाहिक्का)।",
-      "transliteration": "mahāmūlā mahāvegā mahāśabdā mahābalā/ mahāhikketi sā nṝṇāṃ sadyaḥ prāṇaharā matā// (iti mahāhikkā)/",
+      "sanskrit_devanagari": "महामूला महावेगा महाशब्दा महाबला।\nमहाहिक्केति सा नॄणां सद्यः प्राणहरा मता॥\nइति महाहिक्का।",
+      "transliteration": "mahāmūlā mahāvegā mahāśabdā mahābalā/\nmahāhikketi sā nṝṇāṃ sadyaḥ prāṇaharā matā//\niti mahāhikkā/",
       "pada_breaks": [
         "महामूला महावेगा महाशब्दा महाबला।",
         "महाहिक्केति सा नॄणां सद्यः प्राणहरा मता॥",
-        "(इति महाहिक्का)।"
+        "इति महाहिक्का।"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.26 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.27",
@@ -488,16 +461,15 @@
       "adhyaya": 17,
       "verse_number": "27",
       "sort_order": 27,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हिक्कते यः प्रवृद्धस्तु कृशो दीनमना नरः। जर्जरेणोरसा कृच्छ्रं गम्भीरमनुनादयन्॥",
-      "transliteration": "hikkate yaḥ pravṛddhastu kṛśo dīnamanā naraḥ/ jarjareṇorasā kṛcchraṃ gambhīramanunādayan//",
+      "sanskrit_devanagari": "हिक्कते यः प्रवृद्धस्तु कृशो दीनमना नरः।\nजर्जरेणोरसा कृच्छ्रं गम्भीरमनुनादयन्॥",
+      "transliteration": "hikkate yaḥ pravṛddhastu kṛśo dīnamanā naraḥ/\njarjareṇorasā kṛcchraṃ gambhīramanunādayan//",
       "pada_breaks": [
         "हिक्कते यः प्रवृद्धस्तु कृशो दीनमना नरः।",
         "जर्जरेणोरसा कृच्छ्रं गम्भीरमनुनादयन्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.27 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.28",
@@ -506,16 +478,15 @@
       "adhyaya": 17,
       "verse_number": "28",
       "sort_order": 28,
-      "meter": "Padya",
-      "sanskrit_devanagari": "संजृम्भन् संक्षिपंश्चैव तथाअङ्गानि प्रसारयन्। पार्श्वे चोभे समायम्य कूजन् स्तम्भरुगर्दितः॥",
-      "transliteration": "saṃjṛmbhan saṃkṣipaṃścaiva tathāaṅgāni prasārayan/ pārśve cobhe samāyamya kūjan stambharugarditaḥ//",
+      "sanskrit_devanagari": "संजृम्भन् संक्षिपंश्चैव तथा अङ्गानि प्रसारयन्।\nपार्श्वे चोभे समायम्य कूजन् स्तम्भरुगर्दितः॥",
+      "transliteration": "saṃjṛmbhan saṃkṣipaṃścaiva tathā 'aṅgāni prasārayan/\npārśve cobhe samāyamya kūjan stambharugarditaḥ//",
       "pada_breaks": [
-        "संजृम्भन् संक्षिपंश्चैव तथाअङ्गानि प्रसारयन्।",
+        "संजृम्भन् संक्षिपंश्चैव तथा अङ्गानि प्रसारयन्।",
         "पार्श्वे चोभे समायम्य कूजन् स्तम्भरुगर्दितः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.28 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): tathāaṅgāni vs SARIT tathā 'ṅgāni."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.29",
@@ -524,16 +495,15 @@
       "adhyaya": 17,
       "verse_number": "29",
       "sort_order": 29,
-      "meter": "Padya",
-      "sanskrit_devanagari": "नाभेः पक्वाशयाद्वाअपि हिक्का चास्योपजायते। क्षोभयन्ती भृशं देहं नामयन्तीव ताम्यतः॥",
-      "transliteration": "nābheḥ pakvāśayādvāapi hikkā cāsyopajāyate/ kṣobhayantī bhṛśaṃ dehaṃ nāmayantīva tāmyataḥ//",
+      "sanskrit_devanagari": "नाभेः पक्वाशयाद्वा अपि हिक्का चास्योपजायते।\nक्षोभयन्ती भृशं देहं नामयन्तीव ताम्यतः॥",
+      "transliteration": "nābheḥ pakvāśayādvā 'api hikkā cāsyopajāyate/\nkṣobhayantī bhṛśaṃ dehaṃ nāmayantīva tāmyataḥ//",
       "pada_breaks": [
-        "नाभेः पक्वाशयाद्वाअपि हिक्का चास्योपजायते।",
+        "नाभेः पक्वाशयाद्वा अपि हिक्का चास्योपजायते।",
         "क्षोभयन्ती भृशं देहं नामयन्तीव ताम्यतः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.29 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): pakvāśayādvāapi vs SARIT pakvāśayādvā 'pi."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.30",
@@ -542,17 +512,16 @@
       "adhyaya": 17,
       "verse_number": "30",
       "sort_order": 30,
-      "meter": "Padya",
-      "sanskrit_devanagari": "रुणद्ध्युच्छ्वासमार्गं तु प्रनष्टबलचेतसः। गम्भीरा नाम सा तस्य हिक्का प्राणान्तिकी मता॥ (इति गम्भीरा हिक्का)।",
-      "transliteration": "ruṇaddhyucchvāsamārgaṃ tu pranaṣṭabalacetasaḥ/ gambhīrā nāma sā tasya hikkā prāṇāntikī matā// (iti gambhīrā hikkā)/",
+      "sanskrit_devanagari": "रुणद्ध्युच्छ्वासमार्गं तु प्रनष्टबलचेतसः।\nगम्भीरा नाम सा तस्य हिक्का प्राणान्तिकी मता॥\nइति गम्भीरा हिक्का।",
+      "transliteration": "ruṇaddhyucchvāsamārgaṃ tu pranaṣṭabalacetasaḥ/\ngambhīrā nāma sā tasya hikkā prāṇāntikī matā//\niti gambhīrā hikkā/",
       "pada_breaks": [
         "रुणद्ध्युच्छ्वासमार्गं तु प्रनष्टबलचेतसः।",
         "गम्भीरा नाम सा तस्य हिक्का प्राणान्तिकी मता॥",
-        "(इति गम्भीरा हिक्का)।"
+        "इति गम्भीरा हिक्का।"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.30 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.31",
@@ -561,16 +530,15 @@
       "adhyaya": 17,
       "verse_number": "31",
       "sort_order": 31,
-      "meter": "Padya",
-      "sanskrit_devanagari": "व्यपेता जायते हिक्का याअन्नपाने चतुर्विधे। आहारपरिणामान्ते भूयश्च लभते बलम्॥",
-      "transliteration": "vyapetā jāyate hikkā yāannapāne caturvidhe/ āhārapariṇāmānte bhūyaśca labhate balam//",
+      "sanskrit_devanagari": "व्यपेता जायते हिक्का या अन्नपाने चतुर्विधे।\nआहारपरिणामान्ते भूयश्च लभते बलम्॥",
+      "transliteration": "vyapetā jāyate hikkā yā 'annapāne caturvidhe/\nāhārapariṇāmānte bhūyaśca labhate balam//",
       "pada_breaks": [
-        "व्यपेता जायते हिक्का याअन्नपाने चतुर्विधे।",
+        "व्यपेता जायते हिक्का या अन्नपाने चतुर्विधे।",
         "आहारपरिणामान्ते भूयश्च लभते बलम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.31 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): yāannapāne vs SARIT yā 'nnapāne."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.32",
@@ -579,16 +547,15 @@
       "adhyaya": 17,
       "verse_number": "32",
       "sort_order": 32,
-      "meter": "Padya",
-      "sanskrit_devanagari": "प्रलापवम्यतीसारतृष्णार्तस्य विचेतसः। जृम्भिणो विप्लुताक्षस्य शुष्कास्यस्य विनामिनः॥",
-      "transliteration": "pralāpavamyatīsāratṛṣṇārtasya vicetasaḥ/ jṛmbhiṇo viplutākṣasya śuṣkāsyasya vināminaḥ//",
+      "sanskrit_devanagari": "प्रलापवम्यतीसारतृष्णार्तस्य विचेतसः।\nजृम्भिणो विप्लुताक्षस्य शुष्कास्यस्य विनामिनः॥",
+      "transliteration": "pralāpavamyatīsāratṛṣṇārtasya vicetasaḥ/\njṛmbhiṇo viplutākṣasya śuṣkāsyasya vināminaḥ//",
       "pada_breaks": [
         "प्रलापवम्यतीसारतृष्णार्तस्य विचेतसः।",
         "जृम्भिणो विप्लुताक्षस्य शुष्कास्यस्य विनामिनः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.32 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.33",
@@ -597,17 +564,16 @@
       "adhyaya": 17,
       "verse_number": "33",
       "sort_order": 33,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पर्याध्मातस्य हिक्का या जत्रुमूलादसन्तता। सा व्यपेतेति विज्ञेया हिक्का प्राणोपरोधिनी॥ (इति व्यपेता हिक्का)।",
-      "transliteration": "paryādhmātasya hikkā yā jatrumūlādasantatā/ sā vyapeteti vijñeyā hikkā prāṇoparodhinī// (iti vyapetā hikkā)/",
+      "sanskrit_devanagari": "पर्याध्मातस्य हिक्का या जत्रुमूलादसन्तता।\nसा व्यपेतेति विज्ञेया हिक्का प्राणोपरोधिनी॥\nइति व्यपेता हिक्का।",
+      "transliteration": "paryādhmātasya hikkā yā jatrumūlādasantatā/\nsā vyapeteti vijñeyā hikkā prāṇoparodhinī//\niti vyapetā hikkā/",
       "pada_breaks": [
         "पर्याध्मातस्य हिक्का या जत्रुमूलादसन्तता।",
         "सा व्यपेतेति विज्ञेया हिक्का प्राणोपरोधिनी॥",
-        "(इति व्यपेता हिक्का)।"
+        "इति व्यपेता हिक्का।"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.33 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.34",
@@ -616,16 +582,15 @@
       "adhyaya": 17,
       "verse_number": "34",
       "sort_order": 34,
-      "meter": "Padya",
-      "sanskrit_devanagari": "क्षुद्रवातो यदा कोष्ठाद्व्यायामपरिघट्टितः। कण्ठे प्रपद्यते हिक्कां तदाक्षुद्रां करोति सः॥",
-      "transliteration": "kṣudravāto yadā koṣṭhādvyāyāmaparighaṭṭitaḥ/ kaṇṭhe prapadyate hikkāṃ tadākṣudrāṃ karoti saḥ//",
+      "sanskrit_devanagari": "क्षुद्रवातो यदा कोष्ठाद्व्यायामपरिघट्टितः।\nकण्ठे प्रपद्यते हिक्कां तदाक्षुद्रां करोति सः॥",
+      "transliteration": "kṣudravāto yadā koṣṭhādvyāyāmaparighaṭṭitaḥ/\nkaṇṭhe prapadyate hikkāṃ tadākṣudrāṃ karoti saḥ//",
       "pada_breaks": [
         "क्षुद्रवातो यदा कोष्ठाद्व्यायामपरिघट्टितः।",
         "कण्ठे प्रपद्यते हिक्कां तदाक्षुद्रां करोति सः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.34 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.35",
@@ -634,16 +599,15 @@
       "adhyaya": 17,
       "verse_number": "35",
       "sort_order": 35,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अतिदुःखा न सा चोरःशिरोमर्मप्रबाधिनी। न चोच्छ्वासान्नपानानां मार्गमावृत्य तिष्ठति॥",
-      "transliteration": "atiduḥkhā na sā coraḥśiromarmaprabādhinī/ na cocchvāsānnapānānāṃ mārgamāvṛtya tiṣṭhati//",
+      "sanskrit_devanagari": "अतिदुःखा न सा चोरःशिरोमर्मप्रबाधिनी।\nन चोच्छ्वासान्नपानानां मार्गमावृत्य तिष्ठति॥",
+      "transliteration": "atiduḥkhā na sā coraḥśiromarmaprabādhinī/\nna cocchvāsānnapānānāṃ mārgamāvṛtya tiṣṭhati//",
       "pada_breaks": [
         "अतिदुःखा न सा चोरःशिरोमर्मप्रबाधिनी।",
         "न चोच्छ्वासान्नपानानां मार्गमावृत्य तिष्ठति॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.35 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.36",
@@ -652,16 +616,15 @@
       "adhyaya": 17,
       "verse_number": "36",
       "sort_order": 36,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वृद्धिमायस्यतो याति भुक्तमात्रे च मार्दवम्। यतः प्रवर्तते पूर्वं तत एव निर्वतते॥",
-      "transliteration": "vṛddhimāyasyato yāti bhuktamātre ca mārdavam/ yataḥ pravartate pūrvaṃ tata eva nirvatate//",
+      "sanskrit_devanagari": "वृद्धिमायस्यतो याति भुक्तमात्रे च मार्दवम्।\nयतः प्रवर्तते पूर्वं तत एव निर्वतते॥",
+      "transliteration": "vṛddhimāyasyato yāti bhuktamātre ca mārdavam/\nyataḥ pravartate pūrvaṃ tata eva nirvatate//",
       "pada_breaks": [
         "वृद्धिमायस्यतो याति भुक्तमात्रे च मार्दवम्।",
         "यतः प्रवर्तते पूर्वं तत एव निर्वतते॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.36 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.37",
@@ -670,17 +633,16 @@
       "adhyaya": 17,
       "verse_number": "37",
       "sort_order": 37,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हृदयं क्लोम कण्ठं च तालुकं च समाश्रिता। मृद्वी सा क्षुद्रहिक्केति नृणां साध्या प्रकीर्तिता॥ (इति क्षुद्रहिक्का)।",
-      "transliteration": "hṛdayaṃ kloma kaṇṭhaṃ ca tālukaṃ ca samāśritā/ mṛdvī sā kṣudrahikketi nṛṇāṃ sādhyā prakīrtitā// (iti kṣudrahikkā)/",
+      "sanskrit_devanagari": "हृदयं क्लोम कण्ठं च तालुकं च समाश्रिता।\nमृद्वी सा क्षुद्रहिक्केति नृणां साध्या प्रकीर्तिता॥\nइति क्षुद्रहिक्का।",
+      "transliteration": "hṛdayaṃ kloma kaṇṭhaṃ ca tālukaṃ ca samāśritā/\nmṛdvī sā kṣudrahikketi nṛṇāṃ sādhyā prakīrtitā//\niti kṣudrahikkā/",
       "pada_breaks": [
         "हृदयं क्लोम कण्ठं च तालुकं च समाश्रिता।",
         "मृद्वी सा क्षुद्रहिक्केति नृणां साध्या प्रकीर्तिता॥",
-        "(इति क्षुद्रहिक्का)।"
+        "इति क्षुद्रहिक्का।"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.37 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.38",
@@ -689,16 +651,15 @@
       "adhyaya": 17,
       "verse_number": "38",
       "sort_order": 38,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सहसाअत्यभ्यवहृतौः पानान्नैः पीडितोऽनिलः। ऊर्ध्वं प्रपद्यते कोष्ठान्मद्यैर्वाअतिमदप्रदैः॥",
-      "transliteration": "sahasāatyabhyavahṛtauḥ pānānnaiḥ pīḍitoanilaḥ/ ūrdhvaṃ prapadyate koṣṭhānmadyairvāatimadapradaiḥ//",
+      "sanskrit_devanagari": "सहसा अत्यभ्यवहृतौः पानान्नैः पीडितोऽनिलः।\nऊर्ध्वं प्रपद्यते कोष्ठान्मद्यैर्वा अतिमदप्रदैः॥",
+      "transliteration": "sahasā 'atyabhyavahṛtauḥ pānānnaiḥ pīḍito 'anilaḥ/\nūrdhvaṃ prapadyate koṣṭhānmadyairvā 'atimadapradaiḥ//",
       "pada_breaks": [
-        "सहसाअत्यभ्यवहृतौः पानान्नैः पीडितोऽनिलः।",
-        "ऊर्ध्वं प्रपद्यते कोष्ठान्मद्यैर्वाअतिमदप्रदैः॥"
+        "सहसा अत्यभ्यवहृतौः पानान्नैः पीडितोऽनिलः।",
+        "ऊर्ध्वं प्रपद्यते कोष्ठान्मद्यैर्वा अतिमदप्रदैः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.38 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): sahasāatyabhyavahṛtauḥ vs SARIT sahasā 'tyabhyavahṛtauḥ. SARIT divergence (caraka.net retained): pīḍitoanilaḥ/ vs SARIT pīḍito 'nilaḥ|. SARIT divergence (caraka.net retained): koṣṭhānmadyairvāatimadapradaiḥ// tathāatiroṣabhāṣyādhvahāsyabhārātivatanaiḥ/ vs SARIT koṣṭhānmadyairvā 'timadapradaiḥ|| tathā 'tiroṣabhāṣyādhvahāsyabhārātivatanaiḥ|."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.39",
@@ -707,16 +668,15 @@
       "adhyaya": 17,
       "verse_number": "39",
       "sort_order": 39,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तथाअतिरोषभाष्याध्वहास्यभारातिवतनैः। वायुः कोष्ठगतो धावन् पानभोज्यप्रपीडितः॥",
-      "transliteration": "tathāatiroṣabhāṣyādhvahāsyabhārātivatanaiḥ/ vāyuḥ koṣṭhagato dhāvan pānabhojyaprapīḍitaḥ//",
+      "sanskrit_devanagari": "तथा अतिरोषभाष्याध्वहास्यभारातिवतनैः।\nवायुः कोष्ठगतो धावन् पानभोज्यप्रपीडितः॥",
+      "transliteration": "tathā 'atiroṣabhāṣyādhvahāsyabhārātivatanaiḥ/\nvāyuḥ koṣṭhagato dhāvan pānabhojyaprapīḍitaḥ//",
       "pada_breaks": [
-        "तथाअतिरोषभाष्याध्वहास्यभारातिवतनैः।",
+        "तथा अतिरोषभाष्याध्वहास्यभारातिवतनैः।",
         "वायुः कोष्ठगतो धावन् पानभोज्यप्रपीडितः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.39 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.40",
@@ -725,16 +685,15 @@
       "adhyaya": 17,
       "verse_number": "40",
       "sort_order": 40,
-      "meter": "Padya",
-      "sanskrit_devanagari": "उरःस्रोतः समाविश्य कुर्याद्धिक्कां ततोऽन्नजाम्। तथा शनैरसंबन्धं क्षुवंश्चापि स हिक्कते॥",
-      "transliteration": "uraḥsrotaḥ samāviśya kuryāddhikkāṃ tatoannajām/ tathā śanairasaṃbandhaṃ kṣuvaṃścāpi sa hikkate//",
+      "sanskrit_devanagari": "उरःस्रोतः समाविश्य कुर्याद्धिक्कां ततोऽन्नजाम्।\nतथा शनैरसंबन्धं क्षुवंश्चापि स हिक्कते॥",
+      "transliteration": "uraḥsrotaḥ samāviśya kuryāddhikkāṃ tato 'annajām/\ntathā śanairasaṃbandhaṃ kṣuvaṃścāpi sa hikkate//",
       "pada_breaks": [
         "उरःस्रोतः समाविश्य कुर्याद्धिक्कां ततोऽन्नजाम्।",
         "तथा शनैरसंबन्धं क्षुवंश्चापि स हिक्कते॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.40 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): tatoannajām/ vs SARIT tato 'nnajām|."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.41",
@@ -743,17 +702,16 @@
       "adhyaya": 17,
       "verse_number": "41",
       "sort_order": 41,
-      "meter": "Padya",
-      "sanskrit_devanagari": "न मर्मबाधाजननी नेन्द्रियाणां प्रबाधिनी। हिक्का पीते तथा भुक्ते शमं याति च साअन्नजा॥ इत्यन्नजा हिक्का।",
-      "transliteration": "na marmabādhājananī nendriyāṇāṃ prabādhinī/ hikkā pīte tathā bhukte śamaṃ yāti ca sāannajā// ityannajā hikkā/",
+      "sanskrit_devanagari": "न मर्मबाधाजननी नेन्द्रियाणां प्रबाधिनी।\nहिक्का पीते तथा भुक्ते शमं याति च सा अन्नजा॥\nइत्यन्नजा हिक्का।",
+      "transliteration": "na marmabādhājananī nendriyāṇāṃ prabādhinī/\nhikkā pīte tathā bhukte śamaṃ yāti ca sā 'annajā//\nityannajā hikkā/",
       "pada_breaks": [
         "न मर्मबाधाजननी नेन्द्रियाणां प्रबाधिनी।",
-        "हिक्का पीते तथा भुक्ते शमं याति च साअन्नजा॥",
+        "हिक्का पीते तथा भुक्ते शमं याति च सा अन्नजा॥",
         "इत्यन्नजा हिक्का।"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.41 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): sāannajā// vs SARIT sā 'nnajā||."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.42",
@@ -762,16 +720,15 @@
       "adhyaya": 17,
       "verse_number": "42",
       "sort_order": 42,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अतिसंचितदोषस्य भक्तच्छेदकृशस्य च। व्याधिभिः क्षीणदेहस्य वृद्धस्यातिव्यवायिनः॥",
-      "transliteration": "atisaṃcitadoṣasya bhaktacchedakṛśasya ca/ vyādhibhiḥ kṣīṇadehasya vṛddhasyātivyavāyinaḥ//",
+      "sanskrit_devanagari": "अतिसंचितदोषस्य भक्तच्छेदकृशस्य च।\nव्याधिभिः क्षीणदेहस्य वृद्धस्यातिव्यवायिनः॥",
+      "transliteration": "atisaṃcitadoṣasya bhaktacchedakṛśasya ca/\nvyādhibhiḥ kṣīṇadehasya vṛddhasyātivyavāyinaḥ//",
       "pada_breaks": [
         "अतिसंचितदोषस्य भक्तच्छेदकृशस्य च।",
         "व्याधिभिः क्षीणदेहस्य वृद्धस्यातिव्यवायिनः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.42 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.43",
@@ -780,16 +737,15 @@
       "adhyaya": 17,
       "verse_number": "43",
       "sort_order": 43,
-      "meter": "Padya",
-      "sanskrit_devanagari": "आसां या सा समुत्पन्ना हिक्का हन्त्याशु जीवितम्। यमिका च प्रलापार्तितृष्णामोहसमन्विता॥",
-      "transliteration": "āsāṃ yā sā samutpannā hikkā hantyāśu jīvitam/ yamikā ca pralāpārtitṛṣṇāmohasamanvitā//",
+      "sanskrit_devanagari": "आसां या सा समुत्पन्ना हिक्का हन्त्याशु जीवितम्।\nयमिका च प्रलापार्तितृष्णामोहसमन्विता॥",
+      "transliteration": "āsāṃ yā sā samutpannā hikkā hantyāśu jīvitam/\nyamikā ca pralāpārtitṛṣṇāmohasamanvitā//",
       "pada_breaks": [
         "आसां या सा समुत्पन्ना हिक्का हन्त्याशु जीवितम्।",
         "यमिका च प्रलापार्तितृष्णामोहसमन्विता॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.43 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.44",
@@ -798,16 +754,15 @@
       "adhyaya": 17,
       "verse_number": "44",
       "sort_order": 44,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अक्षीणश्चाप्यदीनश्च स्थिरधात्विन्द्रियश्च यः। तस्य साधयितुं शक्या यमिका हन्त्यतोऽन्यथा॥",
-      "transliteration": "akṣīṇaścāpyadīnaśca sthiradhātvindriyaśca yaḥ/ tasya sādhayituṃ śakyā yamikā hantyatoanyathā//",
+      "sanskrit_devanagari": "अक्षीणश्चाप्यदीनश्च स्थिरधात्विन्द्रियश्च यः।\nतस्य साधयितुं शक्या यमिका हन्त्यतोऽन्यथा॥",
+      "transliteration": "akṣīṇaścāpyadīnaśca sthiradhātvindriyaśca yaḥ/\ntasya sādhayituṃ śakyā yamikā hantyato 'anyathā//",
       "pada_breaks": [
         "अक्षीणश्चाप्यदीनश्च स्थिरधात्विन्द्रियश्च यः।",
         "तस्य साधयितुं शक्या यमिका हन्त्यतोऽन्यथा॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.44 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): hantyatoanyathā// vs SARIT hantyato 'nyathā||."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.45",
@@ -816,16 +771,15 @@
       "adhyaya": 17,
       "verse_number": "45",
       "sort_order": 45,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यदा स्रोतांसि संरुध्य मारुतः कफपूर्वकः। विष्वग्व्रजति संरुद्धस्तदा श्वासान्करोति सः॥",
-      "transliteration": "yadā srotāṃsi saṃrudhya mārutaḥ kaphapūrvakaḥ/ viṣvagvrajati saṃruddhastadā śvāsānkaroti saḥ//",
+      "sanskrit_devanagari": "यदा स्रोतांसि संरुध्य मारुतः कफपूर्वकः।\nविष्वग्व्रजति संरुद्धस्तदा श्वासान्करोति सः॥",
+      "transliteration": "yadā srotāṃsi saṃrudhya mārutaḥ kaphapūrvakaḥ/\nviṣvagvrajati saṃruddhastadā śvāsānkaroti saḥ//",
       "pada_breaks": [
         "यदा स्रोतांसि संरुध्य मारुतः कफपूर्वकः।",
         "विष्वग्व्रजति संरुद्धस्तदा श्वासान्करोति सः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.45 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.46",
@@ -834,16 +788,15 @@
       "adhyaya": 17,
       "verse_number": "46",
       "sort_order": 46,
-      "meter": "Padya",
-      "sanskrit_devanagari": "उद्धूयमानवातो यः शब्दवद्दुःखितो नरः। उच्चैः श्वसिति संरुद्धो मत्तर्षभ इवानिशम्॥",
-      "transliteration": "uddhūyamānavāto yaḥ śabdavadduḥkhito naraḥ/ uccaiḥ śvasiti saṃruddho mattarṣabha ivāniśam//",
+      "sanskrit_devanagari": "उद्धूयमानवातो यः शब्दवद्दुःखितो नरः।\nउच्चैः श्वसिति संरुद्धो मत्तर्षभ इवानिशम्॥",
+      "transliteration": "uddhūyamānavāto yaḥ śabdavadduḥkhito naraḥ/\nuccaiḥ śvasiti saṃruddho mattarṣabha ivāniśam//",
       "pada_breaks": [
         "उद्धूयमानवातो यः शब्दवद्दुःखितो नरः।",
         "उच्चैः श्वसिति संरुद्धो मत्तर्षभ इवानिशम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.46 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.47",
@@ -852,16 +805,15 @@
       "adhyaya": 17,
       "verse_number": "47",
       "sort_order": 47,
-      "meter": "Padya",
-      "sanskrit_devanagari": "प्रनष्टज्ञानविज्ञानस्तथा विभ्रान्तलोचनः। विकृताक्ष्याननो बद्धमूत्रवर्चा विशीर्णवाक्॥",
-      "transliteration": "pranaṣṭajñānavijñānastathā vibhrāntalocanaḥ/ vikṛtākṣyānano baddhamūtravarcā viśīrṇavāk//",
+      "sanskrit_devanagari": "प्रनष्टज्ञानविज्ञानस्तथा विभ्रान्तलोचनः।\nविकृताक्ष्याननो बद्धमूत्रवर्चा विशीर्णवाक्॥",
+      "transliteration": "pranaṣṭajñānavijñānastathā vibhrāntalocanaḥ/\nvikṛtākṣyānano baddhamūtravarcā viśīrṇavāk//",
       "pada_breaks": [
         "प्रनष्टज्ञानविज्ञानस्तथा विभ्रान्तलोचनः।",
         "विकृताक्ष्याननो बद्धमूत्रवर्चा विशीर्णवाक्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.47 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.48",
@@ -870,17 +822,16 @@
       "adhyaya": 17,
       "verse_number": "48",
       "sort_order": 48,
-      "meter": "Padya",
-      "sanskrit_devanagari": "दीनः प्रश्वसितं चास्य दूराद्विज्ञायते भृशम्। महाश्वासोपसृष्टः स क्षिप्रमेव विपद्यते॥ (इति महाश्वासः)।",
-      "transliteration": "dīnaḥ praśvasitaṃ cāsya dūrādvijñāyate bhṛśam/ mahāśvāsopasṛṣṭaḥ sa kṣiprameva vipadyate// (iti mahāśvāsaḥ)/",
+      "sanskrit_devanagari": "दीनः प्रश्वसितं चास्य दूराद्विज्ञायते भृशम्।\nमहाश्वासोपसृष्टः स क्षिप्रमेव विपद्यते॥\nइति महाश्वासः।",
+      "transliteration": "dīnaḥ praśvasitaṃ cāsya dūrādvijñāyate bhṛśam/\nmahāśvāsopasṛṣṭaḥ sa kṣiprameva vipadyate//\niti mahāśvāsaḥ/",
       "pada_breaks": [
         "दीनः प्रश्वसितं चास्य दूराद्विज्ञायते भृशम्।",
         "महाश्वासोपसृष्टः स क्षिप्रमेव विपद्यते॥",
-        "(इति महाश्वासः)।"
+        "इति महाश्वासः।"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.48 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.49",
@@ -889,16 +840,15 @@
       "adhyaya": 17,
       "verse_number": "49",
       "sort_order": 49,
-      "meter": "Padya",
-      "sanskrit_devanagari": "दीर्घं श्वसिति यस्तूर्ध्वं न च प्रत्याहरत्यधः। श्लेष्मावृतमुखस्रोताः क्रुद्धगन्धवहार्दितः॥",
-      "transliteration": "dīrghaṃ śvasiti yastūrdhvaṃ na ca pratyāharatyadhaḥ/ śleṣmāvṛtamukhasrotāḥ kruddhagandhavahārditaḥ//",
+      "sanskrit_devanagari": "दीर्घं श्वसिति यस्तूर्ध्वं न च प्रत्याहरत्यधः।\nश्लेष्मावृतमुखस्रोताः क्रुद्धगन्धवहार्दितः॥",
+      "transliteration": "dīrghaṃ śvasiti yastūrdhvaṃ na ca pratyāharatyadhaḥ/\nśleṣmāvṛtamukhasrotāḥ kruddhagandhavahārditaḥ//",
       "pada_breaks": [
         "दीर्घं श्वसिति यस्तूर्ध्वं न च प्रत्याहरत्यधः।",
         "श्लेष्मावृतमुखस्रोताः क्रुद्धगन्धवहार्दितः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.49 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.50",
@@ -907,16 +857,15 @@
       "adhyaya": 17,
       "verse_number": "50",
       "sort_order": 50,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ऊर्ध्वदृष्टिर्विपश्यंश्च विभ्रान्ताक्ष इतस्ततः। प्रमुध्यन् वेदनार्तश्च शुष्कास्योऽरतिपीडितः॥",
-      "transliteration": "ūrdhvadṛṣṭirvipaśyaṃśca vibhrāntākṣa itastataḥ/ pramudhyan vedanārtaśca śuṣkāsyoaratipīḍitaḥ//",
+      "sanskrit_devanagari": "ऊर्ध्वदृष्टिर्विपश्यंश्च विभ्रान्ताक्ष इतस्ततः।\nप्रमुध्यन् वेदनार्तश्च शुष्कास्योऽरतिपीडितः॥",
+      "transliteration": "ūrdhvadṛṣṭirvipaśyaṃśca vibhrāntākṣa itastataḥ/\npramudhyan vedanārtaśca śuṣkāsyo 'aratipīḍitaḥ//",
       "pada_breaks": [
         "ऊर्ध्वदृष्टिर्विपश्यंश्च विभ्रान्ताक्ष इतस्ततः।",
         "प्रमुध्यन् वेदनार्तश्च शुष्कास्योऽरतिपीडितः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.50 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): śuṣkāsyoaratipīḍitaḥ// vs SARIT śuṣkāsyo 'ratipīḍitaḥ||."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.51",
@@ -925,17 +874,16 @@
       "adhyaya": 17,
       "verse_number": "51",
       "sort_order": 51,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ऊर्ध्वश्वासे प्रकुपिते ह्यधःश्वासो निरुध्यते। मुध्यतस्ताम्यतश्चोर्ध्वं श्वासस्तस्यैव हन्त्यसून्॥ इत्यूर्ध्वश्वासः।",
-      "transliteration": "ūrdhvaśvāse prakupite hyadhaḥśvāso nirudhyate/ mudhyatastāmyataścordhvaṃ śvāsastasyaiva hantyasūn// ityūrdhvaśvāsaḥ/",
+      "sanskrit_devanagari": "ऊर्ध्वश्वासे प्रकुपिते ह्यधःश्वासो निरुध्यते।\nमुध्यतस्ताम्यतश्चोर्ध्वं श्वासस्तस्यैव हन्त्यसून्॥\nइत्यूर्ध्वश्वासः।",
+      "transliteration": "ūrdhvaśvāse prakupite hyadhaḥśvāso nirudhyate/\nmudhyatastāmyataścordhvaṃ śvāsastasyaiva hantyasūn//\nityūrdhvaśvāsaḥ/",
       "pada_breaks": [
         "ऊर्ध्वश्वासे प्रकुपिते ह्यधःश्वासो निरुध्यते।",
         "मुध्यतस्ताम्यतश्चोर्ध्वं श्वासस्तस्यैव हन्त्यसून्॥",
         "इत्यूर्ध्वश्वासः।"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.51 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.52",
@@ -944,16 +892,15 @@
       "adhyaya": 17,
       "verse_number": "52",
       "sort_order": 52,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यस्तु श्वसिति विच्छिन्नं सर्वप्राणेन पीडितः। न वा श्वसिति दुःखार्तो मर्मच्छेदरुगर्दितः॥",
-      "transliteration": "yastu śvasiti vicchinnaṃ sarvaprāṇena pīḍitaḥ/ na vā śvasiti duḥkhārto marmacchedarugarditaḥ//",
+      "sanskrit_devanagari": "यस्तु श्वसिति विच्छिन्नं सर्वप्राणेन पीडितः।\nन वा श्वसिति दुःखार्तो मर्मच्छेदरुगर्दितः॥",
+      "transliteration": "yastu śvasiti vicchinnaṃ sarvaprāṇena pīḍitaḥ/\nna vā śvasiti duḥkhārto marmacchedarugarditaḥ//",
       "pada_breaks": [
         "यस्तु श्वसिति विच्छिन्नं सर्वप्राणेन पीडितः।",
         "न वा श्वसिति दुःखार्तो मर्मच्छेदरुगर्दितः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.52 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.53",
@@ -962,16 +909,15 @@
       "adhyaya": 17,
       "verse_number": "53",
       "sort_order": 53,
-      "meter": "Padya",
-      "sanskrit_devanagari": "आनाहस्वेदमूर्च्छार्तो दद्यमानेन बस्तिना। विप्लुताक्षः परिक्षीणः श्वसन् रक्तैकलोचनः॥",
-      "transliteration": "ānāhasvedamūrcchārto dadyamānena bastinā/ viplutākṣaḥ parikṣīṇaḥ śvasan raktaikalocanaḥ//",
+      "sanskrit_devanagari": "आनाहस्वेदमूर्च्छार्तो दद्यमानेन बस्तिना।\nविप्लुताक्षः परिक्षीणः श्वसन् रक्तैकलोचनः॥",
+      "transliteration": "ānāhasvedamūrcchārto dadyamānena bastinā/\nviplutākṣaḥ parikṣīṇaḥ śvasan raktaikalocanaḥ//",
       "pada_breaks": [
         "आनाहस्वेदमूर्च्छार्तो दद्यमानेन बस्तिना।",
         "विप्लुताक्षः परिक्षीणः श्वसन् रक्तैकलोचनः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.53 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.54",
@@ -980,17 +926,16 @@
       "adhyaya": 17,
       "verse_number": "54",
       "sort_order": 54,
-      "meter": "Padya",
-      "sanskrit_devanagari": "विचेताः परिशुष्कास्यो विवर्णः प्रलपन्नरः। छिन्नश्वासेन विच्छिन्नः स शीघ्रं प्रजहात्यसून्॥ (इति छिन्नश्वासः)।",
-      "transliteration": "vicetāḥ pariśuṣkāsyo vivarṇaḥ pralapannaraḥ/ chinnaśvāsena vicchinnaḥ sa śīghraṃ prajahātyasūn// (iti chinnaśvāsaḥ)/",
+      "sanskrit_devanagari": "विचेताः परिशुष्कास्यो विवर्णः प्रलपन्नरः।\nछिन्नश्वासेन विच्छिन्नः स शीघ्रं प्रजहात्यसून्॥\nइति छिन्नश्वासः।",
+      "transliteration": "vicetāḥ pariśuṣkāsyo vivarṇaḥ pralapannaraḥ/\nchinnaśvāsena vicchinnaḥ sa śīghraṃ prajahātyasūn//\niti chinnaśvāsaḥ/",
       "pada_breaks": [
         "विचेताः परिशुष्कास्यो विवर्णः प्रलपन्नरः।",
         "छिन्नश्वासेन विच्छिन्नः स शीघ्रं प्रजहात्यसून्॥",
-        "(इति छिन्नश्वासः)।"
+        "इति छिन्नश्वासः।"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.54 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.55",
@@ -999,16 +944,15 @@
       "adhyaya": 17,
       "verse_number": "55",
       "sort_order": 55,
-      "meter": "Padya",
-      "sanskrit_devanagari": "प्रतिलोमं यदा वायुः स्रोतांसि प्रतिपद्यते। ग्रीवां शिरश्च संगृह्य श्लेष्माणं समुदीर्य च॥",
-      "transliteration": "pratilomaṃ yadā vāyuḥ srotāṃsi pratipadyate/ grīvāṃ śiraśca saṃgṛhya śleṣmāṇaṃ samudīrya ca//",
+      "sanskrit_devanagari": "प्रतिलोमं यदा वायुः स्रोतांसि प्रतिपद्यते।\nग्रीवां शिरश्च संगृह्य श्लेष्माणं समुदीर्य च॥",
+      "transliteration": "pratilomaṃ yadā vāyuḥ srotāṃsi pratipadyate/\ngrīvāṃ śiraśca saṃgṛhya śleṣmāṇaṃ samudīrya ca//",
       "pada_breaks": [
         "प्रतिलोमं यदा वायुः स्रोतांसि प्रतिपद्यते।",
         "ग्रीवां शिरश्च संगृह्य श्लेष्माणं समुदीर्य च॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.55 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.56",
@@ -1017,16 +961,15 @@
       "adhyaya": 17,
       "verse_number": "56",
       "sort_order": 56,
-      "meter": "Padya",
-      "sanskrit_devanagari": "करोति पीनसं तेन रुद्धो घुर्घुरुकं तथा। अतीव तीव्रवेगं च श्वासं प्राणप्रपीडकम्॥",
-      "transliteration": "karoti pīnasaṃ tena ruddho ghurghurukaṃ tathā/ atīva tīvravegaṃ ca śvāsaṃ prāṇaprapīḍakam//",
+      "sanskrit_devanagari": "करोति पीनसं तेन रुद्धो घुर्घुरुकं तथा।\nअतीव तीव्रवेगं च श्वासं प्राणप्रपीडकम्॥",
+      "transliteration": "karoti pīnasaṃ tena ruddho ghurghurukaṃ tathā/\natīva tīvravegaṃ ca śvāsaṃ prāṇaprapīḍakam//",
       "pada_breaks": [
         "करोति पीनसं तेन रुद्धो घुर्घुरुकं तथा।",
         "अतीव तीव्रवेगं च श्वासं प्राणप्रपीडकम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.56 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.57",
@@ -1035,16 +978,15 @@
       "adhyaya": 17,
       "verse_number": "57",
       "sort_order": 57,
-      "meter": "Padya",
-      "sanskrit_devanagari": "प्रताभ्यत्यतिवेगाच्च कासते सन्निरुध्यते। प्रमोहं कासमानश्च स गच्छति मुहुर्मुहुः॥",
-      "transliteration": "pratābhyatyativegācca kāsate sannirudhyate/ pramohaṃ kāsamānaśca sa gacchati muhurmuhuḥ//",
+      "sanskrit_devanagari": "प्रताभ्यत्यतिवेगाच्च कासते सन्निरुध्यते।\nप्रमोहं कासमानश्च स गच्छति मुहुर्मुहुः॥",
+      "transliteration": "pratābhyatyativegācca kāsate sannirudhyate/\npramohaṃ kāsamānaśca sa gacchati muhurmuhuḥ//",
       "pada_breaks": [
         "प्रताभ्यत्यतिवेगाच्च कासते सन्निरुध्यते।",
         "प्रमोहं कासमानश्च स गच्छति मुहुर्मुहुः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.57 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.58",
@@ -1053,16 +995,15 @@
       "adhyaya": 17,
       "verse_number": "58",
       "sort_order": 58,
-      "meter": "Padya",
-      "sanskrit_devanagari": "श्लेष्मण्यमुच्यमाने तु भृशं भवति दुःखितः। तस्यैव च विमोक्षान्ते मुहूर्तं लभते सुखम्॥",
-      "transliteration": "śleṣmaṇyamucyamāne tu bhṛśaṃ bhavati duḥkhitaḥ/ tasyaiva ca vimokṣānte muhūrtaṃ labhate sukham//",
+      "sanskrit_devanagari": "श्लेष्मण्यमुच्यमाने तु भृशं भवति दुःखितः।\nतस्यैव च विमोक्षान्ते मुहूर्तं लभते सुखम्॥",
+      "transliteration": "śleṣmaṇyamucyamāne tu bhṛśaṃ bhavati duḥkhitaḥ/\ntasyaiva ca vimokṣānte muhūrtaṃ labhate sukham//",
       "pada_breaks": [
         "श्लेष्मण्यमुच्यमाने तु भृशं भवति दुःखितः।",
         "तस्यैव च विमोक्षान्ते मुहूर्तं लभते सुखम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.58 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.59",
@@ -1071,16 +1012,15 @@
       "adhyaya": 17,
       "verse_number": "59",
       "sort_order": 59,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अथास्योद्ध्वंसते कण्ठः कृच्छ्राच्छक्नोति भाषितुम्। न चापि निद्रां लभते शयानः श्वासपीडितः॥",
-      "transliteration": "athāsyoddhvaṃsate kaṇṭhaḥ kṛcchrācchaknoti bhāṣitum/ na cāpi nidrāṃ labhate śayānaḥ śvāsapīḍitaḥ//",
+      "sanskrit_devanagari": "अथास्योद्ध्वंसते कण्ठः कृच्छ्राच्छक्नोति भाषितुम्।\nन चापि निद्रां लभते शयानः श्वासपीडितः॥",
+      "transliteration": "athāsyoddhvaṃsate kaṇṭhaḥ kṛcchrācchaknoti bhāṣitum/\nna cāpi nidrāṃ labhate śayānaḥ śvāsapīḍitaḥ//",
       "pada_breaks": [
         "अथास्योद्ध्वंसते कण्ठः कृच्छ्राच्छक्नोति भाषितुम्।",
         "न चापि निद्रां लभते शयानः श्वासपीडितः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.59 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.60",
@@ -1089,16 +1029,15 @@
       "adhyaya": 17,
       "verse_number": "60",
       "sort_order": 60,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पार्श्वे तस्यावगृह्णाति शयानस्य समीरणः। आसीनो लभते सौध्यमुष्णं चैवाभिनन्दति॥",
-      "transliteration": "pārśve tasyāvagṛhṇāti śayānasya samīraṇaḥ/ āsīno labhate saudhyamuṣṇaṃ caivābhinandati//",
+      "sanskrit_devanagari": "पार्श्वे तस्यावगृह्णाति शयानस्य समीरणः।\nआसीनो लभते सौध्यमुष्णं चैवाभिनन्दति॥",
+      "transliteration": "pārśve tasyāvagṛhṇāti śayānasya samīraṇaḥ/\nāsīno labhate saudhyamuṣṇaṃ caivābhinandati//",
       "pada_breaks": [
         "पार्श्वे तस्यावगृह्णाति शयानस्य समीरणः।",
         "आसीनो लभते सौध्यमुष्णं चैवाभिनन्दति॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.60 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.61",
@@ -1107,16 +1046,15 @@
       "adhyaya": 17,
       "verse_number": "61",
       "sort_order": 61,
-      "meter": "Padya",
-      "sanskrit_devanagari": "उच्छ्रिताक्षो ललाटेन स्विद्यता भृशमर्तिमान्। विशुष्कास्यो मुहुः श्वासो मुहुश्चैवावधम्यते॥",
-      "transliteration": "ucchritākṣo lalāṭena svidyatā bhṛśamartimān/ viśuṣkāsyo muhuḥ śvāso muhuścaivāvadhamyate//",
+      "sanskrit_devanagari": "उच्छ्रिताक्षो ललाटेन स्विद्यता भृशमर्तिमान्।\nविशुष्कास्यो मुहुः श्वासो मुहुश्चैवावधम्यते॥",
+      "transliteration": "ucchritākṣo lalāṭena svidyatā bhṛśamartimān/\nviśuṣkāsyo muhuḥ śvāso muhuścaivāvadhamyate//",
       "pada_breaks": [
         "उच्छ्रिताक्षो ललाटेन स्विद्यता भृशमर्तिमान्।",
         "विशुष्कास्यो मुहुः श्वासो मुहुश्चैवावधम्यते॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.61 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.62",
@@ -1125,17 +1063,16 @@
       "adhyaya": 17,
       "verse_number": "62",
       "sort_order": 62,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मेघाम्बुशीतप्राग्वातैः श्लेष्मलैश्चाभिवर्धते। स याप्यस्तमकश्वासः साध्यो वा स्यान्नवोत्थितः॥ (इति तमकश्वासः)।",
-      "transliteration": "meghāmbuśītaprāgvātaiḥ śleṣmalaiścābhivardhate/ sa yāpyastamakaśvāsaḥ sādhyo vā syānnavotthitaḥ// (iti tamakaśvāsaḥ)/",
+      "sanskrit_devanagari": "मेघाम्बुशीतप्राग्वातैः श्लेष्मलैश्चाभिवर्धते।\nस याप्यस्तमकश्वासः साध्यो वा स्यान्नवोत्थितः॥\nइति तमकश्वासः।",
+      "transliteration": "meghāmbuśītaprāgvātaiḥ śleṣmalaiścābhivardhate/\nsa yāpyastamakaśvāsaḥ sādhyo vā syānnavotthitaḥ//\niti tamakaśvāsaḥ/",
       "pada_breaks": [
         "मेघाम्बुशीतप्राग्वातैः श्लेष्मलैश्चाभिवर्धते।",
         "स याप्यस्तमकश्वासः साध्यो वा स्यान्नवोत्थितः॥",
-        "(इति तमकश्वासः)।"
+        "इति तमकश्वासः।"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.62 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.63",
@@ -1144,16 +1081,15 @@
       "adhyaya": 17,
       "verse_number": "63",
       "sort_order": 63,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ज्वरमूर्च्छापरीतस्य विद्यात् प्रतमकं तु तम्। उदावर्तरजोऽजीर्णक्लिन्नकायनिरोधजः॥",
-      "transliteration": "jvaramūrcchāparītasya vidyāt pratamakaṃ tu tam/ udāvartarajoajīrṇaklinnakāyanirodhajaḥ//",
+      "sanskrit_devanagari": "ज्वरमूर्च्छापरीतस्य विद्यात् प्रतमकं तु तम्।\nउदावर्तरजोऽजीर्णक्लिन्नकायनिरोधजः॥",
+      "transliteration": "jvaramūrcchāparītasya vidyāt pratamakaṃ tu tam/\nudāvartarajo 'ajīrṇaklinnakāyanirodhajaḥ//",
       "pada_breaks": [
         "ज्वरमूर्च्छापरीतस्य विद्यात् प्रतमकं तु तम्।",
         "उदावर्तरजोऽजीर्णक्लिन्नकायनिरोधजः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.63 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): udāvartarajoajīrṇaklinnakāyanirodhajaḥ// vs SARIT udāvartarajo 'jīrṇaklinnakāyanirodhajaḥ||."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.64",
@@ -1162,17 +1098,16 @@
       "adhyaya": 17,
       "verse_number": "64",
       "sort_order": 64,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तमसा वर्धतेऽत्यर्थं शीतैश्चाशु प्रशाम्यति। मज्जतस्तमसीवाअस्य विद्यात् संतमकं तु तम्॥ (इति प्रतमकसंतमकश्वासौ)।",
-      "transliteration": "tamasā vardhateatyarthaṃ śītaiścāśu praśāmyati/ majjatastamasīvāasya vidyāt saṃtamakaṃ tu tam// (iti pratamakasaṃtamakaśvāsau)/",
+      "sanskrit_devanagari": "तमसा वर्धतेऽत्यर्थं शीतैश्चाशु प्रशाम्यति।\nमज्जतस्तमसीवा अस्य विद्यात् संतमकं तु तम्॥\nइति प्रतमकसंतमकश्वासौ।",
+      "transliteration": "tamasā vardhate 'atyarthaṃ śītaiścāśu praśāmyati/\nmajjatastamasīvā 'asya vidyāt saṃtamakaṃ tu tam//\niti pratamakasaṃtamakaśvāsau/",
       "pada_breaks": [
         "तमसा वर्धतेऽत्यर्थं शीतैश्चाशु प्रशाम्यति।",
-        "मज्जतस्तमसीवाअस्य विद्यात् संतमकं तु तम्॥",
-        "(इति प्रतमकसंतमकश्वासौ)।"
+        "मज्जतस्तमसीवा अस्य विद्यात् संतमकं तु तम्॥",
+        "इति प्रतमकसंतमकश्वासौ।"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.64 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): vardhateatyarthaṃ vs SARIT vardhate 'tyarthaṃ. SARIT divergence (caraka.net retained): majjatastamasīvāasya vs SARIT majjatastamasīvā 'sya."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.65",
@@ -1181,16 +1116,15 @@
       "adhyaya": 17,
       "verse_number": "65",
       "sort_order": 65,
-      "meter": "Padya",
-      "sanskrit_devanagari": "रूक्षायासोद्भवः कोष्ठे क्षुद्रो वात उदीरयन्। क्षुद्रश्वासो न सोऽत्यर्थं दुःखेनाङ्गप्रबाधकः॥",
-      "transliteration": "rūkṣāyāsodbhavaḥ koṣṭhe kṣudro vāta udīrayan/ kṣudraśvāso na soatyarthaṃ duḥkhenāṅgaprabādhakaḥ//",
+      "sanskrit_devanagari": "रूक्षायासोद्भवः कोष्ठे क्षुद्रो वात उदीरयन्।\nक्षुद्रश्वासो न सोऽत्यर्थं दुःखेनाङ्गप्रबाधकः॥",
+      "transliteration": "rūkṣāyāsodbhavaḥ koṣṭhe kṣudro vāta udīrayan/\nkṣudraśvāso na so 'atyarthaṃ duḥkhenāṅgaprabādhakaḥ//",
       "pada_breaks": [
         "रूक्षायासोद्भवः कोष्ठे क्षुद्रो वात उदीरयन्।",
         "क्षुद्रश्वासो न सोऽत्यर्थं दुःखेनाङ्गप्रबाधकः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.65 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): soatyarthaṃ vs SARIT so 'tyarthaṃ."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.66",
@@ -1199,16 +1133,15 @@
       "adhyaya": 17,
       "verse_number": "66",
       "sort_order": 66,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हिनस्ति न स गात्राणि न च दुःखो यथेतरे। न च भोजनपानानां निरुणद्ध्युचितां गतिम्॥",
-      "transliteration": "hinasti na sa gātrāṇi na ca duḥkho yathetare/ na ca bhojanapānānāṃ niruṇaddhyucitāṃ gatim//",
+      "sanskrit_devanagari": "हिनस्ति न स गात्राणि न च दुःखो यथेतरे।\nन च भोजनपानानां निरुणद्ध्युचितां गतिम्॥",
+      "transliteration": "hinasti na sa gātrāṇi na ca duḥkho yathetare/\nna ca bhojanapānānāṃ niruṇaddhyucitāṃ gatim//",
       "pada_breaks": [
         "हिनस्ति न स गात्राणि न च दुःखो यथेतरे।",
         "न च भोजनपानानां निरुणद्ध्युचितां गतिम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.66 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.67",
@@ -1217,16 +1150,15 @@
       "adhyaya": 17,
       "verse_number": "67",
       "sort_order": 67,
-      "meter": "Padya",
-      "sanskrit_devanagari": "नेन्द्रियाणां व्यथां नापि कांचिदापादयेद्रुजम्। स साध्य उक्तो बलिनः सर्वे चाव्यक्तलक्षणाः॥",
-      "transliteration": "nendriyāṇāṃ vyathāṃ nāpi kāṃcidāpādayedrujam/ sa sādhya ukto balinaḥ sarve cāvyaktalakṣaṇāḥ//",
+      "sanskrit_devanagari": "नेन्द्रियाणां व्यथां नापि कांचिदापादयेद्रुजम्।\nस साध्य उक्तो बलिनः सर्वे चाव्यक्तलक्षणाः॥",
+      "transliteration": "nendriyāṇāṃ vyathāṃ nāpi kāṃcidāpādayedrujam/\nsa sādhya ukto balinaḥ sarve cāvyaktalakṣaṇāḥ//",
       "pada_breaks": [
         "नेन्द्रियाणां व्यथां नापि कांचिदापादयेद्रुजम्।",
         "स साध्य उक्तो बलिनः सर्वे चाव्यक्तलक्षणाः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.67 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.68",
@@ -1235,16 +1167,15 @@
       "adhyaya": 17,
       "verse_number": "68",
       "sort_order": 68,
-      "meter": "Padya",
-      "sanskrit_devanagari": "इति श्वासाः समुद्दिष्टा हिक्काश्चैव स्वलक्षणैः। एषां प्राणहरा वर्ज्या घोरास्ते ह्याशुकारिणः॥",
-      "transliteration": "iti śvāsāḥ samuddiṣṭā hikkāścaiva svalakṣaṇaiḥ/ eṣāṃ prāṇaharā varjyā ghorāste hyāśukāriṇaḥ//",
+      "sanskrit_devanagari": "इति श्वासाः समुद्दिष्टा हिक्काश्चैव स्वलक्षणैः।\nएषां प्राणहरा वर्ज्या घोरास्ते ह्याशुकारिणः॥",
+      "transliteration": "iti śvāsāḥ samuddiṣṭā hikkāścaiva svalakṣaṇaiḥ/\neṣāṃ prāṇaharā varjyā ghorāste hyāśukāriṇaḥ//",
       "pada_breaks": [
         "इति श्वासाः समुद्दिष्टा हिक्काश्चैव स्वलक्षणैः।",
         "एषां प्राणहरा वर्ज्या घोरास्ते ह्याशुकारिणः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.68 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.69",
@@ -1253,16 +1184,15 @@
       "adhyaya": 17,
       "verse_number": "69",
       "sort_order": 69,
-      "meter": "Padya",
-      "sanskrit_devanagari": "भेषजैः साध्ययाप्यांस्तु क्षिप्रं भिषगुपाचरेत्। उपेक्षिता दहेयुर्हि शुष्कं कक्षमिवानलः॥",
-      "transliteration": "bheṣajaiḥ sādhyayāpyāṃstu kṣipraṃ bhiṣagupācaret/ upekṣitā daheyurhi śuṣkaṃ kakṣamivānalaḥ//",
+      "sanskrit_devanagari": "भेषजैः साध्ययाप्यांस्तु क्षिप्रं भिषगुपाचरेत्।\nउपेक्षिता दहेयुर्हि शुष्कं कक्षमिवानलः॥",
+      "transliteration": "bheṣajaiḥ sādhyayāpyāṃstu kṣipraṃ bhiṣagupācaret/\nupekṣitā daheyurhi śuṣkaṃ kakṣamivānalaḥ//",
       "pada_breaks": [
         "भेषजैः साध्ययाप्यांस्तु क्षिप्रं भिषगुपाचरेत्।",
         "उपेक्षिता दहेयुर्हि शुष्कं कक्षमिवानलः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.69 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.70",
@@ -1271,16 +1201,15 @@
       "adhyaya": 17,
       "verse_number": "70",
       "sort_order": 70,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कारणस्थानमूलैक्यादेकमेव चिकित्सितम्। द्वयोरपि यथादृष्टमृषिभिस्तन्निबोधत॥",
-      "transliteration": "kāraṇasthānamūlaikyādekameva cikitsitam/ dvayorapi yathādṛṣṭamṛṣibhistannibodhata//",
+      "sanskrit_devanagari": "कारणस्थानमूलैक्यादेकमेव चिकित्सितम्।\nद्वयोरपि यथादृष्टमृषिभिस्तन्निबोधत॥",
+      "transliteration": "kāraṇasthānamūlaikyādekameva cikitsitam/\ndvayorapi yathādṛṣṭamṛṣibhistannibodhata//",
       "pada_breaks": [
         "कारणस्थानमूलैक्यादेकमेव चिकित्सितम्।",
         "द्वयोरपि यथादृष्टमृषिभिस्तन्निबोधत॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.70 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.71",
@@ -1289,16 +1218,15 @@
       "adhyaya": 17,
       "verse_number": "71",
       "sort_order": 71,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हिक्काश्वासार्दितं स्निग्धैरादौ स्वेदैरुपाचरेत्। आक्तं लवणतैलेन नाडीप्रस्तरसंकरैः॥",
-      "transliteration": "hikkāśvāsārditaṃ snigdhairādau svedairupācaret/ āktaṃ lavaṇatailena nāḍīprastarasaṃkaraiḥ//",
+      "sanskrit_devanagari": "हिक्काश्वासार्दितं स्निग्धैरादौ स्वेदैरुपाचरेत्।\nआक्तं लवणतैलेन नाडीप्रस्तरसंकरैः॥",
+      "transliteration": "hikkāśvāsārditaṃ snigdhairādau svedairupācaret/\nāktaṃ lavaṇatailena nāḍīprastarasaṃkaraiḥ//",
       "pada_breaks": [
         "हिक्काश्वासार्दितं स्निग्धैरादौ स्वेदैरुपाचरेत्।",
         "आक्तं लवणतैलेन नाडीप्रस्तरसंकरैः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.71 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.72",
@@ -1307,16 +1235,15 @@
       "adhyaya": 17,
       "verse_number": "72",
       "sort_order": 72,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तैरस्य ग्रथितः श्लेष्मा स्रोतःस्वभिविलीयते। खानि मार्दवमायान्ति ततो वातानुलोमता॥",
-      "transliteration": "tairasya grathitaḥ śleṣmā srotaḥsvabhivilīyate/ khāni mārdavamāyānti tato vātānulomatā//",
+      "sanskrit_devanagari": "तैरस्य ग्रथितः श्लेष्मा स्रोतःस्वभिविलीयते।\nखानि मार्दवमायान्ति ततो वातानुलोमता॥",
+      "transliteration": "tairasya grathitaḥ śleṣmā srotaḥsvabhivilīyate/\nkhāni mārdavamāyānti tato vātānulomatā//",
       "pada_breaks": [
         "तैरस्य ग्रथितः श्लेष्मा स्रोतःस्वभिविलीयते।",
         "खानि मार्दवमायान्ति ततो वातानुलोमता॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.72 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.73",
@@ -1325,16 +1252,15 @@
       "adhyaya": 17,
       "verse_number": "73",
       "sort_order": 73,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यथाअद्रिकुञ्जेष्वर्कांशुतप्तं विष्यन्दते हिमम्। श्लेष्मा तप्तः स्थिरो देहे स्वेदैर्विष्यन्दते तथा॥",
-      "transliteration": "yathāadrikuñjeṣvarkāṃśutaptaṃ viṣyandate himam/ śleṣmā taptaḥ sthiro dehe svedairviṣyandate tathā//",
+      "sanskrit_devanagari": "यथा अद्रिकुञ्जेष्वर्कांशुतप्तं विष्यन्दते हिमम्।\nश्लेष्मा तप्तः स्थिरो देहे स्वेदैर्विष्यन्दते तथा॥",
+      "transliteration": "yathā 'adrikuñjeṣvarkāṃśutaptaṃ viṣyandate himam/\nśleṣmā taptaḥ sthiro dehe svedairviṣyandate tathā//",
       "pada_breaks": [
-        "यथाअद्रिकुञ्जेष्वर्कांशुतप्तं विष्यन्दते हिमम्।",
+        "यथा अद्रिकुञ्जेष्वर्कांशुतप्तं विष्यन्दते हिमम्।",
         "श्लेष्मा तप्तः स्थिरो देहे स्वेदैर्विष्यन्दते तथा॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.73 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): yathāadrikuñjeṣvarkāṃśutaptaṃ vs SARIT yathā 'drikuñjeṣvarkāṃśutaptaṃ."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.74",
@@ -1343,16 +1269,15 @@
       "adhyaya": 17,
       "verse_number": "74",
       "sort_order": 74,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्विन्नं ज्ञात्वा ततस्तूर्णं भोजयेत् स्निग्धमोदनम्। मत्स्यानां शूकराणां वा रसैर्दध्युत्तरेण वा॥",
-      "transliteration": "svinnaṃ jñātvā tatastūrṇaṃ bhojayet snigdhamodanam/ matsyānāṃ śūkarāṇāṃ vā rasairdadhyuttareṇa vā//",
+      "sanskrit_devanagari": "स्विन्नं ज्ञात्वा ततस्तूर्णं भोजयेत् स्निग्धमोदनम्।\nमत्स्यानां शूकराणां वा रसैर्दध्युत्तरेण वा॥",
+      "transliteration": "svinnaṃ jñātvā tatastūrṇaṃ bhojayet snigdhamodanam/\nmatsyānāṃ śūkarāṇāṃ vā rasairdadhyuttareṇa vā//",
       "pada_breaks": [
         "स्विन्नं ज्ञात्वा ततस्तूर्णं भोजयेत् स्निग्धमोदनम्।",
         "मत्स्यानां शूकराणां वा रसैर्दध्युत्तरेण वा॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.74 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.75",
@@ -1361,16 +1286,15 @@
       "adhyaya": 17,
       "verse_number": "75",
       "sort_order": 75,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ततः श्लेष्मणि संवृद्धे वमनं पाययेत्तु तम्। पिप्पलीसैन्धवक्षौद्रैर्युक्तं वाताविरोधि यत्॥",
-      "transliteration": "tataḥ śleṣmaṇi saṃvṛddhe vamanaṃ pāyayettu tam/ pippalīsaindhavakṣaudrairyuktaṃ vātāvirodhi yat//",
+      "sanskrit_devanagari": "ततः श्लेष्मणि संवृद्धे वमनं पाययेत्तु तम्।\nपिप्पलीसैन्धवक्षौद्रैर्युक्तं वाताविरोधि यत्॥",
+      "transliteration": "tataḥ śleṣmaṇi saṃvṛddhe vamanaṃ pāyayettu tam/\npippalīsaindhavakṣaudrairyuktaṃ vātāvirodhi yat//",
       "pada_breaks": [
         "ततः श्लेष्मणि संवृद्धे वमनं पाययेत्तु तम्।",
         "पिप्पलीसैन्धवक्षौद्रैर्युक्तं वाताविरोधि यत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.75 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.76",
@@ -1379,16 +1303,15 @@
       "adhyaya": 17,
       "verse_number": "76",
       "sort_order": 76,
-      "meter": "Padya",
-      "sanskrit_devanagari": "निर्हृते सुखमाप्नोति स कफे दुष्टविग्रहे। स्रोतःसु च विशुद्धेषु चरत्यविहतोऽनिलः॥",
-      "transliteration": "nirhṛte sukhamāpnoti sa kaphe duṣṭavigrahe/ srotaḥsu ca viśuddheṣu caratyavihatoanilaḥ//",
+      "sanskrit_devanagari": "निर्हृते सुखमाप्नोति स कफे दुष्टविग्रहे।\nस्रोतःसु च विशुद्धेषु चरत्यविहतोऽनिलः॥",
+      "transliteration": "nirhṛte sukhamāpnoti sa kaphe duṣṭavigrahe/\nsrotaḥsu ca viśuddheṣu caratyavihato 'anilaḥ//",
       "pada_breaks": [
         "निर्हृते सुखमाप्नोति स कफे दुष्टविग्रहे।",
         "स्रोतःसु च विशुद्धेषु चरत्यविहतोऽनिलः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.76 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): caratyavihatoanilaḥ// vs SARIT caratyavihato 'nilaḥ||."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.77",
@@ -1397,16 +1320,15 @@
       "adhyaya": 17,
       "verse_number": "77",
       "sort_order": 77,
-      "meter": "Padya",
-      "sanskrit_devanagari": "लीनश्चेद्दोषशेषः स्याद्धूमैस्तं निर्हरेद्बुधः। हरिद्रां पत्रमेरण्डमूलं लाक्षां मनःशिलाम्॥",
-      "transliteration": "līnaśceddoṣaśeṣaḥ syāddhūmaistaṃ nirharedbudhaḥ/ haridrāṃ patrameraṇḍamūlaṃ lākṣāṃ manaḥśilām//",
+      "sanskrit_devanagari": "लीनश्चेद्दोषशेषः स्याद्धूमैस्तं निर्हरेद्बुधः।\nहरिद्रां पत्रमेरण्डमूलं लाक्षां मनःशिलाम्॥",
+      "transliteration": "līnaśceddoṣaśeṣaḥ syāddhūmaistaṃ nirharedbudhaḥ/\nharidrāṃ patrameraṇḍamūlaṃ lākṣāṃ manaḥśilām//",
       "pada_breaks": [
         "लीनश्चेद्दोषशेषः स्याद्धूमैस्तं निर्हरेद्बुधः।",
         "हरिद्रां पत्रमेरण्डमूलं लाक्षां मनःशिलाम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.77 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.78",
@@ -1415,16 +1337,15 @@
       "adhyaya": 17,
       "verse_number": "78",
       "sort_order": 78,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सदेवदार्वलं मांसीं पिष्ट्वा वर्तिं प्रकल्पयेत्। तां घृताक्तां पिबेद्धूमं यवैर्वा घृतसंयुतैः॥",
-      "transliteration": "sadevadārvalaṃ māṃsīṃ piṣṭvā vartiṃ prakalpayet/ tāṃ ghṛtāktāṃ pibeddhūmaṃ yavairvā ghṛtasaṃyutaiḥ//",
+      "sanskrit_devanagari": "सदेवदार्वलं मांसीं पिष्ट्वा वर्तिं प्रकल्पयेत्।\nतां घृताक्तां पिबेद्धूमं यवैर्वा घृतसंयुतैः॥",
+      "transliteration": "sadevadārvalaṃ māṃsīṃ piṣṭvā vartiṃ prakalpayet/\ntāṃ ghṛtāktāṃ pibeddhūmaṃ yavairvā ghṛtasaṃyutaiḥ//",
       "pada_breaks": [
         "सदेवदार्वलं मांसीं पिष्ट्वा वर्तिं प्रकल्पयेत्।",
         "तां घृताक्तां पिबेद्धूमं यवैर्वा घृतसंयुतैः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.78 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.79",
@@ -1433,16 +1354,15 @@
       "adhyaya": 17,
       "verse_number": "79",
       "sort_order": 79,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मधूच्छिष्टं सर्जरसं घृतं मल्लकसंपुटे। कृत्वा धूमं पिबेच्छृङ्गं बालं वा स्नायु वा गवाम्॥",
-      "transliteration": "madhūcchiṣṭaṃ sarjarasaṃ ghṛtaṃ mallakasaṃpuṭe/ kṛtvā dhūmaṃ pibecchṛṅgaṃ bālaṃ vā snāyu vā gavām//",
+      "sanskrit_devanagari": "मधूच्छिष्टं सर्जरसं घृतं मल्लकसंपुटे।\nकृत्वा धूमं पिबेच्छृङ्गं बालं वा स्नायु वा गवाम्॥",
+      "transliteration": "madhūcchiṣṭaṃ sarjarasaṃ ghṛtaṃ mallakasaṃpuṭe/\nkṛtvā dhūmaṃ pibecchṛṅgaṃ bālaṃ vā snāyu vā gavām//",
       "pada_breaks": [
         "मधूच्छिष्टं सर्जरसं घृतं मल्लकसंपुटे।",
         "कृत्वा धूमं पिबेच्छृङ्गं बालं वा स्नायु वा गवाम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.79 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.80",
@@ -1451,16 +1371,15 @@
       "adhyaya": 17,
       "verse_number": "80",
       "sort_order": 80,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्योनाकवर्धमानानां नाडीं शुष्कां कुशस्य वा। पद्मकं गुग्गुलं लोहं शल्लकीं वा घृताप्लुतम्॥",
-      "transliteration": "syonākavardhamānānāṃ nāḍīṃ śuṣkāṃ kuśasya vā/ padmakaṃ guggulaṃ lohaṃ śallakīṃ vā ghṛtāplutam//",
+      "sanskrit_devanagari": "स्योनाकवर्धमानानां नाडीं शुष्कां कुशस्य वा।\nपद्मकं गुग्गुलं लोहं शल्लकीं वा घृताप्लुतम्॥",
+      "transliteration": "syonākavardhamānānāṃ nāḍīṃ śuṣkāṃ kuśasya vā/\npadmakaṃ guggulaṃ lohaṃ śallakīṃ vā ghṛtāplutam//",
       "pada_breaks": [
         "स्योनाकवर्धमानानां नाडीं शुष्कां कुशस्य वा।",
         "पद्मकं गुग्गुलं लोहं शल्लकीं वा घृताप्लुतम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.80 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.81",
@@ -1469,16 +1388,15 @@
       "adhyaya": 17,
       "verse_number": "81",
       "sort_order": 81,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्वरक्षिणातिसारासृक्पित्तदाहानुबन्धजान्। मधुरस्निग्धशीताद्यैर्हिक्काश्वासानुपाचरेत्॥",
-      "transliteration": "svarakṣiṇātisārāsṛkpittadāhānubandhajān/ madhurasnigdhaśītādyairhikkāśvāsānupācaret//",
+      "sanskrit_devanagari": "स्वरक्षिणातिसारासृक्पित्तदाहानुबन्धजान्।\nमधुरस्निग्धशीताद्यैर्हिक्काश्वासानुपाचरेत्॥",
+      "transliteration": "svarakṣiṇātisārāsṛkpittadāhānubandhajān/\nmadhurasnigdhaśītādyairhikkāśvāsānupācaret//",
       "pada_breaks": [
         "स्वरक्षिणातिसारासृक्पित्तदाहानुबन्धजान्।",
         "मधुरस्निग्धशीताद्यैर्हिक्काश्वासानुपाचरेत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.81 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.82",
@@ -1487,16 +1405,15 @@
       "adhyaya": 17,
       "verse_number": "82",
       "sort_order": 82,
-      "meter": "Padya",
-      "sanskrit_devanagari": "न स्वेद्याः पित्तदाहार्ता रक्तस्वेदातिवर्तिनः। क्षीणधातुबला रूक्षा गर्भिण्यश्चापि पित्तलाः॥",
-      "transliteration": "na svedyāḥ pittadāhārtā raktasvedātivartinaḥ/ kṣīṇadhātubalā rūkṣā garbhiṇyaścāpi pittalāḥ//",
+      "sanskrit_devanagari": "न स्वेद्याः पित्तदाहार्ता रक्तस्वेदातिवर्तिनः।\nक्षीणधातुबला रूक्षा गर्भिण्यश्चापि पित्तलाः॥",
+      "transliteration": "na svedyāḥ pittadāhārtā raktasvedātivartinaḥ/\nkṣīṇadhātubalā rūkṣā garbhiṇyaścāpi pittalāḥ//",
       "pada_breaks": [
         "न स्वेद्याः पित्तदाहार्ता रक्तस्वेदातिवर्तिनः।",
         "क्षीणधातुबला रूक्षा गर्भिण्यश्चापि पित्तलाः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.82 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.83",
@@ -1505,16 +1422,15 @@
       "adhyaya": 17,
       "verse_number": "83",
       "sort_order": 83,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कोष्णैः काममुरःकण्ठं स्नेहसेकैः सशर्करैः। उत्कारिकोपनाहैश्च स्वेदयेन् मृदुभिः क्षणम्॥",
-      "transliteration": "koṣṇaiḥ kāmamuraḥkaṇṭhaṃ snehasekaiḥ saśarkaraiḥ/ utkārikopanāhaiśca svedayen mṛdubhiḥ kṣaṇam//",
+      "sanskrit_devanagari": "कोष्णैः काममुरःकण्ठं स्नेहसेकैः सशर्करैः।\nउत्कारिकोपनाहैश्च स्वेदयेन् मृदुभिः क्षणम्॥",
+      "transliteration": "koṣṇaiḥ kāmamuraḥkaṇṭhaṃ snehasekaiḥ saśarkaraiḥ/\nutkārikopanāhaiśca svedayen mṛdubhiḥ kṣaṇam//",
       "pada_breaks": [
         "कोष्णैः काममुरःकण्ठं स्नेहसेकैः सशर्करैः।",
         "उत्कारिकोपनाहैश्च स्वेदयेन् मृदुभिः क्षणम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.83 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.84",
@@ -1523,16 +1439,15 @@
       "adhyaya": 17,
       "verse_number": "84",
       "sort_order": 84,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तिलोमामाषगोधूमचूर्णैर्वातहरैः सह। स्नेहैश्चोत्कारिका साम्लैः सक्षीरैर्वा कृता हिता॥",
-      "transliteration": "tilomāmāṣagodhūmacūrṇairvātaharaiḥ saha/ snehaiścotkārikā sāmlaiḥ sakṣīrairvā kṛtā hitā//",
+      "sanskrit_devanagari": "तिलोमामाषगोधूमचूर्णैर्वातहरैः सह।\nस्नेहैश्चोत्कारिका साम्लैः सक्षीरैर्वा कृता हिता॥",
+      "transliteration": "tilomāmāṣagodhūmacūrṇairvātaharaiḥ saha/\nsnehaiścotkārikā sāmlaiḥ sakṣīrairvā kṛtā hitā//",
       "pada_breaks": [
         "तिलोमामाषगोधूमचूर्णैर्वातहरैः सह।",
         "स्नेहैश्चोत्कारिका साम्लैः सक्षीरैर्वा कृता हिता॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.84 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.85",
@@ -1541,16 +1456,15 @@
       "adhyaya": 17,
       "verse_number": "85",
       "sort_order": 85,
-      "meter": "Padya",
-      "sanskrit_devanagari": "नवज्वरामदोषेषु रूक्षस्वेदं विलङ्घनम्। समीक्ष्योल्लेखनं वाअपि कारयेल्लवणाम्बुना॥",
-      "transliteration": "navajvarāmadoṣeṣu rūkṣasvedaṃ vilaṅghanam/ samīkṣyollekhanaṃ vāapi kārayellavaṇāmbunā//",
+      "sanskrit_devanagari": "नवज्वरामदोषेषु रूक्षस्वेदं विलङ्घनम्।\nसमीक्ष्योल्लेखनं वा अपि कारयेल्लवणाम्बुना॥",
+      "transliteration": "navajvarāmadoṣeṣu rūkṣasvedaṃ vilaṅghanam/\nsamīkṣyollekhanaṃ vā 'api kārayellavaṇāmbunā//",
       "pada_breaks": [
         "नवज्वरामदोषेषु रूक्षस्वेदं विलङ्घनम्।",
-        "समीक्ष्योल्लेखनं वाअपि कारयेल्लवणाम्बुना॥"
+        "समीक्ष्योल्लेखनं वा अपि कारयेल्लवणाम्बुना॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.85 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): vāapi vs SARIT vā 'pi."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.86",
@@ -1559,16 +1473,15 @@
       "adhyaya": 17,
       "verse_number": "86",
       "sort_order": 86,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अतियोगोद्धतं वातं दृष्ट्वा वातहरैर्भिषक्। रसाद्यैर्नातिशीतोष्णैरभ्यङ्गैश्च शमं नयेत्॥",
-      "transliteration": "atiyogoddhataṃ vātaṃ dṛṣṭvā vātaharairbhiṣak/ rasādyairnātiśītoṣṇairabhyaṅgaiśca śamaṃ nayet//",
+      "sanskrit_devanagari": "अतियोगोद्धतं वातं दृष्ट्वा वातहरैर्भिषक्।\nरसाद्यैर्नातिशीतोष्णैरभ्यङ्गैश्च शमं नयेत्॥",
+      "transliteration": "atiyogoddhataṃ vātaṃ dṛṣṭvā vātaharairbhiṣak/\nrasādyairnātiśītoṣṇairabhyaṅgaiśca śamaṃ nayet//",
       "pada_breaks": [
         "अतियोगोद्धतं वातं दृष्ट्वा वातहरैर्भिषक्।",
         "रसाद्यैर्नातिशीतोष्णैरभ्यङ्गैश्च शमं नयेत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.86 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.87",
@@ -1577,16 +1490,15 @@
       "adhyaya": 17,
       "verse_number": "87",
       "sort_order": 87,
-      "meter": "Padya",
-      "sanskrit_devanagari": "उदावर्ते तथाआध्माने मातुलुङ्गाम्लवेतसैः। हिङ्गुपीलुबिडैश्चान्नं युक्तं स्यादनुलोमनम्॥",
-      "transliteration": "udāvarte tathāādhmāne mātuluṅgāmlavetasaiḥ/ hiṅgupīlubiḍaiścānnaṃ yuktaṃ syādanulomanam//",
+      "sanskrit_devanagari": "उदावर्ते तथा++आध्माने मातुलुङ्गाम्लवेतसैः।\nहिङ्गुपीलुबिडैश्चान्नं युक्तं स्यादनुलोमनम्॥",
+      "transliteration": "udāvarte tathā++ādhmāne mātuluṅgāmlavetasaiḥ/\nhiṅgupīlubiḍaiścānnaṃ yuktaṃ syādanulomanam//",
       "pada_breaks": [
-        "उदावर्ते तथाआध्माने मातुलुङ्गाम्लवेतसैः।",
+        "उदावर्ते तथा++आध्माने मातुलुङ्गाम्लवेतसैः।",
         "हिङ्गुपीलुबिडैश्चान्नं युक्तं स्यादनुलोमनम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.87 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): tathāādhmāne vs SARIT tathā++ādhmāne."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.88",
@@ -1595,16 +1507,15 @@
       "adhyaya": 17,
       "verse_number": "88",
       "sort_order": 88,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हिक्काश्वासामयी ह्येको बलवान् दुर्बलोऽपरः। कफाधिकस्तथैनैको रूक्षो बह्वनिलोऽपरः॥",
-      "transliteration": "hikkāśvāsāmayī hyeko balavān durbaloaparaḥ/ kaphādhikastathainaiko rūkṣo bahvaniloaparaḥ//",
+      "sanskrit_devanagari": "हिक्काश्वासामयी ह्येको बलवान् दुर्बलोऽपरः।\nकफाधिकस्तथैनैको रूक्षो बह्वनिलोऽपरः॥",
+      "transliteration": "hikkāśvāsāmayī hyeko balavān durbalo 'aparaḥ/\nkaphādhikastathainaiko rūkṣo bahvanilo 'aparaḥ//",
       "pada_breaks": [
         "हिक्काश्वासामयी ह्येको बलवान् दुर्बलोऽपरः।",
         "कफाधिकस्तथैनैको रूक्षो बह्वनिलोऽपरः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.88 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): durbaloaparaḥ/ vs SARIT durbalo 'paraḥ|. SARIT divergence (caraka.net retained): bahvaniloaparaḥ// vs SARIT bahvanilo 'paraḥ||."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.89",
@@ -1613,16 +1524,15 @@
       "adhyaya": 17,
       "verse_number": "89",
       "sort_order": 89,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ककाधिके बलस्थे च वमनं सविरेचनम्। कुर्यात् पथ्याशिने धूमलेहादिशमनं ततः॥",
-      "transliteration": "kakādhike balasthe ca vamanaṃ savirecanam/ kuryāt pathyāśine dhūmalehādiśamanaṃ tataḥ//",
+      "sanskrit_devanagari": "ककाधिके बलस्थे च वमनं सविरेचनम्।\nकुर्यात् पथ्याशिने धूमलेहादिशमनं ततः॥",
+      "transliteration": "kakādhike balasthe ca vamanaṃ savirecanam/\nkuryāt pathyāśine dhūmalehādiśamanaṃ tataḥ//",
       "pada_breaks": [
         "ककाधिके बलस्थे च वमनं सविरेचनम्।",
         "कुर्यात् पथ्याशिने धूमलेहादिशमनं ततः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.89 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.90",
@@ -1631,16 +1541,15 @@
       "adhyaya": 17,
       "verse_number": "90",
       "sort_order": 90,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वातिकान् दुर्बलान् बालान् वृद्धांश्चानिलसूदनैः। तर्पयेदेव शमनैः स्नेहयूषरसादिभिः॥",
-      "transliteration": "vātikān durbalān bālān vṛddhāṃścānilasūdanaiḥ/ tarpayedeva śamanaiḥ snehayūṣarasādibhiḥ//",
+      "sanskrit_devanagari": "वातिकान् दुर्बलान् बालान् वृद्धांश्चानिलसूदनैः।\nतर्पयेदेव शमनैः स्नेहयूषरसादिभिः॥",
+      "transliteration": "vātikān durbalān bālān vṛddhāṃścānilasūdanaiḥ/\ntarpayedeva śamanaiḥ snehayūṣarasādibhiḥ//",
       "pada_breaks": [
         "वातिकान् दुर्बलान् बालान् वृद्धांश्चानिलसूदनैः।",
         "तर्पयेदेव शमनैः स्नेहयूषरसादिभिः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.90 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.91",
@@ -1649,16 +1558,15 @@
       "adhyaya": 17,
       "verse_number": "91",
       "sort_order": 91,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अनुत्क्लिष्टकफास्विन्नदुर्बलानां विशोधनात्। वायुर्लब्धास्पदो मर्म संशोष्याशु हरेदसून्॥",
-      "transliteration": "anutkliṣṭakaphāsvinnadurbalānāṃ viśodhanāt/ vāyurlabdhāspado marma saṃśoṣyāśu haredasūn//",
+      "sanskrit_devanagari": "अनुत्क्लिष्टकफास्विन्नदुर्बलानां विशोधनात्।\nवायुर्लब्धास्पदो मर्म संशोष्याशु हरेदसून्॥",
+      "transliteration": "anutkliṣṭakaphāsvinnadurbalānāṃ viśodhanāt/\nvāyurlabdhāspado marma saṃśoṣyāśu haredasūn//",
       "pada_breaks": [
         "अनुत्क्लिष्टकफास्विन्नदुर्बलानां विशोधनात्।",
         "वायुर्लब्धास्पदो मर्म संशोष्याशु हरेदसून्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.91 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.92",
@@ -1667,16 +1575,15 @@
       "adhyaya": 17,
       "verse_number": "92",
       "sort_order": 92,
-      "meter": "Padya",
-      "sanskrit_devanagari": "दृढान् बहुकफांस्तस्माद्रसैरानूपवारिजैः। तृप्तान्विशोधयेत्स्विन्नान् बृंहयेदितरान् भिषक्॥",
-      "transliteration": "dṛḍhān bahukaphāṃstasmādrasairānūpavārijaiḥ/ tṛptānviśodhayetsvinnān bṛṃhayeditarān bhiṣak//",
+      "sanskrit_devanagari": "दृढान् बहुकफांस्तस्माद्रसैरानूपवारिजैः।\nतृप्तान्विशोधयेत्स्विन्नान् बृंहयेदितरान् भिषक्॥",
+      "transliteration": "dṛḍhān bahukaphāṃstasmādrasairānūpavārijaiḥ/\ntṛptānviśodhayetsvinnān bṛṃhayeditarān bhiṣak//",
       "pada_breaks": [
         "दृढान् बहुकफांस्तस्माद्रसैरानूपवारिजैः।",
         "तृप्तान्विशोधयेत्स्विन्नान् बृंहयेदितरान् भिषक्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.92 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.93",
@@ -1685,16 +1592,15 @@
       "adhyaya": 17,
       "verse_number": "93",
       "sort_order": 93,
-      "meter": "Padya",
-      "sanskrit_devanagari": "बर्हितित्तिरिदक्षाश्च जाङ्गलाश्च मृगद्विजाः। दशमूलीरसे सिद्धाः कौलत्थे वा रसे हिताः॥",
-      "transliteration": "barhitittiridakṣāśca jāṅgalāśca mṛgadvijāḥ/ daśamūlīrase siddhāḥ kaulatthe vā rase hitāḥ//",
+      "sanskrit_devanagari": "बर्हितित्तिरिदक्षाश्च जाङ्गलाश्च मृगद्विजाः।\nदशमूलीरसे सिद्धाः कौलत्थे वा रसे हिताः॥",
+      "transliteration": "barhitittiridakṣāśca jāṅgalāśca mṛgadvijāḥ/\ndaśamūlīrase siddhāḥ kaulatthe vā rase hitāḥ//",
       "pada_breaks": [
         "बर्हितित्तिरिदक्षाश्च जाङ्गलाश्च मृगद्विजाः।",
         "दशमूलीरसे सिद्धाः कौलत्थे वा रसे हिताः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.93 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.94",
@@ -1703,16 +1609,15 @@
       "adhyaya": 17,
       "verse_number": "94",
       "sort_order": 94,
-      "meter": "Padya",
-      "sanskrit_devanagari": "निदिग्धिकां बिल्वमध्यं कर्कटाख्यां दुरालभाम्। त्रिकण्टकं गुडूचीं च कुलत्थांश्च सचित्रकान्॥",
-      "transliteration": "nidigdhikāṃ bilvamadhyaṃ karkaṭākhyāṃ durālabhām/ trikaṇṭakaṃ guḍūcīṃ ca kulatthāṃśca sacitrakān//",
+      "sanskrit_devanagari": "निदिग्धिकां बिल्वमध्यं कर्कटाख्यां दुरालभाम्।\nत्रिकण्टकं गुडूचीं च कुलत्थांश्च सचित्रकान्॥",
+      "transliteration": "nidigdhikāṃ bilvamadhyaṃ karkaṭākhyāṃ durālabhām/\ntrikaṇṭakaṃ guḍūcīṃ ca kulatthāṃśca sacitrakān//",
       "pada_breaks": [
         "निदिग्धिकां बिल्वमध्यं कर्कटाख्यां दुरालभाम्।",
         "त्रिकण्टकं गुडूचीं च कुलत्थांश्च सचित्रकान्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.94 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.95",
@@ -1721,16 +1626,15 @@
       "adhyaya": 17,
       "verse_number": "95",
       "sort_order": 95,
-      "meter": "Padya",
-      "sanskrit_devanagari": "जले पक्त्वा रसः पूतः पिप्पलीघृतभर्जितः। सनागरः सलवणः स्याद्यूषो भोजने हितः॥",
-      "transliteration": "jale paktvā rasaḥ pūtaḥ pippalīghṛtabharjitaḥ/ sanāgaraḥ salavaṇaḥ syādyūṣo bhojane hitaḥ//",
+      "sanskrit_devanagari": "जले पक्त्वा रसः पूतः पिप्पलीघृतभर्जितः।\nसनागरः सलवणः स्याद्यूषो भोजने हितः॥",
+      "transliteration": "jale paktvā rasaḥ pūtaḥ pippalīghṛtabharjitaḥ/\nsanāgaraḥ salavaṇaḥ syādyūṣo bhojane hitaḥ//",
       "pada_breaks": [
         "जले पक्त्वा रसः पूतः पिप्पलीघृतभर्जितः।",
         "सनागरः सलवणः स्याद्यूषो भोजने हितः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.95 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.96",
@@ -1739,16 +1643,15 @@
       "adhyaya": 17,
       "verse_number": "96",
       "sort_order": 96,
-      "meter": "Padya",
-      "sanskrit_devanagari": "रास्नां बलां पञ्चमूलं ह्रस्वं मुद्गान् सचित्रकान्। पक्त्वाअम्भसि रसे तस्मिन् यूषः साध्यश्च पूर्ववत्॥",
-      "transliteration": "rāsnāṃ balāṃ pañcamūlaṃ hrasvaṃ mudgān sacitrakān/ paktvāambhasi rase tasmin yūṣaḥ sādhyaśca pūrvavat//",
+      "sanskrit_devanagari": "रास्नां बलां पञ्चमूलं ह्रस्वं मुद्गान् सचित्रकान्।\nपक्त्वा अम्भसि रसे तस्मिन् यूषः साध्यश्च पूर्ववत्॥",
+      "transliteration": "rāsnāṃ balāṃ pañcamūlaṃ hrasvaṃ mudgān sacitrakān/\npaktvā 'ambhasi rase tasmin yūṣaḥ sādhyaśca pūrvavat//",
       "pada_breaks": [
         "रास्नां बलां पञ्चमूलं ह्रस्वं मुद्गान् सचित्रकान्।",
-        "पक्त्वाअम्भसि रसे तस्मिन् यूषः साध्यश्च पूर्ववत्॥"
+        "पक्त्वा अम्भसि रसे तस्मिन् यूषः साध्यश्च पूर्ववत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.96 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): paktvāambhasi vs SARIT paktvā 'mbhasi."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.97",
@@ -1757,16 +1660,15 @@
       "adhyaya": 17,
       "verse_number": "97",
       "sort_order": 97,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पल्लवान्मातुलुङ्गस्य निम्बस्य कुलकस्य च। पक्त्वा मुद्गांश्च सव्योषान् क्षारयूषं विपाचयेत्॥",
-      "transliteration": "pallavānmātuluṅgasya nimbasya kulakasya ca/ paktvā mudgāṃśca savyoṣān kṣārayūṣaṃ vipācayet//",
+      "sanskrit_devanagari": "पल्लवान्मातुलुङ्गस्य निम्बस्य कुलकस्य च।\nपक्त्वा मुद्गांश्च सव्योषान् क्षारयूषं विपाचयेत्॥",
+      "transliteration": "pallavānmātuluṅgasya nimbasya kulakasya ca/\npaktvā mudgāṃśca savyoṣān kṣārayūṣaṃ vipācayet//",
       "pada_breaks": [
         "पल्लवान्मातुलुङ्गस्य निम्बस्य कुलकस्य च।",
         "पक्त्वा मुद्गांश्च सव्योषान् क्षारयूषं विपाचयेत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.97 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.98",
@@ -1775,16 +1677,15 @@
       "adhyaya": 17,
       "verse_number": "98",
       "sort_order": 98,
-      "meter": "Padya",
-      "sanskrit_devanagari": "दत्त्वा सलवणं क्षारं शिग्रूणि मरिचानि च। युक्त्या संसाधितो यूषो हिक्काश्वासविकारनुत्॥",
-      "transliteration": "dattvā salavaṇaṃ kṣāraṃ śigrūṇi maricāni ca/ yuktyā saṃsādhito yūṣo hikkāśvāsavikāranut//",
+      "sanskrit_devanagari": "दत्त्वा सलवणं क्षारं शिग्रूणि मरिचानि च।\nयुक्त्या संसाधितो यूषो हिक्काश्वासविकारनुत्॥",
+      "transliteration": "dattvā salavaṇaṃ kṣāraṃ śigrūṇi maricāni ca/\nyuktyā saṃsādhito yūṣo hikkāśvāsavikāranut//",
       "pada_breaks": [
         "दत्त्वा सलवणं क्षारं शिग्रूणि मरिचानि च।",
         "युक्त्या संसाधितो यूषो हिक्काश्वासविकारनुत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.98 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.99",
@@ -1793,16 +1694,15 @@
       "adhyaya": 17,
       "verse_number": "99",
       "sort_order": 99,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कासमर्दकपत्राणां यूषः शोभाञ्जनस्य च। शुष्कमूलकयूषश्च हिक्काश्वासनिवारणः॥",
-      "transliteration": "kāsamardakapatrāṇāṃ yūṣaḥ śobhāñjanasya ca/ śuṣkamūlakayūṣaśca hikkāśvāsanivāraṇaḥ//",
+      "sanskrit_devanagari": "कासमर्दकपत्राणां यूषः शोभाञ्जनस्य च।\nशुष्कमूलकयूषश्च हिक्काश्वासनिवारणः॥",
+      "transliteration": "kāsamardakapatrāṇāṃ yūṣaḥ śobhāñjanasya ca/\nśuṣkamūlakayūṣaśca hikkāśvāsanivāraṇaḥ//",
       "pada_breaks": [
         "कासमर्दकपत्राणां यूषः शोभाञ्जनस्य च।",
         "शुष्कमूलकयूषश्च हिक्काश्वासनिवारणः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.99 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.100",
@@ -1811,16 +1711,15 @@
       "adhyaya": 17,
       "verse_number": "100",
       "sort_order": 100,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सदधिव्योषसर्पिष्को यूषो वार्ताकजो हितः। शालिषष्टिकगोधूमयवान्नान्यनवानि च॥",
-      "transliteration": "sadadhivyoṣasarpiṣko yūṣo vārtākajo hitaḥ/ śāliṣaṣṭikagodhūmayavānnānyanavāni ca//",
+      "sanskrit_devanagari": "सदधिव्योषसर्पिष्को यूषो वार्ताकजो हितः।\nशालिषष्टिकगोधूमयवान्नान्यनवानि च॥",
+      "transliteration": "sadadhivyoṣasarpiṣko yūṣo vārtākajo hitaḥ/\nśāliṣaṣṭikagodhūmayavānnānyanavāni ca//",
       "pada_breaks": [
         "सदधिव्योषसर्पिष्को यूषो वार्ताकजो हितः।",
         "शालिषष्टिकगोधूमयवान्नान्यनवानि च॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.100 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.101",
@@ -1829,16 +1728,15 @@
       "adhyaya": 17,
       "verse_number": "101",
       "sort_order": 101,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हिङ्गुसौवर्चलाजाजीबिडपौष्करचित्रकैः। सिद्धा कर्कटशृङ्ग्या च यवागूः श्वासहिक्किनाम्॥",
-      "transliteration": "hiṅgusauvarcalājājībiḍapauṣkaracitrakaiḥ/ siddhā karkaṭaśṛṅgyā ca yavāgūḥ śvāsahikkinām//",
+      "sanskrit_devanagari": "हिङ्गुसौवर्चलाजाजीबिडपौष्करचित्रकैः।\nसिद्धा कर्कटशृङ्ग्या च यवागूः श्वासहिक्किनाम्॥",
+      "transliteration": "hiṅgusauvarcalājājībiḍapauṣkaracitrakaiḥ/\nsiddhā karkaṭaśṛṅgyā ca yavāgūḥ śvāsahikkinām//",
       "pada_breaks": [
         "हिङ्गुसौवर्चलाजाजीबिडपौष्करचित्रकैः।",
         "सिद्धा कर्कटशृङ्ग्या च यवागूः श्वासहिक्किनाम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.101 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.102",
@@ -1847,16 +1745,15 @@
       "adhyaya": 17,
       "verse_number": "102",
       "sort_order": 102,
-      "meter": "Padya",
-      "sanskrit_devanagari": "दशमूलीशटीरस्नापिप्पलीमूलपौष्करैः। शृङ्गीतामलकीभार्गीगुडूचीनागराम्बुभिः॥",
-      "transliteration": "daśamūlīśaṭīrasnāpippalīmūlapauṣkaraiḥ/ śṛṅgītāmalakībhārgīguḍūcīnāgarāmbubhiḥ//",
+      "sanskrit_devanagari": "दशमूलीशटीरस्नापिप्पलीमूलपौष्करैः।\nशृङ्गीतामलकीभार्गीगुडूचीनागराम्बुभिः॥",
+      "transliteration": "daśamūlīśaṭīrasnāpippalīmūlapauṣkaraiḥ/\nśṛṅgītāmalakībhārgīguḍūcīnāgarāmbubhiḥ//",
       "pada_breaks": [
         "दशमूलीशटीरस्नापिप्पलीमूलपौष्करैः।",
         "शृङ्गीतामलकीभार्गीगुडूचीनागराम्बुभिः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.102 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.103",
@@ -1865,16 +1762,15 @@
       "adhyaya": 17,
       "verse_number": "103",
       "sort_order": 103,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यवागूं विधिना सिद्धां कषायं वा पिबेन्नरः। कासहृद्ग्रहपार्श्वार्तिहिक्काश्वासप्रशान्तये॥",
-      "transliteration": "yavāgūṃ vidhinā siddhāṃ kaṣāyaṃ vā pibennaraḥ/ kāsahṛdgrahapārśvārtihikkāśvāsapraśāntaye//",
+      "sanskrit_devanagari": "यवागूं विधिना सिद्धां कषायं वा पिबेन्नरः।\nकासहृद्ग्रहपार्श्वार्तिहिक्काश्वासप्रशान्तये॥",
+      "transliteration": "yavāgūṃ vidhinā siddhāṃ kaṣāyaṃ vā pibennaraḥ/\nkāsahṛdgrahapārśvārtihikkāśvāsapraśāntaye//",
       "pada_breaks": [
         "यवागूं विधिना सिद्धां कषायं वा पिबेन्नरः।",
         "कासहृद्ग्रहपार्श्वार्तिहिक्काश्वासप्रशान्तये॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.103 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.104",
@@ -1883,16 +1779,15 @@
       "adhyaya": 17,
       "verse_number": "104",
       "sort_order": 104,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पुष्कराह्वशटीव्योषमातुलुङ्गाम्लवेतसैः। योजयेदन्नपानानि ससार्पिर्बिडहिङ्गुभिः॥",
-      "transliteration": "puṣkarāhvaśaṭīvyoṣamātuluṅgāmlavetasaiḥ/ yojayedannapānāni sasārpirbiḍahiṅgubhiḥ//",
+      "sanskrit_devanagari": "पुष्कराह्वशटीव्योषमातुलुङ्गाम्लवेतसैः।\nयोजयेदन्नपानानि ससार्पिर्बिडहिङ्गुभिः॥",
+      "transliteration": "puṣkarāhvaśaṭīvyoṣamātuluṅgāmlavetasaiḥ/\nyojayedannapānāni sasārpirbiḍahiṅgubhiḥ//",
       "pada_breaks": [
         "पुष्कराह्वशटीव्योषमातुलुङ्गाम्लवेतसैः।",
         "योजयेदन्नपानानि ससार्पिर्बिडहिङ्गुभिः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.104 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.105",
@@ -1901,16 +1796,15 @@
       "adhyaya": 17,
       "verse_number": "105",
       "sort_order": 105,
-      "meter": "Padya",
-      "sanskrit_devanagari": "दशमूलस्य वा क्वाथमथवा देवदारुणः। तृषितो मदिरां वाअपि हिक्काश्वासी पिबेन्नरः॥",
-      "transliteration": "daśamūlasya vā kvāthamathavā devadāruṇaḥ/ tṛṣito madirāṃ vāapi hikkāśvāsī pibennaraḥ//",
+      "sanskrit_devanagari": "दशमूलस्य वा क्वाथमथवा देवदारुणः।\nतृषितो मदिरां वा अपि हिक्काश्वासी पिबेन्नरः॥",
+      "transliteration": "daśamūlasya vā kvāthamathavā devadāruṇaḥ/\ntṛṣito madirāṃ vā 'api hikkāśvāsī pibennaraḥ//",
       "pada_breaks": [
         "दशमूलस्य वा क्वाथमथवा देवदारुणः।",
-        "तृषितो मदिरां वाअपि हिक्काश्वासी पिबेन्नरः॥"
+        "तृषितो मदिरां वा अपि हिक्काश्वासी पिबेन्नरः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.105 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): vāapi vs SARIT vā 'pi."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.106",
@@ -1919,16 +1813,15 @@
       "adhyaya": 17,
       "verse_number": "106",
       "sort_order": 106,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पाठां मधुरसां रास्नां सरलं देवदारु च। प्रक्षाल्य जर्जरीकृत्य सुरामण्डे निधापयेत्॥",
-      "transliteration": "pāṭhāṃ madhurasāṃ rāsnāṃ saralaṃ devadāru ca/ prakṣālya jarjarīkṛtya surāmaṇḍe nidhāpayet//",
+      "sanskrit_devanagari": "पाठां मधुरसां रास्नां सरलं देवदारु च।\nप्रक्षाल्य जर्जरीकृत्य सुरामण्डे निधापयेत्॥",
+      "transliteration": "pāṭhāṃ madhurasāṃ rāsnāṃ saralaṃ devadāru ca/\nprakṣālya jarjarīkṛtya surāmaṇḍe nidhāpayet//",
       "pada_breaks": [
         "पाठां मधुरसां रास्नां सरलं देवदारु च।",
         "प्रक्षाल्य जर्जरीकृत्य सुरामण्डे निधापयेत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.106 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.107",
@@ -1937,16 +1830,15 @@
       "adhyaya": 17,
       "verse_number": "107",
       "sort_order": 107,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तं मन्दलवणं कृत्वा भिषक् प्रसृतसंमितम्। पाययेत्तु ततो हिक्का श्वासश्चैवोपशाम्यति॥",
-      "transliteration": "taṃ mandalavaṇaṃ kṛtvā bhiṣak prasṛtasaṃmitam/ pāyayettu tato hikkā śvāsaścaivopaśāmyati//",
+      "sanskrit_devanagari": "तं मन्दलवणं कृत्वा भिषक् प्रसृतसंमितम्।\nपाययेत्तु ततो हिक्का श्वासश्चैवोपशाम्यति॥",
+      "transliteration": "taṃ mandalavaṇaṃ kṛtvā bhiṣak prasṛtasaṃmitam/\npāyayettu tato hikkā śvāsaścaivopaśāmyati//",
       "pada_breaks": [
         "तं मन्दलवणं कृत्वा भिषक् प्रसृतसंमितम्।",
         "पाययेत्तु ततो हिक्का श्वासश्चैवोपशाम्यति॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.107 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.108",
@@ -1955,16 +1847,15 @@
       "adhyaya": 17,
       "verse_number": "108",
       "sort_order": 108,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हिङ्गु सौवर्चलं कोलं समङ्गां पिप्पलीं बलाम्। मातुलुङ्गरसे पिष्टमारनालेन वा पिबेत्॥",
-      "transliteration": "hiṅgu sauvarcalaṃ kolaṃ samaṅgāṃ pippalīṃ balām/ mātuluṅgarase piṣṭamāranālena vā pibet//",
+      "sanskrit_devanagari": "हिङ्गु सौवर्चलं कोलं समङ्गां पिप्पलीं बलाम्।\nमातुलुङ्गरसे पिष्टमारनालेन वा पिबेत्॥",
+      "transliteration": "hiṅgu sauvarcalaṃ kolaṃ samaṅgāṃ pippalīṃ balām/\nmātuluṅgarase piṣṭamāranālena vā pibet//",
       "pada_breaks": [
         "हिङ्गु सौवर्चलं कोलं समङ्गां पिप्पलीं बलाम्।",
         "मातुलुङ्गरसे पिष्टमारनालेन वा पिबेत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.108 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.109",
@@ -1973,16 +1864,15 @@
       "adhyaya": 17,
       "verse_number": "109",
       "sort_order": 109,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सौवर्चलं नागरं च भार्गीं द्विशर्करायुतम्। उष्णाम्बुना पिबेदेतद्धिक्काश्वासविकारनुत्॥",
-      "transliteration": "sauvarcalaṃ nāgaraṃ ca bhārgīṃ dviśarkarāyutam/ uṣṇāmbunā pibedetaddhikkāśvāsavikāranut//",
+      "sanskrit_devanagari": "सौवर्चलं नागरं च भार्गीं द्विशर्करायुतम्।\nउष्णाम्बुना पिबेदेतद्धिक्काश्वासविकारनुत्॥",
+      "transliteration": "sauvarcalaṃ nāgaraṃ ca bhārgīṃ dviśarkarāyutam/\nuṣṇāmbunā pibedetaddhikkāśvāsavikāranut//",
       "pada_breaks": [
         "सौवर्चलं नागरं च भार्गीं द्विशर्करायुतम्।",
         "उष्णाम्बुना पिबेदेतद्धिक्काश्वासविकारनुत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.109 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.110",
@@ -1991,16 +1881,15 @@
       "adhyaya": 17,
       "verse_number": "110",
       "sort_order": 110,
-      "meter": "Padya",
-      "sanskrit_devanagari": "भार्गीनागरयोः कल्कं मरिचक्षारयोस्तथा। पीतद्रुचित्रकास्फोतामूर्वाणां चाम्बुना पिबेत्॥",
-      "transliteration": "bhārgīnāgarayoḥ kalkaṃ maricakṣārayostathā/ pītadrucitrakāsphotāmūrvāṇāṃ cāmbunā pibet//",
+      "sanskrit_devanagari": "भार्गीनागरयोः कल्कं मरिचक्षारयोस्तथा।\nपीतद्रुचित्रकास्फोतामूर्वाणां चाम्बुना पिबेत्॥",
+      "transliteration": "bhārgīnāgarayoḥ kalkaṃ maricakṣārayostathā/\npītadrucitrakāsphotāmūrvāṇāṃ cāmbunā pibet//",
       "pada_breaks": [
         "भार्गीनागरयोः कल्कं मरिचक्षारयोस्तथा।",
         "पीतद्रुचित्रकास्फोतामूर्वाणां चाम्बुना पिबेत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.110 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.111",
@@ -2009,16 +1898,15 @@
       "adhyaya": 17,
       "verse_number": "111",
       "sort_order": 111,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मधूलिका तुगाक्षीरी नागरं पिप्पली तथा। उत्कारिका घृते सिद्धा श्वासे पित्तानुबन्धजे॥",
-      "transliteration": "madhūlikā tugākṣīrī nāgaraṃ pippalī tathā/ utkārikā ghṛte siddhā śvāse pittānubandhaje//",
+      "sanskrit_devanagari": "मधूलिका तुगाक्षीरी नागरं पिप्पली तथा।\nउत्कारिका घृते सिद्धा श्वासे पित्तानुबन्धजे॥",
+      "transliteration": "madhūlikā tugākṣīrī nāgaraṃ pippalī tathā/\nutkārikā ghṛte siddhā śvāse pittānubandhaje//",
       "pada_breaks": [
         "मधूलिका तुगाक्षीरी नागरं पिप्पली तथा।",
         "उत्कारिका घृते सिद्धा श्वासे पित्तानुबन्धजे॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.111 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.112",
@@ -2027,16 +1915,15 @@
       "adhyaya": 17,
       "verse_number": "112",
       "sort_order": 112,
-      "meter": "Padya",
-      "sanskrit_devanagari": "श्वाविधं शशमांसं च शल्लकस्य च शोणितम्। पिप्पलीघृतसिद्धानि श्वासे वातानुबन्धजे॥",
-      "transliteration": "śvāvidhaṃ śaśamāṃsaṃ ca śallakasya ca śoṇitam/ pippalīghṛtasiddhāni śvāse vātānubandhaje//",
+      "sanskrit_devanagari": "श्वाविधं शशमांसं च शल्लकस्य च शोणितम्।\nपिप्पलीघृतसिद्धानि श्वासे वातानुबन्धजे॥",
+      "transliteration": "śvāvidhaṃ śaśamāṃsaṃ ca śallakasya ca śoṇitam/\npippalīghṛtasiddhāni śvāse vātānubandhaje//",
       "pada_breaks": [
         "श्वाविधं शशमांसं च शल्लकस्य च शोणितम्।",
         "पिप्पलीघृतसिद्धानि श्वासे वातानुबन्धजे॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.112 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.113",
@@ -2045,16 +1932,15 @@
       "adhyaya": 17,
       "verse_number": "113",
       "sort_order": 113,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सुवर्चलारसो दुग्धं घृतं त्रिकटुकान्वितम्। शाल्योदनस्यानुपानं वातपित्तानुगे हितम्॥",
-      "transliteration": "suvarcalāraso dugdhaṃ ghṛtaṃ trikaṭukānvitam/ śālyodanasyānupānaṃ vātapittānuge hitam//",
+      "sanskrit_devanagari": "सुवर्चलारसो दुग्धं घृतं त्रिकटुकान्वितम्।\nशाल्योदनस्यानुपानं वातपित्तानुगे हितम्॥",
+      "transliteration": "suvarcalāraso dugdhaṃ ghṛtaṃ trikaṭukānvitam/\nśālyodanasyānupānaṃ vātapittānuge hitam//",
       "pada_breaks": [
         "सुवर्चलारसो दुग्धं घृतं त्रिकटुकान्वितम्।",
         "शाल्योदनस्यानुपानं वातपित्तानुगे हितम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.113 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.114",
@@ -2063,16 +1949,15 @@
       "adhyaya": 17,
       "verse_number": "114",
       "sort_order": 114,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शिरीषपुष्पस्वरसः सप्तपर्णस्य वा पुनः। पिप्पलीमधुसंयुक्तः कफपित्तानुगे मतः॥",
-      "transliteration": "śirīṣapuṣpasvarasaḥ saptaparṇasya vā punaḥ/ pippalīmadhusaṃyuktaḥ kaphapittānuge mataḥ//",
+      "sanskrit_devanagari": "शिरीषपुष्पस्वरसः सप्तपर्णस्य वा पुनः।\nपिप्पलीमधुसंयुक्तः कफपित्तानुगे मतः॥",
+      "transliteration": "śirīṣapuṣpasvarasaḥ saptaparṇasya vā punaḥ/\npippalīmadhusaṃyuktaḥ kaphapittānuge mataḥ//",
       "pada_breaks": [
         "शिरीषपुष्पस्वरसः सप्तपर्णस्य वा पुनः।",
         "पिप्पलीमधुसंयुक्तः कफपित्तानुगे मतः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.114 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.115",
@@ -2081,16 +1966,15 @@
       "adhyaya": 17,
       "verse_number": "115",
       "sort_order": 115,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मधुकं पिप्पलीमूलं गुडो गोश्वशकृद्रसः। घृतं क्षौद्रं कासश्वासहिक्काभिष्यन्दिनां शुभम्॥",
-      "transliteration": "madhukaṃ pippalīmūlaṃ guḍo gośvaśakṛdrasaḥ/ ghṛtaṃ kṣaudraṃ kāsaśvāsahikkābhiṣyandināṃ śubham//",
+      "sanskrit_devanagari": "मधुकं पिप्पलीमूलं गुडो गोश्वशकृद्रसः।\nघृतं क्षौद्रं कासश्वासहिक्काभिष्यन्दिनां शुभम्॥",
+      "transliteration": "madhukaṃ pippalīmūlaṃ guḍo gośvaśakṛdrasaḥ/\nghṛtaṃ kṣaudraṃ kāsaśvāsahikkābhiṣyandināṃ śubham//",
       "pada_breaks": [
         "मधुकं पिप्पलीमूलं गुडो गोश्वशकृद्रसः।",
         "घृतं क्षौद्रं कासश्वासहिक्काभिष्यन्दिनां शुभम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.115 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.116",
@@ -2099,16 +1983,15 @@
       "adhyaya": 17,
       "verse_number": "116",
       "sort_order": 116,
-      "meter": "Padya",
-      "sanskrit_devanagari": "खराश्वोष्ट्रवराहाणां मेषस्य च गजस्य च। शकृद्रसं बहुकफे चैकैकं मधुना पिबेत्॥",
-      "transliteration": "kharāśvoṣṭravarāhāṇāṃ meṣasya ca gajasya ca/ śakṛdrasaṃ bahukaphe caikaikaṃ madhunā pibet//",
+      "sanskrit_devanagari": "खराश्वोष्ट्रवराहाणां मेषस्य च गजस्य च।\nशकृद्रसं बहुकफे चैकैकं मधुना पिबेत्॥",
+      "transliteration": "kharāśvoṣṭravarāhāṇāṃ meṣasya ca gajasya ca/\nśakṛdrasaṃ bahukaphe caikaikaṃ madhunā pibet//",
       "pada_breaks": [
         "खराश्वोष्ट्रवराहाणां मेषस्य च गजस्य च।",
         "शकृद्रसं बहुकफे चैकैकं मधुना पिबेत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.116 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.117",
@@ -2117,16 +2000,15 @@
       "adhyaya": 17,
       "verse_number": "117",
       "sort_order": 117,
-      "meter": "Padya",
-      "sanskrit_devanagari": "क्षारं चाप्यश्वगन्धाया लिह्यान्ना क्षौद्रसर्पिषा। मयूरपादनालं वा शकलं शल्लकस्य वा॥",
-      "transliteration": "kṣāraṃ cāpyaśvagandhāyā lihyānnā kṣaudrasarpiṣā/ mayūrapādanālaṃ vā śakalaṃ śallakasya vā//",
+      "sanskrit_devanagari": "क्षारं चाप्यश्वगन्धाया लिह्यान्ना क्षौद्रसर्पिषा।\nमयूरपादनालं वा शकलं शल्लकस्य वा॥",
+      "transliteration": "kṣāraṃ cāpyaśvagandhāyā lihyānnā kṣaudrasarpiṣā/\nmayūrapādanālaṃ vā śakalaṃ śallakasya vā//",
       "pada_breaks": [
         "क्षारं चाप्यश्वगन्धाया लिह्यान्ना क्षौद्रसर्पिषा।",
         "मयूरपादनालं वा शकलं शल्लकस्य वा॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.117 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.118",
@@ -2135,16 +2017,15 @@
       "adhyaya": 17,
       "verse_number": "118",
       "sort_order": 118,
-      "meter": "Padya",
-      "sanskrit_devanagari": "श्वाविज्जाण्डकचाषाणां रोमाणि कुररस्य वा। शृङ्ग्येकद्विशफानां वा चर्मास्थीनि खुरांस्तथा॥",
-      "transliteration": "śvāvijjāṇḍakacāṣāṇāṃ romāṇi kurarasya vā/ śṛṅgyekadviśaphānāṃ vā carmāsthīni khurāṃstathā//",
+      "sanskrit_devanagari": "श्वाविज्जाण्डकचाषाणां रोमाणि कुररस्य वा।\nशृङ्ग्येकद्विशफानां वा चर्मास्थीनि खुरांस्तथा॥",
+      "transliteration": "śvāvijjāṇḍakacāṣāṇāṃ romāṇi kurarasya vā/\nśṛṅgyekadviśaphānāṃ vā carmāsthīni khurāṃstathā//",
       "pada_breaks": [
         "श्वाविज्जाण्डकचाषाणां रोमाणि कुररस्य वा।",
         "शृङ्ग्येकद्विशफानां वा चर्मास्थीनि खुरांस्तथा॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.118 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.119",
@@ -2153,16 +2034,15 @@
       "adhyaya": 17,
       "verse_number": "119",
       "sort_order": 119,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सर्वाण्येकैकशो वाअपि दग्ध्वा क्षौद्रघृतान्वितम्। चूर्णं लीढ्वा जयेत् कासं हिक्कां श्वासं च दारुणम्॥",
-      "transliteration": "sarvāṇyekaikaśo vāapi dagdhvā kṣaudraghṛtānvitam/ cūrṇaṃ līḍhvā jayet kāsaṃ hikkāṃ śvāsaṃ ca dāruṇam//",
+      "sanskrit_devanagari": "सर्वाण्येकैकशो वा अपि दग्ध्वा क्षौद्रघृतान्वितम्।\nचूर्णं लीढ्वा जयेत् कासं हिक्कां श्वासं च दारुणम्॥",
+      "transliteration": "sarvāṇyekaikaśo vā 'api dagdhvā kṣaudraghṛtānvitam/\ncūrṇaṃ līḍhvā jayet kāsaṃ hikkāṃ śvāsaṃ ca dāruṇam//",
       "pada_breaks": [
-        "सर्वाण्येकैकशो वाअपि दग्ध्वा क्षौद्रघृतान्वितम्।",
+        "सर्वाण्येकैकशो वा अपि दग्ध्वा क्षौद्रघृतान्वितम्।",
         "चूर्णं लीढ्वा जयेत् कासं हिक्कां श्वासं च दारुणम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.119 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): vāapi vs SARIT vā 'pi."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.120",
@@ -2171,16 +2051,15 @@
       "adhyaya": 17,
       "verse_number": "120",
       "sort_order": 120,
-      "meter": "Padya",
-      "sanskrit_devanagari": "एते हि कफसंरुद्धगति-प्राणप्रकोपजाः। तस्मात्तन्मार्गशुद्ध्यर्थं देया लेहा न निष्कफे॥",
-      "transliteration": "ete hi kaphasaṃruddhagati-prāṇaprakopajāḥ/ tasmāttanmārgaśuddhyarthaṃ deyā lehā na niṣkaphe//",
+      "sanskrit_devanagari": "एते हि कफसंरुद्धगति-प्राणप्रकोपजाः।\nतस्मात्तन्मार्गशुद्ध्यर्थं देया लेहा न निष्कफे॥",
+      "transliteration": "ete hi kaphasaṃruddhagati-prāṇaprakopajāḥ/\ntasmāttanmārgaśuddhyarthaṃ deyā lehā na niṣkaphe//",
       "pada_breaks": [
         "एते हि कफसंरुद्धगति-प्राणप्रकोपजाः।",
         "तस्मात्तन्मार्गशुद्ध्यर्थं देया लेहा न निष्कफे॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.120 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.121",
@@ -2189,16 +2068,15 @@
       "adhyaya": 17,
       "verse_number": "121",
       "sort_order": 121,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कासिने च्छर्दनं दद्यात् स्वरभङ्गे च बुद्धिमान्। वातश्लेष्महरैर्युक्तं तमके तु विरेचनम्॥",
-      "transliteration": "kāsine cchardanaṃ dadyāt svarabhaṅge ca buddhimān/ vātaśleṣmaharairyuktaṃ tamake tu virecanam//",
+      "sanskrit_devanagari": "कासिने च्छर्दनं दद्यात् स्वरभङ्गे च बुद्धिमान्।\nवातश्लेष्महरैर्युक्तं तमके तु विरेचनम्॥",
+      "transliteration": "kāsine cchardanaṃ dadyāt svarabhaṅge ca buddhimān/\nvātaśleṣmaharairyuktaṃ tamake tu virecanam//",
       "pada_breaks": [
         "कासिने च्छर्दनं दद्यात् स्वरभङ्गे च बुद्धिमान्।",
         "वातश्लेष्महरैर्युक्तं तमके तु विरेचनम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.121 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.122",
@@ -2207,16 +2085,15 @@
       "adhyaya": 17,
       "verse_number": "122",
       "sort_order": 122,
-      "meter": "Padya",
-      "sanskrit_devanagari": "उदीर्यते भृशतरं मार्गरोधाद्वहज्जलम्। यथा तथाअनिलस्तस्य मार्गं नित्यं विशोधयेत्॥",
-      "transliteration": "udīryate bhṛśataraṃ mārgarodhādvahajjalam/ yathā tathāanilastasya mārgaṃ nityaṃ viśodhayet//",
+      "sanskrit_devanagari": "उदीर्यते भृशतरं मार्गरोधाद्वहज्जलम्।\nयथा तथा अनिलस्तस्य मार्गं नित्यं विशोधयेत्॥",
+      "transliteration": "udīryate bhṛśataraṃ mārgarodhādvahajjalam/\nyathā tathā 'anilastasya mārgaṃ nityaṃ viśodhayet//",
       "pada_breaks": [
         "उदीर्यते भृशतरं मार्गरोधाद्वहज्जलम्।",
-        "यथा तथाअनिलस्तस्य मार्गं नित्यं विशोधयेत्॥"
+        "यथा तथा अनिलस्तस्य मार्गं नित्यं विशोधयेत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.122 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): tathāanilastasya vs SARIT tathā 'nilastasya."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.123",
@@ -2225,16 +2102,15 @@
       "adhyaya": 17,
       "verse_number": "123",
       "sort_order": 123,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शटीचोरकजीवन्तीवन्तीत्वङ्मुस्तं पुष्कराह्वयम्। सुरसं तामलक्येला पिप्पल्यगुरु नागरम्॥",
-      "transliteration": "śaṭīcorakajīvantīvantītvaṅmustaṃ puṣkarāhvayam/ surasaṃ tāmalakyelā pippalyaguru nāgaram//",
+      "sanskrit_devanagari": "शटीचोरकजीवन्तीवन्तीत्वङ्मुस्तं पुष्कराह्वयम्।\nसुरसं तामलक्येला पिप्पल्यगुरु नागरम्॥",
+      "transliteration": "śaṭīcorakajīvantīvantītvaṅmustaṃ puṣkarāhvayam/\nsurasaṃ tāmalakyelā pippalyaguru nāgaram//",
       "pada_breaks": [
         "शटीचोरकजीवन्तीवन्तीत्वङ्मुस्तं पुष्कराह्वयम्।",
         "सुरसं तामलक्येला पिप्पल्यगुरु नागरम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.123 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.124",
@@ -2243,17 +2119,15 @@
       "adhyaya": 17,
       "verse_number": "124",
       "sort_order": 124,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वालकं च समं चूर्णं कृत्वाअष्टगुणशर्करम्। सर्वथा तमके श्वासे हिक्कायां च प्रयोजयेत्॥ (इति शट्याद्य चूर्ण)।",
-      "transliteration": "vālakaṃ ca samaṃ cūrṇaṃ kṛtvāaṣṭaguṇaśarkaram/ sarvathā tamake śvāse hikkāyāṃ ca prayojayet// (iti śaṭyādya cūrṇa)/",
+      "sanskrit_devanagari": "वालकं च समं चूर्णं कृत्वा अष्टगुणशर्करम्।\nसर्वथा तमके श्वासे हिक्कायां च प्रयोजयेत्॥",
+      "transliteration": "vālakaṃ ca samaṃ cūrṇaṃ kṛtvā 'aṣṭaguṇaśarkaram/\nsarvathā tamake śvāse hikkāyāṃ ca prayojayet//",
       "pada_breaks": [
-        "वालकं च समं चूर्णं कृत्वाअष्टगुणशर्करम्।",
-        "सर्वथा तमके श्वासे हिक्कायां च प्रयोजयेत्॥",
-        "(इति शट्याद्य चूर्ण)।"
+        "वालकं च समं चूर्णं कृत्वा अष्टगुणशर्करम्।",
+        "सर्वथा तमके श्वासे हिक्कायां च प्रयोजयेत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.124 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): kṛtvāaṣṭaguṇaśarkaram/ vs SARIT kṛtvā 'ṣṭaguṇaśarkaram|. Rubric iti śaṭyādya cūrṇa present in caraka.net at this position, not in SARIT record at this position; retained parenthetically, uncounted."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.125",
@@ -2262,16 +2136,15 @@
       "adhyaya": 17,
       "verse_number": "125",
       "sort_order": 125,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मुक्ताप्रवालवैदूर्यशङ्खस्फटिकमञ्जनम्। ससारगन्धकाचार्कसूक्ष्मैलालवणद्वयम्॥",
-      "transliteration": "muktāpravālavaidūryaśaṅkhasphaṭikamañjanam/ sasāragandhakācārkasūkṣmailālavaṇadvayam//",
+      "sanskrit_devanagari": "मुक्ताप्रवालवैदूर्यशङ्खस्फटिकमञ्जनम्।\nससारगन्धकाचार्कसूक्ष्मैलालवणद्वयम्॥",
+      "transliteration": "muktāpravālavaidūryaśaṅkhasphaṭikamañjanam/\nsasāragandhakācārkasūkṣmailālavaṇadvayam//",
       "pada_breaks": [
         "मुक्ताप्रवालवैदूर्यशङ्खस्फटिकमञ्जनम्।",
         "ससारगन्धकाचार्कसूक्ष्मैलालवणद्वयम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.125 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.126",
@@ -2280,16 +2153,15 @@
       "adhyaya": 17,
       "verse_number": "126",
       "sort_order": 126,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ताम्रायोरजसी रूप्यं ससौगन्धिकसीसकम्। जातीफलं शणाद्बीजमपामार्गस्य तण्डुलाः॥",
-      "transliteration": "tāmrāyorajasī rūpyaṃ sasaugandhikasīsakam/ jātīphalaṃ śaṇādbījamapāmārgasya taṇḍulāḥ//",
+      "sanskrit_devanagari": "ताम्रायोरजसी रूप्यं ससौगन्धिकसीसकम्।\nजातीफलं शणाद्बीजमपामार्गस्य तण्डुलाः॥",
+      "transliteration": "tāmrāyorajasī rūpyaṃ sasaugandhikasīsakam/\njātīphalaṃ śaṇādbījamapāmārgasya taṇḍulāḥ//",
       "pada_breaks": [
         "ताम्रायोरजसी रूप्यं ससौगन्धिकसीसकम्।",
         "जातीफलं शणाद्बीजमपामार्गस्य तण्डुलाः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.126 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.127",
@@ -2298,16 +2170,15 @@
       "adhyaya": 17,
       "verse_number": "127",
       "sort_order": 127,
-      "meter": "Padya",
-      "sanskrit_devanagari": "एषां पाणितलं चूर्णं तुल्यानां क्षौद्रसर्पिषा। हिक्कां श्वासं च कासं च लीढमाशु नियच्छति॥",
-      "transliteration": "eṣāṃ pāṇitalaṃ cūrṇaṃ tulyānāṃ kṣaudrasarpiṣā/ hikkāṃ śvāsaṃ ca kāsaṃ ca līḍhamāśu niyacchati//",
+      "sanskrit_devanagari": "एषां पाणितलं चूर्णं तुल्यानां क्षौद्रसर्पिषा।\nहिक्कां श्वासं च कासं च लीढमाशु नियच्छति॥",
+      "transliteration": "eṣāṃ pāṇitalaṃ cūrṇaṃ tulyānāṃ kṣaudrasarpiṣā/\nhikkāṃ śvāsaṃ ca kāsaṃ ca līḍhamāśu niyacchati//",
       "pada_breaks": [
         "एषां पाणितलं चूर्णं तुल्यानां क्षौद्रसर्पिषा।",
         "हिक्कां श्वासं च कासं च लीढमाशु नियच्छति॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.127 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.128",
@@ -2316,17 +2187,16 @@
       "adhyaya": 17,
       "verse_number": "128",
       "sort_order": 128,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अञ्जनात्तिमिरं काचं नीलिकां पुष्पकं तमः। मल्यं कण्डूमभिष्यन्दमर्म चैव प्रणाशयेत्॥ (इति मुक्ताद्यं चूर्णम्)।",
-      "transliteration": "añjanāttimiraṃ kācaṃ nīlikāṃ puṣpakaṃ tamaḥ/ malyaṃ kaṇḍūmabhiṣyandamarma caiva praṇāśayet// (iti muktādyaṃ cūrṇam)/",
+      "sanskrit_devanagari": "अञ्जनात्तिमिरं काचं नीलिकां पुष्पकं तमः।\nमल्यं कण्डूमभिष्यन्दमर्म चैव प्रणाशयेत्॥\nइति मुक्ताद्यं चूर्णम्।",
+      "transliteration": "añjanāttimiraṃ kācaṃ nīlikāṃ puṣpakaṃ tamaḥ/\nmalyaṃ kaṇḍūmabhiṣyandamarma caiva praṇāśayet//\niti muktādyaṃ cūrṇam/",
       "pada_breaks": [
         "अञ्जनात्तिमिरं काचं नीलिकां पुष्पकं तमः।",
         "मल्यं कण्डूमभिष्यन्दमर्म चैव प्रणाशयेत्॥",
-        "(इति मुक्ताद्यं चूर्णम्)।"
+        "इति मुक्ताद्यं चूर्णम्।"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.128 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.129",
@@ -2335,16 +2205,15 @@
       "adhyaya": 17,
       "verse_number": "129",
       "sort_order": 129,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शटीपुष्करमूलानां चूर्णमामलकस्य च। मधुना संयुतं लेह्यं चूर्णं वा काललोहजम्॥",
-      "transliteration": "śaṭīpuṣkaramūlānāṃ cūrṇamāmalakasya ca/ madhunā saṃyutaṃ lehyaṃ cūrṇaṃ vā kālalohajam//",
+      "sanskrit_devanagari": "शटीपुष्करमूलानां चूर्णमामलकस्य च।\nमधुना संयुतं लेह्यं चूर्णं वा काललोहजम्॥",
+      "transliteration": "śaṭīpuṣkaramūlānāṃ cūrṇamāmalakasya ca/\nmadhunā saṃyutaṃ lehyaṃ cūrṇaṃ vā kālalohajam//",
       "pada_breaks": [
         "शटीपुष्करमूलानां चूर्णमामलकस्य च।",
         "मधुना संयुतं लेह्यं चूर्णं वा काललोहजम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.129 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.130",
@@ -2353,16 +2222,15 @@
       "adhyaya": 17,
       "verse_number": "130",
       "sort_order": 130,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सशर्करां तामलकीं द्राक्षां गोश्वशकृद्रसम्। तुल्यं गुडं नागरं च प्राशयेन्नावयेत्तथा॥",
-      "transliteration": "saśarkarāṃ tāmalakīṃ drākṣāṃ gośvaśakṛdrasam/ tulyaṃ guḍaṃ nāgaraṃ ca prāśayennāvayettathā//",
+      "sanskrit_devanagari": "सशर्करां तामलकीं द्राक्षां गोश्वशकृद्रसम्।\nतुल्यं गुडं नागरं च प्राशयेन्नावयेत्तथा॥",
+      "transliteration": "saśarkarāṃ tāmalakīṃ drākṣāṃ gośvaśakṛdrasam/\ntulyaṃ guḍaṃ nāgaraṃ ca prāśayennāvayettathā//",
       "pada_breaks": [
         "सशर्करां तामलकीं द्राक्षां गोश्वशकृद्रसम्।",
         "तुल्यं गुडं नागरं च प्राशयेन्नावयेत्तथा॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.130 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.131",
@@ -2371,16 +2239,15 @@
       "adhyaya": 17,
       "verse_number": "131",
       "sort_order": 131,
-      "meter": "Padya",
-      "sanskrit_devanagari": "लशुनस्य पलाण्डोर्वा मूलं गृञ्जनकस्य वा। नावयेच्चन्दनं वाअपि नारीक्षीरेण संयुतम्॥",
-      "transliteration": "laśunasya palāṇḍorvā mūlaṃ gṛñjanakasya vā/ nāvayeccandanaṃ vāapi nārīkṣīreṇa saṃyutam//",
+      "sanskrit_devanagari": "लशुनस्य पलाण्डोर्वा मूलं गृञ्जनकस्य वा।\nनावयेच्चन्दनं वा अपि नारीक्षीरेण संयुतम्॥",
+      "transliteration": "laśunasya palāṇḍorvā mūlaṃ gṛñjanakasya vā/\nnāvayeccandanaṃ vā 'api nārīkṣīreṇa saṃyutam//",
       "pada_breaks": [
         "लशुनस्य पलाण्डोर्वा मूलं गृञ्जनकस्य वा।",
-        "नावयेच्चन्दनं वाअपि नारीक्षीरेण संयुतम्॥"
+        "नावयेच्चन्दनं वा अपि नारीक्षीरेण संयुतम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.131 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): vāapi vs SARIT vā 'pi."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.132",
@@ -2389,16 +2256,15 @@
       "adhyaya": 17,
       "verse_number": "132",
       "sort_order": 132,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सुखोष्णं घृतमण्डं वा सैन्धवेनावचूर्णितम्। नावयेन्माक्षिकीं विष्ठामलक्तकरसेन वा॥",
-      "transliteration": "sukhoṣṇaṃ ghṛtamaṇḍaṃ vā saindhavenāvacūrṇitam/ nāvayenmākṣikīṃ viṣṭhāmalaktakarasena vā//",
+      "sanskrit_devanagari": "सुखोष्णं घृतमण्डं वा सैन्धवेनावचूर्णितम्।\nनावयेन्माक्षिकीं विष्ठामलक्तकरसेन वा॥",
+      "transliteration": "sukhoṣṇaṃ ghṛtamaṇḍaṃ vā saindhavenāvacūrṇitam/\nnāvayenmākṣikīṃ viṣṭhāmalaktakarasena vā//",
       "pada_breaks": [
         "सुखोष्णं घृतमण्डं वा सैन्धवेनावचूर्णितम्।",
         "नावयेन्माक्षिकीं विष्ठामलक्तकरसेन वा॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.132 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.133",
@@ -2407,16 +2273,15 @@
       "adhyaya": 17,
       "verse_number": "133",
       "sort_order": 133,
-      "meter": "Padya",
-      "sanskrit_devanagari": "नारीक्षीरेण सिद्धं वा सर्पिर्मधुरकैरपि। पीतं नस्तो निषिक्तं वा सद्यो हिक्कां नियच्छति॥",
-      "transliteration": "nārīkṣīreṇa siddhaṃ vā sarpirmadhurakairapi/ pītaṃ nasto niṣiktaṃ vā sadyo hikkāṃ niyacchati//",
+      "sanskrit_devanagari": "नारीक्षीरेण सिद्धं वा सर्पिर्मधुरकैरपि।\nपीतं नस्तो निषिक्तं वा सद्यो हिक्कां नियच्छति॥",
+      "transliteration": "nārīkṣīreṇa siddhaṃ vā sarpirmadhurakairapi/\npītaṃ nasto niṣiktaṃ vā sadyo hikkāṃ niyacchati//",
       "pada_breaks": [
         "नारीक्षीरेण सिद्धं वा सर्पिर्मधुरकैरपि।",
         "पीतं नस्तो निषिक्तं वा सद्यो हिक्कां नियच्छति॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.133 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.134",
@@ -2425,16 +2290,15 @@
       "adhyaya": 17,
       "verse_number": "134",
       "sort_order": 134,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सकृदुष्णं सकृच्छीतं व्यत्यासाद्धिक्किनां पयः। पाने नस्तःक्रियायां वा शर्करामधुसंयुतम्॥",
-      "transliteration": "sakṛduṣṇaṃ sakṛcchītaṃ vyatyāsāddhikkināṃ payaḥ/ pāne nastaḥkriyāyāṃ vā śarkarāmadhusaṃyutam//",
+      "sanskrit_devanagari": "सकृदुष्णं सकृच्छीतं व्यत्यासाद्धिक्किनां पयः।\nपाने नस्तःक्रियायां वा शर्करामधुसंयुतम्॥",
+      "transliteration": "sakṛduṣṇaṃ sakṛcchītaṃ vyatyāsāddhikkināṃ payaḥ/\npāne nastaḥkriyāyāṃ vā śarkarāmadhusaṃyutam//",
       "pada_breaks": [
         "सकृदुष्णं सकृच्छीतं व्यत्यासाद्धिक्किनां पयः।",
         "पाने नस्तःक्रियायां वा शर्करामधुसंयुतम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.134 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.135",
@@ -2443,16 +2307,15 @@
       "adhyaya": 17,
       "verse_number": "135",
       "sort_order": 135,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अधोभागैर्घृतं सिद्धं सद्यो हिक्कां नियच्छति। पिप्पलीमधुयुक्तौ वा रसौ धात्रीकपित्थयोः॥",
-      "transliteration": "adhobhāgairghṛtaṃ siddhaṃ sadyo hikkāṃ niyacchati/ pippalīmadhuyuktau vā rasau dhātrīkapitthayoḥ//",
+      "sanskrit_devanagari": "अधोभागैर्घृतं सिद्धं सद्यो हिक्कां नियच्छति।\nपिप्पलीमधुयुक्तौ वा रसौ धात्रीकपित्थयोः॥",
+      "transliteration": "adhobhāgairghṛtaṃ siddhaṃ sadyo hikkāṃ niyacchati/\npippalīmadhuyuktau vā rasau dhātrīkapitthayoḥ//",
       "pada_breaks": [
         "अधोभागैर्घृतं सिद्धं सद्यो हिक्कां नियच्छति।",
         "पिप्पलीमधुयुक्तौ वा रसौ धात्रीकपित्थयोः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.135 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.136",
@@ -2461,16 +2324,15 @@
       "adhyaya": 17,
       "verse_number": "136",
       "sort_order": 136,
-      "meter": "Padya",
-      "sanskrit_devanagari": "लाजालाक्षामधुद्राक्षापिप्पल्यश्वशकृद्रसान्। लिह्यात् कोलमधुद्राक्षापिप्पलीनागराणि वा॥",
-      "transliteration": "lājālākṣāmadhudrākṣāpippalyaśvaśakṛdrasān/ lihyāt kolamadhudrākṣāpippalīnāgarāṇi vā//",
+      "sanskrit_devanagari": "लाजालाक्षामधुद्राक्षापिप्पल्यश्वशकृद्रसान्।\nलिह्यात् कोलमधुद्राक्षापिप्पलीनागराणि वा॥",
+      "transliteration": "lājālākṣāmadhudrākṣāpippalyaśvaśakṛdrasān/\nlihyāt kolamadhudrākṣāpippalīnāgarāṇi vā//",
       "pada_breaks": [
         "लाजालाक्षामधुद्राक्षापिप्पल्यश्वशकृद्रसान्।",
         "लिह्यात् कोलमधुद्राक्षापिप्पलीनागराणि वा॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.136 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.137",
@@ -2479,16 +2341,15 @@
       "adhyaya": 17,
       "verse_number": "137",
       "sort_order": 137,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शीताम्बुसेकः सहसा त्रासो विस्मापनं भयम्। क्रोधहर्षप्रियोद्वेगा हिक्काप्रच्यावना मताः॥",
-      "transliteration": "śītāmbusekaḥ sahasā trāso vismāpanaṃ bhayam/ krodhaharṣapriyodvegā hikkāpracyāvanā matāḥ//",
+      "sanskrit_devanagari": "शीताम्बुसेकः सहसा त्रासो विस्मापनं भयम्।\nक्रोधहर्षप्रियोद्वेगा हिक्काप्रच्यावना मताः॥",
+      "transliteration": "śītāmbusekaḥ sahasā trāso vismāpanaṃ bhayam/\nkrodhaharṣapriyodvegā hikkāpracyāvanā matāḥ//",
       "pada_breaks": [
         "शीताम्बुसेकः सहसा त्रासो विस्मापनं भयम्।",
         "क्रोधहर्षप्रियोद्वेगा हिक्काप्रच्यावना मताः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.137 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.138",
@@ -2497,16 +2358,15 @@
       "adhyaya": 17,
       "verse_number": "138",
       "sort_order": 138,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हिक्काश्वासविकाराणां निदानं यत् प्रकीर्तितम्। वर्ज्यमारोग्यकामैस्तद्धिक्काश्वासविकारिभिः॥",
-      "transliteration": "hikkāśvāsavikārāṇāṃ nidānaṃ yat prakīrtitam/ varjyamārogyakāmaistaddhikkāśvāsavikāribhiḥ//",
+      "sanskrit_devanagari": "हिक्काश्वासविकाराणां निदानं यत् प्रकीर्तितम्।\nवर्ज्यमारोग्यकामैस्तद्धिक्काश्वासविकारिभिः॥",
+      "transliteration": "hikkāśvāsavikārāṇāṃ nidānaṃ yat prakīrtitam/\nvarjyamārogyakāmaistaddhikkāśvāsavikāribhiḥ//",
       "pada_breaks": [
         "हिक्काश्वासविकाराणां निदानं यत् प्रकीर्तितम्।",
         "वर्ज्यमारोग्यकामैस्तद्धिक्काश्वासविकारिभिः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.138 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.139",
@@ -2515,16 +2375,15 @@
       "adhyaya": 17,
       "verse_number": "139",
       "sort_order": 139,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हिक्काश्वासानुबन्धा ये शुष्कोरःकण्ठतालुकाः। प्रकृत्या रूक्षदेहाश्च सर्पिर्भिस्तानुपाचरेत्॥",
-      "transliteration": "hikkāśvāsānubandhā ye śuṣkoraḥkaṇṭhatālukāḥ/ prakṛtyā rūkṣadehāśca sarpirbhistānupācaret//",
+      "sanskrit_devanagari": "हिक्काश्वासानुबन्धा ये शुष्कोरःकण्ठतालुकाः।\nप्रकृत्या रूक्षदेहाश्च सर्पिर्भिस्तानुपाचरेत्॥",
+      "transliteration": "hikkāśvāsānubandhā ye śuṣkoraḥkaṇṭhatālukāḥ/\nprakṛtyā rūkṣadehāśca sarpirbhistānupācaret//",
       "pada_breaks": [
         "हिक्काश्वासानुबन्धा ये शुष्कोरःकण्ठतालुकाः।",
         "प्रकृत्या रूक्षदेहाश्च सर्पिर्भिस्तानुपाचरेत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.139 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.140",
@@ -2533,16 +2392,15 @@
       "adhyaya": 17,
       "verse_number": "140",
       "sort_order": 140,
-      "meter": "Padya",
-      "sanskrit_devanagari": "दशमूलरसे सर्पिर्दधिमण्डे च साधयेत्। कृष्णासौवर्चलक्षारवयःस्थाहिङ्गुचोरकैः॥",
-      "transliteration": "daśamūlarase sarpirdadhimaṇḍe ca sādhayet/ kṛṣṇāsauvarcalakṣāravayaḥsthāhiṅgucorakaiḥ//",
+      "sanskrit_devanagari": "दशमूलरसे सर्पिर्दधिमण्डे च साधयेत्।\nकृष्णासौवर्चलक्षारवयःस्थाहिङ्गुचोरकैः॥",
+      "transliteration": "daśamūlarase sarpirdadhimaṇḍe ca sādhayet/\nkṛṣṇāsauvarcalakṣāravayaḥsthāhiṅgucorakaiḥ//",
       "pada_breaks": [
         "दशमूलरसे सर्पिर्दधिमण्डे च साधयेत्।",
         "कृष्णासौवर्चलक्षारवयःस्थाहिङ्गुचोरकैः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.140 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.141",
@@ -2551,16 +2409,15 @@
       "adhyaya": 17,
       "verse_number": "141",
       "sort_order": 141,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कायस्थया च तत् पानाद्धिक्काश्वासौ प्रणाशयेत्। तेजोवत्यभया कुष्ठं पिप्पली कटुरोहिणी॥",
-      "transliteration": "kāyasthayā ca tat pānāddhikkāśvāsau praṇāśayet/ tejovatyabhayā kuṣṭhaṃ pippalī kaṭurohiṇī//",
+      "sanskrit_devanagari": "कायस्थया च तत् पानाद्धिक्काश्वासौ प्रणाशयेत्।\nतेजोवत्यभया कुष्ठं पिप्पली कटुरोहिणी॥",
+      "transliteration": "kāyasthayā ca tat pānāddhikkāśvāsau praṇāśayet/\ntejovatyabhayā kuṣṭhaṃ pippalī kaṭurohiṇī//",
       "pada_breaks": [
         "कायस्थया च तत् पानाद्धिक्काश्वासौ प्रणाशयेत्।",
         "तेजोवत्यभया कुष्ठं पिप्पली कटुरोहिणी॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.141 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.142",
@@ -2569,16 +2426,15 @@
       "adhyaya": 17,
       "verse_number": "142",
       "sort_order": 142,
-      "meter": "Padya",
-      "sanskrit_devanagari": "भूतीकं पौष्करं मूलं पलाशश्चित्रकः शटी। सौवर्चलं तामलकी सैन्धवं बिल्वपेशिका॥",
-      "transliteration": "bhūtīkaṃ pauṣkaraṃ mūlaṃ palāśaścitrakaḥ śaṭī/ sauvarcalaṃ tāmalakī saindhavaṃ bilvapeśikā//",
+      "sanskrit_devanagari": "भूतीकं पौष्करं मूलं पलाशश्चित्रकः शटी।\nसौवर्चलं तामलकी सैन्धवं बिल्वपेशिका॥",
+      "transliteration": "bhūtīkaṃ pauṣkaraṃ mūlaṃ palāśaścitrakaḥ śaṭī/\nsauvarcalaṃ tāmalakī saindhavaṃ bilvapeśikā//",
       "pada_breaks": [
         "भूतीकं पौष्करं मूलं पलाशश्चित्रकः शटी।",
         "सौवर्चलं तामलकी सैन्धवं बिल्वपेशिका॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.142 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.143",
@@ -2587,16 +2443,15 @@
       "adhyaya": 17,
       "verse_number": "143",
       "sort_order": 143,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तालीसपत्रं जीवन्ती वचा तैरक्षसंमितैः। हिङ्गुपादैर्घृतप्रस्थं पचेत्तोये चतुर्गुणे॥",
-      "transliteration": "tālīsapatraṃ jīvantī vacā tairakṣasaṃmitaiḥ/ hiṅgupādairghṛtaprasthaṃ pacettoye caturguṇe//",
+      "sanskrit_devanagari": "तालीसपत्रं जीवन्ती वचा तैरक्षसंमितैः।\nहिङ्गुपादैर्घृतप्रस्थं पचेत्तोये चतुर्गुणे॥",
+      "transliteration": "tālīsapatraṃ jīvantī vacā tairakṣasaṃmitaiḥ/\nhiṅgupādairghṛtaprasthaṃ pacettoye caturguṇe//",
       "pada_breaks": [
         "तालीसपत्रं जीवन्ती वचा तैरक्षसंमितैः।",
         "हिङ्गुपादैर्घृतप्रस्थं पचेत्तोये चतुर्गुणे॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.143 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.144",
@@ -2605,17 +2460,16 @@
       "adhyaya": 17,
       "verse_number": "144",
       "sort_order": 144,
-      "meter": "Padya",
-      "sanskrit_devanagari": "एतद्यथाबलं पीत्वा हिक्काश्वासौ जयेन्नरः। शोथानिलार्शोग्रहणीहृत्पार्श्वरुज एव च॥ (इति तेजोवत्यादिघृतम्)।",
-      "transliteration": "etadyathābalaṃ pītvā hikkāśvāsau jayennaraḥ/ śothānilārśograhaṇīhṛtpārśvaruja eva ca// (iti tejovatyādighṛtam)/",
+      "sanskrit_devanagari": "एतद्यथाबलं पीत्वा हिक्काश्वासौ जयेन्नरः।\nशोथानिलार्शोग्रहणीहृत्पार्श्वरुज एव च॥\nइति तेजोवत्यादिघृतम्।",
+      "transliteration": "etadyathābalaṃ pītvā hikkāśvāsau jayennaraḥ/\nśothānilārśograhaṇīhṛtpārśvaruja eva ca//\niti tejovatyādighṛtam/",
       "pada_breaks": [
         "एतद्यथाबलं पीत्वा हिक्काश्वासौ जयेन्नरः।",
         "शोथानिलार्शोग्रहणीहृत्पार्श्वरुज एव च॥",
-        "(इति तेजोवत्यादिघृतम्)।"
+        "इति तेजोवत्यादिघृतम्।"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.144 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.145",
@@ -2624,17 +2478,15 @@
       "adhyaya": 17,
       "verse_number": "145",
       "sort_order": 145,
-      "meter": "Padya",
-      "sanskrit_devanagari": "मनःशिलासर्जरसलाक्षारजनिपद्मकैः। मञ्जिष्ठैलैश्च कर्षांशैः प्रस्थः सिद्धो घृताद्धितः॥ (इति मनःशिलादिघृतम्)।",
-      "transliteration": "manaḥśilāsarjarasalākṣārajanipadmakaiḥ/ mañjiṣṭhailaiśca karṣāṃśaiḥ prasthaḥ siddho ghṛtāddhitaḥ// (iti manaḥśilādighṛtam)/",
+      "sanskrit_devanagari": "मनःशिलासर्जरसलाक्षारजनिपद्मकैः।\nमञ्जिष्ठैलैश्च कर्षांशैः प्रस्थः सिद्धो घृताद्धितः॥",
+      "transliteration": "manaḥśilāsarjarasalākṣārajanipadmakaiḥ/\nmañjiṣṭhailaiśca karṣāṃśaiḥ prasthaḥ siddho ghṛtāddhitaḥ//",
       "pada_breaks": [
         "मनःशिलासर्जरसलाक्षारजनिपद्मकैः।",
-        "मञ्जिष्ठैलैश्च कर्षांशैः प्रस्थः सिद्धो घृताद्धितः॥",
-        "(इति मनःशिलादिघृतम्)।"
+        "मञ्जिष्ठैलैश्च कर्षांशैः प्रस्थः सिद्धो घृताद्धितः॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.145 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Rubric iti manaḥśilādighṛtam present in caraka.net at this position, not in SARIT record at this position; retained parenthetically, uncounted."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.146",
@@ -2643,16 +2495,16 @@
       "adhyaya": 17,
       "verse_number": "146",
       "sort_order": 146,
-      "meter": "Padya",
-      "sanskrit_devanagari": "जीवनीयोपसिद्धं वा सक्षौद्रं लेहयेद्घृतम्। त्र्यूषणं दाधिकं वाअपि पिबेद्वासाघृतं तथा॥",
-      "transliteration": "jīvanīyopasiddhaṃ vā sakṣaudraṃ lehayedghṛtam/ tryūṣaṇaṃ dādhikaṃ vāapi pibedvāsāghṛtaṃ tathā//",
+      "sanskrit_devanagari": "जीवनीयोपसिद्धं वा सक्षौद्रं लेहयेद्घृतम्।\nत्र्यूषणं दाधिकं वा अपि पिबेद्वासाघृतं तथा॥\nइति मनःशिलादिघृतम्।",
+      "transliteration": "jīvanīyopasiddhaṃ vā sakṣaudraṃ lehayedghṛtam/\ntryūṣaṇaṃ dādhikaṃ vā 'api pibedvāsāghṛtaṃ tathā//\niti manaḥśilādighṛtam/",
       "pada_breaks": [
         "जीवनीयोपसिद्धं वा सक्षौद्रं लेहयेद्घृतम्।",
-        "त्र्यूषणं दाधिकं वाअपि पिबेद्वासाघृतं तथा॥"
+        "त्र्यूषणं दाधिकं वा अपि पिबेद्वासाघृतं तथा॥",
+        "इति मनःशिलादिघृतम्।"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.146 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): vāapi vs SARIT vā 'pi. SARIT places rubric iti manaḥśilādighṛtam after this verse; caraka.net places it earlier (see that verse), retained at caraka.net position."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.147",
@@ -2661,16 +2513,15 @@
       "adhyaya": 17,
       "verse_number": "147",
       "sort_order": 147,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यत्किंचित् कफवातघ्नमुष्णं वातानुलोमनम्। भेषजं पानमन्नं वा तद्धितं श्वासहिक्किने॥",
-      "transliteration": "yatkiṃcit kaphavātaghnamuṣṇaṃ vātānulomanam/ bheṣajaṃ pānamannaṃ vā taddhitaṃ śvāsahikkine//",
+      "sanskrit_devanagari": "यत्किंचित् कफवातघ्नमुष्णं वातानुलोमनम्।\nभेषजं पानमन्नं वा तद्धितं श्वासहिक्किने॥",
+      "transliteration": "yatkiṃcit kaphavātaghnamuṣṇaṃ vātānulomanam/\nbheṣajaṃ pānamannaṃ vā taddhitaṃ śvāsahikkine//",
       "pada_breaks": [
         "यत्किंचित् कफवातघ्नमुष्णं वातानुलोमनम्।",
         "भेषजं पानमन्नं वा तद्धितं श्वासहिक्किने॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.147 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.148",
@@ -2679,16 +2530,15 @@
       "adhyaya": 17,
       "verse_number": "148",
       "sort_order": 148,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वातकृद्वा कफहरं कफकृद्वाअनिलापहम्। कार्यं नैकान्तिकं ताभ्यां प्रायः श्रेयोऽनिलापहम्॥",
-      "transliteration": "vātakṛdvā kaphaharaṃ kaphakṛdvāanilāpaham/ kāryaṃ naikāntikaṃ tābhyāṃ prāyaḥ śreyoanilāpaham//",
+      "sanskrit_devanagari": "वातकृद्वा कफहरं कफकृद्वा अनिलापहम्।\nकार्यं नैकान्तिकं ताभ्यां प्रायः श्रेयोऽनिलापहम्॥",
+      "transliteration": "vātakṛdvā kaphaharaṃ kaphakṛdvā 'anilāpaham/\nkāryaṃ naikāntikaṃ tābhyāṃ prāyaḥ śreyo 'anilāpaham//",
       "pada_breaks": [
-        "वातकृद्वा कफहरं कफकृद्वाअनिलापहम्।",
+        "वातकृद्वा कफहरं कफकृद्वा अनिलापहम्।",
         "कार्यं नैकान्तिकं ताभ्यां प्रायः श्रेयोऽनिलापहम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.148 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): kaphakṛdvāanilāpaham/ vs SARIT kaphakṛdvā 'nilāpaham|. SARIT divergence (caraka.net retained): śreyoanilāpaham// vs SARIT śreyo 'nilāpaham||."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.149",
@@ -2697,16 +2547,15 @@
       "adhyaya": 17,
       "verse_number": "149",
       "sort_order": 149,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सर्वेषां बृंहणे ह्यल्पः शक्यश्च प्रायशो भवेत्। नात्यर्थं शमनेऽपायो भृशोऽशक्यश्च कर्शने॥",
-      "transliteration": "sarveṣāṃ bṛṃhaṇe hyalpaḥ śakyaśca prāyaśo bhavet/ nātyarthaṃ śamaneapāyo bhṛśoaśakyaśca karśane//",
+      "sanskrit_devanagari": "सर्वेषां बृंहणे ह्यल्पः शक्यश्च प्रायशो भवेत्।\nनात्यर्थं शमनेऽपायो भृशोऽशक्यश्च कर्शने॥",
+      "transliteration": "sarveṣāṃ bṛṃhaṇe hyalpaḥ śakyaśca prāyaśo bhavet/\nnātyarthaṃ śamane 'apāyo bhṛśo 'aśakyaśca karśane//",
       "pada_breaks": [
         "सर्वेषां बृंहणे ह्यल्पः शक्यश्च प्रायशो भवेत्।",
         "नात्यर्थं शमनेऽपायो भृशोऽशक्यश्च कर्शने॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.149 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): śamaneapāyo bhṛśoaśakyaśca vs SARIT śamane 'pāyo bhṛśo 'śakyaśca."
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.150",
@@ -2715,16 +2564,15 @@
       "adhyaya": 17,
       "verse_number": "150",
       "sort_order": 150,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तस्माच्छुद्धानशुद्धांश्च शमनैर्बृंहणैरपि। हिक्काश्वासार्दिताञ्जन्तून् प्रायशः समुपाचरेत्॥",
-      "transliteration": "tasmācchuddhānaśuddhāṃśca śamanairbṛṃhaṇairapi/ hikkāśvāsārditāñjantūn prāyaśaḥ samupācaret//",
+      "sanskrit_devanagari": "तस्माच्छुद्धानशुद्धांश्च शमनैर्बृंहणैरपि।\nहिक्काश्वासार्दिताञ्जन्तून् प्रायशः समुपाचरेत्॥",
+      "transliteration": "tasmācchuddhānaśuddhāṃśca śamanairbṛṃhaṇairapi/\nhikkāśvāsārditāñjantūn prāyaśaḥ samupācaret//",
       "pada_breaks": [
         "तस्माच्छुद्धानशुद्धांश्च शमनैर्बृंहणैरपि।",
         "हिक्काश्वासार्दिताञ्जन्तून् प्रायशः समुपाचरेत्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.150 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": ""
+      "meter": "Padya"
     },
     {
       "id": "CS.CI.17.151",
@@ -2733,16 +2581,17 @@
       "adhyaya": 17,
       "verse_number": "151",
       "sort_order": 151,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र श्लोकः --- दुर्जयत्वे समुत्पत्तौ क्रियैकत्वे च कारणम्। लिङ्गं पथ्यं च हिक्कानां श्वासानां चेह दर्शितम्॥",
-      "transliteration": "durjayatve samutpattau kriyaikatve ca kāraṇam/ liṅgaṃ pathyaṃ ca hikkānāṃ śvāsānāṃ ceha darśitam//",
+      "sanskrit_devanagari": "तत्र श्लोकः —\nदुर्जयत्वे समुत्पत्तौ क्रियैकत्वे च कारणम्।\nलिङ्गं पथ्यं च हिक्कानां श्वासानां चेह दर्शितम्॥",
+      "transliteration": "tatra ślokaḥ---\ndurjayatve samutpattau kriyaikatve ca kāraṇam/\nliṅgaṃ pathyaṃ ca hikkānāṃ śvāsānāṃ ceha darśitam//",
       "pada_breaks": [
-        "तत्र श्लोकः --- दुर्जयत्वे समुत्पत्तौ क्रियैकत्वे च कारणम्।",
+        "तत्र श्लोकः —",
+        "दुर्जयत्वे समुत्पत्तौ क्रियैकत्वे च कारणम्।",
         "लिङ्गं पथ्यं च हिक्कानां श्वासानां चेह दर्शितम्॥"
       ],
-      "source_edition": "caraka.net (Chikitsa Sthana Ch. 17), boundaries cross-checked vs SARIT NSP 1941 — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.6.17.151 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "SARIT divergence (caraka.net retained): ślokaḥ--- durjayatve vs SARIT ślokaḥ---durjayatve. Summary rubric tatra ślokaḥ retained in Devanagari with ---, stripped from transliteration, uncounted."
+      "meter": "Gadya (Prose)"
     }
-  ]
+  ],
+  "summary_note": "Hikka-Shvasa Chikitsa: Agnivesha questions; samanya nidana of hikka and shvasa, purvarupa; panchavidha hikka (mahahikka, gambhira, vyapeta, kshudra, annaja) and panchavidha shvasa (maha, urdhva, chhinna, tamaka with pratamaka/samtamaka, kshudra) with lakshana and sadhya-yapya-varjya viveka; eka chikitsa for both from karana-sthana-mula aikya: snehana-svedana, vamana, dhumapana, nasya, leha and ghrita yogas (tejovatyadi, manahshiladi), shatyadya and muktaadya churna, pathya ahara-pana, vata-kapha shamana and brimhana upakrama by bala; summary verse (tatra shloka)."
 }

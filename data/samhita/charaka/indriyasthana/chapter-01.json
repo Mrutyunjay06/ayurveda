@@ -7,12 +7,11 @@
   "adhyaya": 1,
   "title_en": "Varnasvariyamindriyadhyaya",
   "title_sanskrit": "वर्णस्वरीयमिन्द्रियः अध्यायः",
-  "summary_note": "Opens Indriyasthana (arishta/prognosis): parikshya factors for judging remaining lifespan by pratyaksha-anumana-upadesha (v.3), purusha-anashrita vs purusha-samshraya (v.4); prakriti by jati-kula-desha-kala-vaya-pratyatmaniyata (v.5); vikriti threefold — lakshana-, lakshya-, nimitta-anurupa (vv.6-7); varna adhikara: four prakriti varnas (v.8), five vaikarika varnas and half-body demarcated colour change as arishta (v.9), glani-harsha-raukshya-sneha by varna-bheda (v.10), piplu-vyanga-tilakalaka-pidaka on face (v.11), discolouration of nakha-nayana-vadana-mutra-purisha-hasta-pada-oshtha (v.12), sudden unprecedented varna-vaikrita (v.13); svara adhikara: prakriti svaras (hamsa-krauncha-nemi-dundubhi-kalavinka-kaka-kapota-jarjara) and vaikarika svaras (v.14), sudden svara change (v.15), closing (v.16); verse recap of varna/svara arishtas (vv.17-25) and summary (v.26).",
-  "source_edition": "caraka.net, Indriya Sthana Ch. 1 (https://www.caraka.net/ch/5/1, API https://www.caraka.net/api/v1/chapter/5/1) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 19 grouped entries resolved into 26 verses following SARIT NSP 1941 numbering (caraka.net entries 9+10 = one verse ||9||; recap entry 18-26 split into vv.17-25; summary entry 27 = v.26; v.7 three internal segment closures retained within one prose verse); matching verse count 26 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/indriyasthana/1/ (retrieved 2026-12-25, 'runs to 26 verses'); attached rubrics 'bhavanti cātra' (v.17) and 'tatra ślokaḥ' (v.26) retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration; colophon excluded and quoted in v.26 notes; Charaka Samhita Online Varnasvariyam Indriyam Adhyaya page cross-checked 2026-12-25 (cached crawl, crawled 2026-12-24; direct live fetch failed) — confirms numbering incl. vv.9, 17-25, 26; no mula copied from CSO; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, SARIT is CC BY-SA 3.0, so re-verify against NSP 1941/SARIT and CSO terms before verified status or public release, as in earlier chapters.",
+  "source_edition": "SARIT TEI carakasamhita.xml (github.com/sarit/SARIT-corpus, Copyright 2014-2018 SARIT, CC BY-SA 3.0; based on NSP 1941 ed.), Indriya Sthana Ch. 1 — root mula IAST transcribed with parent-ID merge for sub-<p> splits; Devanagari generated deterministically from IAST; SARIT notes/variants retained per verse; footnote anchors (&/*) stripped from display text; replaces legacy caraka.net / Charaka Samhita Online draft (CC BY-NC-SA flag cleared); all entries draft pending NSP 1941 print verification.",
   "verification_status": "draft",
   "total_expected_verses": 26,
   "is_sample_subset": false,
-  "updated_at": "2026-12-25T00:00:00Z",
+  "updated_at": "2026-12-27T11:49:28Z",
   "shlokas": [
     {
       "id": "CS.IN.1.1",
@@ -21,15 +20,14 @@
       "adhyaya": 1,
       "verse_number": "1",
       "sort_order": 1,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "अथातो वर्णस्वरीयमिन्दियं व्याख्यास्यामः॥",
       "transliteration": "athāto varṇasvarīyamindiyaṃ vyākhyāsyāmaḥ//",
       "pada_breaks": [
         "अथातो वर्णस्वरीयमिन्दियं व्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.1 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'varṇasvarīyamindiyaṃ' (expected varṇasvarīyam indriyaṃ) retained as sourced.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Now, therefore, we shall expound the Indriya [chapter] called Varṇasvarīya, 'Concerning colour and voice'.",
@@ -66,15 +64,14 @@
       "adhyaya": 1,
       "verse_number": "2",
       "sort_order": 2,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "इति हस्माह भगवानात्रेयः॥",
       "transliteration": "iti hasmāha bhagavānātreyaḥ//",
       "pada_breaks": [
         "इति हस्माह भगवानात्रेयः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.2 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source joined 'hasmāha' (expected ha smāha) retained as sourced.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus indeed spoke the revered Ātreya.",
@@ -115,15 +112,14 @@
       "adhyaya": 1,
       "verse_number": "3",
       "sort_order": 3,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "इह खलु वर्णश्च स्वरश्च गन्धश्च रसश्च स्पर्शश्च चक्षुश्च श्रोत्रं च घ्राणं च रसनं च स्पर्शनं च सत्त्वं च भक्तिश्च शौचं च शीलं चाचारश्च स्मृतिश्चाकृतिश्च प्रकृतिश्च विकृतिश्च बलं च ग्लानिश्च मेधा च हर्षश्च रौक्ष्यं च स्नेहश्च तन्द्रा चारम्भश्च गौरवं च लाघवं च गुणाश्चाहारश्च विहारश्चाहारपरिणामश्चोपायश्चापायश्च व्याधिश्च व्याधिपूर्वरूपं च वेदनाश्चोपद्रवाश्च च्छाया च प्रतिच्छाया च स्वप्नदर्शनं च दूताधिकारश्च पथि चौत्पातिकं चातुरकुले भावावस्थान्ताअणि च भेषजसंवृत्तिश्च भेषजविकारयुक्तिश्चेति परीक्ष्याणि प्रत्यक्षानुमानोपदेशैरायुषः प्रमाणावशेषं जिज्ञासमानेन भिषजा॥",
       "transliteration": "iha khalu varṇaśca svaraśca gandhaśca rasaśca sparśaśca cakṣuśca śrotraṃ ca ghrāṇaṃ ca rasanaṃ ca sparśanaṃ ca sattvaṃ ca bhaktiśca śaucaṃ ca śīlaṃ cācāraśca smṛtiścākṛtiśca prakṛtiśca vikṛtiśca balaṃ ca glāniśca medhā ca harṣaśca raukṣyaṃ ca snehaśca tandrā cārambhaśca gauravaṃ ca lāghavaṃ ca guṇāścāhāraśca vihāraścāhārapariṇāmaścopāyaścāpāyaśca vyādhiśca vyādhipūrvarūpaṃ ca vedanāścopadravāśca cchāyā ca praticchāyā ca svapnadarśanaṃ ca dūtādhikāraśca pathi cautpātikaṃ cāturakule bhāvāvasthāntāaṇi ca bheṣajasaṃvṛttiśca bheṣajavikārayuktiśceti parīkṣyāṇi pratyakṣānumānopadeśairāyuṣaḥ pramāṇāvaśeṣaṃ jijñāsamānena bhiṣajā//",
       "pada_breaks": [
         "इह खलु वर्णश्च स्वरश्च गन्धश्च रसश्च स्पर्शश्च चक्षुश्च श्रोत्रं च घ्राणं च रसनं च स्पर्शनं च सत्त्वं च भक्तिश्च शौचं च शीलं चाचारश्च स्मृतिश्चाकृतिश्च प्रकृतिश्च विकृतिश्च बलं च ग्लानिश्च मेधा च हर्षश्च रौक्ष्यं च स्नेहश्च तन्द्रा चारम्भश्च गौरवं च लाघवं च गुणाश्चाहारश्च विहारश्चाहारपरिणामश्चोपायश्चापायश्च व्याधिश्च व्याधिपूर्वरूपं च वेदनाश्चोपद्रवाश्च च्छाया च प्रतिच्छाया च स्वप्नदर्शनं च दूताधिकारश्च पथि चौत्पातिकं चातुरकुले भावावस्थान्ताअणि च भेषजसंवृत्तिश्च भेषजविकारयुक्तिश्चेति परीक्ष्याणि प्रत्यक्षानुमानोपदेशैरायुषः प्रमाणावशेषं जिज्ञासमानेन भिषजा॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.3 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'glāniśca' etc. retained; long parikshya catalogue as one prose unit.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Here indeed, by a physician who wishes to know the remaining measure of āyus (lifespan), the following are to be examined by direct perception, inference and authoritative instruction: colour, voice, smell, taste and touch; eye, ear, nose, tongue and tactile sense; sattva (mind), inclination, cleanliness, character and conduct; memory, bodily form, prakṛti (natural constitution) and vikṛti (morbid change); strength and languor; intellect and cheerfulness; roughness and unctuousness; drowsiness and [capacity for] undertaking [activity]; heaviness and lightness; the guṇas; food and regimen; transformation of food; means [of treatment] and [its] failure; disease and the prodrome of disease; pains and complications; chāyā (shadow/lustre) and praticchāyā (reflected image); dream-seeing; the matter of the messenger; what is portentous on the road; the states and endings of [the patient's] condition in the patient's household; success in obtaining medicine; and the rational application of medicine in its variations.",
@@ -264,15 +260,15 @@
       "adhyaya": 1,
       "verse_number": "4",
       "sort_order": 4,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र तु खल्वेषां परीक्ष्याणां कानिचित् पुरुषमनाश्रितानि, कानिचिच्च पुरुषसंश्रयाणि। तत्र यानि पुरुषमनाश्रितानि तान्युपदेशतो युक्तितश्च परीक्षेत, पुरुषसंश्रयाणि पुनः प्रकृतितो विकृतितश्च॥",
-      "transliteration": "tatra tu khalveṣāṃ parīkṣyāṇāṃ kānicit puruṣamanāśritāni, kānicicca puruṣasaṃśrayāṇi/ tatra yāni puruṣamanāśritāni tānyupadeśato yuktitaśca parīkṣeta, puruṣasaṃśrayāṇi punaḥ prakṛtito vikṛtitaśca//",
+      "sanskrit_devanagari": "तत्र तु खल्वेषां परीक्ष्याणां कानिचित् पुरुषमनाश्रितानि, कानिचिच्च पुरुषसंश्रयाणि।\nतत्र यानि पुरुषमनाश्रितानि तान्युपदेशतो युक्तितश्च परीक्षेत, पुरुषसंश्रयाणि पुनः प्रकृतितो विकृतितश्च॥",
+      "transliteration": "tatra tu khalveṣāṃ parīkṣyāṇāṃ kānicit puruṣamanāśritāni, kānicicca puruṣasaṃśrayāṇi/\ntatra yāni puruṣamanāśritāni tānyupadeśato yuktitaśca parīkṣeta, puruṣasaṃśrayāṇi punaḥ prakṛtito vikṛtitaśca//",
       "pada_breaks": [
-        "तत्र तु खल्वेषां परीक्ष्याणां कानिचित् पुरुषमनाश्रितानि, कानिचिच्च पुरुषसंश्रयाणि। तत्र यानि पुरुषमनाश्रितानि तान्युपदेशतो युक्तितश्च परीक्षेत, पुरुषसंश्रयाणि पुनः प्रकृतितो विकृतितश्च॥"
+        "तत्र तु खल्वेषां परीक्ष्याणां कानिचित् पुरुषमनाश्रितानि, कानिचिच्च पुरुषसंश्रयाणि।",
+        "तत्र यानि पुरुषमनाश्रितानि तान्युपदेशतो युक्तितश्च परीक्षेत, पुरुषसंश्रयाणि पुनः प्रकृतितो विकृतितश्च॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.4 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Of these examinable things, some are not dependent on the person, and some are dependent on the person. Those not dependent on the person one should examine by authoritative instruction and by reasoning; those dependent on the person, however, by [their] prakṛti (natural state) and vikṛti (morbid change).",
@@ -325,15 +321,15 @@
       "adhyaya": 1,
       "verse_number": "5",
       "sort_order": 5,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र प्रकृतिर्जातिप्रसक्ता च, कुलप्रसक्ता च, देशानुपातिनी च, कालानुपातिनी च, वयोऽनुपातिनी च, प्रत्यात्मनियता चेति। जातिकुलदेशकालवयःप्रत्यात्मनियता हि तेषां तेषां पुरुषाणां ते ते भावविशेषा भवन्ति॥",
-      "transliteration": "tatra prakṛtirjātiprasaktā ca, kulaprasaktā ca, deśānupātinī ca, kālānupātinī ca, vayoanupātinī ca, pratyātmaniyatā ceti/ jātikuladeśakālavayaḥpratyātmaniyatā hi teṣāṃ teṣāṃ puruṣāṇāṃ te te bhāvaviśeṣā bhavanti//",
+      "sanskrit_devanagari": "तत्र प्रकृतिर्जातिप्रसक्ता च, कुलप्रसक्ता च, देशानुपातिनी च, कालानुपातिनी च, वयोऽनुपातिनी च, प्रत्यात्मनियता चेति।\nजातिकुलदेशकालवयःप्रत्यात्मनियता हि तेषां तेषां पुरुषाणां ते ते भावविशेषा भवन्ति॥",
+      "transliteration": "tatra prakṛtirjātiprasaktā ca, kulaprasaktā ca, deśānupātinī ca, kālānupātinī ca, vayo 'anupātinī ca, pratyātmaniyatā ceti/\njātikuladeśakālavayaḥpratyātmaniyatā hi teṣāṃ teṣāṃ puruṣāṇāṃ te te bhāvaviśeṣā bhavanti//",
       "pada_breaks": [
-        "तत्र प्रकृतिर्जातिप्रसक्ता च, कुलप्रसक्ता च, देशानुपातिनी च, कालानुपातिनी च, वयोऽनुपातिनी च, प्रत्यात्मनियता चेति। जातिकुलदेशकालवयःप्रत्यात्मनियता हि तेषां तेषां पुरुषाणां ते ते भावविशेषा भवन्ति॥"
+        "तत्र प्रकृतिर्जातिप्रसक्ता च, कुलप्रसक्ता च, देशानुपातिनी च, कालानुपातिनी च, वयोऽनुपातिनी च, प्रत्यात्मनियता चेति।",
+        "जातिकुलदेशकालवयःप्रत्यात्मनियता हि तेषां तेषां पुरुषाणां ते ते भावविशेषा भवन्ति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.5 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'vayoanupātinī' (no avagraha) retained as sourced.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Prakṛti (natural constitution) is: connected with birth/community, connected with family, following the region, following the season/time, following age, and fixed for each individual. For the particular features of those respective persons are determined by birth, family, region, time, age and individuality.",
@@ -398,15 +394,14 @@
       "adhyaya": 1,
       "verse_number": "6",
       "sort_order": 6,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "विकृतिः पुनर्लक्षणनिमित्ता च, लक्ष्यन्निमित्ता च, निमित्तानुरूपा च॥",
       "transliteration": "vikṛtiḥ punarlakṣaṇanimittā ca, lakṣyannimittā ca, nimittānurūpā ca//",
       "pada_breaks": [
         "विकृतिः पुनर्लक्षणनिमित्ता च, लक्ष्यन्निमित्ता च, निमित्तानुरूपा च॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.6 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'lakṣyannimittā' (expected lakṣyanimittā) retained as sourced.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Vikṛti (morbid change), however, is: caused by [bodily] marks, caused by [an external] cause [lakṣya, source lakṣyan-], and conforming to a cause.",
@@ -443,15 +438,20 @@
       "adhyaya": 1,
       "verse_number": "7",
       "sort_order": 7,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र लक्षणनिमित्ता नाम सा यस्याः शरीरे लक्षणान्येव हेतुभूतानि भवन्ति दैवात्; लक्षणानि हि कानिचिच्छरीरोपनिबद्धानि भवन्ति, यानि हि तस्मिंस्तस्मिन् काले तत्राधिष्ठानमासाद्य तां तां विकृतिमुत्पादयन्ति। लक्ष्यनिमित्ता तु सा यस्या उपलभ्यते निमित्तं यथोक्तं निदानेषु। निमित्तानुरूपा तु निमित्तार्थानुकारिणी या, तामनिमित्तां निमित्तमायुषः प्रमाणज्ञानस्येच्छन्ति भिषजो भूयश्चायुषः क्षयनिमित्तां प्रेतलिङ्गानुरूपां, यामायुषोऽन्तर्गतस्य ज्ञानार्थमुपदिशन्ति धीराः। यां चाधिकृत्य पुरुषसंश्रयाणि मुमूर्षतां लक्षणान्युपदेक्ष्यामः। इत्युद्देशः। तं विस्तरेणानुव्याख्यास्यामः॥",
-      "transliteration": "tatra lakṣaṇanimittā nāma sā yasyāḥ śarīre lakṣaṇānyeva hetubhūtāni bhavanti daivāt; lakṣaṇāni hi kāniciccharīropanibaddhāni bhavanti, yāni hi tasmiṃstasmin kāle tatrādhiṣṭhānamāsādya tāṃ tāṃ vikṛtimutpādayanti/ lakṣyanimittā tu sā yasyā upalabhyate nimittaṃ yathoktaṃ nidāneṣu/ nimittānurūpā tu nimittārthānukāriṇī yā, tāmanimittāṃ nimittamāyuṣaḥ pramāṇajñānasyecchanti bhiṣajo bhūyaścāyuṣaḥ kṣayanimittāṃ pretaliṅgānurūpāṃ, yāmāyuṣoantargatasya jñānārthamupadiśanti dhīrāḥ/ yāṃ cādhikṛtya puruṣasaṃśrayāṇi mumūrṣatāṃ lakṣaṇānyupadekṣyāmaḥ/ ityuddeśaḥ/ taṃ vistareṇānuvyākhyāsyāmaḥ//",
+      "sanskrit_devanagari": "तत्र लक्षणनिमित्ता नाम सा यस्याः शरीरे लक्षणान्येव हेतुभूतानि भवन्ति दैवात्; लक्षणानि हि कानिचिच्छरीरोपनिबद्धानि भवन्ति, यानि हि तस्मिंस्तस्मिन् काले तत्राधिष्ठानमासाद्य तां तां विकृतिमुत्पादयन्ति॥\nलक्ष्यनिमित्ता तु सा यस्या उपलभ्यते निमित्तं यथोक्तं निदानेषु॥\nनिमित्तानुरूपा तु निमित्तार्थानुकारिणी या, तामनिमित्तां निमित्तमायुषः प्रमाणज्ञानस्येच्छन्ति भिषजो भूयश्चायुषः क्षयनिमित्तां प्रेतलिङ्गानुरूपां, यामायुषो+अन्तर्गतस्य ज्ञानार्थमुपदिशन्ति धीराः।\nयां चाधिकृत्य पुरुषसंश्रयाणि मुमूर्षतां लक्षणान्युपदेक्ष्यामः।\nइत्युद्देशः।\nतं विस्तरेणानुव्याख्यास्यामः॥",
+      "transliteration": "tatra lakṣaṇanimittā nāma sā yasyāḥ śarīre lakṣaṇānyeva hetubhūtāni bhavanti daivāt; lakṣaṇāni hi kāniciccharīropanibaddhāni bhavanti, yāni hi tasmiṃstasmin kāle tatrādhiṣṭhānamāsādya tāṃ tāṃ vikṛtimutpādayanti//\nlakṣyanimittā tu sā yasyā upalabhyate nimittaṃ yathoktaṃ nidāneṣu//\nnimittānurūpā tu nimittārthānukāriṇī yā, tāmanimittāṃ nimittamāyuṣaḥ pramāṇajñānasyecchanti bhiṣajo bhūyaścāyuṣaḥ kṣayanimittāṃ pretaliṅgānurūpāṃ, yāmāyuṣo+antargatasya jñānārthamupadiśanti dhīrāḥ/\nyāṃ cādhikṛtya puruṣasaṃśrayāṇi mumūrṣatāṃ lakṣaṇānyupadekṣyāmaḥ/\nityuddeśaḥ/\ntaṃ vistareṇānuvyākhyāsyāmaḥ//",
       "pada_breaks": [
-        "तत्र लक्षणनिमित्ता नाम सा यस्याः शरीरे लक्षणान्येव हेतुभूतानि भवन्ति दैवात्; लक्षणानि हि कानिचिच्छरीरोपनिबद्धानि भवन्ति, यानि हि तस्मिंस्तस्मिन् काले तत्राधिष्ठानमासाद्य तां तां विकृतिमुत्पादयन्ति। लक्ष्यनिमित्ता तु सा यस्या उपलभ्यते निमित्तं यथोक्तं निदानेषु। निमित्तानुरूपा तु निमित्तार्थानुकारिणी या, तामनिमित्तां निमित्तमायुषः प्रमाणज्ञानस्येच्छन्ति भिषजो भूयश्चायुषः क्षयनिमित्तां प्रेतलिङ्गानुरूपां, यामायुषोऽन्तर्गतस्य ज्ञानार्थमुपदिशन्ति धीराः। यां चाधिकृत्य पुरुषसंश्रयाणि मुमूर्षतां लक्षणान्युपदेक्ष्यामः। इत्युद्देशः। तं विस्तरेणानुव्याख्यास्यामः॥"
+        "तत्र लक्षणनिमित्ता नाम सा यस्याः शरीरे लक्षणान्येव हेतुभूतानि भवन्ति दैवात्; लक्षणानि हि कानिचिच्छरीरोपनिबद्धानि भवन्ति, यानि हि तस्मिंस्तस्मिन् काले तत्राधिष्ठानमासाद्य तां तां विकृतिमुत्पादयन्ति॥",
+        "लक्ष्यनिमित्ता तु सा यस्या उपलभ्यते निमित्तं यथोक्तं निदानेषु॥",
+        "निमित्तानुरूपा तु निमित्तार्थानुकारिणी या, तामनिमित्तां निमित्तमायुषः प्रमाणज्ञानस्येच्छन्ति भिषजो भूयश्चायुषः क्षयनिमित्तां प्रेतलिङ्गानुरूपां, यामायुषो+अन्तर्गतस्य ज्ञानार्थमुपदिशन्ति धीराः।",
+        "यां चाधिकृत्य पुरुषसंश्रयाणि मुमूर्षतां लक्षणान्युपदेक्ष्यामः।",
+        "इत्युद्देशः।",
+        "तं विस्तरेणानुव्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.7-1 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Three internal '//' segment ends in source (lakshana-/lakshya-/nimitta-anurupa vikriti) retained within one numbered prose verse (CSO marks all three parts ||7||); internal closures rendered single danda.",
+      "meter": "Gadya (Prose)",
+      "notes": "SARIT sub-unit/ID merged: Ca.5.1.7-1 | SARIT sub-unit/ID merged: Ca.5.1.7-2",
       "translations": {
         "en": {
           "text": "Of these, 'caused by marks' is that whose marks in the body are themselves the causal factors, by fate; for some marks are bound up with the body, and, resorting to their locus at that particular time, they produce that particular morbid change. 'Caused by a cause' is that for which a cause is observed as stated in the [chapters on] causation. 'Conforming to a cause' is that which imitates the purport of a cause; physicians regard that causeless [change], which conforms to a cause, as a cause for knowledge of the measure of āyus, and further as caused by the waning of āyus and conforming to the signs of the dead, which the wise teach for knowledge of āyus that has gone within [i.e. is nearly spent]. With reference to this we shall teach the marks, dependent on the person, of those about to die. This is the summary; we shall expound it in detail.",
@@ -564,15 +564,15 @@
       "adhyaya": 1,
       "verse_number": "8",
       "sort_order": 8,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्रादित एव वर्णाधिकारः। तद्यथा---कृष्णः, श्यामः, श्यामावदातः, अवदातश्चेति प्रकृतिवर्णाः शरीरस्य भवन्ति; यांश्चापरानुपेक्षमाणो विद्यादनूकतोऽन्यथा वाअपि निर्दिश्यमानांस्तज्ज्ञैः॥",
-      "transliteration": "tatrādita eva varṇādhikāraḥ/ tadyathā---kṛṣṇaḥ, śyāmaḥ, śyāmāvadātaḥ, avadātaśceti prakṛtivarṇāḥ śarīrasya bhavanti; yāṃścāparānupekṣamāṇo vidyādanūkatoanyathā vāapi nirdiśyamānāṃstajjñaiḥ//",
+      "sanskrit_devanagari": "तत्रादित एव वर्णाधिकारः।\nतद्यथा — कृष्णः, श्यामः, श्यामावदातः, अवदातश्चेति प्रकृतिवर्णाः शरीरस्य भवन्ति; यांश्चापरानुपेक्षमाणो विद्यादनूकतोऽन्यथा वा अपि निर्दिश्यमानांस्तज्ज्ञैः॥",
+      "transliteration": "tatrādita eva varṇādhikāraḥ/\ntadyathā---kṛṣṇaḥ, śyāmaḥ, śyāmāvadātaḥ, avadātaśceti prakṛtivarṇāḥ śarīrasya bhavanti; yāṃścāparānupekṣamāṇo vidyādanūkato 'anyathā vā 'api nirdiśyamānāṃstajjñaiḥ//",
       "pada_breaks": [
-        "तत्रादित एव वर्णाधिकारः। तद्यथा---कृष्णः, श्यामः, श्यामावदातः, अवदातश्चेति प्रकृतिवर्णाः शरीरस्य भवन्ति; यांश्चापरानुपेक्षमाणो विद्यादनूकतोऽन्यथा वाअपि निर्दिश्यमानांस्तज्ज्ञैः॥"
+        "तत्रादित एव वर्णाधिकारः।",
+        "तद्यथा — कृष्णः, श्यामः, श्यामावदातः, अवदातश्चेति प्रकृतिवर्णाः शरीरस्य भवन्ति; यांश्चापरानुपेक्षमाणो विद्यादनूकतोऽन्यथा वा अपि निर्दिश्यमानांस्तज्ज्ञैः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.8 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'anūkatoanyathā vāapi' (no avagraha) retained as sourced.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Here, first is the topic of colour. Namely: black, dusky, dusky-fair, and fair — these are the natural colours of the body; and whatever others, observing, one may know [as natural], being indicated by those who know them, by conformity or otherwise.",
@@ -625,15 +625,16 @@
       "adhyaya": 1,
       "verse_number": "9",
       "sort_order": 9,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "नीलश्यावताम्रहरितशुक्लाश्च वर्णाः शरीरस्य वैकारिका भवन्ति; यांश्चापर-अनुपेक्षमाणो विद्यात् प्राग्विकृतानभूत्वोत्पन्नान्। इति प्रकृतिविकृतिवर्णा भवन्त्युक्ताः शरीरस्य। तत्र प्रकृतिवर्णमर्धशरीरे विकृतिवर्णमर्धशरीरे, द्वावपि वर्णौ मर्यादानिभक्तौ दृष्ट्वा; यद्येवं सव्यदक्षिणविभागेन, यद्येवं पूर्वपश्चिमविभागेन, यद्युत्तराधरविभागेन, यद्यन्तर्बहिर्विभागेन, आतुरस्यारिष्टमिति विद्यात्; एवमेव वर्णभेदो मुखेऽप्यन्यत्र वर्तमानो मरणाय भवति॥",
-      "transliteration": "nīlaśyāvatāmraharitaśuklāśca varṇāḥ śarīrasya vaikārikā bhavanti; yāṃścāpara-anupekṣamāṇo vidyāt prāgvikṛtānabhūtvotpannān/ iti prakṛtivikṛtivarṇā bhavantyuktāḥ śarīrasya/ tatra prakṛtivarṇamardhaśarīre vikṛtivarṇamardhaśarīre, dvāvapi varṇau maryādānibhaktau dṛṣṭvā; yadyevaṃ savyadakṣiṇavibhāgena, yadyevaṃ pūrvapaścimavibhāgena, yadyuttarādharavibhāgena, yadyantarbahirvibhāgena, āturasyāriṣṭamiti vidyāt; evameva varṇabhedo mukheapyanyatra vartamāno maraṇāya bhavati//",
+      "sanskrit_devanagari": "नीलश्यावताम्रहरितशुक्लाश्च वर्णाः शरीरस्य वैकारिका भवन्ति; यांश्चापर-अनुपेक्षमाणो विद्यात् प्राग्विकृतानभूत्वोत्पन्नान्।\nइति प्रकृतिविकृतिवर्णा भवन्त्युक्ताः शरीरस्य॥\nतत्र प्रकृतिवर्णमर्धशरीरे विकृतिवर्णमर्धशरीरे, द्वावपि वर्णौ मर्यादानिभक्तौ दृष्ट्वा; यद्येवं सव्यदक्षिणविभागेन, यद्येवं पूर्वपश्चिमविभागेन, यद्युत्तराधरविभागेन, यद्यन्तर्बहिर्विभागेन, आतुरस्यारिष्टमिति विद्यात्; एवमेव वर्णभेदो मुखे+अप्यन्यत्र वर्तमानो मरणाय भवति॥",
+      "transliteration": "nīlaśyāvatāmraharitaśuklāśca varṇāḥ śarīrasya vaikārikā bhavanti; yāṃścāpara-anupekṣamāṇo vidyāt prāgvikṛtānabhūtvotpannān/\niti prakṛtivikṛtivarṇā bhavantyuktāḥ śarīrasya//\ntatra prakṛtivarṇamardhaśarīre vikṛtivarṇamardhaśarīre, dvāvapi varṇau maryādānibhaktau dṛṣṭvā; yadyevaṃ savyadakṣiṇavibhāgena, yadyevaṃ pūrvapaścimavibhāgena, yadyuttarādharavibhāgena, yadyantarbahirvibhāgena, āturasyāriṣṭamiti vidyāt; evameva varṇabhedo mukhe+apyanyatra vartamāno maraṇāya bhavati//",
       "pada_breaks": [
-        "नीलश्यावताम्रहरितशुक्लाश्च वर्णाः शरीरस्य वैकारिका भवन्ति; यांश्चापर-अनुपेक्षमाणो विद्यात् प्राग्विकृतानभूत्वोत्पन्नान्। इति प्रकृतिविकृतिवर्णा भवन्त्युक्ताः शरीरस्य। तत्र प्रकृतिवर्णमर्धशरीरे विकृतिवर्णमर्धशरीरे, द्वावपि वर्णौ मर्यादानिभक्तौ दृष्ट्वा; यद्येवं सव्यदक्षिणविभागेन, यद्येवं पूर्वपश्चिमविभागेन, यद्युत्तराधरविभागेन, यद्यन्तर्बहिर्विभागेन, आतुरस्यारिष्टमिति विद्यात्; एवमेव वर्णभेदो मुखेऽप्यन्यत्र वर्तमानो मरणाय भवति॥"
+        "नीलश्यावताम्रहरितशुक्लाश्च वर्णाः शरीरस्य वैकारिका भवन्ति; यांश्चापर-अनुपेक्षमाणो विद्यात् प्राग्विकृतानभूत्वोत्पन्नान्।",
+        "इति प्रकृतिविकृतिवर्णा भवन्त्युक्ताः शरीरस्य॥",
+        "तत्र प्रकृतिवर्णमर्धशरीरे विकृतिवर्णमर्धशरीरे, द्वावपि वर्णौ मर्यादानिभक्तौ दृष्ट्वा; यद्येवं सव्यदक्षिणविभागेन, यद्येवं पूर्वपश्चिमविभागेन, यद्युत्तराधरविभागेन, यद्यन्तर्बहिर्विभागेन, आतुरस्यारिष्टमिति विद्यात्; एवमेव वर्णभेदो मुखे+अप्यन्यत्र वर्तमानो मरणाय भवति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.9a — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Numbering follows SARIT NSP 1941 / CSO (26 verses): caraka.net entries 9 and 10 form one numbered verse ||9|| in CSO, so subsequent units renumber one lower than caraka.net labels (recap 17-25, summary 26). Source 'maryādānibhaktau' (expected maryādāvibhaktau), 'apara-anupekṣamāṇo' retained as sourced.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Blue, dusky-brown, coppery, green and white colours of the body are morbid; and whatever others, observing, one may know to have arisen without having been [present] before the morbid change. Thus the natural and morbid colours of the body have been stated. Here, seeing natural colour in half the body and morbid colour in half the body, both colours separated by a boundary — whether thus by left-right division, whether thus by front-back division, whether by upper-lower division, whether by inner-outer division — one should know it as the patient's ariṣṭa (fatal prognostic sign); likewise a difference of colour occurring on the face or elsewhere is for death.",
@@ -710,15 +711,14 @@
       "adhyaya": 1,
       "verse_number": "10",
       "sort_order": 10,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "वर्णभेदेन ग्लाविहर्षरौक्ष्यस्नेहा व्याख्याताः॥",
       "transliteration": "varṇabhedena glāviharṣaraukṣyasnehā vyākhyātāḥ//",
       "pada_breaks": [
         "वर्णभेदेन ग्लाविहर्षरौक्ष्यस्नेहा व्याख्याताः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.10 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'glāviharṣa-' (expected glāniharṣa-) retained as sourced.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "By difference of colour, languor, cheerfulness, roughness and unctuousness have been explained.",
@@ -751,15 +751,14 @@
       "adhyaya": 1,
       "verse_number": "11",
       "sort_order": 11,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "तथा पिप्लुव्यङ्गतिलकालकपिडकानामन्यतमस्यानने जन्मातुरस्यैवमेवाप्रशस्तं विद्यात्॥",
       "transliteration": "tathā pipluvyaṅgatilakālakapiḍakānāmanyatamasyānane janmāturasyaivamevāpraśastaṃ vidyāt//",
       "pada_breaks": [
         "तथा पिप्लुव्यङ्गतिलकालकपिडकानामन्यतमस्यानने जन्मातुरस्यैवमेवाप्रशस्तं विद्यात्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.11 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Likewise, the appearance on the patient's face of any one of piplu (mole), vyaṅga (facial pigmentation), tilakālaka (dark mole) and piḍakā (boil/pimple) one should know to be likewise inauspicious.",
@@ -800,15 +799,14 @@
       "adhyaya": 1,
       "verse_number": "12",
       "sort_order": 12,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "नखनयनवदनमूत्रपुरीषहस्तपादौष्ठादिष्वपि च वैकारिकोक्तानां वर्णानामन्यतमस्य प्रादुर्भावो हीनबलवर्णेन्द्रियेषु लक्षणमायुषः क्षयस्य भवति॥",
       "transliteration": "nakhanayanavadanamūtrapurīṣahastapādauṣṭhādiṣvapi ca vaikārikoktānāṃ varṇānāmanyatamasya prādurbhāvo hīnabalavarṇendriyeṣu lakṣaṇamāyuṣaḥ kṣayasya bhavati//",
       "pada_breaks": [
         "नखनयनवदनमूत्रपुरीषहस्तपादौष्ठादिष्वपि च वैकारिकोक्तानां वर्णानामन्यतमस्य प्रादुर्भावो हीनबलवर्णेन्द्रियेषु लक्षणमायुषः क्षयस्य भवति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.12 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Also, the appearance of any one of the colours stated as morbid in nails, eyes, face, urine, faeces, hands, feet, lips and so on, in one whose strength, colour and senses are diminished, is a mark of the waning of āyus.",
@@ -853,15 +851,15 @@
       "adhyaya": 1,
       "verse_number": "13",
       "sort_order": 13,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "यच्चान्यदपि किंचिद्वर्णवैकृतमभूतपूर्वं सहसोत्पद्येतानिमित्तमेव हीयमानस्यातुरस्य शश्वत्, तदरिष्टमिति विद्यात्। इति वर्णाधिकारः॥",
-      "transliteration": "yaccānyadapi kiṃcidvarṇavaikṛtamabhūtapūrvaṃ sahasotpadyetānimittameva hīyamānasyāturasya śaśvat, tadariṣṭamiti vidyāt/ iti varṇādhikāraḥ//",
+      "sanskrit_devanagari": "यच्चान्यदपि किंचिद्वर्णवैकृतमभूतपूर्वं सहसोत्पद्येतानिमित्तमेव हीयमानस्यातुरस्य शश्वत्, तदरिष्टमिति विद्यात्।\nइति वर्णाधिकारः॥",
+      "transliteration": "yaccānyadapi kiṃcidvarṇavaikṛtamabhūtapūrvaṃ sahasotpadyetānimittameva hīyamānasyāturasya śaśvat, tadariṣṭamiti vidyāt/\niti varṇādhikāraḥ//",
       "pada_breaks": [
-        "यच्चान्यदपि किंचिद्वर्णवैकृतमभूतपूर्वं सहसोत्पद्येतानिमित्तमेव हीयमानस्यातुरस्य शश्वत्, तदरिष्टमिति विद्यात्। इति वर्णाधिकारः॥"
+        "यच्चान्यदपि किंचिद्वर्णवैकृतमभूतपूर्वं सहसोत्पद्येतानिमित्तमेव हीयमानस्यातुरस्य शश्वत्, तदरिष्टमिति विद्यात्।",
+        "इति वर्णाधिकारः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.13 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "caraka.net entry 14; source 'kiṃcidvarṇavaikṛtam' retained as sourced.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "And whatever other colour-change, not previously existing, should arise suddenly, causelessly and constantly, in a waning patient, that one should know as ariṣṭa. Thus [ends] the topic of colour.",
@@ -914,15 +912,16 @@
       "adhyaya": 1,
       "verse_number": "14",
       "sort_order": 14,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "स्वराधिकारस्तु---हंसक्रौञ्चनेमिदुन्दुभिकलविङ्ककाककपोतजर्जरानुकाराः प्रकृतिस्वरा भवन्ति; यांश्चापर-अनुपेक्षमाणोऽपि विद्यादनूकर्तोऽन्यथा वाअपि विर्दिश्यमानांस्तज्ञैः। एडककलग्रस्तान्यक्तगद्गदक्षामदीनानुकीर्णास्त्वातुराणां स्वरा वैकारिका भवन्ति; यांश्चापर-अनुपेक्षमाणोऽपि विद्यात् प्राग्विकृतानभूत्वोत्पन्नान्। इति प्रकृतिविकृतिस्वरा व्याख्याता भवन्ति॥",
-      "transliteration": "svarādhikārastu---haṃsakrauñcanemidundubhikalaviṅkakākakapotajarjarānukārāḥ prakṛtisvarā bhavanti; yāṃścāpara-anupekṣamāṇoapi vidyādanūkartoanyathā vāapi virdiśyamānāṃstajñaiḥ/ eḍakakalagrastānyaktagadgadakṣāmadīnānukīrṇāstvāturāṇāṃ svarā vaikārikā bhavanti; yāṃścāpara-anupekṣamāṇoapi vidyāt prāgvikṛtānabhūtvotpannān/ iti prakṛtivikṛtisvarā vyākhyātā bhavanti//",
+      "sanskrit_devanagari": "स्वराधिकारस्तु — हंसक्रौञ्चनेमिदुन्दुभिकलविङ्ककाककपोतजर्जरानुकाराः प्रकृतिस्वरा भवन्ति; यांश्चापर-अनुपेक्षमाणोऽपि विद्यादनूकर्तोऽन्यथा वा अपि विर्दिश्यमानांस्तज्ञैः।\nएडककलग्रस्तान्यक्तगद्गदक्षामदीनानुकीर्णास्त्वातुराणां स्वरा वैकारिका भवन्ति; यांश्चापर-अनुपेक्षमाणोऽपि विद्यात् प्राग्विकृतानभूत्वोत्पन्नान्।\nइति प्रकृतिविकृतिस्वरा व्याख्याता भवन्ति॥",
+      "transliteration": "svarādhikārastu---haṃsakrauñcanemidundubhikalaviṅkakākakapotajarjarānukārāḥ prakṛtisvarā bhavanti; yāṃścāpara-anupekṣamāṇo 'api vidyādanūkarto 'anyathā vā 'api virdiśyamānāṃstajñaiḥ/\neḍakakalagrastānyaktagadgadakṣāmadīnānukīrṇāstvāturāṇāṃ svarā vaikārikā bhavanti; yāṃścāpara-anupekṣamāṇo 'api vidyāt prāgvikṛtānabhūtvotpannān/\niti prakṛtivikṛtisvarā vyākhyātā bhavanti//",
       "pada_breaks": [
-        "स्वराधिकारस्तु---हंसक्रौञ्चनेमिदुन्दुभिकलविङ्ककाककपोतजर्जरानुकाराः प्रकृतिस्वरा भवन्ति; यांश्चापर-अनुपेक्षमाणोऽपि विद्यादनूकर्तोऽन्यथा वाअपि विर्दिश्यमानांस्तज्ञैः। एडककलग्रस्तान्यक्तगद्गदक्षामदीनानुकीर्णास्त्वातुराणां स्वरा वैकारिका भवन्ति; यांश्चापर-अनुपेक्षमाणोऽपि विद्यात् प्राग्विकृतानभूत्वोत्पन्नान्। इति प्रकृतिविकृतिस्वरा व्याख्याता भवन्ति॥"
+        "स्वराधिकारस्तु — हंसक्रौञ्चनेमिदुन्दुभिकलविङ्ककाककपोतजर्जरानुकाराः प्रकृतिस्वरा भवन्ति; यांश्चापर-अनुपेक्षमाणोऽपि विद्यादनूकर्तोऽन्यथा वा अपि विर्दिश्यमानांस्तज्ञैः।",
+        "एडककलग्रस्तान्यक्तगद्गदक्षामदीनानुकीर्णास्त्वातुराणां स्वरा वैकारिका भवन्ति; यांश्चापर-अनुपेक्षमाणोऽपि विद्यात् प्राग्विकृतानभूत्वोत्पन्नान्।",
+        "इति प्रकृतिविकृतिस्वरा व्याख्याता भवन्ति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.14 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "caraka.net entry 15; source corrupt forms 'eḍakakalagrastānyaktagadgadakṣāmadīnānukīrṇāḥ' (CSO eḍakakalagrastāvyaktagadgadakṣāmadīnānukīrṇāḥ), 'anūkartoanyathā', 'virdiśyamānāṃstajjñaiḥ' (expected nirdiśyamānāṃs tajjñaiḥ) retained as sourced.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "The topic of voice, however: voices resembling those of haṃsa (goose/swan), krauñca (curlew), nemi (wheel-rim?), dundubhi (drum), kalaviṅka (sparrow), kāka (crow), kapota (pigeon) and jarjara (cracked [sound]) are natural voices; and whatever others, observing, one may know [as natural], being indicated by those who know them, by conformity or otherwise. Voices of patients resembling those of a sheep, [or] seized in the throat, indistinct, faltering, faint, piteous and broken are morbid; and whatever others, observing, one may know to have arisen without having been [present] before the change. Thus natural and morbid voices have been explained.",
@@ -979,15 +978,15 @@
       "adhyaya": 1,
       "verse_number": "15",
       "sort_order": 15,
-      "meter": "Gadya (Prose)",
-      "sanskrit_devanagari": "तत्र प्रकृतिवैकारिकाणां स्वराणामाश्वभिनिर्वृत्तिः स्वरानेकत्वमेकस्य चानेकत्वमप्रशस्तम्। इति स्वराधिकारः॥",
-      "transliteration": "tatra prakṛtivaikārikāṇāṃ svarāṇāmāśvabhinirvṛttiḥ svarānekatvamekasya cānekatvamapraśastam/ iti svarādhikāraḥ//",
+      "sanskrit_devanagari": "तत्र प्रकृतिवैकारिकाणां स्वराणामाश्वभिनिर्वृत्तिः स्वरानेकत्वमेकस्य चानेकत्वमप्रशस्तम्।\nइति स्वराधिकारः॥",
+      "transliteration": "tatra prakṛtivaikārikāṇāṃ svarāṇāmāśvabhinirvṛttiḥ svarānekatvamekasya cānekatvamapraśastam/\niti svarādhikāraḥ//",
       "pada_breaks": [
-        "तत्र प्रकृतिवैकारिकाणां स्वराणामाश्वभिनिर्वृत्तिः स्वरानेकत्वमेकस्य चानेकत्वमप्रशस्तम्। इति स्वराधिकारः॥"
+        "तत्र प्रकृतिवैकारिकाणां स्वराणामाश्वभिनिर्वृत्तिः स्वरानेकत्वमेकस्य चानेकत्वमप्रशस्तम्।",
+        "इति स्वराधिकारः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.15 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "caraka.net entry 16.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Here, the sudden arising of natural and morbid voices, multiplicity of voices, and multiplicity in a single [voice] is inauspicious. Thus [ends] the topic of voice.",
@@ -1032,15 +1031,14 @@
       "adhyaya": 1,
       "verse_number": "16",
       "sort_order": 16,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "इति वर्णस्वराधिकारौ यथावदुक्तौ मुमूर्षतां लक्षणज्ञानार्थमिति॥",
       "transliteration": "iti varṇasvarādhikārau yathāvaduktau mumūrṣatāṃ lakṣaṇajñānārthamiti//",
       "pada_breaks": [
         "इति वर्णस्वराधिकारौ यथावदुक्तौ मुमूर्षतां लक्षणज्ञानार्थमिति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.16 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "caraka.net entry 17; prose closing of varna/svara adhikaras, numbered ||16|| in CSO.",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus the topics of colour and voice have been duly stated for knowledge of the marks of those about to die.",
@@ -1073,16 +1071,16 @@
       "adhyaya": 1,
       "verse_number": "17",
       "sort_order": 17,
-      "meter": "Padya",
-      "sanskrit_devanagari": "भवन्ति चात्र--- यस्य वैकारिको वर्णः शरीर उपपद्यते। अर्धे वा यदि वा कृत्स्ने निमित्तं न च नास्ति सः॥",
-      "transliteration": "yasya vaikāriko varṇaḥ śarīra upapadyate/ ardhe vā yadi vā kṛtsne nimittaṃ na ca nāsti saḥ//",
+      "sanskrit_devanagari": "भवन्ति चात्र —\nयस्य वैकारिको वर्णः शरीर उपपद्यते।\nअर्धे वा यदि वा कृत्स्ने निमित्तं न च नास्ति सः॥",
+      "transliteration": "bhavanti cātra---\nyasya vaikāriko varṇaḥ śarīra upapadyate/\nardhe vā yadi vā kṛtsne nimittaṃ na ca nāsti saḥ//",
       "pada_breaks": [
-        "भवन्ति चात्र--- यस्य वैकारिको वर्णः शरीर उपपद्यते।",
+        "भवन्ति चात्र —",
+        "यस्य वैकारिको वर्णः शरीर उपपद्यते।",
         "अर्धे वा यदि वा कृत्स्ने निमित्तं न च नास्ति सः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.17 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Attached rubric 'bhavanti cātra' retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "In whom a morbid colour arises in the body, in half or in the whole, without a cause, he does not survive.",
@@ -1123,16 +1121,15 @@
       "adhyaya": 1,
       "verse_number": "18",
       "sort_order": 18,
-      "meter": "Padya",
-      "sanskrit_devanagari": "नीलं वा यदि वा श्यावं ताम्रं वा यदि वाअरुणम्। मुखार्धमन्यथा वरणो मुखार्धेऽरिष्टमुच्यते॥",
-      "transliteration": "nīlaṃ vā yadi vā śyāvaṃ tāmraṃ vā yadi vāaruṇam/ mukhārdhamanyathā varaṇo mukhārdheariṣṭamucyate//",
+      "sanskrit_devanagari": "नीलं वा यदि वा श्यावं ताम्रं वा यदि वा अरुणम्।\nमुखार्धमन्यथा वरणो मुखार्धेऽरिष्टमुच्यते॥",
+      "transliteration": "nīlaṃ vā yadi vā śyāvaṃ tāmraṃ vā yadi vā 'aruṇam/\nmukhārdhamanyathā varaṇo mukhārdhe 'ariṣṭamucyate//",
       "pada_breaks": [
-        "नीलं वा यदि वा श्यावं ताम्रं वा यदि वाअरुणम्।",
+        "नीलं वा यदि वा श्यावं ताम्रं वा यदि वा अरुणम्।",
         "मुखार्धमन्यथा वरणो मुखार्धेऽरिष्टमुच्यते॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.18 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'vāaruṇam', 'varaṇo' (expected varṇo), 'mukhārdheariṣṭamucyate' (no avagraha) retained as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Half the face blue or dusky-brown, coppery or reddish, and half the face otherwise in colour, is called ariṣṭa.",
@@ -1173,16 +1170,15 @@
       "adhyaya": 1,
       "verse_number": "19",
       "sort_order": 19,
-      "meter": "Padya",
-      "sanskrit_devanagari": "स्नेहो मुखार्धे सुव्यक्तो रौक्ष्यमर्धमुखे भृशम्। ग्लानिरर्धे तथा हर्षो मुखार्धे प्रेतलक्षणम्॥",
-      "transliteration": "sneho mukhārdhe suvyakto raukṣyamardhamukhe bhṛśam/ glānirardhe tathā harṣo mukhārdhe pretalakṣaṇam//",
+      "sanskrit_devanagari": "स्नेहो मुखार्धे सुव्यक्तो रौक्ष्यमर्धमुखे भृशम्।\nग्लानिरर्धे तथा हर्षो मुखार्धे प्रेतलक्षणम्॥",
+      "transliteration": "sneho mukhārdhe suvyakto raukṣyamardhamukhe bhṛśam/\nglānirardhe tathā harṣo mukhārdhe pretalakṣaṇam//",
       "pada_breaks": [
         "स्नेहो मुखार्धे सुव्यक्तो रौक्ष्यमर्धमुखे भृशम्।",
         "ग्लानिरर्धे तथा हर्षो मुखार्धे प्रेतलक्षणम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.19 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Unctuousness clearly manifest in half the face, roughness intense in half the face, languor in half and likewise cheerfulness in half the face, is a mark of the dead.",
@@ -1223,16 +1219,15 @@
       "adhyaya": 1,
       "verse_number": "20",
       "sort_order": 20,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तिलकाः पिपलवो व्यङ्गा राजयश्च पृथग्विधाः। आतुरस्याशु जायन्ते मुखे प्राणान् मुमुक्षतः॥",
-      "transliteration": "tilakāḥ pipalavo vyaṅgā rājayaśca pṛthagvidhāḥ/ āturasyāśu jāyante mukhe prāṇān mumukṣataḥ//",
+      "sanskrit_devanagari": "तिलकाः पिपलवो व्यङ्गा राजयश्च पृथग्विधाः।\nआतुरस्याशु जायन्ते मुखे प्राणान् मुमुक्षतः॥",
+      "transliteration": "tilakāḥ pipalavo vyaṅgā rājayaśca pṛthagvidhāḥ/\nāturasyāśu jāyante mukhe prāṇān mumukṣataḥ//",
       "pada_breaks": [
         "तिलकाः पिपलवो व्यङ्गा राजयश्च पृथग्विधाः।",
         "आतुरस्याशु जायन्ते मुखे प्राणान् मुमुक्षतः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.20 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Tilakas (moles), piplavas, vyaṅgas (facial pigmentation) and lines of various kinds quickly arise on the face of a patient about to relinquish his breaths.",
@@ -1269,16 +1264,15 @@
       "adhyaya": 1,
       "verse_number": "21",
       "sort_order": 21,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पुष्पाणि नखदन्तेषु पङ्को वा दन्तसंश्रितः। चूर्णको वाअपि दन्तेषु लक्षणं मरणस्य तत्॥",
-      "transliteration": "puṣpāṇi nakhadanteṣu paṅko vā dantasaṃśritaḥ/ cūrṇako vāapi danteṣu lakṣaṇaṃ maraṇasya tat//",
+      "sanskrit_devanagari": "पुष्पाणि नखदन्तेषु पङ्को वा दन्तसंश्रितः।\nचूर्णको वा अपि दन्तेषु लक्षणं मरणस्य तत्॥",
+      "transliteration": "puṣpāṇi nakhadanteṣu paṅko vā dantasaṃśritaḥ/\ncūrṇako vā 'api danteṣu lakṣaṇaṃ maraṇasya tat//",
       "pada_breaks": [
         "पुष्पाणि नखदन्तेषु पङ्को वा दन्तसंश्रितः।",
-        "चूर्णको वाअपि दन्तेषु लक्षणं मरणस्य तत्॥"
+        "चूर्णको वा अपि दन्तेषु लक्षणं मरणस्य तत्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.21 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "'Flowers' on nails and teeth, or mud adhering to the teeth, or powder on the teeth — that is a mark of death.",
@@ -1315,16 +1309,15 @@
       "adhyaya": 1,
       "verse_number": "22",
       "sort_order": 22,
-      "meter": "Padya",
-      "sanskrit_devanagari": "औष्ठयोः पादयोः पाण्योरक्ष्णोर्मूत्रपुरीषयोः। नखेष्वपि च वैवर्ण्यमेतत् क्षीणबलेऽन्तकृत्॥",
-      "transliteration": "auṣṭhayoḥ pādayoḥ pāṇyorakṣṇormūtrapurīṣayoḥ/ nakheṣvapi ca vaivarṇyametat kṣīṇabaleantakṛt//",
+      "sanskrit_devanagari": "औष्ठयोः पादयोः पाण्योरक्ष्णोर्मूत्रपुरीषयोः।\nनखेष्वपि च वैवर्ण्यमेतत् क्षीणबलेऽन्तकृत्॥",
+      "transliteration": "auṣṭhayoḥ pādayoḥ pāṇyorakṣṇormūtrapurīṣayoḥ/\nnakheṣvapi ca vaivarṇyametat kṣīṇabale 'antakṛt//",
       "pada_breaks": [
         "औष्ठयोः पादयोः पाण्योरक्ष्णोर्मूत्रपुरीषयोः।",
         "नखेष्वपि च वैवर्ण्यमेतत् क्षीणबलेऽन्तकृत्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.22 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Discolouration in lips, feet, hands, eyes, urine and faeces, and also in nails — this, in one of waned strength, makes an end [is fatal].",
@@ -1365,16 +1358,15 @@
       "adhyaya": 1,
       "verse_number": "23",
       "sort_order": 23,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यस्य नीलावुभावोष्ठौ पक्वजाम्बवसन्निभौ। मुमूर्षुरिति तं विद्यान्नरो धीरो गतायुषम्॥",
-      "transliteration": "yasya nīlāvubhāvoṣṭhau pakvajāmbavasannibhau/ mumūrṣuriti taṃ vidyānnaro dhīro gatāyuṣam//",
+      "sanskrit_devanagari": "यस्य नीलावुभावोष्ठौ पक्वजाम्बवसन्निभौ।\nमुमूर्षुरिति तं विद्यान्नरो धीरो गतायुषम्॥",
+      "transliteration": "yasya nīlāvubhāvoṣṭhau pakvajāmbavasannibhau/\nmumūrṣuriti taṃ vidyānnaro dhīro gatāyuṣam//",
       "pada_breaks": [
         "यस्य नीलावुभावोष्ठौ पक्वजाम्बवसन्निभौ।",
         "मुमूर्षुरिति तं विद्यान्नरो धीरो गतायुषम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.23 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose both lips are blue, resembling ripe jambū fruit, the wise man should know him as about to die, of spent āyus.",
@@ -1415,16 +1407,15 @@
       "adhyaya": 1,
       "verse_number": "24",
       "sort_order": 24,
-      "meter": "Padya",
-      "sanskrit_devanagari": "एको वा यदि वाअनेको यस्य वैकारिकः स्वरः। सहसोत्पद्यते जन्तोर्हीयमानस्य नास्ति सः॥",
-      "transliteration": "eko vā yadi vāaneko yasya vaikārikaḥ svaraḥ/ sahasotpadyate jantorhīyamānasya nāsti saḥ//",
+      "sanskrit_devanagari": "एको वा यदि वा अनेको यस्य वैकारिकः स्वरः।\nसहसोत्पद्यते जन्तोर्हीयमानस्य नास्ति सः॥",
+      "transliteration": "eko vā yadi vā 'aneko yasya vaikārikaḥ svaraḥ/\nsahasotpadyate jantorhīyamānasya nāsti saḥ//",
       "pada_breaks": [
-        "एको वा यदि वाअनेको यस्य वैकारिकः स्वरः।",
+        "एको वा यदि वा अनेको यस्य वैकारिकः स्वरः।",
         "सहसोत्पद्यते जन्तोर्हीयमानस्य नास्ति सः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.24 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose morbid voice, one or more than one, arises suddenly in a waning creature, he does not survive.",
@@ -1465,16 +1456,15 @@
       "adhyaya": 1,
       "verse_number": "25",
       "sort_order": 25,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यच्चान्यदपि किञ्चित् स्याद्वैकृतं स्वरवर्णयोः। बलमांसविहीनस्य तत् सर्वं मरणोदयम्॥",
-      "transliteration": "yaccānyadapi kiñcit syādvaikṛtaṃ svaravarṇayoḥ/ balamāṃsavihīnasya tat sarvaṃ maraṇodayam//",
+      "sanskrit_devanagari": "यच्चान्यदपि किञ्चित् स्याद्वैकृतं स्वरवर्णयोः।\nबलमांसविहीनस्य तत् सर्वं मरणोदयम्॥",
+      "transliteration": "yaccānyadapi kiñcit syādvaikṛtaṃ svaravarṇayoḥ/\nbalamāṃsavihīnasya tat sarvaṃ maraṇodayam//",
       "pada_breaks": [
         "यच्चान्यदपि किञ्चित् स्याद्वैकृतं स्वरवर्णयोः।",
         "बलमांसविहीनस्य तत् सर्वं मरणोदयम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.25 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "And whatever else morbid there may be in voice and colour, in one bereft of strength and flesh, all that is [a sign of] the arising of death.",
@@ -1515,16 +1505,16 @@
       "adhyaya": 1,
       "verse_number": "26",
       "sort_order": 26,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तत्र श्लोकः--- इति वर्णस्वरावुक्तौ लक्षणार्थं मुमूर्षताम्। यस्तौ सम्यग्विजानाति नायुर्ज्ञाने स मुह्यति॥",
-      "transliteration": "iti varṇasvarāvuktau lakṣaṇārthaṃ mumūrṣatām/ yastau samyagvijānāti nāyurjñāne sa muhyati//",
+      "sanskrit_devanagari": "तत्र श्लोकः —\nइति वर्णस्वरावुक्तौ लक्षणार्थं मुमूर्षताम्।\nयस्तौ सम्यग्विजानाति नायुर्ज्ञाने स मुह्यति॥",
+      "transliteration": "tatra ślokaḥ---\niti varṇasvarāvuktau lakṣaṇārthaṃ mumūrṣatām/\nyastau samyagvijānāti nāyurjñāne sa muhyati//",
       "pada_breaks": [
-        "तत्र श्लोकः--- इति वर्णस्वरावुक्तौ लक्षणार्थं मुमूर्षताम्।",
+        "तत्र श्लोकः —",
+        "इति वर्णस्वरावुक्तौ लक्षणार्थं मुमूर्षताम्।",
         "यस्तौ सम्यग्विजानाति नायुर्ज्ञाने स मुह्यति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 1) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.1.26 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Attached rubric 'tatra ślokaḥ' retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration. Colophon excluded: 'ityagviceśakṛte tantre carakapratisaṃskṛte indriyasthāne varṇasvarīyamindriyaṃ nāma prathamo+adhyāyaḥ//1//' (source 'agviceśa' for agniveśa retained in this note).",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Thus colour and voice have been stated for the sake of the marks of those about to die; who knows them rightly is not deluded in knowledge of āyus.",
@@ -1554,5 +1544,6 @@
         }
       }
     }
-  ]
+  ],
+  "summary_note": "Opens Indriyasthana (arishta/prognosis): parikshya factors for judging remaining lifespan by pratyaksha-anumana-upadesha (v.3), purusha-anashrita vs purusha-samshraya (v.4); prakriti by jati-kula-desha-kala-vaya-pratyatmaniyata (v.5); vikriti threefold — lakshana-, lakshya-, nimitta-anurupa (vv.6-7); varna adhikara: four prakriti varnas (v.8), five vaikarika varnas and half-body demarcated colour change as arishta (v.9), glani-harsha-raukshya-sneha by varna-bheda (v.10), piplu-vyanga-tilakalaka-pidaka on face (v.11), discolouration of nakha-nayana-vadana-mutra-purisha-hasta-pada-oshtha (v.12), sudden unprecedented varna-vaikrita (v.13); svara adhikara: prakriti svaras (hamsa-krauncha-nemi-dundubhi-kalavinka-kaka-kapota-jarjara) and vaikarika svaras (v.14), sudden svara change (v.15), closing (v.16); verse recap of varna/svara arishtas (vv.17-25) and summary (v.26)."
 }

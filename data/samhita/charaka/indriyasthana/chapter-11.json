@@ -7,12 +7,11 @@
   "adhyaya": 11,
   "title_en": "Anujyotiyamindriyadhyaya",
   "title_sanskrit": "अणुज्योतीयमिन्द्रियः अध्यायः",
-  "summary_note": "Anujyoti (diminished agni/jyoti) with anekagra, dushchaya, durmana, loss of rati — paraloka within a year (v.3); bali not eaten by balibhrits, Arundhati invisible near Saptarshi, causeless gain/loss of shobha/upachaya/dhana — one year (vv.4-6); bhakti/shila/smriti/tyaga/buddhi/bala ceasing ahetuka — six months (v.7); apurva dhamani-jala and chandravakra lekhas on lalata — six months (vv.8-9); sharira-kampa/sammoha/matta-like gati-vachana, retas-mutra-purisha sinking with svajana-dvesha — one month (vv.10-11); hasta-pada-mukha shosha/shopha without deha, nila raji on lalata/murdha/basti, pravala-gutika masurika vanishing, grivavamarda/jihva-shvayathu/bradhna-asya-gala-paka, sambhrama/atipralapa/asthi-bheda, kesha-lunchana with svasthavat ahara yet abala (vv.12-17); anguli-kara search before chakshus with smaya, urdhvaga animisha-ekshana, searching shayana/asana/anga/kashtha/kudya (vv.18-19); ahasya-hasi, dashana-chhada-pralehana, shita-pada-kara-uchchvasa; calling svajana yet maha-moha, pashyannapi na pashyati (vv.20-21); simultaneous ayoga/atiyoga of kha-adi — bheshaja not to be given (v.22); atipravriddhi of rogas + manas-bala-kshaya, shariri leaving deha; varna-svara-agni-bala/vag-indriya-mano-bala hiyate, nidra altered (vv.23-24); bhishag-bheshaja-pana-anna-guru-mitra-dvisha under samavartin, roga kramate/bheshaja pratihanyate (vv.25-26); four padas sampanna yet vyartha for gatayus (v.27); ayus to be examined in niruja and atura (v.28); summary: doshas beyond kriyapatha pervading deha making chihna = arishta (v.29).",
-  "source_edition": "caraka.net, Indriya Sthana Ch. 11 (https://www.caraka.net/ch/5/11, API https://www.caraka.net/api/v1/chapter/5/11) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 15 grouped entries resolved into 28 verses split at '//' boundaries, plus summary v.29 which caraka.net API places in its colophons field (IAST only, rubric 'tatra ślokaḥ---'); Devanagari for v.29 supplied from SARIT TEI e-text of NSP 1941 via vedicsamhita.in /ayurveda/caraka/5/11 (retrieved 2026-12-25), IAST agreeing with caraka.net; total 29 matching SARIT NSP 1941 count via https://nighantu.ageayurveda.com/text/charaka-samhita/indriyasthana/11/ (retrieved 2026-12-25, '29 verses'); rubric retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration; colophon proper excluded from count; Charaka Samhita Online Anujyoti page cross-checked via cached crawl 2026-12-07 (direct live fetch failed 2026-12-25) — verse markers 1-29 confirm numbering; no mula copied from CSO; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, SARIT is CC BY-SA 3.0, so re-verify against NSP 1941/SARIT and CSO terms before verified status or public release, as in earlier chapters.",
+  "source_edition": "SARIT TEI carakasamhita.xml (github.com/sarit/SARIT-corpus, Copyright 2014-2018 SARIT, CC BY-SA 3.0; based on NSP 1941 ed.), Indriya Sthana Ch. 11 — root mula IAST transcribed with parent-ID merge for sub-<p> splits; Devanagari generated deterministically from IAST; SARIT notes/variants retained per verse; footnote anchors (&/*) stripped from display text; replaces legacy caraka.net / Charaka Samhita Online draft (CC BY-NC-SA flag cleared); all entries draft pending NSP 1941 print verification.",
   "verification_status": "draft",
   "total_expected_verses": 29,
   "is_sample_subset": false,
-  "updated_at": "2026-12-25T00:00:00Z",
+  "updated_at": "2026-12-27T11:49:28Z",
   "shlokas": [
     {
       "id": "CS.IN.11.1",
@@ -21,15 +20,14 @@
       "adhyaya": 11,
       "verse_number": "1",
       "sort_order": 1,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "अथातोऽणुज्योतीयमिन्द्रियं व्याख्यास्यामः॥",
-      "transliteration": "athātoaṇujyotīyamindriyaṃ vyākhyāsyāmaḥ//",
+      "transliteration": "athāto 'aṇujyotīyamindriyaṃ vyākhyāsyāmaḥ//",
       "pada_breaks": [
         "अथातोऽणुज्योतीयमिन्द्रियं व्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.1 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "No-avagraha join 'athātoaṇujyotīyamindriyaṃ' retained as sourced (CSO athāto'ṇujyotīyamindriyaṃ).",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Now, therefore, we shall expound the Indriya [chapter] called Aṇujyotīya, ‘of diminished light’.",
@@ -66,15 +64,14 @@
       "adhyaya": 11,
       "verse_number": "2",
       "sort_order": 2,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः॥",
       "transliteration": "iti ha smāha bhagavānātreyaḥ//",
       "pada_breaks": [
         "इति ह स्माह भगवानात्रेयः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.2 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus indeed spoke the revered Ātreya.",
@@ -107,16 +104,15 @@
       "adhyaya": 11,
       "verse_number": "3",
       "sort_order": 3,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अणुज्योतिरनेकाग्रो दुश्छायो दुर्मनाः सदा। रतिं न लभते याति परलोकं समान्तरम्॥",
-      "transliteration": "aṇujyotiranekāgro duśchāyo durmanāḥ sadā/ ratiṃ na labhate yāti paralokaṃ samāntaram//",
+      "sanskrit_devanagari": "अणुज्योतिरनेकाग्रो दुश्छायो दुर्मनाः सदा।\nरतिं न लभते याति परलोकं समान्तरम्॥",
+      "transliteration": "aṇujyotiranekāgro duśchāyo durmanāḥ sadā/\nratiṃ na labhate yāti paralokaṃ samāntaram//",
       "pada_breaks": [
         "अणुज्योतिरनेकाग्रो दुश्छायो दुर्मनाः सदा।",
         "रतिं न लभते याति परलोकं समान्तरम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.3 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "One whose jyoti (inner light) is diminished, whose attention is not one-pointed, whose lustre is poor, who is always downcast in mind and finds no delight, goes to the other world within a year.",
@@ -165,16 +161,15 @@
       "adhyaya": 11,
       "verse_number": "4",
       "sort_order": 4,
-      "meter": "Padya",
-      "sanskrit_devanagari": "बलिं बलिभृतो यस्य प्रणीतं नोपभुञ्जते। लोकान्तरगतः पिण्डं भुङ्क्ते संवत्सरेण सः॥",
-      "transliteration": "baliṃ balibhṛto yasya praṇītaṃ nopabhuñjate/ lokāntaragataḥ piṇḍaṃ bhuṅkte saṃvatsareṇa saḥ//",
+      "sanskrit_devanagari": "बलिं बलिभृतो यस्य प्रणीतं नोपभुञ्जते।\nलोकान्तरगतः पिण्डं भुङ्क्ते संवत्सरेण सः॥",
+      "transliteration": "baliṃ balibhṛto yasya praṇītaṃ nopabhuñjate/\nlokāntaragataḥ piṇḍaṃ bhuṅkte saṃvatsareṇa saḥ//",
       "pada_breaks": [
         "बलिं बलिभृतो यस्य प्रणीतं नोपभुञ्जते।",
         "लोकान्तरगतः पिण्डं भुङ्क्ते संवत्सरेण सः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.4 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "He whose presented bali (offering) the bali-receiving creatures do not eat — he, gone to another world, eats the piṇḍa (funeral rice-ball) within a year.",
@@ -215,16 +210,15 @@
       "adhyaya": 11,
       "verse_number": "5",
       "sort_order": 5,
-      "meter": "Padya",
-      "sanskrit_devanagari": "सप्तर्षीणां समीपस्थां यो न पश्यत्यरुन्धतीम्। संवत्सरान्ते जन्तुः स संपश्यति महत्तमः॥",
-      "transliteration": "saptarṣīṇāṃ samīpasthāṃ yo na paśyatyarundhatīm/ saṃvatsarānte jantuḥ sa saṃpaśyati mahattamaḥ//",
+      "sanskrit_devanagari": "सप्तर्षीणां समीपस्थां यो न पश्यत्यरुन्धतीम्।\nसंवत्सरान्ते जन्तुः स संपश्यति महत्तमः॥",
+      "transliteration": "saptarṣīṇāṃ samīpasthāṃ yo na paśyatyarundhatīm/\nsaṃvatsarānte jantuḥ sa saṃpaśyati mahattamaḥ//",
       "pada_breaks": [
         "सप्तर्षीणां समीपस्थां यो न पश्यत्यरुन्धतीम्।",
         "संवत्सरान्ते जन्तुः स संपश्यति महत्तमः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.5 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The person who does not see Arundhatī, situated near the Saptarṣi (Seven Sages), sees great darkness at the end of a year.",
@@ -265,16 +259,15 @@
       "adhyaya": 11,
       "verse_number": "6",
       "sort_order": 6,
-      "meter": "Padya",
-      "sanskrit_devanagari": "विकृत्या विनिमित्तं यः शोभामुपचयं धनम्। प्राप्नोत्यतो वा विभ्रंशं समान्तं तस्य जीवितम्॥",
-      "transliteration": "vikṛtyā vinimittaṃ yaḥ śobhāmupacayaṃ dhanam/ prāpnotyato vā vibhraṃśaṃ samāntaṃ tasya jīvitam//",
+      "sanskrit_devanagari": "विकृत्या विनिमित्तं यः शोभामुपचयं धनम्।\nप्राप्नोत्यतो वा विभ्रंशं समान्तं तस्य जीवितम्॥",
+      "transliteration": "vikṛtyā vinimittaṃ yaḥ śobhāmupacayaṃ dhanam/\nprāpnotyato vā vibhraṃśaṃ samāntaṃ tasya jīvitam//",
       "pada_breaks": [
         "विकृत्या विनिमित्तं यः शोभामुपचयं धनम्।",
         "प्राप्नोत्यतो वा विभ्रंशं समान्तं तस्य जीवितम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.6 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Who, through an abnormal change and without cause, obtains splendour, increase and wealth, or a falling away from these — his life ends within a year.",
@@ -319,16 +312,15 @@
       "adhyaya": 11,
       "verse_number": "7",
       "sort_order": 7,
-      "meter": "Padya",
-      "sanskrit_devanagari": "भक्तिः शीलं स्मृतिस्त्यागो बुद्धिर्बलमहेतुकम्। षडेतानि निवर्तन्ते षड्भिर्मासैर्मरिष्यतः॥",
-      "transliteration": "bhaktiḥ śīlaṃ smṛtistyāgo buddhirbalamahetukam/ ṣaḍetāni nivartante ṣaḍbhirmāsairmariṣyataḥ//",
+      "sanskrit_devanagari": "भक्तिः शीलं स्मृतिस्त्यागो बुद्धिर्बलमहेतुकम्।\nषडेतानि निवर्तन्ते षड्भिर्मासैर्मरिष्यतः॥",
+      "transliteration": "bhaktiḥ śīlaṃ smṛtistyāgo buddhirbalamahetukam/\nṣaḍetāni nivartante ṣaḍbhirmāsairmariṣyataḥ//",
       "pada_breaks": [
         "भक्तिः शीलं स्मृतिस्त्यागो बुद्धिर्बलमहेतुकम्।",
         "षडेतानि निवर्तन्ते षड्भिर्मासैर्मरिष्यतः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.7 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Devotion, conduct, memory, renunciation, intellect and strength — these six cease without cause in one who is to die within six months.",
@@ -369,16 +361,15 @@
       "adhyaya": 11,
       "verse_number": "8",
       "sort_order": 8,
-      "meter": "Padya",
-      "sanskrit_devanagari": "धमनीनामपूर्वाणां जालमत्यर्थशोभनम्। ललाटे दृश्यते यस्य षण्मासान्न स जीवति॥",
-      "transliteration": "dhamanīnāmapūrvāṇāṃ jālamatyarthaśobhanam/ lalāṭe dṛśyate yasya ṣaṇmāsānna sa jīvati//",
+      "sanskrit_devanagari": "धमनीनामपूर्वाणां जालमत्यर्थशोभनम्।\nललाटे दृश्यते यस्य षण्मासान्न स जीवति॥",
+      "transliteration": "dhamanīnāmapūrvāṇāṃ jālamatyarthaśobhanam/\nlalāṭe dṛśyate yasya ṣaṇmāsānna sa jīvati//",
       "pada_breaks": [
         "धमनीनामपूर्वाणां जालमत्यर्थशोभनम्।",
         "ललाटे दृश्यते यस्य षण्मासान्न स जीवति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.8 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "On whose forehead is seen a network of unprecedented dhamanī (channels), exceedingly bright — he does not live six months.",
@@ -419,16 +410,15 @@
       "adhyaya": 11,
       "verse_number": "9",
       "sort_order": 9,
-      "meter": "Padya",
-      "sanskrit_devanagari": "लेखाभिश्चन्द्रवक्राभिर्ललाटमुपचीयते। यस्य तस्यायुषः षड्भिर्मासैरन्तं समादिशेत्॥",
-      "transliteration": "lekhābhiścandravakrābhirlalāṭamupacīyate/ yasya tasyāyuṣaḥ ṣaḍbhirmāsairantaṃ samādiśet//",
+      "sanskrit_devanagari": "लेखाभिश्चन्द्रवक्राभिर्ललाटमुपचीयते।\nयस्य तस्यायुषः षड्भिर्मासैरन्तं समादिशेत्॥",
+      "transliteration": "lekhābhiścandravakrābhirlalāṭamupacīyate/\nyasya tasyāyuṣaḥ ṣaḍbhirmāsairantaṃ samādiśet//",
       "pada_breaks": [
         "लेखाभिश्चन्द्रवक्राभिर्ललाटमुपचीयते।",
         "यस्य तस्यायुषः षड्भिर्मासैरन्तं समादिशेत्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.9 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose forehead becomes covered with moon-curved lines — one should declare the end of his āyus (life-span) within six months.",
@@ -469,16 +459,15 @@
       "adhyaya": 11,
       "verse_number": "10",
       "sort_order": 10,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शरीरकम्पः संमोहो गतिर्वचनमेव च। मत्तस्येवोपलभ्यन्ते यस्य मासं न जीवति॥",
-      "transliteration": "śarīrakampaḥ saṃmoho gatirvacanameva ca/ mattasyevopalabhyante yasya māsaṃ na jīvati//",
+      "sanskrit_devanagari": "शरीरकम्पः संमोहो गतिर्वचनमेव च।\nमत्तस्येवोपलभ्यन्ते यस्य मासं न जीवति॥",
+      "transliteration": "śarīrakampaḥ saṃmoho gatirvacanameva ca/\nmattasyevopalabhyante yasya māsaṃ na jīvati//",
       "pada_breaks": [
         "शरीरकम्पः संमोहो गतिर्वचनमेव च।",
         "मत्तस्येवोपलभ्यन्ते यस्य मासं न जीवति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.10 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose trembling of the body, stupefaction, gait and speech are observed as if those of an intoxicated person — he does not live a month.",
@@ -519,16 +508,15 @@
       "adhyaya": 11,
       "verse_number": "11",
       "sort_order": 11,
-      "meter": "Padya",
-      "sanskrit_devanagari": "रेतोमूत्रपुरीषाणि यस्य मज्जन्ति चाम्भसि। स मासात् स्वजनद्वेष्टा मृत्युवारिणि मज्जति॥",
-      "transliteration": "retomūtrapurīṣāṇi yasya majjanti cāmbhasi/ sa māsāt svajanadveṣṭā mṛtyuvāriṇi majjati//",
+      "sanskrit_devanagari": "रेतोमूत्रपुरीषाणि यस्य मज्जन्ति चाम्भसि।\nस मासात् स्वजनद्वेष्टा मृत्युवारिणि मज्जति॥",
+      "transliteration": "retomūtrapurīṣāṇi yasya majjanti cāmbhasi/\nsa māsāt svajanadveṣṭā mṛtyuvāriṇi majjati//",
       "pada_breaks": [
         "रेतोमूत्रपुरीषाणि यस्य मज्जन्ति चाम्भसि।",
         "स मासात् स्वजनद्वेष्टा मृत्युवारिणि मज्जति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.11 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose semen, urine and faeces sink in water — he, hating his own people, sinks within a month in the waters of death.",
@@ -569,16 +557,15 @@
       "adhyaya": 11,
       "verse_number": "12",
       "sort_order": 12,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हस्तपादं मुखं चोभे विशेषाद्यस्य शुष्यतः। शूयेते वा विना देहात् स च मासं न जीवति॥",
-      "transliteration": "hastapādaṃ mukhaṃ cobhe viśeṣādyasya śuṣyataḥ/ śūyete vā vinā dehāt sa ca māsaṃ na jīvati//",
+      "sanskrit_devanagari": "हस्तपादं मुखं चोभे विशेषाद्यस्य शुष्यतः।\nशूयेते वा विना देहात् स च मासं न जीवति॥",
+      "transliteration": "hastapādaṃ mukhaṃ cobhe viśeṣādyasya śuṣyataḥ/\nśūyete vā vinā dehāt sa ca māsaṃ na jīvati//",
       "pada_breaks": [
         "हस्तपादं मुखं चोभे विशेषाद्यस्य शुष्यतः।",
         "शूयेते वा विना देहात् स च मासं न जीवति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.12 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose hands-and-feet and face, the two of them, especially dry up or swell apart from the [rest of the] body — he does not live a month.",
@@ -619,16 +606,15 @@
       "adhyaya": 11,
       "verse_number": "13",
       "sort_order": 13,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ललाटे मूर्ध्नि बस्तौ वा नीला यस्य प्रकाशते। राजी बालेन्दुकुटिला न स जीवितुमर्हति॥",
-      "transliteration": "lalāṭe mūrdhni bastau vā nīlā yasya prakāśate/ rājī bālendukuṭilā na sa jīvitumarhati//",
+      "sanskrit_devanagari": "ललाटे मूर्ध्नि बस्तौ वा नीला यस्य प्रकाशते।\nराजी बालेन्दुकुटिला न स जीवितुमर्हति॥",
+      "transliteration": "lalāṭe mūrdhni bastau vā nīlā yasya prakāśate/\nrājī bālendukuṭilā na sa jīvitumarhati//",
       "pada_breaks": [
         "ललाटे मूर्ध्नि बस्तौ वा नीला यस्य प्रकाशते।",
         "राजी बालेन्दुकुटिला न स जीवितुमर्हति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.13 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "On whose forehead, head or basti (bladder region) a blue line appears, curved like the young moon — he is not fit to live.",
@@ -669,16 +655,15 @@
       "adhyaya": 11,
       "verse_number": "14",
       "sort_order": 14,
-      "meter": "Padya",
-      "sanskrit_devanagari": "प्रवालगुटिकाभासा यस्य गात्रे मसूरिकाः। उत्पद्याशु विनश्यन्ति न चिरात् स विनश्यति॥",
-      "transliteration": "pravālaguṭikābhāsā yasya gātre masūrikāḥ/ utpadyāśu vinaśyanti na cirāt sa vinaśyati//",
+      "sanskrit_devanagari": "प्रवालगुटिकाभासा यस्य गात्रे मसूरिकाः।\nउत्पद्याशु विनश्यन्ति न चिरात् स विनश्यति॥",
+      "transliteration": "pravālaguṭikābhāsā yasya gātre masūrikāḥ/\nutpadyāśu vinaśyanti na cirāt sa vinaśyati//",
       "pada_breaks": [
         "प्रवालगुटिकाभासा यस्य गात्रे मसूरिकाः।",
         "उत्पद्याशु विनश्यन्ति न चिरात् स विनश्यति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.14 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "On whose body masūrikā (pustular eruptions) resembling coral beads arise and quickly disappear — he perishes before long.",
@@ -715,16 +700,15 @@
       "adhyaya": 11,
       "verse_number": "15",
       "sort_order": 15,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ग्रीवावमर्दो बलवाञ्जिह्वाश्वयथुरेव च। ब्रध्नास्यगलपाकश्च यस्य पक्वं तमादिशेत्॥",
-      "transliteration": "grīvāvamardo balavāñjihvāśvayathureva ca/ bradhnāsyagalapākaśca yasya pakvaṃ tamādiśet//",
+      "sanskrit_devanagari": "ग्रीवावमर्दो बलवाञ्जिह्वाश्वयथुरेव च।\nब्रध्नास्यगलपाकश्च यस्य पक्वं तमादिशेत्॥",
+      "transliteration": "grīvāvamardo balavāñjihvāśvayathureva ca/\nbradhnāsyagalapākaśca yasya pakvaṃ tamādiśet//",
       "pada_breaks": [
         "ग्रीवावमर्दो बलवाञ्जिह्वाश्वयथुरेव च।",
         "ब्रध्नास्यगलपाकश्च यस्य पक्वं तमादिशेत्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.15 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "In whom there is a strong crushing pain in the neck, swelling of the tongue, and pāka (suppuration) of the bradhna (groin swelling), mouth and throat — declare him pakva (ripe [for death]).",
@@ -761,16 +745,15 @@
       "adhyaya": 11,
       "verse_number": "16",
       "sort_order": 16,
-      "meter": "Padya",
-      "sanskrit_devanagari": "संभ्रमोऽतिप्रलापोऽतिभेदोऽस्थ्नामतिदारुणः। कालपाशपरीतस्य त्रयमेतत् प्रवर्तते॥",
-      "transliteration": "saṃbhramoatipralāpoatibhedoasthnāmatidāruṇaḥ/ kālapāśaparītasya trayametat pravartate//",
+      "sanskrit_devanagari": "संभ्रमोऽतिप्रलापोऽतिभेदो+अस्थ्नामतिदारुणः।\nकालपाशपरीतस्य त्रयमेतत् प्रवर्तते॥",
+      "transliteration": "saṃbhramo 'atipralāpo 'atibhedo+asthnāmatidāruṇaḥ/\nkālapāśaparītasya trayametat pravartate//",
       "pada_breaks": [
-        "संभ्रमोऽतिप्रलापोऽतिभेदोऽस्थ्नामतिदारुणः।",
+        "संभ्रमोऽतिप्रलापोऽतिभेदो+अस्थ्नामतिदारुणः।",
         "कालपाशपरीतस्य त्रयमेतत् प्रवर्तते॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.16 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "No-avagraha joins 'saṃbhramoatipralāpoatibhedoasthnām-' retained as sourced (CSO saṃbhramo'tipralāpo'tibhedo'sthnām-).",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Agitation, excessive incoherent speech, and a very dreadful excessive splitting pain in the bones — this triad arises in one encompassed by the noose of Kāla (Time-Death).",
@@ -811,16 +794,15 @@
       "adhyaya": 11,
       "verse_number": "17",
       "sort_order": 17,
-      "meter": "Padya",
-      "sanskrit_devanagari": "प्रमुह्य लुञ्चयेत् केशान् परिगृह्णात्यतीव च। नरः स्वस्थवदाहारमबलः कालचोदितः॥",
-      "transliteration": "pramuhya luñcayet keśān parigṛhṇātyatīva ca/ naraḥ svasthavadāhāramabalaḥ kālacoditaḥ//",
+      "sanskrit_devanagari": "प्रमुह्य लुञ्चयेत् केशान् परिगृह्णात्यतीव च।\nनरः स्वस्थवदाहारमबलः कालचोदितः॥",
+      "transliteration": "pramuhya luñcayet keśān parigṛhṇātyatīva ca/\nnaraḥ svasthavadāhāramabalaḥ kālacoditaḥ//",
       "pada_breaks": [
         "प्रमुह्य लुञ्चयेत् केशान् परिगृह्णात्यतीव च।",
         "नरः स्वस्थवदाहारमबलः कालचोदितः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.17 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "A man, becoming bewildered, plucks out his hairs and takes food excessively as if healthy, yet is strengthless, impelled by Kāla (Time-Death).",
@@ -861,16 +843,15 @@
       "adhyaya": 11,
       "verse_number": "18",
       "sort_order": 18,
-      "meter": "Padya",
-      "sanskrit_devanagari": "समीपे चक्षुषोः कृत्वा मृगयेताङ्गुलीकरम्। स्मयतेऽपि च कालान्ध ऊर्ध्वगानिमिषेक्षणः॥",
-      "transliteration": "samīpe cakṣuṣoḥ kṛtvā mṛgayetāṅgulīkaram/ smayateapi ca kālāndha ūrdhvagānimiṣekṣaṇaḥ//",
+      "sanskrit_devanagari": "समीपे चक्षुषोः कृत्वा मृगयेताङ्गुलीकरम्।\nस्मयतेऽपि च कालान्ध ऊर्ध्वगानिमिषेक्षणः॥",
+      "transliteration": "samīpe cakṣuṣoḥ kṛtvā mṛgayetāṅgulīkaram/\nsmayate 'api ca kālāndha ūrdhvagānimiṣekṣaṇaḥ//",
       "pada_breaks": [
         "समीपे चक्षुषोः कृत्वा मृगयेताङ्गुलीकरम्।",
         "स्मयतेऽपि च कालान्ध ऊर्ध्वगानिमिषेक्षणः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.18 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "No-avagraha join 'smayateapi' retained as sourced (CSO smayate'pi).",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Having placed his hand with its fingers close to his eyes, he searches for it and also smiles — blinded by Kāla, his eyes turned upward and unblinking.",
@@ -911,16 +892,15 @@
       "adhyaya": 11,
       "verse_number": "19",
       "sort_order": 19,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शयनादासनादङ्गात् काष्ठात् कुड्यादथापि वा। असन्मृगयते किञ्चित् स मुह्यन् कालचोदितः॥",
-      "transliteration": "śayanādāsanādaṅgāt kāṣṭhāt kuḍyādathāpi vā/ asanmṛgayate kiñcit sa muhyan kālacoditaḥ//",
+      "sanskrit_devanagari": "शयनादासनादङ्गात् काष्ठात् कुड्यादथापि वा।\nअसन्मृगयते किञ्चित् स मुह्यन् कालचोदितः॥",
+      "transliteration": "śayanādāsanādaṅgāt kāṣṭhāt kuḍyādathāpi vā/\nasanmṛgayate kiñcit sa muhyan kālacoditaḥ//",
       "pada_breaks": [
         "शयनादासनादङ्गात् काष्ठात् कुड्यादथापि वा।",
         "असन्मृगयते किञ्चित् स मुह्यन् कालचोदितः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.19 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "From his bed, seat, limb, a piece of wood or a wall, bewildered and impelled by Kāla, he searches for something that is not there.",
@@ -957,16 +937,15 @@
       "adhyaya": 11,
       "verse_number": "20",
       "sort_order": 20,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अहास्यहासी संमुह्यन् प्रलेढि दशनच्छदौ। शीतपादकरोच्छ्वासो यो नरो न स जीवति॥",
-      "transliteration": "ahāsyahāsī saṃmuhyan praleḍhi daśanacchadau/ śītapādakarocchvāso yo naro na sa jīvati//",
+      "sanskrit_devanagari": "अहास्यहासी संमुह्यन् प्रलेढि दशनच्छदौ।\nशीतपादकरोच्छ्वासो यो नरो न स जीवति॥",
+      "transliteration": "ahāsyahāsī saṃmuhyan praleḍhi daśanacchadau/\nśītapādakarocchvāso yo naro na sa jīvati//",
       "pada_breaks": [
         "अहास्यहासी संमुह्यन् प्रलेढि दशनच्छदौ।",
         "शीतपादकरोच्छ्वासो यो नरो न स जीवति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.20 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The man who laughs where there is nothing to laugh at, who bewildered licks his two lips, and whose feet, hands and breath are cold, does not live.",
@@ -1007,16 +986,15 @@
       "adhyaya": 11,
       "verse_number": "21",
       "sort_order": 21,
-      "meter": "Padya",
-      "sanskrit_devanagari": "आह्वयंस्तं समीपस्थं स्वजनं जनमेव वा। महामोहावृतमनाः पश्यन्नपि न पश्यति॥",
-      "transliteration": "āhvayaṃstaṃ samīpasthaṃ svajanaṃ janameva vā/ mahāmohāvṛtamanāḥ paśyannapi na paśyati//",
+      "sanskrit_devanagari": "आह्वयंस्तं समीपस्थं स्वजनं जनमेव वा।\nमहामोहावृतमनाः पश्यन्नपि न पश्यति॥",
+      "transliteration": "āhvayaṃstaṃ samīpasthaṃ svajanaṃ janameva vā/\nmahāmohāvṛtamanāḥ paśyannapi na paśyati//",
       "pada_breaks": [
         "आह्वयंस्तं समीपस्थं स्वजनं जनमेव वा।",
         "महामोहावृतमनाः पश्यन्नपि न पश्यति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.21 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Calling to that kinsman of his standing nearby, or to any person, his mind enveloped by great delusion, though looking, he does not see.",
@@ -1053,16 +1031,15 @@
       "adhyaya": 11,
       "verse_number": "22",
       "sort_order": 22,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अयोगमतियोगं वा शरीरे मतिमान् भिषक्। खादीनां युगपद्दृष्ट्वा भेषजं नावचारयेत्॥",
-      "transliteration": "ayogamatiyogaṃ vā śarīre matimān bhiṣak/ khādīnāṃ yugapaddṛṣṭvā bheṣajaṃ nāvacārayet//",
+      "sanskrit_devanagari": "अयोगमतियोगं वा शरीरे मतिमान् भिषक्।\nखादीनां युगपद्दृष्ट्वा भेषजं नावचारयेत्॥",
+      "transliteration": "ayogamatiyogaṃ vā śarīre matimān bhiṣak/\nkhādīnāṃ yugapaddṛṣṭvā bheṣajaṃ nāvacārayet//",
       "pada_breaks": [
         "अयोगमतियोगं वा शरीरे मतिमान् भिषक्।",
         "खादीनां युगपद्दृष्ट्वा भेषजं नावचारयेत्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.22 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The wise physician, seeing in the body ayoga (under-functioning) or atiyoga (excessive functioning) of kha (ākāśa) and the rest occurring at once, should not administer medicine.",
@@ -1103,16 +1080,15 @@
       "adhyaya": 11,
       "verse_number": "23",
       "sort_order": 23,
-      "meter": "Padya",
-      "sanskrit_devanagari": "अतिप्रवृद्ध्या रोगाणां मनसश्च बलक्षयात्। वासमुत्सृजति क्षिप्रं शरीरी देहसंज्ञकम्॥",
-      "transliteration": "atipravṛddhyā rogāṇāṃ manasaśca balakṣayāt/ vāsamutsṛjati kṣipraṃ śarīrī dehasaṃjñakam//",
+      "sanskrit_devanagari": "अतिप्रवृद्ध्या रोगाणां मनसश्च बलक्षयात्।\nवासमुत्सृजति क्षिप्रं शरीरी देहसंज्ञकम्॥",
+      "transliteration": "atipravṛddhyā rogāṇāṃ manasaśca balakṣayāt/\nvāsamutsṛjati kṣipraṃ śarīrī dehasaṃjñakam//",
       "pada_breaks": [
         "अतिप्रवृद्ध्या रोगाणां मनसश्च बलक्षयात्।",
         "वासमुत्सृजति क्षिप्रं शरीरी देहसंज्ञकम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.23 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Through the excessive increase of diseases and the loss of strength of the mind, the śarīrī (embodied self) quickly abandons the dwelling called the body.",
@@ -1153,16 +1129,15 @@
       "adhyaya": 11,
       "verse_number": "24",
       "sort_order": 24,
-      "meter": "Padya",
-      "sanskrit_devanagari": "वर्णस्वरावन्निबलं वागिन्द्रियमनोबलम्। हीयतेऽसुक्षये निद्रा नित्या भवति वा न वा॥",
-      "transliteration": "varṇasvarāvannibalaṃ vāgindriyamanobalam/ hīyateasukṣaye nidrā nityā bhavati vā na vā//",
+      "sanskrit_devanagari": "वर्णस्वरावन्निबलं वागिन्द्रियमनोबलम्।\nहीयतेऽसुक्षये निद्रा नित्या भवति वा न वा॥",
+      "transliteration": "varṇasvarāvannibalaṃ vāgindriyamanobalam/\nhīyate 'asukṣaye nidrā nityā bhavati vā na vā//",
       "pada_breaks": [
         "वर्णस्वरावन्निबलं वागिन्द्रियमनोबलम्।",
         "हीयतेऽसुक्षये निद्रा नित्या भवति वा न वा॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.24 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "'varṇasvarāvannibalaṃ' retained as sourced, expected varṇasvarāvagnibalaṃ (CSO); no-avagraha join 'hīyateasukṣaye' (CSO hīyate'sukṣaye).",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Colour and voice, the strength of agni [source reading annibalaṃ, expected agnibalaṃ], and the strength of speech, the indriya (senses) and the mind decline as asu (vitality) wastes; sleep becomes constant, or does not occur at all.",
@@ -1203,16 +1178,15 @@
       "adhyaya": 11,
       "verse_number": "25",
       "sort_order": 25,
-      "meter": "Padya",
-      "sanskrit_devanagari": "भिषग्भेषजपानान्नगुरुमित्रद्विषश्च ये। वशगाः सर्व एवैते बोद्धव्याः समवर्तिनः॥",
-      "transliteration": "bhiṣagbheṣajapānānnagurumitradviṣaśca ye/ vaśagāḥ sarva evaite boddhavyāḥ samavartinaḥ//",
+      "sanskrit_devanagari": "भिषग्भेषजपानान्नगुरुमित्रद्विषश्च ये।\nवशगाः सर्व एवैते बोद्धव्याः समवर्तिनः॥",
+      "transliteration": "bhiṣagbheṣajapānānnagurumitradviṣaśca ye/\nvaśagāḥ sarva evaite boddhavyāḥ samavartinaḥ//",
       "pada_breaks": [
         "भिषग्भेषजपानान्नगुरुमित्रद्विषश्च ये।",
         "वशगाः सर्व एवैते बोद्धव्याः समवर्तिनः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.25 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Those who hate the physician, medicine, drink, food, guru and friend — all these are to be known as subject to Samavartin (Death, the impartial one).",
@@ -1249,16 +1223,15 @@
       "adhyaya": 11,
       "verse_number": "26",
       "sort_order": 26,
-      "meter": "Padya",
-      "sanskrit_devanagari": "एतेषु रोगः क्रमते भेषजं प्रतिहन्यते। नैषामन्नानि भुञ्जीत न चोदकमपि स्पृशेत्॥",
-      "transliteration": "eteṣu rogaḥ kramate bheṣajaṃ pratihanyate/ naiṣāmannāni bhuñjīta na codakamapi spṛśet//",
+      "sanskrit_devanagari": "एतेषु रोगः क्रमते भेषजं प्रतिहन्यते।\nनैषामन्नानि भुञ्जीत न चोदकमपि स्पृशेत्॥",
+      "transliteration": "eteṣu rogaḥ kramate bheṣajaṃ pratihanyate/\nnaiṣāmannāni bhuñjīta na codakamapi spṛśet//",
       "pada_breaks": [
         "एतेषु रोगः क्रमते भेषजं प्रतिहन्यते।",
         "नैषामन्नानि भुञ्जीत न चोदकमपि स्पृशेत्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.26 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "In these, disease advances and medicine is thwarted; one should not eat their food, nor even touch their water.",
@@ -1295,16 +1268,15 @@
       "adhyaya": 11,
       "verse_number": "27",
       "sort_order": 27,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पादाः समेताश्चत्वारः संपन्नाः साधकैर्गुणैः। व्यर्था गतायुषो द्रव्यं विना नास्ति गुणोदयः॥",
-      "transliteration": "pādāḥ sametāścatvāraḥ saṃpannāḥ sādhakairguṇaiḥ/ vyarthā gatāyuṣo dravyaṃ vinā nāsti guṇodayaḥ//",
+      "sanskrit_devanagari": "पादाः समेताश्चत्वारः संपन्नाः साधकैर्गुणैः।\nव्यर्था गतायुषो द्रव्यं विना नास्ति गुणोदयः॥",
+      "transliteration": "pādāḥ sametāścatvāraḥ saṃpannāḥ sādhakairguṇaiḥ/\nvyarthā gatāyuṣo dravyaṃ vinā nāsti guṇodayaḥ//",
       "pada_breaks": [
         "पादाः समेताश्चत्वारः संपन्नाः साधकैर्गुणैः।",
         "व्यर्था गतायुषो द्रव्यं विना नास्ति गुणोदयः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.27 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "The four pāda (supports of treatment), assembled and endowed with accomplishing qualities, are useless for one whose āyus has departed; without dravya (substance) there is no arising of quality.",
@@ -1345,16 +1317,15 @@
       "adhyaya": 11,
       "verse_number": "28",
       "sort_order": 28,
-      "meter": "Padya",
-      "sanskrit_devanagari": "परीक्ष्यमायुर्भिषजा नीरुजस्यातुरस्य च। आयुर्ज्ञानफलं कृत्स्नमायुर्ज्ञे ह्यनुवर्तते॥",
-      "transliteration": "parīkṣyamāyurbhiṣajā nīrujasyāturasya ca/ āyurjñānaphalaṃ kṛtsnamāyurjñe hyanuvartate//",
+      "sanskrit_devanagari": "परीक्ष्यमायुर्भिषजा नीरुजस्यातुरस्य च।\nआयुर्ज्ञानफलं कृत्स्नमायुर्ज्ञे ह्यनुवर्तते॥",
+      "transliteration": "parīkṣyamāyurbhiṣajā nīrujasyāturasya ca/\nāyurjñānaphalaṃ kṛtsnamāyurjñe hyanuvartate//",
       "pada_breaks": [
         "परीक्ष्यमायुर्भिषजा नीरुजस्यातुरस्य च।",
         "आयुर्ज्ञानफलं कृत्स्नमायुर्ज्ञे ह्यनुवर्तते॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 11) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.28 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Āyus (life-span), of the healthy and of the sick, is to be examined by the physician; for the whole fruit of the knowledge of āyus follows upon the knower of āyus.",
@@ -1391,16 +1362,16 @@
       "adhyaya": 11,
       "verse_number": "29",
       "sort_order": 29,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तत्र श्लोकः--- क्रियापथमतिक्रान्ताः केवलं देहमाप्लुताः। चिह्नं कुर्वन्ति यद्दोषास्तदरिष्टं निरुच्यते॥",
-      "transliteration": "kriyāpathamatikrāntāḥ kevalaṃ dehamāplutāḥ/ cihnaṃ kurvanti yaddoṣāstadariṣṭaṃ nirucyate//",
+      "sanskrit_devanagari": "तत्र श्लोकः —\nक्रियापथमतिक्रान्ताः केवलं देहमाप्लुताः।\nचिह्नं कुर्वन्ति यद्दोषास्तदरिष्टं निरुच्यते॥",
+      "transliteration": "tatra ślokaḥ---\nkriyāpathamatikrāntāḥ kevalaṃ dehamāplutāḥ/\ncihnaṃ kurvanti yaddoṣāstadariṣṭaṃ nirucyate//",
       "pada_breaks": [
-        "तत्र श्लोकः--- क्रियापथमतिक्रान्ताः केवलं देहमाप्लुताः।",
+        "तत्र श्लोकः —",
+        "क्रियापथमतिक्रान्ताः केवलं देहमाप्लुताः।",
         "चिह्नं कुर्वन्ति यद्दोषास्तदरिष्टं निरुच्यते॥"
       ],
-      "source_edition": "caraka.net colophons field (IAST) + SARIT TEI NSP 1941 via vedicsamhita.in (Devanagari) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.11.29 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Summary verse: caraka.net API places it in the colophons field (IAST only, with rubric 'tatra ślokaḥ---'); Devanagari supplied from SARIT TEI NSP 1941 via vedicsamhita.in /ayurveda/caraka/5/11 (CC BY-SA 3.0), IAST agreeing with caraka.net; rubric retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration. Colophon proper ('ityagniveśakṛte tantre carakapratisaṃskṛte indriyasthāne+aṇujyotīyamindriyaṃ nāmaikādaśo+adhyāyaḥ//11//') excluded from count.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "That sign which the doṣa, having passed beyond the path of treatment and pervaded the whole body, produce — that is called ariṣṭa (fatal prognostic sign).",
@@ -1430,5 +1401,6 @@
         }
       }
     }
-  ]
+  ],
+  "summary_note": "Anujyoti (diminished agni/jyoti) with anekagra, dushchaya, durmana, loss of rati — paraloka within a year (v.3); bali not eaten by balibhrits, Arundhati invisible near Saptarshi, causeless gain/loss of shobha/upachaya/dhana — one year (vv.4-6); bhakti/shila/smriti/tyaga/buddhi/bala ceasing ahetuka — six months (v.7); apurva dhamani-jala and chandravakra lekhas on lalata — six months (vv.8-9); sharira-kampa/sammoha/matta-like gati-vachana, retas-mutra-purisha sinking with svajana-dvesha — one month (vv.10-11); hasta-pada-mukha shosha/shopha without deha, nila raji on lalata/murdha/basti, pravala-gutika masurika vanishing, grivavamarda/jihva-shvayathu/bradhna-asya-gala-paka, sambhrama/atipralapa/asthi-bheda, kesha-lunchana with svasthavat ahara yet abala (vv.12-17); anguli-kara search before chakshus with smaya, urdhvaga animisha-ekshana, searching shayana/asana/anga/kashtha/kudya (vv.18-19); ahasya-hasi, dashana-chhada-pralehana, shita-pada-kara-uchchvasa; calling svajana yet maha-moha, pashyannapi na pashyati (vv.20-21); simultaneous ayoga/atiyoga of kha-adi — bheshaja not to be given (v.22); atipravriddhi of rogas + manas-bala-kshaya, shariri leaving deha; varna-svara-agni-bala/vag-indriya-mano-bala hiyate, nidra altered (vv.23-24); bhishag-bheshaja-pana-anna-guru-mitra-dvisha under samavartin, roga kramate/bheshaja pratihanyate (vv.25-26); four padas sampanna yet vyartha for gatayus (v.27); ayus to be examined in niruja and atura (v.28); summary: doshas beyond kriyapatha pervading deha making chihna = arishta (v.29)."
 }

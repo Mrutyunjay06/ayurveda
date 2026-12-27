@@ -7,12 +7,11 @@
   "adhyaya": 6,
   "title_en": "Katamanishaririyamindriyadhyaya",
   "title_sanskrit": "कतमानिशरीरीयमिन्द्रियः अध्यायः",
-  "summary_note": "Which diseased bodies to decline: Agnivesha's question and Atreya's answer announced (vv.3-4); chest pain while speaking, food vomited/undigested, rapid bala-hani, atitrishna, hridi shula (vv.5-6); gambhira hikka with bloody atisara (v.7); anaha+atisara / anaha+atitrishna in durbala (vv.8-9); paurvahnik jvara with daruna shushka kasa in balamamsavihina (v.10); grathita mutra-purisha, nirushma jatharin shvasana (v.11); shvayathu kukshi-to-hastapada, padastha with srasta pindikas/sidanta janghas, shuna hasta-pada-guhyodara (vv.12-14); uroyukta bahushleshma discharge, hrishtaroma/sandramutra/shuna kasajvarardita kshinamamsa (vv.15-16); three prakupita doshas in krisha balahina (v.17); shvayathu after jvaratisara (v.18); pandura krisha atyartha trishna (v.19); hanumanyagrah, trishna, atimatra balahrasa, prana in uras (v.20); tamyati/ayacchate without sharma, viruddhayoni viruddhopakrama rogas, rapid kshaya of bala/vijnana/arogya/grahani/mamsashonita, arognya-prakriti hani (vv.21-24); summary (v.25).",
-  "source_edition": "caraka.net, Indriya Sthana Ch. 6 (https://www.caraka.net/ch/5/6, API https://www.caraka.net/api/v1/chapter/5/6) — Sanskrit mula (Devanagari + IAST) transcribed 2026-12-25; 12 grouped entries resolved into 25 verses (entries 3-6, 11-14, 15-19, 21-24 split at '//' boundaries); matching verse count 25 per SARIT TEI e-text of NSP 1941 via https://nighantu.ageayurveda.com/text/charaka-samhita/indriyasthana/6/ (retrieved 2026-12-25, 'runs to 25 verses'); attached rubric 'tatra ślokaḥ' (v.25) retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration; no colophon in caraka.net API, colophon excluded if present in print; Charaka Samhita Online Katamanisharireeyam Indriyam Adhyaya page retrieved live 2026-12-25 (HTTP 200) — confirms numbering vv.1-25; no mula copied from CSO; pending verification against NSP 1941 print edition. Licensing flag: caraka.net/CSO translations and commentary were NOT copied (mula only, ancient/public-domain); CSO is CC BY-NC-SA against this repo's CC-BY-SA-4.0, SARIT is CC BY-SA 3.0, so re-verify against NSP 1941/SARIT and CSO terms before verified status or public release, as in earlier chapters.",
+  "source_edition": "SARIT TEI carakasamhita.xml (github.com/sarit/SARIT-corpus, Copyright 2014-2018 SARIT, CC BY-SA 3.0; based on NSP 1941 ed.), Indriya Sthana Ch. 6 — root mula IAST transcribed with parent-ID merge for sub-<p> splits; Devanagari generated deterministically from IAST; SARIT notes/variants retained per verse; footnote anchors (&/*) stripped from display text; replaces legacy caraka.net / Charaka Samhita Online draft (CC BY-NC-SA flag cleared); all entries draft pending NSP 1941 print verification.",
   "verification_status": "draft",
   "total_expected_verses": 25,
   "is_sample_subset": false,
-  "updated_at": "2026-12-25T00:00:00Z",
+  "updated_at": "2026-12-27T11:49:28Z",
   "shlokas": [
     {
       "id": "CS.IN.6.1",
@@ -21,15 +20,14 @@
       "adhyaya": 6,
       "verse_number": "1",
       "sort_order": 1,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "अथातः कतमानिशरीरीयमिन्द्रियं व्याख्यास्यामः॥",
       "transliteration": "athātaḥ katamāniśarīrīyamindriyaṃ vyākhyāsyāmaḥ//",
       "pada_breaks": [
         "अथातः कतमानिशरीरीयमिन्द्रियं व्याख्यास्यामः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.1 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Now, therefore, we shall expound the Indriya [chapter] called Katamāniśarīrīya, 'Which bodies'.",
@@ -66,15 +64,14 @@
       "adhyaya": 6,
       "verse_number": "2",
       "sort_order": 2,
-      "meter": "Gadya (Prose)",
       "sanskrit_devanagari": "इति ह स्माह भगवानात्रेयः॥",
       "transliteration": "iti ha smāha bhagavānātreyaḥ//",
       "pada_breaks": [
         "इति ह स्माह भगवानात्रेयः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.2 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Gadya (Prose)",
       "translations": {
         "en": {
           "text": "Thus indeed spoke the revered Ātreya.",
@@ -115,16 +112,15 @@
       "adhyaya": 6,
       "verse_number": "3",
       "sort_order": 3,
-      "meter": "Padya",
-      "sanskrit_devanagari": "कतमानि शरीराणि व्याधिमन्ति महामुने!। यानि वैद्यः परिहरेद्येषु कर्म न सिद्ध्यति॥",
-      "transliteration": "katamāni śarīrāṇi vyādhimanti mahāmune!/ yāni vaidyaḥ pariharedyeṣu karma na siddhyati//",
+      "sanskrit_devanagari": "कतमानि शरीराणि व्याधिमन्ति महामुने!।\nयानि वैद्यः परिहरेद्येषु कर्म न सिद्ध्यति॥",
+      "transliteration": "katamāni śarīrāṇi vyādhimanti mahāmune!/\nyāni vaidyaḥ pariharedyeṣu karma na siddhyati//",
       "pada_breaks": [
         "कतमानि शरीराणि व्याधिमन्ति महामुने!।",
         "यानि वैद्यः परिहरेद्येषु कर्म न सिद्ध्यति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.3 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Exclamation mark after 'mahāmune!' retained as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Which bodies are diseased, O great sage, which a physician should avoid, in which treatment does not succeed?",
@@ -161,16 +157,15 @@
       "adhyaya": 6,
       "verse_number": "4",
       "sort_order": 4,
-      "meter": "Padya",
-      "sanskrit_devanagari": "इत्यात्रेयोऽग्निवेशेन प्रश्नं पृष्टः सुदुर्वचम्। आचचक्षे यथा तस्मै भगवांस्तन्निबोधत॥",
-      "transliteration": "ityātreyoagniveśena praśnaṃ pṛṣṭaḥ sudurvacam/ ācacakṣe yathā tasmai bhagavāṃstannibodhata//",
+      "sanskrit_devanagari": "इत्यात्रेयोऽग्निवेशेन प्रश्नं पृष्टः सुदुर्वचम्।\nआचचक्षे यथा तस्मै भगवांस्तन्निबोधत॥",
+      "transliteration": "ityātreyo 'agniveśena praśnaṃ pṛṣṭaḥ sudurvacam/\nācacakṣe yathā tasmai bhagavāṃstannibodhata//",
       "pada_breaks": [
         "इत्यात्रेयोऽग्निवेशेन प्रश्नं पृष्टः सुदुर्वचम्।",
         "आचचक्षे यथा तस्मै भगवांस्तन्निबोधत॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.4 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'ityātreyoagniveśena' (no avagraha) retained as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Ātreya, asked by Agniveśa this question hard to answer, declared to him as the revered one [knew] — understand that.",
@@ -207,16 +202,15 @@
       "adhyaya": 6,
       "verse_number": "5",
       "sort_order": 5,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यस्य वैभाषमाणस्य रुजत्यूर्ध्वमुरो भृशम्। अन्नं च च्यवते भुक्तं स्थितं चापि न जीर्यति॥",
-      "transliteration": "yasya vaibhāṣamāṇasya rujatyūrdhvamuro bhṛśam/ annaṃ ca cyavate bhuktaṃ sthitaṃ cāpi na jīryati//",
+      "sanskrit_devanagari": "यस्य वैभाषमाणस्य रुजत्यूर्ध्वमुरो भृशम्।\nअन्नं च च्यवते भुक्तं स्थितं चापि न जीर्यति॥",
+      "transliteration": "yasya vaibhāṣamāṇasya rujatyūrdhvamuro bhṛśam/\nannaṃ ca cyavate bhuktaṃ sthitaṃ cāpi na jīryati//",
       "pada_breaks": [
         "यस्य वैभाषमाणस्य रुजत्यूर्ध्वमुरो भृशम्।",
         "अन्नं च च्यवते भुक्तं स्थितं चापि न जीर्यति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.5 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'vaibhāṣamāṇasya' (expected vai bhāṣamāṇasya) retained as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose chest pains greatly upward while speaking, and eaten food slips [down?/out], and [food] staying is not digested —",
@@ -253,16 +247,15 @@
       "adhyaya": 6,
       "verse_number": "6",
       "sort_order": 6,
-      "meter": "Padya",
-      "sanskrit_devanagari": "बलं च हीयते शीघ्रं तृष्णा चातिप्रवर्धते। जायते हृदि शूलं च तं भिषक् परिवर्जयेत्॥",
-      "transliteration": "balaṃ ca hīyate śīghraṃ tṛṣṇā cātipravardhate/ jāyate hṛdi śūlaṃ ca taṃ bhiṣak parivarjayet//",
+      "sanskrit_devanagari": "बलं च हीयते शीघ्रं तृष्णा चातिप्रवर्धते।\nजायते हृदि शूलं च तं भिषक् परिवर्जयेत्॥",
+      "transliteration": "balaṃ ca hīyate śīghraṃ tṛṣṇā cātipravardhate/\njāyate hṛdi śūlaṃ ca taṃ bhiṣak parivarjayet//",
       "pada_breaks": [
         "बलं च हीयते शीघ्रं तृष्णा चातिप्रवर्धते।",
         "जायते हृदि शूलं च तं भिषक् परिवर्जयेत्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.6 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "and strength wanes quickly, thirst greatly increases, and pain arises in heart, him physician should avoid.",
@@ -299,16 +292,15 @@
       "adhyaya": 6,
       "verse_number": "7",
       "sort_order": 7,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हिक्का गम्भीरजा यस्य शोणितं चातिसार्यते। न तस्मै भेषजं दद्यात् स्मरन्नात्रेयशास्नम॥",
-      "transliteration": "hikkā gambhīrajā yasya śoṇitaṃ cātisāryate/ na tasmai bheṣajaṃ dadyāt smarannātreyaśāsnama//",
+      "sanskrit_devanagari": "हिक्का गम्भीरजा यस्य शोणितं चातिसार्यते।\nन तस्मै भेषजं दद्यात् स्मरन्नात्रेयशास्नम॥",
+      "transliteration": "hikkā gambhīrajā yasya śoṇitaṃ cātisāryate/\nna tasmai bheṣajaṃ dadyāt smarannātreyaśāsnama//",
       "pada_breaks": [
         "हिक्का गम्भीरजा यस्य शोणितं चातिसार्यते।",
         "न तस्मै भेषजं दद्यात् स्मरन्नात्रेयशास्नम॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.7 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'ātreyaśāsnama' without final danda in Devanagari/IAST (expected ātreyaśāsanam) retained as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose hiccup is deep-born and blood is discharged excessively, to him one should not give medicine, remembering Ātreya's instruction.",
@@ -345,16 +337,15 @@
       "adhyaya": 6,
       "verse_number": "8",
       "sort_order": 8,
-      "meter": "Padya",
-      "sanskrit_devanagari": "आनाहश्चातिसारश्च यमेतौ दुर्बलं नरम्। व्याधितं विशतो रोगौ दुर्लभं तस्य जीवितम्॥",
-      "transliteration": "ānāhaścātisāraśca yametau durbalaṃ naram/ vyādhitaṃ viśato rogau durlabhaṃ tasya jīvitam//",
+      "sanskrit_devanagari": "आनाहश्चातिसारश्च यमेतौ दुर्बलं नरम्।\nव्याधितं विशतो रोगौ दुर्लभं तस्य जीवितम्॥",
+      "transliteration": "ānāhaścātisāraśca yametau durbalaṃ naram/\nvyādhitaṃ viśato rogau durlabhaṃ tasya jīvitam//",
       "pada_breaks": [
         "आनाहश्चातिसारश्च यमेतौ दुर्बलं नरम्।",
         "व्याधितं विशतो रोगौ दुर्लभं तस्य जीवितम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.8 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whom these two diseases, ānāha (distension/constipation) and diarrhoea, enter, a weak diseased man, his life is hard to obtain [he scarcely lives].",
@@ -391,16 +382,15 @@
       "adhyaya": 6,
       "verse_number": "9",
       "sort_order": 9,
-      "meter": "Padya",
-      "sanskrit_devanagari": "आनाहश्चातितृष्णा च यमेतौ दुर्बलं नरम्। विशतो विजहत्येनं प्राणा नातिचिरान्नरम्॥",
-      "transliteration": "ānāhaścātitṛṣṇā ca yametau durbalaṃ naram/ viśato vijahatyenaṃ prāṇā nāticirānnaram//",
+      "sanskrit_devanagari": "आनाहश्चातितृष्णा च यमेतौ दुर्बलं नरम्।\nविशतो विजहत्येनं प्राणा नातिचिरान्नरम्॥",
+      "transliteration": "ānāhaścātitṛṣṇā ca yametau durbalaṃ naram/\nviśato vijahatyenaṃ prāṇā nāticirānnaram//",
       "pada_breaks": [
         "आनाहश्चातितृष्णा च यमेतौ दुर्बलं नरम्।",
         "विशतो विजहत्येनं प्राणा नातिचिरान्नरम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.9 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whom these two, ānāha and excessive thirst, enter, a weak man, breaths abandon him before very long.",
@@ -437,16 +427,15 @@
       "adhyaya": 6,
       "verse_number": "10",
       "sort_order": 10,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ज्वरः पौर्वाह्णिको यस्य शुष्ककासश्च दारुणः। बलमांसविहीनस्य यथा प्रेतस्तथैव सः॥",
-      "transliteration": "jvaraḥ paurvāhṇiko yasya śuṣkakāsaśca dāruṇaḥ/ balamāṃsavihīnasya yathā pretastathaiva saḥ//",
+      "sanskrit_devanagari": "ज्वरः पौर्वाह्णिको यस्य शुष्ककासश्च दारुणः।\nबलमांसविहीनस्य यथा प्रेतस्तथैव सः॥",
+      "transliteration": "jvaraḥ paurvāhṇiko yasya śuṣkakāsaśca dāruṇaḥ/\nbalamāṃsavihīnasya yathā pretastathaiva saḥ//",
       "pada_breaks": [
         "ज्वरः पौर्वाह्णिको यस्य शुष्ककासश्च दारुणः।",
         "बलमांसविहीनस्य यथा प्रेतस्तथैव सः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.10 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose fever is forenoon [occurring] and dry cough dreadful, of one bereft of strength and flesh, as a preta so indeed is he.",
@@ -483,16 +472,15 @@
       "adhyaya": 6,
       "verse_number": "11",
       "sort_order": 11,
-      "meter": "Padya",
-      "sanskrit_devanagari": "यस्य मूत्रं पुरीषं च ग्रथितं संप्रवर्तते। निरूष्मणो जठरिणः श्वसनो न स जीवति॥",
-      "transliteration": "yasya mūtraṃ purīṣaṃ ca grathitaṃ saṃpravartate/ nirūṣmaṇo jaṭhariṇaḥ śvasano na sa jīvati//",
+      "sanskrit_devanagari": "यस्य मूत्रं पुरीषं च ग्रथितं संप्रवर्तते।\nनिरूष्मणो जठरिणः श्वसनो न स जीवति॥",
+      "transliteration": "yasya mūtraṃ purīṣaṃ ca grathitaṃ saṃpravartate/\nnirūṣmaṇo jaṭhariṇaḥ śvasano na sa jīvati//",
       "pada_breaks": [
         "यस्य मूत्रं पुरीषं च ग्रथितं संप्रवर्तते।",
         "निरूष्मणो जठरिणः श्वसनो न स जीवति॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.11 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose urine and faeces proceed formed into lumps, of a jaṭhara [abdominal-disease] patient without warmth, breathing [hard], he does not live.",
@@ -529,16 +517,15 @@
       "adhyaya": 6,
       "verse_number": "12",
       "sort_order": 12,
-      "meter": "Padya",
-      "sanskrit_devanagari": "श्वयथुर्यस्य कुक्षिस्थो हस्तपादं विसर्पति। ज्ञातिसङ्घं स संक्लेश्य तेन रोगेण हन्यते॥",
-      "transliteration": "śvayathuryasya kukṣistho hastapādaṃ visarpati/ jñātisaṅghaṃ sa saṃkleśya tena rogeṇa hanyate//",
+      "sanskrit_devanagari": "श्वयथुर्यस्य कुक्षिस्थो हस्तपादं विसर्पति।\nज्ञातिसङ्घं स संक्लेश्य तेन रोगेण हन्यते॥",
+      "transliteration": "śvayathuryasya kukṣistho hastapādaṃ visarpati/\njñātisaṅghaṃ sa saṃkleśya tena rogeṇa hanyate//",
       "pada_breaks": [
         "श्वयथुर्यस्य कुक्षिस्थो हस्तपादं विसर्पति।",
         "ज्ञातिसङ्घं स संक्लेश्य तेन रोगेण हन्यते॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.12 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose swelling situated in abdomen spreads to hands and feet, having distressed his kin-group he is killed by that disease.",
@@ -575,16 +562,15 @@
       "adhyaya": 6,
       "verse_number": "13",
       "sort_order": 13,
-      "meter": "Padya",
-      "sanskrit_devanagari": "श्वयथुर्यस्य पादस्थस्तथा स्रस्ते च पिण्डिके। सीदतश्चाप्युभे जङ्घे तं भिषक् परिवर्जयेत्॥",
-      "transliteration": "śvayathuryasya pādasthastathā sraste ca piṇḍike/ sīdataścāpyubhe jaṅghe taṃ bhiṣak parivarjayet//",
+      "sanskrit_devanagari": "श्वयथुर्यस्य पादस्थस्तथा स्रस्ते च पिण्डिके।\nसीदतश्चाप्युभे जङ्घे तं भिषक् परिवर्जयेत्॥",
+      "transliteration": "śvayathuryasya pādasthastathā sraste ca piṇḍike/\nsīdataścāpyubhe jaṅghe taṃ bhiṣak parivarjayet//",
       "pada_breaks": [
         "श्वयथुर्यस्य पादस्थस्तथा स्रस्ते च पिण्डिके।",
         "सीदतश्चाप्युभे जङ्घे तं भिषक् परिवर्जयेत्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.13 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose swelling is in feet and likewise calves are loosened, and both shanks sink, him physician should avoid.",
@@ -621,16 +607,15 @@
       "adhyaya": 6,
       "verse_number": "14",
       "sort_order": 14,
-      "meter": "Padya",
-      "sanskrit_devanagari": "शूनहस्तं शूनपादं शूनगुह्योदरं नरम्। हीनवर्णबलाहारमौषधैर्नोपपादयेत्॥",
-      "transliteration": "śūnahastaṃ śūnapādaṃ śūnaguhyodaraṃ naram/ hīnavarṇabalāhāramauṣadhairnopapādayet//",
+      "sanskrit_devanagari": "शूनहस्तं शूनपादं शूनगुह्योदरं नरम्।\nहीनवर्णबलाहारमौषधैर्नोपपादयेत्॥",
+      "transliteration": "śūnahastaṃ śūnapādaṃ śūnaguhyodaraṃ naram/\nhīnavarṇabalāhāramauṣadhairnopapādayet//",
       "pada_breaks": [
         "शूनहस्तं शूनपादं शूनगुह्योदरं नरम्।",
         "हीनवर्णबलाहारमौषधैर्नोपपादयेत्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.14 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "A man with swollen hands, swollen feet, swollen genitals and abdomen, diminished in colour, strength and food, one should not treat with medicines.",
@@ -667,16 +652,15 @@
       "adhyaya": 6,
       "verse_number": "15",
       "sort_order": 15,
-      "meter": "Padya",
-      "sanskrit_devanagari": "उरोयुक्तो बहुश्लेष्मा नीलः पीतः सलोहितः। सततं च्यवते यस्य दूरातं परिवर्जयेत्॥",
-      "transliteration": "uroyukto bahuśleṣmā nīlaḥ pītaḥ salohitaḥ/ satataṃ cyavate yasya dūrātaṃ parivarjayet//",
+      "sanskrit_devanagari": "उरोयुक्तो बहुश्लेष्मा नीलः पीतः सलोहितः।\nसततं च्यवते यस्य दूरातं परिवर्जयेत्॥",
+      "transliteration": "uroyukto bahuśleṣmā nīlaḥ pītaḥ salohitaḥ/\nsatataṃ cyavate yasya dūrātaṃ parivarjayet//",
       "pada_breaks": [
         "उरोयुक्तो बहुश्लेष्मा नीलः पीतः सलोहितः।",
         "सततं च्यवते यस्य दूरातं परिवर्जयेत्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.15 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'dūrātaṃ' (expected dūrāt taṃ) retained as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose [sputum] joined with chest, with much śleṣma, blue, yellow, with blood, constantly slips, avoid him from afar.",
@@ -713,16 +697,15 @@
       "adhyaya": 6,
       "verse_number": "16",
       "sort_order": 16,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हृष्टरोमा सान्द्रमूत्रः शूनः कासज्वरार्दितः। क्षीणमांसो नरो दूराद्वर्ज्यो वैद्येन जानता॥",
-      "transliteration": "hṛṣṭaromā sāndramūtraḥ śūnaḥ kāsajvarārditaḥ/ kṣīṇamāṃso naro dūrādvarjyo vaidyena jānatā//",
+      "sanskrit_devanagari": "हृष्टरोमा सान्द्रमूत्रः शूनः कासज्वरार्दितः।\nक्षीणमांसो नरो दूराद्वर्ज्यो वैद्येन जानता॥",
+      "transliteration": "hṛṣṭaromā sāndramūtraḥ śūnaḥ kāsajvarārditaḥ/\nkṣīṇamāṃso naro dūrādvarjyo vaidyena jānatā//",
       "pada_breaks": [
         "हृष्टरोमा सान्द्रमूत्रः शूनः कासज्वरार्दितः।",
         "क्षीणमांसो नरो दूराद्वर्ज्यो वैद्येन जानता॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.16 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "A man with horripilation, dense urine, swollen, afflicted by cough and fever, wasted in flesh, is to be avoided from afar by knowing physician.",
@@ -759,16 +742,15 @@
       "adhyaya": 6,
       "verse_number": "17",
       "sort_order": 17,
-      "meter": "Padya",
-      "sanskrit_devanagari": "त्रयः प्रकुपिता यस्य दोषाः कष्टाभिलक्षिताः। कृशस्य बलहीनस्य नास्ति तस्य चिकित्सितम्॥",
-      "transliteration": "trayaḥ prakupitā yasya doṣāḥ kaṣṭābhilakṣitāḥ/ kṛśasya balahīnasya nāsti tasya cikitsitam//",
+      "sanskrit_devanagari": "त्रयः प्रकुपिता यस्य दोषाः कष्टाभिलक्षिताः।\nकृशस्य बलहीनस्य नास्ति तस्य चिकित्सितम्॥",
+      "transliteration": "trayaḥ prakupitā yasya doṣāḥ kaṣṭābhilakṣitāḥ/\nkṛśasya balahīnasya nāsti tasya cikitsitam//",
       "pada_breaks": [
         "त्रयः प्रकुपिता यस्य दोषाः कष्टाभिलक्षिताः।",
         "कृशस्य बलहीनस्य नास्ति तस्य चिकित्सितम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.17 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose three doṣas are aggravated, marked as difficult, of an emaciated strengthless [man], there is no treatment for him.",
@@ -805,16 +787,15 @@
       "adhyaya": 6,
       "verse_number": "18",
       "sort_order": 18,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ज्वरातिसारौ शोफान्ते श्वयथुर्वा तयोः क्षये। दुर्बलस्य विशेषेण नरस्यान्ताय जायते॥",
-      "transliteration": "jvarātisārau śophānte śvayathurvā tayoḥ kṣaye/ durbalasya viśeṣeṇa narasyāntāya jāyate//",
+      "sanskrit_devanagari": "ज्वरातिसारौ शोफान्ते श्वयथुर्वा तयोः क्षये।\nदुर्बलस्य विशेषेण नरस्यान्ताय जायते॥",
+      "transliteration": "jvarātisārau śophānte śvayathurvā tayoḥ kṣaye/\ndurbalasya viśeṣeṇa narasyāntāya jāyate//",
       "pada_breaks": [
         "ज्वरातिसारौ शोफान्ते श्वयथुर्वा तयोः क्षये।",
         "दुर्बलस्य विशेषेण नरस्यान्ताय जायते॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.18 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Fever and diarrhoea at end of swelling, or swelling at their waning, especially of a weak man, arises for his end.",
@@ -851,16 +832,15 @@
       "adhyaya": 6,
       "verse_number": "19",
       "sort_order": 19,
-      "meter": "Padya",
-      "sanskrit_devanagari": "पाण्डुरश्च कृशोऽत्यर्थं तृष्णयाअभिपरिप्लुतः। डम्बरी कुपितोच्छ्वासः प्रत्याख्येयो विजानता॥",
-      "transliteration": "pāṇḍuraśca kṛśoatyarthaṃ tṛṣṇayāabhipariplutaḥ/ ḍambarī kupitocchvāsaḥ pratyākhyeyo vijānatā//",
+      "sanskrit_devanagari": "पाण्डुरश्च कृशोऽत्यर्थं तृष्णया अभिपरिप्लुतः।\nडम्बरी कुपितोच्छ्वासः प्रत्याख्येयो विजानता॥",
+      "transliteration": "pāṇḍuraśca kṛśo 'atyarthaṃ tṛṣṇayā 'abhipariplutaḥ/\nḍambarī kupitocchvāsaḥ pratyākhyeyo vijānatā//",
       "pada_breaks": [
-        "पाण्डुरश्च कृशोऽत्यर्थं तृष्णयाअभिपरिप्लुतः।",
+        "पाण्डुरश्च कृशोऽत्यर्थं तृष्णया अभिपरिप्लुतः।",
         "डम्बरी कुपितोच्छ्वासः प्रत्याख्येयो विजानता॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.19 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'kṛśoatyarthaṃ', 'tṛṣṇayāabhipariplutaḥ' (no avagraha) and 'ḍambarī' (expected ḍambaraḥ/dambara; verify vs NSP) retained as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Pale and excessively emaciated, overwhelmed by thirst, ḍambarī [?; expected ḍambara], with aggravated breathing, is to be refused by the knowing.",
@@ -901,16 +881,15 @@
       "adhyaya": 6,
       "verse_number": "20",
       "sort_order": 20,
-      "meter": "Padya",
-      "sanskrit_devanagari": "हनुमन्याग्रहस्तृष्णा बलह्रासोऽतिमात्रया। प्राणाश्चोरसि वर्तन्ते यस्य तं परिवर्जयेत्॥",
-      "transliteration": "hanumanyāgrahastṛṣṇā balahrāsoatimātrayā/ prāṇāścorasi vartante yasya taṃ parivarjayet//",
+      "sanskrit_devanagari": "हनुमन्याग्रहस्तृष्णा बलह्रासोऽतिमात्रया।\nप्राणाश्चोरसि वर्तन्ते यस्य तं परिवर्जयेत्॥",
+      "transliteration": "hanumanyāgrahastṛṣṇā balahrāso 'atimātrayā/\nprāṇāścorasi vartante yasya taṃ parivarjayet//",
       "pada_breaks": [
         "हनुमन्याग्रहस्तृष्णा बलह्रासोऽतिमात्रया।",
         "प्राणाश्चोरसि वर्तन्ते यस्य तं परिवर्जयेत्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.20 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Source 'balahrāsoatimātrayā' (no avagraha) retained as sourced.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose jaw and manyā are seized, thirst, loss of strength in excess, and breaths remain in chest, him one should avoid.",
@@ -947,16 +926,15 @@
       "adhyaya": 6,
       "verse_number": "21",
       "sort_order": 21,
-      "meter": "Padya",
-      "sanskrit_devanagari": "ताम्यत्यायच्छते शर्म न किञ्चिदपि विन्दति। क्षीणमांसबलाहारो मुमूर्षुरचिरान्नरः॥",
-      "transliteration": "tāmyatyāyacchate śarma na kiñcidapi vindati/ kṣīṇamāṃsabalāhāro mumūrṣuracirānnaraḥ//",
+      "sanskrit_devanagari": "ताम्यत्यायच्छते शर्म न किञ्चिदपि विन्दति।\nक्षीणमांसबलाहारो मुमूर्षुरचिरान्नरः॥",
+      "transliteration": "tāmyatyāyacchate śarma na kiñcidapi vindati/\nkṣīṇamāṃsabalāhāro mumūrṣuracirānnaraḥ//",
       "pada_breaks": [
         "ताम्यत्यायच्छते शर्म न किञ्चिदपि विन्दति।",
         "क्षीणमांसबलाहारो मुमूर्षुरचिरान्नरः॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.21 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "He faints, stretches [himself], finds no comfort at all; wasted in flesh, strength and food, a man is about to die before long.",
@@ -993,16 +971,15 @@
       "adhyaya": 6,
       "verse_number": "22",
       "sort_order": 22,
-      "meter": "Padya",
-      "sanskrit_devanagari": "विरुद्धयोनयो यस्य विरुद्धोपक्रमा भृशम्। वर्धन्ते दारुणा रोगाः शीघ्रं शीघ्रं स हन्यते॥",
-      "transliteration": "viruddhayonayo yasya viruddhopakramā bhṛśam/ vardhante dāruṇā rogāḥ śīghraṃ śīghraṃ sa hanyate//",
+      "sanskrit_devanagari": "विरुद्धयोनयो यस्य विरुद्धोपक्रमा भृशम्।\nवर्धन्ते दारुणा रोगाः शीघ्रं शीघ्रं स हन्यते॥",
+      "transliteration": "viruddhayonayo yasya viruddhopakramā bhṛśam/\nvardhante dāruṇā rogāḥ śīghraṃ śīghraṃ sa hanyate//",
       "pada_breaks": [
         "विरुद्धयोनयो यस्य विरुद्धोपक्रमा भृशम्।",
         "वर्धन्ते दारुणा रोगाः शीघ्रं शीघ्रं स हन्यते॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.22 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose dreadful diseases of opposed sources and greatly opposed treatments increase, he is killed quickly, quickly.",
@@ -1039,16 +1016,15 @@
       "adhyaya": 6,
       "verse_number": "23",
       "sort_order": 23,
-      "meter": "Padya",
-      "sanskrit_devanagari": "बलं विज्ञानमारोग्यं ग्रहणी मांसशोणितम्। एतानि यस्य क्षीयन्ते क्षिप्रं क्षिप्रं स हन्यते॥",
-      "transliteration": "balaṃ vijñānamārogyaṃ grahaṇī māṃsaśoṇitam/ etāni yasya kṣīyante kṣipraṃ kṣipraṃ sa hanyate//",
+      "sanskrit_devanagari": "बलं विज्ञानमारोग्यं ग्रहणी मांसशोणितम्।\nएतानि यस्य क्षीयन्ते क्षिप्रं क्षिप्रं स हन्यते॥",
+      "transliteration": "balaṃ vijñānamārogyaṃ grahaṇī māṃsaśoṇitam/\netāni yasya kṣīyante kṣipraṃ kṣipraṃ sa hanyate//",
       "pada_breaks": [
         "बलं विज्ञानमारोग्यं ग्रहणी मांसशोणितम्।",
         "एतानि यस्य क्षीयन्ते क्षिप्रं क्षिप्रं स हन्यते॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.23 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose strength, knowledge, health, grahaṇī, flesh and blood wane, he is killed quickly, quickly.",
@@ -1085,16 +1061,15 @@
       "adhyaya": 6,
       "verse_number": "24",
       "sort_order": 24,
-      "meter": "Padya",
-      "sanskrit_devanagari": "आरोग्यं हीयते यस्य प्रकृतिः परिहीयते। सहसा सहसा तस्य मृत्युर्हरति जीवितम्॥",
-      "transliteration": "ārogyaṃ hīyate yasya prakṛtiḥ parihīyate/ sahasā sahasā tasya mṛtyurharati jīvitam//",
+      "sanskrit_devanagari": "आरोग्यं हीयते यस्य प्रकृतिः परिहीयते।\nसहसा सहसा तस्य मृत्युर्हरति जीवितम्॥",
+      "transliteration": "ārogyaṃ hīyate yasya prakṛtiḥ parihīyate/\nsahasā sahasā tasya mṛtyurharati jīvitam//",
       "pada_breaks": [
         "आरोग्यं हीयते यस्य प्रकृतिः परिहीयते।",
         "सहसा सहसा तस्य मृत्युर्हरति जीवितम्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.24 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Whose health wanes, prakṛti diminishes, suddenly, suddenly death carries off his life.",
@@ -1131,16 +1106,16 @@
       "adhyaya": 6,
       "verse_number": "25",
       "sort_order": 25,
-      "meter": "Padya",
-      "sanskrit_devanagari": "तत्र श्लोकः--- इत्येतानि शरीराणि व्याधिमन्ति विवर्जयेत्। न ह्येषु धीराः पश्यन्ति सिद्धिं काञ्चिदुपक्रमात्॥",
-      "transliteration": "ityetāni śarīrāṇi vyādhimanti vivarjayet/ na hyeṣu dhīrāḥ paśyanti siddhiṃ kāñcidupakramāt//",
+      "sanskrit_devanagari": "तत्र श्लोकः —\nइत्येतानि शरीराणि व्याधिमन्ति विवर्जयेत्।\nन ह्येषु धीराः पश्यन्ति सिद्धिं काञ्चिदुपक्रमात्॥",
+      "transliteration": "tatra ślokaḥ---\nityetāni śarīrāṇi vyādhimanti vivarjayet/\nna hyeṣu dhīrāḥ paśyanti siddhiṃ kāñcidupakramāt//",
       "pada_breaks": [
-        "तत्र श्लोकः--- इत्येतानि शरीराणि व्याधिमन्ति विवर्जयेत्।",
+        "तत्र श्लोकः —",
+        "इत्येतानि शरीराणि व्याधिमन्ति विवर्जयेत्।",
         "न ह्येषु धीराः पश्यन्ति सिद्धिं काञ्चिदुपक्रमात्॥"
       ],
-      "source_edition": "caraka.net (Indriya Sthana Ch. 6) — draft, pending NSP 1941 print verification",
+      "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.5.6.25 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
-      "notes": "Attached rubric 'tatra ślokaḥ' retained in Devanagari with ' --- ' separator, excluded from count, stripped from transliteration. No colophon in caraka.net API entry; colophon excluded if present in print, to verify vs NSP 1941.",
+      "meter": "Padya",
       "translations": {
         "en": {
           "text": "Thus one should avoid these diseased bodies; for in them the wise see no success from treatment.",
@@ -1166,5 +1141,6 @@
         }
       }
     }
-  ]
+  ],
+  "summary_note": "Which diseased bodies to decline: Agnivesha's question and Atreya's answer announced (vv.3-4); chest pain while speaking, food vomited/undigested, rapid bala-hani, atitrishna, hridi shula (vv.5-6); gambhira hikka with bloody atisara (v.7); anaha+atisara / anaha+atitrishna in durbala (vv.8-9); paurvahnik jvara with daruna shushka kasa in balamamsavihina (v.10); grathita mutra-purisha, nirushma jatharin shvasana (v.11); shvayathu kukshi-to-hastapada, padastha with srasta pindikas/sidanta janghas, shuna hasta-pada-guhyodara (vv.12-14); uroyukta bahushleshma discharge, hrishtaroma/sandramutra/shuna kasajvarardita kshinamamsa (vv.15-16); three prakupita doshas in krisha balahina (v.17); shvayathu after jvaratisara (v.18); pandura krisha atyartha trishna (v.19); hanumanyagrah, trishna, atimatra balahrasa, prana in uras (v.20); tamyati/ayacchate without sharma, viruddhayoni viruddhopakrama rogas, rapid kshaya of bala/vijnana/arogya/grahani/mamsashonita, arognya-prakriti hani (vv.21-24); summary (v.25)."
 }

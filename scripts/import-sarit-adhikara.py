@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convert SARIT TEI Chakradatta / Siddhayoga / Rasa Ratna Samuccaya / Rasarnava / Rasaratnakara / Rasa Hridaya Tantra / Kalyanakaraka to draft chapter JSONs.
 
-Usage: python3 scripts/import-sarit-adhikara.py <chakradatta|siddhayoga|rasaratnasamuccaya|rasaratnasamuccaya-ayuryog|rasarnava|rasaratnakara|rasahridayatantra|kalyanakaraka>
+Usage: python3 scripts/import-sarit-adhikara.py <chakradatta|siddhayoga|rasaratnasamuccaya|rasaratnasamuccaya-ayuryog|rasarnava|rasaratnakara|rasahridayatantra|kalyanakaraka|ayurvedasutram>
 Output: staging/drafts/<grantha>/chapter-XX.json (then scripts/import-samhita.mjs gate per chapter).
 
 Licences verified in TEI headers 2026-12-27:
@@ -84,6 +84,18 @@ Licences verified in TEI headers 2026-12-27:
   headings, print footnotes/variant readings and commentary placeholders
   go to per-verse notes; prose colophons excluded; footnote anchors
   (ref) excised from mula. IAST deterministic from Devanagari.
+- ayurvedasutram.xml: Machine-readable version copyright (C) Zoe Slatoff,
+  2010, distributed by SARIT under CC BY-SA 3.0 Unported (header verbatim);
+  e-text by Slatoff from Shamasastry 1922 (Ayurvedasutram with
+  Yoganandanatha commentary, University of Mysore, Mysore 1922), TEI by
+  D. Wujastyk and Patrick McAllister. PARTIAL: chapters 1-5 of 16 only
+  (header: 'A SARIT edition of chapters 1-5'); commentary NOT in TEI body
+  (body is label/item sutra list only, mula separable by construction).
+  IAST-native prose sutras: 460 numbered sutras (87/97/97/64/115), numbering
+  gaps retained verbatim (1: 34,70; 2: 18,60; 3: 2,82; 4: 22,48; 5: 18
+  missing). Corrupt/suspect readings retained verbatim, flagged, never
+  emended. Devanagari deterministic; avagraha marker (U+2018, elided a
+  after e/o) normalised to ' in IAST and avagraha sign in Devanagari.
 Mula only, draft everywhere, verbatim verse numbers, duplicates ID-suffixed.
 """
 import importlib.util, json, re, sys, unicodedata
@@ -1125,6 +1137,142 @@ def convert_kalyanakaraka():
     assert total == 2459, total
 
 
+
+AYURVEDASUTRAM_SOURCE_CH = (
+    "SARIT TEI ayurvedasutram.xml (CC BY-SA 3.0; machine-readable version "
+    "copyright (C) Zoe Slatoff, 2010, distributed by SARIT under a Creative "
+    "Commons Attribution-ShareAlike 3.0 Unported License per TEI header, "
+    "github.com/INDOLOGY/SARIT-corpus, retrieved 2026-12-27; e-text prepared "
+    "by Zoe Slatoff from Shamasastry 1922, TEI encoding by D. Wujastyk and "
+    "Patrick McAllister) transcribing Ayurvedasutram with the commentary of "
+    "Yoganandanatha, ed. Rudrapatnam Shamasastry, University of Mysore, "
+    "Mysore 1922 (based on three manuscripts per header: Mysore palm-leaf "
+    "with commentary in five prasnas, Tanjore and Madras copies of the "
+    "sutra text in sixteen prasnas without commentary). PARTIAL TEXT: "
+    "chapters 1-5 of 16 only in the SARIT edition; chapters 6-16 not in "
+    "source and not imported. TEI body is the mula sutra list only "
+    "(label/item pairs); Yoganandanatha commentary is not digitized in the "
+    "TEI body and no commentary or translation was copied. Mula IAST as "
+    "transcribed, Devanagari by deterministic transliteration (avagraha "
+    "marker U+2018 for elided a after e/o normalised to ' in IAST and to "
+    "the avagraha sign in Devanagari); prose sutras filed as single-pada "
+    "pada_breaks (source gives no pada division; splitting compounds would "
+    "be editorial); verbatim sutra numbers with source numbering gaps "
+    "retained; corrupt/suspect readings retained verbatim and flagged, "
+    "never emended; draft pending 1922 print verification. Licensing: mula "
+    "public domain; SARIT transcription CC BY-SA 3.0.")
+AYURVEDASUTRAM_SOURCE_V = ("SARIT TEI ayurvedasutram.xml (CC BY-SA 3.0) "
+    "PARTIAL chapters 1-5 of 16 — draft, pending 1922 print verification")
+
+def convert_ayurvedasutram():
+    tree = ET.parse(ROOT / "staging/raw/sarit/ayurvedasutram.xml")
+    body = tree.getroot().find(f".//{NS}body")
+    divs = body.findall(f"{NS}div")
+    assert [d.get("n") for d in divs] == ["1", "2", "3", "4", "5"]
+    outdir = ROOT / "staging/drafts/ayurvedasutram"; outdir.mkdir(parents=True, exist_ok=True)
+    total = 0
+    expected = {1: 87, 2: 97, 3: 97, 4: 64, 5: 115}
+    for div in divs:
+        ch = int(div.get("n"))
+        head = clean("".join(div.find(f"{NS}head").itertext()))
+        assert head == f"Chapter {ch}", head
+        pairs, label = [], None
+        for c in div.find(f"{NS}list"):
+            tag = c.tag.replace(NS, "")
+            text = clean("".join(c.itertext()))
+            if tag == "label":
+                assert label is None
+                label = text
+            elif tag == "item":
+                assert label is not None and text
+                pairs.append((label, text)); label = None
+            else:
+                raise AssertionError((ch, tag))
+        assert label is None and len(pairs) == expected[ch], (ch, len(pairs))
+        records, prev = [], None
+        for lab, raw in pairs:
+            m = re.fullmatch(r"(\d+)\.(\d+)", lab)
+            assert m and int(m.group(1)) == ch, lab
+            verse = m.group(2)
+            notes = ["PARTIAL text: Ayurvedasutram chapters 1-5 of 16 only "
+                     "in SARIT source; chapters 6-16 not imported."]
+            if prev is not None and int(verse) != prev + 1:
+                notes.append(f"Sutra numbering jumps {prev} -> {verse} in "
+                             "source (missing number(s) retained verbatim, "
+                             "not renumbered; verify against 1922 print).")
+            prev = int(verse)
+            iast = raw.replace("\u2018", "'")
+            if "\u2018" in raw:
+                notes.append("Source avagraha marker (U+2018, elided initial "
+                             "a after e/o) normalised to ' in IAST and to "
+                             "avagraha sign in Devanagari.")
+            if "\u1e41" in raw:
+                notes.append("Source anusvara variant \u1e41 (m with dot "
+                             "above) retained in IAST; Devanagari anusvara "
+                             "by deterministic transliteration.")
+            if "|" in raw:
+                notes.append("Source danda marker '|' retained in IAST, "
+                             "rendered as danda in Devanagari; internal "
+                             "sentence division as transcribed.")
+            if "-" in raw:
+                notes.append("Source hyphen retained verbatim in mula "
+                             "(compound/line-break hyphen as transcribed; "
+                             "verify against 1922 print).")
+            if "(" in raw:
+                notes.append("Parenthetical passage retained verbatim in "
+                             "mula as transcribed (apparent quotation/"
+                             "insertion in source; verify against 1922 "
+                             "print, not excised).")
+            if re.search(r"aa|ii|uu", raw):
+                notes.append("Suspect doubled vowel retained verbatim, "
+                             "never emended; verify against 1922 print.")
+            if re.search(r"\b[a-z],", raw):
+                notes.append("Isolated vowel letters retained verbatim as "
+                             "transcribed (varna list in mula).")
+            deva_src = re.sub(r"([eo])\s*'", lambda m: m.group(1) + "\u093d", iast)
+            deva = iast_to_devanagari(deva_src)
+            records.append({
+                "id": f"AY.SU.{ch}.{verse}", "grantha": "ayurvedasutram",
+                "sthana": "sutra", "adhyaya": ch, "verse_number": verse,
+                "sort_order": len(records) + 1, "meter": "Gadya (Prose)",
+                "sanskrit_devanagari": deva, "transliteration": iast,
+                "pada_breaks": [deva],
+                "source_edition": AYURVEDASUTRAM_SOURCE_V,
+                "verification_status": "draft", "notes": " ".join(notes),
+            })
+        gaps = sorted(set(range(1, prev + 1)) - {int(r["verse_number"]) for r in records})
+        summary = (f"Ayurvedasutram chapter {ch} of 16 — PARTIAL import: "
+                   "chapters 1-5 of 16 only in SARIT TEI (CC BY-SA 3.0; "
+                   "Shamasastry, Mysore 1922), chapters 6-16 not in source "
+                   "and not imported. TEI head verbatim: "
+                   f"'{head}'. {len(records)} prose sutras, numbering "
+                   f"1-{prev} with source gaps at {gaps} retained verbatim. "
+                   "Mula only (Yoganandanatha commentary not digitized in "
+                   "TEI body); corrupt/suspect readings retained verbatim "
+                   "and flagged, never emended. Draft pending 1922 print "
+                   "verification.")
+        chapter = {
+            "schema_version": "1.0.0", "grantha": "ayurvedasutram",
+            "grantha_code": "AY", "sthana": "sutra", "sthana_code": "SU",
+            "adhyaya": ch,
+            "title_en": f"Chapter {ch} of 16 (PARTIAL: chapters 1-5 only)",
+            "title_sanskrit": f"अध्यायः {ch}",
+            "summary_note": summary,
+            "source_edition": AYURVEDASUTRAM_SOURCE_CH,
+            "verification_status": "draft",
+            "total_expected_verses": len(records),
+            "is_sample_subset": False, "updated_at": "2026-12-27T00:00:00Z",
+            "shlokas": records,
+        }
+        (outdir / f"chapter-{ch:02d}.json").write_text(
+            unicodedata.normalize("NFC", json.dumps(chapter, ensure_ascii=False, indent=2)) + "\n",
+            encoding="utf-8")
+        total += len(records)
+        print(ch, len(records), "gaps", gaps)
+    print("ayurvedasutram chapters 5 of 16 (PARTIAL) records", total)
+    assert total == 460, total
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "rasarnava":
         convert_rasarnava()
@@ -1134,5 +1282,7 @@ if __name__ == "__main__":
         convert_rasahridayatantra()
     elif sys.argv[1] == "kalyanakaraka":
         convert_kalyanakaraka()
+    elif sys.argv[1] == "ayurvedasutram":
+        convert_ayurvedasutram()
     else:
         convert(CONFIGS[sys.argv[1]])

@@ -22,6 +22,7 @@ const GRANTHA_IAST = {
   rasaratnakara: 'Rasaratnākara (Rasāyanakhaṇḍa)',
   'rasa-hridaya-tantra': 'Rasahṛdayatantra',
   kalyanakaraka: 'Kalyāṇakāraka',
+  ayurvedasutram: 'Āyurvedasūtram (PARTIAL, chapters 1–5 of 16)',
 };
 
 const STHANA_IAST = {
@@ -39,6 +40,7 @@ const STHANA_IAST = {
   upadesha: 'Upadeśa',
   avabodha: 'Avabodha',
   pariccheda: 'Pariccheda',
+  sutra: 'Sūtra',
 };
 
 export const ERROR_CATEGORIES = [

@@ -23,6 +23,9 @@ const GRANTHA_IAST = {
   'rasa-hridaya-tantra': 'Rasahṛdayatantra',
   kalyanakaraka: 'Kalyāṇakāraka',
   ayurvedasutram: 'Āyurvedasūtram (PARTIAL, chapters 1–5 of 16)',
+  'raja-nighantu': 'Rājanighaṇṭu',
+  'dhanvantari-nighantu': 'Dhanvantarinighaṇṭu (PARTIAL, vargas 1,2,3,6 of 7)',
+  'madanapala-nighantu': 'Madanapālanighaṇṭu (PARTIAL, vargas 1,2,4 of 13)',
 };
 
 const STHANA_IAST = {

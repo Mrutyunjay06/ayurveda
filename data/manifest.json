@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T16:11:41.378Z",
+  "generated_at": "2026-12-27T16:41:42.269Z",
   "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/AY-partial/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA/RK/RH/KK) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE); commentary layer data/commentary/ eTexts CC0 1.0 (Chakrapanidatta on all 120 Charaka chapters + Arunadatta on all 120 AH chapters + Hemadri on 49, draft).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL), Rasa Hridaya Tantra 19/19, Kalyanakaraka 25 paricchedas + appendix, Ayurvedasutram chapters 1-5 of 16 (PARTIAL) bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs. Commentary layer (separate, not counted in mula totals): Chakrapanidatta Ayurvedadipika on all 120 Charaka chapters (3,440 records) + Arunadatta Sarvangasundara on all 120 Ashtanga Hridaya chapters (5,797 records) + Hemadri Ayurvedarasayana on 49 chapters (2,226 records), 11,463 draft tika records, eTexts CC0.",
   "granthas": [
@@ -11526,6 +11526,399 @@
           ]
         }
       ]
+    },
+    {
+      "id": "raja-nighantu",
+      "code": "RN",
+      "title_en": "Raja Nighantu",
+      "title_sanskrit": "राजनिघण्टुः",
+      "author": "Narahari",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Rajanighantu of Narahari, 23 vargas, 3,506 records from DCS CoNLL-U dump (intro verses prepended to varga 1 as 0.x). DCS names no printed edition; gaps flagged (Dharanyadi truncated, Ksiradi 33-38 missing, Ekarthadi subsections empty in dump). Draft mula only.",
+      "total_chapters": 23,
+      "edition_provenance": {
+        "primary_edition": "DCS CoNLL-U Rajanighantu, commit 8aeed5a; edition unknown",
+        "year": "unknown (DCS names no edition)",
+        "publisher": "Digital Corpus of Sanskrit (Oliver Hellwig) CoNLL-U dump",
+        "verification_note": "Draft; DCS numbering; licence CC BY 4.0 per GitHub dump / CC BY 3.0 per DCS impressum (discrepancy flagged); pending print verification."
+      },
+      "sthanas": [
+        {
+          "id": "nighantu",
+          "code": "VA",
+          "order": 1,
+          "title_en": "Nighantu (vargas)",
+          "title_sanskrit": "निघण्टुः",
+          "description": "Rajanighantu of Narahari, 23 vargas, 3,506 records from DCS CoNLL-U dump (intro verses prepended to varga 1 as 0.x). DCS names no printed edition; gaps flagged (Dharanyadi truncated, Ksiradi 33-38 missing, Ekarthadi subsections empty in dump). Draft mula only.",
+          "chapter_count": 23,
+          "available_chapters": 23,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Ānūpādivarga (Varga 1)",
+              "title_sanskrit": "आनूपादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-01.json",
+              "verse_count": 62,
+              "verification_status": "draft",
+              "sha256": "c315b2eeca16057692165f88fd8ae02a5beefa05c9cdcaa09c78e7078c498826",
+              "bytes": 107499
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Dharaṇyādivarga (Varga 2)",
+              "title_sanskrit": "धरण्यादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-02.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "2bf0afb4e3e1a6e4fa434de60f2018b285b1564857e9389aba90638c6ef679ed",
+              "bytes": 40342
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Guḍūcyādivarga (Varga 3)",
+              "title_sanskrit": "गुडूच्यादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-03.json",
+              "verse_count": 149,
+              "verification_status": "draft",
+              "sha256": "7491e4d721b9903a766ab1856d079a90b9b61e8ab1c49e414d979524522edb1f",
+              "bytes": 189681
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Śatāhvādivarga (Varga 4)",
+              "title_sanskrit": "शताह्वादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-04.json",
+              "verse_count": 204,
+              "verification_status": "draft",
+              "sha256": "177ded82398a72408f5a4a6e11e6274eef9ad6162d915024e0aaed48186a272b",
+              "bytes": 257706
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Parpaṭādivarga (Varga 5)",
+              "title_sanskrit": "पर्पटादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-05.json",
+              "verse_count": 145,
+              "verification_status": "draft",
+              "sha256": "52a6923950155106c59f9ed25209cb3ac04536e707ef4634704400263787e8c9",
+              "bytes": 181475
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Pippalyādivarga (Varga 6)",
+              "title_sanskrit": "पिप्पल्यादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-06.json",
+              "verse_count": 262,
+              "verification_status": "draft",
+              "sha256": "71678041b23fde1d414da8c180a4a1398832ff3fcec1e6da9c88878f771fab99",
+              "bytes": 329497
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Mūlakādivarga (Varga 7)",
+              "title_sanskrit": "मूलकादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-07.json",
+              "verse_count": 225,
+              "verification_status": "draft",
+              "sha256": "c2bb7250f9965904d48411d370060f23fdac764ff8dea33897cf456a9907d600",
+              "bytes": 287919
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Śālmalyādivarga (Varga 8)",
+              "title_sanskrit": "शाल्मल्यादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-08.json",
+              "verse_count": 158,
+              "verification_status": "draft",
+              "sha256": "e783e22ac92725fd68f4955e330e83ab60691ddbf13e7003ca5a2ccc7ab2ac84",
+              "bytes": 201318
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Prabhadrādivarga (Varga 9)",
+              "title_sanskrit": "प्रभद्रादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-09.json",
+              "verse_count": 158,
+              "verification_status": "draft",
+              "sha256": "3b3bc467055ba458ddb8f9da5e98dbaf10034b7894895658b419e5bc5d22bbec",
+              "bytes": 199568
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Karavīrādivarga (Varga 10)",
+              "title_sanskrit": "करवीरादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-10.json",
+              "verse_count": 207,
+              "verification_status": "draft",
+              "sha256": "afe106aa140da1aa9da1e61c8b8f033ca0f6b10f2d27cba68e3062b1f86adbee",
+              "bytes": 263858
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Āmrādivarga (Varga 11)",
+              "title_sanskrit": "आम्रादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-11.json",
+              "verse_count": 263,
+              "verification_status": "draft",
+              "sha256": "3b85ca619edf9acfa3d429db37f1242caa58274fa2f31d2c4ffad17967dd33a7",
+              "bytes": 360110
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Candanādivarga (Varga 12)",
+              "title_sanskrit": "चन्दनादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-12.json",
+              "verse_count": 157,
+              "verification_status": "draft",
+              "sha256": "d5ea15acb0e20ade2c5757db9ab211ca008d7e2cef8610ddeb1a5cadb182f797",
+              "bytes": 216305
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Suvarṇādivarga (Varga 13)",
+              "title_sanskrit": "सुवर्णादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-13.json",
+              "verse_count": 221,
+              "verification_status": "draft",
+              "sha256": "149a4b43c0f5e256bdfa6d928d14cfa399c1a83b424d3bed0760ea57d6ac4eea",
+              "bytes": 304346
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Pānīyādivarga (Varga 14)",
+              "title_sanskrit": "पानीयादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-14.json",
+              "verse_count": 159,
+              "verification_status": "draft",
+              "sha256": "edd8067198b102e98ab7618b3d58b22a7b200e440aa25942c3b4245537779a98",
+              "bytes": 220543
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Kṣīrādivarga (Varga 15)",
+              "title_sanskrit": "क्षीरादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-15.json",
+              "verse_count": 125,
+              "verification_status": "draft",
+              "sha256": "997c5cee02786fd483d2d9417a0ed7e59e4c52a73d663f2519bb5173bb9d6276",
+              "bytes": 175896
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Śālyādivarga (Varga 16)",
+              "title_sanskrit": "शाल्यादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-16.json",
+              "verse_count": 165,
+              "verification_status": "draft",
+              "sha256": "cfb91225b5b65da09f67805aa87e415ce070092f612be412343aeb6296a73867",
+              "bytes": 202330
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Māṃsādivarga (Varga 17)",
+              "title_sanskrit": "मांसादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-17.json",
+              "verse_count": 88,
+              "verification_status": "draft",
+              "sha256": "61a3484308b30598c5701b70e5d4f3081f1a67d80df27b0e9c91d423ba37bd7b",
+              "bytes": 114239
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Manuṣyādivarga (Varga 18)",
+              "title_sanskrit": "मनुष्यादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-18.json",
+              "verse_count": 123,
+              "verification_status": "draft",
+              "sha256": "9785b58934e3d0dcb7bcfa11ced04e3f0f70b1345c0a634ea7463d6a69191b67",
+              "bytes": 136537
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Siṃhādivarga (Varga 19)",
+              "title_sanskrit": "सिंहादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-19.json",
+              "verse_count": 189,
+              "verification_status": "draft",
+              "sha256": "18a102f33c587837e0f8d434721ae76a6d69bd7e850688952bf8dc62bdf48f6b",
+              "bytes": 215919
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Rogādivarga (Varga 20)",
+              "title_sanskrit": "रोगादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-20.json",
+              "verse_count": 104,
+              "verification_status": "draft",
+              "sha256": "cdcbda15acbcfc16d339f7684de87aba54e1f36a8b34f1c75d283af121c350a4",
+              "bytes": 139031
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Sattvādivarga (Varga 21)",
+              "title_sanskrit": "सत्त्वादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-21.json",
+              "verse_count": 108,
+              "verification_status": "draft",
+              "sha256": "0f560f0d52655f699d43e727b76b5dbe5d5f60ce1dc649faab798763981e1903",
+              "bytes": 136853
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Miśrakādivarga (Varga 22)",
+              "title_sanskrit": "मिश्रकादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-22.json",
+              "verse_count": 72,
+              "verification_status": "draft",
+              "sha256": "b9751d133ca7777cbedcf9c5e42d1dde0c702cb7e8c0d8a7b8d1252e878e6d1d",
+              "bytes": 91931
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Ekārthādivarga (Varga 23)",
+              "title_sanskrit": "एकार्थादिवर्गः",
+              "path": "samhita/raja-nighantu/nighantu/chapter-23.json",
+              "verse_count": 132,
+              "verification_status": "draft",
+              "sha256": "4524d582f1c7ec9359ed50fff1b80d699cf3a60410809eeaf1a512989966abee",
+              "bytes": 188373
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dhanvantari-nighantu",
+      "code": "DN",
+      "title_en": "Dhanvantari Nighantu (PARTIAL: vargas 1,2,3,6 of 7)",
+      "title_sanskrit": "धन्वन्तरिनिघण्टुः",
+      "author": "Anonymous",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Dhanvantari Nighantu PARTIAL: vargas 1,2,3,6 of 7 only (513 records) from DCS CoNLL-U dump; vargas 4,5,7 missing. DCS names no printed edition. Draft mula only.",
+      "total_chapters": 7,
+      "edition_provenance": {
+        "primary_edition": "DCS CoNLL-U Dhanvantarinighantu, commit 8aeed5a; edition unknown; PARTIAL",
+        "year": "unknown (DCS names no edition)",
+        "publisher": "Digital Corpus of Sanskrit (Oliver Hellwig) CoNLL-U dump",
+        "verification_note": "Draft; DCS numbering; licence CC BY 4.0 per GitHub dump / CC BY 3.0 per DCS impressum (discrepancy flagged); pending print verification."
+      },
+      "sthanas": [
+        {
+          "id": "nighantu",
+          "code": "VA",
+          "order": 1,
+          "title_en": "Nighantu (vargas)",
+          "title_sanskrit": "निघण्टुः",
+          "description": "Dhanvantari Nighantu PARTIAL: vargas 1,2,3,6 of 7 only (513 records) from DCS CoNLL-U dump; vargas 4,5,7 missing. DCS names no printed edition. Draft mula only.",
+          "chapter_count": 7,
+          "available_chapters": 4,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Guḍūcyādivarga (Varga 1, PARTIAL)",
+              "title_sanskrit": "गुडूच्यादिवर्गः",
+              "path": "samhita/dhanvantari-nighantu/nighantu/chapter-01.json",
+              "verse_count": 249,
+              "verification_status": "draft",
+              "sha256": "ee3777ad7dfb087f8d945660034bf39bfa2d3d4ff75597568f2e27369bf38ce2",
+              "bytes": 314371
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Śatapuṣpādivarga (Varga 2, PARTIAL)",
+              "title_sanskrit": "शतपुष्पादिवर्गः",
+              "path": "samhita/dhanvantari-nighantu/nighantu/chapter-02.json",
+              "verse_count": 44,
+              "verification_status": "draft",
+              "sha256": "619c785164d45f07a4a192cbe228c509647e40fa2c681c38096e92deb4b098a3",
+              "bytes": 56768
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Candanādivarga (Varga 3, PARTIAL)",
+              "title_sanskrit": "चन्दनादिवर्गः",
+              "path": "samhita/dhanvantari-nighantu/nighantu/chapter-03.json",
+              "verse_count": 161,
+              "verification_status": "draft",
+              "sha256": "91ee683fe73a794625dc1a36227cdc54f87d0f85286fcddc8182e3d404958683",
+              "bytes": 206345
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Suvarṇādivarga (Varga 6, PARTIAL)",
+              "title_sanskrit": "सुवर्णादिवर्गः",
+              "path": "samhita/dhanvantari-nighantu/nighantu/chapter-06.json",
+              "verse_count": 59,
+              "verification_status": "draft",
+              "sha256": "2f4fe668d30edcca6a21d91369851c14cb8ea3ac52583d25c71c629a569dcfad",
+              "bytes": 83034
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "madanapala-nighantu",
+      "code": "MP",
+      "title_en": "Madanapala Nighantu (PARTIAL: vargas 1,2,4 of 13)",
+      "title_sanskrit": "मदनपालनिघण्टुः",
+      "author": "Madanapala (attributed)",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Madanapala Nighantu PARTIAL: vargas 1,2,4 of 13 only (461 records) from DCS CoNLL-U dump; vargas 3 and 5-13 missing. DCS metadata author Vinoda, year 1897 unidentified edition. Draft mula only.",
+      "total_chapters": 13,
+      "edition_provenance": {
+        "primary_edition": "DCS CoNLL-U Madanapalanighantu, commit 8aeed5a; edition unknown; PARTIAL",
+        "year": "unknown (DCS names no edition)",
+        "publisher": "Digital Corpus of Sanskrit (Oliver Hellwig) CoNLL-U dump",
+        "verification_note": "Draft; DCS numbering; licence CC BY 4.0 per GitHub dump / CC BY 3.0 per DCS impressum (discrepancy flagged); pending print verification."
+      },
+      "sthanas": [
+        {
+          "id": "nighantu",
+          "code": "VA",
+          "order": 1,
+          "title_en": "Nighantu (vargas)",
+          "title_sanskrit": "निघण्टुः",
+          "description": "Madanapala Nighantu PARTIAL: vargas 1,2,4 of 13 only (461 records) from DCS CoNLL-U dump; vargas 3 and 5-13 missing. DCS metadata author Vinoda, year 1897 unidentified edition. Draft mula only.",
+          "chapter_count": 13,
+          "available_chapters": 3,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Abhayādivarga (Varga 1, PARTIAL)",
+              "title_sanskrit": "अभयादिवर्गः",
+              "path": "samhita/madanapala-nighantu/nighantu/chapter-01.json",
+              "verse_count": 324,
+              "verification_status": "draft",
+              "sha256": "7d630a098b3640666c90d0f59fcf12fae924b0ae896d50a1a527cc695f6f1dec",
+              "bytes": 423007
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Śuṇṭhyādivarga (Varga 2, PARTIAL)",
+              "title_sanskrit": "शुण्ठ्यादिवर्गः",
+              "path": "samhita/madanapala-nighantu/nighantu/chapter-02.json",
+              "verse_count": 69,
+              "verification_status": "draft",
+              "sha256": "a6a80857f9c2b65be5ac3e2eb0875e3a20084854f2e010c76163e90b059af4ba",
+              "bytes": 90609
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Suvarṇādivarga (Varga 4, PARTIAL)",
+              "title_sanskrit": "सुवर्णादिवर्गः",
+              "path": "samhita/madanapala-nighantu/nighantu/chapter-04.json",
+              "verse_count": 68,
+              "verification_status": "draft",
+              "sha256": "47d08a9a7438032e48f30ea9edd6f94096804c417137bab7f58e335d7922b017",
+              "bytes": 88218
+            }
+          ]
+        }
+      ]
     }
   ],
   "tiers": [
@@ -11595,7 +11988,7 @@
       "id": "other_samhita",
       "label": "Other Samhitas & Nighantus",
       "status": "active",
-      "note": "Bhela Samhita bundled as draft (98/120 chapters); Chakradatta, Siddhayoga, Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending), Rasarnava (18/18) Rasaratnakara Rasayana-khanda only (8 upadeshas, PARTIAL work) Rasa Hridaya Tantra (19/19 avabodhas) Kalyanakaraka (25 paricchedas + appendix) and Ayurvedasutram chapters 1-5 of 16 (PARTIAL) bundled as draft; remaining works Planned / Not yet bundled.",
+      "note": "Bhela Samhita bundled as draft (98/120 chapters); Chakradatta, Siddhayoga, Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending), Rasarnava (18/18) Rasaratnakara Rasayana-khanda only (8 upadeshas, PARTIAL work) Rasa Hridaya Tantra (19/19 avabodhas) Kalyanakaraka (25 paricchedas + appendix) and Ayurvedasutram chapters 1-5 of 16 (PARTIAL) bundled as draft; remaining works Planned / Not yet bundled. Raja Nighantu (23 vargas), Dhanvantari Nighantu PARTIAL (4/7 vargas) and Madanapala Nighantu PARTIAL (3/13 vargas) bundled as draft from DCS CoNLL-U. Ashtanga Nighantu not imported (1973 Sharma edition rights).",
       "works": [
         {
           "id": "kashyapa",
@@ -11625,12 +12018,6 @@
         {
           "id": "bhaishajya-ratnavali",
           "title_en": "Bhaishajya Ratnavali",
-          "status": "planned",
-          "note": "Planned / Not yet bundled"
-        },
-        {
-          "id": "nighantus",
-          "title_en": "Nighantus",
           "status": "planned",
           "note": "Planned / Not yet bundled"
         },
@@ -11688,6 +12075,27 @@
           "title_en": "Ayurvedasutram (PARTIAL)",
           "status": "optional",
           "note": "Bundled draft: PARTIAL, chapters 1-5 of 16 only, 460 sutras from SARIT TEI (CC BY-SA 3.0, Shamasastry Mysore 1922); chapters 6-16 not imported.",
+          "phase": 3
+        },
+        {
+          "id": "raja-nighantu",
+          "title_en": "Raja Nighantu",
+          "status": "optional",
+          "note": "Bundled draft: 23 vargas, 3,506 records from DCS CoNLL-U (CC BY 4.0 dump / CC BY 3.0 impressum flagged; edition unknown).",
+          "phase": 3
+        },
+        {
+          "id": "dhanvantari-nighantu",
+          "title_en": "Dhanvantari Nighantu (PARTIAL)",
+          "status": "optional",
+          "note": "Bundled draft PARTIAL: vargas 1,2,3,6 of 7, 513 records from DCS CoNLL-U; edition unknown.",
+          "phase": 3
+        },
+        {
+          "id": "madanapala-nighantu",
+          "title_en": "Madanapala Nighantu (PARTIAL)",
+          "status": "optional",
+          "note": "Bundled draft PARTIAL: vargas 1,2,4 of 13, 461 records from DCS CoNLL-U; edition unknown.",
           "phase": 3
         }
       ]

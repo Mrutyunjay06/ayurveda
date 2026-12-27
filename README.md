@@ -1,6 +1,6 @@
 # Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
 
-A zero-login, ad-free, offline-capable Progressive Web App (**v3.27.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
+A zero-login, ad-free, offline-capable Progressive Web App (**v3.28.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
 
 ## Core Philosophy ("Original Text First" + Tiered Corpus)
 - **Tier 1 — `brihat_trayi` (`active` — 576 chapters / 34,973 draft shlokas):**
@@ -12,7 +12,10 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.27.0**) designe
 - **Tier 2 — `laghu_trayi` (`active` for Madhava Nidana, Sharangadhara & Bhavaprakasha Nighantu):** **Madhava Nidana (`MN`):** 70 chapters · 1,579 draft records (Sushruta Project eTexts TEI mula `CC0 1.0`, NIIMH/CCRAS digitization of Acharya 1955 edition; no sthana division, filed under pseudo-sthana `nidanasthana/NI`; ch. 70 is the visayanukramanika index). **Sharangadhara Samhita (`SH`):** 32 chapters · 2,430 draft records (Sushruta Project eTexts TEI mula `CC0 1.0`, CCRAS digitization, no print editor/year in TEI header; 3 khandas Purva 7 / Madhyama 12 / Uttara 13, per-khanda adhyaya numbering). **Bhavaprakasha Nighantu (`BP`):** 24 varga · 2,314 draft records (Sanskrit Wikisource `CC BY-SA 4.0`, 1969 Brahmashankar Mishra edition transcription, no scan backing; Nighantu only, rest of Bhavaprakasha not bundled).
 - **Tier 3 — `other_samhita` (`active` for Bhela):** **Bhela Samhita (`BH`):** 98 of 120 planned chapters · 2,819 draft shlokas (SARIT TEI `CC BY-SA 3.0`, 1977 Sastri & Sarma edition, single Thanjavur manuscript; missing chapters/lacunae flagged, never renumbered). Kashyapa, Harita, Yogaratnakara, Bhaishajya Ratnavali, Nighantus (*Planned / Not yet bundled*).
   - **Ayurvedasutram (`AY`):** PARTIAL — chapters 1–5 of 16 only · 460 draft sutras (SARIT TEI `CC BY-SA 3.0`, Shamasastry Mysore 1922; commentary not digitized, numbering gaps/corrupt readings flagged verbatim).
-  - **Corpus total:** 1,065 chapters / 63,273 draft shlokas, 0 verified.
+  - **Raja Nighantu (`RN`):** 23 vargas · 3,506 draft records (DCS CoNLL-U, CC BY 4.0 dump / CC BY 3.0 impressum flagged; edition unknown, DCS numbering, gaps flagged).
+  - **Dhanvantari Nighantu (`DN`):** PARTIAL vargas 1,2,3,6 of 7 · 513 draft records (DCS CoNLL-U; edition unknown).
+  - **Madanapala Nighantu (`MP`):** PARTIAL vargas 1,2,4 of 13 · 461 draft records (DCS CoNLL-U; edition unknown).
+  - **Corpus total:** 1,095 chapters / 67,753 draft shlokas, 0 verified.
   - **Commentary (tika) layer:** Chakrapanidatta (Ayurvedadipika) on all 120 Charaka chapters, 3,440 draft records (9,533/9,540 CS verses covered; 7 recap verses have no tika in the source) + Arunadatta (Sarvangasundara) on all 120 Ashtanga Hridaya chapters, 5,797 draft records + Hemadri (Ayurvedarasayana) on 49 chapters (Sutra + Kalpa-Siddhi complete, Nidana 1-6, Chikitsa 1-7), 2,226 draft records + Adhamalla (Dipika) 934 + Kashirama (Gudharthadipika) 884 + 2 unattributed on all 32 Sharangadhara chapters + Madhukosha 1,031 (70 chapters) + Atankadarpana 1,010 (69 chapters) on Madhava Nidana (eTexts `CC0 1.0`), verse drawer Tika tab; separate layer, not counted in mula totals. See `CORPUS-BATCH-102-REPORT.md`, `CORPUS-BATCH-103-REPORT.md`, `CORPUS-BATCH-104-REPORT.md`, `CORPUS-BATCH-105-REPORT.md`.
 - **Exam Prep Engine (AIAPGET / UPSC MO / State PSC):**
   - Shloka-linked Q-Bank (starter prototype: **3 shards / 21 draft questions**; **PYQ schema v2** supports nullable/`"modern"` `grantha`, nullable `sthana`/`adhyaya`, `pyq_occurrences[]`, and default exclusion of `disputed`/`retired` items).
@@ -38,7 +41,7 @@ ayurveda/
 │   ├── js/{app,corpus,db,search,ui-icons,sw-register,exam-engine,qbank,practice-ui}.js
 │   └── icons/                           # Opaque iOS apple-touch-icon, PWA 192/512/maskable
 ├── data/
-│   ├── manifest.json                    # 1,065 chapters, tiered metadata, edition provenance, SHA-256
+│   ├── manifest.json                    # 1,095 chapters, tiered metadata, edition provenance, SHA-256
 │   ├── qbank/                           # Q-Bank manifest + sharded question JSONs (3 shards, 21 Qs)
 │   ├── schema/                          # JSON Schemas (manifest, chapter, backup, qbank, qbank-manifest)
 │   ├── templates/                       # PYQ / tika JSON & CSV authoring templates

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "qbank_version": "0.1.0",
-  "generated_at": "2026-12-27T19:07:39.067Z",
+  "generated_at": "2026-12-27T19:24:25.313Z",
   "notes": "Starter Q-Bank manifest for AIAPGET, UPSC, and State PSC tracks. SHA-256 checksums and shard counts are maintained by scripts/update-manifest.mjs.",
   "shards": [
     {
@@ -93,6 +93,16 @@
       "verification_status": "mixed",
       "sha256": "97abacdc52041945c996cb5f56f4ab34b69f8b0a85922317c4369240c677a3ea",
       "bytes": 6731
+    },
+    {
+      "exam": "state-psc",
+      "subject": "gpsc-mo-ayurved-2025",
+      "title": "GPSC 2025 · MO/RMO (Ayurved) PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/gpsc-mo-ayurved-2025.json",
+      "question_count": 200,
+      "verification_status": "ai_assisted",
+      "sha256": "075002e312a907600cae1d1ecfcd818c1ea85ee3c1ec1a2d3ef3c1d5bf99f486",
+      "bytes": 352282
     },
     {
       "exam": "state-psc",

@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T14:53:12.460Z",
-  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA/RK/RH/KK) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE).",
-  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL), Rasa Hridaya Tantra 19/19, Kalyanakaraka 25 paricchedas + appendix bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs.",
+  "generated_at": "2026-12-27T14:58:37.921Z",
+  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/AY-partial/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA/RK/RH/KK) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE).",
+  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL), Rasa Hridaya Tantra 19/19, Kalyanakaraka 25 paricchedas + appendix, Ayurvedasutram chapters 1-5 of 16 (PARTIAL) bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
     {
       "id": "charaka",
@@ -11445,6 +11445,87 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ayurvedasutram",
+      "code": "AY",
+      "title_en": "Ayurvedasutram (PARTIAL: chapters 1-5 of 16)",
+      "title_sanskrit": "आयुर्वेदसूत्रम्",
+      "author": "Anonymous",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Ayurvedasutram — PARTIAL text: chapters 1-5 of 16 only (460 prose sutras) from SARIT TEI (CC BY-SA 3.0; Shamasastry, Mysore 1922). Chapters 6-16 not in source/import. Draft mula only; Yoganandanatha commentary not digitized, numbering gaps/corrupt readings flagged verbatim.",
+      "total_chapters": 16,
+      "edition_provenance": {
+        "primary_edition": "Ayurvedasutram with Yoganandanatha commentary, ed. Rudrapatnam Shamasastry, University of Mysore, Mysore 1922, via SARIT TEI ayurvedasutram.xml (CC BY-SA 3.0 Unported; machine-readable version copyright Zoe Slatoff 2010; TEI by D. Wujastyk and Patrick McAllister)",
+        "year": "1922",
+        "publisher": "University of Mysore, Mysore (via SARIT)",
+        "verification_note": "Draft transcription; PARTIAL 5 of 16 chapters, 460 sutras; commentary not digitized; numbering gaps and corrupt readings retained verbatim/flagged; pending 1922 print verification."
+      },
+      "sthanas": [
+        {
+          "id": "sutra",
+          "code": "SU",
+          "order": 1,
+          "title_en": "Sutra (PARTIAL: chapters 1-5 of 16)",
+          "title_sanskrit": "सूत्रम्",
+          "description": "Prose sutra chapters 1-5 of 16 (PARTIAL); IDs AY.SU.<chapter>.<sutra>. Chapters 6-16 not in SARIT source.",
+          "chapter_count": 16,
+          "available_chapters": 5,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Chapter 1 of 16 (PARTIAL: chapters 1-5 only)",
+              "title_sanskrit": "अध्यायः 1",
+              "path": "samhita/ayurvedasutram/sutra/chapter-01.json",
+              "verse_count": 87,
+              "verification_status": "draft",
+              "sha256": "a17b8757fcea0afb95222accba6155137db8689cc73b39b2bb23feac4c114fff",
+              "bytes": 79418
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Chapter 2 of 16 (PARTIAL: chapters 1-5 only)",
+              "title_sanskrit": "अध्यायः 2",
+              "path": "samhita/ayurvedasutram/sutra/chapter-02.json",
+              "verse_count": 97,
+              "verification_status": "draft",
+              "sha256": "49c52cec2c76849af4337447045bafb38a3d3e1de2cde6d3d9cf1eecfe1c8a33",
+              "bytes": 89666
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Chapter 3 of 16 (PARTIAL: chapters 1-5 only)",
+              "title_sanskrit": "अध्यायः 3",
+              "path": "samhita/ayurvedasutram/sutra/chapter-03.json",
+              "verse_count": 97,
+              "verification_status": "draft",
+              "sha256": "c6474e4af5736a9d312485a4a9db9de0567bd9ef91e07586f13d40d2cba23a2d",
+              "bytes": 88656
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Chapter 4 of 16 (PARTIAL: chapters 1-5 only)",
+              "title_sanskrit": "अध्यायः 4",
+              "path": "samhita/ayurvedasutram/sutra/chapter-04.json",
+              "verse_count": 64,
+              "verification_status": "draft",
+              "sha256": "00c1fb71c73c9652594bc03e9fce9c7feabaf79ba97a057fd2ef095c20140b5a",
+              "bytes": 69537
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Chapter 5 of 16 (PARTIAL: chapters 1-5 only)",
+              "title_sanskrit": "अध्यायः 5",
+              "path": "samhita/ayurvedasutram/sutra/chapter-05.json",
+              "verse_count": 115,
+              "verification_status": "draft",
+              "sha256": "8de47dc181b7f48d0f20cf6febd4ea3143b11d5b141d99291d2f3f1fc319dd84",
+              "bytes": 108155
+            }
+          ]
+        }
+      ]
     }
   ],
   "tiers": [
@@ -11514,7 +11595,7 @@
       "id": "other_samhita",
       "label": "Other Samhitas & Nighantus",
       "status": "active",
-      "note": "Bhela Samhita bundled as draft (98/120 chapters); Chakradatta, Siddhayoga, Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending), Rasarnava (18/18) Rasaratnakara Rasayana-khanda only (8 upadeshas, PARTIAL work) Rasa Hridaya Tantra (19/19 avabodhas) and Kalyanakaraka (25 paricchedas + appendix) bundled as draft; remaining works Planned / Not yet bundled.",
+      "note": "Bhela Samhita bundled as draft (98/120 chapters); Chakradatta, Siddhayoga, Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending), Rasarnava (18/18) Rasaratnakara Rasayana-khanda only (8 upadeshas, PARTIAL work) Rasa Hridaya Tantra (19/19 avabodhas) Kalyanakaraka (25 paricchedas + appendix) and Ayurvedasutram chapters 1-5 of 16 (PARTIAL) bundled as draft; remaining works Planned / Not yet bundled.",
       "works": [
         {
           "id": "kashyapa",
@@ -11600,6 +11681,13 @@
           "title_en": "Kalyanakaraka",
           "status": "optional",
           "note": "Bundled draft: 25 paricchedas + appendix (chapter 26), 2,459 records from SARIT TEI (CC BY-SA 4.0, Shastri, Solapura 1940); Hindi commentary not digitized.",
+          "phase": 3
+        },
+        {
+          "id": "ayurvedasutram",
+          "title_en": "Ayurvedasutram (PARTIAL)",
+          "status": "optional",
+          "note": "Bundled draft: PARTIAL, chapters 1-5 of 16 only, 460 sutras from SARIT TEI (CC BY-SA 3.0, Shamasastry Mysore 1922); chapters 6-16 not imported.",
           "phase": 3
         }
       ]

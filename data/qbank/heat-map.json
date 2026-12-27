@@ -1,0 +1,3153 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "scripts/link-pyq-verses.py",
+  "notes": "Linked-question counts per grantha/sthana/adhyaya from shloka_links in the qbank shards. A question linked to verses in two chapters counts once in each. Only confident links are included; unlinked questions are not represented. See docs/pyq-verse-linking.md.",
+  "total_questions": 4691,
+  "linked_questions": 384,
+  "linked_by_exam": {
+    "aiapget": 147,
+    "state-psc": 199,
+    "upsc": 38
+  },
+  "total_by_exam": {
+    "aiapget": 830,
+    "state-psc": 3705,
+    "upsc": 156
+  },
+  "links_by_method": {
+    "quoted_text": 28,
+    "unique_cooccurrence": 99,
+    "lexical_distinctive": 188,
+    "curated_rule": 48,
+    "manual_existing": 25
+  },
+  "chapters": [
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
+      "title": "Shadvirechanashatashritiyadhyaya",
+      "chapter_ref": "CS.SU.4",
+      "linked_questions": 12,
+      "by_exam": {
+        "aiapget": 6,
+        "state-psc": 5,
+        "upsc": 1
+      },
+      "by_year": {
+        "2019": 1,
+        "2021": 1,
+        "2023": 3,
+        "2024": 3,
+        "2025": 3,
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "title": "Dirghanjivitiyadhyaya",
+      "chapter_ref": "CS.SU.1",
+      "linked_questions": 10,
+      "by_exam": {
+        "aiapget": 6,
+        "state-psc": 3,
+        "upsc": 1
+      },
+      "by_year": {
+        "unknown": 8,
+        "2025": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
+      "title": "Rogabhishagjitiyavimanadhyaya",
+      "chapter_ref": "CS.VI.8",
+      "linked_questions": 7,
+      "by_exam": {
+        "aiapget": 3,
+        "state-psc": 1,
+        "upsc": 3
+      },
+      "by_year": {
+        "2019": 1,
+        "2021": 1,
+        "2022": 1,
+        "2024": 4
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "title": "Ayuskamiyadhyaya",
+      "chapter_ref": "AH.SU.1",
+      "linked_questions": 6,
+      "by_exam": {
+        "aiapget": 4,
+        "state-psc": 1,
+        "upsc": 1
+      },
+      "by_year": {
+        "2019": 1,
+        "unknown": 5
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "kalpasthana",
+      "adhyaya": 2,
+      "title": "Sthavaravisavijnaniyo",
+      "chapter_ref": "SS.KA.2",
+      "linked_questions": 6,
+      "by_exam": {
+        "aiapget": 2,
+        "state-psc": 3,
+        "upsc": 1
+      },
+      "by_year": {
+        "2020": 1,
+        "2021": 1,
+        "2022": 1,
+        "2024": 2,
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 6,
+      "title": "Pratyekamarmanirdeshasharira",
+      "chapter_ref": "SS.SA.6",
+      "linked_questions": 6,
+      "by_exam": {
+        "aiapget": 4,
+        "state-psc": 2
+      },
+      "by_year": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 1,
+        "2024": 2,
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 5,
+      "title": "Srotovimanadhyaya",
+      "chapter_ref": "CS.VI.5",
+      "linked_questions": 5,
+      "by_exam": {
+        "aiapget": 4,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2019": 1,
+        "2020": 1,
+        "2021": 1,
+        "2023": 1,
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
+      "title": "Yajjahpurushiyadhyaya",
+      "chapter_ref": "CS.SU.25",
+      "linked_questions": 5,
+      "by_exam": {
+        "aiapget": 2,
+        "state-psc": 3
+      },
+      "by_year": {
+        "2020": 1,
+        "2024": 1,
+        "2022": 2,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
+      "title": "Jalaukavacaraniyadhyaya",
+      "chapter_ref": "SS.SU.13",
+      "linked_questions": 5,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 4
+      },
+      "by_year": {
+        "2020": 1,
+        "2022": 1,
+        "2023": 2,
+        "2026": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 1,
+      "title": "Vedotpattiyadhyaya",
+      "chapter_ref": "SS.SU.1",
+      "linked_questions": 5,
+      "by_exam": {
+        "aiapget": 3,
+        "state-psc": 2
+      },
+      "by_year": {
+        "2021": 1,
+        "unknown": 4
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "title": "Dvivraniyacikitsitam",
+      "chapter_ref": "SS.CI.1",
+      "linked_questions": 4,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 3
+      },
+      "by_year": {
+        "2019": 1,
+        "2023": 3
+      }
+    },
+    {
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 1,
+      "title": "Mishravarga (Varga 1)",
+      "chapter_ref": "BP.NI.1",
+      "linked_questions": 4,
+      "by_exam": {
+        "aiapget": 2,
+        "state-psc": 2
+      },
+      "by_year": {
+        "2020": 1,
+        "2021": 1,
+        "2022": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 16,
+      "title": "Mukharoganidana",
+      "chapter_ref": "SS.NI.16",
+      "linked_questions": 4,
+      "by_exam": {
+        "aiapget": 2,
+        "state-psc": 2
+      },
+      "by_year": {
+        "2020": 2,
+        "2023": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "title": "Jvarachikitsitadhyaya",
+      "chapter_ref": "CS.CI.3",
+      "linked_questions": 4,
+      "by_exam": {
+        "aiapget": 2,
+        "state-psc": 1,
+        "upsc": 1
+      },
+      "by_year": {
+        "2020": 1,
+        "2023": 1,
+        "2014": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 2,
+      "title": "Dinacharyadhyaya",
+      "chapter_ref": "AH.SU.2",
+      "linked_questions": 4,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1,
+        "upsc": 2
+      },
+      "by_year": {
+        "2021": 1,
+        "2023": 1,
+        "unknown": 2
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 15,
+      "title": "Doshadhatumalakshayavriddhivijnaniyadhyaya",
+      "chapter_ref": "SS.SU.15",
+      "linked_questions": 4,
+      "by_exam": {
+        "aiapget": 3,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2021": 2,
+        "2025": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sharangadhara",
+      "sthana": "madhyamakhanda",
+      "adhyaya": 2,
+      "title": "Atha kvathakalpanadhyayah (Madhyamakhanda Adhyaya 2)",
+      "chapter_ref": "SH.MA.2",
+      "linked_questions": 4,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 3
+      },
+      "by_year": {
+        "2022": 2,
+        "2023": 1,
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 10,
+      "title": "Garbhinivyakaranasharira",
+      "chapter_ref": "SS.SA.10",
+      "linked_questions": 4,
+      "by_exam": {
+        "aiapget": 3,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 2,
+        "2024": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 31,
+      "title": "Adhyaya 31",
+      "chapter_ref": "SS.CI.31",
+      "linked_questions": 4,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 3
+      },
+      "by_year": {
+        "2024": 2,
+        "2022": 2
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "title": "Rasayanadhyaya",
+      "chapter_ref": "CS.CI.1",
+      "linked_questions": 4,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 3
+      },
+      "by_year": {
+        "2025": 1,
+        "2023": 1,
+        "2018": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "kalpasthana",
+      "adhyaya": 4,
+      "title": "Sarpadastavisavijnaniyam",
+      "chapter_ref": "SS.KA.4",
+      "linked_questions": 4,
+      "by_exam": {
+        "state-psc": 3,
+        "upsc": 1
+      },
+      "by_year": {
+        "2022": 2,
+        "2018": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 15,
+      "title": "Bhagnanidana",
+      "chapter_ref": "SS.NI.15",
+      "linked_questions": 4,
+      "by_exam": {
+        "state-psc": 4
+      },
+      "by_year": {
+        "2023": 2,
+        "2026": 2
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 11,
+      "title": "Tisraishaniyadhyaya",
+      "chapter_ref": "CS.SU.11",
+      "linked_questions": 4,
+      "by_exam": {
+        "state-psc": 1,
+        "upsc": 3
+      },
+      "by_year": {
+        "2021": 1,
+        "2024": 3
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 7,
+      "title": "Na Vegandharaniyadhyaya",
+      "chapter_ref": "CS.SU.7",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 2,
+        "upsc": 1
+      },
+      "by_year": {
+        "2019": 1,
+        "2020": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
+      "title": "Rajayakshmachikitsitadhyaya",
+      "chapter_ref": "CS.CI.8",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 2,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2019": 1,
+        "2022": 1,
+        "2014": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 4,
+      "title": "Mahatigarbhavakrantishariradhyaya",
+      "chapter_ref": "CS.SA.4",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 3
+      },
+      "by_year": {
+        "2020": 1,
+        "2021": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 8,
+      "title": "Indriyopakramaniyadhyaya",
+      "chapter_ref": "CS.SU.8",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 1,
+        "upsc": 2
+      },
+      "by_year": {
+        "2020": 1,
+        "2024": 2
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 21,
+      "title": "Vranaprashnadhyaya",
+      "chapter_ref": "SS.SU.21",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 2
+      },
+      "by_year": {
+        "2020": 1,
+        "2022": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
+      "title": "Pandurogachikitsitadhyaya",
+      "chapter_ref": "CS.CI.16",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 2,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2020": 1,
+        "2023": 1,
+        "2014": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
+      "title": "Snehadhyaya",
+      "chapter_ref": "CS.SU.13",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 2,
+        "upsc": 1
+      },
+      "by_year": {
+        "2020": 1,
+        "2022": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 2,
+      "title": "Haritakyadivarga (Varga 2)",
+      "chapter_ref": "BP.NI.2",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 2,
+        "upsc": 1
+      },
+      "by_year": {
+        "2021": 1,
+        "2023": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 2,
+      "title": "Apamargatanduliyadhyaya",
+      "chapter_ref": "CS.SU.2",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1,
+        "upsc": 1
+      },
+      "by_year": {
+        "2021": 1,
+        "unknown": 2
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 15,
+      "title": "Vatavyadhinidanadhyaya",
+      "chapter_ref": "AH.NI.15",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 2,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1,
+        "2024": 1,
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 14,
+      "title": "Svedadhyaya",
+      "chapter_ref": "CS.SU.14",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 2
+      },
+      "by_year": {
+        "2022": 1,
+        "2024": 2
+      }
+    },
+    {
+      "grantha": "sharangadhara",
+      "sthana": "madhyamakhanda",
+      "adhyaya": 10,
+      "title": "Atha asavaristakalpanadhyayah (Madhyamakhanda Adhyaya 10)",
+      "chapter_ref": "SH.MA.10",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 2
+      },
+      "by_year": {
+        "2024": 1,
+        "2023": 1,
+        "2014": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 8,
+      "title": "Siravyadhavidhisharira",
+      "chapter_ref": "SS.SA.8",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 2
+      },
+      "by_year": {
+        "2024": 1,
+        "2023": 1,
+        "2026": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 3,
+      "title": "Khuddikagarbhavakrantishariradhyaya",
+      "chapter_ref": "CS.SA.3",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 2
+      },
+      "by_year": {
+        "2025": 1,
+        "2022": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 64,
+      "title": "Tantrabhusanadhyayesu Svasvavrttadhyayo",
+      "chapter_ref": "SS.UT.64",
+      "linked_questions": 3,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 2
+      },
+      "by_year": {
+        "2025": 1,
+        "2022": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 23,
+      "title": "Atha Trayovimso Dhyayah",
+      "chapter_ref": "AS.CI.23",
+      "linked_questions": 3,
+      "by_exam": {
+        "state-psc": 3
+      },
+      "by_year": {
+        "2023": 1,
+        "2022": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 9,
+      "title": "Dhamanivyakaranasharira",
+      "chapter_ref": "SS.SA.9",
+      "linked_questions": 3,
+      "by_exam": {
+        "state-psc": 2,
+        "upsc": 1
+      },
+      "by_year": {
+        "2022": 1,
+        "2024": 2
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "title": "Bhagnacikitsitam",
+      "chapter_ref": "SS.CI.3",
+      "linked_questions": 3,
+      "by_exam": {
+        "state-psc": 3
+      },
+      "by_year": {
+        "2023": 1,
+        "2026": 2
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 28,
+      "title": "Vividhashitapitiyadhyaya",
+      "chapter_ref": "CS.SU.28",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "upsc": 1
+      },
+      "by_year": {
+        "2019": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 1,
+      "title": "Rasavimanadhyaya",
+      "chapter_ref": "CS.VI.1",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2020": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 17,
+      "title": "Hikkashvasachikitsitadhyaya",
+      "chapter_ref": "CS.CI.17",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2020": 1,
+        "2014": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 2,
+      "title": "Balamayapratisedhadhyaya",
+      "chapter_ref": "AH.UT.2",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2020": 1,
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 16,
+      "title": "Karnavyadhabandhavidhyadhyaya",
+      "chapter_ref": "SS.SU.16",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2020": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 5,
+      "title": "Agropaharaniyadhyaya",
+      "chapter_ref": "SS.SU.5",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2020": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 19,
+      "title": "Bastividhyadhyaya",
+      "chapter_ref": "AH.SU.19",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2020": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 38,
+      "title": "Dravyasangrahaniyadhyaya",
+      "chapter_ref": "SS.SU.38",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2020": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 3,
+      "title": "Ritucharyadhyaya",
+      "chapter_ref": "AH.SU.3",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 2
+      },
+      "by_year": {
+        "2021": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 21,
+      "title": "Ashtauninditiyadhyaya",
+      "chapter_ref": "CS.SU.21",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2021": 1,
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 13,
+      "title": "Kshudraroganidana",
+      "chapter_ref": "SS.NI.13",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2021": 1,
+        "2026": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 3,
+      "title": "Vartmagatarogavijnaniyo",
+      "chapter_ref": "SS.UT.3",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "upsc": 1
+      },
+      "by_year": {
+        "2021": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 2,
+      "title": "Atulyagotriyashariradhyaya",
+      "chapter_ref": "CS.SA.2",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 8,
+      "title": "Mudhagarbhanidana",
+      "chapter_ref": "SS.NI.8",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 2
+      },
+      "by_year": {
+        "2022": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 10,
+      "title": "Sudhakalpadhyaya",
+      "chapter_ref": "CS.KA.10",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 4,
+      "title": "Garbhavyakaranasharira",
+      "chapter_ref": "SS.SA.4",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 2
+      },
+      "by_year": {
+        "2022": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 8,
+      "title": "Shastravacaraniyadhyaya",
+      "chapter_ref": "SS.SU.8",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1,
+        "2021": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 14,
+      "title": "Shonitavarnaniyadhyaya",
+      "chapter_ref": "SS.SU.14",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 28,
+      "title": "Vatavyadhichikitsitadhyaya",
+      "chapter_ref": "CS.CI.28",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "siddhisthana",
+      "adhyaya": 2,
+      "title": "Panchakarmiyasiddhyadhyaya",
+      "chapter_ref": "CS.SI.2",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1,
+        "2014": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 26,
+      "title": "Pranashtashalyavijnaniyadhyaya",
+      "chapter_ref": "SS.SU.26",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 2
+      },
+      "by_year": {
+        "2023": 2
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 26,
+      "title": "Atreyabhadrakapiyadhyaya",
+      "chapter_ref": "CS.SU.26",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 12,
+      "title": "Vriddhyupadamshashlipadanidana",
+      "chapter_ref": "SS.NI.12",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 29,
+      "title": "Atha Ekonatrimso Dhyayah",
+      "chapter_ref": "AS.UT.29",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 2
+      },
+      "by_year": {
+        "2025": 2
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 6,
+      "title": "Cikitsasthanearsascikitsitam",
+      "chapter_ref": "SS.CI.6",
+      "linked_questions": 2,
+      "by_exam": {
+        "aiapget": 1,
+        "state-psc": 1
+      },
+      "by_year": {
+        "2025": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 13,
+      "title": "Pandurogashophavisarpanidanadhyaya",
+      "chapter_ref": "AH.NI.13",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2023": 1,
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sharirasthana",
+      "adhyaya": 6,
+      "title": "Atha Sastho Dhyayah",
+      "chapter_ref": "AS.SA.6",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2022": 2
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 16,
+      "title": "Snehavidhyadhyaya",
+      "chapter_ref": "AH.SU.16",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2022": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 34,
+      "title": "Vamanavirecanavyapaccikitsitam",
+      "chapter_ref": "SS.CI.34",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2022": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 27,
+      "title": "Atha Saptavimso Dhyayah",
+      "chapter_ref": "AS.SU.27",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2024": 2
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 5,
+      "title": "Sharirasankhyavyakaranasharira",
+      "chapter_ref": "SS.SA.5",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2024": 1,
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "sharangadhara",
+      "sthana": "madhyamakhanda",
+      "adhyaya": 11,
+      "title": "Atha dhatusodhanamaranakalpanadhyayah (Madhyamakhanda Adhyaya 11)",
+      "chapter_ref": "SH.MA.11",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2022": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 17,
+      "title": "Karnarogavijnaniyadhyaya",
+      "chapter_ref": "AH.UT.17",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2022": 1,
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 2,
+      "title": "Sadyocranacikitsitam",
+      "chapter_ref": "SS.CI.2",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2022": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 4,
+      "title": "Bhagandaranidana",
+      "chapter_ref": "SS.NI.4",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2022": 1,
+        "2026": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 12,
+      "title": "Agnikarmavidhyadhyaya",
+      "chapter_ref": "SS.SU.12",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2022": 1,
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
+      "title": "Udaracikitsitam",
+      "chapter_ref": "SS.CI.14",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2023": 2
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 9,
+      "title": "Vidradhinidana",
+      "chapter_ref": "SS.NI.9",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2023": 2
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
+      "title": "Adhyaya 8",
+      "chapter_ref": "SS.CI.8",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2023": 2
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 11,
+      "title": "Ksharapakavidhyadhyaya",
+      "chapter_ref": "SS.SU.11",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2023": 2
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 7,
+      "title": "Adhyaya 7",
+      "chapter_ref": "SS.UT.7",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 1,
+        "upsc": 1
+      },
+      "by_year": {
+        "2025": 1,
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "kalpasthana",
+      "adhyaya": 2,
+      "title": "Atha Dvitiyo Dhyayah",
+      "chapter_ref": "AS.KA.2",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2024": 1,
+        "2018": 1
+      }
+    },
+    {
+      "grantha": "bhela",
+      "sthana": "chikitsasthana",
+      "adhyaya": 4,
+      "title": "Chikitsasthana Adhyaya 4",
+      "chapter_ref": "BH.CI.4",
+      "linked_questions": 2,
+      "by_exam": {
+        "state-psc": 2
+      },
+      "by_year": {
+        "2014": 1,
+        "2021": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 16,
+      "title": "Chikitsaprabhritiyadhyaya",
+      "chapter_ref": "CS.SU.16",
+      "linked_questions": 2,
+      "by_exam": {
+        "upsc": 2
+      },
+      "by_year": {
+        "2024": 2
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 10,
+      "title": "Apasmarachikitsitadhyaya",
+      "chapter_ref": "CS.CI.10",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2019": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 15,
+      "title": "Upakalpaniyadhyaya",
+      "chapter_ref": "CS.SU.15",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2019": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 10,
+      "title": "Mahachatushpadadhyaya",
+      "chapter_ref": "CS.SU.10",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2019": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 7,
+      "title": "Siravarnavibhaktisharira",
+      "chapter_ref": "SS.SA.7",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2020": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 41,
+      "title": "Dravyavisheshavijnaniyadhyaya",
+      "chapter_ref": "SS.SU.41",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2020": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 15,
+      "title": "Grahanidoshachikitsitadhyaya",
+      "chapter_ref": "CS.CI.15",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2020": 1
+      }
+    },
+    {
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 26,
+      "title": "Sulaparinamasulannadravasulanidanam (Adhyaya 26)",
+      "chapter_ref": "MN.NI.26",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2020": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 7,
+      "title": "Yantravidhyadhyaya",
+      "chapter_ref": "SS.SU.7",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2021": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 10,
+      "title": "Sandhisitasitarogavijnaniyadhyaya",
+      "chapter_ref": "AH.UT.10",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2021": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 3,
+      "title": "Garbhavakrantisharira",
+      "chapter_ref": "SS.SA.3",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 45,
+      "title": "Dravadravyavijnaniyadhyaya",
+      "chapter_ref": "SS.SU.45",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 46,
+      "title": "Annapanavidhyadhyaya",
+      "chapter_ref": "SS.SU.46",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 4,
+      "title": "Trividharogavisheshavijnaniyavimanadhyaya",
+      "chapter_ref": "CS.VI.4",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 6,
+      "title": "Shariravichayashariradhyaya",
+      "chapter_ref": "CS.SA.6",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 17,
+      "title": "Kiyantahshirasiyadhyaya",
+      "chapter_ref": "CS.SU.17",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 6,
+      "title": "Pramehachikitsitadhyaya",
+      "chapter_ref": "CS.CI.6",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 7,
+      "title": "Kushthachikitsitadhyaya",
+      "chapter_ref": "CS.CI.7",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 16,
+      "title": "Takravarga (Varga 16)",
+      "chapter_ref": "BP.NI.16",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 8,
+      "title": "Jatisutriyashariradhyaya",
+      "chapter_ref": "CS.SA.8",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "title": "Madatyayanidanadhyaya",
+      "chapter_ref": "AH.NI.6",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "sharangadhara",
+      "sthana": "madhyamakhanda",
+      "adhyaya": 1,
+      "title": "Atha svarasadhyayah (Madhyamakhanda Adhyaya 1)",
+      "chapter_ref": "SH.MA.1",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 35,
+      "title": "Netrabastipramanapravibhagacikitstitam",
+      "chapter_ref": "SS.CI.35",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
+      "title": "Ashtavidhashastrakarmiyadhyaya",
+      "chapter_ref": "SS.SU.25",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 8,
+      "title": "Matrashitiyadhyaya",
+      "chapter_ref": "AH.SU.8",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 6,
+      "title": "Vatadivarga (Varga 6)",
+      "chapter_ref": "BP.NI.6",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 14,
+      "title": "Kushthashvitrakriminidanadhyaya",
+      "chapter_ref": "AH.NI.14",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 10,
+      "title": "Rasabhediyadhyaya",
+      "chapter_ref": "AH.SU.10",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "rasa-ratna-samuccaya",
+      "sthana": "adhikara",
+      "adhyaya": 11,
+      "title": "Adhyaya 11",
+      "chapter_ref": "RR.AD.11",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 36,
+      "title": "Sothanidanam (Adhyaya 36)",
+      "chapter_ref": "MN.NI.36",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 3,
+      "title": "Atisaranidanam (Adhyaya 3)",
+      "chapter_ref": "MN.NI.3",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 6,
+      "title": "Roganikavimanadhyaya",
+      "chapter_ref": "CS.VI.6",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 7,
+      "title": "Krminidanam (Adhyaya 7)",
+      "chapter_ref": "MN.NI.7",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
+      "title": "Pramehanidana",
+      "chapter_ref": "SS.NI.6",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 9,
+      "title": "Vartmarogapratisedhadhyaya",
+      "chapter_ref": "AH.UT.9",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 18,
+      "title": "Adhyaya 18",
+      "chapter_ref": "SS.UT.18",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "title": "Jvaranidanam (Adhyaya 2)",
+      "chapter_ref": "MN.NI.2",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 19,
+      "title": "Ashtodariyadhyaya",
+      "chapter_ref": "CS.SU.19",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "bhela",
+      "sthana": "sharirasthana",
+      "adhyaya": 8,
+      "title": "Sharirasthana Adhyaya 8",
+      "chapter_ref": "BH.SA.8",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 7,
+      "title": "Vyadhitarupiyavimanadhyaya",
+      "chapter_ref": "CS.VI.7",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 5,
+      "title": "Rajayakshmadichikitsitadhyaya",
+      "chapter_ref": "AH.CI.5",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 2,
+      "title": "Vajikaranadhyaya",
+      "chapter_ref": "CS.CI.2",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "siddhisthana",
+      "adhyaya": 12,
+      "title": "Uttarabastisiddhyadhyaya",
+      "chapter_ref": "CS.SI.12",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 22,
+      "title": "Adhyaya 22",
+      "chapter_ref": "SS.UT.22",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "bhela",
+      "sthana": "vimanasthana",
+      "adhyaya": 5,
+      "title": "Vimanasthana Adhyaya 5",
+      "chapter_ref": "BH.VI.5",
+      "linked_questions": 1,
+      "by_exam": {
+        "aiapget": 1
+      },
+      "by_year": {
+        "unknown": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 41,
+      "title": "Atha Ekacatvarimso Dhyayah",
+      "chapter_ref": "AS.UT.41",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "kalpasthana",
+      "adhyaya": 5,
+      "title": "Sarpadastavisacikitsitam",
+      "chapter_ref": "SS.KA.5",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "dhanvantari-nighantu",
+      "sthana": "nighantu",
+      "adhyaya": 1,
+      "title": "Guḍūcyādivarga (Varga 1, PARTIAL)",
+      "chapter_ref": "DN.VA.1",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "title": "Sarvabhutachintasharira",
+      "chapter_ref": "SS.SA.1",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "title": "Atha Prathamo Dhyayah",
+      "chapter_ref": "AS.KA.1",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "raja-nighantu",
+      "sthana": "nighantu",
+      "adhyaya": 22,
+      "title": "Miśrakādivarga (Varga 22)",
+      "chapter_ref": "RN.VA.22",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 6,
+      "title": "Chhardihridrogatrishnachikitsitadhyaya",
+      "chapter_ref": "AH.CI.6",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 2,
+      "title": "Atha Dvitiyo Dhyayah",
+      "chapter_ref": "AS.CI.2",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 11,
+      "title": "Mutraghatachikitsitadhyaya",
+      "chapter_ref": "AH.CI.11",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 10,
+      "title": "Atha Dasamo Dhyayah",
+      "chapter_ref": "AS.CI.10",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "nidanasthana",
+      "adhyaya": 4,
+      "title": "Atha Caturtho Dhyayah",
+      "chapter_ref": "AS.NI.4",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "nidanasthana",
+      "adhyaya": 1,
+      "title": "Adhyaya 1",
+      "chapter_ref": "AS.NI.1",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "title": "Atha Ekavimso Dhyayah",
+      "chapter_ref": "AS.CI.21",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 10,
+      "title": "Atha Dasamo Dhyayah",
+      "chapter_ref": "AS.UT.10",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "kalyanakaraka",
+      "sthana": "pariccheda",
+      "adhyaya": 22,
+      "title": "Pariccheda 22",
+      "chapter_ref": "KK.PA.22",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "title": "Jvarachikitsitadhyaya",
+      "chapter_ref": "AH.CI.1",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 43,
+      "title": "Vamanadravyavikalpavijnaniyadhyaya",
+      "chapter_ref": "SS.SU.43",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
+      "title": "Atha Pancavimso Dhyayah",
+      "chapter_ref": "AS.SU.25",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "title": "Visarpachikitsitadhyaya",
+      "chapter_ref": "AH.CI.18",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 33,
+      "title": "Vamanavirecanasadhyopadravacikitsitam",
+      "chapter_ref": "SS.CI.33",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "bhela",
+      "sthana": "sutrasthana",
+      "adhyaya": 22,
+      "title": "Sutrasthana Adhyaya 22",
+      "chapter_ref": "BH.SU.22",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 15,
+      "title": "Shodhanadiganasangrahadhyaya",
+      "chapter_ref": "AH.SU.15",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "sharangadhara",
+      "sthana": "uttarakhanda",
+      "adhyaya": 8,
+      "title": "Atha nasyavidhir adhyayah (Uttarakhanda Adhyaya 8)",
+      "chapter_ref": "SH.UT.8",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "siddhisthana",
+      "adhyaya": 9,
+      "title": "Trimarmiyasiddhyadhyaya",
+      "chapter_ref": "CS.SI.9",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 40,
+      "title": "Dhumanasyakavalagrahacikitsitam",
+      "chapter_ref": "SS.CI.40",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 10,
+      "title": "Grahanidoshachikitsitadhyaya",
+      "chapter_ref": "AH.CI.10",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 22,
+      "title": "Vatashonitachikitsitadhyaya",
+      "chapter_ref": "AH.CI.22",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sharirasthana",
+      "adhyaya": 4,
+      "title": "Marmavibhagashariradhyaya",
+      "chapter_ref": "AH.SA.4",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sharirasthana",
+      "adhyaya": 5,
+      "title": "Atha Pancamo Dhyayah",
+      "chapter_ref": "AS.SA.5",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 7,
+      "title": "Sharirasankhyashariradhyaya",
+      "chapter_ref": "CS.SA.7",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 35,
+      "title": "Aturopakramaniyadhyaya",
+      "chapter_ref": "SS.SU.35",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "rasa-ratna-samuccaya",
+      "sthana": "adhikara",
+      "adhyaya": 8,
+      "title": "Adhyaya 8",
+      "chapter_ref": "RR.AD.8",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "rasa-ratna-samuccaya",
+      "sthana": "adhikara",
+      "adhyaya": 10,
+      "title": "Adhyaya 10",
+      "chapter_ref": "RR.AD.10",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 4,
+      "title": "Grahaninidanam (Adhyaya 4)",
+      "chapter_ref": "MN.NI.4",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 51,
+      "title": "Amlapittanidanam (Adhyaya 51)",
+      "chapter_ref": "MN.NI.51",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 10,
+      "title": "Pramehanidanadhyaya",
+      "chapter_ref": "AH.NI.10",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 65,
+      "title": "Adhyaya 65",
+      "chapter_ref": "SS.UT.65",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sharirasthana",
+      "adhyaya": 7,
+      "title": "Atha Saptamo Dhyayah",
+      "chapter_ref": "AS.SA.7",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 42,
+      "title": "Rasavisheshavijnaniyadhyaya",
+      "chapter_ref": "SS.SU.42",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 25,
+      "title": "Misrakacikitsitam",
+      "chapter_ref": "SS.CI.25",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2022": 1
+      }
+    },
+    {
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 38,
+      "title": "Galagandagandamalapacigranthyarbudanidanam (Adhyaya 38)",
+      "chapter_ref": "MN.NI.38",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 7,
+      "title": "Cikitsasthaneasmaricikitsitam",
+      "chapter_ref": "SS.CI.7",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
+      "title": "Vidradhicikitsitam",
+      "chapter_ref": "SS.CI.16",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "title": "Arshonidana",
+      "chapter_ref": "SS.NI.2",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "title": "Adhyaya 18",
+      "chapter_ref": "SS.CI.18",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 17,
+      "title": "Visarpanadistanarogacikitsitam",
+      "chapter_ref": "SS.CI.17",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 1,
+      "title": "Vatavyadhinidana",
+      "chapter_ref": "SS.NI.1",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2023": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 28,
+      "title": "Shalyaharanavidhyadhyaya",
+      "chapter_ref": "AH.SU.28",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "sharangadhara",
+      "sthana": "purvakhanda",
+      "adhyaya": 1,
+      "title": "Atha manaparibhasadhyayah (Purvakhanda Adhyaya 1)",
+      "chapter_ref": "SH.PU.1",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sharangadhara",
+      "sthana": "uttarakhanda",
+      "adhyaya": 1,
+      "title": "Atha snehadhyayah (Uttarakhanda Adhyaya 1)",
+      "chapter_ref": "SH.UT.1",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "kalpasiddhisthana",
+      "adhyaya": 2,
+      "title": "Virecanakalpadhyaya",
+      "chapter_ref": "AH.KS.2",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 28,
+      "title": "Athastavimso Dhyayah",
+      "chapter_ref": "AS.SU.28",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "kalpasiddhisthana",
+      "adhyaya": 3,
+      "title": "Vamanavirecanavyapatsiddhyadhyaya",
+      "chapter_ref": "AH.KS.3",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 29,
+      "title": "Vatashonitachikitsitadhyaya",
+      "chapter_ref": "CS.CI.29",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "kalpasthana",
+      "adhyaya": 8,
+      "title": "Adhyaya 8",
+      "chapter_ref": "SS.KA.8",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 52,
+      "title": " (Adhyaya 52)",
+      "chapter_ref": "MN.NI.52",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2014": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 9,
+      "title": "Unmadachikitsitadhyaya",
+      "chapter_ref": "CS.CI.9",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2014": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
+      "title": "Doshopakramaniyadhyaya",
+      "chapter_ref": "AH.SU.13",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2018": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 6,
+      "title": "Ritucaryadhyaya",
+      "chapter_ref": "SS.SU.6",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2018": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 37,
+      "title": "Kitalutadivisapratisedhadhyaya",
+      "chapter_ref": "AH.UT.37",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2018": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 32,
+      "title": "Atha Dvatrimso Dhyayah",
+      "chapter_ref": "AS.UT.32",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2018": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
+      "title": "Atha Caturdaso Dhyayah",
+      "chapter_ref": "AS.CI.14",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2021": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 36,
+      "title": "Sarpavisapratisedhadhyaya",
+      "chapter_ref": "AH.UT.36",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 33,
+      "title": "Pramehapramehapidakanidanam (Adhyaya 33)",
+      "chapter_ref": "MN.NI.33",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "title": "Kasachikitsitadhyaya",
+      "chapter_ref": "CS.CI.18",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 11,
+      "title": "Doshadivijnaniyadhyaya",
+      "chapter_ref": "AH.SU.11",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 5,
+      "title": "Matrashitiyadhyaya",
+      "chapter_ref": "CS.SU.5",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "madanapala-nighantu",
+      "sthana": "nighantu",
+      "adhyaya": 1,
+      "title": "Abhayādivarga (Varga 1, PARTIAL)",
+      "chapter_ref": "MP.VA.1",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 3,
+      "title": "Ashmarinidana",
+      "chapter_ref": "SS.NI.3",
+      "linked_questions": 1,
+      "by_exam": {
+        "state-psc": 1
+      },
+      "by_year": {
+        "2025": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 11,
+      "title": "Adhyaya 11",
+      "chapter_ref": "SS.CI.11",
+      "linked_questions": 1,
+      "by_exam": {
+        "upsc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 2,
+      "title": "Atha Dvitiyo Dhyayah",
+      "chapter_ref": "AS.UT.2",
+      "linked_questions": 1,
+      "by_exam": {
+        "upsc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 4,
+      "title": "Suklagatarogavijnaniyo",
+      "chapter_ref": "SS.UT.4",
+      "linked_questions": 1,
+      "by_exam": {
+        "upsc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 25,
+      "title": "Adhyaya 25",
+      "chapter_ref": "SS.UT.25",
+      "linked_questions": 1,
+      "by_exam": {
+        "upsc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 12,
+      "title": "Pramehapidakacikitsitam",
+      "chapter_ref": "SS.CI.12",
+      "linked_questions": 1,
+      "by_exam": {
+        "upsc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 3,
+      "title": "Adhyayanasampradaniyadhyaya",
+      "chapter_ref": "SS.SU.3",
+      "linked_questions": 1,
+      "by_exam": {
+        "upsc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 3,
+      "title": "Raktapittakasanidanadhyaya",
+      "chapter_ref": "AH.NI.3",
+      "linked_questions": 1,
+      "by_exam": {
+        "upsc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "rasa-ratna-samuccaya",
+      "sthana": "adhikara",
+      "adhyaya": 4,
+      "title": "Adhyaya 4",
+      "chapter_ref": "RR.AD.4",
+      "linked_questions": 1,
+      "by_exam": {
+        "upsc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
+      "title": "Arshashchikitsitadhyaya",
+      "chapter_ref": "AH.CI.8",
+      "linked_questions": 1,
+      "by_exam": {
+        "upsc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sharangadhara",
+      "sthana": "madhyamakhanda",
+      "adhyaya": 7,
+      "title": "Atha gutikadhikaradhyayah (Madhyamakhanda Adhyaya 7)",
+      "chapter_ref": "SH.MA.7",
+      "linked_questions": 1,
+      "by_exam": {
+        "upsc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
+      "title": "Atha Sodaso Dhyayah",
+      "chapter_ref": "AS.CI.16",
+      "linked_questions": 1,
+      "by_exam": {
+        "upsc": 1
+      },
+      "by_year": {
+        "2024": 1
+      }
+    },
+    {
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 2,
+      "title": "Shishyopanayaniyadhyaya",
+      "chapter_ref": "SS.SU.2",
+      "linked_questions": 1,
+      "by_exam": {
+        "upsc": 1
+      },
+      "by_year": {
+        "unknown": 1
+      }
+    }
+  ]
+}

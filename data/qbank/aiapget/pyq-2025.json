@@ -313,14 +313,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 3,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SA.3.11"
+      ],
       "prompt": "Which Bhava is responsible for 'Indriya Prasada'?",
       "options": [
         "Rasaja Bhava",
@@ -348,6 +350,14 @@
           "q_no": 8,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SA.3.11",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bhav, indriy, prasad, satmyaj (score 34.7, margin 10.8)"
         }
       ]
     },
@@ -915,14 +925,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.4.8"
+      ],
       "prompt": "Match List I with List II : List I (Dravya): (A) Madhooka (B) Madhuka (C) Ashmantaka (D) Vrukshadanee List II (Mahakashaya): (I) Mootra Virechaneeya (II) Mootra Sangrahaneeya (III) Mootra Virajaneeya (IV) Pureeshavirajaneeya Choose the correct answer from the options given below :",
       "options": [
         "(A)-(IV), (B)-(III), (C)-(II), (D)-(I)",
@@ -950,6 +962,14 @@
           "q_no": 22,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.4.8",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Panchasat Mahakashaya enumeration"
         }
       ]
     },
@@ -1603,14 +1623,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "MN.NI.2.40"
+      ],
       "prompt": "\"नित्यं मन्दज्वरो रूक्षः शूनकस्तेन सीदति\" is related to which of the following type of fever?",
       "options": [
         "Vaatabalasaka Jwara",
@@ -1638,6 +1660,14 @@
           "q_no": 38,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "MN.NI.2.40",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -1689,14 +1719,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 15,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.15.11"
+      ],
       "prompt": "Match List I with List II : List I – (Dhatu): (A) Shonita Kshaye (B) Mahmsa Kshaye (C) Asthi Kshaye (D) Meda Kshaye List II – (Lakshana): (I) Dhamani Shaithilyam (II) Asthishoolam (III) Sandhi Shoonyataa (IV) Sira Shaithilyam Choose the correct answer from the options given below :",
       "options": [
         "(A)-(I), (B)-(III), (C)-(IV), (D)-(II)",
@@ -1725,6 +1757,14 @@
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.15.11",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens asthisul, saithily, sunyat (score 26.6, margin 5.3)"
+        }
       ]
     },
     {
@@ -1732,14 +1772,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 19,
       "subject": "prasuti-tantra",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.19.3"
+      ],
       "prompt": "As described in Ashtodariya Adhyaya of Charaka Samhita, write the diseases in Ascending order according to their number of types : (A) Yonivyapada (B) Sanyasa (C) Visarpa (D) Gulma (E) Kilasa Choose the correct answer from the options given below :",
       "options": [
         "(A), (D), (C), (E), (B)",
@@ -1767,6 +1809,14 @@
           "q_no": 41,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.19.3",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens gulm, kilas, visarp, yonivyapad (score 28.5, margin 7.4, grantha named in prompt)"
         }
       ]
     },
@@ -1818,14 +1868,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 64,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.64.62"
+      ],
       "prompt": "Match List I with List II : List I – (Condition): (A) Durbalaagni (B) Samaagni (C) Mandaagni (D) Shushka Dehi List II – (Meal): (I) Matraaheen Bhojana (II) Ekakaala Bhojana (III) Dwikaala Bhojana (IV) Drava Bhojana Choose the correct answer from the options given below :",
       "options": [
         "(A)-(II), (B)-(III), (C)-(I), (D)-(IV)",
@@ -1853,6 +1905,14 @@
           "q_no": 43,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.64.62",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens durbalagn, dvikal, ekakal, samagn (score 35.9, margin 18.1)"
         }
       ]
     },
@@ -2420,14 +2480,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "bhela",
+      "sthana": "sharirasthana",
+      "adhyaya": 8,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "BH.SA.8.6"
+      ],
       "prompt": "Match List I with List II : List I – (Part of Verse): (A) Navame tu khalvenam mase madhuroushadha siddhena tailen anuvasayet (B) Navame tu tat evanuvasana tailatpichum yonao pranayet garbhamaargaashyoh snehanarthamiti (C) Navame tu khalu mase prativihite kadambamaasha tailenaanu (D) Shastashcha navame masi snigdho maamsarasoudanah List II – (Name of Samhita): (I) Astanga Samgraha (II) Charaka Samhita (III) Astanga Hridaya (IV) Bhela Samhita Choose the correct answer from the options given below :",
       "options": [
         "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)",
@@ -2455,6 +2517,14 @@
           "q_no": 57,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "BH.SA.8.6",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kadambamas, khal, mase, navam, prativihit, tailen, tailenan (score 54.9, margin 8.0, grantha named in prompt)"
         }
       ]
     },
@@ -2635,14 +2705,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 7,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.7.9"
+      ],
       "prompt": "According to Acharya Charaka, which of the following is a Purishaja Krimi?",
       "options": [
         "Mahaaguda",
@@ -2670,6 +2742,14 @@
           "q_no": 62,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.7.9",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens krim, purisaj (score 16.8, margin 7.9, grantha named in prompt)"
         }
       ]
     },
@@ -3194,14 +3274,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 5,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.CI.5.1"
+      ],
       "prompt": "\"बलिनो बहुदोषस्य स्निग्धस्विन्नस्य शोधनम्। ऊर्ध्वाधो...... कुर्यात् स्नेहं यत्र कर्शनम्।।\" As per Ashtanga Hridaya, This treatment is mentioned in which of the following disease?",
       "options": [
         "Rajayakshama",
@@ -3229,6 +3311,14 @@
           "q_no": 75,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.CI.5.1",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -3366,14 +3456,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 2,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.2.4-1"
+      ],
       "prompt": "\"Vrishyagutika\" is mentioned in which of the following pada of Vajeekarana Adhyaya of Charaka Samhita?",
       "options": [
         "Asikta Ksheerikam",
@@ -3401,6 +3493,14 @@
           "q_no": 79,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.2.4-1",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) vajikaran and answer term(s) pumanjatabaladik"
         }
       ]
     },
@@ -3581,14 +3681,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.1.3-48"
+      ],
       "prompt": "According to Charak, which of the following Rasayana are mentioned in Kaphaja Hridroga are : (A) Shilajatu Rasayana (B) Nagabalaa Rasayana (C) Kushmaanda Rasayana (D) Amalakee Rasayana (E) Madhuyashti Rasayana Choose the correct answer from the options given below :",
       "options": [
         "(B) and (C) only",
@@ -3616,6 +3718,14 @@
           "q_no": 84,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.1.3-48",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Shilajatu rasayana"
         }
       ]
     },
@@ -3667,14 +3777,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "siddhisthana",
+      "adhyaya": 12,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SI.12.15"
+      ],
       "prompt": "See the following two statements of Acharya Charaka. Statement I : Snehapana is contraindicated during Nasya and Basti Karma. Statement II : In snake bite, \"Uttam matra\" of Sneha is indicated. In the light of the above statements, choose the most appropriate answer from the options given below :",
       "options": [
         "Both Statement I and Statement II are correct",
@@ -3702,6 +3814,14 @@
           "q_no": 86,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SI.12.15",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens karm, sneh, snehapan (score 18.7, margin 4.7, grantha named in prompt)"
         }
       ]
     },
@@ -4097,14 +4217,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 29,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.UT.29.29"
+      ],
       "prompt": "'Shanatulavat Snayujalvanto' is a feature seen in which of the following?",
       "options": [
         "Indravriddha",
@@ -4133,6 +4255,14 @@
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.UT.29.29",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) sanatulav and answer term(s) asadhyavran"
+        }
       ]
     },
     {
@@ -4140,14 +4270,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 6,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.6.8"
+      ],
       "prompt": "In reference of Ksharkarma in bhrashtaguda, Sushruta has mentioned which of the following?",
       "options": [
         "Ksharadi Karma should not be performed in 'Bhrashtaguda'.",
@@ -4175,6 +4307,14 @@
           "q_no": 97,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.6.8",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) bhrastagud and answer term(s) bhrastagud, ksarad"
         }
       ]
     },
@@ -4226,14 +4366,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 29,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.UT.29.15"
+      ],
       "prompt": "The feature of discharge from the Mamsagatavrana is",
       "options": [
         "Singhanaka pratima",
@@ -4261,6 +4403,14 @@
           "q_no": 99,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.UT.29.15",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens mamsagatavran, prakas, sarpih (score 20.1, margin 6.4)"
         }
       ]
     },
@@ -4527,14 +4677,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 22,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.22.17"
+      ],
       "prompt": "According to Aacharya Sushruta which of the following 'Nasa Roga' is associated with \"रात्रौ विशेषेण हि तं विकारं\"?",
       "options": [
         "Nasa Parisrava",
@@ -4562,6 +4714,14 @@
           "q_no": 106,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.22.17",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },

@@ -32,7 +32,8 @@
         "ashtanga-sangraha",
         "madhava-nidana",
         "sharangadhara",
-        "bhela"
+        "bhela",
+        "bhavaprakasha"
       ]
     },
     "grantha_code": {
@@ -44,7 +45,8 @@
         "AS",
         "MN",
         "SH",
-        "BH"
+        "BH",
+        "BP"
       ]
     },
     "sthana": {
@@ -112,7 +114,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(CS|SS|AH|AS|MN|SH|BH)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|BP)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
           },
           "grantha": {
             "type": "string",
@@ -124,7 +126,8 @@
               "madhava-nidana",
               "sharangadhara",
         "sharangadhara",
-              "bhela"
+              "bhela",
+              "bhavaprakasha"
             ]
           },
           "sthana": {

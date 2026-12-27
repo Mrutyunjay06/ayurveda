@@ -24,6 +24,7 @@ AI-generated draft translations, or starter Question Bank items.
 | `data/samhita/bhela/` (98 of 120 ch, 2,819 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `bhelasamhita.xml` (Yamashita, Sastri & Sarma 1977, single Thanjavur manuscript). **Draft** (0 verified). |
 | `data/samhita/madhava-nidana/` (70 ch, 1,579 records) | **CC0 1.0** | Sushruta Project eTexts `madhavanidana-mula.xml` (NIIMH/CCRAS digitization, Acharya 1955). **Draft** (0 verified). |
 | `data/samhita/sharangadhara/` (32 ch, 2,430 records) | **CC0 1.0** | Sushruta Project eTexts `sarngadharasamhita-mula.xml` (CCRAS digitization; no print editor/year in TEI header). **Draft** (0 verified). |
+| `data/samhita/bhavaprakasha/` (24 varga, 2,314 records, Nighantu only) | **CC BY-SA 4.0** | Sanskrit Wikisource transcription of Bhavaprakasha ed. Brahmashankar Mishra (1969); no scan backing. **Draft** (0 verified). |
 | `data/qbank/` (3 shards, 21 items) | **Starter draft / Review Pending** | All 21 items have `status: "draft"` (0 verified; 2 marked `ai_assisted`, 19 marked `origin: "human"` placeholder pending owner confirmation). |
 
 ## 2. Classical Sanskrit *Mūla* & Source Flags
@@ -64,7 +65,7 @@ AI-generated draft translations, or starter Question Bank items.
 - `caraka.net` reuse terms for structured *mūla* remain queued for confirmation before redistribution under `CC-BY-SA-4.0`.
 
 ## 3. Verification Status (Corpus & Q-Bank)
-- **All `41,801` shlokas/records** across `776` chapters remain strictly `verification_status: "draft"` (`0` `"verified"`).
+- **All `44,115` shlokas/records** across `800` chapters remain strictly `verification_status: "draft"` (`0` `"verified"`).
 - **All `21` starter Q-Bank items** across `3` shards remain strictly `status: "draft"` (`0` `"verified"`; `2` tagged `verification_status: "ai_assisted"` / `origin: "ai_assisted"`, `19` tagged `verification_status: "draft"` with `origin: "human"` schema-default placeholder).
 
 ## 4. Queued Follow-Up Backlog (Separate PR)

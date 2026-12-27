@@ -125,11 +125,11 @@ def main():
             assert hit_count >= 1, "Expected at least one diacritic-insensitive hit for 'dirgha'"
             print(f"PASS  Diacritic-insensitive 'dirgha' search returned {hit_count} hit(s)")
 
-            # 6) 4-tab You hub & selective sthana pack cache / remove
+            # 6) 5-tab You hub (v3.28.0 includes research) & selective sthana pack cache / remove
             page.locator('.nav-item[data-nav="settings"]').click()
             page.wait_for_selector('[data-you-tab="saved"]')
             you_tabs = page.eval_on_selector_all("[data-you-tab]", "els => els.map(e => e.dataset.youTab)")
-            assert you_tabs == ["saved", "packs", "defaults", "backup"], f"Unexpected You tabs: {you_tabs}"
+            assert you_tabs == ["saved", "packs", "defaults", "research", "backup"], f"Unexpected You tabs: {you_tabs}"
 
             page.locator('[data-you-tab="packs"]').click()
             cache_btn = page.locator('[data-pack-cache="charaka::nidanasthana"]')

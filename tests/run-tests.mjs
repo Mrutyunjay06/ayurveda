@@ -2295,8 +2295,32 @@ await test('CSV audit gates: 8 hard validators catch defects and 13 metadata fix
     assert.ok(chErrors.some((e) => e.includes(tag)), `expected ${tag} in chapter errors, got: ${chErrors.join(' | ')}`);
   }
 
-  // Allowlisted ID must still fail HARD if flipped to "verified"
+  // Active allowlisted ID must still fail HARD if flipped to "verified"
   const verifiedAllowErrors = [];
+  validateChapterObject(
+    {
+      ...baseChapter,
+      sthana: 'nidanasthana',
+      sthana_code: 'NI',
+      adhyaya: 8,
+      shlokas: [{
+        ...baseChapter.shlokas[0],
+        id: 'CS.NI.8.22',
+        sthana: 'nidanasthana',
+        adhyaya: 8,
+        verse_number: '22',
+        sanskrit_devanagari: 'न्Yणां',
+        verification_status: 'verified',
+      }],
+    },
+    'test/verified-allow.json',
+    verifiedAllowErrors,
+    new Map()
+  );
+  assert.ok(verifiedAllowErrors.some((e) => e.includes('[latin_letter]')), 'verified verse must fail latin_letter even if allowlisted');
+
+  // Pruned cured ID (CS.SU.18.37) must now fail HARD even in "draft" if replacement_char reappears
+  const prunedErrors = [];
   validateChapterObject(
     {
       ...baseChapter,
@@ -2307,14 +2331,14 @@ await test('CSV audit gates: 8 hard validators catch defects and 13 metadata fix
         adhyaya: 18,
         verse_number: '37',
         sanskrit_devanagari: 'सन्त\uFFFD',
-        verification_status: 'verified',
+        verification_status: 'draft',
       }],
     },
-    'test/verified-allow.json',
-    verifiedAllowErrors,
+    'test/pruned-allow.json',
+    prunedErrors,
     new Map()
   );
-  assert.ok(verifiedAllowErrors.some((e) => e.includes('[replacement_char]')), 'verified verse must fail replacement_char even if allowlisted');
+  assert.ok(prunedErrors.some((e) => e.includes('[replacement_char]')), 'pruned CS.SU.18.37 must fail replacement_char even as draft');
 
   // 3) Q-Bank link checks: wrong_verse_link & incomplete_verse_link
   const qErrors = [];

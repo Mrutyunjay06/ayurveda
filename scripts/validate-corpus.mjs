@@ -146,9 +146,9 @@ const BROKEN_WORD_CHECKS = [
 // as warnings (and fail --strict-verified), while any NEW defect or any defect
 // inside a "verified" verse fails hard immediately.
 const KNOWN_DRAFT_DEFECT_ALLOWLIST = {
-  replacement_char: new Set(['CS.SU.18.37', 'CS.SU.21.4']),
-  latin_letter: new Set(['CS.NI.7.21', 'CS.NI.8.22', 'CS.SA.3.4', 'CS.CI.13.124']),
-  orphan_vowel_sign: new Set(['AH.CI.7.70', 'CS.NI.4.5', 'CS.SA.8.47', 'CS.SU.18.7', 'CS.VI.8.144', 'SS.SU.46.134']),
+  replacement_char: new Set(),
+  latin_letter: new Set(['CS.NI.7.21', 'CS.NI.8.22', 'CS.SA.3.4']),
+  orphan_vowel_sign: new Set(['AH.CI.7.70', 'CS.SU.18.7', 'SS.SU.46.134']),
   broken_word: new Set(['SS.SU.1.14', 'AS.UT.20.5', 'CS.SU.21.4', 'SS.CI.34.11', 'SS.CI.40.59', 'SS.SU.46.79']),
 };
 

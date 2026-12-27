@@ -270,14 +270,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2018,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.13.41"
+      ],
       "prompt": "Aushdha kala ideal for Akshepaka is :",
       "options": [
         "Sabhuktam",
@@ -305,6 +307,14 @@
           "q_no": 7,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/pscnew/sites/default/files/inline-files/QP-66-18-NEW.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2019-06/066-18-rev.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.13.41",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) aksepak and answer term(s) samudg"
         }
       ]
     },
@@ -743,14 +753,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "kalpasthana",
+      "adhyaya": 2,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2018,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.KA.2.2"
+      ],
       "prompt": "Which among the following is a virechana dravya ?",
       "options": [
         "Snuhi",
@@ -778,6 +790,14 @@
           "q_no": 18,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/pscnew/sites/default/files/inline-files/QP-66-18-NEW.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2019-06/066-18-rev.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.KA.2.2",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) virecan and answer term(s) snuh"
         }
       ]
     },
@@ -1044,14 +1064,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 6,
       "subject": "swasthavritta",
       "question_type": "pyq",
       "year": 2018,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.6.10"
+      ],
       "prompt": "State of doshas in Sarat ritu :",
       "options": [
         "Vata prakopa pitha caya",
@@ -1079,6 +1101,14 @@
           "q_no": 25,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/pscnew/sites/default/files/inline-files/QP-66-18-NEW.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2019-06/066-18-rev.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.6.10",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) dosas, sarat, stat and answer term(s) pith, prakop, prasaman"
         }
       ]
     },
@@ -2205,14 +2235,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2018,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.1.2-13"
+      ],
       "prompt": "Bhallataka rasayana can be used for :",
       "options": [
         "Vata roga",
@@ -2240,6 +2272,14 @@
           "q_no": 52,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/pscnew/sites/default/files/inline-files/QP-66-18-NEW.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2019-06/066-18-rev.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.1.2-13",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Bhallataka rasayana"
         }
       ]
     },
@@ -2420,14 +2460,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "kalpasthana",
+      "adhyaya": 4,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2018,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.KA.4.39"
+      ],
       "prompt": "Treatment procedure of dwiteeya vega of darvikara :",
       "options": [
         "Vamana",
@@ -2455,6 +2497,14 @@
           "q_no": 57,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/pscnew/sites/default/files/inline-files/QP-66-18-NEW.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2019-06/066-18-rev.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.KA.4.39",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens darvikar, dvitiy, vega (score 21.8, margin 4.6)"
         }
       ]
     },
@@ -2549,14 +2599,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 37,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2018,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.UT.37.28"
+      ],
       "prompt": "Sarva keeda visham jayet. The drug is :",
       "options": [
         "Vilwadi gulika",
@@ -2584,6 +2636,14 @@
           "q_no": 60,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/pscnew/sites/default/files/inline-files/QP-66-18-NEW.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2019-06/066-18-rev.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.UT.37.28",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dasang, jayet, visam (score 16.3, margin 4.8)"
         }
       ]
     },
@@ -2635,14 +2695,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 32,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2018,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.UT.32.62"
+      ],
       "prompt": "Bhagna rogi should use __________ type of food.",
       "options": [
         "Amla",
@@ -2670,6 +2732,14 @@
           "q_no": 62,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/pscnew/sites/default/files/inline-files/QP-66-18-NEW.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2019-06/066-18-rev.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.UT.32.62",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) bhagn and answer term(s) avidah"
         }
       ]
     },

@@ -399,14 +399,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 36,
       "subject": "agada-tantra",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.UT.36.85"
+      ],
       "prompt": "Swastheekarothi Anjana pana nasyei is by:",
       "options": [
         "Dushi vishari gulika",
@@ -434,6 +436,14 @@
           "q_no": 10,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.UT.36.85",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens anjan, pana, svasthikaroth (score 19.3, margin 5.8)"
         }
       ]
     },
@@ -1302,14 +1312,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 33,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "MN.NI.33.6"
+      ],
       "prompt": "Prabhuta avila mutrata is samanyalakshana of:",
       "options": [
         "Mutakruchra",
@@ -1337,6 +1349,14 @@
           "q_no": 31,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "MN.NI.33.6",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens mutrat, prabhut, samanyalaksan (score 23.6, margin 8.5)"
         }
       ]
     },
@@ -1474,14 +1494,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 28,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.28.37"
+      ],
       "prompt": "Vatapurna druti Sparsha of joints is lakshana in:",
       "options": [
         "Amavat",
@@ -1509,6 +1531,14 @@
           "q_no": 35,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.28.37",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) spars, vatapurn and answer term(s) sandhigatavat"
         }
       ]
     },
@@ -2205,14 +2235,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.18.83"
+      ],
       "prompt": "Paithike Sakaphe kase —————— Sarpisham:",
       "options": [
         "Vamana",
@@ -2240,6 +2272,14 @@
           "q_no": 52,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.18.83",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kase, sakaf, sarpis, vaman (score 22.8, margin 6.4)"
         }
       ]
     },
@@ -2463,14 +2503,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.1.3-32"
+      ],
       "prompt": "Vardhamana pippali rasayanam is indicated in which disease:",
       "options": [
         "Galarogam",
@@ -2498,6 +2540,14 @@
           "q_no": 58,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.1.3-32",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Pippali vardhamana rasayana"
         }
       ]
     },
@@ -2807,14 +2857,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 14,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.14.44"
+      ],
       "prompt": "Varshanika is an instruments used for performing which of the following karma?",
       "options": [
         "Avagaham",
@@ -2842,6 +2894,14 @@
           "q_no": 66,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.14.44",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) varsanik and answer term(s) parisek"
         }
       ]
     },
@@ -3151,14 +3211,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 6,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.6.7"
+      ],
       "prompt": "Which of the following statement is/are true in case of apalapa marma? (i) Uromarma, Soumya and agneya, one angula in Pramana (ii) Siramarma, Soumya, kalanthara pranahara (iii) Turns fatal in 15 days or 1 month, half angula in pramana, located in flanks (iv) Uromarma, vykalyakara, snayumarma",
       "options": [
         "Only (iv)",
@@ -3186,6 +3248,14 @@
           "q_no": 74,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.6.7",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens apalap, siramarm, snayumarm (score 28.3, margin 2.4)"
         }
       ]
     },
@@ -3538,14 +3608,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 16,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.16.13"
+      ],
       "prompt": "Which one of the following is Dantamoolagata roga?",
       "options": [
         "Dantavestaka",
@@ -3573,6 +3645,14 @@
           "q_no": 83,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.16.13",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) dantamulagat and answer term(s) dantavestak"
         }
       ]
     },

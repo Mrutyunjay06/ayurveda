@@ -12,14 +12,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 16,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.16.44"
+      ],
       "prompt": "The drug that can be used for the purpose of sadyosneha in prameharogi",
       "options": [
         "Sura madya",
@@ -47,6 +49,14 @@
           "q_no": 1,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.16.44",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) prameharog and answer term(s) guggul"
         }
       ]
     },
@@ -141,14 +151,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "purvakhanda",
+      "adhyaya": 1,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.PU.1.38"
+      ],
       "prompt": "Matra of snehapana required in mandagni",
       "options": [
         "Hraswa matra",
@@ -176,6 +188,14 @@
           "q_no": 4,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.PU.1.38",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) mandagn, snehapan and answer term(s) hrasv"
         }
       ]
     },
@@ -356,14 +376,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "uttarakhanda",
+      "adhyaya": 1,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.UT.1.7"
+      ],
       "prompt": "Snehapana matra required for madhyama agni bala patients",
       "options": [
         "3 pala",
@@ -391,6 +413,14 @@
           "q_no": 9,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.UT.1.7",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens madhyam, matr, snehapan (score 20.6, margin 4.4)"
         }
       ]
     },
@@ -786,14 +816,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "kalpasiddhisthana",
+      "adhyaya": 2,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.KS.2.42"
+      ],
       "prompt": "Sadyo harathi doshanam mahanthamapi sanchayam is said for",
       "options": [
         "Tilwaka",
@@ -821,6 +853,14 @@
           "q_no": 19,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.KS.2.42",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dosan, mahanthamap, sancay, sudh (score 27.3, margin 6.8)"
         }
       ]
     },
@@ -1904,14 +1944,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 28,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.SU.28.25"
+      ],
       "prompt": "Example for a Padaheena nirooha",
       "options": [
         "Ksheera vasthi",
@@ -1940,6 +1982,14 @@
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.SU.28.25",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) padahin and answer term(s) madhutailik, vasth"
+        }
       ]
     },
     {
@@ -1947,14 +1997,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "kalpasiddhisthana",
+      "adhyaya": 3,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.KS.3.30"
+      ],
       "prompt": "Tila draksha kalka pralepana is advised in",
       "options": [
         "if the tongue gets drawn inside",
@@ -1982,6 +2034,14 @@
           "q_no": 46,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.KS.3.30",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens draks, kalk, tila (score 17.8, margin 3.7)"
         }
       ]
     },
@@ -3065,14 +3125,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 29,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.29.89"
+      ],
       "prompt": "The treatment advised in arso rogi who has udavartha janya samprapthi",
       "options": [
         "Anuvasana vasthi",
@@ -3100,6 +3162,14 @@
           "q_no": 72,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.29.89",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) jany, samprapth, udavarth and answer term(s) anuvasan, vasth"
         }
       ]
     },
@@ -3280,14 +3350,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 27,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.SU.27.37"
+      ],
       "prompt": "Jeerne anne ___________ yojyam, kaphe jeerne ________",
       "options": [
         "Vamana, virechana",
@@ -3315,6 +3387,14 @@
           "q_no": 77,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.SU.27.37",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens jirn, kafe, vaman, yojy (score 20.0, margin 6.1)"
         }
       ]
     },
@@ -3366,14 +3446,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 23,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.CI.23.30"
+      ],
       "prompt": "The treatment advised in Apabahukam",
       "options": [
         "Vamana",
@@ -3401,6 +3483,14 @@
           "q_no": 79,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.CI.23.30",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) apabahuk and answer term(s) snehapan"
         }
       ]
     },
@@ -3667,14 +3757,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "kalpasthana",
+      "adhyaya": 2,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.KA.2.2"
+      ],
       "prompt": "The best drug among theeksna virechana",
       "options": [
         "Danthi",
@@ -3702,6 +3794,14 @@
           "q_no": 86,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.KA.2.2",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) virecan and answer term(s) snuh"
         }
       ]
     },

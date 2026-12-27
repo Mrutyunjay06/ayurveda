@@ -227,14 +227,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 5,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.5.8"
+      ],
       "prompt": "Given below are two statements : One is labelled as Assertion (A) and the other is labelled as Reason (R). According to Acharya Charaka following are Srotas and their moola. Assertion (A) : Mutravahanam Srotasa-Vastirmulam Vankshnau cha Reason (R) : Medo vahanam Srotasa-Medomoolam lomakupashcha In the light of the above statements, choose the most appropriate answer from the options given below.",
       "options": [
         "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
@@ -262,6 +264,14 @@
           "q_no": 6,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.5.8",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens lomakupasc, medo, mutravah, srotas (score 34.4, margin 16.7, grantha named in prompt)"
         }
       ]
     },
@@ -399,14 +409,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 3,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.3.4"
+      ],
       "prompt": "As per Vagbhata complete the shloka. Adanam ________.",
       "options": [
         "Soumyam",
@@ -435,6 +447,14 @@
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.3.4",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) adan and answer term(s) agney"
+        }
       ]
     },
     {
@@ -442,14 +462,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 8,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.8.48"
+      ],
       "prompt": "Match List-I with List-II as per Astangahridaya Dravya and its Anupana. List-I (Dravya): (A) Yava; (B) Krusha; (C) Pistha Padartha; (D) Harita Shaka. List-II (Anupana): (I) Sheeta Jala; (II) Madya; (III) Mastu; (IV) Ushna Jala. Choose the correct answer from the options given below.",
       "options": [
         "(A)-(IV), (B)-(II), (C)-(III), (D)-(I)",
@@ -477,6 +499,14 @@
           "q_no": 11,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.8.48",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens mady, mast, saka (score 21.2, margin 3.6, grantha named in prompt)"
         }
       ]
     },
@@ -657,14 +687,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.4.8"
+      ],
       "prompt": "Which among the following plants is NOT mentioned in Jeevaniya Mahakashaya of Charak Samhita ?",
       "options": [
         "Mudgaparni",
@@ -692,6 +724,14 @@
           "q_no": 16,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.4.8",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Panchasat Mahakashaya enumeration"
         }
       ]
     },
@@ -743,14 +783,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 6,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "BP.NI.6.15"
+      ],
       "prompt": "“न्यग्रोधोदुम्बराश्वत्थ पारीषप्लक्षपादपाः” According to Acharya Bhavaprakasha, the above mentioned group of drugs is called as :",
       "options": [
         "Madhyama Panchamula",
@@ -779,6 +821,14 @@
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "BP.NI.6.15",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
+        }
       ]
     },
     {
@@ -786,14 +836,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 2,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "BP.NI.2.98"
+      ],
       "prompt": "Given below are two statements. Statement I : Chaturjataka are Pippali, Maricha, Shunthi, Nagakesara. Statement II : Chaturbeeja are Methika, Chandrasura, Krishnajeerak and Yavanika. In the light of the above statements, choose the correct answer from the options given below.",
       "options": [
         "Both Statement I and Statement II are true",
@@ -821,6 +873,14 @@
           "q_no": 19,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "BP.NI.2.98",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens caturbij, methik, yavanik (score 26.3, margin 6.3)"
         }
       ]
     },
@@ -1732,14 +1792,17 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.16.10",
+        "CS.CI.16.11"
+      ],
       "prompt": "Identify and mark the correct sequence of events as occurring in the pathogenesis of Pandu roga (as described by Charaka Samhita). (A) वायुना बलिना क्षिप्तं संप्राप्य धमनीर्दश (B) प्रपन्नं केवलं देहं त्वङ्मांसान्तरमाश्रितम् (C) प्रदूष्य कफवातासृक् त्वङ्मांसनि करोति तत् (D) समुदीर्ण यदा पित्तं हृदये समवस्थितम् (E) पाण्डुहारिद्रहरितान् वर्णान् बहुविधांस्त्वचि Choose the correct answer from the options given below.",
       "options": [
         "(A)-(D)-(B)-(C)-(E)",
@@ -1767,6 +1830,20 @@
           "q_no": 41,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.16.10",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
+        },
+        {
+          "ref": "CS.CI.16.11",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -2506,14 +2583,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 8,
       "subject": "prasuti-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.8.4"
+      ],
       "prompt": "Match List-I with List-II. List-I (Type of Mudha Garbha): (A) Kila; (B) Pratikhura; (C) Bijaka; (D) Parigha. List-II (Clinical Features): (I) निः सृतहस्तपाद शिराः; (II) निर्गच्छत्येकशिरोभुजः; (III) योनि मुखमावृत्य; (IV) उर्ध्वबाहु शिरःपादो. Choose the correct answer from the options given below.",
       "options": [
         "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)",
@@ -2542,6 +2621,14 @@
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.8.4",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
+        }
       ]
     },
     {
@@ -2549,14 +2636,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 4,
       "subject": "prasuti-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SA.4.16"
+      ],
       "prompt": "Match List-I with List-II. List-I: (A) Ritumati lakshana; (B) Sadyogruhita garbha; (C) Vyakta garbha; (D) Upasthita garbha. List-II: (I) गौरव अङ्गसाद तन्द्रा प्रहर्ष; (II) पुरीष प्रवृत्ति मूत्रं प्रसिच्यते; (III) गते पुराणे रजसि नवेचावस्थिते; (IV) गुरुगात्रत्वं चक्षुषोर्ग्लानि. Choose the correct answer from the option given below :",
       "options": [
         "(A)-(I), (B)-(III), (C)-(II), (D)-(IV)",
@@ -2584,6 +2673,14 @@
           "q_no": 60,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SA.4.16",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -3022,14 +3119,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.3.14"
+      ],
       "prompt": "‘प्रवृत्तिस्तु परिग्रहात’ is an etiological factor for which of the following disease ?",
       "options": [
         "Kushta",
@@ -3057,6 +3156,14 @@
           "q_no": 71,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.3.14",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -3323,14 +3430,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 6,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.6.8"
+      ],
       "prompt": "According to Sushruta Match List-I with List-II. List-I (Marma): (A) Sadya Pranaharani; (B) Vishalyaghna; (C) Kalantara Pranaharani; (D) Vaikalyakarani. List-II (Mahabhuta Pradhyanyata): (I) Vayavyani; (II) Soumya agneyani; (III) Soumyani; (IV) Agneyani. Choose the correct answer from the options given below.",
       "options": [
         "(A)-(I), (B)-(III), (C)-(II), (D)-(IV)",
@@ -3359,6 +3468,14 @@
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.6.8",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kalantar, marm, pranahar, vaikalyakar, visalyaghn (score 41.8, margin 14.9, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -3366,14 +3483,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 14,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.NI.14.20"
+      ],
       "prompt": "Match List-I with List-II. List-I (Kushta): (A) Charmakhya; (B) Vipadika; (C) Kitibha; (D) Ekakushta. List-II (Laxana): (I) Matsya Sakala; (II) Khara Sparsam; (III) Hasti Charmavat; (IV) Paanipada Sphutanam. Choose the correct answer from the options given below.",
       "options": [
         "(A)-(IV), (B)-(II), (C)-(I), (D)-(III)",
@@ -3402,6 +3521,14 @@
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.NI.14.20",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens hast, khar, kitibh, matsy, sakal, spars (score 41.9, margin 7.3)"
+        }
       ]
     },
     {
@@ -3409,14 +3536,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 4,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.4.4"
+      ],
       "prompt": "Match List-I with List-II. List-I (Layers of skin): (A) Avabhasini; (B) Mamsadhara; (C) Rohini; (D) Vedini. List-II (Disease): (I) Arsas; (II) Sidhma; (III) Visarpa; (IV) Sleepada. Choose the correct answer from the options given below.",
       "options": [
         "(A)-(II), (B)-(I), (C)-(IV), (D)-(III)",
@@ -3444,6 +3573,14 @@
           "q_no": 80,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.4.4",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens avabhas, mamsadhar, rohin, slipad, vedin, visarp (score 54.5, margin 19.3)"
         }
       ]
     },
@@ -3495,14 +3632,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 28,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.28.83"
+      ],
       "prompt": "Given below are two statements : One is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A) : ‘Yadyanena Sa Doshatwat Karmana Naprasamyati’ Reason (R) : ‘Karmano Avisuddhatwat Vayu Na Prasamyati’ In the light of the above statements, choose the most appropriate answer from the options given below.",
       "options": [
         "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
@@ -3530,6 +3669,14 @@
           "q_no": 82,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.28.83",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dosatv, karman, karmano, naprasamyat, prasamyat, yadyan (score 45.4, margin 19.3)"
         }
       ]
     },
@@ -3753,14 +3900,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "siddhisthana",
+      "adhyaya": 2,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SI.2.22"
+      ],
       "prompt": "According to Charak Samhita, Siddhi sthana shirovirechana is indicated in which of the following ? (A) Apatanaka (B) Apatantraka (C) Vakgraha (D) Murchchita Choose the most appropriate answer from the options given below.",
       "options": [
         "(A), (B), (C) Only",
@@ -3788,6 +3937,14 @@
           "q_no": 88,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SI.2.22",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Apatanaka/apatantraka shirovirechana"
         }
       ]
     },
@@ -4011,14 +4168,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 26,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.26.10"
+      ],
       "prompt": "Match List-I with List-II. List-I (Yantra): (A) Swastika Yantra; (B) Nadi Yantra; (C) Tala Yantra; (D) SandanshaYantra. List-II (Uses): (I) Nasagat Shalya; (II) Snayugata Shalya; (III) Asthigata Shalya; (IV) Srotogata Shalya. Choose the correct answer from the options given below.",
       "options": [
         "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)",
@@ -4047,6 +4206,14 @@
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.26.10",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens asthigat, snayugat, srotogat (score 29.1, margin 7.9)"
+        }
       ]
     },
     {
@@ -4054,14 +4221,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 26,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.26.10"
+      ],
       "prompt": "Match List-I with List-II. According to Sushruta : List-I (Shalya stithi): (A) Dhamanigata; (B) Siragata; (C) Mansagata; (D) Asthigata. List-II (Clinical features): (I) Raktavarodh; (II) Excessive swelling; (III) Frothy blood comes out; (IV) Various types of pain and shopha. Choose the correct answer from the options given below.",
       "options": [
         "(A)-(IV), (B)-(III), (C)-(II), (D)-(I)",
@@ -4089,6 +4258,14 @@
           "q_no": 95,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2023-Question-Paper-Ayurveda.pdf ; final key: https://cdnbbsr.s3waas.gov.in/s33dd9424294b0292b6e89ea2bba2e1144/uploads/2023/08/2023082321.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.26.10",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens asthigat, siragat (score 18.7, margin 9.2, grantha named in prompt)"
         }
       ]
     },

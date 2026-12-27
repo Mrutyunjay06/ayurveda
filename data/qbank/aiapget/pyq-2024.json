@@ -227,14 +227,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 10,
       "subject": "rasashastra-bhaishajya",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.10.19"
+      ],
       "prompt": "Match List I with List II (According to Ashtanga Hridaya) List I: (A) Excessive intake of Madhura Rasa (B) Excessive intake of Katu Rasa (C) Excessive intake of Tikta Rasa (D) Excessive intake of Amla Rasa. List II: (I) Sukra Kshaya, Bala kshaya and Vyatha in kati and pristha (II) Vata roga and Dhatu kshaya (III) Kandu, Pandu and Visarpa (IV) Sanyasa, Gandmala and Arbuda. Choose the correct answer from the options given below :",
       "options": [
         "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)",
@@ -262,6 +264,14 @@
           "q_no": 6,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.10.19",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bala, kati, ksay, sukr, vyath (score 30.4, margin 10.9, grantha named in prompt)"
         }
       ]
     },
@@ -356,14 +366,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 6,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.6.8"
+      ],
       "prompt": "According to Sushruta, which one of the following 'Kalantara Pranahara Marma' is immediate fetal (Tatkal maraka)?",
       "options": [
         "Simanta Marma",
@@ -391,6 +403,14 @@
           "q_no": 9,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.6.8",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kalantar, marm, pranahar (score 27.7, margin 7.5, grantha named in prompt)"
         }
       ]
     },
@@ -657,14 +677,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 26,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.26.43"
+      ],
       "prompt": "Given below are two statements : Statement I : Amla Rasa has Kledana, Deepana, Chhedana, Bhedana, Tikshna and Vikashi properties as per Acharya Charaka. Statement II : Tikta Rasa has Deepana, Pachana, Jwaraghna, lekhana and Krimighna properties as per Acharya Charaka. In the light of the above statements, choose the correct answer from the options given below :",
       "options": [
         "Both Statement I and Statement II are true",
@@ -692,6 +714,14 @@
           "q_no": 16,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.26.43",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bhedan, dipan, jvaraghn, kledan, krimighn, lekhan, pacan (score 50.5, margin 25.6, grantha named in prompt)"
         }
       ]
     },
@@ -829,14 +859,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.4.8"
+      ],
       "prompt": "Match List I with List II : Match the Dravyas with Mahakashayayas List I (Dravya): (A) Vasuka, Kusha, Kasa (B) Shallaki, Shalmali, Shrivesthaka (C) Draksha, Pilu, Parushaka (D) Tumba, Vanjula, Elavaluka. List II (Mahakashaya): (I) Jvarahara (II) Vedanasthapana (III) Purishvirajaniya (IV) Mutravirechaniya. Choose the correct answer from the options given below :",
       "options": [
         "(A)-(III), (B)-(II), (C)-(IV), (D)-(I)",
@@ -864,6 +896,14 @@
           "q_no": 20,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.4.8",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Panchasat Mahakashaya enumeration"
         }
       ]
     },
@@ -1087,14 +1127,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "rasa-ratna-samuccaya",
+      "sthana": "adhikara",
+      "adhyaya": 11,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "RR.AD.11.15"
+      ],
       "prompt": "As per Rasaratna Samucchaya, which among below mentioned is correct sequence of pharmaceutical processing of Parada Samskara? Choose the correct answer from the options given below:",
       "options": [
         "Swedana, Mardana, Murcchana, Utthapana, Patana, Rodhana, Niyamana, Deepana, Charana, Jarana, Ranjana, Sarana, Vedha",
@@ -1122,6 +1164,14 @@
           "q_no": 26,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "RR.AD.11.15",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens mardan, niyaman, rodhan, utthapan (score 24.8, margin 7.1, grantha named in prompt)"
         }
       ]
     },
@@ -1173,14 +1223,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "madhyamakhanda",
+      "adhyaya": 10,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.MA.10.5"
+      ],
       "prompt": "According to Sharangdhara, which of the following is the correct sequence of different layers of Sura from top to bottom : (A) Medaka (B) Prasanna (C) Vakkasa (D) Kadambari (E) Jagala. Choose the correct answer from the options given below :",
       "options": [
         "B, D, E, A, C",
@@ -1208,6 +1260,14 @@
           "q_no": 28,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.MA.10.5",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kadambar, prasann (score 18.2, margin 9.3, grantha named in prompt)"
         }
       ]
     },
@@ -1302,14 +1362,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.4.8"
+      ],
       "prompt": "Under which Mahakashaya Charak has included Arjuna?",
       "options": [
         "Jeevaneeya Mahakashaya",
@@ -1338,6 +1400,14 @@
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.4.8",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Panchasat Mahakashaya enumeration"
+        }
       ]
     },
     {
@@ -1345,14 +1415,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.25.40"
+      ],
       "prompt": "Match List I with List II : (According to Charak) List I: (A) Aayasa (B) Shashkuli (C) Kulattha (D) Anna. List II: (I) Amlapittajanana (II) Apathyakara (III) Vritikara (IV) Shleshma pittajanana. Choose the correct answer from the options given below :",
       "options": [
         "(A)-(III), (B)-(II), (C)-(IV), (D)-(I)",
@@ -1381,6 +1453,14 @@
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.25.40",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens amlapittajanan, ayas, kulatth, pittajanan, saskul (score 41.7, margin 27.5, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -1388,14 +1468,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 36,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "MN.NI.36.7"
+      ],
       "prompt": "Complete the shloka according to Madhav Nidana in the context of Shotha. \"————— cha shvayathu sameernataI\"",
       "options": [
         "Ratribali",
@@ -1423,6 +1505,14 @@
           "q_no": 33,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "MN.NI.36.7",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) madhav, nidan, svayath and answer term(s) divabal"
         }
       ]
     },
@@ -1474,14 +1564,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 3,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "MN.NI.3.23"
+      ],
       "prompt": "\"यस्योच्चारं विना मूत्रं सम्यग्वायुश्च गच्छति। दीप्ताग्नेर्लघुकोष्ठस्य —————\"॥ Is the clinical presentation of which of the following state of Atisaara as per Madhav Nidana?",
       "options": [
         "Amatisaara",
@@ -1509,6 +1601,14 @@
           "q_no": 35,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "MN.NI.3.23",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -1603,14 +1703,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 6,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.6.11"
+      ],
       "prompt": "Which of the following is also called as \"Swatantra, Vyaktalinga (स्वतन्त्र, व्यक्तलिङ्ग) vyadhi\"?",
       "options": [
         "Anubandha",
@@ -1639,6 +1741,14 @@
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.6.11",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens anubandhy, svatantr, vyaktaling (score 24.0, margin 8.9)"
+        }
       ]
     },
     {
@@ -1646,14 +1756,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 7,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "MN.NI.7.3"
+      ],
       "prompt": "\"कोठ-पिडका-कण्डू-गण्डान्\" are the classical manifestation of which of the following type of krimi as per Madhav Nidana?",
       "options": [
         "Bahya Krimi",
@@ -1681,6 +1793,14 @@
           "q_no": 39,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "MN.NI.7.3",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -2334,14 +2454,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 10,
       "subject": "prasuti-tantra",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.10.57"
+      ],
       "prompt": "According to Sushruta, 'मातुः कुक्षिं न पूरयति मन्दं स्पन्दते च' is said in the context of —————.",
       "options": [
         "Leena garbha",
@@ -2369,6 +2491,14 @@
           "q_no": 55,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.10.57",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -3538,14 +3668,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 15,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.NI.15.37"
+      ],
       "prompt": "According to Vagbhata which of the following is the synonym of “Ekayama”?",
       "options": [
         "Apatanaka",
@@ -3573,6 +3705,14 @@
           "q_no": 83,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.NI.15.37",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) ekayam and answer term(s) ardit"
         }
       ]
     },
@@ -3753,14 +3893,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 8,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.8.26"
+      ],
       "prompt": "Match List I with List II : (According to Sushruta)\n\nList I\n(A) Jalauka Avacharana\n(B) Prachchhana Karma\n(C) Siravedhana\n(D) Shringa – Alabu Prayoga\n\nList II\n(I) Tvacha Sthitha Rakta Dushti\n(II) Angavyapaka Rakta Dushti\n(III) Pindita Rakta Dushti\n(IV) Avagadha Rakta Dushti\n\nChoose the correct answer from the options given below :",
       "options": [
         "(A)-(IV), (B)-(III), (C)-(II), (D)-(I)",
@@ -3788,6 +3930,14 @@
           "q_no": 88,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.8.26",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens angavyapak, avagadh, jalauk, pindit, tvac (score 40.4, margin 22.7, grantha named in prompt)"
         }
       ]
     },
@@ -3925,14 +4075,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 31,
       "subject": "rasashastra-bhaishajya",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.31.11"
+      ],
       "prompt": "According to ‘Sushrut Samhita’, which of the following ‘Snehapaka’ is indicated for ‘Karnapurana’?",
       "options": [
         "Mridu Paka",
@@ -3960,6 +4112,14 @@
           "q_no": 92,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.31.11",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens karnapuran, khar, snehapak (score 22.3, margin 13.4, grantha named in prompt)"
         }
       ]
     },
@@ -4054,14 +4214,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 12,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.12.11"
+      ],
       "prompt": "Match List I with List II : (According to Sushruta)\n\nList I (Type of Ashmari)\n(A) Vataj Ashmari\n(B) Pittaj Ashmari\n(C) Shleshmaj Ashmari\n(D) Shukraj Ashmari\n\nList II (Features)\n(I) Madhukapushpa Varna\n(II) Testicular Swelling\n(III) Madhu Varna\n(IV) Kadambpushpavat\n\nChoose the correct answer from the options given below :",
       "options": [
         "(A)-(II), (B)-(IV), (C)-(I), (D)-(III)",
@@ -4089,6 +4251,14 @@
           "q_no": 95,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.12.11",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens pittaj, slesmaj, vataj (score 21.1, margin 4.4, grantha named in prompt)"
         }
       ]
     },
@@ -4226,14 +4396,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 6,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.6.15"
+      ],
       "prompt": "According to Sushruta, “Nimnamadhya” is the feature of which of the following?",
       "options": [
         "Vidarika Prameha Pidaka",
@@ -4261,6 +4433,14 @@
           "q_no": 99,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.6.15",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) nimnamadhy and answer term(s) prameh, saravik"
         }
       ]
     },
@@ -4398,14 +4578,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 9,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.UT.9.20"
+      ],
       "prompt": "In which of the following disease ‘Pushpa Kasisa Anjana’ is specially mentioned by Acharya Vagbhata?",
       "options": [
         "Lagana",
@@ -4433,6 +4615,14 @@
           "q_no": 103,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.UT.9.20",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Pushpa-kasisa anjana (AH)"
         }
       ]
     },
@@ -4570,14 +4760,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 18,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.18.1"
+      ],
       "prompt": "Consider the following statements related to Kriyakalpa.\n\n(A) Sushruta has explained 5 types of netra kriyakalpas.\n(B) Sharagandhara has explained 7 types of Netra Kriyakalpas.\n(C) Kriyakalpas are explained only by Sushruta.\n(D) Kriyakalpas are therapeutic procedures explained by Sushruta and Vagbhata.\n(E) Kriyakalpas are the major para surgical procedures.\n\nChoose the correct answer from the options given below :",
       "options": [
         "(A), (B) and (E) are correct",
@@ -4605,6 +4797,14 @@
           "q_no": 107,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.18.1",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kriyakalp, kriyakalpas (score 19.3, margin 4.7, grantha named in prompt)"
         }
       ]
     },

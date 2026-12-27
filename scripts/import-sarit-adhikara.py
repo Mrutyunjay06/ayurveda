@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Convert SARIT TEI Chakradatta / Siddhayoga / Rasa Ratna Samuccaya to draft chapter JSONs.
+"""Convert SARIT TEI Chakradatta / Siddhayoga / Rasa Ratna Samuccaya / Rasarnava to draft chapter JSONs.
 
-Usage: python3 scripts/import-sarit-adhikara.py <chakradatta|siddhayoga|rasaratnasamuccaya|rasaratnasamuccaya-ayuryog>
+Usage: python3 scripts/import-sarit-adhikara.py <chakradatta|siddhayoga|rasaratnasamuccaya|rasaratnasamuccaya-ayuryog|rasarnava>
 Output: staging/drafts/<grantha>/chapter-XX.json (then scripts/import-samhita.mjs gate per chapter).
 
 Licences verified in TEI headers 2026-12-27:
@@ -22,6 +22,24 @@ Licences verified in TEI headers 2026-12-27:
   (ERC grant 639363, data entry Aurorachana Auroville, TEI encoding
   Liudmila Olalde); clarification email sent to SARIT 2026-12-27, imported
   pending reply, takedown-ready. No CC licence claimed for those chapters.
+- rasarnava.xml: Copyright Oliver Hellwig and SARIT, CC BY-SA 4.0 (2021),
+  transcribing Rasarnava ed. Praphulla Chandra Ray & Harishchandra Kaviratna,
+  Asiatic Society of Bengal, Calcutta 1910; machine-readable version by Oliver
+  Hellwig (Digital Corpus of Sanskrit). IAST-native bare l lines (no lg):
+  patalas 1-12 verse ends marked by xml:id on final ardha (9 verses only by
+  embedded Ras_<patala>.<verse> markers, 6 sub-numbered verses x:1/x:2);
+  patalas 13-18 every line xml:id RA_<patala>.<verse>.<line>. Editorial
+  topic notes (German/English marked, plus unmarked Sanskrit topic prefixes)
+  are prefixed to mula lines in patalas 13-18: RASARNAVA_TOPIC_EXCISIONS is
+  the explicit excision table (117 lines); each excised prefix is preserved
+  verbatim in that verse's notes, never silently deleted. Identification is
+  by metre: excision leaves a complete 16-syllable ardha (16.68.1: 30, as
+  68.2; 15.72.1 '???' is zero-syllable). Mantra bijas (14.22.2, 14.23),
+  other-metre verses (16.67, 17.46, 18.14, 18.177-178) and mula 'a'
+  (18.39) were checked and NOT excised. Speaker rubrics go to notes,
+  patala headings to chapter summary, patala 6 colophon excluded from mula
+  and quoted in chapter summary. 18 patalas, 2,318 distinct verse numbers,
+  2,324 records (6 sub-numbered extra records).
 Mula only, draft everywhere, verbatim verse numbers, duplicates ID-suffixed.
 """
 import importlib.util, json, re, sys, unicodedata
@@ -250,5 +268,284 @@ def convert(cfg):
         print(adhyaya, "tei_n", tei_n, len(shlokas))
     print(cfg["grantha"], "chapters", len(chapters), "records", total)
 
+# Explicit topic-note excision table for Rasarnava patalas 13-18:
+# TEI line xml:id -> editorial topic-note prefix excised from mula,
+# preserved verbatim in the verse notes. See docstring for method.
+RASARNAVA_TOPIC_EXCISIONS = {
+    'RA_13.8.1': 'mūlabandhana',
+    'RA_13.11': 'kṣaṇabandha',
+    'RA_13.15': 'drutimelana mit divyauṣadhis',
+    'RA_13.17.1': 'melana von druti und rasa',
+    'RA_13.18.1': 'sarvadvandvamelāpana',
+    'RA_13.19.1': 'loha-, drutimelāpana',
+    'RA_13.20.1': 'koṭivedhirasa',
+    'RA_13.27.1': 'Erlangen von viṣṇutva durch drutis',
+    'RA_13.28.1': 'stambhana verschiedener Metalle',
+    'RA_14.2.1': 'rasabandhana, -jāraṇa mit strīrajas',
+    'RA_14.9.1': 'saṃkalikā',
+    'RA_14.15.1': 'vedhitva',
+    'RA_14.38.1': 'vajrabandha',
+    'RA_14.47.1': 'lohadehakrāmakaguṭikā',
+    'RA_14.49.1': 'rasabandhana',
+    'RA_14.56.1': 'Entfernen von grauen Haaren durch vajrabhasma',
+    'RA_14.57.1': 'khoṭa aus abhraka usw. -> Langlebigkeit',
+    'RA_14.84.1': 'Einsatz dieses bhasmasūtas f￼r śulbavedha',
+    'RA_14.86.1': 'melana von bhasmasūta und nāga',
+    'RA_14.89.1': 'mit diesem Produkt: śulba -> kanaka',
+    'RA_14.92.1': 'śulbavedha mit mṛtapārada',
+    'RA_14.98.1': 'vaṅgavedha mit sūtabhasma (1)',
+    'RA_14.107.2': 'śulbavedha mit mṛtavaṅga',
+    'RA_14.111.1': 'tārāriṣṭavedha',
+    'RA_14.115.1': 'vaṅgastambhana mit mṛtavajra',
+    'RA_14.121.1': 'siddharasa (?)',
+    'RA_14.126.1': 'Herstellung von gutem Silber durch Beimischung von Zinn',
+    'RA_14.130.1': 'vaṅgastambhana mit bhasmasūta',
+    'RA_14.132.1': 'nāgavedha mit mṛtasūta',
+    'RA_14.140.1': 'candrārkarañjana mit vajrabhasma',
+    'RA_14.149.1': 'sarvadvandvamelāpana',
+    'RA_14.150.1': 'hemadvandva',
+    'RA_14.152.1': 'vajramelāpaka, tejaspuṅkha (?)',
+    'RA_14.156.1': 'vajrahemamelana',
+    'RA_14.158.1': 'vajrahemamelana',
+    'RA_14.159.1': 'vajrahemamelana',
+    'RA_14.161.1': 'vajrahemamelana',
+    'RA_14.163.1': 'drutabandha',
+    'RA_14.168.1': 'ratnadruti-rasa-melana',
+    'RA_15.2.2': 'vedha mit vaikrānta',
+    'RA_15.7.1': 'vaikrāntajāraṇa (?)',
+    'RA_15.12.1': 'śvetavaikrānta -> agnisaharasa -> vedha, gegen jarā etc.',
+    'RA_15.22.1': 'kṛṣṇavaikrānta -> khoṭa -> sarvalohavedha',
+    'RA_15.26.1': 'eben hergestellter Stoff -> sarvalohavedha',
+    'RA_15.28.2': 'eben hergestellter Stoff -> sarvalohavedha',
+    'RA_15.30': 'pīta = rakta, kṛṣṇa',
+    'RA_15.38.6': 'rasabandhana -> bhūmicchidradarśana',
+    'RA_15.45.2': 'eben hergest. Produkt (?) -> bandhana, Verzehr -> koṭivedhirasa',
+    'RA_15.48.1': 'vedha mit kānta',
+    'RA_15.51.1': 'rasakhoṭa -> schrittweiser vedha bis hin zu Gold',
+    'RA_15.63.1': 'rasabandha',
+    'RA_15.70.2': 'ghoṣavedha',
+    'RA_15.78.1': 'aṣṭaloha-kanaka-vedha',
+    'RA_15.80.1': 'Weiterverarbeitung des Prod. -> Langlebigkeit, G\ufff6ttlichkeit',
+    'RA_15.83.1': 'vaṅgastambhana',
+    'RA_15.86.1': 'gandhapiṣṭikā',
+    'RA_15.89.1': 'gandhapiṣṭikā',
+    'RA_15.99.1': 'nāgamāraṇa mit gandhapiṣṭi',
+    'RA_15.102.1': 'Weiterverarbeitung von nāgabhasma -> kanaka',
+    'RA_15.107.1': 'kramavedha mit mṛtarasa',
+    'RA_15.110.1': 'piṣṭī aus haritāla und gandha -> khoṭa',
+    'RA_15.112.1': 'piṣṭī aus nāga, sūta und manaḥśilā -> khoṭa',
+    'RA_15.113.1': 'piṣṭī aus heman und gandha -> khoṭa',
+    'RA_15.115.1': 'Weiterverarbeitung dieses khoṭas -> khoṭa',
+    'RA_15.119.1': 'Weiterverarbeitung dieses khoṭas -> koṭivedhirasa',
+    'RA_15.124.1': 'rasakhoṭa mit palāśa-ￖl',
+    'RA_15.125.1': 'vedha nach piṣṭīstambhana',
+    'RA_15.133.1': 'khoṭa aus versch. Stoffen',
+    'RA_15.146.1': 'vedha',
+    'RA_15.148.1': 'rasapiṣṭikā',
+    'RA_15.150.1': 'rasakhoṭa',
+    'RA_15.157.1': 'rasakhoṭa',
+    'RA_15.165.1': 'nigalabandha',
+    'RA_15.178.1': 'nigala',
+    'RA_15.180.1': 'versch. Arten von nigala',
+    'RA_15.200.1': 'Herstellung eines bubhukṣitarasas',
+    'RA_15.206.1': 'udghāṭa',
+    'RA_16.2.2': 'pāradadrāvaṇa',
+    'RA_16.6.1': 'rasadrāvaṇa und -jāraṇa',
+    'RA_16.10.1': 'sūtajāraṇa',
+    'RA_16.16.1': 'drāvaṇa von Juwelen',
+    'RA_16.17.1': 'sūtajāraṇa',
+    'RA_16.20.1': 'khoṭajāraṇa',
+    'RA_16.22.1': 'baddhahemajāraṇa',
+    'RA_16.28': 'kāpālirañjana',
+    'RA_16.31.1': 'Weiterverarbeitung: Transformation in Gold (kāpālikayoga)',
+    'RA_16.35.1': 'rañjana nach verschiedenen Methoden',
+    'RA_16.45.1': 'tārarañjana',
+    'RA_16.47.1': 'hemarañjana',
+    'RA_16.50.1': 'hemarañjana',
+    'RA_16.60.1': 'Herstellung eines khoṭas, rañjana',
+    'RA_16.68.1': 'Herstellung von koṭivedhirasa (?)',
+    'RA_16.77.2': 'kalkavedha',
+    'RA_16.89.1': 'mahālatāḥ',
+    'RA_17.2.2': 'Herstellung eines vedhakas mit versch. sāraṇa-Prozeduren',
+    'RA_17.6.1': 'pāradakrāmaṇa',
+    'RA_17.7.1': 'krāmaṇa',
+    'RA_17.8.1': 'krāmaṇa',
+    'RA_17.9.1': 'krāmaṇa',
+    'RA_17.11.1': 'rasakrāmaṇa',
+    'RA_17.12.1': 'rasakrāmaṇa',
+    'RA_17.13.1': 'rasakrāmaṇa',
+    'RA_17.14': 'rasakrāmaṇa',
+    'RA_17.25.1': 'silver:: rañjana:: black',
+    'RA_17.28.1': 'silver:: rañjana:: removing whiteness',
+    'RA_17.52.1': 'gold:: rañjana:: black; extraction from silver',
+    'RA_17.89': 'tāradala',
+    'RA_17.108.1': 'mṛdūkaraṇa (gen.)',
+    'RA_17.113.1': 'candrārka:: mṛdūkaraṇa',
+    'RA_17.117.1': 'gold:: rañjana:: red',
+    'RA_17.120.1': 'gold:: vedha:: pāṇḍura => divya (improvement of colour)',
+    'RA_17.130.1': 'varṇapuṭa (?)',
+    'RA_17.152': 'śatāṃśavidhi',
+    'RA_17.159.1': 'lead => gold, vedha with mercury',
+    'RA_18.13.1': 'rasāyana (cont.)',
+    'RA_18.120.1': 'kakārāṣṭaka',
+    'RA_15.72.1': '???',
+}
+# Excisions whose Sanskrit prefix could conceivably be mula (gerund/topic
+# ambiguity); flagged uncertain in verse notes pending 1910 print check.
+RASARNAVA_UNCERTAIN_EXCISIONS = {'RA_14.9.1', 'RA_14.15.1', 'RA_15.146.1', 'RA_15.178.1'}
+
+RASARNAVA_SOURCE_CH = (
+    "SARIT TEI rasarnava.xml (CC BY-SA 4.0; Copyright Oliver Hellwig and SARIT, "
+    "github.com/INDOLOGY/SARIT-corpus, retrieved 2026-12-27) transcribing Rasarnava, "
+    "ed. Praphulla Chandra Ray and Harishchandra Kaviratna, Asiatic Society of Bengal, "
+    "Calcutta 1910; machine-readable version by Oliver Hellwig (Digital Corpus of Sanskrit); "
+    "mula IAST as transcribed, Devanagari by deterministic transliteration, pada_breaks from "
+    "TEI l lines, verbatim verse numbers; editorial topic notes prefixed to mula lines in "
+    "patalas 13-18 excised to per-verse notes (explicit excision table in converter, "
+    "metre-verified, uncertain cases flagged); speaker rubrics moved to notes, patala "
+    "headings to chapter summary, colophon excluded from mula; no commentary or translation "
+    "copied; draft pending 1910 print verification. Licensing: mula public domain; "
+    "SARIT transcription CC BY-SA 4.0.")
+RASARNAVA_SOURCE_V = "SARIT TEI rasarnava.xml (CC BY-SA 4.0) — draft, pending 1910 print verification"
+XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+
+def _ra_syllables(s):
+    return len(re.findall(r"ai|au|[aāiīuūṛṝḷeo]", s.lower()))
+
+def _ra_clean_line(text):
+    s = clean(text)
+    s = re.sub(r"\s*\((?:RA_)?[\d.:]+\)\s*$", "", s)          # trailing TEI ref
+    s = re.sub(r"\s*\|\|\s*Ras_\d+\.\d+\s*(?:\|\||/\*)\s*$", " ||", s)  # embedded marker
+    return clean(s)
+
+def convert_rasarnava():
+    tree = ET.parse(ROOT / "staging/raw/sarit/rasarnava.xml")
+    body = tree.getroot().find(f".//{NS}body")
+    divs = body.findall(f"{NS}div")
+    assert [d.get("n") for d in divs] == [str(i) for i in range(1, 19)], [d.get("n") for d in divs]
+    outdir = ROOT / "staging/drafts/rasarnava"; outdir.mkdir(parents=True, exist_ok=True)
+    total = 0; excised = 0
+    for div in divs:
+        patala = int(div.get("n"))
+        kids = list(div)
+        heading = clean("".join(kids[0].itertext()))  # head, or heading l in patalas 2-7
+        extra = []
+        raw_records = []  # (verse_number, id_suffix, [(xml_id, iast_line)], notes)
+        if patala <= 12:
+            cur, speakers = [], []
+            for c in kids[1:]:
+                tag = c.tag.replace(NS, "")
+                text = clean("".join(c.itertext()))
+                if tag == "p":
+                    speakers.append(text); continue
+                assert tag == "l", (patala, tag, text)
+                if not text:
+                    extra.append("Empty TEI l element in source ignored."); continue
+                if text.startswith("iti śrīpārvatīparameśvarasaṃvāde"):
+                    extra.append(f"Colophon excluded from mula, verbatim: {text}"); continue
+                cur.append((c.get(XML_ID), text))
+                xid = c.get(XML_ID) or ""
+                m_id = re.fullmatch(rf"RA_{patala}\.(\d+)(?:\.(\d+))?", xid)
+                m_emb = re.search(rf"\|\|\s*Ras_{patala}\.(\d+)\s*(?:\|\||/\*)", text)
+                if not (m_id or m_emb):
+                    continue
+                notes = [f"Speaker rubric in TEI before verse, not mula: {s}." for s in speakers]
+                speakers = []
+                if m_id and m_id.group(2):  # sub-numbered verse x:1 / x:2
+                    verse = f"{m_id.group(1)}:{m_id.group(2)}"
+                    suffix = f"{m_id.group(1)}-{m_id.group(2)}"
+                    notes.append(f"Sub-numbered verse {verse} verbatim from TEI (xml:id {xid}); "
+                                 f"ID uses {suffix} as canonical ID pattern allows no colon.")
+                elif m_id:
+                    verse = suffix = m_id.group(1)
+                else:
+                    verse = suffix = m_emb.group(1)
+                    notes.append(f"Verse number from embedded Ras_{patala}.{verse} marker in TEI "
+                                 "line (no xml:id in source); retained verbatim.")
+                if any("/*" in t for _, t in cur):
+                    notes.append("TEI /* comment markers stripped from mula lines; flagged for print check.")
+                raw_records.append((verse, suffix, cur, notes)); cur = []
+            assert not cur, (patala, cur)
+            assert not speakers, (patala, speakers)
+        else:
+            groups, order = {}, []
+            for c in kids[1:]:
+                tag = c.tag.replace(NS, "")
+                text = clean("".join(c.itertext()))
+                if tag == "l" and not text:
+                    extra.append("Empty TEI l element in source ignored."); continue
+                xid = c.get(XML_ID) or ""
+                m = re.fullmatch(rf"RA_{patala}\.(\d+)(?:\.(\d+))?", xid)
+                assert m, (patala, tag, xid, text)
+                verse = m.group(1)
+                if verse not in groups:
+                    groups[verse] = ([], []); order.append(verse)
+                lines, notes = groups[verse]
+                if tag == "p":
+                    notes.append(f"Speaker rubric in TEI before verse, not mula: "
+                                 f"{_ra_clean_line(text).rstrip('/').strip()}.")
+                else:
+                    assert tag == "l", (patala, tag, text)
+                    lines.append((xid, text))
+            for verse in order:
+                lines, notes = groups[verse]
+                raw_records.append((verse, verse, lines, notes))
+        shlokas = []
+        for verse, suffix, raw_lines, notes in raw_records:
+            iast_lines = []
+            for xid, text in raw_lines:
+                line = _ra_clean_line(text)
+                line = clean(line.replace("/*", ""))
+                if xid in RASARNAVA_TOPIC_EXCISIONS:
+                    prefix = RASARNAVA_TOPIC_EXCISIONS[xid]
+                    assert line.startswith(prefix + " "), (xid, prefix, line)
+                    line = clean(line[len(prefix):])
+                    excised += 1
+                    uncertain = (" UNCERTAIN: prefix could conceivably be mula; verify against "
+                                 "1910 print." if xid in RASARNAVA_UNCERTAIN_EXCISIONS else "")
+                    notes.append(f"Editorial topic note excised from mula and preserved here: "
+                                 f"'{prefix}' (TEI line {xid}; remainder is a metrically complete "
+                                 f"ardha).{uncertain}")
+                iast_lines.append(line)
+            assert iast_lines and all(iast_lines), (patala, verse, iast_lines)
+            if len(iast_lines) != 2:
+                notes.append(f"TEI groups {len(iast_lines)} ardha/mantra line(s) under this verse "
+                             "number; retained as sourced, not split or renumbered.")
+            if any(_ra_syllables(x) not in (15, 16, 17, 20, 22, 23, 24, 30, 31) for x in iast_lines):
+                notes.append("Includes mantra/prose line(s) grouped with this verse in TEI; "
+                             "retained verbatim in mula, flagged for print check.")
+            pada = [iast_to_devanagari(x.replace("'", "ऽ")) for x in iast_lines]
+            shlokas.append({
+                "id": f"RA.PA.{patala}.{suffix}", "grantha": "rasarnava", "sthana": "patala",
+                "adhyaya": patala, "verse_number": verse, "sort_order": len(shlokas) + 1,
+                "meter": "Padya", "sanskrit_devanagari": "\n".join(pada),
+                "transliteration": "\n".join(iast_lines), "pada_breaks": pada,
+                "source_edition": RASARNAVA_SOURCE_V, "verification_status": "draft",
+                "notes": " ".join(notes),
+            })
+        summary = (f"Rasarnava patala {patala} of 18 from SARIT TEI (CC BY-SA 4.0; Ray & Kaviratna, "
+                   f"Calcutta 1910). TEI heading verbatim: {heading}. Draft mula only; editorial "
+                   "topic notes in patalas 13-18 excised to per-verse notes.")
+        if extra:
+            summary += " " + " ".join(extra)
+        chapter = {
+            "schema_version": "1.0.0", "grantha": "rasarnava", "grantha_code": "RA",
+            "sthana": "patala", "sthana_code": "PA", "adhyaya": patala,
+            "title_en": f"Patala {patala}", "title_sanskrit": f"पटलः {patala}",
+            "summary_note": summary, "source_edition": RASARNAVA_SOURCE_CH,
+            "verification_status": "draft", "total_expected_verses": len(shlokas),
+            "is_sample_subset": False, "updated_at": "2026-12-27T00:00:00Z", "shlokas": shlokas,
+        }
+        (outdir / f"chapter-{patala:02d}.json").write_text(
+            unicodedata.normalize("NFC", json.dumps(chapter, ensure_ascii=False, indent=2)) + "\n",
+            encoding="utf-8")
+        total += len(shlokas)
+        print(patala, len(shlokas))
+    assert excised == len(RASARNAVA_TOPIC_EXCISIONS), (excised, len(RASARNAVA_TOPIC_EXCISIONS))
+    print("rasarnava chapters 18 records", total, "topic-note excisions", excised)
+
 if __name__ == "__main__":
-    convert(CONFIGS[sys.argv[1]])
+    if sys.argv[1] == "rasarnava":
+        convert_rasarnava()
+    else:
+        convert(CONFIGS[sys.argv[1]])

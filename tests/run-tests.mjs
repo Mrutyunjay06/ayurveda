@@ -1494,9 +1494,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.35.0 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.36.0 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.35.0');
+  assert.equal(exp.app_version, '3.36.0');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2062,13 +2062,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.35.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.36.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.35.0');
+  assert.equal(dbMod.APP_VERSION, '3.36.0');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2305,12 +2305,12 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.35.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
+await test('v3.36.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.35.0');
+  assert.equal(pkg.version, '3.36.0');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
 
@@ -3039,6 +3039,37 @@ await test('v3.33 UI: home search/continue first, collapsed groups, plain words,
   );
   assert.ok(practiceJs.includes('See source shloka'), 'source button label');
   assert.ok(appJs.includes('source-highlight'), 'reader highlights source verse');
+});
+
+await test('v3.36 IAST toggle: default off, clear On/Off toolbar+sticky toggle, verse+tika gated, persisted, translation unchanged', async () => {
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  const dbMod = await import('../assets/js/db.js');
+
+  // Default: Devanagari only
+  assert.equal(dbMod.DEFAULT_SETTINGS.showTransliteration, false, 'IAST must default off');
+
+  // Clear labelled toggle in reader toolbar and sticky pill, pressed state exposed
+  for (const id of ['btn-quick-translit', 'btn-sticky-translit']) {
+    assert.ok(appJs.includes(`id="${id}"`), `missing IAST toggle ${id}`);
+  }
+  assert.ok(appJs.includes("IAST: ${state.settings.showTransliteration ? 'On' : 'Off'}"), 'toggle label must show IAST On/Off');
+  assert.ok(appJs.includes('aria-label="IAST transliteration"'), 'toggle needs an accessible label');
+  assert.ok(appJs.includes('aria-pressed="${Boolean(state.settings.showTransliteration)}"'), 'toggle needs aria-pressed state');
+
+  // Verse and tika IAST only render when the setting is on
+  assert.ok(appJs.includes('state.settings.showTransliteration && shloka.transliteration'), 'verse IAST gated by setting');
+  assert.ok(appJs.includes('data-iast="verse"'), 'verse IAST block tagged');
+  assert.ok(appJs.includes('state.settings.showTransliteration && r.text_iast'), 'tika IAST gated by setting (and non-empty)');
+  assert.ok(appJs.includes('data-iast="tika"'), 'tika IAST block tagged');
+
+  // Persisted across chapters/sessions via settings store, shared handler
+  assert.ok(appJs.includes("await saveSetting('showTransliteration', state.settings.showTransliteration)"), 'toggle must persist setting');
+  assert.ok(appJs.includes("getElementById('btn-sticky-translit')?.addEventListener('click', toggleTransliteration)"), 'sticky toggle wired');
+  assert.ok(appJs.includes("getElementById('btn-quick-translit')?.addEventListener('click', toggleTransliteration)"), 'toolbar toggle wired');
+
+  // Translation stays behind its own button/drawer, untouched by IAST toggle
+  assert.ok(appJs.includes('data-action="drawer-tab" data-tab="translation"'), 'translation button unchanged');
+  assert.ok(appJs.includes('data-action="drawer-tab" data-tab="tika"'), 'tika button unchanged');
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

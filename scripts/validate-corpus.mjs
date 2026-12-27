@@ -5,7 +5,7 @@
  *   2. Validates every chapter JSON under data/samhita/<grantha>/<sthana>/chapter-XX.json
  *      (including optional exam_tags and high_yield_hooks).
  *   3. Validates data/qbank/manifest.json and every shard under data/qbank/<exam>/<subject>.json,
- *      including unique question IDs, 4 options, correct_index bounds, SHA-256 hashes,
+ *      including unique question IDs, 4-5 options, correct_index bounds, SHA-256 hashes,
  *      and cross-checking shloka_refs against loaded chapter IDs.
  *
  * Usage:
@@ -617,11 +617,12 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
       errors.push(`${qCtx}: state_psc_tag must be null or non-empty string`);
     }
     if (!isNonEmptyString(q.prompt)) errors.push(`${qCtx}: prompt must be non-empty`);
-    if (!Array.isArray(q.options) || q.options.length !== 4 || !q.options.every(isNonEmptyString)) {
-      errors.push(`${qCtx}: options must be an array of exactly 4 non-empty strings`);
+    if (!Array.isArray(q.options) || ![4, 5].includes(q.options.length) || !q.options.every(isNonEmptyString)) {
+      errors.push(`${qCtx}: options must be an array of 4 or 5 non-empty strings`);
     }
-    if (!Number.isInteger(q.correct_index) || q.correct_index < 0 || q.correct_index > 3) {
-      errors.push(`${qCtx}: correct_index must be integer 0..3`);
+    if (!Number.isInteger(q.correct_index) || q.correct_index < 0 ||
+        (Array.isArray(q.options) && q.correct_index >= q.options.length)) {
+      errors.push(`${qCtx}: correct_index must be integer within options bounds`);
     }
     if (!isNonEmptyString(q.explanation)) errors.push(`${qCtx}: explanation must be non-empty`);
     if ('tika_note' in q && q.tika_note !== null && typeof q.tika_note !== 'string') {

@@ -50,7 +50,7 @@ const MODE_LABELS = {
   sr: 'Revision due',
 };
 
-const OPT_LETTERS = ['A', 'B', 'C', 'D'];
+const OPT_LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
 let allQuestionsCache = [];
 let qManifestCache = null;

@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T14:42:11.467Z",
-  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA/RK) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE).",
-  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL) bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs.",
+  "generated_at": "2026-12-27T14:47:31.013Z",
+  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA/RK/RH) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE).",
+  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL), Rasa Hridaya Tantra 19/19 bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
     {
       "id": "charaka",
@@ -10933,6 +10933,227 @@
           ]
         }
       ]
+    },
+    {
+      "id": "rasa-hridaya-tantra",
+      "code": "RH",
+      "title_en": "Rasa Hridaya Tantra",
+      "title_sanskrit": "रसहृदयतन्त्रम्",
+      "author": "Govindabhagavatpada",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Rasa Hridaya Tantra — 19/19 avabodhas from SARIT TEI (CC BY-SA 4.0; Kale & Daulatarama Rasashastri, Chaukhamba Orientalia, Varanasi 1989). Draft mula only; Mugdhāvabodhinī commentary excluded, editorial topic labels in per-verse notes.",
+      "total_chapters": 19,
+      "edition_provenance": {
+        "primary_edition": "Rasahridayatantra of Govindabhagavatpada with Mugdhāvabodhinī commentary of Caturbhuja Miśra, ed. Tryambaka Gurunatha Kale and Daulatarama Rasashastri, Chaukhamba Orientalia, Varanasi 1989 (Vidyavilas Ayurveda Series 5), via SARIT TEI govindabhagavatpada-rasahrdayatantra.xml (CC BY-SA 4.0, Copyright 2016-2018 SARIT; machine-readable version by Oliver Hellwig)",
+        "year": "1989",
+        "publisher": "Chaukhamba Orientalia, Varanasi (via SARIT)",
+        "verification_note": "Draft transcription; 19 avabodhas, 513 records; commentary excluded (base-text quotes only), topic labels in notes, colophons excluded; pending 1989 print verification."
+      },
+      "sthanas": [
+        {
+          "id": "avabodha",
+          "code": "AV",
+          "order": 1,
+          "title_en": "Avabodha",
+          "title_sanskrit": "अवबोधः",
+          "description": "Filed as avabodha chapters; IDs RH.AV.<avabodha>.<verse>.",
+          "chapter_count": 19,
+          "available_chapters": 19,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Avabodha 1",
+              "title_sanskrit": "अवबोधः 1",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-01.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "62bc459ee4827fc4158a3c285d1a78c8776f343751ae630a1ce83201da736a41",
+              "bytes": 40372
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Avabodha 2",
+              "title_sanskrit": "अवबोधः 2",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-02.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "6cb515e3c3cb0678f9b42a017e8fee574a2a8c9471d1d77b73c4f1b0a1410470",
+              "bytes": 25985
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Avabodha 3",
+              "title_sanskrit": "अवबोधः 3",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-03.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "6a1e2632c5ed62798d67e0fcea782655299bf5f38ee905123b16f2a1b08cc66a",
+              "bytes": 34523
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Avabodha 4",
+              "title_sanskrit": "अवबोधः 4",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-04.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "23b620899b93f673f8b868cd0fb12f764e950b2333d488d9eab9345d26c18a08",
+              "bytes": 33182
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Avabodha 5",
+              "title_sanskrit": "अवबोधः 5",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-05.json",
+              "verse_count": 58,
+              "verification_status": "draft",
+              "sha256": "5c8c8c86a3f3bc42669c92ce430cc88b90aff7f1c364a28a5055f8fa89615baf",
+              "bytes": 71168
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Avabodha 6",
+              "title_sanskrit": "अवबोधः 6",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-06.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "c11f2823fbdbe276b1f53d3b713ecf6eb59a9542284bf0b034560971de3b6169",
+              "bytes": 23359
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Avabodha 7",
+              "title_sanskrit": "अवबोधः 7",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-07.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "4c07e33daef0661afd5ba70e9c62742f9d6f9afed2245bf3e3bb1c2e16098d7a",
+              "bytes": 14119
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Avabodha 8",
+              "title_sanskrit": "अवबोधः 8",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-08.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "f63ac6e88d40b6e9d81bc74fdb86e1f1c563116e9031d88b64f5ac62401c8d13",
+              "bytes": 24733
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Avabodha 9",
+              "title_sanskrit": "अवबोधः 9",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-09.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "41d475ce5b09aa58c786ced4818ceba26977db2285cba21a89134ca31c3dfd33",
+              "bytes": 22028
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Avabodha 10",
+              "title_sanskrit": "अवबोधः 10",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-10.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "dcd8a2443fb9034eeb2bfcb4c508056d7d559952fdf36b9caf9dcc995a004fbd",
+              "bytes": 22699
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Avabodha 11",
+              "title_sanskrit": "अवबोधः 11",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-11.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "f2921036d4ca739cb198561ce009580b59394430d1adfc7a695b903f5f483e28",
+              "bytes": 17026
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Avabodha 12",
+              "title_sanskrit": "अवबोधः 12",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-12.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "3de53f173d07a9a3e0e9a7b2170d1d10eb812d0b78565f68e1d2fe7ef6f9b3e4",
+              "bytes": 16373
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Avabodha 13",
+              "title_sanskrit": "अवबोधः 13",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-13.json",
+              "verse_count": 8,
+              "verification_status": "draft",
+              "sha256": "75784eadc9110a04691921d1c753f0f33b98304ebdd184072e8c8b58f9dc7781",
+              "bytes": 10919
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Avabodha 14",
+              "title_sanskrit": "अवबोधः 14",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-14.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "ee0467c16917c5dd9e0adcfe05e9ee01ea9e162da89df975cb9d676bb5df6899",
+              "bytes": 22837
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Avabodha 15",
+              "title_sanskrit": "अवबोधः 15",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-15.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "3f12f8f76e3390cdaf7ab188a7cdbeb75721eba124eaac7e38fd9ab741ab4077",
+              "bytes": 21094
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Avabodha 16",
+              "title_sanskrit": "अवबोधः 16",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-16.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "69a10649ab2d8cc3eaa236963671380e223f2525a63fb46827c1c4c09217e4bf",
+              "bytes": 45130
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Avabodha 17",
+              "title_sanskrit": "अवबोधः 17",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-17.json",
+              "verse_count": 8,
+              "verification_status": "draft",
+              "sha256": "ef3c31ac42f8b10869133874809f25fdb5c2de108daf2e90c67fe0b1fa4bfdbd",
+              "bytes": 11071
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Avabodha 18",
+              "title_sanskrit": "अवबोधः 18",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-18.json",
+              "verse_count": 76,
+              "verification_status": "draft",
+              "sha256": "1955c7e6c52f8d37d945a9d08683514c058fcd7e1f489a0a3047bef34b69bea6",
+              "bytes": 90743
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Avabodha 19",
+              "title_sanskrit": "अवबोधः 19",
+              "path": "samhita/rasa-hridaya-tantra/avabodha/chapter-19.json",
+              "verse_count": 80,
+              "verification_status": "draft",
+              "sha256": "e17bb0279dbadd90671e92ed9a2a7fae431b0dfd549d1ad31f0633554408cde2",
+              "bytes": 93287
+            }
+          ]
+        }
+      ]
     }
   ],
   "tiers": [
@@ -11002,7 +11223,7 @@
       "id": "other_samhita",
       "label": "Other Samhitas & Nighantus",
       "status": "active",
-      "note": "Bhela Samhita bundled as draft (98/120 chapters); Chakradatta, Siddhayoga, Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending), Rasarnava (18/18) and Rasaratnakara Rasayana-khanda only (8 upadeshas, PARTIAL work) bundled as draft; remaining works Planned / Not yet bundled.",
+      "note": "Bhela Samhita bundled as draft (98/120 chapters); Chakradatta, Siddhayoga, Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending), Rasarnava (18/18) Rasaratnakara Rasayana-khanda only (8 upadeshas, PARTIAL work) and Rasa Hridaya Tantra (19/19 avabodhas) bundled as draft; remaining works Planned / Not yet bundled.",
       "works": [
         {
           "id": "kashyapa",
@@ -11074,6 +11295,13 @@
           "title_en": "Rasaratnakara (Rasayana-khanda)",
           "status": "optional",
           "note": "Bundled draft: PARTIAL work, Rasayana-khanda only, 8/8 upadeshas, 1,040 records from SARIT TEI (CC BY-SA 4.0, Acharya & Panashikara 1939); other khandas not imported.",
+          "phase": 3
+        },
+        {
+          "id": "rasa-hridaya-tantra",
+          "title_en": "Rasa Hridaya Tantra",
+          "status": "optional",
+          "note": "Bundled draft: 19/19 avabodhas, 513 records from SARIT TEI (CC BY-SA 4.0, Kale & Daulatarama 1989); Mugdhāvabodhinī commentary excluded.",
           "phase": 3
         }
       ]

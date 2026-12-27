@@ -427,6 +427,7 @@ function renderLibrary(route) {
             { id: 'rasa-ratna-samuccaya', label: 'RR' },
             { id: 'rasarnava', label: 'RA' },
             { id: 'rasaratnakara', label: 'RK' },
+            { id: 'rasa-hridaya-tantra', label: 'RH' },
           ]
             .map(
               (f) =>

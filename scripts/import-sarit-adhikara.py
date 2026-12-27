@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convert SARIT TEI Chakradatta / Siddhayoga / Rasa Ratna Samuccaya to draft chapter JSONs.
 
-Usage: python3 scripts/import-sarit-adhikara.py <chakradatta|siddhayoga|rasaratnasamuccaya>
+Usage: python3 scripts/import-sarit-adhikara.py <chakradatta|siddhayoga|rasaratnasamuccaya|rasaratnasamuccaya-ayuryog>
 Output: staging/drafts/<grantha>/chapter-XX.json (then scripts/import-samhita.mjs gate per chapter).
 
 Licences verified in TEI headers 2026-12-27:
@@ -16,8 +16,12 @@ Licences verified in TEI headers 2026-12-27:
   (chapters 1-17 and 22), CC BY-SA 3.0, Calcutta 1927. Scope here: ch 1-16
   (Hellwig divs) + full AYURYOG ch 17 and 22 only; commentaries in file are
   quote[@type!=base-text] and are excluded. IAST-native; Devanagari by
-  deterministic transliteration. Ch 18-21,23-30 exist in file (AYURYOG) but
-  are outside the approved scope/licence statement and are NOT imported.
+  deterministic transliteration. Ch 18-21,23-30 (AYURYOG) imported
+  separately 2026-12-27 via rasaratnasamuccaya-ayuryog mode: header licence
+  wording covers Hellwig ch.1-17,22 only; ch.17-30 digitised by AYURYOG
+  (ERC grant 639363, data entry Aurorachana Auroville, TEI encoding
+  Liudmila Olalde); clarification email sent to SARIT 2026-12-27, imported
+  pending reply, takedown-ready. No CC licence claimed for those chapters.
 Mula only, draft everywhere, verbatim verse numbers, duplicates ID-suffixed.
 """
 import importlib.util, json, re, sys, unicodedata
@@ -80,6 +84,27 @@ CONFIGS = {
      "references; chapters 18-21,23-30 not imported; no translation copied; draft pending 1927 print "
      "verification. Licensing: mula public domain; SARIT transcription CC BY-SA 3.0."),
    source_v="SARIT TEI vagbhata-rasaratnasamuccaya-comms.xml (CC BY-SA 3.0) — draft, pending 1927 print verification"),
+ "rasaratnasamuccaya-ayuryog": dict(
+   file="vagbhata-rasaratnasamuccaya-comms.xml", grantha="rasa-ratna-samuccaya", code="RR", kind="iast-ayuryog",
+   title_en="Rasa Ratna Samuccaya", title_sa="रसरत्नसमुच्चयः", author="Vagbhata (Rasashastra)",
+   total=30, summary="Rasa Ratna Samuccaya adhyaya {n} of 30 from SARIT TEI AYURYOG digitisation "
+     "(Calcutta 1927). TEI header licence wording (CC BY-SA 3.0) covers Hellwig chapters 1-17,22; "
+     "this chapter is AYURYOG/ERC-funded digitisation, licence clarification pending (email sent to "
+     "SARIT 2026-12-27), imported pending reply, takedown-ready. Commentaries excluded. Draft mula only.",
+   source_ch=("SARIT/AYURYOG TEI vagbhata-rasaratnasamuccaya-comms.xml transcribing Rasa Ratna Samuccaya, "
+     "Calcutta 1927 (Ashubodha Vidyabhushana & Nityabodha Vidyaratna), github.com/INDOLOGY/SARIT-corpus, "
+     "retrieved 2026-12-27. Chapters 17-30 digitised by AYURYOG, funded by the European Research Council "
+     "(ERC) under EU Horizon 2020 grant agreement No 639363; data entry Aurorachana, Auroville; TEI "
+     "encoding Liudmila Olalde. Attribution: AYURYOG, Aurorachana, Liudmila Olalde, SARIT. The TEI header "
+     "licence wording (CC BY-SA 3.0, Copyright Oliver Hellwig 2013-2017) covers chapters 1-17 and 22; "
+     "no CC licence is claimed for this chapter: licence clarification pending, clarification email sent "
+     "to SARIT 2026-12-27, imported pending reply, takedown-ready if SARIT/AYURYOG object. Base-text "
+     "quotes only, Bodhini/Tika commentary quotes excluded; mula IAST as transcribed, Devanagari by "
+     "deterministic transliteration, pada_breaks from TEI l lines, verbatim verse numbers from VRrs "
+     "references; no translation copied; draft pending 1927 print verification."),
+   source_v=("SARIT/AYURYOG TEI vagbhata-rasaratnasamuccaya-comms.xml, Rasa Ratna Samuccaya AYURYOG chapter "
+     "(ERC grant 639363; Aurorachana; Olalde) — licence clarification pending, takedown-ready; draft, "
+     "pending 1927 print verification")),
 }
 
 def deva_lines(lg, notes):
@@ -140,6 +165,16 @@ def convert(cfg):
     if cfg["kind"] == "devanagari":
         for seq, d in enumerate(divs, 1):
             chapters.append((seq, d.get("n"), d.findall(f"{NS}lg")))
+    elif cfg["kind"] == "iast-ayuryog":
+        # div index: ch18-21 at 18-21, ch23-30 at 24-31 (Hellwig Parts divs at 16,22 skipped)
+        sel = [(n, divs[n]) for n in (18, 19, 20, 21)] + [(n, divs[n + 1]) for n in range(23, 31)]
+        for adhyaya, d in sel:
+            assert d.get("n") == str(adhyaya), (adhyaya, d.get("n"))
+            lgs = []
+            for q in d.findall(f"{NS}quote"):
+                if q.get("type") == "base-text":
+                    lgs.extend(q.findall(f".//{NS}lg"))
+            chapters.append((adhyaya, str(adhyaya), lgs))
     else:
         sel = [(i + 1, divs[i]) for i in range(16)] + [(17, divs[17]), (22, divs[23])]
         for adhyaya, d in sel:

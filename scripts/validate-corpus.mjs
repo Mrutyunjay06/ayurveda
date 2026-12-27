@@ -558,6 +558,7 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
     'language',
     'pyq_kind',
     'pyq_occurrences',
+    'shloka_links',
   ]);
   const Q_ORIGIN_ENUM = new Set(['human', 'ai_assisted']);
   const Q_GOV_STATUS_ENUM = new Set(['draft', 'reviewed', 'verified', 'disputed', 'retired']);
@@ -714,6 +715,52 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
       }
     }
 
+
+    // shloka_links: provenance-carrying twin of shloka_refs (see docs/pyq-verse-linking.md).
+    // Optional for legacy shards, but when present it must mirror shloka_refs exactly.
+    if ('shloka_links' in q) {
+      const LINK_METHODS = new Set(['manual_existing', 'curated_override', 'explicit_ref',
+        'quoted_text', 'curated_rule', 'unique_cooccurrence', 'lexical_distinctive']);
+      const LINK_CONFIDENCE = new Set(['high', 'medium']);
+      const LINK_FIELDS = new Set(['ref', 'confidence', 'method', 'basis']);
+      if (!Array.isArray(q.shloka_links)) {
+        errors.push(`${qCtx}: shloka_links must be an array`);
+      } else {
+        const linkRefs = [];
+        q.shloka_links.forEach((lk, li) => {
+          const lCtx = `${qCtx}.shloka_links[${li}]`;
+          if (!isPlainObject(lk)) { errors.push(`${lCtx}: must be an object`); return; }
+          for (const k of Object.keys(lk)) {
+            if (!LINK_FIELDS.has(k)) errors.push(`${lCtx}: unexpected field "${k}"`);
+          }
+          if (!SHLOKA_ID_RE.test(String(lk.ref || ''))) {
+            errors.push(`${lCtx}: invalid ref "${lk.ref}"`);
+          } else {
+            linkRefs.push(lk.ref);
+            const [gCode, sCode, chNum] = lk.ref.split('.');
+            const chapterKey = `${gCode}.${sCode}.${chNum}`;
+            if (loadedChapterKeys && loadedChapterKeys.has(chapterKey) && knownShlokaIds && !knownShlokaIds.has(lk.ref)) {
+              errors.push(`${lCtx} [wrong_verse_link]: link ref "${lk.ref}" not found inside loaded chapter ${chapterKey}`);
+            }
+          }
+          if (!LINK_CONFIDENCE.has(lk.confidence)) {
+            errors.push(`${lCtx}: invalid confidence "${lk.confidence}" (expected high | medium)`);
+          }
+          if (!LINK_METHODS.has(lk.method)) {
+            errors.push(`${lCtx}: invalid method "${lk.method}"`);
+          }
+          if (!isNonEmptyString(lk.basis)) errors.push(`${lCtx}: basis must be non-empty`);
+        });
+        if (new Set(linkRefs).size !== linkRefs.length) {
+          errors.push(`${qCtx}: shloka_links contains duplicate refs`);
+        }
+        const refSet2 = new Set(Array.isArray(q.shloka_refs) ? q.shloka_refs : []);
+        if (linkRefs.length !== refSet2.size || linkRefs.some((r) => !refSet2.has(r))) {
+          errors.push(`${qCtx} [link_ref_mismatch]: shloka_links refs must exactly equal shloka_refs`);
+        }
+      }
+    }
+
     const effectiveStatus = q.status || (q.verification_status === 'ai_assisted' ? 'draft' : q.verification_status);
     const effectiveOrigin = q.origin || (q.verification_status === 'ai_assisted' ? 'ai_assisted' : 'human');
 
@@ -726,6 +773,53 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
   });
 
   return { count: shard.questions.length, verified, draft, aiAssisted };
+}
+
+
+export function validateHeatMap(heat, context, errors, expectedTotal = null) {
+  if (!isPlainObject(heat)) { errors.push(`${context}: must be an object`); return; }
+  for (const k of ['schema_version', 'generated_by', 'notes', 'total_questions',
+                   'linked_questions', 'linked_by_exam', 'total_by_exam',
+                   'links_by_method', 'chapters']) {
+    if (!(k in heat)) errors.push(`${context}: missing required field "${k}"`);
+  }
+  if (!Number.isInteger(heat.total_questions) || heat.total_questions < 0) {
+    errors.push(`${context}: total_questions must be a non-negative integer`);
+  }
+  if (!Number.isInteger(heat.linked_questions) || heat.linked_questions < 0 ||
+      heat.linked_questions > heat.total_questions) {
+    errors.push(`${context}: linked_questions must be an integer between 0 and total_questions`);
+  }
+  if (expectedTotal !== null && heat.total_questions !== expectedTotal) {
+    errors.push(`${context}: total_questions (${heat.total_questions}) != qbank question count (${expectedTotal}); rerun scripts/link-pyq-verses.py`);
+  }
+  const sumVals = (o) => (isPlainObject(o) ? Object.values(o).reduce((a, b) => a + (Number.isInteger(b) ? b : NaN), 0) : NaN);
+  if (sumVals(heat.linked_by_exam) !== heat.linked_questions) {
+    errors.push(`${context}: linked_by_exam must sum to linked_questions`);
+  }
+  if (sumVals(heat.total_by_exam) !== heat.total_questions) {
+    errors.push(`${context}: total_by_exam must sum to total_questions`);
+  }
+  if (!Array.isArray(heat.chapters)) { errors.push(`${context}: chapters must be an array`); return; }
+  let prev = Infinity;
+  heat.chapters.forEach((h, i) => {
+    const hCtx = `${context}.chapters[${i}]`;
+    if (!isPlainObject(h)) { errors.push(`${hCtx}: must be an object`); return; }
+    if (!VALID_GRANTHAS.has(h.grantha)) errors.push(`${hCtx}: invalid grantha "${h.grantha}"`);
+    if (!STHANA_ID_RE.test(String(h.sthana || ''))) errors.push(`${hCtx}: invalid sthana "${h.sthana}"`);
+    if (!Number.isInteger(h.adhyaya) || h.adhyaya < 1) errors.push(`${hCtx}: adhyaya must be a positive integer`);
+    if (!/^[A-Z]{2}\.[A-Z]{2,3}\.\d+$/.test(String(h.chapter_ref || ''))) {
+      errors.push(`${hCtx}: invalid chapter_ref "${h.chapter_ref}"`);
+    }
+    if (!Number.isInteger(h.linked_questions) || h.linked_questions < 1) {
+      errors.push(`${hCtx}: linked_questions must be a positive integer`);
+    } else {
+      if (h.linked_questions > prev) errors.push(`${hCtx}: chapters must be sorted by linked_questions descending`);
+      prev = h.linked_questions;
+      if (sumVals(h.by_exam) !== h.linked_questions) errors.push(`${hCtx}: by_exam must sum to linked_questions`);
+      if (sumVals(h.by_year) !== h.linked_questions) errors.push(`${hCtx}: by_year must sum to linked_questions`);
+    }
+  });
 }
 
 export function validateCorpus({
@@ -1130,6 +1224,16 @@ export function validateCorpus({
           }
         }
       }
+    }
+  }
+
+  const heatMapPath = path.join(qbankDir, 'heat-map.json');
+  if (fs.existsSync(heatMapPath)) {
+    try {
+      validateHeatMap(JSON.parse(fs.readFileSync(heatMapPath, 'utf8')),
+        'data/qbank/heat-map.json', errors, questionCount || null);
+    } catch (err) {
+      errors.push(`Invalid JSON in data/qbank/heat-map.json: ${err.message}`);
     }
   }
 

@@ -399,14 +399,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 11,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.11.9"
+      ],
       "prompt": "Match the List I with List II and select the correct answer using the code given below the lists : List I (Type of Prameha) — A. Udakameha B. Śanairmeha C. Haridrāmeha D. Vasāmeha E. Kṣaudrameha ; List II (Drug/treatment of choice as per Ācārya Suśruta) — 1. Khadirakaṣāyam 2. Rājavṛkṣakaṣāyam 3. Khadirakramukakaṣāyam 4. Pārijātakaṣāyam 5. Agnimanthakaṣāyam Code : A B C D E",
       "options": [
         "1 2 3 4 5",
@@ -434,6 +436,14 @@
           "q_no": 10,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.11.9",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens agnimanthakasay, haridrameh, khadirakasay, ksaudrameh, parijatakasay, rajavrksakasay, sanairmeh, vasameh (score 74.6, margin 55.6, grantha named in prompt)"
         }
       ]
     },
@@ -657,14 +667,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.3.342"
+      ],
       "prompt": "According to Ācārya Caraka, Punarāvartaka Jvara caused by Guru, abhiṣyandī and asātmya bhojana is treated by",
       "options": [
         "Yāpana Basti",
@@ -693,6 +705,14 @@
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.3.342",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens abhisyand, asatmy, bhojan, langhan (score 30.4, margin 3.8, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -700,14 +720,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 16,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.16.26"
+      ],
       "prompt": "According to Ācārya Caraka, which one of the following is the correct sequence of treatment for “Atatvābhiniveśa”?",
       "options": [
         "Snehana-Svedana – Pañcakarma – Saṃsarjana krama – Medhya anna-pāna sevana",
@@ -735,6 +757,14 @@
           "q_no": 17,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.16.26",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens samsarjan, snehan, svedan (score 17.8, margin 5.4, grantha named in prompt)"
         }
       ]
     },
@@ -1087,14 +1117,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 2,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.UT.2.138"
+      ],
       "prompt": "The ‘Ulbaka Roga’ belongs to which one of the following types of diseases?",
       "options": [
         "Sahaja",
@@ -1122,6 +1154,14 @@
           "q_no": 26,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.UT.2.138",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) ulbak and answer term(s) sahaj"
         }
       ]
     },
@@ -1259,14 +1299,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 7,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.7.38"
+      ],
       "prompt": "According to Caraka Saṃhitā, match the List I with List II and select the correct answer using the code given below the lists : List I (Lakṣaṇa) — A. Santo Yāntyapunarbhāvam aprakampyā Bhavanti Ca B. Avayava Prabhāvānumānena Eva C. Prakṛti Vāyuḥ Eva Ca D. Aparisaṅkhyānāṃ Āviṣkṛtatamā Vyākhyātāḥ E. Indriyārthānicchantamavyāhatapaktryvegam ; List II (Outcome) — 1. Vikṛti Viṣama Samavetānāṃ 2. Nānātmaja Vikārāḥ 3. Pādāṃśika Krama 4. Viśuddharaktam Puruṣam 5. Nidrānāśasya Hetavaḥ Code : A B C D E",
       "options": [
         "1 2 3 4 5",
@@ -1294,6 +1336,14 @@
           "q_no": 30,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.7.38",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens aprakampy, bhavant, santo, yantyapunarbhav (score 31.0, margin 2.1, grantha named in prompt)"
         }
       ]
     },
@@ -1345,14 +1395,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 16,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.16.28"
+      ],
       "prompt": "As per Caraka Saṃhitā, “Hetum Hetoravartanam” has been mentioned in the context of which one of the following?",
       "options": [
         "Svabhāvoparama Vāda",
@@ -1380,6 +1432,14 @@
           "q_no": 32,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.16.28",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens hetoravart, hetum (score 18.5, margin 10.4, grantha named in prompt)"
         }
       ]
     },
@@ -1474,14 +1534,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 28,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.28.7"
+      ],
       "prompt": "According to Caraka Saṃhitā, which one of the following statements is NOT correct?",
       "options": [
         "Na Hi Sarvāṇyapathyāni Tulyadoṣāṇi",
@@ -1510,6 +1572,14 @@
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.28.7",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens asatmyaharopacit, bhavant, samarth, sarir, vyadhiksamatv (score 28.9, margin 15.7, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -1517,14 +1587,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.8.91"
+      ],
       "prompt": "According to Caraka Saṃhitā, which one of the following is indicative of “Anubandha”?",
       "options": [
         "Manobuddhīndriyaśarīratuṣṭiḥ",
@@ -1553,6 +1625,14 @@
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.8.91",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens anubandh, pranaih, saha, samyog (score 24.5, margin 9.4, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -1560,14 +1640,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 8,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.8.14"
+      ],
       "prompt": "According to Ācārya Caraka, the Lakṣaṇa of all the Mahābhūta are perceived by which one of the following?",
       "options": [
         "Sparśanendriya",
@@ -1595,6 +1677,14 @@
           "q_no": 37,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.8.14",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) mahabhut and answer term(s) sparsanendriy"
         }
       ]
     },
@@ -1646,14 +1736,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 11,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.11.48"
+      ],
       "prompt": "According to Ācārya Caraka, match the List I with List II and select the correct answer using the code given below the lists : List I (Entity/Organ) — A. Sparśanendriyam B. Yuktikṛta Balaṃ C. Śākhā D. Yukti pramāṇam ; List II (Characteristic) — 1. Bahu Kāraṇa Yogajān 2. Raktādayo Dhātavaḥ Twak Ca 3. Cetaḥ Samavāyī 4. Āhāra Ceṣṭā Yogajam Code : A B C D",
       "options": [
         "1 2 4 3",
@@ -1682,6 +1774,14 @@
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.11.48",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dhatav, raktadayo, sakh (score 27.3, margin 9.1, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -1689,14 +1789,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 8,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.8.18"
+      ],
       "prompt": "According to Ācārya Caraka, the Artha-Dvaya obtained by Sadvṛtta is",
       "options": [
         "Ārogyam Indriyavijayam",
@@ -1724,6 +1826,14 @@
           "q_no": 40,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.8.18",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) arth, sadvrtt and answer term(s) arogy, indriyavijay"
         }
       ]
     },
@@ -1775,14 +1885,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.4.29"
+      ],
       "prompt": "In Caraka Saṃhitā, the verse “Teṣāṃ Karmasu Bāhyeṣu Yogamābhyantareṣu Ca” is related to which one of the following?",
       "options": [
         "Snehapāna",
@@ -1810,6 +1922,14 @@
           "q_no": 42,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.4.29",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "quoted Sanskrit phrase (4 contiguous words) in mula"
         }
       ]
     },
@@ -1861,14 +1981,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 11,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.11.8"
+      ],
       "prompt": "As mentioned in Caraka Saṃhitā, ‘The stars are not visible in sunlight’ is an example of which Pratyakṣa Bādhaka Kāraṇa?",
       "options": [
         "Karaṇa Daurbalyāt",
@@ -1897,6 +2019,14 @@
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.11.8",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) badhak, pratyaks and answer term(s) abhibhav"
+        }
       ]
     },
     {
@@ -1904,14 +2034,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.13.57"
+      ],
       "prompt": "According to Ācārya Caraka, match the List I with List II and select the correct answer using the code given below the lists : List I (Lakṣaṇa) — A. Yoniviśodhanam B. Mātraiṣā Mandavibhramśā C. Mṛduḥ Paktā Kharatvam D. Doṣānukarṣiṇī Mātrā E. Śaradi Pātavyam ; List II (Entity) — 1. Pradhāna Mātrā 2. Sarpiḥ 3. Madhyama Mātrā 4. Tailam 5. Asnigdhalakṣaṇam Code : A B C D E",
       "options": [
         "4 3 5 1 2",
@@ -1939,6 +2071,14 @@
           "q_no": 45,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.13.57",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens asnigdhalaks, kharatv, mrduh, pakt (score 32.7, margin 12.3, grantha named in prompt)"
         }
       ]
     },
@@ -2076,14 +2216,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.8.132"
+      ],
       "prompt": "According to Ācārya Caraka, what is the Prayojana of Parīkṣā?",
       "options": [
         "Jñānaprāpti",
@@ -2111,6 +2253,14 @@
           "q_no": 49,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.8.132",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens pariks, pratipatt, prayojan (score 22.3, margin 5.2, grantha named in prompt)"
         }
       ]
     },
@@ -2463,14 +2613,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "kalpasthana",
+      "adhyaya": 4,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.KA.4.39"
+      ],
       "prompt": "According to Ācārya Suśruta, Hikkā is the symptom found in which Vega of Darvīkara daṃśa?",
       "options": [
         "Caturtha vega",
@@ -2498,6 +2650,14 @@
           "q_no": 58,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.KA.4.39",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dams, darvikar, hikk, pancam, vega (score 37.9, margin 22.8, grantha named in prompt)"
         }
       ]
     },
@@ -2549,14 +2709,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "kalpasthana",
+      "adhyaya": 2,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.KA.2.12"
+      ],
       "prompt": "According to Ācārya Suśruta, Grīvāstambha and Pītaviṇmūtranetratā are the symptoms of",
       "options": [
         "Vatsanābha poisoning",
@@ -2584,6 +2746,14 @@
           "q_no": 60,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.KA.2.12",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) grivastambh, pitavinmutranetrat and answer term(s) vatsanabh"
         }
       ]
     },
@@ -3022,14 +3192,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 3,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.3.18"
+      ],
       "prompt": "Match the List I with List II and select the correct answer using the code given below the lists : List I (Lakṣaṇa) — A. Śyāvaṃ śūnam savedanam B. Śūnamantaḥ klinnam sravatyapi C. Dhautāni dhautāni sambadhyante punaḥ punaḥ D. Mṛdvalpavedanam tāmram yadvartma samameva ; List II (Akṣi Roga) — 1. Apariklinna vartma 2. Śyāva vartma 3. Kliṣṭa vartma 4. Praklinna vartma Code : A B C D",
       "options": [
         "2 4 1 3",
@@ -3057,6 +3229,14 @@
           "q_no": 71,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.3.18",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens mrdvalpaved, samamev, tamr, yadvartm (score 34.6, margin 2.6)"
         }
       ]
     },
@@ -3108,14 +3288,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 4,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.4.6"
+      ],
       "prompt": "According to Ācārya Suśruta, “Vistīrṇa mṛdu bahalaṃ yakṛtprakāśam śyāvam vā” are the Lakṣaṇa of which Arma?",
       "options": [
         "Śukla",
@@ -3144,6 +3326,14 @@
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.4.6",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "quoted Sanskrit phrase (5 contiguous words) in mula"
+        }
       ]
     },
     {
@@ -3151,14 +3341,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 7,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.7.10"
+      ],
       "prompt": "According to Ācārya Suśruta, “Dṛṣṭergocara vibhramāt” is the Lakṣaṇa of which Patalagata doṣa?",
       "options": [
         "Prathama",
@@ -3186,6 +3378,14 @@
           "q_no": 74,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.7.10",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens drstergocar, vibhram (score 17.7, margin 8.9, grantha named in prompt)"
         }
       ]
     },
@@ -3237,14 +3437,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 25,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.25.14"
+      ],
       "prompt": "According to Ācārya Suśruta, “Gaṇḍasya pārśve tu karoti kampaṃ hanugrahaṃ locanajāñśca rogān” are the Lakṣaṇa of which Vyādhi ?",
       "options": [
         "Ardhāvabhedaka",
@@ -3272,6 +3474,14 @@
           "q_no": 76,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.25.14",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "quoted Sanskrit phrase (5 contiguous words) in mula"
         }
       ]
     },
@@ -3796,14 +4006,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 12,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.12.9"
+      ],
       "prompt": "According to Ācārya Suśruta, Apakva piḍakā should be treated in the lines of which one of the following conditions ?",
       "options": [
         "Ūṛṇavat upacāra",
@@ -3831,6 +4043,14 @@
           "q_no": 89,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.12.9",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) apakv and answer term(s) sofav, upacar"
         }
       ]
     },
@@ -4140,14 +4360,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 3,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.3.38"
+      ],
       "prompt": "According to Ācārya Suśruta, in which of the following conditions Pānīya Kṣāra is contraindicated ? 1. Raktapitta, Bāla, Mada, Mūrcchā 2. Atisāra, Grahaṇī, Mūrcchā 3. Bhrama, Jvara, Timira 4. Kilāsa, Atisāra, Grahaṇī, Mada Select the correct answer using the code given below :",
       "options": [
         "1 and 4",
@@ -4175,6 +4397,14 @@
           "q_no": 97,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.3.38",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens atisar, murcc, raktapitt (score 21.0, margin 3.3, grantha named in prompt)"
         }
       ]
     },
@@ -4226,14 +4456,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 11,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.11.48"
+      ],
       "prompt": "According to Ācārya Caraka, “Asthi Sandhi” comes under which one of the following Roga-Mārga ?",
       "options": [
         "Ābhyantara",
@@ -4261,6 +4493,14 @@
           "q_no": 99,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.11.48",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Trividha roga-marga"
         }
       ]
     },
@@ -4312,14 +4552,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sharirasthana",
+      "adhyaya": 9,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SA.9.12"
+      ],
       "prompt": "According to Ācārya Suśruta, which one of the following pairs is considered as Mūla of the Prāṇavaha Srotas ?",
       "options": [
         "Tālu and Kloma",
@@ -4347,6 +4589,14 @@
           "q_no": 101,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SA.9.12",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) pranavah, srotas and answer term(s) dham, rasavah"
         }
       ]
     },
@@ -4613,14 +4863,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.8.108"
+      ],
       "prompt": "According to Caraka Saṃhitā, which one of the following Sāra comprises of the Lakṣaṇa “Mṛdvaṅgā Balavantaḥ” ?",
       "options": [
         "Māṃsa Sāra",
@@ -4648,6 +4900,14 @@
           "q_no": 108,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.8.108",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens balavant, mrdvang (score 18.9, margin 10.0, grantha named in prompt)"
         }
       ]
     },
@@ -4828,14 +5088,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "nidanasthana",
+      "adhyaya": 3,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.NI.3.34"
+      ],
       "prompt": "According to Aṣṭāṅga Saṅgraha, in which one of the following conditions, the symptom ‘Pārśva Hṛdaya Pīḍā’ is seen ?",
       "options": [
         "Mūtra Kṣaya",
@@ -4863,6 +5125,14 @@
           "q_no": 113,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.NI.3.34",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens hrday, ksay, parsv (score 15.5, margin 3.7, grantha named in prompt)"
         }
       ]
     },
@@ -5000,14 +5270,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "rasa-ratna-samuccaya",
+      "sthana": "adhikara",
+      "adhyaya": 4,
       "subject": "rasashastra-bhaishajya",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "RR.AD.4.2"
+      ],
       "prompt": "Which one of the following Bhasma is used as a substitute for the Hīraka Bhasma ?",
       "options": [
         "Svarṇa Bhasma",
@@ -5035,6 +5307,14 @@
           "q_no": 117,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "RR.AD.4.2",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) hirak and answer term(s) vaikrant"
         }
       ]
     },
@@ -5215,14 +5495,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.CI.8.47"
+      ],
       "prompt": "Takrāriṣṭa has the property of",
       "options": [
         "Vātānulomana",
@@ -5250,6 +5532,14 @@
           "q_no": 122,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.CI.8.47",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) takrarist and answer term(s) vatanuloman"
         }
       ]
     },
@@ -5301,14 +5591,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "madhyamakhanda",
+      "adhyaya": 7,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.MA.7.40"
+      ],
       "prompt": "According to Śārṅigadhara Saṃhitā, which one of the following proportions with regard to Candraprabhā Vaṭī is correct ?",
       "options": [
         "Śilājīt and Guggulu – 8 Karṣa each",
@@ -5336,6 +5628,14 @@
           "q_no": 124,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.MA.7.40",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Chandraprabha guggulu/vati (Sharangadhara)"
         }
       ]
     },
@@ -5430,14 +5730,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
       "subject": "rasashastra-bhaishajya",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.CI.16.10"
+      ],
       "prompt": "With reference to Nārāyaṇa Cūrṇa, match the List I with List II and select the correct answer by using the code given below the lists : List I (Anupāna): A. Uṣṭrī Dugdha B. Dadhi mastu C. Surā D. Dāḍima Rasa List II (Roga): 1. Arśa 2. Ādhmāna 3. Viḍ Bheda 4. Udara Roga Code :",
       "options": [
         "A-1, B-2, C-3, D-4",
@@ -5465,6 +5767,14 @@
           "q_no": 127,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.CI.16.10",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens adhman, dadim, dugdh (score 21.3, margin 2.5)"
         }
       ]
     },
@@ -5946,14 +6256,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 2,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "BP.NI.2.45"
+      ],
       "prompt": "As per the Bhāvaprakāśa, “Rucyāmavātaghnī pācanī kaṭukā laghuḥ” is denoted for which Dravya ?",
       "options": [
         "Yavānī",
@@ -5981,6 +6293,14 @@
           "q_no": 139,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "BP.NI.2.45",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "quoted Sanskrit phrase (4 contiguous words) in mula"
         }
       ]
     },

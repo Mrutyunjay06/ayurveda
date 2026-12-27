@@ -67,7 +67,22 @@
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^(CS|SS|AH|AS|BH|MN|SH|BP|CD|SY|RR)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+              "pattern": "^(CS|SS|AH|AS|BH|MN|SH|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+            }
+          },
+          "shloka_links": {
+            "type": "array",
+            "description": "Provenance-carrying verse links; refs must exactly mirror shloka_refs. See docs/pyq-verse-linking.md.",
+            "items": {
+              "type": "object",
+              "required": ["ref", "confidence", "method", "basis"],
+              "additionalProperties": false,
+              "properties": {
+                "ref": { "type": "string", "pattern": "^(CS|SS|AH|AS|BH|MN|SH|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$" },
+                "confidence": { "type": "string", "enum": ["high", "medium"] },
+                "method": { "type": "string", "enum": ["manual_existing", "curated_override", "explicit_ref", "quoted_text", "curated_rule", "unique_cooccurrence", "lexical_distinctive"] },
+                "basis": { "type": "string", "minLength": 1 }
+              }
             }
           },
           "prompt": { "type": "string", "minLength": 1 },

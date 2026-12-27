@@ -1009,7 +1009,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
           </div>`
         )
         .join('<hr style="border:none;border-top:1px solid var(--hairline);margin:0.75rem 0;">')
-    : `<p style="margin:0;color:var(--ink-muted);font-size:0.84rem;">No tika bundled for this verse yet. Commentary layer: Aruṇadatta on all Aṣṭāṅgahṛdaya chapters, Hemādri where extant in the eTexts edition.</p>`;
+    : `<p style="margin:0;color:var(--ink-muted);font-size:0.84rem;">No tika bundled for this verse yet. Commentary layer (eTexts CC0 1.0, draft): Cakrapāṇidatta on Charaka (120 ch), Aruṇadatta (120 ch) &amp; Hemādri (49 ch) on Aṣṭāṅgahṛdaya, Madhukośa &amp; Ātaṅkadarpaṇa on Mādhava Nidāna, and Āḍhamalla &amp; Kāśīrāma on Śārṅgadhara.</p>`;
 
   let drawerBody = '';
   if (drawerTab === 'tika') {

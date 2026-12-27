@@ -4,7 +4,7 @@
  * manifest never mixes with stale cached chapters.
  */
 
-const OWN_CACHE_RE = /^ayurveda-(shell|corpus|qbank|fonts)-v/;
+const OWN_CACHE_RE = /^ayurveda-(shell|corpus|commentary|qbank|fonts)-v/;
 const CORPUS_CACHE_RE = /^ayurveda-corpus-v/;
 const RUNTIME_CORPUS_CACHE = 'ayurveda-corpus-v1';
 

@@ -81,7 +81,7 @@ reference-only). Keep provenance + licensing flag in every file.
 3. Spot-check first/last verse + one extra verse against TEI raw.
 4. `npm run manifest:update` (re-run at end if concurrent batches are
    editing other chapters), `npm run validate`, `node tests/run-tests.mjs`.
-5. Batch report `CORPUS-BATCH-<n>-REPORT.md`: source URLs, licence,
+5. Batch report `docs/reports/CORPUS-BATCH-<n>-REPORT.md`: source URLs, licence,
    per-chapter main/extra counts, flagged readings, what was replaced.
 
 ## Sushruta dialect (batch 76, SU.1–6)
@@ -100,4 +100,4 @@ editorials, bracketed verses retained+flagged. One record per
 print number. Watch for empty SARIT units shifting ids (SU.6.12
 empty → follow print/eTexts numbering, note mapping) and
 Sharirasthana 11 chapter divs vs manifest 10. Details:
-CORPUS-BATCH-76-REPORT.md.
+docs/reports/CORPUS-BATCH-76-REPORT.md.

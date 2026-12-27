@@ -24,12 +24,11 @@ Bundled Fonts (SIL Open Font License 1.1)
   (https://github.com/notofonts/devanagari).
   License: assets/fonts/licenses/NotoDevanagari-OFL.txt
 
-Classical Sanskrit Corpus (data/samhita/) — All Draft, 0 Verified
------------------------------------------------------------------
-The underlying classical Sanskrit texts (Brihat Trayi, Ashtanga Sangraha,
-Madhava Nidana, Sharangadhara & Bhela) are
-ancient public-domain works. The structured digital transcriptions carry the
-following source attributions and status flags (see docs/LICENSING.md):
+Classical Sanskrit Corpus (data/samhita/) — 19 Texts, 1,095 Chapters, 67,753 Shlokas (All Draft, 0 Verified)
+-------------------------------------------------------------------------------------------------------------
+The underlying classical Sanskrit treatises are ancient public-domain works.
+The structured digital transcriptions carry the following source attributions
+and licence notes (full matrix: docs/LICENSING.md):
 
 1. Sushruta Samhita (186 chapters, 8,322 shlokas)
    Source: SARIT TEI susrutasamhita.xml (github.com/sarit/SARIT-corpus),
@@ -41,7 +40,7 @@ following source attributions and status flags (see docs/LICENSING.md):
    Source: SARIT TEI astangahrdayasamhita.xml (github.com/sarit/SARIT-corpus),
    Das & Emmerick e-text. License: CC BY-SA 3.0.
    Cross-check reference: Sushruta Project eTexts astangahrdaya-mula.xml
-   (vedotpatti.in/NIIMH-derived, Kunte et al. 1939). License: CC0.
+   (vedotpatti.in/NIIMH-derived, Kunte et al. 1939). License: CC0 1.0.
 
 3. Ashtanga Sangraha (150 chapters, 9,385 shlokas)
    Source: SARIT TEI astangasangraha.xml (github.com/sarit/SARIT-corpus).
@@ -53,44 +52,114 @@ following source attributions and status flags (see docs/LICENSING.md):
    License: CC BY-SA 3.0.
    Note: 0 legacy Charaka Samhita Online (CSO / CC BY-NC-SA) or caraka.net
    primary sources remain. 4,217 English translation entries are tagged
-   "AI-generated draft" (generated from mula; 0 human/CSO translations copied).
-   Active verbatim SARIT OCR notes include CS.NI.7.21, CS.NI.8.22, CS.SA.3.4
-   (CS.CI.13.124 cured in PR #39 and pruned in PR #40).
+   "AI-generated draft" (generated from mula; 0 human/CSO translations copied);
+   76 major-drift entries are flagged and hidden in the Reader UI pending
+   recheck (docs/charaka-translation-drift-report.md). Active verbatim SARIT
+   OCR notes include CS.NI.7.21, CS.NI.8.22, CS.SA.3.4 (CS.CI.13.124 cured in
+   PR #39 and pruned in PR #40).
 
 5. Bhela Samhita (98 of 120 planned chapters, 2,819 shlokas)
    Source: SARIT TEI bhelasamhita.xml (github.com/sarit/SARIT-corpus),
-   transcription by Tsutomu Yamashita of Bhelasamhita ed. V. S.
-   Venkatasubramania Sastri & C. Raja Rajeswara Sarma (CCRIH, New Delhi,
-   1977), single Thanjavur manuscript. License: CC BY-SA 3.0.
-   Note: missing chapters and manuscript lacunae retained/flagged as draft.
+   Tsutomu Yamashita transcription of Sastri & Sarma (CCRIH, New Delhi, 1977),
+   single Thanjavur manuscript. License: CC BY-SA 3.0.
 
 6. Madhava Nidana (70 chapters, 1,579 records)
-   Source: Sushruta Project eTexts madhavanidana-mula.xml
-   (sushrutaproject.github.io/eTexts), TEI root-text edition derived from
-   the NIIMH/CCRAS e-Madhavanidana digitization of Madhavanidana ed.
-   Yadavasarman Trivikrama Acharya (1955). License: CC0 1.0 Universal
-   (public domain dedication) per TEI header.
-   Note: no sthana division in source (pseudo-sthana nidanasthana/NI);
-   ch. 70 is the visayanukramanika index; draft, 0 verified.
+   Source: Sushruta Project eTexts madhavanidana-mula.xml (NIIMH/CCRAS,
+   Acharya 1955). License: CC0 1.0 Universal per TEI header.
 
 7. Sharangadhara Samhita (32 chapters, 2,430 records)
-   Source: Sushruta Project eTexts sarngadharasamhita-mula.xml
-   (sushrutaproject.github.io/eTexts), TEI root-text edition derived from
-   the CCRAS e-Sharngadhara digitization; the TEI header names no print
-   editor or year. License: CC0 1.0 Universal (public domain dedication)
-   per TEI header.
-   Note: 3 khandas (Purva 7 / Madhyama 12 / Uttara 13), per-khanda
-   adhyaya numbering; draft, 0 verified.
+   Source: Sushruta Project eTexts sarngadharasamhita-mula.xml (CCRAS
+   e-Sharngadhara; no print editor or year named in TEI header).
+   License: CC0 1.0 Universal per TEI header.
 
-8. Bhavaprakasha Nighantu (24 varga, 2,314 records; Nighantu only)
-   Source: Sanskrit Wikisource (sa.wikisource.org) Bhavaprakasha
-   Nighantu pages, plain transcription of Bhavaprakasha ed.
-   Brahmashankar Mishra (1969) per Wikisource index provenance.
-   License: CC BY-SA 4.0. Note: rest of Bhavaprakasha not bundled;
-   draft, 0 verified.
+8. Bhavaprakasha Nighantu (24 vargas, 2,314 records; Nighantu only)
+   Source: Sanskrit Wikisource (sa.wikisource.org), Brahmashankar Mishra (1969)
+   transcription (no scan backing). License: CC BY-SA 4.0.
 
-Starter Question Bank (data/qbank/) — All Draft, 0 Verified
------------------------------------------------------------
-21 starter items across 3 shards (aiapget, state-psc, upsc), all with
-status: "draft" (2 tagged ai_assisted; 19 carry an origin: "human" schema
-placeholder pending owner confirmation). See docs/LICENSING.md.
+9. Chakradatta (78 adhikaras, 4,708 records)
+   Source: SARIT TEI cakradatta.xml (Copyright 2018 SARIT and Dagmar Wujastyk,
+   Nirnayasagara 1893). License: CC BY-SA 4.0.
+
+10. Siddhayoga (81 divs, 3,732 records)
+    Source: SARIT TEI siddhayoga.xml (Copyright 2018 SARIT and Dagmar Wujastyk,
+    Anandashrama 1894). License: CC BY-SA 4.0.
+
+11. Rasa Ratna Samuccaya (30 chapters, 3,922 records)
+    Source: SARIT TEI vagbhata-rasaratnasamuccaya-comms.xml (Calcutta 1927,
+    commentaries excluded).
+    - Chapters 1-17 and 22 (18 ch, 2,199 records): Copyright Oliver Hellwig
+      2013-2017. License: CC BY-SA 3.0.
+    - Chapters 18-21 and 23-30 (12 ch, 1,723 records): AYURYOG/ERC grant 639363
+      digitisation (Aurorachana data entry, Liudmila Olalde TEI encoding).
+      LICENCE CLARIFICATION PENDING: no CC licence is claimed for these 12
+      chapters; clarification email sent to SARIT 2026-12-27; takedown-ready.
+
+12. Rasarnava (18 patalas, 2,324 records)
+    Source: SARIT TEI rasarnava.xml (Copyright Oliver Hellwig and SARIT 2021;
+    Ray & Kaviratna, Asiatic Society of Bengal, Calcutta 1910).
+    License: CC BY-SA 4.0.
+
+13. Rasaratnakara — Rasayana-khanda only (8 upadeshas, 1,040 records; PARTIAL)
+    Source: SARIT TEI nityanatha-rasaratnakara-rasayanakhanda.xml (Copyright
+    2017-2018 SARIT and Dagmar Wujastyk; Acharya & Panashikara, Banaras 1939).
+    License: CC BY-SA 4.0.
+
+14. Rasa Hridaya Tantra (19 avabodhas, 513 records)
+    Source: SARIT TEI govindabhagavatpada-rasahrdayatantra.xml (Copyright
+    2016-2018 SARIT; Kale & Daulatarama Rasashastri, Varanasi 1989;
+    commentary excluded). License: CC BY-SA 4.0.
+
+15. Kalyanakaraka (25 paricchedas + appendix, 2,459 records)
+    Source: SARIT TEI ugraditya-kalyanakaraka.xml (Copyright 2018 SARIT and
+    Dagmar Wujastyk, EU Horizon 2020 grant 639363, Aurorachana/Olalde;
+    Solapura/Sholapur 1940; Hindi commentary excluded). License: CC BY-SA 4.0.
+
+16. Ayurvedasutram (5 of 16 chapters, 460 sutras; PARTIAL)
+    Source: SARIT TEI ayurvedasutram.xml (Copyright Zoe Slatoff 2010;
+    Rudrapatnam Shamasastry, University of Mysore 1922; commentary excluded).
+    License: CC BY-SA 3.0 Unported.
+
+17. Raja Nighantu (23 vargas, 3,506 records)
+    Source: Digital Corpus of Sanskrit (DCS) CoNLL-U dump (Oliver Hellwig,
+    commit 8aeed5a; no print edition named).
+    License: CC BY (version discrepancy flagged — GitHub dcs/data readme states
+    CC BY 4.0; DCS impressum states CC BY 3.0).
+
+18. Dhanvantari Nighantu (4 of 7 vargas, 513 records; PARTIAL)
+    Source: DCS CoNLL-U dump (Oliver Hellwig, commit 8aeed5a; edition unknown).
+    License: CC BY (CC BY 4.0 readme / CC BY 3.0 impressum discrepancy flagged).
+
+19. Madanapala Nighantu (3 of 13 vargas, 461 records; PARTIAL)
+    Source: DCS CoNLL-U dump (Oliver Hellwig, commit 8aeed5a; unidentified
+    edition). License: CC BY (CC BY 4.0 readme / CC BY 3.0 impressum flagged).
+
+Classical Commentary Layer (data/commentary/) — 494 Files, 15,324 Records (All Draft, 0 Verified)
+-------------------------------------------------------------------------------------------------
+Separate layer, not counted in mula totals. Source: Sushruta Project eTexts
+TEI headers declaring CC0 1.0 Universal (public domain dedication):
+- Charaka Samhita: Cakrapanidatta Ayurvedadipika (120 ch, 3,440 records;
+  carakasamhita-full.xml, e-Caraka NIIMH/CCRAS, Acharya 1941).
+- Ashtanga Hridaya: Arunadatta Sarvangasundara (120 ch, 5,797 records) +
+  Hemadri Ayurvedarasayana (49 ch, 2,226 records; astangahrdaya-full.xml,
+  vedotpatti.in/NIIMH, Kunte et al. 1939).
+- Madhava Nidana: Madhukosha (Vijayarakshita & Shrikanthadatta, 70 ch, 1,031
+  records) + Atankadarpana (Vachaspati, 69 ch, 1,010 records;
+  madhavanidana-full.xml, NIIMH/CCRAS, Acharya 1955).
+- Sharangadhara Samhita: Adhamalla Dipika (934) + Kashirama Gudharthadipika
+  (884) + 2 unattributed records (32 ch, 1,820 records;
+  sarngadharasamhita-full.xml, CCRAS; no print editor/year in TEI header).
+
+Question Bank (data/qbank/) — 64 Shards, 6,491 Items (All Unverified, 0 Verified)
+---------------------------------------------------------------------------------
+- Starter draft items (21 items across 3 shards: aiapget/samhita-siddhanta,
+  state-psc/brihat-trayi-core, upsc/swasthavritta-clinical): status "draft"
+  (2 tagged ai_assisted; 19 carry an origin: "human" schema placeholder pending
+  owner confirmation).
+- Previous Year Questions (6,470 items across 61 shards: AIAPGET 2019-2025,
+  UPSC RT 2024, Kerala PSC, OPSC Odisha, GPSC Gujarat, and HPSC Haryana):
+  totals across all 64 shards = 6,173 draft, 125 disputed, 193 retired
+  (6,472 ai_assisted, 19 human placeholder; 525 linked to canonical shloka_refs;
+  0 verified). Exam papers are NOT public domain in India and issuing bodies
+  grant no open licence; included under a documented non-commercial owner risk
+  decision (verbatim + attribution, takedown-ready — see docs/LICENSING.md
+  Section 3A). Revisit before any monetisation or commercial redistribution.

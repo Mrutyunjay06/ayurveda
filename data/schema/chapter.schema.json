@@ -34,7 +34,8 @@
         "sharangadhara",
         "bhela",
         "bhavaprakasha",
-        "chakradatta"
+        "chakradatta",
+        "siddhayoga"
       ]
     },
     "grantha_code": {
@@ -48,7 +49,8 @@
         "SH",
         "BH",
         "BP",
-        "CD"
+        "CD",
+        "SY"
       ]
     },
     "sthana": {
@@ -116,7 +118,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|BP|CD)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
           },
           "grantha": {
             "type": "string",
@@ -130,7 +132,8 @@
         "sharangadhara",
               "bhela",
               "bhavaprakasha",
-              "chakradatta"
+              "chakradatta",
+              "siddhayoga"
             ]
           },
           "sthana": {

@@ -39,10 +39,13 @@ Queries across **cached/loaded chapters** from `charaka`, `sushruta`,
 `ashtanga-hridaya`, and `ashtanga-sangraha` with grantha filter chips (`All`,
 `CS`, `SS`, `AH`, `AS`). Never eagerly downloads the full 52.55 MB corpus.
 
-## 4. Commentaries & Variants (Pilot Bundled — batch 101)
-Bundled pilot: Aruṇadatta *Sarvāṅgasundarā* (54 records) + Hemādri
-*Āyurvedarasāyana* (53 records) on AH.SU.1, from Sushruta Project eTexts
-`astangahrdaya-full.xml` (**CC0 1.0**), all draft. Files live at
+## 4. Commentaries & Variants (Bundled — batches 101–103)
+Bundled: Cakrapāṇidatta *Āyurvedadīpikā* (3,440 records, all 120 Caraka
+chapters, eTexts `carakasamhita-full.xml`), Aruṇadatta *Sarvāṅgasundarā*
+(5,797 records, all 120 AH chapters) + Hemādri *Āyurvedarasāyana*
+(2,226 records, 49 AH chapters), from Sushruta Project eTexts
+(**CC0 1.0**), all draft. Editor variant notes (pāṭhāntarāḥ) in the
+Caraka TEI are excluded from ṭīkā text and counted per record. Files live at
 `data/commentary/<grantha>/<commentator>/<sthana>/chapter-XX.json`
 (schema: `data/schema/commentary.schema.json`), indexed in
 `manifest.commentaries` by `scripts/update-manifest.mjs`, validated by
@@ -71,7 +74,8 @@ Record shape:
 ```
 Alignment is verse-range level: a commentary block maps to the verse(s)
 ending in the preceding TEI mula block. `unmapped` (empty `verse_refs`)
-is used for prefaces and gadya prose with no corpus verse — never forced.
+is used for prefaces, gadya prose and colophon-only blocks with no corpus
+verse — never forced.
 
 ## 5. Dravya & Term Glossary (Planned — 0 Bundled Records)
 Target schema (future shard under `data/glossary/`):

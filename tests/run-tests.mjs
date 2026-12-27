@@ -1430,9 +1430,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.23.0 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.24.0 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.23.0');
+  assert.equal(exp.app_version, '3.24.0');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -1998,13 +1998,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.23.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.24.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.23.0');
+  assert.equal(dbMod.APP_VERSION, '3.24.0');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2237,12 +2237,12 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.23.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
+await test('v3.24.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.23.0');
+  assert.equal(pkg.version, '3.24.0');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
 
@@ -2792,7 +2792,7 @@ await test('Source/licence allowlist blocks unapproved sources and enforces 0 ve
   }
 });
 
-await test('Commentary layer: Arunadatta all AH chapters + Hemadri extant, Tika tab, not in mula totals', () => {
+await test('Commentary layer: Chakrapani all CS chapters + Arunadatta all AH chapters + Hemadri extant, Tika tab, not in mula totals', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manifest.json'), 'utf8'));
   // Expectations derived from the manifest itself, not hardcoded totals.
   const total = manifest.commentaries.reduce((a, c) => a + c.record_count, 0);
@@ -2806,6 +2806,7 @@ await test('Commentary layer: Arunadatta all AH chapters + Hemadri extant, Tika 
   for (const c of manifest.commentaries) {
     chaptersBy[c.commentator_id] = (chaptersBy[c.commentator_id] || 0) + 1;
   }
+  assert.equal(chaptersBy.chakrapani, 120, 'Chakrapanidatta covers all 120 Charaka chapters');
   assert.equal(chaptersBy.arunadatta, 120, 'Arunadatta covers all 120 AH chapters');
   assert.equal(chaptersBy.hemadri, 49, 'Hemadri extant on 49 AH chapters in eTexts edition');
   const mulaVerses = manifest.granthas.flatMap((g) => g.sthanas.flatMap((s) => s.chapters))
@@ -2817,10 +2818,16 @@ await test('Commentary layer: Arunadatta all AH chapters + Hemadri extant, Tika 
     assert.ok(doc.licence.includes('CC0'));
     assert.equal(doc.records.length, meta.record_count);
     assert.ok(doc.records.every((r) => r.verification_status === 'draft'));
-    if (meta.sthana_code === 'SU' && meta.adhyaya === 1) {
+    if (meta.grantha_code === 'AH' && meta.sthana_code === 'SU' && meta.adhyaya === 1) {
       const covered = new Set(doc.records.flatMap((r) => r.verse_refs));
       assert.equal(covered.size, 50, `${meta.commentator} covers all 50 AH.SU.1 corpus verses`);
       assert.ok(covered.has('AH.SU.1.29plus1') && covered.has('AH.SU.1.48u'));
+    }
+    if (meta.grantha_code === 'CS' && meta.sthana_code === 'SU' && meta.adhyaya === 1) {
+      const covered = new Set(doc.records.flatMap((r) => r.verse_refs));
+      assert.equal(covered.size, 140, 'Chakrapanidatta covers all 140 CS.SU.1 corpus verses');
+      assert.equal(doc.records.filter((r) => r.alignment_confidence === 'unmapped').length, 1,
+        'CS.SU.1 only the colophon record is unmapped');
     }
   }
   const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');

@@ -1,6 +1,6 @@
 # Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
 
-A zero-login, ad-free, offline-capable Progressive Web App (**v3.22.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
+A zero-login, ad-free, offline-capable Progressive Web App (**v3.23.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
 
 ## Core Philosophy ("Original Text First" + Tiered Corpus)
 - **Tier 1 — `brihat_trayi` (`active` — 576 chapters / 34,973 draft shlokas):**
@@ -13,7 +13,7 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.22.0**) designe
 - **Tier 3 — `other_samhita` (`active` for Bhela):** **Bhela Samhita (`BH`):** 98 of 120 planned chapters · 2,819 draft shlokas (SARIT TEI `CC BY-SA 3.0`, 1977 Sastri & Sarma edition, single Thanjavur manuscript; missing chapters/lacunae flagged, never renumbered). Kashyapa, Harita, Yogaratnakara, Bhaishajya Ratnavali, Nighantus (*Planned / Not yet bundled*).
   - **Ayurvedasutram (`AY`):** PARTIAL — chapters 1–5 of 16 only · 460 draft sutras (SARIT TEI `CC BY-SA 3.0`, Shamasastry Mysore 1922; commentary not digitized, numbering gaps/corrupt readings flagged verbatim).
   - **Corpus total:** 1,065 chapters / 63,273 draft shlokas, 0 verified.
-  - **Commentary (tika) layer pilot:** Arunadatta + Hemadri on AH.SU.1, 107 draft records (eTexts `CC0 1.0`), verse drawer Tika tab; separate layer, not counted in mula totals.
+  - **Commentary (tika) layer:** Arunadatta (Sarvangasundara) on all 120 Ashtanga Hridaya chapters, 5,797 draft records + Hemadri (Ayurvedarasayana) on 49 chapters (Sutra + Kalpa-Siddhi complete, Nidana 1-6, Chikitsa 1-7), 2,226 draft records (eTexts `CC0 1.0`), verse drawer Tika tab; separate layer, not counted in mula totals. See `CORPUS-BATCH-102-REPORT.md`.
 - **Exam Prep Engine (AIAPGET / UPSC MO / State PSC):**
   - Shloka-linked Q-Bank (starter prototype: **3 shards / 21 draft questions**; **PYQ schema v2** supports nullable/`"modern"` `grantha`, nullable `sthana`/`adhyaya`, `pyq_occurrences[]`, and default exclusion of `disputed`/`retired` items).
   - Practice modes with **shuffled options** (preserving `original_correct_index` for stable SM-2 signatures), **Clear Response**, **in-app Submit / Replace / Discard confirmation sheets**, **Mistake Bank** (single lucky guess keeps mistakes active; `Wrong (2)` / `Correct guess (3)` post-answer ratings revert mastery to active), **single-event SM-2 replacement** (`replaceReviewLogQuality`), and **write-before-clear** idempotent mock commits.

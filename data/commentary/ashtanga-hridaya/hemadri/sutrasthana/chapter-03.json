@@ -1,0 +1,625 @@
+{
+  "schema_version": "1.0.0",
+  "layer": "commentary",
+  "grantha": "ashtanga-hridaya",
+  "grantha_code": "AH",
+  "sthana": "sutrasthana",
+  "sthana_code": "SU",
+  "adhyaya": 3,
+  "commentator": "Hemādri",
+  "commentator_id": "hemadri",
+  "work": "Āyurvedarasāyana",
+  "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+  "licence": "CC0 1.0 Universal (public domain dedication)",
+  "verification_status": "draft",
+  "updated_at": "2026-12-27T00:00:00Z",
+  "records": [
+    {
+      "id": "COM.HEM.AH.SU.3.1",
+      "verse_refs": [],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "ṛtucaryādhyāyaṃ vyākhyātuṃ pratijānīte-atheti| yataḥ pūrvādhyāye dainandino vihāra uktaḥ| ārtavo vaktavyaḥ| sa cāsminn adhyāye| ata evāyam ṛtucaryākhyaḥ|",
+      "text_devanagari": "ऋतुचर्याध्यायं व्याख्यातुं प्रतिजानीते-अथेति। यतः पूर्वाध्याये दैनन्दिनो विहार उक्तः। आर्तवो वक्तव्यः। स चास्मिन्न् अध्याये। अत एवायम् ऋतुचर्याख्यः।",
+      "alignment_confidence": "unmapped",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "athata gadya prose has no corpus verse record (SARIT mula corpus omits gadya formulae); unmapped, not forced."
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.2",
+      "verse_refs": [
+        "AH.SU.3.1",
+        "AH.SU.3.2"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "tatra ṛtuviśeṣān lakṣayati- māsair iti| dvisaṃkhyair iti ṣaṭkṛtvā āvartyaikaśeṣaḥ kartavyaḥ| tatra māghaphālgunau-śiśiraḥ, caitravaiśākhau-vasantaḥ, jyeṣṭhāṣāḍhau-grīṣmaḥ, śrāvaṇabhādrapadau-varṣāḥ, āśvinakārtikau-śarat, mārgaśīrṣapauṣau-hemantaḥ| nanu suśrutena bhādrapadādyair varṣādaya ṛtava uktāḥ| tad yathā (su.sū.a. 6/10)- \"bhādrapadāśvayujau-varṣāḥ , kārtikamārgaśīrṣau-śarat,pauṣamāghau- hemantaḥ, phalgunacaitrau-vasantaḥ, vaiśākhajyeṣṭhau-grīṣmaḥ, āṣāḍhaśrāvaṇau-prāvṛṭ \" iti| iha tv anyatheti virodhaḥ| maivam| na hi phalgunacaitrau-vasantaḥ nāpi caitravaiśākhau| kintu mīnameṣau| yadā phālgunādau mīnasaṅkrāntis tadā phalgunacaitrau-vasantaḥ,yadā tu phālguṇānte tadā caitravaiśākhau| evaṃ vṛṣamithunau- grīṣmaḥ, karkaṭasiṃhau-varṣāḥ, kanyātule-śarat, vṛṣcikadhanuṣī-hemantaḥ, makarakumbhau-śiśiraḥ, iti| uktaṃ ca jyotiḥśāstre- \"mṛgādirāśidvayabhānubhogāt ṣaḍartava syuḥ śiśiro vasantaḥ| grīṣmaś ca varṣāś ca śarac ca tadvad dhemantanāmā kathito 'tra ṣaṣṭhaḥ||\" varṣāyanartuyugapūrvakam atra saurād iti ca| sauraś ca māsas tatraivoktaḥ-\" darśāvadhiṃ māsam uśanti cāndraṃ, sauraṃ tathā bhāskararāśibhogāt| triṃśaddinaṃ sāvanasaṃjñam āryā,nākṣatram indor bhagaṇabhramāc ca|\" iti| avaśyaṃ caivam aṅgīkartavyam, anyathā adhimāsanipāte māsatrayam ṛtuḥ syāt| saṅgrahe tu (sū.a.4)-\"māsarāśisvarūpākhyam ṛtor yal lakṣaṇatrayam| yathottaraṃ bhajec caryāṃ tatra tasya balād iti\" iti| māsalakṣaṇād rāśilakṣaṇaṃ balavat, ato rāśilakṣaṇam evāṅgīkṛtam, svarūpalakṣaṇasya ṛtuviparyayaparyavasānāt| uktaṃ hi tatraiva (saṅgrahe sū.a.4)-ṛtuṣv evaṃvidheṣv eva vidhiḥ svāsthyāya dehinām| nirdiśyate 'nyarūpeṣu viruddhajñāniko vidhiḥ| \" iti| tasmāc chiśiraṣaṭkaprāvṛṭṣaṭkayoḥ saṃjñāmātreṇaiva bhedaḥ| saṃjñābhedaṃ ca deśabhedenāha kāśyapaḥ-\"bhūyo varṣati parjanyo gaṅgāyā dakṣiṇe taṭe| ataḥ prāvṛṭ ca varṣāś ca ṛtū tatra prakalpitau|| tasyā evottare deśe himavadvindhyasaṅkule| bhūyaḥ śītam atas tatra hemantaśiśirāv ubhau||\" iti| dakṣiṇadeśīyair vṛṣṭisaṃbandhinor dvayoḥ prāvṛḍvarṣākhyatvaṃ kṛtvā, pāriśeṣyāc chītasambandhinor dvayoḥ śaraddhemantākhyatvaṃ kṛtam| uttaradeśīyais tu śītasambandhinor dvayor hemantaśiśirākhyatvaṃ kṛtvā, pāriśeṣyād vṛṣṭisambandhinor dvayor varṣāśaratsaṃjñatvaṃ kṛtam ity arthaḥ| vṛṣṭiśītabāhulyopanyāsas tatrānvarthasaṃjñārthaḥ , na ca saṃjñāsaṅkare lakṣaṇasaṅkaraḥ, doṣāṇāṃ doṣadhātumalasaṃjñāvat| anye punar bhedaṃ manvānā annarasān balaṃ cādhikṛtya śiśiraṣaṭkam, cayādīn śodhanaṃ cādhikṛtya prāvṛṭṣaṭkam, iti vyavasthāpayanti| tad asat| carakakhāraṇādiprabhṛtibhiḥ śiśiraṣaṭkam evādhikṛtya cayādīnām uktatvāt| śodhanasya tu caitraśrāvaṇakārtikeṣu vidhānnānna ṝtvapekṣā| ṝtvapekṣāyām api sādhāraṇartūnāṃ śiśiraṣaṭkepi vidyamānatvān na prāvṛṭṣaṭkāpekṣā| anye tu gaṅgāyā dakṣiṇe vṛṣṭibāhulyāt prāvṛṭṣaṭkam, uttare śītabāhulyāt śiśiraṣaṭkam, iti vyavasthāpayanti| tad apy asat ubhayatrāpi cāturmāsikavṛṣṭiśītopalaṃbhāt, āśvine divyodakagrahaṇasyobhayadeśaviṣayatvāc ca| bhedapakṣe hy uttaradeśe tad anārtavaṃ syāt| yat tu suśrutasya (u.a.64/45)-\"tāpātyaye hitā nityam\" ity ādi,varṣācaryāyāḥ pṛthak prāvṛṭcaryābhidhānam, tad atidurdinaviṣayam| tathā ca carakaḥ (sū.a.6/36)-\" vyaktāmlalavaṇasnehaṃ vātavarṣākule 'hani| viśeṣaśīte bhoktavyaṃ varṣāsv anilaśāntaye|| \" iti| ata eva suśrutena tāpātyayaśabdaḥ prayuktaḥ| tāpasya- arkaprakāśasya, atyayaḥ- atyantāpagamaḥ, sa cātidurdina eva, iti sarvaṃ samañjasam| tasmād vāgbhaṭācāryābhimatam abhedapakṣam evāśrayadhvam iti| prathamartutrayasya saṃjñādvayam āha-tribhir iti| taiḥ-śiśirādyais tribhiḥ, uttarāyaṇam ādānaṃ ca vidyāt| ādānasajñāṃ nirvakti- tad ādatta iti| tat-śiśirāditrayaṃ, nṛṇāṃ pratidinaṃ balam ādatte, iti ādānam| balavisargaṃ prati saumyatvasya hetutvenopādānāt balādānaṃ prati āgneyatvasya hetutvaṃ jñeyam|",
+      "text_devanagari": "तत्र ऋतुविशेषान् लक्षयति- मासैर् इति। द्विसंख्यैर् इति षट्कृत्वा आवर्त्यैकशेषः कर्तव्यः। तत्र माघफाल्गुनौ-शिशिरः, चैत्रवैशाखौ-वसन्तः, ज्येष्ठाषाढौ-ग्रीष्मः, श्रावणभाद्रपदौ-वर्षाः, आश्विनकार्तिकौ-शरत्, मार्गशीर्षपौषौ-हेमन्तः। ननु सुश्रुतेन भाद्रपदाद्यैर् वर्षादय ऋतव उक्ताः। तद् यथा (सु.सू.अ. 6।10)- \"भाद्रपदाश्वयुजौ-वर्षाः , कार्तिकमार्गशीर्षौ-शरत्,पौषमाघौ- हेमन्तः, फल्गुनचैत्रौ-वसन्तः, वैशाखज्येष्ठौ-ग्रीष्मः, आषाढश्रावणौ-प्रावृट् \" इति। इह त्व् अन्यथेति विरोधः। मैवम्। न हि फल्गुनचैत्रौ-वसन्तः नापि चैत्रवैशाखौ। किन्तु मीनमेषौ। यदा फाल्गुनादौ मीनसङ्क्रान्तिस् तदा फल्गुनचैत्रौ-वसन्तः,यदा तु फाल्गुणान्ते तदा चैत्रवैशाखौ। एवं वृषमिथुनौ- ग्रीष्मः, कर्कटसिंहौ-वर्षाः, कन्यातुले-शरत्, वृष्चिकधनुषी-हेमन्तः, मकरकुम्भौ-शिशिरः, इति। उक्तं च ज्योतिःशास्त्रे- \"मृगादिराशिद्वयभानुभोगात् षडर्तव स्युः शिशिरो वसन्तः। ग्रीष्मश् च वर्षाश् च शरच् च तद्वद् धेमन्तनामा कथितो ऽत्र षष्ठः॥\" वर्षायनर्तुयुगपूर्वकम् अत्र सौराद् इति च। सौरश् च मासस् तत्रैवोक्तः-\" दर्शावधिं मासम् उशन्ति चान्द्रं, सौरं तथा भास्करराशिभोगात्। त्रिंशद्दिनं सावनसंज्ञम् आर्या,नाक्षत्रम् इन्दोर् भगणभ्रमाच् च।\" इति। अवश्यं चैवम् अङ्गीकर्तव्यम्, अन्यथा अधिमासनिपाते मासत्रयम् ऋतुः स्यात्। सङ्ग्रहे तु (सू.अ.4)-\"मासराशिस्वरूपाख्यम् ऋतोर् यल् लक्षणत्रयम्। यथोत्तरं भजेच् चर्यां तत्र तस्य बलाद् इति\" इति। मासलक्षणाद् राशिलक्षणं बलवत्, अतो राशिलक्षणम् एवाङ्गीकृतम्, स्वरूपलक्षणस्य ऋतुविपर्ययपर्यवसानात्। उक्तं हि तत्रैव (सङ्ग्रहे सू.अ.4)-ऋतुष्व् एवंविधेष्व् एव विधिः स्वास्थ्याय देहिनाम्। निर्दिश्यते ऽन्यरूपेषु विरुद्धज्ञानिको विधिः। \" इति। तस्माच् छिशिरषट्कप्रावृट्षट्कयोः संज्ञामात्रेणैव भेदः। संज्ञाभेदं च देशभेदेनाह काश्यपः-\"भूयो वर्षति पर्जन्यो गङ्गाया दक्षिणे तटे। अतः प्रावृट् च वर्षाश् च ऋतू तत्र प्रकल्पितौ॥ तस्या एवोत्तरे देशे हिमवद्विन्ध्यसङ्कुले। भूयः शीतम् अतस् तत्र हेमन्तशिशिराव् उभौ॥\" इति। दक्षिणदेशीयैर् वृष्टिसंबन्धिनोर् द्वयोः प्रावृड्वर्षाख्यत्वं कृत्वा, पारिशेष्याच् छीतसम्बन्धिनोर् द्वयोः शरद्धेमन्ताख्यत्वं कृतम्। उत्तरदेशीयैस् तु शीतसम्बन्धिनोर् द्वयोर् हेमन्तशिशिराख्यत्वं कृत्वा, पारिशेष्याद् वृष्टिसम्बन्धिनोर् द्वयोर् वर्षाशरत्संज्ञत्वं कृतम् इत्य् अर्थः। वृष्टिशीतबाहुल्योपन्यासस् तत्रान्वर्थसंज्ञार्थः , न च संज्ञासङ्करे लक्षणसङ्करः, दोषाणां दोषधातुमलसंज्ञावत्। अन्ये पुनर् भेदं मन्वाना अन्नरसान् बलं चाधिकृत्य शिशिरषट्कम्, चयादीन् शोधनं चाधिकृत्य प्रावृट्षट्कम्, इति व्यवस्थापयन्ति। तद् असत्। चरकखारणादिप्रभृतिभिः शिशिरषट्कम् एवाधिकृत्य चयादीनाम् उक्तत्वात्। शोधनस्य तु चैत्रश्रावणकार्तिकेषु विधान्नान्न ॠत्वपेक्षा। ॠत्वपेक्षायाम् अपि साधारणर्तूनां शिशिरषट्केपि विद्यमानत्वान् न प्रावृट्षट्कापेक्षा। अन्ये तु गङ्गाया दक्षिणे वृष्टिबाहुल्यात् प्रावृट्षट्कम्, उत्तरे शीतबाहुल्यात् शिशिरषट्कम्, इति व्यवस्थापयन्ति। तद् अप्य् असत् उभयत्रापि चातुर्मासिकवृष्टिशीतोपलंभात्, आश्विने दिव्योदकग्रहणस्योभयदेशविषयत्वाच् च। भेदपक्षे ह्य् उत्तरदेशे तद् अनार्तवं स्यात्। यत् तु सुश्रुतस्य (उ.अ.64।45)-\"तापात्यये हिता नित्यम्\" इत्य् आदि,वर्षाचर्यायाः पृथक् प्रावृट्चर्याभिधानम्, तद् अतिदुर्दिनविषयम्। तथा च चरकः (सू.अ.6।36)-\" व्यक्ताम्ललवणस्नेहं वातवर्षाकुले ऽहनि। विशेषशीते भोक्तव्यं वर्षास्व् अनिलशान्तये॥ \" इति। अत एव सुश्रुतेन तापात्ययशब्दः प्रयुक्तः। तापस्य- अर्कप्रकाशस्य, अत्ययः- अत्यन्तापगमः, स चातिदुर्दिन एव, इति सर्वं समञ्जसम्। तस्माद् वाग्भटाचार्याभिमतम् अभेदपक्षम् एवाश्रयध्वम् इति। प्रथमर्तुत्रयस्य संज्ञाद्वयम् आह-त्रिभिर् इति। तैः-शिशिराद्यैस् त्रिभिः, उत्तरायणम् आदानं च विद्यात्। आदानसज्ञां निर्वक्ति- तद् आदत्त इति। तत्-शिशिरादित्रयं, नृणां प्रतिदिनं बलम् आदत्ते, इति आदानम्। बलविसर्गं प्रति सौम्यत्वस्य हेतुत्वेनोपादानात् बलादानं प्रति आग्नेयत्वस्य हेतुत्वं ज्ञेयम्।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.3",
+      "verse_refs": [
+        "AH.SU.3.3"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "āgneyatve hetum āha- tasminn iti| hi- yasmāt, tasmin kāle, bhuvaḥ saumyān guṇan ādityapavanāḥ kṣapayanti| nanv ādityapavanāḥ sarvadā santo 'pi tadaiva kutaḥ kṣapayanti? ity ata āha-atyarthatīkṣṇoṣṇarūkṣāḥ, mandādisaumyaguṇaviparītatīkṣṇādiguṇodrekād ity arthaḥ| tadaivaivaṃ kutaḥ? ity āha-mārgasvabhāvataḥ,- mārgasvabhāvābhyāṃ| svabhāvaḥ prakṛtatvāt kālasya| uktaṃ hi saṅgrahe(sū.a.4)-\"kālasvabhāvamārgaparigṛhītaḥ\" iti| mārgo- makarādirāśiparicchinna ākāśabhāgaḥ| yataś cātra-asmin kāle, tiktādayo rasā balinaḥ, kramād iti yathāsaṅkhyenottarottarāś ca| tena śiśire tikto balī, tatopi vasante kaṣāyaḥ, tatopi grīṣme kaṭuka iti| tasmād iti āgneyaguṇair viparītānāṃ saumyaguṇānāṃ hānes tulyaguṇānāṃ tiktādīnāṃ vṛddheś cādānam āgneyam|",
+      "text_devanagari": "आग्नेयत्वे हेतुम् आह- तस्मिन्न् इति। हि- यस्मात्, तस्मिन् काले, भुवः सौम्यान् गुणन् आदित्यपवनाः क्षपयन्ति। नन्व् आदित्यपवनाः सर्वदा सन्तो ऽपि तदैव कुतः क्षपयन्ति? इत्य् अत आह-अत्यर्थतीक्ष्णोष्णरूक्षाः, मन्दादिसौम्यगुणविपरीततीक्ष्णादिगुणोद्रेकाद् इत्य् अर्थः। तदैवैवं कुतः? इत्य् आह-मार्गस्वभावतः,- मार्गस्वभावाभ्यां। स्वभावः प्रकृतत्वात् कालस्य। उक्तं हि सङ्ग्रहे(सू.अ.4)-\"कालस्वभावमार्गपरिगृहीतः\" इति। मार्गो- मकरादिराशिपरिच्छिन्न आकाशभागः। यतश् चात्र-अस्मिन् काले, तिक्तादयो रसा बलिनः, क्रमाद् इति यथासङ्ख्येनोत्तरोत्तराश् च। तेन शिशिरे तिक्तो बली, ततोपि वसन्ते कषायः, ततोपि ग्रीष्मे कटुक इति। तस्माद् इति आग्नेयगुणैर् विपरीतानां सौम्यगुणानां हानेस् तुल्यगुणानां तिक्तादीनां वृद्धेश् चादानम् आग्नेयम्।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.4",
+      "verse_refs": [
+        "AH.SU.3.4"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "dvitīyartutrayasya saṃjñādvayam āha-ṛtava iti| varṣādayas traya ṛtavo dakṣiṇāyanaṃ visargaś cocyate|",
+      "text_devanagari": "द्वितीयर्तुत्रयस्य संज्ञाद्वयम् आह-ऋतव इति। वर्षादयस् त्रय ऋतवो दक्षिणायनं विसर्गश् चोच्यते।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.5",
+      "verse_refs": [
+        "AH.SU.3.5",
+        "AH.SU.3.6"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "visargasaṃjñāṃ nirvakti-yad balam iti| yat-yasmāt, ayaṃ kālaḥ saumyatvād dhetor balaṃ visṛjati-dadāti, ato visargākhyaḥ| saumyatve hetum āha-atra soma iti| hi-yasmāt, atra-asmin kāle mārge ca, tadvaśāt somo balavān bhavati| taviś ca hīyate-tyajyate, prakṛtatvād balena| na kevalaṃ kālamārgavaśāt, kintu śītair meghavṛṣṭyanilaiś ca| vṛṣṭyā vinā'pi chāyāyā eva kāraṇatvān meghānāṃ pṛthaggrahaṇam| tathā, iha-asmin kāle, amlādyāḥ snigdhā rasā balino bhavanti| kasmin sati ? tair eva meghādyaiḥ śāntatāpe mahītale sati| ādāne hy ādityapavanatāpitāyāṃ bhuvi saumyaguṇakṣayād rūkṣā rasā balina āsan| visarge punaḥ śāntatāpāyāṃ bhuvi saumyaguṇalābhāt snigdhā rasā balina ity arthaḥ| cakāreṇa kramād ity anukṛṣyate| tena varṣāsv amlo balī, tato 'pi śaradi lavaṇaḥ, tato 'pi hemante madhura iti siddham| somavṛddhyā, sūryahānyā, snigdharasabalitvena ca visargasya saumyatvam iti vākyārthaḥ| kālamārgayoḥ kāraṇatvaṃ saṅgrahe 'py uktam (sū. a. 4)- \"kālamārgameghavātavarṣābhihatapratāpe dakṣiṇāyanage 'rke śaśini cāvyāhatabale\" iti| mārgo 'tra karkaṭādirāśiṣaṭkaparicchinna ākāśabhāgaḥ|",
+      "text_devanagari": "विसर्गसंज्ञां निर्वक्ति-यद् बलम् इति। यत्-यस्मात्, अयं कालः सौम्यत्वाद् धेतोर् बलं विसृजति-ददाति, अतो विसर्गाख्यः। सौम्यत्वे हेतुम् आह-अत्र सोम इति। हि-यस्मात्, अत्र-अस्मिन् काले मार्गे च, तद्वशात् सोमो बलवान् भवति। तविश् च हीयते-त्यज्यते, प्रकृतत्वाद् बलेन। न केवलं कालमार्गवशात्, किन्तु शीतैर् मेघवृष्ट्यनिलैश् च। वृष्ट्या विनाऽपि छायाया एव कारणत्वान् मेघानां पृथग्ग्रहणम्। तथा, इह-अस्मिन् काले, अम्लाद्याः स्निग्धा रसा बलिनो भवन्ति। कस्मिन् सति ? तैर् एव मेघाद्यैः शान्ततापे महीतले सति। आदाने ह्य् आदित्यपवनतापितायां भुवि सौम्यगुणक्षयाद् रूक्षा रसा बलिन आसन्। विसर्गे पुनः शान्ततापायां भुवि सौम्यगुणलाभात् स्निग्धा रसा बलिन इत्य् अर्थः। चकारेण क्रमाद् इत्य् अनुकृष्यते। तेन वर्षास्व् अम्लो बली, ततो ऽपि शरदि लवणः, ततो ऽपि हेमन्ते मधुर इति सिद्धम्। सोमवृद्ध्या, सूर्यहान्या, स्निग्धरसबलित्वेन च विसर्गस्य सौम्यत्वम् इति वाक्यार्थः। कालमार्गयोः कारणत्वं सङ्ग्रहे ऽप्य् उक्तम् (सू. अ. 4)- \"कालमार्गमेघवातवर्षाभिहतप्रतापे दक्षिणायनगे ऽर्के शशिनि चाव्याहतबले\" इति। मार्गो ऽत्र कर्कटादिराशिषट्कपरिच्छिन्न आकाशभागः।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.6",
+      "verse_refs": [
+        "AH.SU.3.7"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "yenaiva krameṇa balam upacīyate, tenaiva cāpacīyata ity āha-śīte 'gryam iti| śīte-hemantaśiśirayoḥ, agryaṃ bhāgatrayapūrṇaṃ balam| vṛṣṭigharme-prāvṛḍgrīṣmayoḥ, alpaṃ bhāgadvayonam| śeṣayoḥ-śaradvasantayoḥ, madhyaṃ-ekabhāgonam| (ye tu śiśire caturbhāgapūrṇasya balasya vasante bhāgadvayonatvaṃ vidhāya madhyaṃ balaṃ kalpayanti| tad asat| krameṇāpacitau vasante bhāgadvayonatānupapatteḥ| utkṛṣṭamadhyālpatayā atra madhyatvaṃ vedyam| ekabhāgonaṃ madhyaṃ, dvibhāgonam alpam iti|) yāvad balaṃ visargasyāntye dine tāvad ādānasyādye, yāvad visargasyopāntye tāvad ādānasya dvitīye| evaṃ yāvad visargasyādye tāvad ādānasyāntye, iti hemantaparyantaṃ vācyam| iti ṛtunirṇayaḥ|",
+      "text_devanagari": "येनैव क्रमेण बलम् उपचीयते, तेनैव चापचीयत इत्य् आह-शीते ऽग्र्यम् इति। शीते-हेमन्तशिशिरयोः, अग्र्यं भागत्रयपूर्णं बलम्। वृष्टिघर्मे-प्रावृड्ग्रीष्मयोः, अल्पं भागद्वयोनम्। शेषयोः-शरद्वसन्तयोः, मध्यं-एकभागोनम्। (ये तु शिशिरे चतुर्भागपूर्णस्य बलस्य वसन्ते भागद्वयोनत्वं विधाय मध्यं बलं कल्पयन्ति। तद् असत्। क्रमेणापचितौ वसन्ते भागद्वयोनतानुपपत्तेः। उत्कृष्टमध्याल्पतया अत्र मध्यत्वं वेद्यम्। एकभागोनं मध्यं, द्विभागोनम् अल्पम् इति।) यावद् बलं विसर्गस्यान्त्ये दिने तावद् आदानस्याद्ये, यावद् विसर्गस्योपान्त्ये तावद् आदानस्य द्वितीये। एवं यावद् विसर्गस्याद्ये तावद् आदानस्यान्त्ये, इति हेमन्तपर्यन्तं वाच्यम्। इति ऋतुनिर्णयः।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Commentary on verse 7 from a seg-less mula block (ends |7|; may be first half, rest in a later chunk)."
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.7",
+      "verse_refs": [
+        "AH.SU.3.7",
+        "AH.SU.3.8"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "atha ṛtucaryām āha| tāṃ ca śiśirādyuddeśe 'pi hemāntādikrameṇa, śiśiracāryāyā hemantacaryāmūlatvāt| tatra sopapattikāṃ madhurādisevāṃ vidhatte-balina iti| yato hemante analaḥ prabalo bhavati| sa cālpendhanaḥ san dhātūn pacet| ato madhurādīn seveta| prābalye hetum āha-śītasaṃrodhāt, romakūpān āvṛṇvatā śītenārciṣāṃ bahiḥ pracāre vārite piṇḍitoṣmatvāt prabalaḥ| nanv evaṃ varṣāsv apy āpadyeta ity ata āha-balinaḥ, balitve sati śītasaṃrodhāt| varṣāsu punar balahāniḥ| nanu, prabalaś cet tat kiṃ snigdhoṣṇavīryāmlalavaṇān seveta ? ity ata āha-vāyuneritaḥ,-śītajanitavāyunā sandhukṣitaḥ, sa dhātūn pacet| amlalavaṇau ca snigdhoṣṇavīryatvāc chītasya tajjanitavāyoś ca viparītau| ayaṃ vidhiḥ kiṃ hemantamātre ? nety āha-hime,-śītayukte| hemante viśeṣye saty apy asminn iti padaṃ hemanta eva hime eva, ayam vidhir nānyadeti niyamārtham| idaṃ copalakṣaṇam| tena yasyartor yal lakṣaṇaṃ, tadyukta eva tasminn eva tadvidhir iti| suśrutas tu (u. a. 64/22) tiktakaṭukasevām apy āha-\"hemante lavaṇakṣāratiktāmlakaṭukotkaṭam| sasarpistailam ahimam aśanaṃ hitam ucyate||\" iti| sāpy ucitā, cīyamānakaphapratyanīkatvāt| hemante hi vātakaphau cīyate| yad āha khāraṇādiḥ-\"pittaṃ śāmyate, tac chaityād vāyuḥ śleṣmā ca cīyate\" iti|",
+      "text_devanagari": "अथ ऋतुचर्याम् आह। तां च शिशिराद्युद्देशे ऽपि हेमान्तादिक्रमेण, शिशिरचार्याया हेमन्तचर्यामूलत्वात्। तत्र सोपपत्तिकां मधुरादिसेवां विधत्ते-बलिन इति। यतो हेमन्ते अनलः प्रबलो भवति। स चाल्पेन्धनः सन् धातून् पचेत्। अतो मधुरादीन् सेवेत। प्राबल्ये हेतुम् आह-शीतसंरोधात्, रोमकूपान् आवृण्वता शीतेनार्चिषां बहिः प्रचारे वारिते पिण्डितोष्मत्वात् प्रबलः। नन्व् एवं वर्षास्व् अप्य् आपद्येत इत्य् अत आह-बलिनः, बलित्वे सति शीतसंरोधात्। वर्षासु पुनर् बलहानिः। ननु, प्रबलश् चेत् तत् किं स्निग्धोष्णवीर्याम्ललवणान् सेवेत ? इत्य् अत आह-वायुनेरितः,-शीतजनितवायुना सन्धुक्षितः, स धातून् पचेत्। अम्ललवणौ च स्निग्धोष्णवीर्यत्वाच् छीतस्य तज्जनितवायोश् च विपरीतौ। अयं विधिः किं हेमन्तमात्रे ? नेत्य् आह-हिमे,-शीतयुक्ते। हेमन्ते विशेष्ये सत्य् अप्य् अस्मिन्न् इति पदं हेमन्त एव हिमे एव, अयम् विधिर् नान्यदेति नियमार्थम्। इदं चोपलक्षणम्। तेन यस्यर्तोर् यल् लक्षणं, तद्युक्त एव तस्मिन्न् एव तद्विधिर् इति। सुश्रुतस् तु (उ. अ. 64।22) तिक्तकटुकसेवाम् अप्य् आह-\"हेमन्ते लवणक्षारतिक्ताम्लकटुकोत्कटम्। ससर्पिस्तैलम् अहिमम् अशनं हितम् उच्यते॥\" इति। साप्य् उचिता, चीयमानकफप्रत्यनीकत्वात्। हेमन्ते हि वातकफौ चीयते। यद् आह खारणादिः-\"पित्तं शाम्यते, तच् छैत्याद् वायुः श्लेष्मा च चीयते\" इति।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.8",
+      "verse_refs": [
+        "AH.SU.3.9",
+        "AH.SU.3.10"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "dinacaryāvihitasyābhyaṅgāde virśeṣam āha-dairghyād iti| etarhi-etasmin kāle, abhyaṅgādīn śīlayet| kadā ? prātaḥ| kim avaśyakāryaṃ bādhitvā ? nety āha-yathoktam avaśyakāryaṃ-śaucādikaṃ, sambhāvya-samyak kṛtvā| kim ajātānnapāneccha eva ? nety āha-bubhukṣita eva| nanu prātaḥ kathaṃ bubhukṣitaḥ ? ity ata āha-niśānāṃ dairghyāt| sambhāvyety anena paścād arthe siddhe nairantaryārtham anugrahaṇam| abhyaṅgasekapicavo vastiś ceti caturvidhaṃ mūrdhatailam| abhyaṅgasya pṛthagupādānam itarāvayavārtham| vimardanaṃ-karābhyāṃ pīḍanam| abhyaṅgamūrdhatailavimardanāni vātaghnatailair balātailādibhiḥ śīlayet| niyuddhaṃ-bāhuyuddham| kuśalaiḥ-mallaiḥ| pādāghātaṃ-pādābhyāṃ mardanam| yuktitaḥ-mātrādyanatikrameṇa|",
+      "text_devanagari": "दिनचर्याविहितस्याभ्यङ्गादे विर्शेषम् आह-दैर्घ्याद् इति। एतर्हि-एतस्मिन् काले, अभ्यङ्गादीन् शीलयेत्। कदा ? प्रातः। किम् अवश्यकार्यं बाधित्वा ? नेत्य् आह-यथोक्तम् अवश्यकार्यं-शौचादिकं, सम्भाव्य-सम्यक् कृत्वा। किम् अजातान्नपानेच्छ एव ? नेत्य् आह-बुभुक्षित एव। ननु प्रातः कथं बुभुक्षितः ? इत्य् अत आह-निशानां दैर्घ्यात्। सम्भाव्येत्य् अनेन पश्चाद् अर्थे सिद्धे नैरन्तर्यार्थम् अनुग्रहणम्। अभ्यङ्गसेकपिचवो वस्तिश् चेति चतुर्विधं मूर्धतैलम्। अभ्यङ्गस्य पृथगुपादानम् इतरावयवार्थम्। विमर्दनं-कराभ्यां पीडनम्। अभ्यङ्गमूर्धतैलविमर्दनानि वातघ्नतैलैर् बलातैलादिभिः शीलयेत्। नियुद्धं-बाहुयुद्धम्। कुशलैः-मल्लैः। पादाघातं-पादाभ्यां मर्दनम्। युक्तितः-मात्राद्यनतिक्रमेण।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.9",
+      "verse_refs": [
+        "AH.SU.3.11",
+        "AH.SU.3.12",
+        "AH.SU.3.13",
+        "AH.SU.3.14"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "udvartanāder viśeṣam āha-kaṣāyeti| kaṣāyāpahṛtasnehādiko bhūtvā rasādīn bhajet| kaṣāyeṇāpahṛtaḥ snehaḥ snehāpaharaṇamātram udvartitaḥ, na tv anyakālavad utpāditaraukṣyaḥ| yathāvidhi snātaḥ, vidhiś cātra śītakālocitatvāt sarvāṅgānām uṣṇodakena snānam| uktaṃ ca carakeṇa (sū. a. 6/14)- \"abhyaṅgotsādane murdhatailaṃ jentākam ātapam\" iti| jentākaṃ sarvāṅgoṣṇodakasrānam iti bāṣpacandraḥ| sadarpeṇa-sakstūrikeṇa| pradigdho-anuliptaḥ| rasān-māṃsarasān| snigdhān ghṛtādisaṃskṛtān| palaṃ-māṃsam| puṣṭaṃ-meduram| gauḍaṃ-guḍakṛtaṃ madyam| acchasurāṃ-surāmaṇḍam| surāṃ-ghanasurām| acchasurāyāḥ pṛthaggrahaṇam atiśayabhajanārtham| godhūmādyutthāḥ-godhūmādikṛtā modakādyāḥ| piṣṭaṃ-śālipiṣṭam| śubhāḥ hṛdyāḥ| navaṃ-anatikrāntavatsaram| annaṃ-dhānyam| vasāṃ-māṃsasneham| rasāditailāntaṃ bhojanopayogi| sukhodakaṃ-kavoṣṇam udakam, tac ca śaucakārye| pāne tu śītam eva| pravāraḥ-kārpāsaromavān ghanaḥ paṭaḥ| ajinaṃ-carma| kauśeyaṃ-kṛmikośottham| praveṇī-sūcībāṇākhyaṃ vasram| kuthakaḥ-kambalaḥ| uṣṇasvabhāvair laghubhir vasraiḥ prāvṛtaḥ| arkakiraṇān svedaṃ ca yuktyā-samyagyogena bhajet| pādatrāṇaṃ sarvadā-bahiścaraṇaṃ vināpi, bahiścaraṇe tu dinacaryāyām uktam eva|",
+      "text_devanagari": "उद्वर्तनादेर् विशेषम् आह-कषायेति। कषायापहृतस्नेहादिको भूत्वा रसादीन् भजेत्। कषायेणापहृतः स्नेहः स्नेहापहरणमात्रम् उद्वर्तितः, न त्व् अन्यकालवद् उत्पादितरौक्ष्यः। यथाविधि स्नातः, विधिश् चात्र शीतकालोचितत्वात् सर्वाङ्गानाम् उष्णोदकेन स्नानम्। उक्तं च चरकेण (सू. अ. 6।14)- \"अभ्यङ्गोत्सादने मुर्धतैलं जेन्ताकम् आतपम्\" इति। जेन्ताकं सर्वाङ्गोष्णोदकस्रानम् इति बाष्पचन्द्रः। सदर्पेण-सक्स्तूरिकेण। प्रदिग्धो-अनुलिप्तः। रसान्-मांसरसान्। स्निग्धान् घृतादिसंस्कृतान्। पलं-मांसम्। पुष्टं-मेदुरम्। गौडं-गुडकृतं मद्यम्। अच्छसुरां-सुरामण्डम्। सुरां-घनसुराम्। अच्छसुरायाः पृथग्ग्रहणम् अतिशयभजनार्थम्। गोधूमाद्युत्थाः-गोधूमादिकृता मोदकाद्याः। पिष्टं-शालिपिष्टम्। शुभाः हृद्याः। नवं-अनतिक्रान्तवत्सरम्। अन्नं-धान्यम्। वसां-मांसस्नेहम्। रसादितैलान्तं भोजनोपयोगि। सुखोदकं-कवोष्णम् उदकम्, तच् च शौचकार्ये। पाने तु शीतम् एव। प्रवारः-कार्पासरोमवान् घनः पटः। अजिनं-चर्म। कौशेयं-कृमिकोशोत्थम्। प्रवेणी-सूचीबाणाख्यं वस्रम्। कुथकः-कम्बलः। उष्णस्वभावैर् लघुभिर् वस्रैः प्रावृतः। अर्ककिरणान् स्वेदं च युक्त्या-सम्यग्योगेन भजेत्। पादत्राणं सर्वदा-बहिश्चरणं विनापि, बहिश्चरणे तु दिनचर्यायाम् उक्तम् एव।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.10",
+      "verse_refs": [
+        "AH.SU.3.15"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "śītāpahantṛtvakathanadvārā strīsevāṃ pidhatte pīvareti| pramadāḥ-striyaḥ| samadāḥ-yauvanotthaṃ madyajaṃ ca madaṃ bibhrāṇāḥ|",
+      "text_devanagari": "शीतापहन्तृत्वकथनद्वारा स्त्रीसेवां पिधत्ते पीवरेति। प्रमदाः-स्त्रियः। समदाः-यौवनोत्थं मद्यजं च मदं बिभ्राणाः।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.11",
+      "verse_refs": [
+        "AH.SU.3.16"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "śītāpahantṝtvakathanadvārā nivātoṣṇagṛhasevāṃ vidhatte-aṅgāreti| aṅgārāṇāṃ tāpena santaptaṃ yad veśma, yac ca garbhaveśma-gṛhāntarvartigṛhaṃ, yac ca bhūveśma-bhūmyantarvartigṛhaṃ, teṣu yaś carati sa tathā| śītena yat pāruṣyaṃ tajjanito doṣo jātu kadācit, tasya na jāyate| tasmāt tāni bhajed ity arthasiddham|",
+      "text_devanagari": "शीतापहन्तॄत्वकथनद्वारा निवातोष्णगृहसेवां विधत्ते-अङ्गारेति। अङ्गाराणां तापेन सन्तप्तं यद् वेश्म, यच् च गर्भवेश्म-गृहान्तर्वर्तिगृहं, यच् च भूवेश्म-भूम्यन्तर्वर्तिगृहं, तेषु यश् चरति स तथा। शीतेन यत् पारुष्यं तज्जनितो दोषो जातु कदाचित्, तस्य न जायते। तस्मात् तानि भजेद् इत्य् अर्थसिद्धम्।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.12",
+      "verse_refs": [
+        "AH.SU.3.17"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "śiśiracaryām āha-ayam eveti| ayaṃ-hemantoktaḥ| svayuktyā nyūnādhikaprayoganiṣedhārtham evaśabdaḥ| viśeṣataḥ-atyabhyāsena| hi-yasmāt, tadā-tasmin kāle, adhikaṃ śītam, ādānakālajaṃ raukṣyaṃ ca| cakārād vātakopabalakṣayau ca| yathoktaṃ khāraṇādina-\"svabhāvaśaityād raukṣyāc ca vātakopād balakṣayāt| vidhir viśeṣāt snigdhoṣṇaḥ śiśire haimano mataḥ||\" iti| vātakopaś ca tenaivoktaḥ-\"sa vāyuḥ śiśire kopaṃ yāty evopacayaṃ kaphaḥ|\" iti|",
+      "text_devanagari": "शिशिरचर्याम् आह-अयम् एवेति। अयं-हेमन्तोक्तः। स्वयुक्त्या न्यूनाधिकप्रयोगनिषेधार्थम् एवशब्दः। विशेषतः-अत्यभ्यासेन। हि-यस्मात्, तदा-तस्मिन् काले, अधिकं शीतम्, आदानकालजं रौक्ष्यं च। चकाराद् वातकोपबलक्षयौ च। यथोक्तं खारणादिन-\"स्वभावशैत्याद् रौक्ष्याच् च वातकोपाद् बलक्षयात्। विधिर् विशेषात् स्निग्धोष्णः शिशिरे हैमनो मतः॥\" इति। वातकोपश् च तेनैवोक्तः-\"स वायुः शिशिरे कोपं यात्य् एवोपचयं कफः।\" इति।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.13",
+      "verse_refs": [
+        "AH.SU.3.18",
+        "AH.SU.3.19",
+        "AH.SU.3.20",
+        "AH.SU.3.21",
+        "AH.SU.3.22"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "atha vasantacaryā| sā ca dvividhā, śodhanī śamanī ca| tatra cayapūrvake prakope śodhanī, acayapurvake śamanī| tatrākṛtāyāṃ pūrvartucaryāyāṃ pūrvartunā citasya doṣasyottareṇa yaḥ prakopaḥ sa cayapurvakaḥ| sa evāpathyajaḥ, pūrvartusevitā pathyajātatvāt| yas tu kṛtāyāṃ tasyāṃ pūrveṇācitasyottareṇa yaḥ prakopaḥ so 'cayapūrvakaḥ| sa eva pathyajaḥ, pūrvartusevitapathyajātatvāt| uktaṃ ca-\"doṣaprakopo dvividhaḥ pathyāpathyanimittajaḥ| tatrāpathyanimitto yaḥ sa saṃśodhanam arhati|| pathyajaḥ śamanīyaś ca prāya āganutjaś ca yaḥ|\" iti| tatra saṃśodhanīṃ vidhatte-kaphaścita iti| yasmāc chiśire citaḥ kapho, vasante sūryaraśmibhir dravīkṛtaḥ san, jalam iva pratyanīkatvāt vahniṃ hatvā, rogān karoti| atas taṃ-citaṃ akupitaṃ kaphaṃ, vasantārambha eva tīkṣṇadravyakṛtair vamananasyadhūmagaṇḍūṣādyaiḥ śodhanair jayet| tathā, laghurūkṣais tiktakaṭukaprāyaiḥ saṃsarjanakrameṇa bhojanaiś ca| śiśiraśabdena śītaparyāyeṇa śiśirahemantayor grahaṇam, dvayor api kaphacayāt| yad āha khāraṇādiḥ-\"hemante nicitaḥ śleṣmā śiśire 'pi na kupyati| āhāraiś ca gurusnigdhai gurustrigdhair bhṛśam evopacīyate||\" iti| śamanīṃ vidhatte-vyāyāmodvartanāghātair iti| ulbaṇaṃ śleṣmāṇaṃ vyāyāmādyair jitvā snātas tataḥ karpūrādyair anuliptaḥ, purāṇayavādīn bhuñjānaḥ, āsavādīn pibet| prakope prakṛte 'py ulbaṇagrahaṇam acaryapūrvakaprakopārtham| āghātaḥ-padbhyāṃ mardanam| kaphagrastasyābhyaṅganiṣedhād rūkṣā eva vyāyāmādayaḥ| snānaśīla iti ca vacanāt prāpte 'pi snāne, snāta iti śleṣmakālīnaprātaḥsnānaniṣedhārtham| vyāyāmādīn kṛtvaiva snāyān na pūrvam ity arthaḥ| purāṇatvaṃ yavagodhūmakṣaudrāṇām| jāṅgalaṃ-mṛgādimāṃsam, tasya śūlyaṃ-bhaṭitram| sahakāraḥ-atisurabhirāmraḥ, tasya rasaḥ-tatphalavṛntaniryāsaḥ, tena unmiśrān-adhivāsitān| priyayā rasaviśeṣajñānārthaṃ svayam āsvādyārpitān| gandhaviśeṣajñānārthaṃ saṅgatena sahajasurabhiṇā priyāmukhena surabhīkṛtān| vaimalyādijñānārtham avalokayantyāḥ priyāyāḥ pratibimbitābhyāṃ netrābhyām utpalaiś ca sākṣan nikṣiptair aṅkitān| saumanasyakṛtaḥ-pariṇāmena manaḥpraśāntikarān| hṛdyān āsvāde| nirgadān-nirdoṣān| akvathitair oṣadhaiḥ kṛtaṃ madyam āsavaḥ| kvathitair ariṣṭaḥ| ikṣurasena sīdhuḥ| drākṣārasena mārdvīkam, madhunā mādhavaḥ| śṛṅgaberāmbu-śuṇṭhyā kvathitaṃ jalam| asanādisāraiḥ sārāmbu| mustārbhir jaladāmbu| madhumiśraṃ jalaṃ madhvambu| anekadravavidhānaṃ yasya yat sātmyaṃ tat tena sevanārtham ity arthaḥ|",
+      "text_devanagari": "अथ वसन्तचर्या। सा च द्विविधा, शोधनी शमनी च। तत्र चयपूर्वके प्रकोपे शोधनी, अचयपुर्वके शमनी। तत्राकृतायां पूर्वर्तुचर्यायां पूर्वर्तुना चितस्य दोषस्योत्तरेण यः प्रकोपः स चयपुर्वकः। स एवापथ्यजः, पूर्वर्तुसेविता पथ्यजातत्वात्। यस् तु कृतायां तस्यां पूर्वेणाचितस्योत्तरेण यः प्रकोपः सो ऽचयपूर्वकः। स एव पथ्यजः, पूर्वर्तुसेवितपथ्यजातत्वात्। उक्तं च-\"दोषप्रकोपो द्विविधः पथ्यापथ्यनिमित्तजः। तत्रापथ्यनिमित्तो यः स संशोधनम् अर्हति॥ पथ्यजः शमनीयश् च प्राय आगनुत्जश् च यः।\" इति। तत्र संशोधनीं विधत्ते-कफश्चित इति। यस्माच् छिशिरे चितः कफो, वसन्ते सूर्यरश्मिभिर् द्रवीकृतः सन्, जलम् इव प्रत्यनीकत्वात् वह्निं हत्वा, रोगान् करोति। अतस् तं-चितं अकुपितं कफं, वसन्तारम्भ एव तीक्ष्णद्रव्यकृतैर् वमननस्यधूमगण्डूषाद्यैः शोधनैर् जयेत्। तथा, लघुरूक्षैस् तिक्तकटुकप्रायैः संसर्जनक्रमेण भोजनैश् च। शिशिरशब्देन शीतपर्यायेण शिशिरहेमन्तयोर् ग्रहणम्, द्वयोर् अपि कफचयात्। यद् आह खारणादिः-\"हेमन्ते निचितः श्लेष्मा शिशिरे ऽपि न कुप्यति। आहारैश् च गुरुस्निग्धै गुरुस्त्रिग्धैर् भृशम् एवोपचीयते॥\" इति। शमनीं विधत्ते-व्यायामोद्वर्तनाघातैर् इति। उल्बणं श्लेष्माणं व्यायामाद्यैर् जित्वा स्नातस् ततः कर्पूराद्यैर् अनुलिप्तः, पुराणयवादीन् भुञ्जानः, आसवादीन् पिबेत्। प्रकोपे प्रकृते ऽप्य् उल्बणग्रहणम् अचर्यपूर्वकप्रकोपार्थम्। आघातः-पद्भ्यां मर्दनम्। कफग्रस्तस्याभ्यङ्गनिषेधाद् रूक्षा एव व्यायामादयः। स्नानशील इति च वचनात् प्राप्ते ऽपि स्नाने, स्नात इति श्लेष्मकालीनप्रातःस्नाननिषेधार्थम्। व्यायामादीन् कृत्वैव स्नायान् न पूर्वम् इत्य् अर्थः। पुराणत्वं यवगोधूमक्षौद्राणाम्। जाङ्गलं-मृगादिमांसम्, तस्य शूल्यं-भटित्रम्। सहकारः-अतिसुरभिराम्रः, तस्य रसः-तत्फलवृन्तनिर्यासः, तेन उन्मिश्रान्-अधिवासितान्। प्रियया रसविशेषज्ञानार्थं स्वयम् आस्वाद्यार्पितान्। गन्धविशेषज्ञानार्थं सङ्गतेन सहजसुरभिणा प्रियामुखेन सुरभीकृतान्। वैमल्यादिज्ञानार्थम् अवलोकयन्त्याः प्रियायाः प्रतिबिम्बिताभ्यां नेत्राभ्याम् उत्पलैश् च साक्षन् निक्षिप्तैर् अङ्कितान्। सौमनस्यकृतः-परिणामेन मनःप्रशान्तिकरान्। हृद्यान् आस्वादे। निर्गदान्-निर्दोषान्। अक्वथितैर् ओषधैः कृतं मद्यम् आसवः। क्वथितैर् अरिष्टः। इक्षुरसेन सीधुः। द्राक्षारसेन मार्द्वीकम्, मधुना माधवः। शृङ्गबेराम्बु-शुण्ठ्या क्वथितं जलम्। असनादिसारैः साराम्बु। मुस्तार्भिर् जलदाम्बु। मधुमिश्रं जलं मध्वम्बु। अनेकद्रवविधानं यस्य यत् सात्म्यं तत् तेन सेवनार्थम् इत्य् अर्थः।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.14",
+      "verse_refs": [
+        "AH.SU.3.23",
+        "AH.SU.3.24",
+        "AH.SU.3.25"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "bhojanāntaram udyānasevaṃ vidhatte-dakṣiṇānilaśīteṣv iti| kānaneṣu madhyāhnaṃ gamayet-ativāhayet| sukhī-avyākulaḥ san| goṣṭhyo-lokavārtāḥ| athāḥ-śāstravārtāḥ| jalavāhiṣu-jalāśayayukteṣu| adṛṣṭasūryeṣu-ghanacchāyeṣu| anaṣṭasūryeṣu-prakāśabatsu| maṇimayaiḥ-baddhabhūmikaiḥ kāntimatsu| parapuṣṭaiḥ-kokilair nāditeṣu| kāmakarma-madanavyāpāraṃ, antanti-badhnanti svasaundaryeṇottarottaraṃ vardhayantīti kāmakrarmāntāḥ| \"ati bandhane\" ity asmāt karmaṇy aṇ|",
+      "text_devanagari": "भोजनान्तरम् उद्यानसेवं विधत्ते-दक्षिणानिलशीतेष्व् इति। काननेषु मध्याह्नं गमयेत्-अतिवाहयेत्। सुखी-अव्याकुलः सन्। गोष्ठ्यो-लोकवार्ताः। अथाः-शास्त्रवार्ताः। जलवाहिषु-जलाशययुक्तेषु। अदृष्टसूर्येषु-घनच्छायेषु। अनष्टसूर्येषु-प्रकाशबत्सु। मणिमयैः-बद्धभूमिकैः कान्तिमत्सु। परपुष्टैः-कोकिलैर् नादितेषु। कामकर्म-मदनव्यापारं, अन्तन्ति-बध्नन्ति स्वसौन्दर्येणोत्तरोत्तरं वर्धयन्तीति कामक्रर्मान्ताः। \"अति बन्धने\" इत्य् अस्मात् कर्मण्य् अण्।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.15",
+      "verse_refs": [
+        "AH.SU.3.26"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "gurvādīn niṣedhati-guruśīteti|",
+      "text_devanagari": "गुर्वादीन् निषेधति-गुरुशीतेति।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Commentary on verse 26 from a seg-less mula block (ends |26|; may be first half, rest in a later chunk)."
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.16",
+      "verse_refs": [
+        "AH.SU.3.26",
+        "AH.SU.3.27"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "atha grīṣmacaryā| tatra sopapattikaṃ paṭvādīn niṣedhati-tīkṣṇāṃśur iti| yat-yasmāt, tīkṣṇāṃśuḥ-sūryaḥ, grīṣme 'titīkṣṇāṃśuḥ san, saṃkṣipatīva-saṃhārapravṛtta ivā''bhāti| ataḥ paṭvādīṃs tyajet| asmin-atiklamavihvalaloke grīṣme, paṭvādīnāṃ klamahetutvāt|",
+      "text_devanagari": "अथ ग्रीष्मचर्या। तत्र सोपपत्तिकं पट्वादीन् निषेधति-तीक्ष्णांशुर् इति। यत्-यस्मात्, तीक्ष्णांशुः-सूर्यः, ग्रीष्मे ऽतितीक्ष्णांशुः सन्, संक्षिपतीव-संहारप्रवृत्त इवाऽभाति। अतः पट्वादींस् त्यजेत्। अस्मिन्-अतिक्लमविह्वललोके ग्रीष्मे, पट्वादीनां क्लमहेतुत्वात्।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.17",
+      "verse_refs": [
+        "AH.SU.3.28"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "madhurādisevāṃ vidhatte-bhajed iti| annaṃ madhuram eva-madhuraikarasam| pānaṃ tu madhurāmlādirasam api, \"nityaṃ sarvarasābhyāsaḥ\" iti vacanād rasālādividhānāc ca|",
+      "text_devanagari": "मधुरादिसेवां विधत्ते-भजेद् इति। अन्नं मधुरम् एव-मधुरैकरसम्। पानं तु मधुराम्लादिरसम् अपि, \"नित्यं सर्वरसाभ्यासः\" इति वचनाद् रसालादिविधानाच् च।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Commentary on verse 28 from a seg-less mula block (ends |28|; may be first half, rest in a later chunk)."
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.18",
+      "verse_refs": [
+        "AH.SU.3.28"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "lokasya tīvratāpaśrāntatvāc chrāntasya ca bhojananiṣedhāt pūrvaṃ śramaharaṃ vidhatte-suśīteti| snānaṃ saktavaś ca śramaharāḥ|",
+      "text_devanagari": "लोकस्य तीव्रतापश्रान्तत्वाच् छ्रान्तस्य च भोजननिषेधात् पूर्वं श्रमहरं विधत्ते-सुशीतेति। स्नानं सक्तवश् च श्रमहराः।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.19",
+      "verse_refs": [
+        "AH.SU.3.29"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "madyasya śramahareṣv agryatvāt kāmataḥ prasaktaṃ pānaṃ niṣedhati-madyam iti| anyataḥ śramāpanuttau satyāṃ madyaṃ na peyam, tīkṣṇādiguṇatvāt| asatyāṃ peyaṃ vā , kintu svalpam| svalpenāpy asatyāṃ pūrṇamātraṃ na peyam, kintu subahuvāri-bahutarodakakṛtaṃ vā| pānānugrahaś ca madyasātmyānām eva|",
+      "text_devanagari": "मद्यस्य श्रमहरेष्व् अग्र्यत्वात् कामतः प्रसक्तं पानं निषेधति-मद्यम् इति। अन्यतः श्रमापनुत्तौ सत्यां मद्यं न पेयम्, तीक्ष्णादिगुणत्वात्। असत्यां पेयं वा , किन्तु स्वल्पम्। स्वल्पेनाप्य् असत्यां पूर्णमात्रं न पेयम्, किन्तु सुबहुवारि-बहुतरोदककृतं वा। पानानुग्रहश् च मद्यसात्म्यानाम् एव।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Commentary on verse 29 from a seg-less mula block (ends |29|; may be first half, rest in a later chunk)."
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.20",
+      "verse_refs": [
+        "AH.SU.3.29"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "uktavidhyatikrame doṣam āha-anyatheti| śoṣo mukhāśeṣaḥ| tat-madyam|",
+      "text_devanagari": "उक्तविध्यतिक्रमे दोषम् आह-अन्यथेति। शोषो मुखाशेषः। तत्-मद्यम्।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.21",
+      "verse_refs": [
+        "AH.SU.3.30"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "annaṃ vidhatte-kundendv iti| kundaṃ-puṣpaviśeṣaḥ| kundendugrahaṇaṃ laghusnigdhaśītaguṇaviśiṣṭadhavalatvārtham| palaiḥ-māṃsaiḥ saha|",
+      "text_devanagari": "अन्नं विधत्ते-कुन्देन्द्व् इति। कुन्दं-पुष्पविशेषः। कुन्देन्दुग्रहणं लघुस्निग्धशीतगुणविशिष्टधवलत्वार्थम्। पलैः-मांसैः सह।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Commentary on verse 30 from a seg-less mula block (ends |30|; may be first half, rest in a later chunk)."
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.22",
+      "verse_refs": [
+        "AH.SU.3.30",
+        "AH.SU.3.31"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "pānaṃ vidhatte-pibed iti| rasaṃ-māṃsarasam| nātighanaṃ-īṣatsāndram| rasālā-karamathitaṃ maricaśarkarādiyuktaṃ dadhi| madhurāmlalavaṇakṛtaṃ pānakaṃ-rāgaḥ| madhurāmlalavaṇakaṭukaṣāyajaṃ-khāṇḍavaḥ| pañcasāraṃ pānakaṃ-madhvādibhiḥ pañcabhiḥ kṛtam| vakṣyati hi (hṛ. ci. a. 2/13)- \"madhukharjūramṛdvīkāparūṣakasitāmbhasā| mantho vā pañcasāreṇa saghṛtair lājasaktubhiḥ|| iti| tac ca nave mṛnmaye pātre sthitam| mocaṃ-kadalīphalaṃ, cocaṃ-nārikelaṃ, tayor dalaiḥ-śakalair yuktam| sāmlaṃ-dāḍimādyair amlīkṛtam| mṛnmayībhiḥ śuktibhiḥ pibet| tathā, ambhaḥ pibet| tac ca pāṭalāpuṣpair adhivāsitaṃ sakarpūraṃ suśītalaṃ ca|",
+      "text_devanagari": "पानं विधत्ते-पिबेद् इति। रसं-मांसरसम्। नातिघनं-ईषत्सान्द्रम्। रसाला-करमथितं मरिचशर्करादियुक्तं दधि। मधुराम्ललवणकृतं पानकं-रागः। मधुराम्ललवणकटुकषायजं-खाण्डवः। पञ्चसारं पानकं-मध्वादिभिः पञ्चभिः कृतम्। वक्ष्यति हि (हृ. चि. अ. 2।13)- \"मधुखर्जूरमृद्वीकापरूषकसिताम्भसा। मन्थो वा पञ्चसारेण सघृतैर् लाजसक्तुभिः॥ इति। तच् च नवे मृन्मये पात्रे स्थितम्। मोचं-कदलीफलं, चोचं-नारिकेलं, तयोर् दलैः-शकलैर् युक्तम्। साम्लं-दाडिमाद्यैर् अम्लीकृतम्। मृन्मयीभिः शुक्तिभिः पिबेत्। तथा, अम्भः पिबेत्। तच् च पाटलापुष्पैर् अधिवासितं सकर्पूरं सुशीतलं च।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.23",
+      "verse_refs": [
+        "AH.SU.3.32"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "rātribhojanaṃ vidhatte-śaśāṅkakiraṇān iti| rajanyāṃ punaḥ śaśāṅkakiraṇān bhakṣyān bhakṣayan candranakṣatraśītalaṃ saśarkaraṃ māhiṣaṃ kṣīraṃ pibet| śaśāṅkaḥ-karpūraḥ, kīryate-vikṣipyate, yeṣu te śaśāṅkakiraṇāḥ,- karpūranālikādayaḥ| candreṇa tasyābhāve nakṣatrair vā śītalīkṛtaṃ candranakṣatraśītalam|",
+      "text_devanagari": "रात्रिभोजनं विधत्ते-शशाङ्ककिरणान् इति। रजन्यां पुनः शशाङ्ककिरणान् भक्ष्यान् भक्षयन् चन्द्रनक्षत्रशीतलं सशर्करं माहिषं क्षीरं पिबेत्। शशाङ्कः-कर्पूरः, कीर्यते-विक्षिप्यते, येषु ते शशाङ्ककिरणाः,- कर्पूरनालिकादयः। चन्द्रेण तस्याभावे नक्षत्रैर् वा शीतलीकृतं चन्द्रनक्षत्रशीतलम्।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.24",
+      "verse_refs": [
+        "AH.SU.3.33"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "sthānaviśeṣe nidrāṃ vidhatte-abhraṅkaṣeti| abhraṅkaṣāḥ-atyuccāḥ| mahāntaḥ-sthūlāḥ| mādhavīṣu-vāsantīṣu, śliṣṭāḥ-lagnāḥ, drākṣāstabakā yāsu śālāsu-latāgṛheṣu, tadvanti yāni vanāni|",
+      "text_devanagari": "स्थानविशेषे निद्रां विधत्ते-अभ्रङ्कषेति। अभ्रङ्कषाः-अत्युच्चाः। महान्तः-स्थूलाः। माधवीषु-वासन्तीषु, श्लिष्टाः-लग्नाः, द्राक्षास्तबका यासु शालासु-लतागृहेषु, तद्वन्ति यानि वनानि।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.25",
+      "verse_refs": [
+        "AH.SU.3.34"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "paṭālikāḥ-paṅktimatyo navāstṛṇādiracitā bhittayaḥ| kāyamāne-śibire| pravālāḥ-pallavāḥ| phalalumbayaḥ-phalastabakāḥ|",
+      "text_devanagari": "पटालिकाः-पङ्क्तिमत्यो नवास्तृणादिरचिता भित्तयः। कायमाने-शिबिरे। प्रवालाः-पल्लवाः। फललुम्बयः-फलस्तबकाः।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.26",
+      "verse_refs": [
+        "AH.SU.3.35",
+        "AH.SU.3.36"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "kalhāraṃ-sandhyāvikāśi padminīpuṣpam| kamalaṃ-dinavikāśi| utpalaṃ-rātrivikāśi| mṛṇālāni-bisāni| talpe-śayane| hasatkusumāḥ-vikasanmallikādipuṣpāḥ, pallavāḥ-paryantāḥ, yasya tat tathā| athavā dhārāgṛhe svapyāt| yatra yantraracanāviśeṣeṇa racitā jalasīkarāḥ prasaranti, tad dhārāgṛham| pustastriyo-dārvādimayyaḥ putrikāḥ, tāsāṃ stanādibhyaḥ pravṛttam uśīravāri-sevyodakaṃ yatra tat tathā|",
+      "text_devanagari": "कल्हारं-सन्ध्याविकाशि पद्मिनीपुष्पम्। कमलं-दिनविकाशि। उत्पलं-रात्रिविकाशि। मृणालानि-बिसानि। तल्पे-शयने। हसत्कुसुमाः-विकसन्मल्लिकादिपुष्पाः, पल्लवाः-पर्यन्ताः, यस्य तत् तथा। अथवा धारागृहे स्वप्यात्। यत्र यन्त्ररचनाविशेषेण रचिता जलसीकराः प्रसरन्ति, तद् धारागृहम्। पुस्तस्त्रियो-दार्वादिमय्यः पुत्रिकाः, तासां स्तनादिभ्यः प्रवृत्तम् उशीरवारि-सेव्योदकं यत्र तत् तथा।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.27",
+      "verse_refs": [
+        "AH.SU.3.37"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "niśāsu punaś candraraśmavyāpte harmyamastake svapyāt|",
+      "text_devanagari": "निशासु पुनश् चन्द्ररश्मव्याप्ते हर्म्यमस्तके स्वप्यात्।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.28",
+      "verse_refs": [
+        "AH.SU.3.38",
+        "AH.SU.3.39",
+        "AH.SU.3.40",
+        "AH.SU.3.41"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "klamaharatvakathanadvāreṇāsanādīni vidhatte-āsaneti| svasthacittatvādiviśiṣṭasya yā āsanā-āsyā, sā klamaṃ harati| svasthacittasya-nirvṛttamanasaḥ| candanārdrasya karpūrayuktacandanārdrasya| tad uktam-\"karpūracandanārdrāṅgo mṛdugharmottaracchadaḥ\" iti| mālinaḥ-mālābhūṣitasya| nivṛttakāmatantrasya-suratavimukhasya| tanu-viralaṃ, vāso yasya| jālārdrādayo vyajanaviśeṣāḥ klamaṃ haranti| jālārdrāḥ-vastramayāni vyajanāni| tālavṛntāni-tālavṛntajayāni| vistṛtāḥ-ye vyajanakāle vistīryante| padminīpuṭāḥ-padminīpuṭamayāni| utkṣepāḥ-nalikāpraviṣṭadaṇḍatvād ardhvam adhaś cāmbhaḥ kṣipanti| te ca sarve jalārdrādayo mṛdūtkṣepāḥ-mandāndolanāḥ| jalavarṣī himānilo yeṣāṃ te tathā| karpūramālādayaḥ klamaṃ haranti| karpūragrathitā mallikāgrathitāś ca mālāḥ| saharicandanāḥ-pītacandanamaṇimiśritāḥ, hārāḥ-muktāvalayaḥ| manoharāḥ-sundarākāraḥ, kalālāpaḥ-madhurālāpāś ca, śiśavaḥ śukāḥ sārikāś ca| mṛṇālādidhāraṇāj jaṅgamāḥ padminya iva yāś ca striyaḥ, tāś ca klamaṃ haranti|",
+      "text_devanagari": "क्लमहरत्वकथनद्वारेणासनादीनि विधत्ते-आसनेति। स्वस्थचित्तत्वादिविशिष्टस्य या आसना-आस्या, सा क्लमं हरति। स्वस्थचित्तस्य-निर्वृत्तमनसः। चन्दनार्द्रस्य कर्पूरयुक्तचन्दनार्द्रस्य। तद् उक्तम्-\"कर्पूरचन्दनार्द्राङ्गो मृदुघर्मोत्तरच्छदः\" इति। मालिनः-मालाभूषितस्य। निवृत्तकामतन्त्रस्य-सुरतविमुखस्य। तनु-विरलं, वासो यस्य। जालार्द्रादयो व्यजनविशेषाः क्लमं हरन्ति। जालार्द्राः-वस्त्रमयानि व्यजनानि। तालवृन्तानि-तालवृन्तजयानि। विस्तृताः-ये व्यजनकाले विस्तीर्यन्ते। पद्मिनीपुटाः-पद्मिनीपुटमयानि। उत्क्षेपाः-नलिकाप्रविष्टदण्डत्वाद् अर्ध्वम् अधश् चाम्भः क्षिपन्ति। ते च सर्वे जलार्द्रादयो मृदूत्क्षेपाः-मन्दान्दोलनाः। जलवर्षी हिमानिलो येषां ते तथा। कर्पूरमालादयः क्लमं हरन्ति। कर्पूरग्रथिता मल्लिकाग्रथिताश् च मालाः। सहरिचन्दनाः-पीतचन्दनमणिमिश्रिताः, हाराः-मुक्तावलयः। मनोहराः-सुन्दराकारः, कलालापः-मधुरालापाश् च, शिशवः शुकाः सारिकाश् च। मृणालादिधारणाज् जङ्गमाः पद्मिन्य इव याश् च स्त्रियः, ताश् च क्लमं हरन्ति।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.29",
+      "verse_refs": [
+        "AH.SU.3.42",
+        "AH.SU.3.43",
+        "AH.SU.3.44"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "saṃ-ādānam uktam, tenādānākhyena kālena glānaṃ-saklamaṃ, vapuḥ-śarīraṃ, yeṣāṃ puruṣāṇāṃ te ādānaglānavapuṣaḥ, teṣām apacitadhātūnām agnir apy apacitaḥ sanno-mandaḥ san, punar varṣāsu sīdati-hāniṃ yāti| apiśabdaḥ punararthe, anekārthatvān nipātānām| varṣāsv iti nityabahutvād bahuvacanam| kena sīdati ? ity āha-kālasvabhāvād doṣaiḥ,-vātapittaśleṣmabhiḥ, duṣṭair ity anuktam apy arthād gamyate| yato 'gnisādahetutvam aduṣṭānāṃ teṣāṃ na sambhavati| tasmād duṣṭair doṣair agniḥ sīdatīty arthāl labhyate| nanu, kathaṃ varṣāsu doṣāṇāṃ duṣṭatvaṃ syāt ? ity āha-duṣyantīty ādi| te doṣā duṣyanti| kadā ? ambare-viyati, ambulambāmbude-ambunā lambā atinirbharatvād ambulambā īdṛśā ambudāḥ-meghāḥ, yasminn evaṃvidhe sati| anena ca viśeṣaṇenāsya kālasya svarūpam upalakṣayanty ācāryāḥ| yadaivaṃvidho varṣākālaḥ sampadyate, tadaivaite doṣā duṣyanti-svakarmaṇy ayogyāḥ sampadyante, na varṣākālamātre 'nāsāditasvarūpe| tathā, satuṣāreṇa marutā-sajalakaṇena pavanena, tathā, sahasā-grīṣmatāpasantāpād anantaram eva, śītalenābhyantaro vāyur duṣyati| tathā, bhuvo bāṣpaḥ-ūṣmā bhūbāṣpas tena| tathā, kālasvābhāvyāc cāmlapākena vāriṇā pittaṃ duṣyati| tathā, malinena vāriṇā-lūtāditantuviṇmūtrety ādikaluṣeṇa varṣājalena, kālasvābhāvyāc cātiśayena mandatvaṃ gatenāgninā śleṣmā duṣyati| tad evam asmin kāle vātapittaśleṣmāṇo yugapat kālasvābhāvyād duṣyanti| nanv iha trayāṇām api doṣāṇāṃ kopo 'nujñāyate| vakṣyati tu (hṛ.sū.a. 12|24)-\"cayaprakopapraśamā vāyor grīṣmādiṣu triṣu\" iti| tad ime vacasī parasparaṃ vyāghnāte| atrocyate| nānayor vākyayor mitho virodhaḥ sambhāvyate| yasmād iha duṣyantīty uktyā svasthānasthā eva duṣṭiṃ prāptā viṣādispṛṣṭadravyavat kāryakaraṇe 'samarthā jāyanta ity uktam| cayaprakopapraśamā ity atra prakarṣeṇa kopaḥ sthānāntaragatilakṣaṇo gaditaḥ| tad evam asmin kāle vāyoḥ kadācid duṣṭatvaṃ syāt kadācit kopaś ca, iti vacanābhyām etābhyāṃ pratyapādi| pittaśleṣmaṇos tu duṣṭatvamātram eva| iti na kiñcid atrāsamañjasam| teṣv ity ādi| iti-prakāre| anyonyaṃ dūṣayituṃ śīlaṃ yeṣāṃ vātādīnāṃ ta evam, teṣu-anena prakāreṇa parasparaṃ dūṣaṇasvabhāveṣu satsu, bhajet sādhāraṇaṃ sarvaṃ-yat kiñcid vātādīnāṃ yugapat praśamanaṃ praśamanaṃ tat sarvaṃ seveta| yac coṣmaṇo jāṭharāgneḥ, tejanaṃ-uddīpanaṃ, tad bhajet| ūṣmaṇas tejanasyātra caśabdaprayuktasyopādānaṃ prādhānyakhyāpanārtham| agnir hi sarvabhāvānāṃ pradhānam| tathā ca vakṣyati (saṅgrahe śā.a.6)- \"śānte 'gnau mriyate, yukte ciraṃ jīvaty anāmayaḥ| rogī syād vikṛte, mūlam agnis tasmān nirucyate\" iti| tasmād agnyuttejanārthaṃ yatnaḥ kārya iti bhāvaḥ| bhajed iti kriyāpadaṃ ādidīpakatvāt \"bhojanaṃ tv atidurdine\" iti yāvat sarveṣu yojyam| atha varṣācaryā| sā ca cayapūrvake prakope śodhanī, acayapūrvake śamanī| tatra sopapattikam ubhayacaryā sādhāraṇaṃ vidhatte-ādānamlanavapuṣām iti| yat sādhāraṇaṃ sarvadoṣaharaṃ, yaccoṣmaṇastejanaṃ-agnidīptikaraṃ, tat sarvaṃ varṣāsu bhajet| keṣu satsu ? teṣu-agnidoṣeṣu, anyonyadūṣiṣu-kṛtaparasparadūṣaṇeṣu satsu| sarveṣāṃ duṣṭatvār sarvasādhāraṇaṃ bhajed ity arthaḥ| katham anyonyadūṣaṇam ? iti,-anena prakāreṇa| ādānenāvasannadehānām agnir api dehāvayavatvād avasanno 'pi punar doṣaiḥ sīdati-mandatvalakṣaṇāṃ duṣṭiṃ yāti| te ca doṣā ādānamandena vahninā duṣyanti-duṣṭiṃ yānti| vahneḥ sahakārīṇy āha-ambulambāmbude 'mbare,- jalabharalambamānameghe nabhasi sati, satuṣāreṇa-sajalakaṇen, sahasā pravṛttena śītalena ca vāyunā duṣyanti, bhūvāṣpeṇa ca duṣyanti, amlapākena malinena ca vāriṇā duṣyanti| duṣṭiś cātra vāyoś cayapūrvakaḥ prakopaḥ, \"cayaprakopraśamā vāyor grīṣmādiṣu triṣu\" iti (hṛ. sū. a. 12/24) vacanāt| pittasya cayalakṣaṇā duṣṭiḥ, varṣādiṣu tu pittasya\" iti (hṛ. sū. a. 12/24) vacanāt| kaphasya tv acayapūrvakaḥ prakopaḥ| uktaṃ hi carakeṇa (sū. a. 6/33) _\"bhūvāṣpān meghaniṣyandāt pākād amlāj jalasya ca| varṣāsv agnibale hīne kupyanti pavanādayaḥ||\" iti| carakavacane 'pi pittaprakopaśabdena cayamātraṃ lakṣyam, \"cayaprakopapraśamāḥ pittādīnāṃ yathākramam| bhavanty ekaikaśaḥ ṣaṭsu kāleṣv abhrāgamādiṣu||\" iti (ca. sū. a. 17/112) svavacanavirodhabhāyāt|",
+      "text_devanagari": "सं-आदानम् उक्तम्, तेनादानाख्येन कालेन ग्लानं-सक्लमं, वपुः-शरीरं, येषां पुरुषाणां ते आदानग्लानवपुषः, तेषाम् अपचितधातूनाम् अग्निर् अप्य् अपचितः सन्नो-मन्दः सन्, पुनर् वर्षासु सीदति-हानिं याति। अपिशब्दः पुनरर्थे, अनेकार्थत्वान् निपातानाम्। वर्षास्व् इति नित्यबहुत्वाद् बहुवचनम्। केन सीदति ? इत्य् आह-कालस्वभावाद् दोषैः,-वातपित्तश्लेष्मभिः, दुष्टैर् इत्य् अनुक्तम् अप्य् अर्थाद् गम्यते। यतो ऽग्निसादहेतुत्वम् अदुष्टानां तेषां न सम्भवति। तस्माद् दुष्टैर् दोषैर् अग्निः सीदतीत्य् अर्थाल् लभ्यते। ननु, कथं वर्षासु दोषाणां दुष्टत्वं स्यात् ? इत्य् आह-दुष्यन्तीत्य् आदि। ते दोषा दुष्यन्ति। कदा ? अम्बरे-वियति, अम्बुलम्बाम्बुदे-अम्बुना लम्बा अतिनिर्भरत्वाद् अम्बुलम्बा ईदृशा अम्बुदाः-मेघाः, यस्मिन्न् एवंविधे सति। अनेन च विशेषणेनास्य कालस्य स्वरूपम् उपलक्षयन्त्य् आचार्याः। यदैवंविधो वर्षाकालः सम्पद्यते, तदैवैते दोषा दुष्यन्ति-स्वकर्मण्य् अयोग्याः सम्पद्यन्ते, न वर्षाकालमात्रे ऽनासादितस्वरूपे। तथा, सतुषारेण मरुता-सजलकणेन पवनेन, तथा, सहसा-ग्रीष्मतापसन्तापाद् अनन्तरम् एव, शीतलेनाभ्यन्तरो वायुर् दुष्यति। तथा, भुवो बाष्पः-ऊष्मा भूबाष्पस् तेन। तथा, कालस्वाभाव्याच् चाम्लपाकेन वारिणा पित्तं दुष्यति। तथा, मलिनेन वारिणा-लूतादितन्तुविण्मूत्रेत्य् आदिकलुषेण वर्षाजलेन, कालस्वाभाव्याच् चातिशयेन मन्दत्वं गतेनाग्निना श्लेष्मा दुष्यति। तद् एवम् अस्मिन् काले वातपित्तश्लेष्माणो युगपत् कालस्वाभाव्याद् दुष्यन्ति। नन्व् इह त्रयाणाम् अपि दोषाणां कोपो ऽनुज्ञायते। वक्ष्यति तु (हृ.सू.अ. 12।24)-\"चयप्रकोपप्रशमा वायोर् ग्रीष्मादिषु त्रिषु\" इति। तद् इमे वचसी परस्परं व्याघ्नाते। अत्रोच्यते। नानयोर् वाक्ययोर् मिथो विरोधः सम्भाव्यते। यस्माद् इह दुष्यन्तीत्य् उक्त्या स्वस्थानस्था एव दुष्टिं प्राप्ता विषादिस्पृष्टद्रव्यवत् कार्यकरणे ऽसमर्था जायन्त इत्य् उक्तम्। चयप्रकोपप्रशमा इत्य् अत्र प्रकर्षेण कोपः स्थानान्तरगतिलक्षणो गदितः। तद् एवम् अस्मिन् काले वायोः कदाचिद् दुष्टत्वं स्यात् कदाचित् कोपश् च, इति वचनाभ्याम् एताभ्यां प्रत्यपादि। पित्तश्लेष्मणोस् तु दुष्टत्वमात्रम् एव। इति न किञ्चिद् अत्रासमञ्जसम्। तेष्व् इत्य् आदि। इति-प्रकारे। अन्योन्यं दूषयितुं शीलं येषां वातादीनां त एवम्, तेषु-अनेन प्रकारेण परस्परं दूषणस्वभावेषु सत्सु, भजेत् साधारणं सर्वं-यत् किञ्चिद् वातादीनां युगपत् प्रशमनं प्रशमनं तत् सर्वं सेवेत। यच् चोष्मणो जाठराग्नेः, तेजनं-उद्दीपनं, तद् भजेत्। ऊष्मणस् तेजनस्यात्र चशब्दप्रयुक्तस्योपादानं प्राधान्यख्यापनार्थम्। अग्निर् हि सर्वभावानां प्रधानम्। तथा च वक्ष्यति (सङ्ग्रहे शा.अ.6)- \"शान्ते ऽग्नौ म्रियते, युक्ते चिरं जीवत्य् अनामयः। रोगी स्याद् विकृते, मूलम् अग्निस् तस्मान् निरुच्यते\" इति। तस्माद् अग्न्युत्तेजनार्थं यत्नः कार्य इति भावः। भजेद् इति क्रियापदं आदिदीपकत्वात् \"भोजनं त्व् अतिदुर्दिने\" इति यावत् सर्वेषु योज्यम्। अथ वर्षाचर्या। सा च चयपूर्वके प्रकोपे शोधनी, अचयपूर्वके शमनी। तत्र सोपपत्तिकम् उभयचर्या साधारणं विधत्ते-आदानम्लनवपुषाम् इति। यत् साधारणं सर्वदोषहरं, यच्चोष्मणस्तेजनं-अग्निदीप्तिकरं, तत् सर्वं वर्षासु भजेत्। केषु सत्सु ? तेषु-अग्निदोषेषु, अन्योन्यदूषिषु-कृतपरस्परदूषणेषु सत्सु। सर्वेषां दुष्टत्वार् सर्वसाधारणं भजेद् इत्य् अर्थः। कथम् अन्योन्यदूषणम् ? इति,-अनेन प्रकारेण। आदानेनावसन्नदेहानाम् अग्निर् अपि देहावयवत्वाद् अवसन्नो ऽपि पुनर् दोषैः सीदति-मन्दत्वलक्षणां दुष्टिं याति। ते च दोषा आदानमन्देन वह्निना दुष्यन्ति-दुष्टिं यान्ति। वह्नेः सहकारीण्य् आह-अम्बुलम्बाम्बुदे ऽम्बरे,- जलभरलम्बमानमेघे नभसि सति, सतुषारेण-सजलकणेन्, सहसा प्रवृत्तेन शीतलेन च वायुना दुष्यन्ति, भूवाष्पेण च दुष्यन्ति, अम्लपाकेन मलिनेन च वारिणा दुष्यन्ति। दुष्टिश् चात्र वायोश् चयपूर्वकः प्रकोपः, \"चयप्रकोप्रशमा वायोर् ग्रीष्मादिषु त्रिषु\" इति (हृ. सू. अ. 12।24) वचनात्। पित्तस्य चयलक्षणा दुष्टिः, वर्षादिषु तु पित्तस्य\" इति (हृ. सू. अ. 12।24) वचनात्। कफस्य त्व् अचयपूर्वकः प्रकोपः। उक्तं हि चरकेण (सू. अ. 6।33) _\"भूवाष्पान् मेघनिष्यन्दात् पाकाद् अम्लाज् जलस्य च। वर्षास्व् अग्निबले हीने कुप्यन्ति पवनादयः॥\" इति। चरकवचने ऽपि पित्तप्रकोपशब्देन चयमात्रं लक्ष्यम्, \"चयप्रकोपप्रशमाः पित्तादीनां यथाक्रमम्। भवन्त्य् एकैकशः षट्सु कालेष्व् अभ्रागमादिषु॥\" इति (च. सू. अ. 17।112) स्ववचनविरोधभायात्।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.30",
+      "verse_refs": [
+        "AH.SU.3.45",
+        "AH.SU.3.46"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "śodhanīṃ vidhatte-āsthāpanam iti| śuddhatanuḥ-kṛtavirecanaḥ san, āsthāpanaṃ-bastikarma, bhajet| śamanīṃ vidhatte-jīrṇaṃ dhānyam iti| jīrṇaṃ-purāṇam| rasān-māṃsarasān| kṛtān-paṭukaṭvamlasnehayutān| piśitaṃ-māṃsam| yūṣān-dhānyakvāthān, tān api kṛtān| madhu-mārdvīkam, ariṣṭaṃ-kvathitauṣadhamadyam, dvayam api cirantanam| pañcakolāvacurṇitaṃ sauvarcalalavaṇāḍhyaṃ ca mastu-dadhimaṇḍam| divyaṃ-āntarikṣam| tac cātītāśvinagṛhītaṃ kācādipātrastham, varṣāsu grahaṇaniṣedhāt| tadabhāve kaupam, tac ca śṛtam| uktaṃ hi saṅgrahe (sū. a. 4)- \"divyaṃ kvathitakūpotthaṃ cauṇḍyaṃ sārasam eva ca|\" iti| varṣāviśeṣe bhojanaviśeṣam āha-bhojanaṃ tv iti| atidurrdine-vātavarṣākule 'hani| saṃśuṣkaṃ-kulmāṣādi| kṣaudravat samākṣikam| vātalam api madhu kledaghnatvāt kālasāmarthyena vā avātalatvād vihitam| uktaṃ hi saṅgrahe (sū. a. 7)- \"vātalaṃ vātakope 'pi varṣāsu madhu śasyate\" iti|",
+      "text_devanagari": "शोधनीं विधत्ते-आस्थापनम् इति। शुद्धतनुः-कृतविरेचनः सन्, आस्थापनं-बस्तिकर्म, भजेत्। शमनीं विधत्ते-जीर्णं धान्यम् इति। जीर्णं-पुराणम्। रसान्-मांसरसान्। कृतान्-पटुकट्वम्लस्नेहयुतान्। पिशितं-मांसम्। यूषान्-धान्यक्वाथान्, तान् अपि कृतान्। मधु-मार्द्वीकम्, अरिष्टं-क्वथितौषधमद्यम्, द्वयम् अपि चिरन्तनम्। पञ्चकोलावचुर्णितं सौवर्चललवणाढ्यं च मस्तु-दधिमण्डम्। दिव्यं-आन्तरिक्षम्। तच् चातीताश्विनगृहीतं काचादिपात्रस्थम्, वर्षासु ग्रहणनिषेधात्। तदभावे कौपम्, तच् च शृतम्। उक्तं हि सङ्ग्रहे (सू. अ. 4)- \"दिव्यं क्वथितकूपोत्थं चौण्ड्यं सारसम् एव च।\" इति। वर्षाविशेषे भोजनविशेषम् आह-भोजनं त्व् इति। अतिदुर्र्दिने-वातवर्षाकुले ऽहनि। संशुष्कं-कुल्माषादि। क्षौद्रवत् समाक्षिकम्। वातलम् अपि मधु क्लेदघ्नत्वात् कालसामर्थ्येन वा अवातलत्वाद् विहितम्। उक्तं हि सङ्ग्रहे (सू. अ. 7)- \"वातलं वातकोपे ऽपि वर्षासु मधु शस्यते\" इति।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.31",
+      "verse_refs": [
+        "AH.SU.3.47"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "apādacāritvādi vidhatte-apādacārīti| apādacārī-satataṃ hastyādivāhanagāmī| dhūpitāmbaraḥ-agurvādidhūpitavastraḥ| satatam iti triṣv api sambandhanīyam| ata eva \"snānaśīlaḥ susurabhiḥ\" ity asyāpaunaruktyam| sthānaviśeṣe vāsaṃ vidhatte-harmyapṛṣṭha iti| harmyapṛṣṭhe-harmyamastake|",
+      "text_devanagari": "अपादचारित्वादि विधत्ते-अपादचारीति। अपादचारी-सततं हस्त्यादिवाहनगामी। धूपिताम्बरः-अगुर्वादिधूपितवस्त्रः। सततम् इति त्रिष्व् अपि सम्बन्धनीयम्। अत एव \"स्नानशीलः सुसुरभिः\" इत्य् अस्यापौनरुक्त्यम्। स्थानविशेषे वासं विधत्ते-हर्म्यपृष्ठ इति। हर्म्यपृष्ठे-हर्म्यमस्तके।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.32",
+      "verse_refs": [
+        "AH.SU.3.48"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "nadījalādīn niṣedhati-nadījaleti| dravālohitāḥ saktavo manthaḥ, sa evodake drave udamanthaḥ| āyāso-vyāyāmaḥ|",
+      "text_devanagari": "नदीजलादीन् निषेधति-नदीजलेति। द्रवालोहिताः सक्तवो मन्थः, स एवोदके द्रवे उदमन्थः। आयासो-व्यायामः।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.33",
+      "verse_refs": [
+        "AH.SU.3.49"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "atha śaraccaryā| sā ca cayapūrvake śodhanī, acayapūrvake śamanī| tatra sopapattikāṃ śodhanīṃ vidhatte varṣāśītocitāṅgānām iti| varṣāsu sañcitaṃ pittaṃ vārṣikaśītasātmyaśarīrāṇāṃ nṛṇāṃ śarady arkaraśmibhiḥ sahasaiva taptānām asātmyatāpasambandhāt kupyati| atasyasya-pittasya, jayāya tiktaṃ-tiktasaṃjñaṃ kuṣṭhacikitsitoktaṃ, ghṛtaṃ snehanārthaṃ yojyam| tato virekas tato raktamokṣaṇam|",
+      "text_devanagari": "अथ शरच्चर्या। सा च चयपूर्वके शोधनी, अचयपूर्वके शमनी। तत्र सोपपत्तिकां शोधनीं विधत्ते वर्षाशीतोचिताङ्गानाम् इति। वर्षासु सञ्चितं पित्तं वार्षिकशीतसात्म्यशरीराणां नृणां शरद्य् अर्करश्मिभिः सहसैव तप्तानाम् असात्म्यतापसम्बन्धात् कुप्यति। अतस्यस्य-पित्तस्य, जयाय तिक्तं-तिक्तसंज्ञं कुष्ठचिकित्सितोक्तं, घृतं स्नेहनार्थं योज्यम्। ततो विरेकस् ततो रक्तमोक्षणम्।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.34",
+      "verse_refs": [
+        "AH.SU.3.50"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "śamanīṃ vidhatte-tiktam iti| kṣudhitaḥ san tiktādirasaṃ laghu śālyādikamannaṃ bhajet| kṣudhitagrahaṇam atikṣudhitasya bhojanārtham| tadā hi pittādhikyād asamyakkṣudhy api kṣudhitatvabuddhiḥ| uktaṃ ca carakeṇa (sū. a. 6/41)- \"pittapaśamanaṃ sevyaṃ mātrayā suprakāṅkṣitaiḥ|\" iti| śālyādigrahaṇaṃ tattulyānām eva tiktādīnāṃ prāptyartham| sitā śarkarā| dhātrī-āmalakī|",
+      "text_devanagari": "शमनीं विधत्ते-तिक्तम् इति। क्षुधितः सन् तिक्तादिरसं लघु शाल्यादिकमन्नं भजेत्। क्षुधितग्रहणम् अतिक्षुधितस्य भोजनार्थम्। तदा हि पित्ताधिक्याद् असम्यक्क्षुध्य् अपि क्षुधितत्वबुद्धिः। उक्तं च चरकेण (सू. अ. 6।41)- \"पित्तपशमनं सेव्यं मात्रया सुप्रकाङ्क्षितैः।\" इति। शाल्यादिग्रहणं तत्तुल्यानाम् एव तिक्तादीनां प्राप्त्यर्थम्। सिता शर्करा। धात्री-आमलकी।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.35",
+      "verse_refs": [
+        "AH.SU.3.51",
+        "AH.SU.3.52"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "haṃsodakaṃ vidhatte-taptam iti| kiraṇaraśmigrahaṇaṃ sākṣāt sambandhārtham| samantād api-sarveṣv api pradeśeṣu| ahorātragrahaṇaṃ sarvadā sambandhārtham| sarvaṃ dinaṃ sūryeṇa tāpitaṃ, sarvāṃ ca rātriṃ śītāṃśunā śītalīkṛtam| śītāṃśuśabdena rātridṛśyaṃ jyotiścakram upalakṣyate, yaugikatvād ucyate vā| agastyo-jyotirviśeṣaḥ| śuci-svata eva nirmalam, tac ca śaradi| yad āha suśrutaḥ (sū. a. 45/8)- \"śaradi sarvaṃ prasannatvāt\" iti| tasmāc chāradam eva haṃsodakam| tathā''ha carakaḥ (sū. a. 6/46)- \"haṃsodakam iti khyātaṃ śāradaṃ vimalaṃ śuci\" iti| nirmalaṃ-sūryatāpādinā apagatadoṣam| malajit-doṣatrayaharam| nābhiṣyandi-na srotaḥsrāvi| na vā rūkṣaṃ-na srotaḥśoṣi| pānādiṣu-pānasnānāvagāheṣu| amṛtopamaṃ-yathā devānām amṛtaṃ tathedaṃ manuṣyāṇām| saṅgrahe tu (sū. a. 4)- \"haṃsaughāpakṣavikṣepabhramadbhrmarapaṅktiṣu| susaroruhasevyāsu sarasīṣu plaveta ca|| iti|",
+      "text_devanagari": "हंसोदकं विधत्ते-तप्तम् इति। किरणरश्मिग्रहणं साक्षात् सम्बन्धार्थम्। समन्ताद् अपि-सर्वेष्व् अपि प्रदेशेषु। अहोरात्रग्रहणं सर्वदा सम्बन्धार्थम्। सर्वं दिनं सूर्येण तापितं, सर्वां च रात्रिं शीतांशुना शीतलीकृतम्। शीतांशुशब्देन रात्रिदृश्यं ज्योतिश्चक्रम् उपलक्ष्यते, यौगिकत्वाद् उच्यते वा। अगस्त्यो-ज्योतिर्विशेषः। शुचि-स्वत एव निर्मलम्, तच् च शरदि। यद् आह सुश्रुतः (सू. अ. 45।8)- \"शरदि सर्वं प्रसन्नत्वात्\" इति। तस्माच् छारदम् एव हंसोदकम्। तथाऽह चरकः (सू. अ. 6।46)- \"हंसोदकम् इति ख्यातं शारदं विमलं शुचि\" इति। निर्मलं-सूर्यतापादिना अपगतदोषम्। मलजित्-दोषत्रयहरम्। नाभिष्यन्दि-न स्रोतःस्रावि। न वा रूक्षं-न स्रोतःशोषि। पानादिषु-पानस्नानावगाहेषु। अमृतोपमं-यथा देवानाम् अमृतं तथेदं मनुष्याणाम्। सङ्ग्रहे तु (सू. अ. 4)- \"हंसौघापक्षविक्षेपभ्रमद्भ्र्मरपङ्क्तिषु। सुसरोरुहसेव्यासु सरसीषु प्लवेत च॥ इति।",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.36",
+      "verse_refs": [
+        "AH.SU.3.53"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "pradoṣe kaumudībhajanaṃ vidhatte-candranośīreti| candanādibhir ujjavalaḥ san, saudheṣv avasthitaḥ saudhadhavalāṃ candrikāṃ rajanīmukhe bhajet| uśīraṃ-sugandhivālakam| srajaḥ-kumudādimālāḥ| saudheṣu-sudhādhavalagṛheṣu|",
+      "text_devanagari": "प्रदोषे कौमुदीभजनं विधत्ते-चन्द्रनोशीरेति। चन्दनादिभिर् उज्जवलः सन्, सौधेष्व् अवस्थितः सौधधवलां चन्द्रिकां रजनीमुखे भजेत्। उशीरं-सुगन्धिवालकम्। स्रजः-कुमुदादिमालाः। सौधेषु-सुधाधवलगृहेषु।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.37",
+      "verse_refs": [
+        "AH.SU.3.56"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "vyāsenoktam ṛtucaryāṃ sukhagrahaṇārthaṃ samāsenāha-śīte varṣāsu ceti| hemantaśiśiravarṣāsu svādvamlalavaṇasnigdhoṣṇam annapānaṃ bhajet| vasante tiktakaṭukaṣāyarūkṣoṣṇam| grīṣme svāduśītasnigdham| śaradi svādutiktakaṣāyarūkṣaśītam| iti mathitārthaḥ|",
+      "text_devanagari": "व्यासेनोक्तम् ऋतुचर्यां सुखग्रहणार्थं समासेनाह-शीते वर्षासु चेति। हेमन्तशिशिरवर्षासु स्वाद्वम्ललवणस्निग्धोष्णम् अन्नपानं भजेत्। वसन्ते तिक्तकटुकषायरूक्षोष्णम्। ग्रीष्मे स्वादुशीतस्निग्धम्। शरदि स्वादुतिक्तकषायरूक्षशीतम्। इति मथितार्थः।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.38",
+      "verse_refs": [
+        "AH.SU.3.57"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "svādvādiniyamān nivāritasya rasāntarasya pratiprasavaṃ karoti-nityamaiti| nityaṃ-sarveṣu ṛtuṣum sarveṣāṃ rasānām abhyāsaḥ kartavyaḥ| nanv evaṃ cet tarhi svādvādividhir vyathaḥ syād ity ata āha-svasvādhikyam iti| yathāsvaṃ vihitānāṃ asvādvādīnām itarebhyo 'dhiko 'bhyāsaḥ kartavyaḥ|",
+      "text_devanagari": "स्वाद्वादिनियमान् निवारितस्य रसान्तरस्य प्रतिप्रसवं करोति-नित्यमैति। नित्यं-सर्वेषु ऋतुषुम् सर्वेषां रसानाम् अभ्यासः कर्तव्यः। नन्व् एवं चेत् तर्हि स्वाद्वादिविधिर् व्यथः स्याद् इत्य् अत आह-स्वस्वाधिक्यम् इति। यथास्वं विहितानां अस्वाद्वादीनाम् इतरेभ्यो ऽधिको ऽभ्यासः कर्तव्यः।",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": ""
+    },
+    {
+      "id": "COM.HEM.AH.SU.3.39",
+      "verse_refs": [
+        "AH.SU.3.58",
+        "AH.SU.3.58u"
+      ],
+      "commentator": "Hemādri",
+      "work": "Āyurvedarasāyana",
+      "text_iast": "pūrvottarayoṛtucaryayoḥ krameṇa tyajanabhajane vidhatte-ṛtvor iti| pūrvasyartor antyaḥ saptāhaḥ, uttarasya ca ādyaḥ saptāhaḥ, evaṃ caturdaśāhāt ṛtusandhiḥ smṛtaḥ| tasmin ṛtusandhau purvartusambandhī vidhiḥ kramāt tyājyaḥ, uttarartusambandhī kramāt sevyaḥ| sahasā hi tyāgaśīlane ca kriyamāṇe asātmyajā rogāḥ syuḥ| kramo yathā-ṛtusandheḥ prathame dine purvasyāhārasya trayaḥ pādāḥ, uttarasyaikaḥ| dvitīye pūrva evāhāraḥ| tṛtīye prathamavat| caturthe purvasya dvau pādau, uttarasya dvau| pañccamaṣaṣṭhayoḥ prathamavat| saptame caturthavat| aṣṭame pūrvasyaikaḥ, uttarasya trayaḥ| navamadaśamaikādaśeṣu caturthavat| dvādaśe 'ṣṭamavat| trayodaśe uttara eva āhāraḥ| caturdaśe 'ṣṭamavat| ataḥ paraṃ tūttara evāhāraḥ| amu ca kramaṃ \"pādenāpathyam\" (hṛ. sū. a. 7/47) ity atropapādayiṣyamaḥ| suśrutas tv ahorātre 'pi ṣaḍṛtūn āha (sū. a. 6/15)- \"tatra pūrvāhṇe vasantasya liṅgam, madhyāhne grīṣmasya, aparāhṇe prāvṛṣaḥ, pradoṣe vārṣikam, śāradam ardharātre, pratyuṣasi haimantam upalakṣayet| evam ahorātram api varṣam iva śītoṣṇavarṣadoṣopacayaprakopopaśamair jānīyāt\" iti| nanu, tataś caikasya doṣasyaikasmin kāle cayaprakopopaśamair viruddhatvaṃ cāpadyate, vārṣikāṇām āhorātrikāṇāṃ ca cayādīnāṃ tathā samāveśāt| yathā-vasantasya pūrvāhṇe kaphasya liṅgam, madhyāhne grīṣmasya| maivam| āhorātrikaiś cayādibhir anavakāśaiḥ sāvakāśā vārṣikāś cayādayo bādhyante| āhorātrikaḥ kaphasya hi praśamo mādhyāhnikaḥ, tasyāvakāśo madhyāhna eva| prakopas tu vāsāntika, tasyāvakāśāḥ sāyāhnādayo 'pi, teṣām api vasantatvāt| na grīṣmādimadhyāhno mādhyāhnikasya praśamasyāvakāśa iti vācyam, grīṣme tāvad grīṣmatvād eva praśame siddhe vaiyarthyāt| varṣāsu doṣatrayaduṣṭiḥ, śarady api kiñcit kaphapakopa iṣṭaḥ| \"kuryāt pittaṃ ca śaradi tasya cānubalaḥ (laṃ) kaphaḥ\" iti (hṛ.ni.a. 2/51) vacanāt| hemantaśiśirayoḥ sañcayaḥ spaṣṭa eva| evaṃ cayapraśamayor api vācyam| cayaprakopayos tv avirodhaḥ, dvayor vṛddhirūpatvāt| yac ca pracalitatvaṃ prakope viśeṣaḥ, taṃ praticayahetor udāsīnatvam| evaṃ vātapittayor api vācyam| nanu, \"vayohorātribhuktānāṃ te 'ntamadhyādigāḥ kramāt|\" iti (hṛ.sū.a. 1/8) vākye pittakaphavātānāṃ madhyāhnapurvarātrāpararātreṣu prakopa uktaḥ| suśrutavākye tu vātacayavātaprakopakaphacayā uktāḥ, iti virodhaḥ| maivam| doṣabhedanāvirodhāt| athartulakṣaṇaṃ saṅgrahe (sū.a.4)-\"dhūmadhūmrā rajomandās tuṣārāvilamaṇḍalāḥ| digādityā marucchaityād uttaro romaharṣaṇaḥ|| rodhrapriyaṅgupunnāgalavalyaḥ kusumojjvalaḥ| dṛptā gajājamahiṣavājivāyasaśūkarāḥ|| himānīpaṭalacchannā līnamīnavihaṅgamāḥ| nadyaḥ sabāṣpāḥ soṣmāṇaḥ kūpāpaś ca himāgame|| dehoṣmāṇo viśanto 'ntaḥ śīte śītānilāhatāḥ| jaṭhare piṇḍitoṣmāṇaṃ prabalaṃ kurvate 'nalam|| visarge balināṃ prāyaḥ svabhāvādiguru kṣamam| bṛṃhaṇāny annapānāni yojayet tasya yuktaye|| vasante dakṣiṇo vāyur ātāmrakiraṇo raviḥ| navapravālatvakpatrāḥ pādapāḥ kakubho 'malāḥ|| kiṃśukāśokacūtādivanarājivirājitāḥ| kokilālikulālāpakalakolāhalākulāḥ|| grīṣme 'tasīpuṣpanibhas tīkṣṇāṃśur davadīpitāḥ| diśo jvalanti bhūmiś ca māruto naiṛto 'sukhaḥ|| pavanātapasaṃsvedar jantavo jvaritā iva| tāpārtatuṅgamātaṅgamahiṣaiḥ kaluṣīkṛtāḥ|| divākarakarāṅgāranikaraiḥ kṣapitāmbhasaḥ| pravṛddharodhaso nadyaś chāyāhīnā mahīruhāḥ|| viśīrṇajīrṇaparṇāś ca śuṣkavalkalatāṅkitāḥ| varṣāsu vāruṇo vāyuḥ sarvasasyasamudbhavaḥ|| bhinnendranīlanīlābhravṛndamandāvilaṃ nabhaḥ| dīrghikā navavāryoghamagnasopānapaṅktayaḥ|| vāridhārābhṛśāghātavikāsitasaroruhāḥ| saritaḥ sāgarākārā bhūr avyaktajalasthalā|| mandrastanitajīmūtaśikhidarduranāditā| indragopadhanuḥkhaṇḍavidyududyotadīpitā|| paritaḥ śyāmalatṝṇā śilīndhrakuṭajojjvalā| śaradi vyomaśubhrābhraṃ kiñcit paṅkāṅkitā mahī|| prakāśakāśasaptāhvakumudā śāliśālinī| vikṣiptatīkṣṇakiraṇo meghaughavigamād raviḥ|| babhruvarṇo 'tivimalāḥ krauñcamālākulā diśaḥ| kamalāntarasaṃlīnamīnahaṃsāṃsaghaṭṭanaiḥ|| taraṅgabhaṅgatuṅgāni sarāṃsi vimalāni ca|\" iti| iti hemādriṭīkāyām āyurvedarasāyane| ṛtucaryāprakaraṇaṃ sāmastyena nirūpitam|| 3||",
+      "text_devanagari": "पूर्वोत्तरयोऋतुचर्ययोः क्रमेण त्यजनभजने विधत्ते-ऋत्वोर् इति। पूर्वस्यर्तोर् अन्त्यः सप्ताहः, उत्तरस्य च आद्यः सप्ताहः, एवं चतुर्दशाहात् ऋतुसन्धिः स्मृतः। तस्मिन् ऋतुसन्धौ पुर्वर्तुसम्बन्धी विधिः क्रमात् त्याज्यः, उत्तरर्तुसम्बन्धी क्रमात् सेव्यः। सहसा हि त्यागशीलने च क्रियमाणे असात्म्यजा रोगाः स्युः। क्रमो यथा-ऋतुसन्धेः प्रथमे दिने पुर्वस्याहारस्य त्रयः पादाः, उत्तरस्यैकः। द्वितीये पूर्व एवाहारः। तृतीये प्रथमवत्। चतुर्थे पुर्वस्य द्वौ पादौ, उत्तरस्य द्वौ। पञ्च्चमषष्ठयोः प्रथमवत्। सप्तमे चतुर्थवत्। अष्टमे पूर्वस्यैकः, उत्तरस्य त्रयः। नवमदशमैकादशेषु चतुर्थवत्। द्वादशे ऽष्टमवत्। त्रयोदशे उत्तर एव आहारः। चतुर्दशे ऽष्टमवत्। अतः परं तूत्तर एवाहारः। अमु च क्रमं \"पादेनापथ्यम्\" (हृ. सू. अ. 7।47) इत्य् अत्रोपपादयिष्यमः। सुश्रुतस् त्व् अहोरात्रे ऽपि षडृतून् आह (सू. अ. 6।15)- \"तत्र पूर्वाह्णे वसन्तस्य लिङ्गम्, मध्याह्ने ग्रीष्मस्य, अपराह्णे प्रावृषः, प्रदोषे वार्षिकम्, शारदम् अर्धरात्रे, प्रत्युषसि हैमन्तम् उपलक्षयेत्। एवम् अहोरात्रम् अपि वर्षम् इव शीतोष्णवर्षदोषोपचयप्रकोपोपशमैर् जानीयात्\" इति। ननु, ततश् चैकस्य दोषस्यैकस्मिन् काले चयप्रकोपोपशमैर् विरुद्धत्वं चापद्यते, वार्षिकाणाम् आहोरात्रिकाणां च चयादीनां तथा समावेशात्। यथा-वसन्तस्य पूर्वाह्णे कफस्य लिङ्गम्, मध्याह्ने ग्रीष्मस्य। मैवम्। आहोरात्रिकैश् चयादिभिर् अनवकाशैः सावकाशा वार्षिकाश् चयादयो बाध्यन्ते। आहोरात्रिकः कफस्य हि प्रशमो माध्याह्निकः, तस्यावकाशो मध्याह्न एव। प्रकोपस् तु वासान्तिक, तस्यावकाशाः सायाह्नादयो ऽपि, तेषाम् अपि वसन्तत्वात्। न ग्रीष्मादिमध्याह्नो माध्याह्निकस्य प्रशमस्यावकाश इति वाच्यम्, ग्रीष्मे तावद् ग्रीष्मत्वाद् एव प्रशमे सिद्धे वैयर्थ्यात्। वर्षासु दोषत्रयदुष्टिः, शरद्य् अपि किञ्चित् कफपकोप इष्टः। \"कुर्यात् पित्तं च शरदि तस्य चानुबलः (लं) कफः\" इति (हृ.नि.अ. 2।51) वचनात्। हेमन्तशिशिरयोः सञ्चयः स्पष्ट एव। एवं चयप्रशमयोर् अपि वाच्यम्। चयप्रकोपयोस् त्व् अविरोधः, द्वयोर् वृद्धिरूपत्वात्। यच् च प्रचलितत्वं प्रकोपे विशेषः, तं प्रतिचयहेतोर् उदासीनत्वम्। एवं वातपित्तयोर् अपि वाच्यम्। ननु, \"वयोहोरात्रिभुक्तानां ते ऽन्तमध्यादिगाः क्रमात्।\" इति (हृ.सू.अ. 1।8) वाक्ये पित्तकफवातानां मध्याह्नपुर्वरात्रापररात्रेषु प्रकोप उक्तः। सुश्रुतवाक्ये तु वातचयवातप्रकोपकफचया उक्ताः, इति विरोधः। मैवम्। दोषभेदनाविरोधात्। अथर्तुलक्षणं सङ्ग्रहे (सू.अ.4)-\"धूमधूम्रा रजोमन्दास् तुषाराविलमण्डलाः। दिगादित्या मरुच्छैत्याद् उत्तरो रोमहर्षणः॥ रोध्रप्रियङ्गुपुन्नागलवल्यः कुसुमोज्ज्वलः। दृप्ता गजाजमहिषवाजिवायसशूकराः॥ हिमानीपटलच्छन्ना लीनमीनविहङ्गमाः। नद्यः सबाष्पाः सोष्माणः कूपापश् च हिमागमे॥ देहोष्माणो विशन्तो ऽन्तः शीते शीतानिलाहताः। जठरे पिण्डितोष्माणं प्रबलं कुर्वते ऽनलम्॥ विसर्गे बलिनां प्रायः स्वभावादिगुरु क्षमम्। बृंहणान्य् अन्नपानानि योजयेत् तस्य युक्तये॥ वसन्ते दक्षिणो वायुर् आताम्रकिरणो रविः। नवप्रवालत्वक्पत्राः पादपाः ककुभो ऽमलाः॥ किंशुकाशोकचूतादिवनराजिविराजिताः। कोकिलालिकुलालापकलकोलाहलाकुलाः॥ ग्रीष्मे ऽतसीपुष्पनिभस् तीक्ष्णांशुर् दवदीपिताः। दिशो ज्वलन्ति भूमिश् च मारुतो नैऋतो ऽसुखः॥ पवनातपसंस्वेदर् जन्तवो ज्वरिता इव। तापार्ततुङ्गमातङ्गमहिषैः कलुषीकृताः॥ दिवाकरकराङ्गारनिकरैः क्षपिताम्भसः। प्रवृद्धरोधसो नद्यश् छायाहीना महीरुहाः॥ विशीर्णजीर्णपर्णाश् च शुष्कवल्कलताङ्किताः। वर्षासु वारुणो वायुः सर्वसस्यसमुद्भवः॥ भिन्नेन्द्रनीलनीलाभ्रवृन्दमन्दाविलं नभः। दीर्घिका नववार्योघमग्नसोपानपङ्क्तयः॥ वारिधाराभृशाघातविकासितसरोरुहाः। सरितः सागराकारा भूर् अव्यक्तजलस्थला॥ मन्द्रस्तनितजीमूतशिखिदर्दुरनादिता। इन्द्रगोपधनुःखण्डविद्युदुद्योतदीपिता॥ परितः श्यामलतॄणा शिलीन्ध्रकुटजोज्ज्वला। शरदि व्योमशुभ्राभ्रं किञ्चित् पङ्काङ्किता मही॥ प्रकाशकाशसप्ताह्वकुमुदा शालिशालिनी। विक्षिप्ततीक्ष्णकिरणो मेघौघविगमाद् रविः॥ बभ्रुवर्णो ऽतिविमलाः क्रौञ्चमालाकुला दिशः। कमलान्तरसंलीनमीनहंसांसघट्टनैः॥ तरङ्गभङ्गतुङ्गानि सरांसि विमलानि च।\" इति। इति हेमाद्रिटीकायाम् आयुर्वेदरसायने। ऋतुचर्याप्रकरणं सामस्त्येन निरूपितम्॥ 3॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts astangahrdaya-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eHrdaya/assets/tei/astangahrdaya-full.xml, retrieved 2026-12-27), TEI edition derived from e-Vagbhata (vedotpatti.in IAIM/FRLHT, NIIMH e-Samhita software), print source Kunte et al. 1939; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift flagged in notes, never forced (see converter docstring); appended Sangraha/Indu material in the SA.4/SA.5 TEI divs excluded; draft pending print verification. Cross-checked counts only against SARIT arunadatta-sarvangasundara.xml (CC BY-SA 3.0); no SARIT text copied.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Commentary on verse 58 from a seg-less mula block (ends |58|; may be first half, rest in a later chunk). Numbering drift: TEI marker 58 text-matched to corpus AH.SU.3.58u; TEI number not forced. Closing half-verse (58 1/2) mapped to corpus AH.SU.3.58u. Chapter colophon has no corpus verse record; unmapped, not forced."
+    }
+  ]
+}

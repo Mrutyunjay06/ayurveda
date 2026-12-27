@@ -1,0 +1,401 @@
+{
+  "schema_version": "1.0.0",
+  "layer": "commentary",
+  "grantha": "charaka",
+  "grantha_code": "CS",
+  "sthana": "sharirasthana",
+  "sthana_code": "SA",
+  "adhyaya": 2,
+  "commentator": "Cakrapāṇidatta",
+  "commentator_id": "chakrapani",
+  "work": "Āyurvedadīpikā",
+  "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+  "licence": "CC0 1.0 Universal (public domain dedication)",
+  "verification_status": "draft",
+  "updated_at": "2026-12-27T00:00:00Z",
+  "records": [
+    {
+      "id": "COM.CAK.CS.SA.2.1",
+      "verse_refs": [
+        "CS.SA.2.1",
+        "CS.SA.2.2"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "pūrvādhyāye śarīrasyādisarga ādhyātmiko naiṣṭhikamokṣarūpacikitsopayukta uktaḥ, samprati garbhādirūpaṃ sargam abhidhātum atulyagotrīyo 'bhidhīyate ||1-2||",
+      "text_devanagari": "पूर्वाध्याये शरीरस्यादिसर्ग आध्यात्मिको नैष्ठिकमोक्षरूपचिकित्सोपयुक्त उक्तः, सम्प्रति गर्भादिरूपं सर्गम् अभिधातुम् अतुल्यगोत्रीयो ऽभिधीयते॥1-2॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "1 editor variant note(s) (pathantara, note[@place='foot']) in the source TEI excluded from tika text; not Cakrapani."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.2",
+      "verse_refs": [
+        "CS.SA.2.3"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "atulyagotrasyeti atulyagotrasya puṃsaḥ| tulyagotrāṇāṃ hi maithune 'dharmo bhavati, dharmaśāstreṣu niṣiddhatvāt| rajaḥkṣayānte iti rajaḥpravṛttyante; ‘ante’ itipadena rajaḥpravṛttitryahaṃ niṣedhayati| rahovisṛṣṭam iti vijane visṛṣṭam| śukravisargaś ca vijana eva pratibandhakalajjābhāvāt samyag bhavatīti raha ity anena darśayati| mithunīkṛtasyety anena samyaṅmaithunaprayogaṃ darśayati, viparītasuratādīṃś ca niṣedhati| catuṣpādatvaṣaṭprabhavatve uttaragranthe eva vyakte| ayaṃ ca śiṣyapraśnatayā niveśito granthaḥ a(prā)jñāśiṣyasya ācāryasanmatimātrārtho jñeyaḥ; tena yaḥ śiṣyaś catuṣpadādiviśeṣaṃ sūkṣmaṃ bījasya jānāti, sa kathaṃ śukraśabdābhidheyaṃ na vettīti na vācyam||3||",
+      "text_devanagari": "अतुल्यगोत्रस्येति अतुल्यगोत्रस्य पुंसः। तुल्यगोत्राणां हि मैथुने ऽधर्मो भवति, धर्मशास्त्रेषु निषिद्धत्वात्। रजःक्षयान्ते इति रजःप्रवृत्त्यन्ते; ‘अन्तेऽ इतिपदेन रजःप्रवृत्तित्र्यहं निषेधयति। रहोविसृष्टम् इति विजने विसृष्टम्। शुक्रविसर्गश् च विजन एव प्रतिबन्धकलज्जाभावात् सम्यग् भवतीति रह इत्य् अनेन दर्शयति। मिथुनीकृतस्येत्य् अनेन सम्यङ्मैथुनप्रयोगं दर्शयति, विपरीतसुरतादींश् च निषेधति। चतुष्पादत्वषट्प्रभवत्वे उत्तरग्रन्थे एव व्यक्ते। अयं च शिष्यप्रश्नतया निवेशितो ग्रन्थः अ(प्रा)ज्ञाशिष्यस्य आचार्यसन्मतिमात्रार्थो ज्ञेयः; तेन यः शिष्यश् चतुष्पदादिविशेषं सूक्ष्मं बीजस्य जानाति, स कथं शुक्रशब्दाभिधेयं न वेत्तीति न वाच्यम्॥3॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "1 editor variant note(s) (pathantara, note[@place='foot']) in the source TEI excluded from tika text; not Cakrapani."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.3",
+      "verse_refs": [
+        "CS.SA.2.4"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "paśnasyottaraṃ- śukram ity ādi| dhīyata āropyata ity arthaḥ| vāyvādipādavad iti vaktavye yad guṇapadam adhikaṃ karoti, tena praśastaguṇavatām eva vāyvādīnāṃ viśuddhaśukrārambhakatvam iti darśayati| vāyvādiṣu śukrārambhakeṣu pādavyapadeśena sarveṣāṃ tulyaśukrārambhakatvaṃ darśayati| ākāśaṃ tu yady api śukre pāñcabhautike 'sti, tathā'pi na puruṣaśarīrān nirgatya garbhāśayaṃ gacchati, kintu bhūtacatuṣṭayam eva kriyāvad yāti, ākāśaṃ tu vyāpakam eva tatragatena śukreṇa sambaddhaṃ bhavati, tenākāśasya gamanābhāvād iha garbhāśayagamanābhidhānaprastāve śukragatatvenānabhidhānam| anyatrāpi ca bhūtānāṃ gamanaprastāve ākāśaṃ parityaktam eva| yathā- “bhūtaiś caturbhiḥ sahitaḥ susūkṣmair manojavo deham upaiti dehāt” iti| śukraṃ ca ṣaḍrasāhārotpannam eva viśuddhaṃ bhavatīti kṛtvoktaṃ- ṣaḍbhyo rasebhya ity ādi| yat tu madhurasya śukrajanakatvam amlādīnāṃ ca śukravighātakatvam ucyate, tad atyarthopayogād iti jñeyam||4||",
+      "text_devanagari": "पश्नस्योत्तरं- शुक्रम् इत्य् आदि। धीयत आरोप्यत इत्य् अर्थः। वाय्वादिपादवद् इति वक्तव्ये यद् गुणपदम् अधिकं करोति, तेन प्रशस्तगुणवताम् एव वाय्वादीनां विशुद्धशुक्रारम्भकत्वम् इति दर्शयति। वाय्वादिषु शुक्रारम्भकेषु पादव्यपदेशेन सर्वेषां तुल्यशुक्रारम्भकत्वं दर्शयति। आकाशं तु यद्य् अपि शुक्रे पाञ्चभौतिके ऽस्ति, तथाऽपि न पुरुषशरीरान् निर्गत्य गर्भाशयं गच्छति, किन्तु भूतचतुष्टयम् एव क्रियावद् याति, आकाशं तु व्यापकम् एव तत्रगतेन शुक्रेण सम्बद्धं भवति, तेनाकाशस्य गमनाभावाद् इह गर्भाशयगमनाभिधानप्रस्तावे शुक्रगतत्वेनानभिधानम्। अन्यत्रापि च भूतानां गमनप्रस्तावे आकाशं परित्यक्तम् एव। यथा- “भूतैश् चतुर्भिः सहितः सुसूक्ष्मैर् मनोजवो देहम् उपैति देहात्” इति। शुक्रं च षड्रसाहारोत्पन्नम् एव विशुद्धं भवतीति कृत्वोक्तं- षड्भ्यो रसेभ्य इत्य् आदि। यत् तु मधुरस्य शुक्रजनकत्वम् अम्लादीनां च शुक्रविघातकत्वम् उच्यते, तद् अत्यर्थोपयोगाद् इति ज्ञेयम्॥4॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "1 editor variant note(s) (pathantara, note[@place='foot']) in the source TEI excluded from tika text; not Cakrapani."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.4",
+      "verse_refs": [
+        "CS.SA.2.5"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "‘sampūrṇadehaḥ kathaṃ jāyate’ ity ekaḥ praśnaḥ, ‘samaye kathaṃ jāyate’ iti dvitīyaḥ, ‘sukhaṃ kathaṃ jāyate’ iti tṛtīyaḥ| saprajā'pīti avandhyā'pi satī kathaṃ cireṇa garbhaṃ vindati||5||",
+      "text_devanagari": "‘सम्पूर्णदेहः कथं जायतेऽ इत्य् एकः प्रश्नः, ‘समये कथं जायतेऽ इति द्वितीयः, ‘सुखं कथं जायतेऽ इति तृतीयः। सप्रजाऽपीति अवन्ध्याऽपि सती कथं चिरेण गर्भं विन्दति॥5॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '5')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.5",
+      "verse_refs": [
+        "CS.SA.2.6",
+        "CS.SA.2.7",
+        "CS.SA.2.8",
+        "CS.SA.2.9",
+        "CS.SA.2.10"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "pañcānāṃ praśnānām uttaraṃ- śukrety ādi| sampacchabdaḥ śukrādibhiḥ pratyekam abhisambadhyate| śukrāsṛgāśayānām aduṣṭatvaṃ sampad, ātmanas tu śukraśoṇitasaṃyogādhiṣṭātuḥ śubhajīvakarmayuktatvaṃ sampat, kālasya tv anatitīkṣṇatvādi sampat| upacāro garbhiṇyupacāraḥ| kāla iti navame daśame vā māse| yad uktaṃ- “kālaḥ punar navamaṃ māsam upādāyādaśamāt” (śā. a. 4) iti| sukhīti vyādhinā kenacin na grastaḥ| sukham iti akleśena| akālayogāditi ṛtukālātikrameṇa puruṣeṇa saṃyogāt, ṛtukālaś ca ṣoḍaśarātraṃ yāvat| yad uktaṃ hārīte- “ṣoḍaśa divasā ṛtukālaḥ” iti| suśrute tu dvādaśarātram ṛtukāla uktaḥ| ‘bhūtvā'thavā naśyati kena garbhaḥ’ ity asyottaram- asṛg ity ādi| pavaneneti duṣṭavātena| kṛte asṛṅnirodhe garbhabhramo bhavatīty āha- garbhasya rūpam ity ādi| garbhāśaye hi vivardhamānaṃ rudhiraṃ prabhāvād garbhaliṅgāni kānicid darśayatīty arthaḥ| asṛg ekam iti asṛg eva param| na ca garbhasañjñam iti na garbhaṃ granthādyākārakam| bhūtair garbhānāharaṇe hetum āha- ojośanānām ity ādi| ojaḥ aṣṭabindukam aśnantīti ojośanāḥ| yadi tv anāhārabhūtam api garbhaṃ hareyus tadā mātur nitarām āhārabhūtam ojo labdhāvakāśatvena hareyuḥ| labdhāvakāśā iti prāptagarbhiṇyabhigamanakāraṇāḥ||6-10||",
+      "text_devanagari": "पञ्चानां प्रश्नानाम् उत्तरं- शुक्रेत्य् आदि। सम्पच्छब्दः शुक्रादिभिः प्रत्येकम् अभिसम्बध्यते। शुक्रासृगाशयानाम् अदुष्टत्वं सम्पद्, आत्मनस् तु शुक्रशोणितसंयोगाधिष्टातुः शुभजीवकर्मयुक्तत्वं सम्पत्, कालस्य त्व् अनतितीक्ष्णत्वादि सम्पत्। उपचारो गर्भिण्युपचारः। काल इति नवमे दशमे वा मासे। यद् उक्तं- “कालः पुनर् नवमं मासम् उपादायादशमात्” (शा. अ. 4) इति। सुखीति व्याधिना केनचिन् न ग्रस्तः। सुखम् इति अक्लेशेन। अकालयोगादिति ऋतुकालातिक्रमेण पुरुषेण संयोगात्, ऋतुकालश् च षोडशरात्रं यावत्। यद् उक्तं हारीते- “षोडश दिवसा ऋतुकालः” इति। सुश्रुते तु द्वादशरात्रम् ऋतुकाल उक्तः। ‘भूत्वाऽथवा नश्यति केन गर्भःऽ इत्य् अस्योत्तरम्- असृग् इत्य् आदि। पवनेनेति दुष्टवातेन। कृते असृङ्निरोधे गर्भभ्रमो भवतीत्य् आह- गर्भस्य रूपम् इत्य् आदि। गर्भाशये हि विवर्धमानं रुधिरं प्रभावाद् गर्भलिङ्गानि कानिचिद् दर्शयतीत्य् अर्थः। असृग् एकम् इति असृग् एव परम्। न च गर्भसञ्ज्ञम् इति न गर्भं ग्रन्थाद्याकारकम्। भूतैर् गर्भानाहरणे हेतुम् आह- ओजोशनानाम् इत्य् आदि। ओजः अष्टबिन्दुकम् अश्नन्तीति ओजोशनाः। यदि त्व् अनाहारभूतम् अपि गर्भं हरेयुस् तदा मातुर् नितराम् आहारभूतम् ओजो लब्धावकाशत्वेन हरेयुः। लब्धावकाशा इति प्राप्तगर्भिण्यभिगमनकारणाः॥6-10॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '6-10')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.6",
+      "verse_refs": [
+        "CS.SA.2.11"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "kanyām ity ādi praśnāṣṭakam| kanyāṃ kasmāt pṛthak prasūta iti prathamaḥ, sutaṃ pṛthag veti dvitīyaḥ, sahitau kanyāsutau veti tṛtīyaḥ, sutau sahitāv iti caturthaḥ, sute sahite iti pañcamaḥ, tanayān bahūn veti ṣaṣṭaḥ, sucirāt kathaṃ strī prasūta iti saptamaḥ, yame yugme katham eko 'bhivṛddhim abhyupaitīty aṣṭamaḥ||11||",
+      "text_devanagari": "कन्याम् इत्य् आदि प्रश्नाष्टकम्। कन्यां कस्मात् पृथक् प्रसूत इति प्रथमः, सुतं पृथग् वेति द्वितीयः, सहितौ कन्यासुतौ वेति तृतीयः, सुतौ सहिताव् इति चतुर्थः, सुते सहिते इति पञ्चमः, तनयान् बहून् वेति षष्टः, सुचिरात् कथं स्त्री प्रसूत इति सप्तमः, यमे युग्मे कथम् एको ऽभिवृद्धिम् अभ्युपैतीत्य् अष्टमः॥11॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '11')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.7",
+      "verse_refs": [
+        "CS.SA.2.12",
+        "CS.SA.2.13",
+        "CS.SA.2.14",
+        "CS.SA.2.15",
+        "CS.SA.2.16"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "raktenety ādy uttaram| adhikeneti padaṃ raktena śukreṇa ca yojanīyam| dvividhīkṛtena dvikhaṇḍīkṛtena| yathāsvaṃ bīje 'nyataro bhāgo 'dhiko yatra tena bījena; etena yadi dvividhe bhāge ekatra raktam adhikam, aparatra śukram, eṣa vibhāgo bhavati, tadā kanyāsutau bhavata ity uktaṃ bhavati| yāvad bahudhā bhinattīti yāvatīṃ bahusaṅkhyāṃ karoti catuḥpañcādirūpām| prapanna āgataḥ śukrārtavaṃ vāyur iti sambandhaḥ| yathāvibhāgam iti yathā śukraraktavibhāgo bhavati tathā kanyāḥ sutāś ca svabījādhikyāpekṣayā bhavantīti| karmātmakāni karmakāraṇakāni| asvavaśāt karmaparādhīnatvena| āhāram ity ādau garbhiṇyā āhāraprāptyā garbhasyāhāraprāptiḥ| śukrāsṛjor yaḥ sthūlasūkṣmarūpo viṣamāṃśabhedo bhavati, sa jāyamānagarbhakarmavaśād eva bhavatīty āha- karmātmakatvād iti||12-16||",
+      "text_devanagari": "रक्तेनेत्य् आद्य् उत्तरम्। अधिकेनेति पदं रक्तेन शुक्रेण च योजनीयम्। द्विविधीकृतेन द्विखण्डीकृतेन। यथास्वं बीजे ऽन्यतरो भागो ऽधिको यत्र तेन बीजेन; एतेन यदि द्विविधे भागे एकत्र रक्तम् अधिकम्, अपरत्र शुक्रम्, एष विभागो भवति, तदा कन्यासुतौ भवत इत्य् उक्तं भवति। यावद् बहुधा भिनत्तीति यावतीं बहुसङ्ख्यां करोति चतुःपञ्चादिरूपाम्। प्रपन्न आगतः शुक्रार्तवं वायुर् इति सम्बन्धः। यथाविभागम् इति यथा शुक्ररक्तविभागो भवति तथा कन्याः सुताश् च स्वबीजाधिक्यापेक्षया भवन्तीति। कर्मात्मकानि कर्मकारणकानि। अस्ववशात् कर्मपराधीनत्वेन। आहारम् इत्य् आदौ गर्भिण्या आहारप्राप्त्या गर्भस्याहारप्राप्तिः। शुक्रासृजोर् यः स्थूलसूक्ष्मरूपो विषमांशभेदो भवति, स जायमानगर्भकर्मवशाद् एव भवतीत्य् आह- कर्मात्मकत्वाद् इति॥12-16॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '12-16')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.8",
+      "verse_refs": [
+        "CS.SA.2.17"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "kasmād ity ādi praśnāṣṭakam| naraṣaṇḍo nāriṣaṇḍaś ceti naranāriṣaṇḍau||17||",
+      "text_devanagari": "कस्माद् इत्य् आदि प्रश्नाष्टकम्। नरषण्डो नारिषण्डश् चेति नरनारिषण्डौ॥17॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '17')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.9",
+      "verse_refs": [
+        "CS.SA.2.18",
+        "CS.SA.2.19",
+        "CS.SA.2.20",
+        "CS.SA.2.21"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "bījād iti śukraśoṇitāt| upataptabījād iti upataptabījajanakabījabhāgāt| strīpuṃsaliṅgīti strīpuruṣasādhāraṇanāsikācakṣurādiliṅgayuktaḥ, yāni tu strīpuṃsayor asādhāraṇāny upasthadhvajastanaśmaśruprabhṛtīni tāni cāsya na sambhavantīti| asādhāraṇāni liṅgāni vṛddhena śukreṇa raktena vā janyāni, iha samaraktaśukrārabdhena nāsty anyataravṛddhir iti nopasthadhvajādiviśeṣaliṅgabhavanam| dvidhā strītvapuruṣatvopajanakatvena sthitaṃ reto bījaṃ yasya sa dviretāḥ| kiṃ vā, strīpuṃsaliṅgīti strīpuṃsayor yal liṅgam upasthadhvajarūpaṃ, tadyukta eva strīpuruṣaliṅgī; uttarakālabhāvīni tv asya stanaśmaśruprabhṛtīni na bhavanti| asmin pakṣe bījopatāpenottarakālabhāvistanādipratibandhaḥ kriyate, nopasthadhvajotpādapratibandhaḥ karmavaśād eveti bruvate| kiṃ vā upasthadhvajau balavantau, yena tau garbhakāla eva bhavataḥ; stanādi tūttarakālabhāvitayā durbalaṃ, durbalena bījopatāpena na balavator upasthadhvajayor bādhaḥ, kintu durbalānām eva stanādīnām iti| yatra samāṃśe śukraśoṇite bhavataḥ, tatra saṃyogamahimnaiva bījāṃśatāpo bhavatīti jñeyam| pavanendriyaṃ vivṛṇoti- śukrāśayam ity ādi| śukrāśayaṃ śukrasthānam| pavanendriyatvam iti pavanaśukratvam| śukraṃ hīndriyam ucyate, pavanasya cedam eveha śukratvaṃ- yad vyavāyakāle śukrasadṛśarūpatayā pravartanaṃ; asya hi vāyur eva paraṃ vyavāyakāle yāti| śukrāśayadvārety ādi saṃskāravāhavivaraṇam| dvāravighaṭṭaneneti dvāradūṣaṇena| saṃskāreṇa bastivājīkaraṇādinā paraṃ yasya śukram aduṣṭadvāraṃ sat pravartate sa saṃskāravāhaḥ| atra ca saṃskāravāhena suśrutoktā āsekyasaugandhikakumbhīkā antarbhāvanīyāḥ, yata ete 'pi saṃskāraviśeṣeṇaiva śukraṃ tyajanti; yad uktaṃ tatra- “pitror atyalpavīryatvād āsekyaḥ puruṣo bhavat| sa śukraṃ prāśya labhate dhvajocchrāyam asaṃśayam|| yaḥ pūtiyonyāṃ jāyeta sa saugandhikasañjñakaḥ| sa yoniśephasor gandham āghnāya labhate balam|| sve gude 'brahmacaryād yaḥ strīṣu puṃvat pravartate| kumbhīkaḥ sa tu vijñeyaḥ” (su. śā. 2) iti| naranārīṣaṇḍāv āha- mandety ādi| mandavegam alpaṃ ca bījaṃ yayos tau tathā| abalāv iti nisargabalarahitau| aharṣāv iti anutsāhau| klībāv iti duṣṭabījau| atra yathoktaguṇā strī strīṣaṇḍasya, yathoktaguṇaḥ puruṣas tu puruṣa ṣaṇḍasya hetur iti vijñeyam| etau tv abījāv eva jñeyau; yad uktaṃ suśrute- “aśukras tv eva ṣaṇḍakaḥ” (su. śā. 2) iti| mātur vyavāyapratigheneti vyavāyakāle mātur vyavāyānicchā viṣamāṅganyāso vā vyavāyapratighaḥ, tena yasya śukraṃ garbhāśayaṃ niyamān nopaiti sa vakrīty ucyate | bījadaurbalyatayā ca pitur vakrī syād iti yojanā| atra durbalasya karma daurbalyaṃ tasya bhāvo daurbalyatā, tena pitur bījasya durbalakriyatayety arthaḥ| paravyavāyaṃ dṛṣṭvā prāptadhvajocchrāyo vyavāyaśakto bhavati, sa īrṣyāratiḥ| yad uktaṃ suśrute- “dṛṣṭvā vyavāyam anyeṣāṃ vyavāye yaḥ pravartate| īrṣyakaḥ sa tu vijñeyaḥ” (su. śā. 2) iti| karmātmakānām itipadena ete klaibyabhedāḥ prāktanakarmabalād eva prāyo bhavantīti darśayati||18-21||",
+      "text_devanagari": "बीजाद् इति शुक्रशोणितात्। उपतप्तबीजाद् इति उपतप्तबीजजनकबीजभागात्। स्त्रीपुंसलिङ्गीति स्त्रीपुरुषसाधारणनासिकाचक्षुरादिलिङ्गयुक्तः, यानि तु स्त्रीपुंसयोर् असाधारणान्य् उपस्थध्वजस्तनश्मश्रुप्रभृतीनि तानि चास्य न सम्भवन्तीति। असाधारणानि लिङ्गानि वृद्धेन शुक्रेण रक्तेन वा जन्यानि, इह समरक्तशुक्रारब्धेन नास्त्य् अन्यतरवृद्धिर् इति नोपस्थध्वजादिविशेषलिङ्गभवनम्। द्विधा स्त्रीत्वपुरुषत्वोपजनकत्वेन स्थितं रेतो बीजं यस्य स द्विरेताः। किं वा, स्त्रीपुंसलिङ्गीति स्त्रीपुंसयोर् यल् लिङ्गम् उपस्थध्वजरूपं, तद्युक्त एव स्त्रीपुरुषलिङ्गी; उत्तरकालभावीनि त्व् अस्य स्तनश्मश्रुप्रभृतीनि न भवन्ति। अस्मिन् पक्षे बीजोपतापेनोत्तरकालभाविस्तनादिप्रतिबन्धः क्रियते, नोपस्थध्वजोत्पादप्रतिबन्धः कर्मवशाद् एवेति ब्रुवते। किं वा उपस्थध्वजौ बलवन्तौ, येन तौ गर्भकाल एव भवतः; स्तनादि तूत्तरकालभावितया दुर्बलं, दुर्बलेन बीजोपतापेन न बलवतोर् उपस्थध्वजयोर् बाधः, किन्तु दुर्बलानाम् एव स्तनादीनाम् इति। यत्र समांशे शुक्रशोणिते भवतः, तत्र संयोगमहिम्नैव बीजांशतापो भवतीति ज्ञेयम्। पवनेन्द्रियं विवृणोति- शुक्राशयम् इत्य् आदि। शुक्राशयं शुक्रस्थानम्। पवनेन्द्रियत्वम् इति पवनशुक्रत्वम्। शुक्रं हीन्द्रियम् उच्यते, पवनस्य चेदम् एवेह शुक्रत्वं- यद् व्यवायकाले शुक्रसदृशरूपतया प्रवर्तनं; अस्य हि वायुर् एव परं व्यवायकाले याति। शुक्राशयद्वारेत्य् आदि संस्कारवाहविवरणम्। द्वारविघट्टनेनेति द्वारदूषणेन। संस्कारेण बस्तिवाजीकरणादिना परं यस्य शुक्रम् अदुष्टद्वारं सत् प्रवर्तते स संस्कारवाहः। अत्र च संस्कारवाहेन सुश्रुतोक्ता आसेक्यसौगन्धिककुम्भीका अन्तर्भावनीयाः, यत एते ऽपि संस्कारविशेषेणैव शुक्रं त्यजन्ति; यद् उक्तं तत्र- “पित्रोर् अत्यल्पवीर्यत्वाद् आसेक्यः पुरुषो भवत्। स शुक्रं प्राश्य लभते ध्वजोच्छ्रायम् असंशयम्॥ यः पूतियोन्यां जायेत स सौगन्धिकसञ्ज्ञकः। स योनिशेफसोर् गन्धम् आघ्नाय लभते बलम्॥ स्वे गुदे ऽब्रह्मचर्याद् यः स्त्रीषु पुंवत् प्रवर्तते। कुम्भीकः स तु विज्ञेयः” (सु. शा. 2) इति। नरनारीषण्डाव् आह- मन्देत्य् आदि। मन्दवेगम् अल्पं च बीजं ययोस् तौ तथा। अबलाव् इति निसर्गबलरहितौ। अहर्षाव् इति अनुत्साहौ। क्लीबाव् इति दुष्टबीजौ। अत्र यथोक्तगुणा स्त्री स्त्रीषण्डस्य, यथोक्तगुणः पुरुषस् तु पुरुष षण्डस्य हेतुर् इति विज्ञेयम्। एतौ त्व् अबीजाव् एव ज्ञेयौ; यद् उक्तं सुश्रुते- “अशुक्रस् त्व् एव षण्डकः” (सु. शा. 2) इति। मातुर् व्यवायप्रतिघेनेति व्यवायकाले मातुर् व्यवायानिच्छा विषमाङ्गन्यासो वा व्यवायप्रतिघः, तेन यस्य शुक्रं गर्भाशयं नियमान् नोपैति स वक्रीत्य् उच्यते। बीजदौर्बल्यतया च पितुर् वक्री स्याद् इति योजना। अत्र दुर्बलस्य कर्म दौर्बल्यं तस्य भावो दौर्बल्यता, तेन पितुर् बीजस्य दुर्बलक्रियतयेत्य् अर्थः। परव्यवायं दृष्ट्वा प्राप्तध्वजोच्छ्रायो व्यवायशक्तो भवति, स ईर्ष्यारतिः। यद् उक्तं सुश्रुते- “दृष्ट्वा व्यवायम् अन्येषां व्यवाये यः प्रवर्तते। ईर्ष्यकः स तु विज्ञेयः” (सु. शा. 2) इति। कर्मात्मकानाम् इतिपदेन एते क्लैब्यभेदाः प्राक्तनकर्मबलाद् एव प्रायो भवन्तीति दर्शयति॥18-21॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "1 editor variant note(s) (pathantara, note[@place='foot']) in the source TEI excluded from tika text; not Cakrapani."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.10",
+      "verse_refs": [
+        "CS.SA.2.22"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "garbhasyety ādipañca praśnāḥ| sadyo 'nugatasyeti sadyo gṛhītasya| kāraṇam ity ādi| kāraṇaṃ kiṃ tat, yena kāraṇena sarūpatāṃ sādṛśyam apatyaṃ garbho yātīty arthaḥ| ayaṃ ca pañcamaḥ praśnaḥ||22||",
+      "text_devanagari": "गर्भस्येत्य् आदिपञ्च प्रश्नाः। सद्यो ऽनुगतस्येति सद्यो गृहीतस्य। कारणम् इत्य् आदि। कारणं किं तत्, येन कारणेन सरूपतां सादृश्यम् अपत्यं गर्भो यातीत्य् अर्थः। अयं च पञ्चमः प्रश्नः॥22॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '22')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.11",
+      "verse_refs": [
+        "CS.SA.2.23",
+        "CS.SA.2.24",
+        "CS.SA.2.25",
+        "CS.SA.2.26",
+        "CS.SA.2.27"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "bījagrahaṇaṃ śukrasya yonau niṣiktasyāniḥsaraṇam| savyāṅgpradhānatayā ceṣṭate yā sā savyāṅgaceṣṭā| striyā iva svapnādayo yasyāḥ sā strīsvapnapānāśanaśīlaceṣṭā| savyena pārśvena ātto gṛhīto garbho yayā sā savyāttagarbha; kiṃ vā ‘savyāṅgagarbhā’ iti pāṭhaḥ| na ca vṛttagarbheti dīrghagarbhety arthaḥ| savye stane prakṛṣṭaṃ dugdhaṃ yasyāḥ sā savyapradugdhā| vyāmiśraliṅgā tu savyadakṣiṇāṅgaceṣṭādinā jñeyā| prakṛtiṃ tṛtīyāmiti napuṃsakam| garbhopapattāv ity ādināsārūpyakāraṇam āha| garbhopapattau bījagrahaṇakāle mano yaṃ jantuṃ vrajed yaṃ prāṇinaṃ manasā dhyāyati| etac ca bījagrahaṇakālīnaṃ manasā'nudhyānaṃ prabhāvād eva cintyamānasadṛśam apatyaṃ karotīti jñeyaṃ; kiṃ vā tatkālīnacintayaiva bījaṃ cintyamānajantusadṛśārambhaśaktikaṃ kriyate, dṛṣṭaś ca mānasānām api bhāvānāṃ bhūtaviśeṣakaraṇe śaktiviśeṣaḥ; yathā- saṅkalpaḥ śukrodīraṇaṃ karoti, tathā dohadāprāptau taccintayā garbhavikṛtiḥ, īrṣyābhayādīnāṃ caujaḥśukrakṣayakartṛtvam ity ādi| etad eva ca sādṛśyakāraṇaṃ paśyatā punar vaktavyaṃ yathā- “yā yā yathāvidhaṃ putram āśāsīta” ity upādāya “sā sā tāṃs tāñ janapadān manasā'nukramet” (śā. a. 8) iti| jantvanudhyānaṃ sādṛśyakāraṇam abhidhāya sādṛśyakāraṇāntaram āha- garbhasyety ādi| catvārīti nirviśeṣam ākāśaṃ varjayitvā| bhūtāni caturvidhānīti vivṛṇoti- mātety ādi| mātṛsambhavāni raktagatāni, pitṛsambhavāni śukragatāni, āhārajāni tu śukraśoṇitasaṃyogottarakālaṃ mātur āhāsambhūtarasajāni, ātmajāni tv ātmapratibaddhakarmavaśabhūtāni jñeyāni| tatra śubhakarmaṇā sadṛśarūpajanakāni, aśubhakarmaṇā tu visadṛśarūpajanakānīti jñeyam| yāni tv ātmani sūkṣmāṇi bhūtāni ātivāhikaśarīrarūpāṇi, tāni sarvasādhāraṇtvenāviśeṣasādṛśyakāraṇānīti neha boddhavyāni| tatraivaṃ caturvidhānāṃ sādṛśye kiṃ bhavati kāraṇaṃ, kimbhūtaṃ cety āha- teṣām ity ādi| viśeṣād itipadena sarvāṇy eva sādṛśyakāraṇāni bhavanti, kintu yāni balavanti tāni viśeṣād bhūyiṣṭaṃ sādṛśyaṃ janayantīti darśayati| atra cāhārajabhūtānāṃ prāktanakarmāpekṣayaiva sādṛśyakāraṇatvaṃ bhavatīti kṛtvā nāhārajānāṃ grahaṇaṃ kṛtaṃ, tena karmajeṣv evāhārajānām avarodho jñeyaḥ; pūrvaṃ tu ‘āhārajāni’ iti padena teṣāṃ vidyamānatāmātram uktaṃ jñeyam| kiṃ vā, mātṛjādīni hi mātrādibhiḥ sadṛśaṃ kurvanti, na tv āhārajātāny āhārasadṛśaṃ kurvanti, tena teṣām ihānupādānam| tathā hy uttarādhyāye “yāni khalv asya rasajāni” (śā.a.3) ity ādinā prāṇānubandhādīni vaktavyāni, na ca tāni sādṛśyarūpatayeha bhavitum arhanti| dehasādṛśyahetum abhidhāya manaḥsādṛśyahetum āha- sattvam ity ādi| anūkaṃ prāktanā'vyavahitā dehajātiḥ; tena yathānūkam iti yo devaśarīrād avyavadhānenāgatya bhavati sa devasattvo bhavati, yaḥ paśuśarīrād eti sa paśusattvo bhavatīty ādi| apiśabdāt karmasambandhaṃ jātisambandhaṃ ca darśayati; tena karmavaśād api sattvaṃ rājasaṃ, tāmasaṃ, sāttvikaṃ vā bhavati; tathā mānuṣādijātyanurūpaṃ ca bhavati||23-27||",
+      "text_devanagari": "बीजग्रहणं शुक्रस्य योनौ निषिक्तस्यानिःसरणम्। सव्याङ्ग्प्रधानतया चेष्टते या सा सव्याङ्गचेष्टा। स्त्रिया इव स्वप्नादयो यस्याः सा स्त्रीस्वप्नपानाशनशीलचेष्टा। सव्येन पार्श्वेन आत्तो गृहीतो गर्भो यया सा सव्यात्तगर्भ; किं वा ‘सव्याङ्गगर्भाऽ इति पाठः। न च वृत्तगर्भेति दीर्घगर्भेत्य् अर्थः। सव्ये स्तने प्रकृष्टं दुग्धं यस्याः सा सव्यप्रदुग्धा। व्यामिश्रलिङ्गा तु सव्यदक्षिणाङ्गचेष्टादिना ज्ञेया। प्रकृतिं तृतीयामिति नपुंसकम्। गर्भोपपत्ताव् इत्य् आदिनासारूप्यकारणम् आह। गर्भोपपत्तौ बीजग्रहणकाले मनो यं जन्तुं व्रजेद् यं प्राणिनं मनसा ध्यायति। एतच् च बीजग्रहणकालीनं मनसाऽनुध्यानं प्रभावाद् एव चिन्त्यमानसदृशम् अपत्यं करोतीति ज्ञेयं; किं वा तत्कालीनचिन्तयैव बीजं चिन्त्यमानजन्तुसदृशारम्भशक्तिकं क्रियते, दृष्टश् च मानसानाम् अपि भावानां भूतविशेषकरणे शक्तिविशेषः; यथा- सङ्कल्पः शुक्रोदीरणं करोति, तथा दोहदाप्राप्तौ तच्चिन्तया गर्भविकृतिः, ईर्ष्याभयादीनां चौजःशुक्रक्षयकर्तृत्वम् इत्य् आदि। एतद् एव च सादृश्यकारणं पश्यता पुनर् वक्तव्यं यथा- “या या यथाविधं पुत्रम् आशासीत” इत्य् उपादाय “सा सा तांस् ताञ् जनपदान् मनसाऽनुक्रमेत्” (शा. अ. 8) इति। जन्त्वनुध्यानं सादृश्यकारणम् अभिधाय सादृश्यकारणान्तरम् आह- गर्भस्येत्य् आदि। चत्वारीति निर्विशेषम् आकाशं वर्जयित्वा। भूतानि चतुर्विधानीति विवृणोति- मातेत्य् आदि। मातृसम्भवानि रक्तगतानि, पितृसम्भवानि शुक्रगतानि, आहारजानि तु शुक्रशोणितसंयोगोत्तरकालं मातुर् आहासम्भूतरसजानि, आत्मजानि त्व् आत्मप्रतिबद्धकर्मवशभूतानि ज्ञेयानि। तत्र शुभकर्मणा सदृशरूपजनकानि, अशुभकर्मणा तु विसदृशरूपजनकानीति ज्ञेयम्। यानि त्व् आत्मनि सूक्ष्माणि भूतानि आतिवाहिकशरीररूपाणि, तानि सर्वसाधारण्त्वेनाविशेषसादृश्यकारणानीति नेह बोद्धव्यानि। तत्रैवं चतुर्विधानां सादृश्ये किं भवति कारणं, किम्भूतं चेत्य् आह- तेषाम् इत्य् आदि। विशेषाद् इतिपदेन सर्वाण्य् एव सादृश्यकारणानि भवन्ति, किन्तु यानि बलवन्ति तानि विशेषाद् भूयिष्टं सादृश्यं जनयन्तीति दर्शयति। अत्र चाहारजभूतानां प्राक्तनकर्मापेक्षयैव सादृश्यकारणत्वं भवतीति कृत्वा नाहारजानां ग्रहणं कृतं, तेन कर्मजेष्व् एवाहारजानाम् अवरोधो ज्ञेयः; पूर्वं तु ‘आहारजानिऽ इति पदेन तेषां विद्यमानतामात्रम् उक्तं ज्ञेयम्। किं वा, मातृजादीनि हि मात्रादिभिः सदृशं कुर्वन्ति, न त्व् आहारजातान्य् आहारसदृशं कुर्वन्ति, तेन तेषाम् इहानुपादानम्। तथा ह्य् उत्तराध्याये “यानि खल्व् अस्य रसजानि” (शा.अ.3) इत्य् आदिना प्राणानुबन्धादीनि वक्तव्यानि, न च तानि सादृश्यरूपतयेह भवितुम् अर्हन्ति। देहसादृश्यहेतुम् अभिधाय मनःसादृश्यहेतुम् आह- सत्त्वम् इत्य् आदि। अनूकं प्राक्तनाऽव्यवहिता देहजातिः; तेन यथानूकम् इति यो देवशरीराद् अव्यवधानेनागत्य भवति स देवसत्त्वो भवति, यः पशुशरीराद् एति स पशुसत्त्वो भवतीत्य् आदि। अपिशब्दात् कर्मसम्बन्धं जातिसम्बन्धं च दर्शयति; तेन कर्मवशाद् अपि सत्त्वं राजसं, तामसं, सात्त्विकं वा भवति; तथा मानुषादिजात्यनुरूपं च भवति॥23-27॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '23-27')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.12",
+      "verse_refs": [
+        "CS.SA.2.28"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "kasmād ity ādinā vikalendriyāṃ vety antenaikaḥ praśnaḥ; tatra vikṛtām ity asya vivaraṇaṃ- hīnety ādi| dehād ity ādir dvitīyaḥ| sadā kair anubadhyate iti tṛtīyaḥ| ye tu vikṛtām itipadena kurūpāṃ, hīnādhikāṅgīm itipadena ca hīnāṅgādirūpām eva kurūpātiriktāṃ vadanti, teṣāṃ mate praśnabhedaḥ syāt, tathā'dhyāyānte ca vakṣyamāṇā praśnasaṅkhyā'tiriktā bhavati||28||",
+      "text_devanagari": "कस्माद् इत्य् आदिना विकलेन्द्रियां वेत्य् अन्तेनैकः प्रश्नः; तत्र विकृताम् इत्य् अस्य विवरणं- हीनेत्य् आदि। देहाद् इत्य् आदिर् द्वितीयः। सदा कैर् अनुबध्यते इति तृतीयः। ये तु विकृताम् इतिपदेन कुरूपां, हीनाधिकाङ्गीम् इतिपदेन च हीनाङ्गादिरूपाम् एव कुरूपातिरिक्तां वदन्ति, तेषां मते प्रश्नभेदः स्यात्, तथाऽध्यायान्ते च वक्ष्यमाणा प्रश्नसङ्ख्याऽतिरिक्ता भवति॥28॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '28')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.13",
+      "verse_refs": [
+        "CS.SA.2.29",
+        "CS.SA.2.30"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "ātmīyaṃ karma ātmakarma, āśayo garbhāśayaḥ, doṣo vaiguṇyam| aśmaghanāni pāṣāṇakhaṇḍāḥ; vegāḥ kāṣṭhādīnāṃ trayāṇām||29-30||",
+      "text_devanagari": "आत्मीयं कर्म आत्मकर्म, आशयो गर्भाशयः, दोषो वैगुण्यम्। अश्मघनानि पाषाणखण्डाः; वेगाः काष्ठादीनां त्रयाणाम्॥29-30॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '29-30')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.14",
+      "verse_refs": [
+        "CS.SA.2.31",
+        "CS.SA.2.32",
+        "CS.SA.2.33",
+        "CS.SA.2.34",
+        "CS.SA.2.35",
+        "CS.SA.2.36"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "dvitīyapraśnasyottaraṃ- bhūtair ity ādi| susūkṣmair ity anena cātīndriyatvaṃ darśayati| ākāśam ihākriyatvena dehāntaragamanakarmaṇi noktam| manasā javate gacchatīti manojavaḥ| etena cātmano vyāpakasya yady api dehāntaragatir nāsti, tathā'py asya manogatir eva bhūtasahitā gatiśabdenocyata iti darśitaṃ bhavati| dehād iti mriyamāṇadehāt| deham iti utpadyamānadeham| karmātmakatvād iti karmādhīnatvāt| tena, karma dharmādharmarūpaṃ yatrainaṃ bhogārthaṃ nayati, tad eva deham ayaṃ yātīty uktaṃ bhavati| atha gacchan kim ity ayaṃ nopalabhyate mriyamāṇapuruṣād ity āha- na tv ity ādi| tasyātmana ātivāhikaśarīrayuktasya dṛśyaṃ rūpaṃ nāsti, atisūkṣmarūpatvād iti bhāvaḥ| atha kiṃ sarva evainaṃ gacchantaṃ na paśyantīty āha- divyaṃ vinā darśanam iti|- divyaṃ darśanaṃ yogicakṣuḥ , tena yogina eva paśyanty enam iti darśayati| asyaivātivāhikaśarīrayuktasyātmano dharmāntarāṇy āha- sa sarvaga ity ādi| sarvaśarīrabhṛd iti sarvaśarīrāṇi bhartuṃ yogyaḥ| viśvakarmakaraṇakṣamo viśvakarmā| viśvarūpatāṃ ca narapaśvādiśarīrarūpatayā karmavaśād bhajata iti viśvarūpaḥ| nityaṃ buddhyādibhir yujyata iti nityayuk| sahānuśayena rāgādinā vartata iti sānuśayaḥ| ātivāhikaśarīrarūpabhūtacatuṣṭayavyākaraṇārthaṃ śarīre yāni sambhavanti bhūtāni tāny evāha- rasety ādi| etāni bhūtāni sārūpyahetuprastāvoktāny api prakaraṇavaśāt tathā vaktavyarajaḥśukrādyanuktarūpapratipādanārthaṃ ca punar ucyante| ātmani saṃśritānīti ātmakarmaṇā''tmany ātivāhikadeharūpatayā nibaddhāni| sthitas tathā''tmeti ātmā teṣu bhūteṣu dehāntarādikriyārthaṃ sthitaḥ| yā ca gatir dehāntarādinā''tmanaḥ, sā tadbhūtavyavasthitasyaivocyate na vyāpakasya, tasya (sarvatra ) sarvagatatvād ity arthaḥ| mātāpitṛsambhavāni rajaś ca śukram iti yathāsaṅkhyaṃ mātāpitṛsambhavāni| ātmalīnānīti nityam ātmasambaddhāni| ātmalīnabhūtānāṃ dharmāntaram āha- sa bījadharmety ādi| sa ātmalīnabhūtasantāno bījadharmā bījasvarūpaḥ, bījaṃ hi svasadṛśam aṅkuraṃ karoti; tena, ayam apy ātmalīno bhūtasantānaḥ sadṛśaṃ deharūpaṃ bhūtāntarasaṅgaṃ kurvan bījadharmā bhavati| ‘sā bījadharmiṇi’ iti vā pāṭhaḥ, tadā sā ‘bhūtasantatiḥ’ ity adhyāhāryam| ātmanīti manoyuktātmani| yāti gacchati sati dehāntarāṇi yātīti yojanā| ātmanaś ca gamanaṃ manogamanam eva| ‘parāparāṇi’ iti vā pāṭhaḥ; tadā parāṇi śreṣṭhāni devādiśarīrāṇi, aparāṇi aśreṣṭhāni krimyādiśarīrāṇīti yojanīyam| nanv aparidṛśyamānā bhūtacatuṣṭayī manaḥpravṛttiyuktā bījadharmiṇī kimarthaṃ svīkartavyā, yataḥ paridṛśyamānam evedaṃ ṣāḍbhautikaṃ śarīraṃ śukraśoṇitakāraṇakam astv ity āha- rūpād dhīty ādi| rūpyata iti rūpaṃ bhautikaṃ śarīram| tena, abhautikāc charīrād bhautikaṃ śarīraṃ bhavatīty āgamaprasiddham| tenāgamād eva sāṅkhyadarśanarūpād ātivāhikaśarīrād vyaktaṃ śarīram utpadyata iti vākyārthaḥ| yady api śukrarajasī kāraṇe, tathā'pi yadaivātivāhikaṃ sūkṣmabhūtarūpaśarīraṃ prāpnutaḥ, tadaiva te śarīraṃ janayataḥ, nānyadā, yadi śukraśoṇitam ātivāhikaśarīranirapekṣaṃ garbhaṃ janayet, tadā asaty api jīvādhiṣṭhāne janayet, na tu janayati, tasmād ātmasthasūkṣmabhūtād eva bījarūpāc chukraśoṇitayuktād garbhajanmeti| etac cātmasthabhūtaṃ mātāpitṛjabhūtena samaṃ śarīrakāraṇaṃ karmavaśād eva bhavatīty āha- karmety ādi| karmātmakānām iti karmakāraṇakānāṃ; kiṃ vā yasmād rūpavat tantubhyo rūpavān paṭa utpadyata iti prasiddhaṃ, tenātivāhikaśarīreṇa kartavyaśarīrasadṛśena bhavitavyaṃ, kāraṇasadṛśaṃ hi kāryaṃ bhavati; tataś cātmadharmitvaṃ sūkṣmāṇām ātmasthitabhūtānāṃ siddham iti bhāvaḥ| atha manaḥ sāttvikarājasatāmasabhedād bhinnaṃ kutas tatra tatra puruṣe bhavatīty āha- manaso manasta iti| pūrvajanmany avyavahite yādṛṅ manaḥ, iha janmany api tādṛg eva mano bhavati| uktaṃ cānyatra “janma janma yad abhyastaṃ dānam adhyayanaṃ tapaḥ| tenaivābhyāsayogena tad evābhyasyate punaḥ” iti| atrāpi ca mana-utpattau karmātmakānām iti yojyam | tena karmavaśād eva manobhedo bhavati| nanv evaṃ sati ātmasthasūkṣmabhūtānām ekarūpatvenaikarūpeṇaiva śarīreṇa sarvaprāṇināṃ bhavitavyam ity āha- bhavantīty ādi| ākṛtiḥ saṃsthānam| rajastamasī anekataratamādibhedabhinne tathā karma cānekadhā bhinnaṃ saty apy abhinne sūkṣmabhūtarūpe kāraṇe bhedakāraṇaṃ bhavatīty arthaḥ||31-36||",
+      "text_devanagari": "द्वितीयप्रश्नस्योत्तरं- भूतैर् इत्य् आदि। सुसूक्ष्मैर् इत्य् अनेन चातीन्द्रियत्वं दर्शयति। आकाशम् इहाक्रियत्वेन देहान्तरगमनकर्मणि नोक्तम्। मनसा जवते गच्छतीति मनोजवः। एतेन चात्मनो व्यापकस्य यद्य् अपि देहान्तरगतिर् नास्ति, तथाऽप्य् अस्य मनोगतिर् एव भूतसहिता गतिशब्देनोच्यत इति दर्शितं भवति। देहाद् इति म्रियमाणदेहात्। देहम् इति उत्पद्यमानदेहम्। कर्मात्मकत्वाद् इति कर्माधीनत्वात्। तेन, कर्म धर्माधर्मरूपं यत्रैनं भोगार्थं नयति, तद् एव देहम् अयं यातीत्य् उक्तं भवति। अथ गच्छन् किम् इत्य् अयं नोपलभ्यते म्रियमाणपुरुषाद् इत्य् आह- न त्व् इत्य् आदि। तस्यात्मन आतिवाहिकशरीरयुक्तस्य दृश्यं रूपं नास्ति, अतिसूक्ष्मरूपत्वाद् इति भावः। अथ किं सर्व एवैनं गच्छन्तं न पश्यन्तीत्य् आह- दिव्यं विना दर्शनम् इति।- दिव्यं दर्शनं योगिचक्षुः , तेन योगिन एव पश्यन्त्य् एनम् इति दर्शयति। अस्यैवातिवाहिकशरीरयुक्तस्यात्मनो धर्मान्तराण्य् आह- स सर्वग इत्य् आदि। सर्वशरीरभृद् इति सर्वशरीराणि भर्तुं योग्यः। विश्वकर्मकरणक्षमो विश्वकर्मा। विश्वरूपतां च नरपश्वादिशरीररूपतया कर्मवशाद् भजत इति विश्वरूपः। नित्यं बुद्ध्यादिभिर् युज्यत इति नित्ययुक्। सहानुशयेन रागादिना वर्तत इति सानुशयः। आतिवाहिकशरीररूपभूतचतुष्टयव्याकरणार्थं शरीरे यानि सम्भवन्ति भूतानि तान्य् एवाह- रसेत्य् आदि। एतानि भूतानि सारूप्यहेतुप्रस्तावोक्तान्य् अपि प्रकरणवशात् तथा वक्तव्यरजःशुक्राद्यनुक्तरूपप्रतिपादनार्थं च पुनर् उच्यन्ते। आत्मनि संश्रितानीति आत्मकर्मणाऽत्मन्य् आतिवाहिकदेहरूपतया निबद्धानि। स्थितस् तथाऽत्मेति आत्मा तेषु भूतेषु देहान्तरादिक्रियार्थं स्थितः। या च गतिर् देहान्तरादिनाऽत्मनः, सा तद्भूतव्यवस्थितस्यैवोच्यते न व्यापकस्य, तस्य (सर्वत्र ) सर्वगतत्वाद् इत्य् अर्थः। मातापितृसम्भवानि रजश् च शुक्रम् इति यथासङ्ख्यं मातापितृसम्भवानि। आत्मलीनानीति नित्यम् आत्मसम्बद्धानि। आत्मलीनभूतानां धर्मान्तरम् आह- स बीजधर्मेत्य् आदि। स आत्मलीनभूतसन्तानो बीजधर्मा बीजस्वरूपः, बीजं हि स्वसदृशम् अङ्कुरं करोति; तेन, अयम् अप्य् आत्मलीनो भूतसन्तानः सदृशं देहरूपं भूतान्तरसङ्गं कुर्वन् बीजधर्मा भवति। ‘सा बीजधर्मिणिऽ इति वा पाठः, तदा सा ‘भूतसन्ततिःऽ इत्य् अध्याहार्यम्। आत्मनीति मनोयुक्तात्मनि। याति गच्छति सति देहान्तराणि यातीति योजना। आत्मनश् च गमनं मनोगमनम् एव। ‘परापराणिऽ इति वा पाठः; तदा पराणि श्रेष्ठानि देवादिशरीराणि, अपराणि अश्रेष्ठानि क्रिम्यादिशरीराणीति योजनीयम्। नन्व् अपरिदृश्यमाना भूतचतुष्टयी मनःप्रवृत्तियुक्ता बीजधर्मिणी किमर्थं स्वीकर्तव्या, यतः परिदृश्यमानम् एवेदं षाड्भौतिकं शरीरं शुक्रशोणितकारणकम् अस्त्व् इत्य् आह- रूपाद् धीत्य् आदि। रूप्यत इति रूपं भौतिकं शरीरम्। तेन, अभौतिकाच् छरीराद् भौतिकं शरीरं भवतीत्य् आगमप्रसिद्धम्। तेनागमाद् एव साङ्ख्यदर्शनरूपाद् आतिवाहिकशरीराद् व्यक्तं शरीरम् उत्पद्यत इति वाक्यार्थः। यद्य् अपि शुक्ररजसी कारणे, तथाऽपि यदैवातिवाहिकं सूक्ष्मभूतरूपशरीरं प्राप्नुतः, तदैव ते शरीरं जनयतः, नान्यदा, यदि शुक्रशोणितम् आतिवाहिकशरीरनिरपेक्षं गर्भं जनयेत्, तदा असत्य् अपि जीवाधिष्ठाने जनयेत्, न तु जनयति, तस्माद् आत्मस्थसूक्ष्मभूताद् एव बीजरूपाच् छुक्रशोणितयुक्ताद् गर्भजन्मेति। एतच् चात्मस्थभूतं मातापितृजभूतेन समं शरीरकारणं कर्मवशाद् एव भवतीत्य् आह- कर्मेत्य् आदि। कर्मात्मकानाम् इति कर्मकारणकानां; किं वा यस्माद् रूपवत् तन्तुभ्यो रूपवान् पट उत्पद्यत इति प्रसिद्धं, तेनातिवाहिकशरीरेण कर्तव्यशरीरसदृशेन भवितव्यं, कारणसदृशं हि कार्यं भवति; ततश् चात्मधर्मित्वं सूक्ष्माणाम् आत्मस्थितभूतानां सिद्धम् इति भावः। अथ मनः सात्त्विकराजसतामसभेदाद् भिन्नं कुतस् तत्र तत्र पुरुषे भवतीत्य् आह- मनसो मनस्त इति। पूर्वजन्मन्य् अव्यवहिते यादृङ् मनः, इह जन्मन्य् अपि तादृग् एव मनो भवति। उक्तं चान्यत्र “जन्म जन्म यद् अभ्यस्तं दानम् अध्ययनं तपः। तेनैवाभ्यासयोगेन तद् एवाभ्यस्यते पुनः” इति। अत्रापि च मन-उत्पत्तौ कर्मात्मकानाम् इति योज्यम्। तेन कर्मवशाद् एव मनोभेदो भवति। नन्व् एवं सति आत्मस्थसूक्ष्मभूतानाम् एकरूपत्वेनैकरूपेणैव शरीरेण सर्वप्राणिनां भवितव्यम् इत्य् आह- भवन्तीत्य् आदि। आकृतिः संस्थानम्। रजस्तमसी अनेकतरतमादिभेदभिन्ने तथा कर्म चानेकधा भिन्नं सत्य् अप्य् अभिन्ने सूक्ष्मभूतरूपे कारणे भेदकारणं भवतीत्य् अर्थः॥31-36॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "8 editor variant note(s) (pathantara, note[@place='foot']) in the source TEI excluded from tika text; not Cakrapani."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.15",
+      "verse_refs": [
+        "CS.SA.2.37",
+        "CS.SA.2.38"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "‘ātmā sadā kair anubadhyate’ ity asyottaram- atīndriyair ity ādi| tair iti bījadharmitvenoktaiḥ| ahaṅkāravikārā eva doṣāḥ, kiṃ vā rajastamasī doṣau| ayaṃ ca sūkṣmabhūtādyanubandho manasa evety āha- raja ity ādi| rajastamobhyāṃ hetubhūtābhyāṃ manaḥ sarvair bhūtādibhir anubaddhaṃ bhavati| atraiva hetum āha- jñānād ity ādi| jñānād iti tattvajñānāt; tattvajñānaṃ vinā manaḥ sarvair doṣair yuktaṃ bhavati, tattvajñānāt tu nirdoṣaṃ bhavatīty arthaḥ| sadoṣatve manasaḥ kiṃ bhavatīty āha- gatīty ādi| gatiḥ dehāntaragamanaṃ, pravṛttiḥ dharmādharmakriyāsu pravṛttiḥ; sadoṣatvena manaḥ saṃsārahetur bhavatīti vākyārthaḥ| gatipravṛttyor hetvantaram āha- balavac ca karmety ādi| balavad iti niyatavipākaṃ; ‘phalavat’ iti vā pāṭhaḥ, tathā'pi sa evārthaḥ| niyataṃ karmaphalaṃ karmabalād eva bhavati| atra ca praśnottareṣu yad adhikam ucyate ‘gatipravṛttyoḥ’ ity ādinā, tat prakaraṇavaśād eva jñeyam||37-38||",
+      "text_devanagari": "‘आत्मा सदा कैर् अनुबध्यतेऽ इत्य् अस्योत्तरम्- अतीन्द्रियैर् इत्य् आदि। तैर् इति बीजधर्मित्वेनोक्तैः। अहङ्कारविकारा एव दोषाः, किं वा रजस्तमसी दोषौ। अयं च सूक्ष्मभूताद्यनुबन्धो मनस एवेत्य् आह- रज इत्य् आदि। रजस्तमोभ्यां हेतुभूताभ्यां मनः सर्वैर् भूतादिभिर् अनुबद्धं भवति। अत्रैव हेतुम् आह- ज्ञानाद् इत्य् आदि। ज्ञानाद् इति तत्त्वज्ञानात्; तत्त्वज्ञानं विना मनः सर्वैर् दोषैर् युक्तं भवति, तत्त्वज्ञानात् तु निर्दोषं भवतीत्य् अर्थः। सदोषत्वे मनसः किं भवतीत्य् आह- गतीत्य् आदि। गतिः देहान्तरगमनं, प्रवृत्तिः धर्माधर्मक्रियासु प्रवृत्तिः; सदोषत्वेन मनः संसारहेतुर् भवतीति वाक्यार्थः। गतिप्रवृत्त्योर् हेत्वन्तरम् आह- बलवच् च कर्मेत्य् आदि। बलवद् इति नियतविपाकं; ‘फलवत्ऽ इति वा पाठः, तथाऽपि स एवार्थः। नियतं कर्मफलं कर्मबलाद् एव भवति। अत्र च प्रश्नोत्तरेषु यद् अधिकम् उच्यते ‘गतिप्रवृत्त्योःऽ इत्य् आदिना, तत् प्रकरणवशाद् एव ज्ञेयम्॥37-38॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '37-38')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.16",
+      "verse_refs": [
+        "CS.SA.2.39"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "‘rogāḥ kutaḥ’ ity ekaḥ praśnaḥ| ‘saṃśamanaṃ kim’ iti dvitīyaḥ| ‘harṣasya kiṃ nimittam’ iti tṛtīyaḥ| ‘śokasya kiṃ nimittam’ iti caturthaḥ| ‘śarīrasattvaprabhavā vikārāḥ kathaṃ na śāntāḥ punar āpateyuḥ’ iti pañcamaḥ| evaṃ saṅgrahavakṣyamāṇaṃ ṣaṭtriṃśakaṃ praśnānāṃ pūryate||39||",
+      "text_devanagari": "‘रोगाः कुतःऽ इत्य् एकः प्रश्नः। ‘संशमनं किम्ऽ इति द्वितीयः। ‘हर्षस्य किं निमित्तम्ऽ इति तृतीयः। ‘शोकस्य किं निमित्तम्ऽ इति चतुर्थः। ‘शरीरसत्त्वप्रभवा विकाराः कथं न शान्ताः पुनर् आपतेयुःऽ इति पञ्चमः। एवं सङ्ग्रहवक्ष्यमाणं षट्त्रिंशकं प्रश्नानां पूर्यते॥39॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '39')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.17",
+      "verse_refs": [
+        "CS.SA.2.40"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "prajñāparādhādayaḥ prakaraṇavaśāt punar ucyante| pariṇāmakāla iti kālapariṇāma ity arthaṃ||40||",
+      "text_devanagari": "प्रज्ञापराधादयः प्रकरणवशात् पुनर् उच्यन्ते। परिणामकाल इति कालपरिणाम इत्य् अर्थं॥40॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '40')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.18",
+      "verse_refs": [
+        "CS.SA.2.41"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "dharmyā dharmasādhanāḥ, tāś ca harṣakāraṇadharmakartṛtvena harṣakāraṇaṃ bhavanti| tato 'nyatheti adharmyāḥ kriyāḥ| tayor avṛttyeti śarīramanasoḥ santānocchedāt| mokṣe hi śarīramanasī nivartete, tataḥ sarvathā rogasantānanivṛttir bhavati||41||",
+      "text_devanagari": "धर्म्या धर्मसाधनाः, ताश् च हर्षकारणधर्मकर्तृत्वेन हर्षकारणं भवन्ति। ततो ऽन्यथेति अधर्म्याः क्रियाः। तयोर् अवृत्त्येति शरीरमनसोः सन्तानोच्छेदात्। मोक्षे हि शरीरमनसी निवर्तेते, ततः सर्वथा रोगसन्ताननिवृत्तिर् भवति॥41॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '41')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.19",
+      "verse_refs": [
+        "CS.SA.2.42"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "nanu yasya nivṛttir bhavati tadādimad bhavati, tat kiṃ śarīramanaḥsantatir ādimatī, yena tasyā nivṛttir vāstavikaroganivṛttikāraṇam ucyata ity āha- rūpasyety ādi| rūpasya śarīrasya, rūpaṃ hi śarīraṃ rūpyamāṇatvena rūpaśabdenocyate, yathā- “rūpād dhi rūpaprabhavaḥ” ity atroktam| nokta ity āgameṣu| kuto nokta ity āha- na hi so 'stīti; abhāvād eva nokta ity arthaḥ| atha yady anādimatī śarīramanaḥsantatiḥ, tat kathaṃ tasyā nivṛttir ity āha- tayor ity ādi| tayor iti śarīrasattvayoḥ santanyamānayoḥ| parābhyām iti śreṣṭhābhyām| dhṛtyādayas tu yathā mokṣakāraṇaṃ tathoktaṃ katidhāpuruṣīye| anādir api ca śarīrasantatir yathā vinaśyati, tathā ca tatraivoktam||42||",
+      "text_devanagari": "ननु यस्य निवृत्तिर् भवति तदादिमद् भवति, तत् किं शरीरमनःसन्ततिर् आदिमती, येन तस्या निवृत्तिर् वास्तविकरोगनिवृत्तिकारणम् उच्यत इत्य् आह- रूपस्येत्य् आदि। रूपस्य शरीरस्य, रूपं हि शरीरं रूप्यमाणत्वेन रूपशब्देनोच्यते, यथा- “रूपाद् धि रूपप्रभवः” इत्य् अत्रोक्तम्। नोक्त इत्य् आगमेषु। कुतो नोक्त इत्य् आह- न हि सो ऽस्तीति; अभावाद् एव नोक्त इत्य् अर्थः। अथ यद्य् अनादिमती शरीरमनःसन्ततिः, तत् कथं तस्या निवृत्तिर् इत्य् आह- तयोर् इत्य् आदि। तयोर् इति शरीरसत्त्वयोः सन्तन्यमानयोः। पराभ्याम् इति श्रेष्ठाभ्याम्। धृत्यादयस् तु यथा मोक्षकारणं तथोक्तं कतिधापुरुषीये। अनादिर् अपि च शरीरसन्ततिर् यथा विनश्यति, तथा च तत्रैवोक्तम्॥42॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '42')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.20",
+      "verse_refs": [
+        "CS.SA.2.43"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "prakārāntareṇa śārīramānasarogāṇāṃ cikitsāṃ śāstre vyavahriyamāṇām āha- satīty ādi| āśrayaśabdena śarīramanasī gṛhyete| pūrvaṃ gadebhya iti anutpanneṣv eva rūpeṣu | pratikarma nityam iti anāgatacikitsā nityam| jitendriyam ity anena ca rogahetuprajñāparādhāsātmyendriyārthavarjanaṃ darśayati, pratikarmanityatayā cāśakyaparihārakālakṛtadoṣacikitsāṃ darśayati| tatkālayuktam iti tatkāle 'vaśyaṃ rogakartṛtayā pacyamānam; etena, balavad daivam avaśyaṃ rogaṃ dadātīti darśayati||43||",
+      "text_devanagari": "प्रकारान्तरेण शारीरमानसरोगाणां चिकित्सां शास्त्रे व्यवह्रियमाणाम् आह- सतीत्य् आदि। आश्रयशब्देन शरीरमनसी गृह्येते। पूर्वं गदेभ्य इति अनुत्पन्नेष्व् एव रूपेषु। प्रतिकर्म नित्यम् इति अनागतचिकित्सा नित्यम्। जितेन्द्रियम् इत्य् अनेन च रोगहेतुप्रज्ञापराधासात्म्येन्द्रियार्थवर्जनं दर्शयति, प्रतिकर्मनित्यतया चाशक्यपरिहारकालकृतदोषचिकित्सां दर्शयति। तत्कालयुक्तम् इति तत्काले ऽवश्यं रोगकर्तृतया पच्यमानम्; एतेन, बलवद् दैवम् अवश्यं रोगं ददातीति दर्शयति॥43॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "2 editor variant note(s) (pathantara, note[@place='foot']) in the source TEI excluded from tika text; not Cakrapani."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.21",
+      "verse_refs": [
+        "CS.SA.2.44"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "prakaraṇād daivākhyaṃ karma tadanuṣaṅgat puruṣakāram apy āha- daivam ity ādi| tena, prakaraṇād ucyamānatayā janapadoddhvaṃsanīyoktakarmalakṣaṇena samaṃ na paunaruktyam| pureti janmāntare| iheti iha janmani| pravṛttihetur iti rogapravṛttihetuḥ| viṣama iti adharmarūpaṃ daivaṃ, rogajanakaś ca puruṣakāraḥ| samas tu daivaṃ dharmarūpaṃ, rogaparipanthī ca puruṣakāraḥ| sa iti puṃliṅganirdeśas tu karmaṇi (pulliṅga )dharmādharmarūpatayā tathā puruṣakārasya pratyavamarśāj jñeyaḥ| anye tu pravṛttihetur ity anena saṃsārapravṛttihetur iti, tathā nivṛttihetur ity anena mokṣahetur iti ca varṇayanti||44||",
+      "text_devanagari": "प्रकरणाद् दैवाख्यं कर्म तदनुषङ्गत् पुरुषकारम् अप्य् आह- दैवम् इत्य् आदि। तेन, प्रकरणाद् उच्यमानतया जनपदोद्ध्वंसनीयोक्तकर्मलक्षणेन समं न पौनरुक्त्यम्। पुरेति जन्मान्तरे। इहेति इह जन्मनि। प्रवृत्तिहेतुर् इति रोगप्रवृत्तिहेतुः। विषम इति अधर्मरूपं दैवं, रोगजनकश् च पुरुषकारः। समस् तु दैवं धर्मरूपं, रोगपरिपन्थी च पुरुषकारः। स इति पुंलिङ्गनिर्देशस् तु कर्मणि (पुल्लिङ्ग )धर्माधर्मरूपतया तथा पुरुषकारस्य प्रत्यवमर्शाज् ज्ञेयः। अन्ये तु प्रवृत्तिहेतुर् इत्य् अनेन संसारप्रवृत्तिहेतुर् इति, तथा निवृत्तिहेतुर् इत्य् अनेन मोक्षहेतुर् इति च वर्णयन्ति॥44॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "2 editor variant note(s) (pathantara, note[@place='foot']) in the source TEI excluded from tika text; not Cakrapani."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.22",
+      "verse_refs": [
+        "CS.SA.2.45"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "atha kathaṃ kālavṛttadoṣanimittarogaparihāraḥ pratikarmaṇā kartavya ity āha- haimantikam ity ādi| vasanta iti caitre| abhrakāla iti śrāvaṇe| ghanātyaya iti mārgaśīrṣe| yad uktaṃ- “mādhavaprathame māsi” (sū.a.7) ity ādi| pravāhayann ity anena yathāyogyatayā vamanādineti jñeyam||45||",
+      "text_devanagari": "अथ कथं कालवृत्तदोषनिमित्तरोगपरिहारः प्रतिकर्मणा कर्तव्य इत्य् आह- हैमन्तिकम् इत्य् आदि। वसन्त इति चैत्रे। अभ्रकाल इति श्रावणे। घनात्यय इति मार्गशीर्षे। यद् उक्तं- “माधवप्रथमे मासि” (सू.अ.7) इत्य् आदि। प्रवाहयन्न् इत्य् अनेन यथायोग्यतया वमनादिनेति ज्ञेयम्॥45॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '45')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.23",
+      "verse_refs": [
+        "CS.SA.2.46",
+        "CS.SA.2.47",
+        "CS.SA.2.48"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "hetvantaraṃ rogābhāvakāraṇam āha- nara ity ādi| sama iti bhūteṣu samacittaḥ| sukhānubandhamiti liṅgavipariṇāmān matyā vacasā ca yojyam| tena kāyavāṅmanaḥkarmāṇy uttarakālīnasukhaphalāni śubhāni gṛhyante| sattvaṃ vidheyaṃ svāyattaṃ manaḥ| viśadā buddhir iti na kaśmalā buddhiḥ| buddhiś ceha ūhāpohavatī vivakṣitā| matis tu smṛticintādi| jñānaṃ tattvajñānam| śeṣaṃ sugamam||46-48||",
+      "text_devanagari": "हेत्वन्तरं रोगाभावकारणम् आह- नर इत्य् आदि। सम इति भूतेषु समचित्तः। सुखानुबन्धमिति लिङ्गविपरिणामान् मत्या वचसा च योज्यम्। तेन कायवाङ्मनःकर्माण्य् उत्तरकालीनसुखफलानि शुभानि गृह्यन्ते। सत्त्वं विधेयं स्वायत्तं मनः। विशदा बुद्धिर् इति न कश्मला बुद्धिः। बुद्धिश् चेह ऊहापोहवती विवक्षिता। मतिस् तु स्मृतिचिन्तादि। ज्ञानं तत्त्वज्ञानम्। शेषं सुगमम्॥46-48॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '46-48')."
+    },
+    {
+      "id": "COM.CAK.CS.SA.2.24",
+      "verse_refs": [],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "iti śrīcakrapāṇidattaviracitāyāṃ carakatātparyaṭīkāyām āyurvedadīpikāyāṃ śārīrasthāne 'tulyagotrīyaṃ śārīraṃ nāma dvitīyo 'dhyāyaḥ||2||",
+      "text_devanagari": "इति श्रीचक्रपाणिदत्तविरचितायां चरकतात्पर्यटीकायाम् आयुर्वेददीपिकायां शारीरस्थाने ऽतुल्यगोत्रीयं शारीरं नाम द्वितीयो ऽध्यायः॥2॥",
+      "alignment_confidence": "unmapped",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Chapter/pada colophon mula unit has no corpus verse record; contributes no ref, not forced. Commentary block is only the tika chapter/pada colophon; unmapped, not forced."
+    }
+  ]
+}

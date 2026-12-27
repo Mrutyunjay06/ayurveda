@@ -1,0 +1,902 @@
+{
+  "schema_version": "1.0.0",
+  "layer": "commentary",
+  "grantha": "charaka",
+  "grantha_code": "CS",
+  "sthana": "chikitsasthana",
+  "sthana_code": "CI",
+  "adhyaya": 14,
+  "commentator": "Cakrapāṇidatta",
+  "commentator_id": "chakrapani",
+  "work": "Āyurvedadīpikā",
+  "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+  "licence": "CC0 1.0 Universal (public domain dedication)",
+  "verification_status": "draft",
+  "updated_at": "2026-12-27T00:00:00Z",
+  "records": [
+    {
+      "id": "COM.CAK.CS.CI.14.1",
+      "verse_refs": [
+        "CS.CI.14.1",
+        "CS.CI.14.2"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "udarārśasos tridoṣajatvasāmānyād baddhagudodarakāraṇatvāc cānantaram arśasāṃ cikitsitam ucyate||1-2||",
+      "text_devanagari": "उदरार्शसोस् त्रिदोषजत्वसामान्याद् बद्धगुदोदरकारणत्वाच् चानन्तरम् अर्शसां चिकित्सितम् उच्यते॥1-2॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '1-2')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.2",
+      "verse_refs": [
+        "CS.CI.14.3"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "āsīnam ity ādi| kṛtakṣaṇam iti kṛtāvasaram| yuktam ucitaṃ prakopahetvādiṃ papraccheti yojanā; kiṃ vā yuktam iti vyākhyānodyuktam iti bhāvaḥ||3||",
+      "text_devanagari": "आसीनम् इत्य् आदि। कृतक्षणम् इति कृतावसरम्। युक्तम् उचितं प्रकोपहेत्वादिं पप्रच्छेति योजना; किं वा युक्तम् इति व्याख्यानोद्युक्तम् इति भावः॥3॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '3')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.3",
+      "verse_refs": [
+        "CS.CI.14.4"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "prakopasya rogotpādasya hetuḥ; tathā hy atra prakopaśabdena rogotpādaṃ vakṣyati; yathā- ‘pittolbaṇānāṃ vijñeyaḥ prakope hetur arśasām’ iti; saṃsthānam ākāraḥ, saṃsthānaṃ yady api liṅge eva praviśati, tathā'pīha bahuprapañcavaktavyatvāt saṃsthānaṃ pṛthag uktam||4||",
+      "text_devanagari": "प्रकोपस्य रोगोत्पादस्य हेतुः; तथा ह्य् अत्र प्रकोपशब्देन रोगोत्पादं वक्ष्यति; यथा- ‘पित्तोल्बणानां विज्ञेयः प्रकोपे हेतुर् अर्शसाम्ऽ इति; संस्थानम् आकारः, संस्थानं यद्य् अपि लिङ्गे एव प्रविशति, तथाऽपीह बहुप्रपञ्चवक्तव्यत्वात् संस्थानं पृथग् उक्तम्॥4॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '4')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.4",
+      "verse_refs": [
+        "CS.CI.14.5"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "ihety ādinā dvividhāny arśāṃsi pratipādya sahajāni hetvādinā prāha- tatra bījam ity ādi| bījam iha śukraśoṇitam| tac ca gudavalyārambhakeṇa bījenopataptaṃ sat sahajānāṃ kāraṇaṃ bhavati| gudavalyārambhakeṇa ca duṣṭena bījena śarīrārambhakasya bījasyāyam evopatāpo yat svayam aduṣṭasya duṣṭena sambandhaḥ| tataś ca gudavalībījadoṣād gudavalīṣv evārśojanma bhavati, śeṣāvayavārambhakaṃ bījam aduṣṭatvān na vikāraṃ janayati| na bījaduṣṭeḥ sarvathā'nārambhakatvaṃ, sarvathā bījānupaghātāt; uktaṃ ca “yasya yasya hy aṅgāvayavasya bīje bījabhāga upatapto bhavati tasya tasya hy aṅgāvayavasya vikṛtir upajāyate” (śā.a.4) ity ādi| anye tu āhitāgnipāṭhāt pūrvanipātāniyamena upataptaṃ gudavalībījaṃ yasmin tad gudavalībījopataptam iti padaṃ kṛtam ity āhuḥ| apacāra iti anucitāhāravihārarūpaḥ śukraśoṇitabhāgaviśeṣadūṣakaḥ| pūrvakṛtaṃ ca karmeti jāyamānasya sahajārśo 'bhinirvartakaṃ janmāntarīyaṃ karma| tac ca karma durbalaṃ san mātāpitrapacārasahitaṃ bījadūṣakaṃ bhavati, balavat tu vinā'pacārajanakam eva bhavatīti jñeyam| yathoktahetudvayam anyatrāpi sahaje gade 'tidiśati- tathety ādinā| tatrety ādinā sahajaśabdārthaṃ vyākaroti| arśaḥśabdābhidheyam āha- arśāṃsīty ādi| adhimāṃsavikārā iti adhimāṃśaviśeṣāḥ||5||",
+      "text_devanagari": "इहेत्य् आदिना द्विविधान्य् अर्शांसि प्रतिपाद्य सहजानि हेत्वादिना प्राह- तत्र बीजम् इत्य् आदि। बीजम् इह शुक्रशोणितम्। तच् च गुदवल्यारम्भकेण बीजेनोपतप्तं सत् सहजानां कारणं भवति। गुदवल्यारम्भकेण च दुष्टेन बीजेन शरीरारम्भकस्य बीजस्यायम् एवोपतापो यत् स्वयम् अदुष्टस्य दुष्टेन सम्बन्धः। ततश् च गुदवलीबीजदोषाद् गुदवलीष्व् एवार्शोजन्म भवति, शेषावयवारम्भकं बीजम् अदुष्टत्वान् न विकारं जनयति। न बीजदुष्टेः सर्वथाऽनारम्भकत्वं, सर्वथा बीजानुपघातात्; उक्तं च “यस्य यस्य ह्य् अङ्गावयवस्य बीजे बीजभाग उपतप्तो भवति तस्य तस्य ह्य् अङ्गावयवस्य विकृतिर् उपजायते” (शा.अ.4) इत्य् आदि। अन्ये तु आहिताग्निपाठात् पूर्वनिपातानियमेन उपतप्तं गुदवलीबीजं यस्मिन् तद् गुदवलीबीजोपतप्तम् इति पदं कृतम् इत्य् आहुः। अपचार इति अनुचिताहारविहाररूपः शुक्रशोणितभागविशेषदूषकः। पूर्वकृतं च कर्मेति जायमानस्य सहजार्शो ऽभिनिर्वर्तकं जन्मान्तरीयं कर्म। तच् च कर्म दुर्बलं सन् मातापित्रपचारसहितं बीजदूषकं भवति, बलवत् तु विनाऽपचारजनकम् एव भवतीति ज्ञेयम्। यथोक्तहेतुद्वयम् अन्यत्रापि सहजे गदे ऽतिदिशति- तथेत्य् आदिना। तत्रेत्य् आदिना सहजशब्दार्थं व्याकरोति। अर्शःशब्दाभिधेयम् आह- अर्शांसीत्य् आदि। अधिमांसविकारा इति अधिमांशविशेषाः॥5॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '5')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.5",
+      "verse_refs": [
+        "CS.CI.14.6"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "tribhāgāntarā iti ardhapañcāṅgulasya sārdhāṅgularūpatṛtīyabhāgāvakāśāḥ| gudavalaya iti gudasya māṃsavalayaḥ| asmiṃś ca vibhāge 'rdhapañcāṅgule gude gudauṣṭhena gṛhītam ardhāṅgulaṃ bāhyavalyā parigṛhyate| kṣetraṃ deśa; arśaḥprarohapradeśa ity arthaḥ| kecid ity anena tantrāntare 'patyapathādigatānām api adhimāṃsānāṃ ‘arśāṃsi’ iti sañjñā bhaṇyate iti sūcayati | adhiṣṭhānam iti dūṣyam||6||",
+      "text_devanagari": "त्रिभागान्तरा इति अर्धपञ्चाङ्गुलस्य सार्धाङ्गुलरूपतृतीयभागावकाशाः। गुदवलय इति गुदस्य मांसवलयः। अस्मिंश् च विभागे ऽर्धपञ्चाङ्गुले गुदे गुदौष्ठेन गृहीतम् अर्धाङ्गुलं बाह्यवल्या परिगृह्यते। क्षेत्रं देश; अर्शःप्ररोहप्रदेश इत्य् अर्थः। केचिद् इत्य् अनेन तन्त्रान्तरे ऽपत्यपथादिगतानाम् अपि अधिमांसानां ‘अर्शांसिऽ इति सञ्ज्ञा भण्यते इति सूचयति। अधिष्ठानम् इति दूष्यम्॥6॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "1 editor variant note(s) (pathantara, note[@place='foot']) in the source TEI excluded from tika text; not Cakrapani."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.6",
+      "verse_refs": [
+        "CS.CI.14.7"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "tatra sahajānīty ādinā saṃsthānaliṅge prāha| jaṭilānīti tṛṇāṅkurākārāṇi| doṣānubandhavarṇānīti doṣānurūpavarṇāni||7||",
+      "text_devanagari": "तत्र सहजानीत्य् आदिना संस्थानलिङ्गे प्राह। जटिलानीति तृणाङ्कुराकाराणि। दोषानुबन्धवर्णानीति दोषानुरूपवर्णानि॥7॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '7')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.7",
+      "verse_refs": [
+        "CS.CI.14.8"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "aniyatatvaṃ vibaddhamuktatvādiviruddhadharmayugmatraye jñeyam| antarā'ntareti kadācit, na sarvadā| pracuro vibaddhatvādiguṇayukta udgāro yasya sa tathā| duḥkhopacāraśīla iti duḥkhopacārahetur ity arthaḥ| pradhyānaṃ ghūrṇanam| kasmāt punar ayaṃ sahajārśoyukta īdṛgvyādhiparigṛhīto bhavatīty āha- janmety ādi| pratyārohann iti ūrdhvaṃ gacchan| atra krameṇa pañcavātaprakopo bhavati| sarvathā vāyur viguṇo bhavati; tena sarvatra vātavikārāḥ prāyo bhavanti; pittaśleṣmaprakopāc ca tadvikārā api bhavantīti yuktam eva| arśasam iti arśoyuktaṃ puruṣam||8||",
+      "text_devanagari": "अनियतत्वं विबद्धमुक्तत्वादिविरुद्धधर्मयुग्मत्रये ज्ञेयम्। अन्तराऽन्तरेति कदाचित्, न सर्वदा। प्रचुरो विबद्धत्वादिगुणयुक्त उद्गारो यस्य स तथा। दुःखोपचारशील इति दुःखोपचारहेतुर् इत्य् अर्थः। प्रध्यानं घूर्णनम्। कस्मात् पुनर् अयं सहजार्शोयुक्त ईदृग्व्याधिपरिगृहीतो भवतीत्य् आह- जन्मेत्य् आदि। प्रत्यारोहन्न् इति ऊर्ध्वं गच्छन्। अत्र क्रमेण पञ्चवातप्रकोपो भवति। सर्वथा वायुर् विगुणो भवति; तेन सर्वत्र वातविकाराः प्रायो भवन्ति; पित्तश्लेष्मप्रकोपाच् च तद्विकारा अपि भवन्तीति युक्तम् एव। अर्शसम् इति अर्शोयुक्तं पुरुषम्॥8॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '8')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.8",
+      "verse_refs": [
+        "CS.CI.14.9"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "guruśītety ādau pramitam alpam| kṛśaṃ durbalaprāṇibhavam| paramānnaṃ pāyasaḥ| piṇyākaṃ tilakalkaḥ, kilāṭo naṣṭakṣīrapiṇḍaḥ, takrapiṇḍas tu takrajo ghanabhāgaḥ, visaṃ sthūlaṃ, mṛṇālaṃ tanu, tarūṭaṃ niṣkārakaḥ, krauñcādanaṃ gheñculiketi khyātaḥ| saṅkīrṇaṃ māṃsabhaktādi miśraprakṛtikam annam| atikrāntamadyaṃ vyāpannamadyam| avyavāyaḥ adhivyavāyaḥ(?), sa cehāvyavāyaviṣamavyavāyādir jñeyaḥ| pratatātinirvāhaṇād dīrghātimātrapravāhaṇāt||9||",
+      "text_devanagari": "गुरुशीतेत्य् आदौ प्रमितम् अल्पम्। कृशं दुर्बलप्राणिभवम्। परमान्नं पायसः। पिण्याकं तिलकल्कः, किलाटो नष्टक्षीरपिण्डः, तक्रपिण्डस् तु तक्रजो घनभागः, विसं स्थूलं, मृणालं तनु, तरूटं निष्कारकः, क्रौञ्चादनं घेञ्चुलिकेति ख्यातः। सङ्कीर्णं मांसभक्तादि मिश्रप्रकृतिकम् अन्नम्। अतिक्रान्तमद्यं व्यापन्नमद्यम्। अव्यवायः अधिव्यवायः(?), स चेहाव्यवायविषमव्यवायादिर् ज्ञेयः। प्रततातिनिर्वाहणाद् दीर्घातिमात्रप्रवाहणात्॥9॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '9')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.9",
+      "verse_refs": [
+        "CS.CI.14.10"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "ṭiṇṭikeraṃ karīraphalaṃ, dakṣaḥ kukkuṭaḥ| sāmānyād vātapittakaphaprabalānīty anena sarvair doṣair arśasāṃ nānākṛtiṃ darśayati||10||",
+      "text_devanagari": "टिण्टिकेरं करीरफलं, दक्षः कुक्कुटः। सामान्याद् वातपित्तकफप्रबलानीत्य् अनेन सर्वैर् दोषैर् अर्शसां नानाकृतिं दर्शयति॥10॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '10')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.10",
+      "verse_refs": [
+        "CS.CI.14.11",
+        "CS.CI.14.12",
+        "CS.CI.14.13"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "liṅgādisāmānye vātajādīnāṃ kiṃ viśeṣaniścāyakam ity āha- teṣām ayaṃ viśeṣa iti| ayam iti vakṣyamāṇaliṅgahetubhedarūpo viśeṣo vātajādivyavacchedaka ity arthaḥ| yady api viśeṣābhidhāne hetur evāgre 'bhidhātuṃ yujyate, tathā'pi saṃsthānarūpaliṅgābhidhānānuṣaṅgāt pratilomavyākhyānād vā liṅgam evāgre 'bhidhīyate- śuṣkamlānety ādinā, tadanu kaṣāyety ādinā hetuṃ vakṣyati; evaṃ pittakaphajayor api vyatikrameṇa hetuliṅgābhidhānaṃ jñeyam| pramitāśanam atra atyalpāśanam| ātapasparśo yady apy uṣṇas tathā'pi rūkṣatayā vātajanakaḥ; uktaṃ hi- “ātapaḥ kaṭuko rūkṣaḥ” ity ādi||11-13||",
+      "text_devanagari": "लिङ्गादिसामान्ये वातजादीनां किं विशेषनिश्चायकम् इत्य् आह- तेषाम् अयं विशेष इति। अयम् इति वक्ष्यमाणलिङ्गहेतुभेदरूपो विशेषो वातजादिव्यवच्छेदक इत्य् अर्थः। यद्य् अपि विशेषाभिधाने हेतुर् एवाग्रे ऽभिधातुं युज्यते, तथाऽपि संस्थानरूपलिङ्गाभिधानानुषङ्गात् प्रतिलोमव्याख्यानाद् वा लिङ्गम् एवाग्रे ऽभिधीयते- शुष्कम्लानेत्य् आदिना, तदनु कषायेत्य् आदिना हेतुं वक्ष्यति; एवं पित्तकफजयोर् अपि व्यतिक्रमेण हेतुलिङ्गाभिधानं ज्ञेयम्। प्रमिताशनम् अत्र अत्यल्पाशनम्। आतपस्पर्शो यद्य् अप्य् उष्णस् तथाऽपि रूक्षतया वातजनकः; उक्तं हि- “आतपः कटुको रूक्षः” इत्य् आदि॥11-13॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '11-13')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.11",
+      "verse_refs": [
+        "CS.CI.14.14",
+        "CS.CI.14.15",
+        "CS.CI.14.16"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "mṛdv ity ādinā pittajaṃ prāha| śithilāni komalāni| sukumārāṇi akarkaśāni| raktapītasrāvīṇīti atra raktaśabdena lohitavarṇa ucyate| rudhiravahānīti padena raktasrutir evocyate| prathamaṃ visragandhīti raktaviśeṣaṇaṃ, dvitīyaṃ visragandhīti viṇmūtraviśeṣaṇam| prathamaṃ pītābhidhānaṃ varcaso haritapītopadeśārthaṃ, dvitīyaṃ tu visragandhena saha pītavarṇatopadeśārthaṃ, tṛtīyaṃ tu pītanakhety ādau kevalaṃ pītavarṇatopadarśanārtham| kaṭūṣṇety ādau prathamam uṣṇapadam uṣṇasparśopadeśārthaṃ, dvitīyam uṣṇapadam uṣṇavīryopadarśanārtham| ‘kaṭvamlalavaṇakṣāra’ iti vā pāṭhaḥ||14-16||",
+      "text_devanagari": "मृद्व् इत्य् आदिना पित्तजं प्राह। शिथिलानि कोमलानि। सुकुमाराणि अकर्कशानि। रक्तपीतस्रावीणीति अत्र रक्तशब्देन लोहितवर्ण उच्यते। रुधिरवहानीति पदेन रक्तस्रुतिर् एवोच्यते। प्रथमं विस्रगन्धीति रक्तविशेषणं, द्वितीयं विस्रगन्धीति विण्मूत्रविशेषणम्। प्रथमं पीताभिधानं वर्चसो हरितपीतोपदेशार्थं, द्वितीयं तु विस्रगन्धेन सह पीतवर्णतोपदेशार्थं, तृतीयं तु पीतनखेत्य् आदौ केवलं पीतवर्णतोपदर्शनार्थम्। कटूष्णेत्य् आदौ प्रथमम् उष्णपदम् उष्णस्पर्शोपदेशार्थं, द्वितीयम् उष्णपदम् उष्णवीर्योपदर्शनार्थम्। ‘कट्वम्ललवणक्षारऽ इति वा पाठः॥14-16॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '14-16')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.12",
+      "verse_refs": [
+        "CS.CI.14.17",
+        "CS.CI.14.18",
+        "CS.CI.14.19"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "tatra yānīty ādinā kaphajam āha| pramāṇavantīti mahāpramāṇāni| suptasuptānīti atyarthaṃ niścetanāni| dīrghakālānuśayāmīti dīrghakālānubandhīni||17-19||",
+      "text_devanagari": "तत्र यानीत्य् आदिना कफजम् आह। प्रमाणवन्तीति महाप्रमाणानि। सुप्तसुप्तानीति अत्यर्थं निश्चेतनानि। दीर्घकालानुशयामीति दीर्घकालानुबन्धीनि॥17-19॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '17-19')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.13",
+      "verse_refs": [
+        "CS.CI.14.20"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "hetulakṣaṇety ādau ulbaṇapadena dvandvaje tṛtīyo 'pi doṣo janako 'sty eva, paraṃ solbaṇo na bhavatīti darśayati| sarvo hetur iti yathoktasarvahetuḥ, sahajaḥ lakṣaṇaiḥ saha sarvo hetus tridoṣāṇāṃ bhavati; tena tridoṣe sarvahetutvāt sahajāni lakṣaṇāni bhavantīty arthaḥ||20||",
+      "text_devanagari": "हेतुलक्षणेत्य् आदौ उल्बणपदेन द्वन्द्वजे तृतीयो ऽपि दोषो जनको ऽस्त्य् एव, परं सोल्बणो न भवतीति दर्शयति। सर्वो हेतुर् इति यथोक्तसर्वहेतुः, सहजः लक्षणैः सह सर्वो हेतुस् त्रिदोषाणां भवति; तेन त्रिदोषे सर्वहेतुत्वात् सहजानि लक्षणानि भवन्तीत्य् अर्थः॥20॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '20')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.14",
+      "verse_refs": [
+        "CS.CI.14.21",
+        "CS.CI.14.22"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "viṣṭambhaḥ apracalatvam| āṭopaḥ guḍaguḍāśabdaḥ||21-22||",
+      "text_devanagari": "विष्टम्भः अप्रचलत्वम्। आटोपः गुडगुडाशब्दः॥21-22॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '21-22')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.15",
+      "verse_refs": [
+        "CS.CI.14.23"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "arśasāṃ tridoṣajanyatve 'pi ekadoṣajatvādivyapadeśam āha- arśāṃsīty ādi| yady api sannipatitair ity ukte trayāṇāṃ melako labhyate, tathā'pi tribhir iti padaṃ trayāṇām apy atrānubandhyatvasyopadarśanārtham| doṣaviśeṣād iti ulbaṇarūpavātādiviśeṣāt| viśeṣa iti vātajo 'yaṃ, pittajo 'yam ity ādiko viśeṣaḥ||23||",
+      "text_devanagari": "अर्शसां त्रिदोषजन्यत्वे ऽपि एकदोषजत्वादिव्यपदेशम् आह- अर्शांसीत्य् आदि। यद्य् अपि सन्निपतितैर् इत्य् उक्ते त्रयाणां मेलको लभ्यते, तथाऽपि त्रिभिर् इति पदं त्रयाणाम् अप्य् अत्रानुबन्ध्यत्वस्योपदर्शनार्थम्। दोषविशेषाद् इति उल्बणरूपवातादिविशेषात्। विशेष इति वातजो ऽयं, पित्तजो ऽयम् इत्य् आदिको विशेषः॥23॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '23')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.16",
+      "verse_refs": [
+        "CS.CI.14.24",
+        "CS.CI.14.25"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "pañcātmeti prāṇāpānavyānodānasamānarūpaḥ||24-25||",
+      "text_devanagari": "पञ्चात्मेति प्राणापानव्यानोदानसमानरूपः॥24-25॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '24-25')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.17",
+      "verse_refs": [
+        "CS.CI.14.26",
+        "CS.CI.14.27",
+        "CS.CI.14.28",
+        "CS.CI.14.29",
+        "CS.CI.14.30",
+        "CS.CI.14.31",
+        "CS.CI.14.32"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "hastety ādinā sādhyāsādhyavibhāgam āha| aṅgasya rug iti sarvāṅgaruk| śeṣatvād āyuṣa iti āyuṣaḥ śeṣatve satīty arthaḥ| samanvita iti bhāve ktaḥ; tena catuḥpādasamanvaye satīty arthaḥ||26-32||",
+      "text_devanagari": "हस्तेत्य् आदिना साध्यासाध्यविभागम् आह। अङ्गस्य रुग् इति सर्वाङ्गरुक्। शेषत्वाद् आयुष इति आयुषः शेषत्वे सतीत्य् अर्थः। समन्वित इति भावे क्तः; तेन चतुःपादसमन्वये सतीत्य् अर्थः॥26-32॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '26-32')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.18",
+      "verse_refs": [
+        "CS.CI.14.33",
+        "CS.CI.14.34",
+        "CS.CI.14.35",
+        "CS.CI.14.36",
+        "CS.CI.14.37"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "tatrety ādinā cikitsām āha| kartanaṃ chedanam| bhūri tantrāṇi adhītāni yena sa bhūritantraḥ| ayaṃ prakaraṇārthaḥ- śikṣitenaiva śastrakarma vidhānataḥ kartavyam| punarvirohaḥ punarutpattiḥ; rūḍhānāṃ rūḍhavraṇānām||33-37||",
+      "text_devanagari": "तत्रेत्य् आदिना चिकित्साम् आह। कर्तनं छेदनम्। भूरि तन्त्राणि अधीतानि येन स भूरितन्त्रः। अयं प्रकरणार्थः- शिक्षितेनैव शस्त्रकर्म विधानतः कर्तव्यम्। पुनर्विरोहः पुनरुत्पत्तिः; रूढानां रूढव्रणानाम्॥33-37॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '33-37')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.19",
+      "verse_refs": [
+        "CS.CI.14.38",
+        "CS.CI.14.39",
+        "CS.CI.14.40",
+        "CS.CI.14.41",
+        "CS.CI.14.42",
+        "CS.CI.14.43",
+        "CS.CI.14.44",
+        "CS.CI.14.45",
+        "CS.CI.14.46",
+        "CS.CI.14.47",
+        "CS.CI.14.48",
+        "CS.CI.14.49",
+        "CS.CI.14.50",
+        "CS.CI.14.51",
+        "CS.CI.14.52",
+        "CS.CI.14.53",
+        "CS.CI.14.54",
+        "CS.CI.14.55",
+        "CS.CI.14.56",
+        "CS.CI.14.57",
+        "CS.CI.14.58",
+        "CS.CI.14.59",
+        "CS.CI.14.60",
+        "CS.CI.14.61"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "vātaśleṣmolbaṇānīty atra yady api kaphaje srāva uktaḥ, tathā'pi sa picchārūpānubandhaḥ na tu raktasrāvaḥ, tena śuṣkārśograhaṇaṃ; picchāsrāvas tu śuṣkārdrakāraṇamelake 'pi bhavati| citrakakṣārabilvānāṃ taileneti citrakādisiddhena tailena| pulākaṃ tucchadhānyam| kārṣṇagandhikair iti śobhāñjanakṛtaiḥ| kharāhvāyā ajamodāyāḥ| kuṣṭhataileneti kuṣṭhasiddhatailena| jatukā carmacaṭikā| vṛṣadaṃśaḥ biḍālaḥ| akṣatā iti akhaṇḍitā yavāḥ| ghṛtapādāntāś catvāro dhūpāḥ; hastimalasarjarasābhyāṃ ca pañcamo dhūpaḥ| kiṇvaṃ surābījam| madanataṇḍulā madanaphalaśasyam| dantī nikumbhā| amṛtāsaṅgaḥ mayūratuttham| alaṃ haritālam| vāsantakavasā uṣṭravasā| kaṭukālābuḥ tiktakālābuḥ| jalaukobhir ity ādau avartamānaṃ rudhiraṃ pravāhayed iti yojyam| bilvapeśikā bilvamadhyam||38-61||",
+      "text_devanagari": "वातश्लेष्मोल्बणानीत्य् अत्र यद्य् अपि कफजे स्राव उक्तः, तथाऽपि स पिच्छारूपानुबन्धः न तु रक्तस्रावः, तेन शुष्कार्शोग्रहणं; पिच्छास्रावस् तु शुष्कार्द्रकारणमेलके ऽपि भवति। चित्रकक्षारबिल्वानां तैलेनेति चित्रकादिसिद्धेन तैलेन। पुलाकं तुच्छधान्यम्। कार्ष्णगन्धिकैर् इति शोभाञ्जनकृतैः। खराह्वाया अजमोदायाः। कुष्ठतैलेनेति कुष्ठसिद्धतैलेन। जतुका चर्मचटिका। वृषदंशः बिडालः। अक्षता इति अखण्डिता यवाः। घृतपादान्ताश् चत्वारो धूपाः; हस्तिमलसर्जरसाभ्यां च पञ्चमो धूपः। किण्वं सुराबीजम्। मदनतण्डुला मदनफलशस्यम्। दन्ती निकुम्भा। अमृतासङ्गः मयूरतुत्थम्। अलं हरितालम्। वासन्तकवसा उष्ट्रवसा। कटुकालाबुः तिक्तकालाबुः। जलौकोभिर् इत्य् आदौ अवर्तमानं रुधिरं प्रवाहयेद् इति योज्यम्। बिल्वपेशिका बिल्वमध्यम्॥38-61॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '38-61')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.20",
+      "verse_refs": [
+        "CS.CI.14.62",
+        "CS.CI.14.63",
+        "CS.CI.14.64",
+        "CS.CI.14.65",
+        "CS.CI.14.66",
+        "CS.CI.14.67",
+        "CS.CI.14.68",
+        "CS.CI.14.69",
+        "CS.CI.14.70",
+        "CS.CI.14.71"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "gomūtrādhyuṣitām iti rātrau gomūtrasthāpitām| bhallātakayutam ity atra bhallātakacūrṇasya saktvapekṣayā daśamo bhāgaḥ| uktaṃ hi- “cūrṇaṃ tarpaṇabhāgair navabhiḥ saṃyojitaṃ deyam” iti; anye tu tarpaṇabhallātakacūrṇayoḥ samānayoḥ stokasya prayogam āhuḥ||62-71||",
+      "text_devanagari": "गोमूत्राध्युषिताम् इति रात्रौ गोमूत्रस्थापिताम्। भल्लातकयुतम् इत्य् अत्र भल्लातकचूर्णस्य सक्त्वपेक्षया दशमो भागः। उक्तं हि- “चूर्णं तर्पणभागैर् नवभिः संयोजितं देयम्” इति; अन्ये तु तर्पणभल्लातकचूर्णयोः समानयोः स्तोकस्य प्रयोगम् आहुः॥62-71॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '62-71')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.21",
+      "verse_refs": [
+        "CS.CI.14.72",
+        "CS.CI.14.73",
+        "CS.CI.14.74",
+        "CS.CI.14.75"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "takrāriṣṭe tu grahaṇīcikitsāyāṃ “yavāny āmalakaṃ pathyā marīcaṃ tripalāṃśikam| lavaṇāni palāṃśāni pañca caikatra cūrṇayet|| takre tad āsutaṃ jātaṃ takrāriṣṭaṃ piben naraḥ” (ci.a.15) ity uktatakrāriṣṭānusāreṇehāpi takracūrṇamānavyavasthā| etadanusāraprakṣiptenaiva cātra hapuṣādicūrṇena mandāmlakaṭukaṃ bhavatīty uktaṃ; mandāmlakaṭukaṃ sthāpayet, vyaktāmlakaṭukam iti jātalakṣaṇaṃ; vyaktāmlaṃ kaṭu ceti vyaktāmlakaṭukaṃ; na tu kaṭutvam api vyaktam atra, sandhānena vyaktakaṭutānutpādāt| annasya triṣu kāleṣv iti bhojanādimadhyānteṣu| sasnehaṃ takraṃ vāte, kaphe rūkṣam||72-75||",
+      "text_devanagari": "तक्रारिष्टे तु ग्रहणीचिकित्सायां “यवान्य् आमलकं पथ्या मरीचं त्रिपलांशिकम्। लवणानि पलांशानि पञ्च चैकत्र चूर्णयेत्॥ तक्रे तद् आसुतं जातं तक्रारिष्टं पिबेन् नरः” (चि.अ.15) इत्य् उक्ततक्रारिष्टानुसारेणेहापि तक्रचूर्णमानव्यवस्था। एतदनुसारप्रक्षिप्तेनैव चात्र हपुषादिचूर्णेन मन्दाम्लकटुकं भवतीत्य् उक्तं; मन्दाम्लकटुकं स्थापयेत्, व्यक्ताम्लकटुकम् इति जातलक्षणं; व्यक्ताम्लं कटु चेति व्यक्ताम्लकटुकं; न तु कटुत्वम् अपि व्यक्तम् अत्र, सन्धानेन व्यक्तकटुतानुत्पादात्। अन्नस्य त्रिषु कालेष्व् इति भोजनादिमध्यान्तेषु। सस्नेहं तक्रं वाते, कफे रूक्षम्॥72-75॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '72-75')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.22",
+      "verse_refs": [
+        "CS.CI.14.76",
+        "CS.CI.14.77",
+        "CS.CI.14.78",
+        "CS.CI.14.79",
+        "CS.CI.14.80",
+        "CS.CI.14.81",
+        "CS.CI.14.82",
+        "CS.CI.14.83",
+        "CS.CI.14.84",
+        "CS.CI.14.85",
+        "CS.CI.14.86",
+        "CS.CI.14.87",
+        "CS.CI.14.88"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "takraprayogaḥ- pūrvāhṇe takram eva kevalaṃ peyaṃ, tatrātyarthaṃ mṛdvagninā sāyam api takram eva sevyam, etat ‘atyarthamṛdukāyāgnes takram evāvacārayet’ ity anenoktam| kiñcit pravṛddhe 'gnau prātas takram eva peyaṃ, sāyaṃ tu lājasaktūnāṃ takrayuktā'valehikā deyā| tatas tu krameṇāgnau vṛddhe takrapeyā takraudanaṃ takrasaṃskṛtayūṣādibhojanāni sāyaṃ deyāni, prātastu takram eva, saptāhādis takrakālo jñeyaḥ| atra jatūkarṇaḥ- “prātas takraprayogaḥ, krameṇotkarṣāpakarṣau, jīrṇe ca saindhavānvitatakreṇaudanaṃ vā, atimandāgnes takram eva” iti| sahaseti ekadā| māsānte iti māse nātikrāmati| apakarṣo yathotkarṣa iti yena krameṇa takraṃ vṛddhaṃ tenaiva mātrākrameṇa takram apakṛṣyata iti| takraprayogahrāse sati annasamudāyād dhrāso na kartavyaḥ, yoṃ'śas takrasyāpakṛṣṭaḥ sa annāntareṇa pūraṇīya ity arthaḥ| kasmād ayaṃ takraprayogakrama ity āha- śaktīty ādi| rūkṣam ity ādinoktaṃ trividhaṃ takraṃ kaphapittavāteṣu doṣeṣu, mandatama-mandatara-mandeṣv agniṣu, baleṣu cādhamamadhyamottameṣu, yathāsaṅkhyaṃ jñeyam| bhūmāv apīty ādi kecit paṭhanti| śatam iti viṃśatiḥ śleṣmavikārāḥ, aśītir vātavikārā iti militvā vikārāṇāṃ śatam||76-88||",
+      "text_devanagari": "तक्रप्रयोगः- पूर्वाह्णे तक्रम् एव केवलं पेयं, तत्रात्यर्थं मृद्वग्निना सायम् अपि तक्रम् एव सेव्यम्, एतत् ‘अत्यर्थमृदुकायाग्नेस् तक्रम् एवावचारयेत्ऽ इत्य् अनेनोक्तम्। किञ्चित् प्रवृद्धे ऽग्नौ प्रातस् तक्रम् एव पेयं, सायं तु लाजसक्तूनां तक्रयुक्ताऽवलेहिका देया। ततस् तु क्रमेणाग्नौ वृद्धे तक्रपेया तक्रौदनं तक्रसंस्कृतयूषादिभोजनानि सायं देयानि, प्रातस्तु तक्रम् एव, सप्ताहादिस् तक्रकालो ज्ञेयः। अत्र जतूकर्णः- “प्रातस् तक्रप्रयोगः, क्रमेणोत्कर्षापकर्षौ, जीर्णे च सैन्धवान्विततक्रेणौदनं वा, अतिमन्दाग्नेस् तक्रम् एव” इति। सहसेति एकदा। मासान्ते इति मासे नातिक्रामति। अपकर्षो यथोत्कर्ष इति येन क्रमेण तक्रं वृद्धं तेनैव मात्राक्रमेण तक्रम् अपकृष्यत इति। तक्रप्रयोगह्रासे सति अन्नसमुदायाद् ध्रासो न कर्तव्यः, योंऽशस् तक्रस्यापकृष्टः स अन्नान्तरेण पूरणीय इत्य् अर्थः। कस्माद् अयं तक्रप्रयोगक्रम इत्य् आह- शक्तीत्य् आदि। रूक्षम् इत्य् आदिनोक्तं त्रिविधं तक्रं कफपित्तवातेषु दोषेषु, मन्दतम-मन्दतर-मन्देष्व् अग्निषु, बलेषु चाधममध्यमोत्तमेषु, यथासङ्ख्यं ज्ञेयम्। भूमाव् अपीत्य् आदि केचित् पठन्ति। शतम् इति विंशतिः श्लेष्मविकाराः, अशीतिर् वातविकारा इति मिलित्वा विकाराणां शतम्॥76-88॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "1 editor variant note(s) (pathantara, note[@place='foot']) in the source TEI excluded from tika text; not Cakrapani."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.23",
+      "verse_refs": [
+        "CS.CI.14.89",
+        "CS.CI.14.90",
+        "CS.CI.14.91",
+        "CS.CI.14.92",
+        "CS.CI.14.93",
+        "CS.CI.14.94",
+        "CS.CI.14.95"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "bilvaṃ bālabilvam| phalāmlam iti phalair dāḍimādibhir amlām| grāhibhir yutam iti varcogrāhidaśasaṃskṛtam| raktaśālyādayo 'nnapānavyākṛtāḥ||89-95|| -",
+      "text_devanagari": "बिल्वं बालबिल्वम्। फलाम्लम् इति फलैर् दाडिमादिभिर् अम्लाम्। ग्राहिभिर् युतम् इति वर्चोग्राहिदशसंस्कृतम्। रक्तशाल्यादयो ऽन्नपानव्याकृताः॥89-95॥ -",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Trailing half-verse |96| of the mula block is the lead-in to the next verse (completed in the next block); not counted in this record's refs."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.24",
+      "verse_refs": [
+        "CS.CI.14.96",
+        "CS.CI.14.97",
+        "CS.CI.14.98",
+        "CS.CI.14.99",
+        "CS.CI.14.100",
+        "CS.CI.14.101",
+        "CS.CI.14.102"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "yavānīnāgaram ity ādau yavānyādīni samāni takreṇa peyāni; lavaṇaṃ tāvad yāval lavaṇarasatā bhavati||96-102||",
+      "text_devanagari": "यवानीनागरम् इत्य् आदौ यवान्यादीनि समानि तक्रेण पेयानि; लवणं तावद् यावल् लवणरसता भवति॥96-102॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '96-102')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.25",
+      "verse_refs": [
+        "CS.CI.14.103",
+        "CS.CI.14.104",
+        "CS.CI.14.105",
+        "CS.CI.14.106",
+        "CS.CI.14.107",
+        "CS.CI.14.108",
+        "CS.CI.14.109",
+        "CS.CI.14.110",
+        "CS.CI.14.111",
+        "CS.CI.14.112",
+        "CS.CI.14.113",
+        "CS.CI.14.114",
+        "CS.CI.14.115",
+        "CS.CI.14.116",
+        "CS.CI.14.117",
+        "CS.CI.14.118"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "pippalīnāgarety ādau apakvam eva kecid ghṛtam icchanti| guḍakṣārasamanvitam ity atra ghṛte siddhe guḍādīnāṃ prakṣepyatvaṃ jñeyam| pippalīpippalīmūlety ādau dadhi dravaṃ, śeṣāṇāṃ kalkaḥ| jāte dadhnīti sujāte| nāgaram ity ādike ghṛte cāṅgerīsvarasasyāpi caturguṇena dadhnā ceti cakārāc cāturguṇyam| pippalīm ity ādau bhūrimānasānnidhye kvāthasyānuktamānatvāt snehasamatvam eva; tena dvādaśapale 'pi kvāthyadravye triprasthaṃ pānīyaṃ dattvā catvāriṃśat palāni sthāpyāni| gaṇḍīram ity ādinā kalkadravyāṇy āha||103-118||",
+      "text_devanagari": "पिप्पलीनागरेत्य् आदौ अपक्वम् एव केचिद् घृतम् इच्छन्ति। गुडक्षारसमन्वितम् इत्य् अत्र घृते सिद्धे गुडादीनां प्रक्षेप्यत्वं ज्ञेयम्। पिप्पलीपिप्पलीमूलेत्य् आदौ दधि द्रवं, शेषाणां कल्कः। जाते दध्नीति सुजाते। नागरम् इत्य् आदिके घृते चाङ्गेरीस्वरसस्यापि चतुर्गुणेन दध्ना चेति चकाराच् चातुर्गुण्यम्। पिप्पलीम् इत्य् आदौ भूरिमानसान्निध्ये क्वाथस्यानुक्तमानत्वात् स्नेहसमत्वम् एव; तेन द्वादशपले ऽपि क्वाथ्यद्रव्ये त्रिप्रस्थं पानीयं दत्त्वा चत्वारिंशत् पलानि स्थाप्यानि। गण्डीरम् इत्य् आदिना कल्कद्रव्याण्य् आह॥103-118॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '103-118')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.26",
+      "verse_refs": [
+        "CS.CI.14.119",
+        "CS.CI.14.120",
+        "CS.CI.14.121",
+        "CS.CI.14.122",
+        "CS.CI.14.123",
+        "CS.CI.14.124",
+        "CS.CI.14.125",
+        "CS.CI.14.126"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "ānulomikāni śākāny āha- upodikām ity ādi| suvarcalā sūryāvartā| ruhāpatram udagraśākam| mahāpatraḥ śyonākaḥ| dadhidāḍimādi saṃskāradravyam||119-126|| -",
+      "text_devanagari": "आनुलोमिकानि शाकान्य् आह- उपोदिकाम् इत्य् आदि। सुवर्चला सूर्यावर्ता। रुहापत्रम् उदग्रशाकम्। महापत्रः श्योनाकः। दधिदाडिमादि संस्कारद्रव्यम्॥119-126॥ -",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Trailing half-verse |127| of the mula block is the lead-in to the next verse (completed in the next block); not counted in this record's refs."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.27",
+      "verse_refs": [
+        "CS.CI.14.127",
+        "CS.CI.14.128",
+        "CS.CI.14.129"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "śārkaram iti śarkarākṛtam| ariṣṭaṃ vakṣyamāṇam||127-129||",
+      "text_devanagari": "शार्करम् इति शर्कराकृतम्। अरिष्टं वक्ष्यमाणम्॥127-129॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '127-129')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.28",
+      "verse_refs": [
+        "CS.CI.14.130",
+        "CS.CI.14.131",
+        "CS.CI.14.132",
+        "CS.CI.14.133",
+        "CS.CI.14.134"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "pippalyādye taile kecit tantrāntaradarśanāt toyam api caturguṇaṃ vadanti; tan na, tantrāntaroktaṃ yogāntaram eva paśyāmaḥ||130-134||",
+      "text_devanagari": "पिप्पल्याद्ये तैले केचित् तन्त्रान्तरदर्शनात् तोयम् अपि चतुर्गुणं वदन्ति; तन् न, तन्त्रान्तरोक्तं योगान्तरम् एव पश्यामः॥130-134॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '130-134')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.29",
+      "verse_refs": [
+        "CS.CI.14.135",
+        "CS.CI.14.136"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "ānuvāsanikair iti anuvāsanatailasādhanārtham uktaiḥ pippalyādibhiḥ| ṣaḍvirecanāśatāśritīyoktānuvāsanopadarśakakaṣāyagrahaṇapratiṣedhārthaṃ dārvantair iti viśeṣaṇaṃ; tena dārvantenoktāny eva gṛhyante||135-136||",
+      "text_devanagari": "आनुवासनिकैर् इति अनुवासनतैलसाधनार्थम् उक्तैः पिप्पल्यादिभिः। षड्विरेचनाशताश्रितीयोक्तानुवासनोपदर्शककषायग्रहणप्रतिषेधार्थं दार्वन्तैर् इति विशेषणं; तेन दार्वन्तेनोक्तान्य् एव गृह्यन्ते॥135-136॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '135-136')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.30",
+      "verse_refs": [
+        "CS.CI.14.137"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "dāśamūlikam iti daśamūlakaṣāyayutam| phalādibhir iti madanaphalādibhir āsthāpanayaugikaiḥ||137||",
+      "text_devanagari": "दाशमूलिकम् इति दशमूलकषाययुतम्। फलादिभिर् इति मदनफलादिभिर् आस्थापनयौगिकैः॥137॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '137')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.31",
+      "verse_refs": [
+        "CS.CI.14.138",
+        "CS.CI.14.139",
+        "CS.CI.14.140",
+        "CS.CI.14.141",
+        "CS.CI.14.142",
+        "CS.CI.14.143",
+        "CS.CI.14.144",
+        "CS.CI.14.145",
+        "CS.CI.14.146",
+        "CS.CI.14.147",
+        "CS.CI.14.148",
+        "CS.CI.14.149",
+        "CS.CI.14.150",
+        "CS.CI.14.151",
+        "CS.CI.14.152",
+        "CS.CI.14.153",
+        "CS.CI.14.154",
+        "CS.CI.14.155",
+        "CS.CI.14.156",
+        "CS.CI.14.157",
+        "CS.CI.14.158",
+        "CS.CI.14.159",
+        "CS.CI.14.160",
+        "CS.CI.14.161",
+        "CS.CI.14.162",
+        "CS.CI.14.163",
+        "CS.CI.14.164",
+        "CS.CI.14.165",
+        "CS.CI.14.166",
+        "CS.CI.14.167",
+        "CS.CI.14.168",
+        "CS.CI.14.169"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "harītakīnām ity ādinā abhayāriṣṭādayaḥ pañcāriṣṭā ucyante| triphalāyā iti militatriphalāyā eva palatrayaṃ, nirdeśasya mānapradhānatvāt| harītakīty ādau phalaśabdena nirasthiharītakīṃ grāhayati, tena harītakīprasthārdhaṃ; kintu jatūkarṇe 'yaṃ yogo dviguṇamānena paṭhitaḥ; yathā “harītakīphalaprasthaḥ, dviguṇā hy āmalakakapitthapāṭhendrāḥ sacitrakāḥ, guḍasya ca śatadvayam” iti| kramukaṃ pūgaḥ paṭṭikālodhro vā| surāhvā gorakṣakarkaṭikā| atra yady api āmalakādidravyadvyāḍhakamānaṃ bhavati, tatra ca sāmānyaparibhāṣayaiva dvidroṇajaladānam ardhadroṇāvasthānaṃ ca labhyate, tathā'pi spaṣṭārthaṃ jalakvāthābhidhānaṃ jñeyam| mṛdvīkādvyāḍhakarasam iti vacanena mṛdvīkāyā āḍhakadvaye droṇadvayaṃ jalaṃ dattvā kvāthyasamaṃ jalaṃ sthāpyam iti darśayati; anye tu drākṣāsvarasadravau tulyāv iti vyākhyānaṃ kṛtavantaḥ| uktaṃ hi jatūkarṇe- “dhātrī tulā, kauḍavikaṃ pippalī maricaṃ kṛmighnaṃ ca, indrāhvaṃ sārivādvayaṃ dāruniśā suradāru ghanaṃ kuṣṭhaṃ cārdhapalikaṃ, palikaṃ mañjiṣṭhāpāṭhātilvakagranthikailvālukacavyakramukabilvaṃ sāgnikaṃ pākyaṃ, drākṣādvayaṃ ca pṛthak pṛthak kvāthau vimiśritau dvau, sitātule dve, madhu dvikuḍavaṃ ca” ity ādi| atrāpi ca sāmānyaparibhāṣā carakoktamānasamānā eva| bhinnāyā iti cūrṇīkṛtāyāḥ| kusumasvaraso madhu||138-169||",
+      "text_devanagari": "हरीतकीनाम् इत्य् आदिना अभयारिष्टादयः पञ्चारिष्टा उच्यन्ते। त्रिफलाया इति मिलितत्रिफलाया एव पलत्रयं, निर्देशस्य मानप्रधानत्वात्। हरीतकीत्य् आदौ फलशब्देन निरस्थिहरीतकीं ग्राहयति, तेन हरीतकीप्रस्थार्धं; किन्तु जतूकर्णे ऽयं योगो द्विगुणमानेन पठितः; यथा “हरीतकीफलप्रस्थः, द्विगुणा ह्य् आमलककपित्थपाठेन्द्राः सचित्रकाः, गुडस्य च शतद्वयम्” इति। क्रमुकं पूगः पट्टिकालोध्रो वा। सुराह्वा गोरक्षकर्कटिका। अत्र यद्य् अपि आमलकादिद्रव्यद्व्याढकमानं भवति, तत्र च सामान्यपरिभाषयैव द्विद्रोणजलदानम् अर्धद्रोणावस्थानं च लभ्यते, तथाऽपि स्पष्टार्थं जलक्वाथाभिधानं ज्ञेयम्। मृद्वीकाद्व्याढकरसम् इति वचनेन मृद्वीकाया आढकद्वये द्रोणद्वयं जलं दत्त्वा क्वाथ्यसमं जलं स्थाप्यम् इति दर्शयति; अन्ये तु द्राक्षास्वरसद्रवौ तुल्याव् इति व्याख्यानं कृतवन्तः। उक्तं हि जतूकर्णे- “धात्री तुला, कौडविकं पिप्पली मरिचं कृमिघ्नं च, इन्द्राह्वं सारिवाद्वयं दारुनिशा सुरदारु घनं कुष्ठं चार्धपलिकं, पलिकं मञ्जिष्ठापाठातिल्वकग्रन्थिकैल्वालुकचव्यक्रमुकबिल्वं साग्निकं पाक्यं, द्राक्षाद्वयं च पृथक् पृथक् क्वाथौ विमिश्रितौ द्वौ, सितातुले द्वे, मधु द्विकुडवं च” इत्य् आदि। अत्रापि च सामान्यपरिभाषा चरकोक्तमानसमाना एव। भिन्नाया इति चूर्णीकृतायाः। कुसुमस्वरसो मधु॥138-169॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '138-169')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.32",
+      "verse_refs": [
+        "CS.CI.14.170",
+        "CS.CI.14.171",
+        "CS.CI.14.172",
+        "CS.CI.14.173",
+        "CS.CI.14.174",
+        "CS.CI.14.175",
+        "CS.CI.14.176",
+        "CS.CI.14.177",
+        "CS.CI.14.178",
+        "CS.CI.14.179",
+        "CS.CI.14.180",
+        "CS.CI.14.181",
+        "CS.CI.14.182",
+        "CS.CI.14.183",
+        "CS.CI.14.184"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "samprati raktārśasāṃ vātakaphānubandhaṃ lakṣaṇaṃ ca darśayan bhinnāṃ cikitsām āha- cikitsitam ity ādi| atra ca tantre pittajasyeva raktajāny arśāṃsi duṣṭasrāvayuktāni srāvīṇīti jñeyāni| viṭ śyāvam iti nirdeśād viṭśabdo napuṃsakaliṅgo 'py astīty unnīyate| malinam iti atyarthaduṣṭam| hetvādiviśeṣajñena srāvasyopekṣā kāryeti sūcayati| vartate iti pravartate| vāte 'nubale snehanaṃ, kaphe 'nubale tūpekṣaṇaṃ laṅghanādi vā kāryam iti bhāvaḥ||170-184||",
+      "text_devanagari": "सम्प्रति रक्तार्शसां वातकफानुबन्धं लक्षणं च दर्शयन् भिन्नां चिकित्साम् आह- चिकित्सितम् इत्य् आदि। अत्र च तन्त्रे पित्तजस्येव रक्तजान्य् अर्शांसि दुष्टस्रावयुक्तानि स्रावीणीति ज्ञेयानि। विट् श्यावम् इति निर्देशाद् विट्शब्दो नपुंसकलिङ्गो ऽप्य् अस्तीत्य् उन्नीयते। मलिनम् इति अत्यर्थदुष्टम्। हेत्वादिविशेषज्ञेन स्रावस्योपेक्षा कार्येति सूचयति। वर्तते इति प्रवर्तते। वाते ऽनुबले स्नेहनं, कफे ऽनुबले तूपेक्षणं लङ्घनादि वा कार्यम् इति भावः॥170-184॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '170-184')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.33",
+      "verse_refs": [
+        "CS.CI.14.185",
+        "CS.CI.14.186",
+        "CS.CI.14.187",
+        "CS.CI.14.188",
+        "CS.CI.14.189",
+        "CS.CI.14.190",
+        "CS.CI.14.191",
+        "CS.CI.14.192"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "sanāgara īṣannāgaraḥ| snigdhasya raktasya saṅgrahaṇaḥ snigdharaktasaṅgrahaṇaḥ| tadvad ity anena pūrvayogaphalaṃ vidhiṃ ca darśayati| kuṭajatvaca ity ādau palaśataṃ tulā, jaladroṇena sādhyam, aṣṭabhāgāvaśeṣaḥ kaṣāyo grāhyaḥ| tantrāntare 'py uktaṃ- “droṇe 'mbhasaḥ palaśataṃ kuṭajatvaco 'ṣṭabhāgaśeṣam” iti| mahendrasalilam āntarikṣaṃ jalam| darvīpralepano grāhya iti yasyām avasthāyāṃ darvīpralepo bhavati tasyām avatāraṇīyaḥ| ubhayabhāgaraktapittasyāsādhyatvād ubhayabhāgaśabdena kevalordhvagaṃ kevalādhogaṃ ceṣyate; tatrāpy adhogasya yāpyatvāt tadyāpanam eveha nihanyād iti padenocyate||185-192||",
+      "text_devanagari": "सनागर ईषन्नागरः। स्निग्धस्य रक्तस्य सङ्ग्रहणः स्निग्धरक्तसङ्ग्रहणः। तद्वद् इत्य् अनेन पूर्वयोगफलं विधिं च दर्शयति। कुटजत्वच इत्य् आदौ पलशतं तुला, जलद्रोणेन साध्यम्, अष्टभागावशेषः कषायो ग्राह्यः। तन्त्रान्तरे ऽप्य् उक्तं- “द्रोणे ऽम्भसः पलशतं कुटजत्वचो ऽष्टभागशेषम्” इति। महेन्द्रसलिलम् आन्तरिक्षं जलम्। दर्वीप्रलेपनो ग्राह्य इति यस्याम् अवस्थायां दर्वीप्रलेपो भवति तस्याम् अवतारणीयः। उभयभागरक्तपित्तस्यासाध्यत्वाद् उभयभागशब्देन केवलोर्ध्वगं केवलाधोगं चेष्यते; तत्राप्य् अधोगस्य याप्यत्वात् तद्यापनम् एवेह निहन्याद् इति पदेनोच्यते॥185-192॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '185-192')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.34",
+      "verse_refs": [
+        "CS.CI.14.193",
+        "CS.CI.14.194",
+        "CS.CI.14.195",
+        "CS.CI.14.196",
+        "CS.CI.14.197",
+        "CS.CI.14.198"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "kadamla īṣadamlaḥ| kuṭajaphalavalkaśabdena indrayavāḥ kuṭajatvak cocyate| sadāḍimarasam ity atra siddhaṃ sarpiḥ||193-198||",
+      "text_devanagari": "कदम्ल ईषदम्लः। कुटजफलवल्कशब्देन इन्द्रयवाः कुटजत्वक् चोच्यते। सदाडिमरसम् इत्य् अत्र सिद्धं सर्पिः॥193-198॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '193-198')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.35",
+      "verse_refs": [
+        "CS.CI.14.199",
+        "CS.CI.14.200",
+        "CS.CI.14.201",
+        "CS.CI.14.202",
+        "CS.CI.14.203",
+        "CS.CI.14.204",
+        "CS.CI.14.205",
+        "CS.CI.14.206",
+        "CS.CI.14.207",
+        "CS.CI.14.208",
+        "CS.CI.14.209",
+        "CS.CI.14.210",
+        "CS.CI.14.211"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "gṛñjanakety ādinā yogāntaraṃ, gṛñjanakaḥ palāṇḍubhedaḥ| karbudāraḥ kāñcanabhedaḥ| bhojanam ity ādau bhojanam adyād iti yojyam| dvikakud uṣṭraḥ| antarādhi śarīramadhyaṃ, tac ca taruṇacchāgasyaivādyāt| madhurāmlaṃ prathamaṃ madhuraṃ, paścāt kiñcid amlam| dadhisarasya mathitaṃ dadhisaramathitam| navanītaghṛtaṃ sadyaskanavanītaghṛtam; anye tu navanītaṃ ghṛtaṃ ca chāgaṃ vadanti; yato ajā raktastambhanātmikā proktā||199-211||",
+      "text_devanagari": "गृञ्जनकेत्य् आदिना योगान्तरं, गृञ्जनकः पलाण्डुभेदः। कर्बुदारः काञ्चनभेदः। भोजनम् इत्य् आदौ भोजनम् अद्याद् इति योज्यम्। द्विककुद् उष्ट्रः। अन्तराधि शरीरमध्यं, तच् च तरुणच्छागस्यैवाद्यात्। मधुराम्लं प्रथमं मधुरं, पश्चात् किञ्चिद् अम्लम्। दधिसरस्य मथितं दधिसरमथितम्। नवनीतघृतं सद्यस्कनवनीतघृतम्; अन्ये तु नवनीतं घृतं च छागं वदन्ति; यतो अजा रक्तस्तम्भनात्मिका प्रोक्ता॥199-211॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '199-211')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.36",
+      "verse_refs": [
+        "CS.CI.14.212",
+        "CS.CI.14.213",
+        "CS.CI.14.214",
+        "CS.CI.14.215",
+        "CS.CI.14.216",
+        "CS.CI.14.217",
+        "CS.CI.14.218",
+        "CS.CI.14.219",
+        "CS.CI.14.220",
+        "CS.CI.14.221"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "yavāsaḥ durālabhā| śiśireṇa taileneti śītaladravyasādhitena tailena| śiśirety ādi śiśirajalā ca sukhasparśā ca; tena tīvraśītatvaṃ nivārayati||212-221||",
+      "text_devanagari": "यवासः दुरालभा। शिशिरेण तैलेनेति शीतलद्रव्यसाधितेन तैलेन। शिशिरेत्य् आदि शिशिरजला च सुखस्पर्शा च; तेन तीव्रशीतत्वं निवारयति॥212-221॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '212-221')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.37",
+      "verse_refs": [
+        "CS.CI.14.222",
+        "CS.CI.14.223"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "adhunā aśakyaraktasrutau kṣīṇadhātutarpaṇārthaṃ bṛṃhaṇam āha- ābhir ity ādi| avapīḍakasarpiḥ bhojanasyordhvaṃ yat pīyate; kiṃ vā bhūrimātraṃ sarpir avapīḍakam ucyate| tam iti sravadraktaṃ puruṣam||222-223||",
+      "text_devanagari": "अधुना अशक्यरक्तस्रुतौ क्षीणधातुतर्पणार्थं बृंहणम् आह- आभिर् इत्य् आदि। अवपीडकसर्पिः भोजनस्योर्ध्वं यत् पीयते; किं वा भूरिमात्रं सर्पिर् अवपीडकम् उच्यते। तम् इति स्रवद्रक्तं पुरुषम्॥222-223॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '222-223')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.38",
+      "verse_refs": [
+        "CS.CI.14.224",
+        "CS.CI.14.225",
+        "CS.CI.14.226",
+        "CS.CI.14.227",
+        "CS.CI.14.228",
+        "CS.CI.14.229"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "picchābastim āha- yavāsety ādi| yavāsaḥ durālabhā| atra ca kalkādimānaṃ bastivad vijñeyam||224-229||",
+      "text_devanagari": "पिच्छाबस्तिम् आह- यवासेत्य् आदि। यवासः दुरालभा। अत्र च कल्कादिमानं बस्तिवद् विज्ञेयम्॥224-229॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '224-229')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.39",
+      "verse_refs": [
+        "CS.CI.14.230",
+        "CS.CI.14.231",
+        "CS.CI.14.232",
+        "CS.CI.14.233"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "yavāgrajaḥ kṣāraḥ yavakṣāraḥ| cāṅgerīsvaraso 'tra caturguṇo grāhyaḥ, dravāntarāsānnidhyāt||230-233||",
+      "text_devanagari": "यवाग्रजः क्षारः यवक्षारः। चाङ्गेरीस्वरसो ऽत्र चतुर्गुणो ग्राह्यः, द्रवान्तरासान्निध्यात्॥230-233॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '230-233')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.40",
+      "verse_refs": [
+        "CS.CI.14.234",
+        "CS.CI.14.235",
+        "CS.CI.14.236",
+        "CS.CI.14.237",
+        "CS.CI.14.238",
+        "CS.CI.14.239",
+        "CS.CI.14.240",
+        "CS.CI.14.241",
+        "CS.CI.14.242"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "avākpuṣpī adhaḥpuṣpī| atra kvāthyadravyaṃ ṣoḍaśapalam| yady apy atrotsargataś catuṣprastham eva jalaṃ deyaṃ, tathā śeṣacaturbhāgaḥ prastha eva bhavati, tathā'pi caturguṇajaladānasya caturthabhāgaśeṣatayā sthāpyakaṣāyasya utsargavidhau sūcanārtham idaṃ carakavacanam| tathā ‘triṃśat palāni tu prastho vijñeyo dvipalādhikaḥ’ ity api vacanaṃ paribhāṣāsiddhārthābhidhāyakaṃ vijñeyam| ata eva dṛḍhabalasaṃskāre 'pi dravadvaiguṇyābhidhānaṃ bhaviṣyati| triṃśatpalaviśeṣaṇatayā dvipalādhikānīti nirdeśe prāpte prasthavivakṣayā puṃlliṅgaikavacananirdeśo jñeyaḥ||234-242||",
+      "text_devanagari": "अवाक्पुष्पी अधःपुष्पी। अत्र क्वाथ्यद्रव्यं षोडशपलम्। यद्य् अप्य् अत्रोत्सर्गतश् चतुष्प्रस्थम् एव जलं देयं, तथा शेषचतुर्भागः प्रस्थ एव भवति, तथाऽपि चतुर्गुणजलदानस्य चतुर्थभागशेषतया स्थाप्यकषायस्य उत्सर्गविधौ सूचनार्थम् इदं चरकवचनम्। तथा ‘त्रिंशत् पलानि तु प्रस्थो विज्ञेयो द्विपलाधिकःऽ इत्य् अपि वचनं परिभाषासिद्धार्थाभिधायकं विज्ञेयम्। अत एव दृढबलसंस्कारे ऽपि द्रवद्वैगुण्याभिधानं भविष्यति। त्रिंशत्पलविशेषणतया द्विपलाधिकानीति निर्देशे प्राप्ते प्रस्थविवक्षया पुंल्लिङ्गैकवचननिर्देशो ज्ञेयः॥234-242॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '234-242')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.41",
+      "verse_refs": [
+        "CS.CI.14.243"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "vyatyāsāt parasparaparivartanena madhurāmlayoḥ śītoṣṇayoś ca yojanā||243||",
+      "text_devanagari": "व्यत्यासात् परस्परपरिवर्तनेन मधुराम्लयोः शीतोष्णयोश् च योजना॥243॥",
+      "alignment_confidence": "exact",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '243')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.42",
+      "verse_refs": [
+        "CS.CI.14.244",
+        "CS.CI.14.245",
+        "CS.CI.14.246"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "arśaḥsu agnirakṣām abhidhātum anyatrāpi yatrāgnirakṣā viśeṣeṇa kartavyā tān āha- traya ity ādi| vṛddhe parikṣayaḥ agnibale vṛddhe vināśaḥ| triṣu viśeṣata ity anenānyatrāpy agnirakṣaṇaṃ kāryam iti darśayati||244-246||",
+      "text_devanagari": "अर्शःसु अग्निरक्षाम् अभिधातुम् अन्यत्रापि यत्राग्निरक्षा विशेषेण कर्तव्या तान् आह- त्रय इत्य् आदि। वृद्धे परिक्षयः अग्निबले वृद्धे विनाशः। त्रिषु विशेषत इत्य् अनेनान्यत्राप्य् अग्निरक्षणं कार्यम् इति दर्शयति॥244-246॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '244-246')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.43",
+      "verse_refs": [
+        "CS.CI.14.247",
+        "CS.CI.14.248"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "yad vāyor ity ādinā pūrvoktacikitsāṃ sāroddhāreṇāha||247-248||",
+      "text_devanagari": "यद् वायोर् इत्य् आदिना पूर्वोक्तचिकित्सां सारोद्धारेणाह॥247-248॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '247-248')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.44",
+      "verse_refs": [
+        "CS.CI.14.249",
+        "CS.CI.14.250",
+        "CS.CI.14.251",
+        "CS.CI.14.252",
+        "CS.CI.14.253",
+        "CS.CI.14.254",
+        "CS.CI.14.255"
+      ],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "arśasāṃ dvividham ity ādinā adhyāyārthasaṅgrahaḥ| ariṣṭagrahaṇenaiva śārkarasyāpi grahaṇe prāpte śārkarasya pṛthag abhidhānaṃ guḍakṛtebhyo bhedena vyavahārārthaṃ, tathā'nupānābhidhānārthaṃ pṛthakkṛtam||249-255||",
+      "text_devanagari": "अर्शसां द्विविधम् इत्य् आदिना अध्यायार्थसङ्ग्रहः। अरिष्टग्रहणेनैव शार्करस्यापि ग्रहणे प्राप्ते शार्करस्य पृथग् अभिधानं गुडकृतेभ्यो भेदेन व्यवहारार्थं, तथाऽनुपानाभिधानार्थं पृथक्कृतम्॥249-255॥",
+      "alignment_confidence": "range",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Aligned to preceding mula block (TEI commentary seg '249-255')."
+    },
+    {
+      "id": "COM.CAK.CS.CI.14.45",
+      "verse_refs": [],
+      "commentator": "Cakrapāṇidatta",
+      "work": "Āyurvedadīpikā",
+      "text_iast": "iti śrīcakrapāṇidattakṛtāyāṃ carakatātparyaṭīkāyām āyurvedadīpikāyāṃ cikitsāsthāne 'rśaścikitsitaṃ nāma caturdaśo 'dhyāyaḥ||14||",
+      "text_devanagari": "इति श्रीचक्रपाणिदत्तकृतायां चरकतात्पर्यटीकायाम् आयुर्वेददीपिकायां चिकित्सास्थाने ऽर्शश्चिकित्सितं नाम चतुर्दशो ऽध्यायः॥14॥",
+      "alignment_confidence": "unmapped",
+      "source_edition": "Sushruta Project eTexts carakasamhita-full.xml (TEI header licence verbatim: \"CC0 1.0 Universal (public domain dedication) -- see LICENSE in the repository.\"; https://sushrutaproject.github.io/eTexts/eCaraka/assets/tei/carakasamhita-full.xml, retrieved 2026-12-27), TEI edition derived from e-Caraka (NIIMH e-Samhita, CCRAS, Government of India), print source Yadavasarman Trivikrama Acharya 1941; commentary IAST transcribed, Devanagari by deterministic IAST transliteration; editor variant notes (pathantara, note[@place='foot']) excluded from tika text and counted per record; verse alignment by preceding mula block, TEI seg/marker numbers + IAST text match against corpus verse IDs under sequence constraint, numbering drift and commentary seg-label disagreements flagged in notes, never forced (see converter docstring); draft pending print verification.",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "verification_status": "draft",
+      "notes": "Chapter/pada colophon mula unit has no corpus verse record; contributes no ref, not forced. Commentary block is only the tika chapter/pada colophon; unmapped, not forced."
+    }
+  ]
+}

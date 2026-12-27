@@ -156,7 +156,7 @@ test('manifest.webmanifest is valid standalone manifest with existing icons', ()
 test('Manifest contains Brihat Trayi + Phase 2 Ashtanga Sangraha/Madhava Nidana/Sharangadhara + Phase 3 Bhela (98/120)', () => {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manifest.json'), 'utf8'));
   const ids = m.granthas.map((g) => g.id);
-  assert.deepEqual(ids, ['charaka', 'sushruta', 'ashtanga-hridaya', 'ashtanga-sangraha', 'madhava-nidana', 'sharangadhara', 'bhela', 'bhavaprakasha', 'chakradatta', 'siddhayoga', 'rasa-ratna-samuccaya', 'rasarnava', 'rasaratnakara', 'rasa-hridaya-tantra']);
+  assert.deepEqual(ids, ['charaka', 'sushruta', 'ashtanga-hridaya', 'ashtanga-sangraha', 'madhava-nidana', 'sharangadhara', 'bhela', 'bhavaprakasha', 'chakradatta', 'siddhayoga', 'rasa-ratna-samuccaya', 'rasarnava', 'rasaratnakara', 'rasa-hridaya-tantra', 'kalyanakaraka']);
   assert.equal(m.granthas[0].total_chapters, 120);
   assert.equal(m.granthas[1].total_chapters, 186);
   assert.equal(m.granthas[2].total_chapters, 120);
@@ -1228,7 +1228,7 @@ test('tiered manifest defines active brihat_trayi / laghu_trayi (Madhava+Sharang
   const laghuIds = byId.get('laghu_trayi').works.map((w) => w.id);
   assert.deepEqual(laghuIds, ['madhava-nidana', 'bhavaprakasha', 'sharangadhara']);
   const otherIds = byId.get('other_samhita').works.map((w) => w.id);
-  assert.deepEqual(otherIds, ['kashyapa', 'bhela', 'harita', 'yogaratnakara', 'bhaishajya-ratnavali', 'nighantus', 'chakradatta', 'siddhayoga', 'rasa-ratna-samuccaya', 'rasarnava', 'rasaratnakara', 'rasa-hridaya-tantra']);
+  assert.deepEqual(otherIds, ['kashyapa', 'bhela', 'harita', 'yogaratnakara', 'bhaishajya-ratnavali', 'nighantus', 'chakradatta', 'siddhayoga', 'rasa-ratna-samuccaya', 'rasarnava', 'rasaratnakara', 'rasa-hridaya-tantra', 'kalyanakaraka']);
   assert.ok(fs.existsSync(path.join(ROOT, 'data/samhita/madhava-nidana/nidanasthana/chapter-70.json')), 'Madhava Nidana index chapter must be bundled');
   assert.ok(fs.existsSync(path.join(ROOT, 'data/samhita/sharangadhara/uttarakhanda/chapter-13.json')), 'Sharangadhara Uttarakhanda 13 must be bundled');
   assert.ok(fs.existsSync(path.join(ROOT, 'data/samhita/bhavaprakasha/nighantu/chapter-24.json')), 'Bhavaprakasha Nighantu varga 24 must be bundled');
@@ -1430,9 +1430,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.17.0 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.18.0 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.17.0');
+  assert.equal(exp.app_version, '3.18.0');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -1998,13 +1998,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.17.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.18.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.17.0');
+  assert.equal(dbMod.APP_VERSION, '3.18.0');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2233,17 +2233,17 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.17.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
+await test('v3.18.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.17.0');
+  assert.equal(pkg.version, '3.18.0');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-  assert.ok(readme.includes('1,034 chapters') && readme.includes('60,354'));
+  assert.ok(readme.includes('1,060 chapters') && readme.includes('62,813'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');

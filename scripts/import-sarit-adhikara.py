@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Convert SARIT TEI Chakradatta / Siddhayoga / Rasa Ratna Samuccaya / Rasarnava / Rasaratnakara / Rasa Hridaya Tantra to draft chapter JSONs.
+"""Convert SARIT TEI Chakradatta / Siddhayoga / Rasa Ratna Samuccaya / Rasarnava / Rasaratnakara / Rasa Hridaya Tantra / Kalyanakaraka to draft chapter JSONs.
 
-Usage: python3 scripts/import-sarit-adhikara.py <chakradatta|siddhayoga|rasaratnasamuccaya|rasaratnasamuccaya-ayuryog|rasarnava|rasaratnakara|rasahridayatantra>
+Usage: python3 scripts/import-sarit-adhikara.py <chakradatta|siddhayoga|rasaratnasamuccaya|rasaratnasamuccaya-ayuryog|rasarnava|rasaratnakara|rasahridayatantra|kalyanakaraka>
 Output: staging/drafts/<grantha>/chapter-XX.json (then scripts/import-samhita.mjs gate per chapter).
 
 Licences verified in TEI headers 2026-12-27:
@@ -72,6 +72,18 @@ Licences verified in TEI headers 2026-12-27:
   '+' avagraha marker normalised to ' in transliteration, Devanagari by
   deterministic transliteration. Single-ardha verses (3.24, 6.3, 11.2, 12.10,
   13.6, 14.8, 18.57) and 3-line 18.40 retained as sourced, flagged.
+- ugraditya-kalyanakaraka.xml: Copyright 2018 SARIT and Dagmar Wujastyk,
+  CC BY-SA 4.0, transcribing Kalyanakaraka of Ugraditya, ed. Vardhamana
+  Parshvanatha Shastri, Setha Govindaji Ravaji Doshi, Solapura (Sholapur)
+  1940; EU Horizon 2020 grant 639363, data entry Aurorachana, prepared by
+  Liudmila Olalde; Hindi commentary not digitized. Devanagari-native.
+  25 paricchedas + appendix (Parishishta Rishtadhyaya nested in div 25
+  after v.57, own head, numbering restarts 1-38) filed as chapter 26.
+  3,487 lg grouped into 2,459 numbered verses: unnumbered lg are earlier
+  ardhas of the verse whose number ends the group. Hindi section
+  headings, print footnotes/variant readings and commentary placeholders
+  go to per-verse notes; prose colophons excluded; footnote anchors
+  (ref) excised from mula. IAST deterministic from Devanagari.
 Mula only, draft everywhere, verbatim verse numbers, duplicates ID-suffixed.
 """
 import importlib.util, json, re, sys, unicodedata
@@ -897,6 +909,222 @@ def convert_rasahridayatantra():
         (total, labels, colophons_n, headings)
 
 
+KALYANAKARAKA_SOURCE_CH = (
+    "SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0; Copyright 2018 SARIT "
+    "and Dagmar Wujastyk, github.com/INDOLOGY/SARIT-corpus, retrieved 2026-12-27; "
+    "transcription funded by EU Horizon 2020 grant agreement No. 639363, data entry "
+    "Aurorachana Auroville, prepared for SARIT by Liudmila Olalde) transcribing "
+    "Kalyanakaraka of Ugraditya, ed. Vardhamana Parshvanatha Shastri, Setha Govindaji "
+    "Ravaji Doshi, Solapura (Sholapur) 1940 (Sakharama Nemachanda Granthamala); "
+    "Hindi commentary in source edition was not digitized per TEI header; mula "
+    "Devanagari as transcribed, IAST by deterministic transliteration, pada_breaks "
+    "from TEI l lines, verbatim verse numbers (unnumbered lg are earlier ardhas of "
+    "the verse whose number ends the group, rejoined); Hindi section headings, "
+    "print footnotes/variant readings and commentary placeholders moved to per-verse "
+    "notes, prose colophons excluded from mula; no commentary or translation copied; "
+    "draft pending 1940 print verification. Licensing: mula public domain; "
+    "SARIT transcription CC BY-SA 4.0.")
+KALYANAKARAKA_SOURCE_V = ("SARIT TEI ugraditya-kalyanakaraka.xml (CC BY-SA 4.0) "
+    "— draft, pending 1940 print verification")
+
+def _kk_lg_lines(lg, notes):
+    lines = []
+    for l in lg.findall(f"{NS}l"):
+        parts = []
+        def walk(node):
+            tag = node.tag.replace(NS, "")
+            if tag in ("note", "ref", "pb"):
+                if tag == "ref":
+                    notes.append(f"Print footnote anchor {clean(''.join(node.itertext()))} "
+                                 f"(TEI ref target={node.get('target')}) excised from mula; "
+                                 "footnote text in notes where digitized.")
+                if node.tail: parts.append(node.tail)
+                return
+            if node.text: parts.append(node.text)
+            for c in node: walk(c)
+            if node is not l and node.tail: parts.append(node.tail)
+        if l.text: parts.append(l.text)
+        for c in l: walk(c)
+        t = clean("".join(parts))
+        if t: lines.append(t)
+    return lines
+
+def convert_kalyanakaraka():
+    tree = ET.parse(ROOT / "staging/raw/sarit/ugraditya-kalyanakaraka.xml")
+    body = tree.getroot().find(f".//{NS}body")
+    divs = body.findall(f"{NS}div")
+    assert [d.get("n") for d in divs] == [str(i) for i in range(1, 26)]
+    outdir = ROOT / "staging/drafts/kalyanakaraka"; outdir.mkdir(parents=True, exist_ok=True)
+    total = headings = footnotes = placeholders = colophons_n = lg_total = 0
+    # chapter units: paricchedas 1-25; appendix (Parishishta Rishtadhyaya,
+    # nested in div 25 after v.57, own head, numbering restarts 1-38) as ch.26
+    units = [(i, divs[i - 1], False) for i in range(1, 26)] + [(26, divs[24], True)]
+    for adhyaya, div, is_appendix in units:
+        records, pending, colophons = [], [], []
+        cur_lines, cur_notes, cur_lgs = [], [], 0
+        seen = {}
+        prev_verse = [None]
+        in_appendix = False
+        chapter_head = None
+
+        def flush(verse):
+            nonlocal cur_lines, cur_notes, cur_lgs
+            lines = cur_lines[:]
+            notes = cur_notes[:]
+            if cur_lgs > 1:
+                notes.append(f"Verse grouped from {cur_lgs} TEI lg elements (unnumbered "
+                             "earlier ardha lg rejoined to the numbered closing lg).")
+            if len(lines) != 4:
+                notes.append(f"TEI gives {len(lines)} pada line(s) for this verse; "
+                             "retained as sourced, not split or renumbered.")
+            joined = " ".join(lines)
+            if "?" in joined:
+                notes.append("Source uncertainty marker '?'/'{??}' retained verbatim in mula; "
+                             "verify against 1940 print.")
+            if "+" in joined:
+                notes.append("Source '+' sandhi/word-boundary marker retained verbatim in mula.")
+            base_id = f"KK.PA.{adhyaya}.{verse}"
+            seen[base_id] = seen.get(base_id, 0) + 1
+            sid = base_id if seen[base_id] == 1 else f"{base_id}-{seen[base_id]}"
+            if seen[base_id] > 1:
+                notes.append(f"Duplicate verse number {verse} in source; verse_number verbatim, "
+                             f"ID disambiguated with -{seen[base_id]} suffix.")
+            if is_appendix:
+                notes.append("Appendix (Parishishta Rishtadhyaya) verse, filed as chapter 26; "
+                             "numbering restarts at 1 in source.")
+            if prev_verse[0] is not None and int(verse) != prev_verse[0] + 1 and seen[base_id] == 1:
+                notes.append(f"Verse numbering jumps {prev_verse[0]} -> {verse} in source; "
+                             "retained verbatim, not renumbered (possible print/TEI numbering "
+                             "error or grouped verses; verify against 1940 print).")
+            prev_verse[0] = int(verse)
+            records.append({
+                "id": sid, "grantha": "kalyanakaraka", "sthana": "pariccheda",
+                "adhyaya": adhyaya, "verse_number": str(verse),
+                "sort_order": len(records) + 1, "meter": "Padya",
+                "sanskrit_devanagari": "\n".join(lines),
+                "transliteration": "\n".join(dev_to_iast(x) for x in lines),
+                "pada_breaks": lines, "source_edition": KALYANAKARAKA_SOURCE_V,
+                "verification_status": "draft", "_notes": notes,
+            })
+            cur_lines, cur_notes, cur_lgs = [], [], 0
+
+        def walk(node):
+            nonlocal headings, footnotes, placeholders, colophons_n, lg_total
+            nonlocal in_appendix, chapter_head, cur_lgs
+            for c in node:
+                tag = c.tag.replace(NS, "")
+                if tag == "div":
+                    # appendix boundary inside div 25
+                    head_el = c.find(f"{NS}head")
+                    head_text = clean("".join(head_el.itertext())) if head_el is not None else ""
+                    if head_text.startswith("अथ परिशिष्ट"):
+                        in_appendix = True
+                        if is_appendix:
+                            chapter_head = head_text
+                        continue
+                    if in_appendix != is_appendix:
+                        continue
+                    walk(c)
+                elif tag == "head":
+                    text = clean("".join(c.itertext()))
+                    if chapter_head is None and not records and not cur_lines:
+                        chapter_head = text
+                    else:
+                        headings += 1
+                        pending.append(f"Hindi section heading in TEI before verse, not mula: {text}")
+                elif tag == "lg":
+                    lg_total += 1
+                    notes = []
+                    lines = _kk_lg_lines(c, notes)
+                    # variant-reading notes nested in lg
+                    for n in c.iter(f"{NS}note"):
+                        footnotes += 1
+                        notes.append(f"Print footnote/variant reading in TEI (n={n.get('n')}), "
+                                     f"not mula: {clean(''.join(n.itertext()))}")
+                    assert lines, (adhyaya, clean("".join(c.itertext()))[:120])
+                    if pending:
+                        cur_notes.extend(pending); pending.clear()
+                    cur_notes.extend(notes)
+                    cur_lines.extend(lines); cur_lgs += 1
+                    joined = " ".join(lines)
+                    m = re.search(r"॥\s*([०-९0-9]+)\s*॥\s*$", joined)
+                    if m:
+                        verse = m.group(1).translate(DEV_DIGITS)
+                        cur_lines[-1] = clean(re.sub(r"॥\s*[०-९0-9]+\s*॥\s*$", "॥", cur_lines[-1]))
+                        flush(verse)
+                elif tag == "p":
+                    text = clean("".join(c.itertext()))
+                    if "The Hindi commentary was not digitized" in text:
+                        placeholders += 1
+                        label = clean(text.replace("The Hindi commentary was not digitized.", "")
+                                      .strip(" -"))
+                        if label and label not in ("भावार्थः", "भावार्थ"):
+                            pending.append("Hindi commentary placeholder in TEI (commentary not "
+                                           f"digitized), label before verse, not mula: {label}")
+                    elif text.startswith("इत्युग्रादित्य"):
+                        colophons.append(text); colophons_n += 1
+                    elif text:
+                        pending.append(f"Prose passage in TEI before verse, not mula: {text}")
+                elif tag == "note":
+                    footnotes += 1
+                    text = clean("".join(c.itertext()))
+                    note = f"Print footnote in TEI (n={c.get('n')}), not mula: {text}"
+                    if records and not cur_lines:
+                        records[-1]["_notes"].append(note)
+                    else:
+                        pending.append(note)
+                elif tag in ("pb", "lb"):
+                    pass
+                else:
+                    raise AssertionError((adhyaya, tag, clean("".join(c.itertext()))[:120]))
+
+        walk(div)
+        assert not cur_lines, (adhyaya, cur_lines)
+        assert not pending, (adhyaya, pending[:3])
+        for r in records:
+            r["notes"] = " ".join(r.pop("_notes"))
+        if is_appendix:
+            title_en = "Appendix: Parishishta Rishtadhyaya"
+            title_sa = "परिशिष्टरिष्टाध्यायः"
+            summary = ("Kalyanakaraka appendix (Parishishta Rishtadhyaya), filed as chapter 26 "
+                       "of 26 (25 paricchedas + appendix) from SARIT TEI (CC BY-SA 4.0; "
+                       "Shastri, Solapura/Sholapur 1940). Appendix is nested inside TEI div 25 "
+                       "after pariccheda 25 v.57 under its own head 'अथ परिशिष्टरिष्टाध्यायः' "
+                       "with verse numbering restarting at 1; it is mula verse, so imported "
+                       "as a separate flagged chapter rather than merged into pariccheda 25 "
+                       "or dropped. Draft mula only; Hindi headings/footnotes in per-verse notes.")
+        else:
+            title_en = f"Pariccheda {adhyaya}"
+            title_sa = f"परिच्छेदः {adhyaya}"
+            summary = (f"Kalyanakaraka pariccheda {adhyaya} of 25 (+ appendix as chapter 26) "
+                       "from SARIT TEI (CC BY-SA 4.0; Shastri, Solapura/Sholapur 1940). "
+                       f"TEI chapter heading verbatim: {chapter_head} Draft mula only; Hindi "
+                       "section headings and print footnotes in per-verse notes, prose "
+                       "colophons excluded from mula.")
+            if adhyaya == 25:
+                summary += (" Appendix (Parishishta Rishtadhyaya) follows v.57 in the TEI and "
+                            "is filed separately as chapter 26.")
+        if colophons:
+            summary += " Colophon excluded from mula, verbatim: " + " ".join(colophons)
+        chapter = {
+            "schema_version": "1.0.0", "grantha": "kalyanakaraka", "grantha_code": "KK",
+            "sthana": "pariccheda", "sthana_code": "PA", "adhyaya": adhyaya,
+            "title_en": title_en, "title_sanskrit": title_sa,
+            "summary_note": summary, "source_edition": KALYANAKARAKA_SOURCE_CH,
+            "verification_status": "draft", "total_expected_verses": len(records),
+            "is_sample_subset": False, "updated_at": "2026-12-27T00:00:00Z",
+            "shlokas": records,
+        }
+        (outdir / f"chapter-{adhyaya:02d}.json").write_text(
+            unicodedata.normalize("NFC", json.dumps(chapter, ensure_ascii=False, indent=2)) + "\n",
+            encoding="utf-8")
+        total += len(records)
+        print(adhyaya, len(records))
+    print("kalyanakaraka chapters 26 records", total, "lg", lg_total, "headings", headings,
+          "footnotes", footnotes, "placeholders", placeholders, "colophons", colophons_n)
+    assert total == 2459, total
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "rasarnava":
         convert_rasarnava()
@@ -904,5 +1132,7 @@ if __name__ == "__main__":
         convert_rasaratnakara()
     elif sys.argv[1] == "rasahridayatantra":
         convert_rasahridayatantra()
+    elif sys.argv[1] == "kalyanakaraka":
+        convert_kalyanakaraka()
     else:
         convert(CONFIGS[sys.argv[1]])

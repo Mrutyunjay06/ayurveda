@@ -491,3 +491,41 @@
     border-color: #DDD;
   }
 }
+
+/* ---- v3.32 Reader: compact head, clear detail buttons, desktop split ---- */
+.reader-header.compact { padding: 0.15rem 0 0.65rem; margin-bottom: 0.65rem; text-align: left; }
+.reader-title-line {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.7rem;
+}
+.reader-header.compact .reader-title-en { font-size: clamp(1.25rem, 3vw, 1.6rem); margin: 0; }
+.reader-header.compact .reader-title-sa { font-size: 1rem; margin: 0; }
+.reader-header.compact .reader-meta-row {
+  justify-content: flex-start; margin-top: 0.5rem; gap: 0.4rem;
+}
+.reader-header.compact .chapter-draft-note { margin: 0; }
+.reader-header.compact .info-details { margin-top: 0.55rem !important; }
+.reader-toolbar { margin-bottom: 0.6rem; padding: 0.5rem 0.7rem; }
+.breadcrumb { margin-bottom: 0.55rem; }
+.verse-detail-buttons {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--hairline);
+}
+.verse-detail-buttons .btn { min-height: 38px; }
+.verse-side .translation-panel { margin-top: 0.75rem; }
+.shloka-card.source-highlight {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-soft);
+}
+@media (min-width: 1024px) {
+  .reader-shell { max-width: 68rem; }
+  .shloka-card.drawer-open {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1.6rem; align-items: start;
+  }
+  .shloka-card.drawer-open .verse-side {
+    position: sticky; top: calc(var(--header-height) + var(--safe-top) + 3.6rem);
+    max-height: calc(100svh - var(--header-height) - 5rem); overflow-y: auto;
+  }
+  .shloka-card.drawer-open .verse-side .translation-panel { margin-top: 0; }
+  .shloka-card.drawer-open .shloka-foot { grid-column: 1 / -1; }
+}

@@ -464,6 +464,55 @@ function openVerseInfoSheet(shloka, chapter, grantha) {
   document.getElementById('verse-info-collection')?.addEventListener('click', () => openAddToCollectionSheet(shloka, chapter, grantha));
 }
 
+
+/* Home search: verse refs jump straight in; otherwise match book / section /
+   chapter titles from the manifest (no corpus download needed). */
+function wireHomeSearch() {
+  const input = document.getElementById('home-search');
+  const results = document.getElementById('home-search-results');
+  if (!input || !results) return;
+  const fold = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  input.addEventListener('input', () => {
+    const q = input.value.trim();
+    if (!q) { results.hidden = true; results.innerHTML = ''; return; }
+    const hits = [];
+    const refHash = shlokaHashFromRef(q.toUpperCase());
+    if (refHash && /^[A-Za-z]{2,3}\.[A-Za-z]{2,3}\.\d+\./.test(q)) {
+      hits.push({ hash: refHash, title: `Open verse ${q.toUpperCase()}`, meta: 'Verse reference' });
+    }
+    const needle = fold(q);
+    for (const g of state.manifest.granthas) {
+      if (fold(g.title_en).includes(needle) || fold(g.title_sanskrit).includes(needle) || fold(g.code) === needle) {
+        hits.push({ hash: `#/grantha/${g.id}`, title: formatIastTitle(g.title_en), meta: g.title_sanskrit || 'Book' });
+      }
+      for (const st of g.sthanas) {
+        if (fold(st.title_en).includes(needle) || fold(st.title_sanskrit).includes(needle)) {
+          hits.push({ hash: `#/sthana/${g.id}/${st.id}`, title: `${formatIastTitle(g.title_en)} · ${formatIastTitle(st.title_en)}`, meta: `${st.available_chapters} chapters` });
+        }
+        for (const ch of st.chapters) {
+          if (hits.length >= 24) break;
+          if (fold(ch.title_en).includes(needle) || fold(ch.title_sanskrit).includes(needle)) {
+            hits.push({ hash: `#/read/${g.id}/${st.id}/${ch.adhyaya}`, title: `${g.code}.${st.code}.${ch.adhyaya} · ${formatIastTitle(ch.title_en)}`, meta: ch.title_sanskrit || formatIastTitle(g.title_en) });
+          }
+        }
+        if (hits.length >= 24) break;
+      }
+      if (hits.length >= 24) break;
+    }
+    results.hidden = false;
+    results.innerHTML = hits.length
+      ? hits.map((h) => `<button type="button" class="search-hit" data-home-jump="${escapeHtml(h.hash)}">
+          <div style="font-weight:600;">${escapeHtml(h.title)}</div>
+          <div style="color:var(--ink-muted);font-size:0.8rem;">${escapeHtml(h.meta)}</div>
+        </button>`).join('')
+      : `<div class="empty-state" style="padding:1rem;"><p>No book or chapter matches. Try a verse ref like CS.SU.1.41, or open a book below to search inside it.</p></div>`;
+    results.querySelectorAll('[data-home-jump]').forEach((b) => b.addEventListener('click', () => navigate(b.dataset.homeJump)));
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') results.querySelector('[data-home-jump]')?.click();
+  });
+}
+
 /* ---- View: Library (grouped texts only) ---- */
 function renderLibrary(route) {
   setActiveNav('library');
@@ -509,10 +558,10 @@ function renderLibrary(route) {
   ]
     .filter((grp) => grp.items.length > 0)
     .map(
-      (grp) => `<div class="grantha-group">
-        <span class="grantha-group-label">${escapeHtml(grp.label)}</span>
+      (grp) => `<details class="grantha-group" ${grp.items.some((g) => g.id === activeGrantha.id) ? 'open' : ''}>
+        <summary class="grantha-group-label">${escapeHtml(grp.label)} <span class="grantha-group-count">${grp.items.length} book${grp.items.length === 1 ? '' : 's'}</span></summary>
         <div class="grantha-group-pills">${grp.items.map(pillHtml).join('')}</div>
-      </div>`
+      </details>`
     )
     .join('');
 
@@ -553,10 +602,29 @@ function renderLibrary(route) {
     })
     .join('');
 
+  const recent = state.recents[0];
+  const continueHtml = recent
+    ? `<button type="button" class="continue-card" id="home-continue">
+         <span class="continue-label">Continue reading</span>
+         <span class="continue-ref">${escapeHtml(recent.id)}</span>
+         <span class="continue-meta">${escapeHtml(recent.title_en || 'Resume where you left off')}${recent.excerpt ? ` · ${escapeHtml(recent.excerpt)}` : ''}</span>
+       </button>`
+    : `<button type="button" class="continue-card" id="home-continue">
+         <span class="continue-label">Start reading</span>
+         <span class="continue-ref">CS.SU.1</span>
+         <span class="continue-meta">Charaka Samhita · Sutrasthana, Chapter 1</span>
+       </button>`;
+
   appEl.innerHTML = `
     ${renderStatusStrip()}
-    <section class="library-hero">
-      <h1 class="page-title" style="margin-bottom:0.15rem;">Ayurveda</h1>
+    <section class="library-hero home-hero">
+      <div class="search-bar home-search">
+        ${ICONS.search}
+        <input type="search" id="home-search" class="search-input" placeholder="Search books, chapters, or a verse ref (CS.SU.1.41)…" autocomplete="off" spellcheck="false" aria-label="Search books, chapters, or verse reference" />
+      </div>
+      <div id="home-search-results" class="search-results" hidden></div>
+      ${continueHtml}
+      <h1 class="page-title home-title">Ayurveda</h1>
       <p class="brand-tagline" lang="sa">आयुर्वेदोऽमृतानाम्</p>
       <div class="grantha-switcher" role="tablist" aria-label="Select Samhita">
         ${tabsHtml}
@@ -579,6 +647,10 @@ function renderLibrary(route) {
   `;
 
   wireStatusStrip();
+  document.getElementById('home-continue')?.addEventListener('click', () => {
+    navigate(recent ? `#/read/${recent.grantha}/${recent.sthana}/${recent.adhyaya}/${encodeURIComponent(recent.id)}` : '#/read/charaka/sutrasthana/1');
+  });
+  wireHomeSearch();
   appEl.querySelectorAll('[data-grantha]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.selectedGranthaId = btn.dataset.grantha;
@@ -870,8 +942,8 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
         .join('<hr style="border:none;border-top:1px solid var(--hairline);margin:0.75rem 0;">')
     : `<div class="translation-queued">
          <div>
-           <strong style="font-size:0.84rem;">Bring-your-own-cache</strong>
-           <p style="margin:0.25rem 0 0;color:var(--ink-muted);font-size:0.8rem;">Live full-chapter translation is intentionally omitted in v1 to keep focus on the canonical Sanskrit text. You can store a personal cached note/translation locally for this verse.</p>
+           <strong style="font-size:0.84rem;">No translation for this verse yet</strong>
+           <p style="margin:0.25rem 0 0;color:var(--ink-muted);font-size:0.8rem;">You can add your own translation below. It is saved only on this device.</p>
          </div>
        </div>`;
 
@@ -924,7 +996,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
     drawerBody = tikaContent;
   } else if (drawerTab === 'linked') {
     drawerBody = `<div style="font-size:0.84rem;line-height:1.55;color:var(--ink-secondary);">
-      <p style="margin:0 0 0.65rem;">Practice questions linked to <strong>${escapeHtml(chapter.title_en || `Adhyāya ${chapter.adhyaya}`)}</strong> (filtered by canonical <code>shloka_refs</code> when available).</p>
+      <p style="margin:0 0 0.65rem;">Practice questions linked to this verse and chapter (<strong>${escapeHtml(chapter.title_en || `Adhyāya ${chapter.adhyaya}`)}</strong>).</p>
       <div class="row" style="gap:0.45rem;">
         <button type="button" class="btn primary sm" data-action="chapter-quiz" data-id="${escapeHtml(shloka.id)}">Open Chapter Micro-Quiz</button>
         <button type="button" class="btn ghost sm" data-action="mnemonic" data-id="${escapeHtml(shloka.id)}">${mnemonic ? 'Edit Mnemonic' : '+ Mnemonic'}</button>
@@ -933,12 +1005,13 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
   } else {
     drawerBody = `${translationContent}
       <div class="row" style="margin-top:0.7rem;">
-        <button type="button" class="btn sm" data-action="add-tr" data-id="${escapeHtml(shloka.id)}">${trLangs.length ? 'Update Local Cache' : 'Add Local Cached Translation'}</button>
+        <button type="button" class="btn sm" data-action="add-tr" data-id="${escapeHtml(shloka.id)}">${trLangs.length ? 'Edit my translation' : 'Add my translation'}</button>
         <button type="button" class="btn ghost sm" data-action="mnemonic" data-id="${escapeHtml(shloka.id)}">${mnemonic ? 'Edit Mnemonic' : '+ Mnemonic'}</button>
       </div>`;
   }
 
-  return `<article class="shloka-card ${isFocused ? 'focused' : ''}" id="verse-${escapeHtml(shloka.id)}" data-verse-id="${escapeHtml(shloka.id)}">
+  return `<article class="shloka-card ${isFocused ? 'focused source-highlight' : ''} ${trOpen ? 'drawer-open' : ''}" id="verse-${escapeHtml(shloka.id)}" data-verse-id="${escapeHtml(shloka.id)}">
+   <div class="verse-main">
     <div class="shloka-card-head">
       <div class="shloka-ref-group">
         <span class="shloka-ref">${escapeHtml(shloka.id)}</span>
@@ -965,24 +1038,13 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
     ${noteBlock}
     ${mnemonicBlock}
 
-    <div class="translation-slot verse-info-details">
-      <button type="button" class="translation-toggle" data-action="toggle-tr" data-id="${escapeHtml(shloka.id)}" aria-expanded="${trOpen}">
-        <span>Translation${trLangs.length ? ` (${trLangs.length})` : ''} · Tika${tikaRecords.length ? ` (${tikaRecords.length})` : ''} · Linked Qs</span>
-        <span>${trOpen ? 'Hide' : 'Show'}</span>
-      </button>
-      ${
-        trOpen
-          ? `<div class="translation-panel">
-               <div class="row" role="tablist" aria-label="Verse detail tabs" style="gap:0.35rem;flex-wrap:wrap;margin-bottom:0.75rem;">
-                 <button type="button" class="btn sm ${drawerTab === 'translation' ? 'primary' : ''}" data-action="drawer-tab" data-tab="translation" data-id="${escapeHtml(shloka.id)}">Translation${trLangs.length ? ` (${trLangs.length})` : ''}</button>
-                 <button type="button" class="btn sm ${drawerTab === 'tika' ? 'primary' : ''}" data-action="drawer-tab" data-tab="tika" data-id="${escapeHtml(shloka.id)}">Tika${tikaRecords.length ? ` (${tikaRecords.length})` : ''}</button>
-                 <button type="button" class="btn sm ${drawerTab === 'linked' ? 'primary' : ''}" data-action="drawer-tab" data-tab="linked" data-id="${escapeHtml(shloka.id)}">Linked Qs</button>
-               </div>
-               ${drawerBody}
-             </div>`
-          : ''
-      }
+    <div class="verse-detail-buttons" role="tablist" aria-label="Verse details">
+      <button type="button" class="btn sm ${trOpen && drawerTab === 'translation' ? 'primary' : ''}" data-action="drawer-tab" data-tab="translation" data-id="${escapeHtml(shloka.id)}" aria-expanded="${trOpen && drawerTab === 'translation'}">Translation${trLangs.length ? ` (${trLangs.length})` : ''}</button>
+      <button type="button" class="btn sm ${trOpen && drawerTab === 'tika' ? 'primary' : ''}" data-action="drawer-tab" data-tab="tika" data-id="${escapeHtml(shloka.id)}" aria-expanded="${trOpen && drawerTab === 'tika'}">Tika${tikaRecords.length ? ` (${tikaRecords.length})` : ''}</button>
+      <button type="button" class="btn sm ${trOpen && drawerTab === 'linked' ? 'primary' : ''}" data-action="drawer-tab" data-tab="linked" data-id="${escapeHtml(shloka.id)}" aria-expanded="${trOpen && drawerTab === 'linked'}">Linked questions</button>
     </div>
+   </div>
+   ${trOpen ? `<div class="verse-side"><div class="translation-panel" aria-label="${drawerTab === 'tika' ? 'Tika commentary' : drawerTab === 'linked' ? 'Linked questions' : 'Translation'}">${drawerBody}</div></div>` : ''}
 
     <div class="shloka-foot">
       <span class="row" style="gap:0.5rem;">
@@ -1107,12 +1169,14 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
         <span>Adhyāya ${adhyaya}</span>
       </nav>
 
-      <header class="reader-header">
-        <p class="eyebrow">${escapeHtml(grantha.code)}.${escapeHtml(sthana.code)}.${adhyaya}</p>
-        <h1 class="reader-title-en">${escapeHtml(formatIastTitle(chapter.title_en))}</h1>
-        <p class="reader-title-sa" lang="sa">${escapeHtml(chapter.title_sanskrit)}</p>
-        <p class="chapter-draft-note">${chapter.verification_status === 'verified' ? 'Verified' : 'Draft transcription · pending print verification'} · ${chapter.is_sample_subset ? `Subset (${shlokas.length}${chapter.total_expected_verses ? ` of ~${chapter.total_expected_verses}` : ''})` : `${shlokas.length} shlokas`}</p>
+      <header class="reader-header compact">
+        <div class="reader-title-line">
+          <span class="eyebrow" style="margin:0;">${escapeHtml(grantha.code)}.${escapeHtml(sthana.code)}.${adhyaya}</span>
+          <h1 class="reader-title-en">${escapeHtml(formatIastTitle(chapter.title_en))}</h1>
+          <span class="reader-title-sa" lang="sa">${escapeHtml(chapter.title_sanskrit)}</span>
+        </div>
         <div class="reader-meta-row">
+          <span class="chapter-draft-note">${chapter.verification_status === 'verified' ? 'Verified' : 'Draft transcription · pending print verification'} · ${chapter.is_sample_subset ? `Subset (${shlokas.length}${chapter.total_expected_verses ? ` of ~${chapter.total_expected_verses}` : ''})` : `${shlokas.length} shlokas`}</span>
           <button type="button" class="btn sm ${prog?.completed ? 'primary' : ''}" id="btn-mark-complete">
             ${prog?.completed ? `${ICONS.check} Completed` : 'Mark Chapter Read'}
           </button>
@@ -1154,7 +1218,7 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
         <div class="sticky-verse-pill" id="sticky-pill">
           <div class="sticky-ref"><span id="sticky-ref-text">${escapeHtml(state.activeVerseRef)}</span></div>
           <div class="sticky-divider"></div>
-          <button type="button" class="sticky-action ${isSingle ? 'active' : ''}" id="btn-toggle-mode">${isSingle ? 'Scroll View' : 'Focus Step'}</button>
+          <button type="button" class="sticky-action ${isSingle ? 'active' : ''}" id="btn-toggle-mode" aria-pressed="${isSingle}">${isSingle ? 'All verses' : 'One verse at a time'}</button>
           <button type="button" class="sticky-action" id="btn-sticky-aa">Aa</button>
         </div>
       </div>
@@ -1364,8 +1428,12 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
         renderReader(grantha.id, sthana.id, chapter.adhyaya, vid);
       } else if (action === 'drawer-tab') {
         const nextTab = btn.dataset.tab || 'translation';
-        state.drawerTabs.set(vid, nextTab);
-        state.expandedTranslations.add(vid);
+        if (state.expandedTranslations.has(vid) && state.drawerTabs.get(vid) === nextTab) {
+          state.expandedTranslations.delete(vid);
+        } else {
+          state.drawerTabs.set(vid, nextTab);
+          state.expandedTranslations.add(vid);
+        }
         renderReader(grantha.id, sthana.id, chapter.adhyaya, vid);
       } else if (action === 'chapter-quiz') {
         setActiveNav('practice');
@@ -1664,7 +1732,7 @@ function renderDefaultsSection() {
           </select>
         </div>
         <div class="filter-field">
-          <label for="you-exam-date">Target Exam Date (SM-2 Cap)</label>
+          <label for="you-exam-date">Target exam date (revision stops here)</label>
           <input type="date" id="you-exam-date" class="filter-select" value="${escapeHtml(s.examDate || '')}" />
         </div>
       </div>
@@ -1746,7 +1814,7 @@ async function renderSettings() {
           <div class="kv-item"><div class="kv-label">Settings</div><div class="kv-val">${stats.settings}</div></div>
           <div class="kv-item"><div class="kv-label">Attempts</div><div class="kv-val">${stats.attempts}</div></div>
           <div class="kv-item" title="${stats.mistakesTotal} total mistake records"><div class="kv-label">Active Mistakes</div><div class="kv-val">${stats.mistakesActive}</div></div>
-          <div class="kv-item" title="${stats.srTotal} total SM-2 cards"><div class="kv-label">SM-2 Due</div><div class="kv-val">${stats.srDue}</div></div>
+          <div class="kv-item" title="${stats.srTotal} questions in revision"><div class="kv-label">Revision due</div><div class="kv-val">${stats.srDue}</div></div>
           <div class="kv-item"><div class="kv-label">Mnemonics</div><div class="kv-val">${stats.mnemonics}</div></div>
           <div class="kv-item"><div class="kv-label">Review Log</div><div class="kv-val">${stats.reviewLog}</div></div>
         </div>
@@ -2254,8 +2322,8 @@ function openAddToCollectionSheet(shloka, chapter, grantha) {
 function openLocalTranslationSheet(shloka, onSaved) {
   const existing = state.translationsCache.get(`${shloka.id}::en`);
   openSheet(
-    `Local Translation Cache · ${shloka.id}`,
-    `<p style="font-size:0.84rem;color:var(--ink-muted);line-height:1.55;margin-top:0;">Bring-your-own-cache slot. Stored strictly in IndexedDB alongside the shloka ID — never uploaded.</p>
+    `Edit my translation · ${shloka.id}`,
+    `<p style="font-size:0.84rem;color:var(--ink-muted);line-height:1.55;margin-top:0;">Your translation is saved only on this device — never uploaded.</p>
      <label class="control-label" for="tr-lang">Language Code</label>
      <input type="text" id="tr-lang" class="search-input" style="padding-left:0.9rem;margin-bottom:0.75rem;" value="en" />
      <label class="control-label" for="tr-source">Source / Edition</label>
@@ -2263,7 +2331,7 @@ function openLocalTranslationSheet(shloka, onSaved) {
      <label class="control-label" for="tr-text">Translation Text</label>
      <textarea id="tr-text" class="note-textarea" placeholder="Paste your translation or commentary snippet…">${escapeHtml(existing?.text || '')}</textarea>
      <div style="display:flex;justify-content:flex-end;margin-top:0.9rem;">
-       <button type="button" class="btn primary" id="tr-save">Save to Local Cache</button>
+       <button type="button" class="btn primary" id="tr-save">Save my translation</button>
      </div>`
   );
   document.getElementById('tr-save')?.addEventListener('click', async () => {

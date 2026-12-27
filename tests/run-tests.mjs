@@ -1121,7 +1121,7 @@ await testAsync('all 11 IndexedDB store counters survive reload/round-trip and A
     'Settings',
     'Attempts',
     'Active Mistakes',
-    'SM-2 Due',
+    'Revision due',
     'Mnemonics',
     'Review Log',
   ]) {
@@ -1365,7 +1365,7 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   const appSrc = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
   assert.ok(appSrc.includes('आयुर्वेदोऽमृतानाम्'), 'Library hero must display locked Sanskrit tagline');
   assert.ok(!appSrc.includes('Original Text First · Exam Prep Ready'), 'launch eyebrow blurb should be removed');
-  assert.ok(appSrc.includes('verse-info-details'), 'per-verse attribution should live in collapsible Source drawer');
+  assert.ok(appSrc.includes('verse-detail-buttons') && appSrc.includes('openVerseInfoSheet'), 'per-verse details behind clear buttons + info sheet');
   assert.ok(appSrc.includes('About &amp; planned texts'), 'planned tiers should live inside collapsible drawer');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
@@ -1430,9 +1430,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.32.0 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.33.0 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.32.0');
+  assert.equal(exp.app_version, '3.33.0');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -1998,13 +1998,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.32.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.33.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.32.0');
+  assert.equal(dbMod.APP_VERSION, '3.33.0');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2241,12 +2241,12 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.32.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
+await test('v3.33.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.32.0');
+  assert.equal(pkg.version, '3.33.0');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
 
@@ -2924,6 +2924,57 @@ await test('sr_queue backup import preserves pre-log SM-2 state when later revie
   const afterRerate = await dbMod.getOne('sr_queue', qid);
   assert.equal(afterRerate.reps, 6, `re-rating post-log event must keep reps=6, got ${afterRerate.reps}`);
   assert.ok(afterRerate.interval_days >= 390, `re-rating quality 4->5 must keep interval >= 390, got ${afterRerate.interval_days}`);
+});
+
+
+await test('v3.33 UI: home search/continue first, collapsed groups, plain words, desktop split, source-shloka button', async () => {
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  const practiceJs = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'assets/css/app.css'), 'utf8');
+  const readingCss = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
+
+  // Home: search, then Continue reading, then book groups
+  const homeSearchAt = appJs.indexOf('id="home-search"');
+  const continueAt = appJs.indexOf('${continueHtml}');
+  const groupsAt = appJs.indexOf('class="grantha-switcher"');
+  assert.ok(homeSearchAt > 0 && homeSearchAt < continueAt && continueAt < groupsAt, 'home order: search, continue, groups');
+  assert.ok(appJs.includes('Continue reading') && appJs.includes('wireHomeSearch'));
+  assert.ok(appJs.includes('<details class="grantha-group"'), 'book groups collapse');
+  assert.ok(appJs.includes("grp.items.some((g) => g.id === activeGrantha.id) ? 'open' : ''"), 'only active group open');
+
+  // Reader: compact head + clear always-visible detail buttons
+  assert.ok(appJs.includes('reader-header compact'));
+  for (const label of ['>Translation', '>Tika', '>Linked questions</button>']) {
+    assert.ok(appJs.includes(label), `missing verse button ${label}`);
+  }
+  assert.ok(appJs.includes('verse-detail-buttons') && appJs.includes('verse-main') && appJs.includes('verse-side'));
+
+  // Plain words: no user-visible jargon in app/practice UI source
+  for (const bad of ['SM-2', 'Update Local Cache', 'Focus Step', 'Bring-your-own-cache', 'Save to Local Cache']) {
+    assert.ok(!appJs.includes(bad), `app.js still shows ${bad}`);
+    assert.ok(!practiceJs.includes(bad), `practice-ui.js still shows ${bad}`);
+  }
+  for (const good of ['Revision due', 'Edit my translation', 'One verse at a time']) {
+    assert.ok(appJs.includes(good) || practiceJs.includes(good), `missing plain label ${good}`);
+  }
+
+  // Desktop: side menu + verse/commentary side by side at >=1024px
+  assert.ok(appCss.includes('@media (min-width: 1024px)') && appCss.includes('.bottom-nav'));
+  assert.ok(readingCss.includes('@media (min-width: 1024px)') && readingCss.includes('.shloka-card.drawer-open'));
+  assert.ok(readingCss.includes('grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)'));
+
+  // Question -> source shloka: present/absent/alternate linking fields
+  const { getQuestionShlokaRefs } = await import('../assets/js/practice-ui.js');
+  assert.deepEqual(getQuestionShlokaRefs({ shloka_refs: ['CS.SU.1.41'] }), ['CS.SU.1.41']);
+  assert.deepEqual(getQuestionShlokaRefs({ shloka_refs: [] }), []);
+  assert.deepEqual(getQuestionShlokaRefs({}), []);
+  assert.deepEqual(getQuestionShlokaRefs(null), []);
+  assert.deepEqual(
+    getQuestionShlokaRefs({ linked_verses: [{ ref: 'AH.SU.1.7' }, 'AH.SU.1.7', { id: 'AH.SU.1.8' }] }),
+    ['AH.SU.1.7', 'AH.SU.1.8']
+  );
+  assert.ok(practiceJs.includes('See source shloka'), 'source button label');
+  assert.ok(appJs.includes('source-highlight'), 'reader highlights source verse');
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

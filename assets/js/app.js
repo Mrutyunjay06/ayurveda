@@ -412,6 +412,34 @@ function openGranthaAboutSheet(g) {
     <p style="margin:0.85rem 0 0;font-size:0.78rem;color:var(--ink-muted);line-height:1.55;">Draft corpus: sourced mula with per-verse provenance and licence in the data files. Nothing is marked verified until print-checked.</p>`);
 }
 
+function openTikaInfoSheet(r) {
+  const rows = [
+    ['Commentator', r.commentator],
+    ['Work', r.work],
+    ['Status', r.verification_status === 'verified' ? 'Verified' : 'Draft — pending print verification'],
+    ['Record', r.id],
+    ['On verses', Array.isArray(r.verse_refs) && r.verse_refs.length ? r.verse_refs.join(', ') : 'Unmapped (preface/colophon)'],
+    ['Alignment', r.alignment_confidence],
+    ['Licence', r.licence],
+    ['Source & edition', r.source_edition],
+    ['Notes', r.notes],
+  ].filter(([, v]) => v);
+  openSheet(`Tika source · ${r.commentator}`, `
+    <div class="kv-list">${rows.map(([k, v]) => `<div class="kv-item"><div class="kv-label">${escapeHtml(k)}</div><div class="kv-val" style="font-size:0.82rem;">${escapeHtml(String(v))}</div></div>`).join('')}</div>`);
+}
+
+function openTranslationInfoSheet(lang, e) {
+  const rows = [
+    ['Language', lang.toUpperCase()],
+    ['Status', e.verification_status === 'verified' ? 'Verified' : 'Draft — pending review'],
+    ['Source', e.source],
+    ['Provenance', e.provenance],
+    ['Updated', e.updated_at],
+  ].filter(([, v]) => v);
+  openSheet(`Translation source · ${lang.toUpperCase()}`, `
+    <div class="kv-list">${rows.map(([k, v]) => `<div class="kv-item"><div class="kv-label">${escapeHtml(k)}</div><div class="kv-val" style="font-size:0.82rem;">${escapeHtml(String(v))}</div></div>`).join('')}</div>`);
+}
+
 function openVerseInfoSheet(shloka, chapter, grantha) {
   const statusLabel = shloka.verification_status === 'verified' ? 'Verified' : 'Draft';
   const reviewerText = shloka.reviewer
@@ -538,7 +566,7 @@ function renderLibrary(route) {
         <h2>${escapeHtml(formatIastTitle(activeGrantha.title_en))}</h2>
         <p class="grantha-author">${escapeHtml(activeGrantha.author)}</p>
       </div>
-      <button type="button" class="btn ghost sm" id="btn-about-grantha" aria-label="About this text: edition, licence and provenance">ⓘ About this text</button>
+      <button type="button" class="btn ghost sm" id="btn-about-grantha" aria-label="About this text: edition, licence and provenance"><span class="info-sign" aria-hidden="true">ⓘ</span> About this text</button>
     </section>
 
     <section class="sthana-grid" aria-label="Sthanas">
@@ -828,10 +856,12 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
         .map((lang) => {
           const e = trMap[lang];
           return `<div>
-            <div style="margin-bottom:0.35rem;font-size:0.72rem;letter-spacing:0.04em;color:var(--ink-muted);">${escapeHtml(lang.toUpperCase())}${e.verification_status && e.verification_status !== 'verified' ? ' · draft' : ''}</div>
+            <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.35rem;">
+              <span style="font-size:0.72rem;letter-spacing:0.04em;color:var(--ink-muted);">${escapeHtml(lang.toUpperCase())}</span>
+              <button type="button" class="icon-btn verse-info-btn" data-action="tr-info" data-id="${escapeHtml(shloka.id)}" data-lang="${escapeHtml(lang)}" aria-label="Source and status for ${escapeHtml(lang.toUpperCase())} translation">ⓘ</button>
+            </div>
             <div>${escapeHtml(e.text)}</div>
             ${Array.isArray(e.word_by_word) && e.word_by_word.length ? `<div class="tr-word-by-word" style="margin-top:0.5rem;font-size:0.85rem;">${e.word_by_word.map((w) => `<div><em>${escapeHtml(w.term)}</em> — ${escapeHtml(w.gloss)}</div>`).join('')}</div>` : ''}
-            <div class="tr-source">Source: ${escapeHtml(e.source)}${e.provenance ? ` · ${escapeHtml(e.provenance)}` : ''}</div>
           </div>`;
         })
         .join('<hr style="border:none;border-top:1px solid var(--hairline);margin:0.75rem 0;">')
@@ -877,12 +907,10 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
             <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;margin-bottom:0.35rem;">
               <strong style="font-family:var(--font-serif);">${escapeHtml(r.commentator)}</strong>
               <span style="color:var(--ink-muted);font-size:0.8rem;">${escapeHtml(r.work)}</span>
-              <span style="color:var(--ink-muted);font-size:0.72rem;">draft${r.verse_refs.length > 1 ? ` · on ${escapeHtml(r.verse_refs[0])}–${escapeHtml(r.verse_refs[r.verse_refs.length - 1])}` : ''}</span>
+              <button type="button" class="icon-btn verse-info-btn" data-action="tika-info" data-id="${escapeHtml(shloka.id)}" data-tika="${escapeHtml(r.id)}" aria-label="Source and status for ${escapeHtml(r.commentator)} tika">ⓘ</button>
             </div>
             <div lang="sa" style="line-height:1.75;">${escapeHtml(r.text_devanagari)}</div>
             ${state.settings.showTransliteration ? `<div class="shloka-translit" style="margin-top:0.4rem;">${escapeHtml(r.text_iast)}</div>` : ''}
-            ${r.notes ? `<div style="margin-top:0.35rem;color:var(--ink-muted);font-size:0.78rem;">${escapeHtml(r.notes)}</div>` : ''}
-            <div class="tr-source">Source: eTexts CC0 1.0 · ${escapeHtml(r.id)}</div>
           </div>`
         )
         .join('<hr style="border:none;border-top:1px solid var(--hairline);margin:0.75rem 0;">')
@@ -1361,6 +1389,12 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
         );
       } else if (action === 'verse-info') {
         openVerseInfoSheet(shloka, chapter, grantha);
+      } else if (action === 'tika-info') {
+        const rec = (state.currentCommentary || []).find((r) => r.id === btn.dataset.tika);
+        if (rec) openTikaInfoSheet(rec);
+      } else if (action === 'tr-info') {
+        const entry = getTranslationEntries(shloka)[btn.dataset.lang];
+        if (entry) openTranslationInfoSheet(btn.dataset.lang, entry);
       } else if (action === 'copy-citation') {
         const citation = formatVerseCitation(shloka, chapter, grantha);
         try {

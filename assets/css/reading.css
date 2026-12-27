@@ -183,8 +183,31 @@
 }
 
 .verse-info-btn {
-  font-size: 0.9rem;
-  color: var(--ink-muted);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  min-width: 38px;
+  min-height: 38px;
+}
+
+.verse-info-btn:hover,
+.verse-info-btn:focus-visible {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+.info-sign {
+  font-size: 1.15em;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+#btn-about-grantha {
+  font-weight: 700;
+  color: var(--ink);
+  min-height: 38px;
 }
 
 .chapter-draft-note {

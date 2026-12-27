@@ -452,14 +452,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 50,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "MN.NI.50.5"
+      ],
       "prompt": "The dosha dominance of Udarda is",
       "options": [
         "Kapha",
@@ -487,6 +489,14 @@
           "q_no": 11,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/fkey.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/fkey.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "MN.NI.50.5",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "kaphajo vyādhir udarda iti kīrtitaḥ in MN.Ni. 50.5"
         }
       ]
     },

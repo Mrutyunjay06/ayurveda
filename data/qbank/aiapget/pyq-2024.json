@@ -3453,14 +3453,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 5,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.5.96"
+      ],
       "prompt": "In which of the following disease “Tail panchaka” is indicated by charaka?",
       "options": [
         "Grahani Roga",
@@ -3488,6 +3490,14 @@
           "q_no": 78,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2024-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.5.96",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "tailapañcakam indicated in gulma in CS.Ci. 5.96"
         }
       ]
     },

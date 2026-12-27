@@ -3165,8 +3165,15 @@ await test('Charaka drift flags preserve all 4,217 en translations, validate sch
 
   assert.equal(totalEn, 4217, `all 4,217 Charaka en translations must be preserved, got ${totalEn}`);
   assert.equal(verifiedEn, 0, '0 Charaka en translations may be verified');
-  assert.equal(majorFlagged, 76, `expected 76 post-extraction major_drift entries, got ${majorFlagged}`);
+  assert.equal(majorFlagged, 29, `expected 29 retained major_drift entries after recheck (47 cleared), got ${majorFlagged}`);
   assert.ok(fs.existsSync(path.join(ROOT, 'docs/charaka-translation-drift-report.md')), 'drift report exists');
+  const ch1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/samhita/charaka/chikitsasthana/chapter-01.json'), 'utf8'));
+  const ci1456 = ch1.shlokas.find((v) => v.id === 'CS.CI.1.4-56');
+  const ci1352 = ch1.shlokas.find((v) => v.id === 'CS.CI.1.3-52');
+  assert.ok(!ci1456.translations?.en?.drift_status, 'CS.CI.1.4-56 en matches mūla — cleared');
+  assert.equal(ci1352.translations?.en?.drift_status, 'major_drift', 'CS.CI.1.3-52 real mismatch — retained hidden');
+  const heat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/qbank/heat-map.json'), 'utf8'));
+  assert.equal(heat.linked_questions, 556, `expected 556 linked PYQs (up from 525), got ${heat.linked_questions}`);
 
   // Validator accepts valid drift_status and rejects invalid values
   const mkChapter = (driftStatus) => ({

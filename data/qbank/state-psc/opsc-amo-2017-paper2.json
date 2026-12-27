@@ -945,14 +945,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 5,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2017,
       "state_psc_tag": "Odisha",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.5.96"
+      ],
       "prompt": "According to Acharya Charaka, Tailpanchaka is used in which of the following disease ?",
       "options": [
         "Gulma",
@@ -980,6 +982,14 @@
           "q_no": 22,
           "kind": "official",
           "source_ref": "paper: https://opsc.gov.in/previous_question_papers/ file AMO_221516_Paper_2.pdf (Series A; direct PDF URL not in saved OPSC pages) ; final key: https://opsc.gov.in/wp-content/uploads/2026/09/06-Sep-2017-Answer-Key-of-the-Examination-condcuted-in-respect-of-Recruitment-to-the-Posts-of-Ayurvedic-Medical-Offi.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.5.96",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "tailapañcakam indicated in gulma in CS.Ci. 5.96"
         }
       ]
     },

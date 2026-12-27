@@ -4002,14 +4002,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.13.37"
+      ],
       "prompt": "Statement I : According to Charaka 'Mandavibhransha' refers to Hrasva matra of Snehapana. Statement II : According to Charaka Swedan is contraindicated in Madhumeha patient. In the light of the above statements, choose the correct answer from the options given below :",
       "options": [
         "Both Statement I and Statement II are correct",
@@ -4037,6 +4039,14 @@
           "q_no": 91,
           "kind": "official",
           "source_ref": "paper: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Question-Paper-Ayurveda.pdf ; final key: https://ntaexampapers.com/wp-content/uploads/AIAPGET-2025-Final-Answer-Key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.13.37",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "mātraiṣā mandavibhraṃśā (madhyamā, not hrasva) in CS.Su. 13.37"
         }
       ]
     },

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "qbank_version": "0.1.0",
-  "generated_at": "2026-12-27T18:45:54.134Z",
+  "generated_at": "2026-12-27T19:07:39.067Z",
   "notes": "Starter Q-Bank manifest for AIAPGET, UPSC, and State PSC tracks. SHA-256 checksums and shard counts are maintained by scripts/update-manifest.mjs.",
   "shards": [
     {
@@ -356,6 +356,36 @@
     },
     {
       "exam": "state-psc",
+      "subject": "kerala-asst-insurance-mo-2025",
+      "title": "Kerala PSC 2025 · Assistant Insurance Medical Officer (Ayurveda) PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-asst-insurance-mo-2025.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "485ac90611ce4f80ee4d71f6d74d450f1eeb419c4414540a94a16d5acb4115e1",
+      "bytes": 183571
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-drugs-inspector-2023",
+      "title": "Kerala PSC 2023 · Drugs Inspector (Ayurveda) - Kerala Drugs Control PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-drugs-inspector-2023.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "936bc04e585f48eacefba15acd896281ba732a64967ee866e133b7dc2afcdd64",
+      "bytes": 184102
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-mo-marma-2016",
+      "title": "Kerala PSC 2016 · Medical Officer Marma PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-mo-marma-2016.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "f384880b5e453c8472265e25d730b72c7583bb211be790624dfe5e18a42e45d2",
+      "bytes": 174419
+    },
+    {
+      "exam": "state-psc",
       "subject": "kerala-mo-marma-2023",
       "title": "Kerala PSC 2023 · Medical Officer (Marma) ISM PYQs (Official Final Key, Draft)",
       "path": "qbank/state-psc/kerala-mo-marma-2023.json",
@@ -463,6 +493,116 @@
       "verification_status": "ai_assisted",
       "sha256": "0ea8354097b601d69e440f6ab7a486c85f32dd3534f75ec8f13c7e9a31a5318a",
       "bytes": 191969
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-specialist-manasika-2025",
+      "title": "Kerala PSC 2025 · Specialist (Manasika) - Indian Systems of Medicine PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-specialist-manasika-2025.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "e7af5045398d3afcefa56b7089d1338810ed899550773bd9b2bb633cd68f231f",
+      "bytes": 187114
+    },
+    {
+      "exam": "state-psc",
+      "subject": "opsc-amo-2017-paper1",
+      "title": "OPSC 2017 · Ayurvedic Medical Officer Paper-I PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/opsc-amo-2017-paper1.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "a4e1587de3e3d3a27da3aecaa8f8cfcbbd49c42da2bcabe349abda9ebc62c3bb",
+      "bytes": 204807
+    },
+    {
+      "exam": "state-psc",
+      "subject": "opsc-amo-2017-paper2",
+      "title": "OPSC 2017 · Ayurvedic Medical Officer Paper-II PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/opsc-amo-2017-paper2.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "32ee741a21a7b376b290665606b746be17e102898ae3105c666ed05e14f57dcb",
+      "bytes": 189542
+    },
+    {
+      "exam": "state-psc",
+      "subject": "opsc-amo-2019-paper1",
+      "title": "OPSC 2019 · Ayurvedic Medical Officer Paper-I PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/opsc-amo-2019-paper1.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "d6e86cf8a857e9e335a03cdc28532fca3e0184e5d3c0a9b452daec6ad4bf3d93",
+      "bytes": 188689
+    },
+    {
+      "exam": "state-psc",
+      "subject": "opsc-amo-2019-paper2",
+      "title": "OPSC 2019 · Ayurvedic Medical Officer Paper-II PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/opsc-amo-2019-paper2.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "c0d75570938a4be48410689bec97c0607b3b43edb386c2d1f1b7ff8503caf6bc",
+      "bytes": 187095
+    },
+    {
+      "exam": "state-psc",
+      "subject": "opsc-amo-2021-paper1",
+      "title": "OPSC 2021 · Ayurvedic Medical Officer Paper-I PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/opsc-amo-2021-paper1.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "b2caefd829b0e140cf89a17a6b686d52cd6189ea4570deb1d253edc4275d585b",
+      "bytes": 190981
+    },
+    {
+      "exam": "state-psc",
+      "subject": "opsc-amo-2021-paper2",
+      "title": "OPSC 2021 · Ayurvedic Medical Officer Paper-II PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/opsc-amo-2021-paper2.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "e8adc67515877672129b258e12587ad34e7e80bd083854778ea2fcfd4e4daa24",
+      "bytes": 186610
+    },
+    {
+      "exam": "state-psc",
+      "subject": "opsc-amo-2023-paper1",
+      "title": "OPSC 2023 · Ayurvedic Medical Officer Paper-I PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/opsc-amo-2023-paper1.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "1be8df9d3d606d239051aa27a7ffe4e14f98a7331da30e80053c5a73c8589495",
+      "bytes": 185740
+    },
+    {
+      "exam": "state-psc",
+      "subject": "opsc-amo-2023-paper2",
+      "title": "OPSC 2023 · Ayurvedic Medical Officer Paper-II PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/opsc-amo-2023-paper2.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "15ef8b074e0d251a9e7c94dc47d287f223e72856fcffe211b7195fb4ab9d77f1",
+      "bytes": 182951
+    },
+    {
+      "exam": "state-psc",
+      "subject": "opsc-lecturer-ayurveda-2023-paper1",
+      "title": "OPSC 2023 · Lecturer in Ayurveda Paper-I PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/opsc-lecturer-ayurveda-2023-paper1.json",
+      "question_count": 150,
+      "verification_status": "ai_assisted",
+      "sha256": "7389d652dbcd06abea50d1c5a11a599fe52534b8dea779d3e387c3d17bacf433",
+      "bytes": 295819
+    },
+    {
+      "exam": "state-psc",
+      "subject": "opsc-lecturer-ayurveda-2023-paper2",
+      "title": "OPSC 2023 · Lecturer in Ayurveda Paper-II PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/opsc-lecturer-ayurveda-2023-paper2.json",
+      "question_count": 150,
+      "verification_status": "ai_assisted",
+      "sha256": "b3c222560f3f9d42cbfa0fbd1f75e63fc60f40a206903fb080faf876922527f0",
+      "bytes": 285005
     },
     {
       "exam": "upsc",

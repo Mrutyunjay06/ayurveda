@@ -327,9 +327,24 @@ export function computeNextSm2(prevEntry, quality, nowMs = Date.now(), options =
  * - Deduplicates by `event_id` (newest `updated_at` wins; tombstone wins ties)
  * - Drops soft-deleted (`deleted: true`) events
  * - Replays events chronologically per `question_id` using each event's `answer_key_sig`
+ * - When `initialStates` (Map/array of existing `sr_queue` rows) is provided, preserves
+ *   genuine pre-log SM-2 state (either stored `pre_log_state` or a row whose
+ *   `last_reviewed_at` is strictly older than the earliest active `review_log` event)
+ *   so migrated v1/v2 cards do not reset on backup import or post-answer re-rating.
  */
-export function rebuildSrQueueFromReviewLog(events, { examDate = null } = {}) {
+export function rebuildSrQueueFromReviewLog(events, { examDate = null, initialStates = null } = {}) {
   if (!Array.isArray(events) || events.length === 0) return [];
+
+  const seedMap = new Map();
+  if (initialStates instanceof Map) {
+    for (const [k, v] of initialStates.entries()) {
+      if (k && v && typeof v === 'object') seedMap.set(k, v);
+    }
+  } else if (Array.isArray(initialStates)) {
+    for (const v of initialStates) {
+      if (v?.question_id) seedMap.set(v.question_id, v);
+    }
+  }
 
   const byId = new Map();
   for (const ev of events) {
@@ -353,6 +368,38 @@ export function rebuildSrQueueFromReviewLog(events, { examDate = null } = {}) {
     byQuestion.get(ev.question_id).push(ev);
   }
 
+  const pickPreLogSeed = (baseRow, earliestEventMs) => {
+    if (!baseRow || typeof baseRow !== 'object') return null;
+    const stored = baseRow.pre_log_state;
+    if (stored && typeof stored === 'object' && Number.isFinite(stored.reps) && Number.isFinite(stored.interval_days)) {
+      const storedMs = Date.parse(stored.last_reviewed_at || stored.updated_at || '') || 0;
+      if (storedMs > 0 && storedMs < earliestEventMs) {
+        return {
+          reps: stored.reps,
+          interval_days: stored.interval_days,
+          ease_factor: Number.isFinite(stored.ease_factor) ? stored.ease_factor : 2.5,
+          due_at: stored.due_at || null,
+          last_reviewed_at: stored.last_reviewed_at || stored.updated_at || null,
+          answer_key_sig: stored.answer_key_sig || null,
+        };
+      }
+    }
+    if (Number.isFinite(baseRow.reps) && Number.isFinite(baseRow.interval_days)) {
+      const baseMs = Date.parse(baseRow.last_reviewed_at || baseRow.updated_at || '') || 0;
+      if (baseMs > 0 && baseMs < earliestEventMs) {
+        return {
+          reps: baseRow.reps,
+          interval_days: baseRow.interval_days,
+          ease_factor: Number.isFinite(baseRow.ease_factor) ? baseRow.ease_factor : 2.5,
+          due_at: baseRow.due_at || null,
+          last_reviewed_at: baseRow.last_reviewed_at || baseRow.updated_at || null,
+          answer_key_sig: baseRow.answer_key_sig || null,
+        };
+      }
+    }
+    return null;
+  };
+
   const rebuilt = [];
   for (const [questionId, list] of byQuestion.entries()) {
     list.sort((a, b) => {
@@ -361,7 +408,9 @@ export function rebuildSrQueueFromReviewLog(events, { examDate = null } = {}) {
       if (ta !== tb) return ta - tb;
       return String(a.event_id).localeCompare(String(b.event_id));
     });
-    let state = null;
+    const earliestEventMs = Date.parse(list[0].reviewed_at || list[0].updated_at || '') || 0;
+    const preLogSeed = pickPreLogSeed(seedMap.get(questionId), earliestEventMs);
+    let state = preLogSeed ? { ...preLogSeed } : null;
     for (const ev of list) {
       const reviewedMs = Date.parse(ev.reviewed_at || ev.updated_at || '') || Date.now();
       const q = Number.isFinite(ev.quality) ? ev.quality : ev.is_correct ? 4 : 2;
@@ -371,7 +420,9 @@ export function rebuildSrQueueFromReviewLog(events, { examDate = null } = {}) {
       });
     }
     if (state) {
-      rebuilt.push({ question_id: questionId, ...state });
+      const row = { question_id: questionId, ...state };
+      if (preLogSeed) row.pre_log_state = preLogSeed;
+      rebuilt.push(row);
     }
   }
   return rebuilt;

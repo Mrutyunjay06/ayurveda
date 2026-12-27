@@ -629,8 +629,12 @@ export async function replaceReviewLogQuality(
     updated_at: iso,
   });
 
+  const existingSr = await getOne('sr_queue', targetQid);
   const qEvents = (await getAll('review_log')).filter((ev) => ev.question_id === targetQid);
-  const rebuilt = rebuildSrQueueFromReviewLog(qEvents, { examDate });
+  const rebuilt = rebuildSrQueueFromReviewLog(qEvents, {
+    examDate,
+    initialStates: existingSr ? new Map([[targetQid, existingSr]]) : null,
+  });
   const row = rebuilt.find((r) => r.question_id === targetQid);
   if (row) {
     return putOne('sr_queue', row);
@@ -1027,9 +1031,12 @@ export async function importBackup(payload, { mode = 'merge', examDate = null } 
       : nextMaps.settings.get('examDate')?.value || null;
 
   // Rebuild SM-2 sr_queue deterministically from append-only review_log
-  // (preserves legacy v1/v2 sr_queue rows whose question_id has no review_log events)
+  // (preserves legacy v1/v2 sr_queue rows and seeds pre-log state when later events exist)
   const mergedLog = [...nextMaps.review_log.values()];
-  const rebuiltRows = rebuildSrQueueFromReviewLog(mergedLog, { examDate: mergedExamDate });
+  const rebuiltRows = rebuildSrQueueFromReviewLog(mergedLog, {
+    examDate: mergedExamDate,
+    initialStates: nextMaps.sr_queue,
+  });
   for (const row of rebuiltRows) {
     nextMaps.sr_queue.set(row.question_id, row);
   }

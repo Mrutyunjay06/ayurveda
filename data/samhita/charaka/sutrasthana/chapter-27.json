@@ -9184,7 +9184,9 @@
               "term": "ucyate",
               "gloss": "is said"
             }
-          ]
+          ],
+          "drift_status": "major_drift",
+          "drift_note": "Major mūla length drift vs d447494 after SARIT TEI re-import (old 77 vs new 116 Devanagari chars, Δ=39, ratio=0.336); hidden in UI pending recheck."
         }
       }
     },
@@ -9281,7 +9283,9 @@
               "term": "jāta",
               "gloss": "formed"
             }
-          ]
+          ],
+          "drift_status": "major_drift",
+          "drift_note": "Major mūla length drift vs d447494 after SARIT TEI re-import (old 127 vs new 88 Devanagari chars, Δ=39, ratio=0.307); hidden in UI pending recheck."
         }
       }
     },
@@ -18590,10 +18594,10 @@
       "adhyaya": 27,
       "verse_number": "249",
       "sort_order": 249,
-      "sanskrit_devanagari": "नानाद्रव्यात्मकत्वाच्च योगवाहि परं मधु।(=सू.सू.45.142च्द्) इतीक्षुविकृतिप्रायो वर्गोऽयं दशमो मतः॥",
-      "transliteration": "nānādravyātmakatvācca yogavāhi paraṃ madhu/(=Sū.sū.45.142cd) itīkṣuvikṛtiprāyo vargo 'ayaṃ daśamo mataḥ//",
+      "sanskrit_devanagari": "नानाद्रव्यात्मकत्वाच्च योगवाहि परं मधु। इतीक्षुविकृतिप्रायो वर्गोऽयं दशमो मतः॥",
+      "transliteration": "nānādravyātmakatvācca yogavāhi paraṃ madhu/ itīkṣuvikṛtiprāyo vargo 'ayaṃ daśamo mataḥ//",
       "pada_breaks": [
-        "नानाद्रव्यात्मकत्वाच्च योगवाहि परं मधु।(=सू.सू.45.142च्द्) इतीक्षुविकृतिप्रायो वर्गोऽयं दशमो मतः॥"
+        "नानाद्रव्यात्मकत्वाच्च योगवाहि परं मधु। इतीक्षुविकृतिप्रायो वर्गोऽयं दशमो मतः॥"
       ],
       "source_edition": "SARIT TEI carakasamhita.xml (CC BY-SA 3.0) Ca.1.27.249 — draft, pending NSP 1941 print verification",
       "verification_status": "draft",
@@ -18665,7 +18669,8 @@
             }
           ]
         }
-      }
+      },
+      "notes": "SARIT cross-reference note (extracted from inline parenthetical): (=Sū.sū.45.142cd) / (=सू.सू.45.142च्द्)."
     },
     {
       "id": "CS.SU.27.250",

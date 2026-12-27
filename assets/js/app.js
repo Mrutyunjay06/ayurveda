@@ -429,9 +429,17 @@ function openTikaInfoSheet(r) {
 }
 
 function openTranslationInfoSheet(lang, e) {
+  const driftLabel =
+    e.drift_status === 'major_drift'
+      ? 'Major drift — hidden pending recheck'
+      : e.drift_status === 'minor_drift'
+        ? 'Minor drift — draft visible'
+        : '';
   const rows = [
     ['Language', lang.toUpperCase()],
     ['Status', e.verification_status === 'verified' ? 'Verified' : 'Draft — pending review'],
+    ['Drift Flag', driftLabel],
+    ['Drift Note', e.drift_note],
     ['Source', e.source],
     ['Provenance', e.provenance],
     ['Updated', e.updated_at],
@@ -932,13 +940,23 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
     ? trLangs
         .map((lang) => {
           const e = trMap[lang];
+          const hiddenForDrift = e.origin === 'corpus' && e.drift_status === 'major_drift';
           return `<div>
             <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.35rem;">
               <span style="font-size:0.72rem;letter-spacing:0.04em;color:var(--ink-muted);">${escapeHtml(lang.toUpperCase())}</span>
               <button type="button" class="icon-btn verse-info-btn" data-action="tr-info" data-id="${escapeHtml(shloka.id)}" data-lang="${escapeHtml(lang)}" aria-label="Source and status for ${escapeHtml(lang.toUpperCase())} translation">ⓘ</button>
             </div>
-            <div>${escapeHtml(e.text)}</div>
-            ${Array.isArray(e.word_by_word) && e.word_by_word.length ? `<div class="tr-word-by-word" style="margin-top:0.5rem;font-size:0.85rem;">${e.word_by_word.map((w) => `<div><em>${escapeHtml(w.term)}</em> — ${escapeHtml(w.gloss)}</div>`).join('')}</div>` : ''}
+            ${
+              hiddenForDrift
+                ? `<div class="translation-queued">
+                     <div>
+                       <strong style="font-size:0.84rem;">Draft translation hidden pending recheck</strong>
+                       <p style="margin:0.25rem 0 0;color:var(--ink-muted);font-size:0.8rem;">This verse's Sanskrit mūla drifted significantly after the SARIT TEI re-import. The draft translation remains preserved in the corpus JSON until rechecked, or you can save a personal cached translation locally.</p>
+                     </div>
+                   </div>`
+                : `<div>${escapeHtml(e.text)}</div>
+                   ${Array.isArray(e.word_by_word) && e.word_by_word.length ? `<div class="tr-word-by-word" style="margin-top:0.5rem;font-size:0.85rem;">${e.word_by_word.map((w) => `<div><em>${escapeHtml(w.term)}</em> — ${escapeHtml(w.gloss)}</div>`).join('')}</div>` : ''}`
+            }
           </div>`;
         })
         .join('<hr style="border:none;border-top:1px solid var(--hairline);margin:0.75rem 0;">')

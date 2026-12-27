@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T19:35:12.159Z",
+  "generated_at": "2026-12-27T19:51:51.448Z",
   "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/AY-partial/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA/RK/RH/KK) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE); commentary layer data/commentary/ eTexts CC0 1.0 (Chakrapanidatta on all 120 Charaka chapters + Arunadatta on all 120 AH chapters + Hemadri on 49, draft).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL), Rasa Hridaya Tantra 19/19, Kalyanakaraka 25 paricchedas + appendix, Ayurvedasutram chapters 1-5 of 16 (PARTIAL) bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs. Commentary layer (separate, not counted in mula totals): Chakrapanidatta Ayurvedadipika on all 120 Charaka chapters (3,440 records) + Arunadatta Sarvangasundara on all 120 Ashtanga Hridaya chapters (5,797 records) + Hemadri Ayurvedarasayana on 49 chapters (2,226 records), 11,463 draft tika records, eTexts CC0.",
   "granthas": [
@@ -40,8 +40,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-01.json",
               "verse_count": 140,
               "verification_status": "draft",
-              "sha256": "c8f0b88dd9d9d674bf635865c7da42329824d53df7bc61474944d4f24c8b1d3f",
-              "bytes": 384501
+              "sha256": "e2b3fcf360a785c09f413395e17420144c2f7312d0f6b7042f6992663f937ada",
+              "bytes": 384719
             },
             {
               "adhyaya": 2,
@@ -80,8 +80,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-05.json",
               "verse_count": 111,
               "verification_status": "draft",
-              "sha256": "578c2e0deec359be28e1d439b4a1de6b34b4707a344d9bfea5bdda199163c260",
-              "bytes": 307814
+              "sha256": "64044120b6048a0d82cd6aa0ec02f2301b582cf0af69ed173d71f25f10415c51",
+              "bytes": 309335
             },
             {
               "adhyaya": 6,
@@ -100,8 +100,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-07.json",
               "verse_count": 66,
               "verification_status": "draft",
-              "sha256": "16095bd97d9df13eea209402a99fc2857a7c7b70a78e0c3e67f88d1d4506429e",
-              "bytes": 156500
+              "sha256": "4d49feba61049b1d17bcb29a115dd6d69cf9c00a1d905c3d2bc0297cd895549a",
+              "bytes": 156937
             },
             {
               "adhyaya": 8,
@@ -160,8 +160,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-13.json",
               "verse_count": 100,
               "verification_status": "draft",
-              "sha256": "606cb6632d910528f84279ede6279019cb05109aba4467e2afc01298ed58fb31",
-              "bytes": 245309
+              "sha256": "0307271ab91add70c95c7d7b1756bafd6f570c36f5342cc14d08b4ac62dfe1ff",
+              "bytes": 245745
             },
             {
               "adhyaya": 14,
@@ -220,8 +220,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-19.json",
               "verse_count": 9,
               "verification_status": "draft",
-              "sha256": "437ca0bce044219ece03628137ded12b4778b3cd9eda20f2e11491cd6cb7fb5b",
-              "bytes": 80722
+              "sha256": "8399417e843b6ff83e83e1e5e4dd20ac869249b5e3ce71153ad66af70d2a0773",
+              "bytes": 80943
             },
             {
               "adhyaya": 20,
@@ -250,8 +250,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-22.json",
               "verse_count": 44,
               "verification_status": "draft",
-              "sha256": "259a98d9832c2ee6fe1bb1ce7bfaa41c89bc94eddfea40675b36a9738a014f6a",
-              "bytes": 124531
+              "sha256": "c4e35f77b6ccb9a39934f91079c655555d4272283032faa4c210136064f0fab4",
+              "bytes": 124967
             },
             {
               "adhyaya": 23,
@@ -300,8 +300,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-27.json",
               "verse_count": 352,
               "verification_status": "draft",
-              "sha256": "4d05a85d413a103e5b83bac24ada5149ba8578a4c09929becc94edca9966bc9d",
-              "bytes": 1035235
+              "sha256": "71dd574faaad71ebd9ab512945218607b3caf3ff6310b7a7b10fdf48996ed482",
+              "bytes": 1035725
             },
             {
               "adhyaya": 28,
@@ -310,8 +310,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-28.json",
               "verse_count": 48,
               "verification_status": "draft",
-              "sha256": "56c6324978f87844d581ff12009e087823442d8cfd46f9115aaa4e63451d2b11",
-              "bytes": 184609
+              "sha256": "77423245f2a5c1b761f1002026c0ff88b0857701a929363df0dad2ce39dcde84",
+              "bytes": 185044
             },
             {
               "adhyaya": 29,
@@ -330,8 +330,8 @@
               "path": "samhita/charaka/sutrasthana/chapter-30.json",
               "verse_count": 89,
               "verification_status": "draft",
-              "sha256": "cecb78353fdf927d1877927503c9fab15b83ee83a191f3bd877e17e2fcc4e20c",
-              "bytes": 319396
+              "sha256": "e359c66f530e8d428dfa00ecfa9f2217fdde4c234c04518c40638e6c3f3a7472",
+              "bytes": 319835
             }
           ]
         },
@@ -402,8 +402,8 @@
               "path": "samhita/charaka/nidanasthana/chapter-06.json",
               "verse_count": 17,
               "verification_status": "draft",
-              "sha256": "c56271180c1b834ee58e199b891f9439c009fe841abb37a26ffba7f27c4f0b02",
-              "bytes": 192518
+              "sha256": "c40a4c03a768a07ee31fbb1c86f73b723330991728d423010cb3fc3b87d53741",
+              "bytes": 192958
             },
             {
               "adhyaya": 7,
@@ -514,8 +514,8 @@
               "path": "samhita/charaka/vimanasthana/chapter-08.json",
               "verse_count": 157,
               "verification_status": "draft",
-              "sha256": "bebc94b1f11658b939c38d762e6ffed33d865070844cb81c4b6cf3da3fd21e66",
-              "bytes": 973177
+              "sha256": "0213903ab528060120b39939349119aac3389b43e311e73bafc26b7f55170719",
+              "bytes": 973497
             }
           ]
         },
@@ -546,8 +546,8 @@
               "path": "samhita/charaka/sharirasthana/chapter-02.json",
               "verse_count": 48,
               "verification_status": "draft",
-              "sha256": "6614db41e23c9a193786444eb662c5f3a727a86bcc703c8181dd2dab3fb1368b",
-              "bytes": 149339
+              "sha256": "8798ac07014a536ce41b16ff3b26dab5252a5b392add932b1ce8f1a7d717b7e3",
+              "bytes": 149407
             },
             {
               "adhyaya": 3,
@@ -606,8 +606,8 @@
               "path": "samhita/charaka/sharirasthana/chapter-08.json",
               "verse_count": 69,
               "verification_status": "draft",
-              "sha256": "9f8d29dfcced283e387267bde58c0f0eeece01ed4d5cbb9fd6d171247e331c6b",
-              "bytes": 482839
+              "sha256": "698ada5cfcf12a8b891a19bb0fc3f75c8593cf666c6c46a3eb907e557683d3a4",
+              "bytes": 483327
             }
           ]
         },
@@ -760,8 +760,8 @@
               "path": "samhita/charaka/chikitsasthana/chapter-01.json",
               "verse_count": 234,
               "verification_status": "draft",
-              "sha256": "0a40081d4b25122f75336a6e254cb59f494eb82edf2bdc94b02a34ab1866cdf5",
-              "bytes": 792168
+              "sha256": "378d8eafc1b6dea22d5012ca367c529098099a5a953f5002584606318dcea2dd",
+              "bytes": 796755
             },
             {
               "adhyaya": 2,
@@ -770,8 +770,8 @@
               "path": "samhita/charaka/chikitsasthana/chapter-02.json",
               "verse_count": 169,
               "verification_status": "draft",
-              "sha256": "7402277e3f2890bb3b506f68d91ea2642c60d195ddd43259081507fae08fda8a",
-              "bytes": 471251
+              "sha256": "dd3186e95f1541aeeca1de9d2fc287c2a96463aee56d276129153e0c41b47575",
+              "bytes": 473865
             },
             {
               "adhyaya": 3,
@@ -780,8 +780,8 @@
               "path": "samhita/charaka/chikitsasthana/chapter-03.json",
               "verse_count": 346,
               "verification_status": "draft",
-              "sha256": "954eefd755a7e620390913fa4ff7f918d6fa45987e34330f1a5eaeb3c2a792d1",
-              "bytes": 939911
+              "sha256": "649614a9d6c50baebc6288c335e089e82fd8c5278f7a66d2b673fbd0ce42c188",
+              "bytes": 943375
             },
             {
               "adhyaya": 4,
@@ -790,8 +790,8 @@
               "path": "samhita/charaka/chikitsasthana/chapter-04.json",
               "verse_count": 111,
               "verification_status": "draft",
-              "sha256": "1cad78ad094f8a5e92fea9c1c3a1f8146fe3fcfc958accf57ce052e5ce5f5212",
-              "bytes": 314742
+              "sha256": "ee747fba48d7cb0257287b418cae336f147db4160b3e5354ff039d1e1876f944",
+              "bytes": 315396
             },
             {
               "adhyaya": 5,
@@ -810,8 +810,8 @@
               "path": "samhita/charaka/chikitsasthana/chapter-06.json",
               "verse_count": 61,
               "verification_status": "draft",
-              "sha256": "8f54c2cc0edd98267dfe02bb5aac7d528de0a7f533725bb5e63c5cd8b8538707",
-              "bytes": 79410
+              "sha256": "b5d5f048dec9b29341852ddbf3f318615f76469f6f987f25b2cbc146dae6e464",
+              "bytes": 79530
             },
             {
               "adhyaya": 7,
@@ -820,8 +820,8 @@
               "path": "samhita/charaka/chikitsasthana/chapter-07.json",
               "verse_count": 180,
               "verification_status": "draft",
-              "sha256": "cd23ad35f27333d787ecafb93024272859cbe0ded335a9d4360ead2d15434ecb",
-              "bytes": 207551
+              "sha256": "faccb8286e271fc376c3d4fca3119169c3477a4a91595424ef46b73193f82934",
+              "bytes": 207676
             },
             {
               "adhyaya": 8,

@@ -480,8 +480,14 @@ export function validateChapterObject(chapter, context, errors, seenGlobalIds, w
               errors.push(`${tCtx}: word_by_word must be an array of {term, gloss} objects`);
             }
           }
+          if ('drift_status' in entry && !['none', 'minor_drift', 'major_drift'].includes(entry.drift_status)) {
+            errors.push(`${tCtx}: invalid drift_status "${entry.drift_status}"`);
+          }
+          if ('drift_note' in entry && !isNonEmptyString(entry.drift_note)) {
+            errors.push(`${tCtx}: drift_note must be non-empty`);
+          }
           for (const k of Object.keys(entry)) {
-            if (!['text', 'source', 'updated_at', 'verification_status', 'translation_status', 'provenance', 'word_by_word'].includes(k)) {
+            if (!['text', 'source', 'updated_at', 'verification_status', 'translation_status', 'provenance', 'word_by_word', 'drift_status', 'drift_note'].includes(k)) {
               errors.push(`${tCtx}: unexpected field "${k}"`);
             }
           }

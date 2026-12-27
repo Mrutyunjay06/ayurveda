@@ -38,7 +38,8 @@
         "siddhayoga",
         "rasa-ratna-samuccaya",
         "rasarnava",
-        "rasaratnakara"
+        "rasaratnakara",
+        "rasa-hridaya-tantra"
       ]
     },
     "grantha_code": {
@@ -56,7 +57,8 @@
         "SY",
         "RR",
         "RA",
-        "RK"
+        "RK",
+        "RH"
       ]
     },
     "sthana": {
@@ -124,7 +126,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY|RR|RA|RK)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY|RR|RA|RK|RH)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
           },
           "grantha": {
             "type": "string",
@@ -142,7 +144,8 @@
               "siddhayoga",
               "rasa-ratna-samuccaya",
               "rasarnava",
-              "rasaratnakara"
+              "rasaratnakara",
+              "rasa-hridaya-tantra"
             ]
           },
           "sthana": {

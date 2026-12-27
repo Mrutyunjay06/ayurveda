@@ -84,11 +84,11 @@
         "properties": {
           "id": {
             "type": "string",
-            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha", "madhava-nidana", "sharangadhara", "bhela", "bhavaprakasha", "chakradatta", "siddhayoga", "rasa-ratna-samuccaya", "rasarnava", "rasaratnakara"]
+            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha", "madhava-nidana", "sharangadhara", "bhela", "bhavaprakasha", "chakradatta", "siddhayoga", "rasa-ratna-samuccaya", "rasarnava", "rasaratnakara", "rasa-hridaya-tantra"]
           },
           "code": {
             "type": "string",
-            "enum": ["CS", "SS", "AH", "AS", "MN", "SH", "BH", "BP", "CD", "SY", "RR", "RA", "RK"]
+            "enum": ["CS", "SS", "AH", "AS", "MN", "SH", "BH", "BP", "CD", "SY", "RR", "RA", "RK", "RH"]
           },
           "title_en": { "type": "string", "minLength": 1 },
           "title_sanskrit": { "type": "string", "minLength": 1 },

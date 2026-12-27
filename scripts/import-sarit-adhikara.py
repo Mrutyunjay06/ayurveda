@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Convert SARIT TEI Chakradatta / Siddhayoga / Rasa Ratna Samuccaya / Rasarnava / Rasaratnakara to draft chapter JSONs.
+"""Convert SARIT TEI Chakradatta / Siddhayoga / Rasa Ratna Samuccaya / Rasarnava / Rasaratnakara / Rasa Hridaya Tantra to draft chapter JSONs.
 
-Usage: python3 scripts/import-sarit-adhikara.py <chakradatta|siddhayoga|rasaratnasamuccaya|rasaratnasamuccaya-ayuryog|rasarnava|rasaratnakara>
+Usage: python3 scripts/import-sarit-adhikara.py <chakradatta|siddhayoga|rasaratnasamuccaya|rasaratnasamuccaya-ayuryog|rasarnava|rasaratnakara|rasahridayatantra>
 Output: staging/drafts/<grantha>/chapter-XX.json (then scripts/import-samhita.mjs gate per chapter).
 
 Licences verified in TEI headers 2026-12-27:
@@ -54,6 +54,24 @@ Licences verified in TEI headers 2026-12-27:
   number), flagged. Section heads and print footnotes (variant readings)
   go to per-verse notes; upadesha colophons excluded from mula and quoted
   in chapter summary.
+- govindabhagavatpada-rasahrdayatantra.xml: Copyright 2016-2018 SARIT,
+  CC BY-SA 4.0, transcribing Rasahridayatantra of Govindabhagavatpada with
+  Mugdhāvabodhinī commentary of Caturbhuja Miśra, ed. Tryambaka Gurunatha
+  Kale & Daulatarama Rasashastri, Chaukhamba Orientalia, Varanasi 1989
+  (Vidyavilas Ayurveda Series 5); machine-readable version by Oliver
+  Hellwig. Commentary is interleaved as p elements OUTSIDE
+  quote[@type=base-text]; mula is deterministically separable as the lg/l
+  lines inside base-text quotes only (517 lg). Verse segmentation by the
+  GRht_<avabodha>.<verse> references ending mula lines: 513 verses in 19
+  avabodhas. Half-verses split across lg (9.5, 9.7, 9.10, 16.10, 18.9,
+  19.18, marked ab/cd) are rejoined; two lg each carry two verses
+  (3.24+3.25, 9.10cd+9.11) and are split at the reference. 258 editorial
+  topic labels inside base-text quotes/lg go to per-verse notes (4 are
+  avabodha colophons, quoted in chapter summaries; 2 atha- intro labels
+  and 4 heading/intro l lines also to notes, never mula). IAST-native;
+  '+' avagraha marker normalised to ' in transliteration, Devanagari by
+  deterministic transliteration. Single-ardha verses (3.24, 6.3, 11.2, 12.10,
+  13.6, 14.8, 18.57) and 3-line 18.40 retained as sourced, flagged.
 Mula only, draft everywhere, verbatim verse numbers, duplicates ID-suffixed.
 """
 import importlib.util, json, re, sys, unicodedata
@@ -738,10 +756,153 @@ def convert_rasaratnakara():
     assert (total, numbered, unnumbered, prose) == (1040, 950, 90, 17), (total, numbered, unnumbered, prose)
 
 
+RASAHRIDAYA_SOURCE_CH = (
+    "SARIT TEI govindabhagavatpada-rasahrdayatantra.xml (CC BY-SA 4.0; Copyright "
+    "2016-2018 SARIT, github.com/INDOLOGY/SARIT-corpus, retrieved 2026-12-27) "
+    "transcribing Rasahridayatantra of Govindabhagavatpada with Mugdhāvabodhinī "
+    "commentary of Caturbhuja Miśra, ed. Tryambaka Gurunatha Kale and Daulatarama "
+    "Rasashastri, Chaukhamba Orientalia, Varanasi 1989 (Vidyavilas Ayurveda Series 5); "
+    "machine-readable version by Oliver Hellwig; base-text quotes only, interleaved "
+    "Mugdhāvabodhinī commentary excluded; mula IAST as transcribed ('+' avagraha "
+    "marker normalised to '), Devanagari by deterministic transliteration, pada_breaks "
+    "from TEI l lines, verbatim verse numbers from GRht references (ab/cd half-verses "
+    "rejoined, two-verse lg split at the reference); editorial topic labels and "
+    "heading/intro lines moved to per-verse notes, colophons excluded from mula; "
+    "no commentary or translation copied; draft pending 1989 print verification. "
+    "Licensing: mula public domain; SARIT transcription CC BY-SA 4.0.")
+RASAHRIDAYA_SOURCE_V = ("SARIT TEI govindabhagavatpada-rasahrdayatantra.xml "
+    "(CC BY-SA 4.0) — draft, pending 1989 print verification")
+# Heading/intro l lines inside base-text lg that are not mula (verbatim).
+RASAHRIDAYA_HEADING_LINES = {
+    "[Auflösung Pflanzen - amaratva]", "1. svedana>", "2. mardana",
+    "atha satvanirgamamabhidhāsyate /",
+}
+GRHT_REF_RE = re.compile(r"\s*GRht_(\d+)\.(\d+)(ab|cd)?(?:\s*//|\s*/)?\s*$")
+
+def convert_rasahridayatantra():
+    tree = ET.parse(ROOT / "staging/raw/sarit/govindabhagavatpada-rasahrdayatantra.xml")
+    body = tree.getroot().find(f".//{NS}body")
+    divs = body.findall(f"{NS}div")
+    assert [d.get("n") for d in divs] == [str(i) for i in range(1, 20)]
+    assert all(d.get("subtype") == "avabodha" for d in divs)
+    outdir = ROOT / "staging/drafts/rasa-hridaya-tantra"; outdir.mkdir(parents=True, exist_ok=True)
+    total = labels = colophons_n = headings = 0
+    for div in divs:
+        ava = int(div.get("n"))
+        records, pending, colophons = [], [], []
+        cur_lines, cur_notes, cur_lgs = [], [], set()
+        lg_seq = 0
+        lg_verses = {}  # lg_seq -> [verse numbers touched]
+
+        def flush(verse):
+            nonlocal cur_lines, cur_notes, cur_lgs
+            lines = [clean(x.replace("+", "'")) for x in cur_lines]
+            notes = cur_notes[:]
+            if len(lines) != 2:
+                notes.append(f"TEI gives {len(lines)} ardha line(s) for this verse; "
+                             "retained as sourced, not split or renumbered.")
+            if len(cur_lgs) > 1:
+                notes.append("Verse split across TEI lg elements (ab/cd half-verse "
+                             "references); rejoined deterministically at the GRht reference.")
+            pada = [iast_to_devanagari(x.replace("'", "ऽ")) for x in lines]
+            records.append({
+                "id": f"RH.AV.{ava}.{verse}", "grantha": "rasa-hridaya-tantra",
+                "sthana": "avabodha", "adhyaya": ava, "verse_number": str(verse),
+                "sort_order": len(records) + 1, "meter": "Padya",
+                "sanskrit_devanagari": "\n".join(pada),
+                "transliteration": "\n".join(lines), "pada_breaks": pada,
+                "source_edition": RASAHRIDAYA_SOURCE_V, "verification_status": "draft",
+                "_notes": notes, "_lgs": sorted(cur_lgs),
+            })
+            for g in cur_lgs:
+                lg_verses.setdefault(g, []).append(verse)
+            cur_lines, cur_notes, cur_lgs = [], [], set()
+
+        for quote in div.iter(f"{NS}quote"):
+            assert quote.get("type") == "base-text", quote.get("type")
+            for child in quote:
+                tag = child.tag.replace(NS, "")
+                if tag == "label":
+                    text = clean("".join(child.itertext()))
+                    labels += 1
+                    if text.startswith("iti paramahaṃsa"):
+                        colophons.append(text); colophons_n += 1
+                    else:
+                        pending.append(f"Editorial topic/intro label in TEI before verse, "
+                                       f"not mula: {text}")
+                elif tag == "lg":
+                    lg_seq += 1
+                    for sub in child:
+                        stag = sub.tag.replace(NS, "")
+                        if stag == "label":
+                            text = clean("".join(sub.itertext()))
+                            labels += 1
+                            pending.append(f"Editorial topic label in TEI lg, not mula: {text}")
+                            continue
+                        assert stag == "l", (ava, stag)
+                        text = clean("".join(sub.itertext()))
+                        if not text:
+                            pending.append("Empty TEI l element in source ignored.")
+                            continue
+                        if text in RASAHRIDAYA_HEADING_LINES:
+                            headings += 1
+                            pending.append(f"Heading/intro line in TEI lg, not mula: {text}")
+                            continue
+                        if pending:
+                            cur_notes.extend(pending); pending.clear()
+                        m = GRHT_REF_RE.search(text)
+                        if m:
+                            assert int(m.group(1)) == ava, (ava, text)
+                            text = clean(GRHT_REF_RE.sub("", text))
+                        assert text, (ava, lg_seq)
+                        cur_lines.append(text); cur_lgs.add(lg_seq)
+                        if m and m.group(3) != "ab":
+                            flush(int(m.group(2)))
+                        elif m:  # ab half-verse: verse continues in next lg
+                            cur_notes.append(
+                                f"First half marked GRht_{ava}.{m.group(2)}ab in TEI; "
+                                "second half follows in a separate lg.")
+                else:
+                    raise AssertionError((ava, tag))
+        assert not cur_lines and not pending, (ava, cur_lines, pending)
+        assert [int(r["verse_number"]) for r in records] == list(range(1, len(records) + 1)), ava
+        for r in records:
+            shared = [g for g in r.pop("_lgs") if len(lg_verses[g]) > 1]
+            if shared:
+                r["_notes"].append("TEI lg also carries the adjacent verse; split "
+                                   "deterministically at the GRht reference.")
+            r["notes"] = " ".join(r.pop("_notes"))
+        summary = (f"Rasa Hridaya Tantra avabodha {ava} of 19 from SARIT TEI (CC BY-SA 4.0; "
+                   "Kale & Daulatarama, Chaukhamba Orientalia, Varanasi 1989). Draft mula "
+                   "only; Mugdhāvabodhinī commentary excluded, editorial topic labels in "
+                   "per-verse notes.")
+        if colophons:
+            summary += " Colophon excluded from mula, verbatim: " + " ".join(colophons)
+        chapter = {
+            "schema_version": "1.0.0", "grantha": "rasa-hridaya-tantra", "grantha_code": "RH",
+            "sthana": "avabodha", "sthana_code": "AV", "adhyaya": ava,
+            "title_en": f"Avabodha {ava}", "title_sanskrit": f"अवबोधः {ava}",
+            "summary_note": summary, "source_edition": RASAHRIDAYA_SOURCE_CH,
+            "verification_status": "draft", "total_expected_verses": len(records),
+            "is_sample_subset": False, "updated_at": "2026-12-27T00:00:00Z", "shlokas": records,
+        }
+        (outdir / f"chapter-{ava:02d}.json").write_text(
+            unicodedata.normalize("NFC", json.dumps(chapter, ensure_ascii=False, indent=2)) + "\n",
+            encoding="utf-8")
+        total += len(records)
+        print(ava, len(records))
+    print("rasa-hridaya-tantra chapters 19 records", total, "labels", labels,
+          "colophons", colophons_n, "heading lines", headings)
+    assert (total, labels, colophons_n, headings) == (513, 258, 4, 4), \
+        (total, labels, colophons_n, headings)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "rasarnava":
         convert_rasarnava()
     elif sys.argv[1] == "rasaratnakara":
         convert_rasaratnakara()
+    elif sys.argv[1] == "rasahridayatantra":
+        convert_rasahridayatantra()
     else:
         convert(CONFIGS[sys.argv[1]])

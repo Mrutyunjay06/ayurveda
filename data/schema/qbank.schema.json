@@ -52,7 +52,7 @@
           },
           "grantha": {
             "type": ["string", "null"],
-            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha", "bhela", "madhava-nidana", "sharangadhara", "bhavaprakasha", "chakradatta", "siddhayoga", "rasa-ratna-samuccaya", "rasarnava", "rasaratnakara", "modern", null]
+            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha", "bhela", "madhava-nidana", "sharangadhara", "bhavaprakasha", "chakradatta", "siddhayoga", "rasa-ratna-samuccaya", "rasarnava", "rasaratnakara", "rasa-hridaya-tantra", "modern", null]
           },
           "sthana": { "type": ["string", "null"], "pattern": "^[a-z0-9-]+$" },
           "adhyaya": { "type": ["integer", "null"], "minimum": 1 },

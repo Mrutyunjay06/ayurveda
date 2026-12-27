@@ -1174,3 +1174,65 @@ input[type="range"] {
   font-size: 1.25rem;
   margin-top: 0.15rem;
 }
+
+/* ---- v3.32 Home: search + continue reading first, collapsed book groups ---- */
+.home-hero { padding-top: 0.25rem; }
+.home-search { margin-bottom: 0.7rem; }
+.home-title { margin-top: 1.1rem; }
+.search-hit {
+  display: block; width: 100%; text-align: left;
+  padding: 0.75rem 0.95rem; border-radius: var(--radius-md);
+  background: var(--surface-elevated); border: 1px solid var(--hairline);
+}
+.search-hit:hover { border-color: var(--accent-border); }
+.continue-card {
+  display: flex; flex-direction: column; gap: 0.15rem; width: 100%;
+  text-align: left; padding: 0.9rem 1rem; margin-bottom: 0.25rem;
+  border-radius: var(--radius-lg); border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+}
+.continue-card:hover { border-color: var(--accent); }
+.continue-label {
+  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent-text);
+}
+.continue-ref { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; }
+.continue-meta {
+  font-size: 0.82rem; color: var(--ink-secondary); line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+details.grantha-group { border-top: 1px solid var(--hairline); padding: 0.55rem 0; }
+details.grantha-group summary.grantha-group-label {
+  cursor: pointer; list-style: none; display: flex; align-items: center;
+  justify-content: space-between; gap: 0.5rem; margin: 0; padding: 0.3rem 0;
+  min-height: 38px;
+}
+details.grantha-group summary::-webkit-details-marker { display: none; }
+details.grantha-group summary::after { content: '+'; font-family: var(--font-mono); color: var(--ink-muted); }
+details.grantha-group[open] summary::after { content: '−'; }
+.grantha-group-count { text-transform: none; letter-spacing: 0; }
+details.grantha-group .grantha-group-pills { padding: 0.45rem 0 0.35rem; }
+
+/* ---- Desktop (>=1024px): side menu instead of bottom bar ---- */
+@media (min-width: 1024px) {
+  body { padding-bottom: 2rem; padding-left: 13.5rem; }
+  .topbar { margin-left: -13.5rem; padding-left: calc(13.5rem + max(1rem, var(--safe-left))); }
+  .topbar-inner, .app-main { max-width: 72rem; }
+  .bottom-nav {
+    top: 0; bottom: 0; right: auto; width: 13.5rem;
+    border-top: none; border-right: 1px solid var(--hairline);
+    padding: calc(var(--safe-top) + 4.5rem) 0.85rem 1.25rem;
+  }
+  .bottom-nav-inner {
+    max-width: none; height: auto; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .nav-item {
+    flex-direction: row; justify-content: flex-start; gap: 0.65rem;
+    padding: 0.7rem 0.85rem; border-radius: var(--radius-md);
+    font-size: 0.92rem; text-align: left;
+  }
+  .nav-item:hover { background: var(--surface); color: var(--ink); }
+  .nav-item.active { background: var(--accent-soft); }
+  .toast { bottom: 1.5rem; left: calc(50% + 6.75rem); }
+  .sthana-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+}

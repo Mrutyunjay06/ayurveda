@@ -1,7 +1,7 @@
 /**
  * Practice / Exam Prep UI Controller (AyurQuest-style)
  * Supports 5 practice modes, AIAPGET / UPSC / State PSC presets,
- * Mistake Bank, SM-2 Due for Revision queue, Mnemonics, and deep jumps
+ * Mistake Bank, revision-due queue, Mnemonics, and deep jumps
  * back to exact canonical shloka cards inside the Samhita Reader.
  */
 import { loadAllQuestions, cacheQBankOffline } from './qbank.js';
@@ -47,7 +47,7 @@ const MODE_LABELS = {
   sprint: 'Daily Sprint',
   mock: 'Timed Mock Test',
   mistakes: 'Mistake Bank Review',
-  sr: 'SM-2 Revision Queue',
+  sr: 'Revision due',
 };
 
 const OPT_LETTERS = ['A', 'B', 'C', 'D'];
@@ -70,6 +70,35 @@ function stopTimer() {
 
 export function cleanupPracticeTimer() {
   stopTimer();
+}
+
+/* Source-verse refs for a question. Linking data may use shloka_refs
+   (current schema) or linked_verses-style fields added later; entries may
+   be plain refs or {ref}/{id} objects. Absent/empty -> no button. */
+export function getQuestionShlokaRefs(question) {
+  if (!question) return [];
+  const fields = ['shloka_refs', 'linked_verses', 'linked_shlokas', 'source_shloka_refs', 'verse_refs'];
+  const refs = [];
+  for (const field of fields) {
+    const value = question[field];
+    const list = Array.isArray(value) ? value : value ? [value] : [];
+    for (const item of list) {
+      const ref = typeof item === 'string' ? item : item?.ref || item?.id || item?.shloka_ref;
+      if (typeof ref === 'string' && ref.trim() && !refs.includes(ref.trim())) refs.push(ref.trim());
+    }
+  }
+  return refs;
+}
+
+function sourceShlokaButtonsHtml(question, manifest, { primary = true } = {}) {
+  return getQuestionShlokaRefs(question)
+    .map((ref) => {
+      const h = shlokaRefToHash(ref, manifest);
+      return h
+        ? `<button type="button" class="btn ${primary ? 'primary ' : ''}sm" data-jump-ref="${escapeHtml(h)}">See source shloka · ${escapeHtml(ref)}</button>`
+        : '';
+    })
+    .join('');
 }
 
 function shlokaRefToHash(ref, manifest) {
@@ -230,7 +259,7 @@ export async function renderPracticeHub({
       <button type="button" class="dash-card" id="dash-weak">
         <span class="dash-label">Weak / Revision Queue</span>
         <span class="dash-value">${activeMistakes.length + dueSr.length > 0 ? `${activeMistakes.length + dueSr.length} queued` : 'All clear'}</span>
-        <span class="dash-meta">${activeMistakes.length} mistake(s) · ${dueSr.length} SM-2 due</span>
+        <span class="dash-meta">${activeMistakes.length} mistake(s) · ${dueSr.length} revision due</span>
       </button>
     </section>
 
@@ -382,7 +411,7 @@ export async function renderPracticeHub({
   document.getElementById('inp-exam-date')?.addEventListener('change', async (e) => {
     settings.examDate = e.target.value || null;
     await saveSetting('examDate', settings.examDate);
-    showToast(settings.examDate ? `SM-2 intervals capped at ${settings.examDate}.` : 'Cleared target exam date cap.');
+    showToast(settings.examDate ? `Revision will finish by ${settings.examDate}.` : 'Cleared target exam date.');
   });
 
   document.getElementById('chk-exclude-ai')?.addEventListener('change', async (e) => {
@@ -760,7 +789,7 @@ export async function renderPracticeHub({
     });
   });
 
-  // Mistake Bank & SM-2 Due Revision Queue
+  // Mistake Bank & revision-due queue
   document.getElementById('mode-revision')?.addEventListener('click', () => {
     renderMistakeAndSrView(launchArgs, questions, mistakes, dueSr);
   });
@@ -806,13 +835,13 @@ function renderMistakeAndSrView(launchArgs, allQuestions, mistakes, dueSr) {
     <nav class="breadcrumb">
       <button type="button" id="back-practice">Practice Hub</button>
       <span>/</span>
-      <span>Mistake Bank &amp; SM-2</span>
+      <span>Mistakes &amp; revision due</span>
     </nav>
     <section class="library-hero">
-      <p class="eyebrow">Spaced Repetition &amp; Error Log</p>
+      <p class="eyebrow">Revision &amp; error log</p>
       <h1 class="page-title">Revision Queue</h1>
       <div class="row" style="margin-top:0.85rem;">
-        <button type="button" class="btn primary sm" id="btn-run-sr" ${dueSr.length === 0 ? 'disabled' : ''}>Review Due SM-2 (${dueSr.length})</button>
+        <button type="button" class="btn primary sm" id="btn-run-sr" ${dueSr.length === 0 ? 'disabled' : ''}>Review revision due (${dueSr.length})</button>
         <button type="button" class="btn sm" id="btn-run-mistakes" ${active.length === 0 ? 'disabled' : ''}>Retry Active Mistakes (${active.length})</button>
       </div>
     </section>
@@ -832,12 +861,7 @@ function renderMistakeAndSrView(launchArgs, allQuestions, mistakes, dueSr) {
                 <p style="margin:0.4rem 0 0.65rem;font-size:0.9rem;line-height:1.5;">${escapeHtml(q?.prompt || 'Question not in loaded shards')}</p>
                 <div class="row">
                   <button type="button" class="btn sm" data-mark-mastered="${escapeHtml(m.question_id)}">Mark Mastered</button>
-                  ${(m.shloka_refs || [])
-                    .map((ref) => {
-                      const h = shlokaRefToHash(ref, launchArgs.manifest);
-                      return h ? `<button type="button" class="btn ghost sm" data-jump-ref="${escapeHtml(h)}">Open ${escapeHtml(ref)}</button>` : '';
-                    })
-                    .join('')}
+                  ${sourceShlokaButtonsHtml(q || m, launchArgs.manifest, { primary: false })}
                 </div>
               </div>`;
             })
@@ -866,7 +890,7 @@ function renderMistakeAndSrView(launchArgs, allQuestions, mistakes, dueSr) {
     const ids = new Set(dueSr.map((d) => d.question_id));
     const pool = allQuestions.filter((q) => ids.has(q.id));
     if (pool.length === 0) return;
-    startQuizSession({ ...launchArgs, mode: 'sr', preset, questions: pool, title: 'SM-2 Revision', timedMinutes: null });
+    startQuizSession({ ...launchArgs, mode: 'sr', preset, questions: pool, title: 'Revision due', timedMinutes: null });
   });
   document.getElementById('btn-run-mistakes')?.addEventListener('click', () => {
     const ids = new Set(active.map((m) => m.question_id));
@@ -1055,12 +1079,7 @@ async function startQuizSession(ctx) {
               </div>
               <div style="font-size:0.82rem;color:var(--ink-muted);">${escapeHtml(r.question.explanation)}</div>
               <div class="ref-pill-list">
-                ${(r.question.shloka_refs || [])
-                  .map((ref) => {
-                    const h = shlokaRefToHash(ref, ctx.manifest);
-                    return h ? `<button type="button" class="btn ghost sm" data-jump-ref="${escapeHtml(h)}">Jump to ${escapeHtml(ref)}</button>` : '';
-                  })
-                  .join('')}
+                ${sourceShlokaButtonsHtml(r.question, ctx.manifest)}
               </div>
             </div>`;
           })
@@ -1187,16 +1206,11 @@ async function startQuizSession(ctx) {
                    <div><strong>${r.selectedIndex === q.correct_index ? `Correct (${formatMarks(preset.correctMarks)})` : `Incorrect (${formatMarks(preset.wrongMarks)})`}</strong> — ${escapeHtml(q.explanation)}</div>
                    ${q.tika_note ? `<div class="quiz-tika"><strong>Ṭīkā / Verification:</strong> ${escapeHtml(q.tika_note)}</div>` : ''}
                    <div class="ref-pill-list">
-                     ${(q.shloka_refs || [])
-                       .map((ref) => {
-                         const h = shlokaRefToHash(ref, ctx.manifest);
-                         return h ? `<button type="button" class="btn sm" data-jump-ref="${escapeHtml(h)}">Open ${escapeHtml(ref)}</button>` : `<span class="badge">${escapeHtml(ref)}</span>`;
-                       })
-                       .join('')}
+                     ${sourceShlokaButtonsHtml(q, ctx.manifest)}
                      <button type="button" class="btn ghost sm" id="btn-q-mnem">${mnem ? 'Edit Mnemonic' : '+ Mnemonic'}</button>
                    </div>
                    <div class="sr-rating-row">
-                     <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-muted);">SM-2 confidence:</span>
+                     <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-muted);">How sure were you?</span>
                      <button type="button" class="btn sm ${r.ratedQuality === 2 ? 'primary' : ''}" data-sr-q="2">Wrong (2)</button>
                      <button type="button" class="btn sm ${r.ratedQuality === 3 ? 'primary' : ''}" data-sr-q="3">Correct guess (3)</button>
                      <button type="button" class="btn sm ${r.ratedQuality === 4 ? 'primary' : ''}" data-sr-q="4">Correct (4)</button>
@@ -1350,8 +1364,8 @@ async function startQuizSession(ctx) {
               examDate: ctx.settings?.examDate || null,
             });
         r.ratedQuality = quality;
-        const extra = saved.capped_to_exam_date ? ' (capped to exam date)' : saved.key_reset ? ' (reset: key changed)' : '';
-        showToast(`Updated SM-2: ${saved.interval_days} day(s)${extra}.`);
+        const extra = saved.capped_to_exam_date ? ' (brought forward for your exam date)' : saved.key_reset ? ' (restarted: answer key changed)' : '';
+        showToast(`Next revision in ${saved.interval_days} day(s)${extra}.`);
         renderCurrent();
       });
     });

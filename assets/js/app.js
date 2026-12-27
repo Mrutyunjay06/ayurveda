@@ -89,7 +89,7 @@ const state = {
   singleIndex: 0,
   activeVerseRef: '',
   expandedTranslations: new Set(),
-  drawerTabs: new Map(), // verseId -> 'translation' | 'tika' | 'source' | 'linked'
+  drawerTabs: new Map(), // verseId -> 'translation' | 'tika' | 'linked'
   youTab: 'saved', // saved | packs | defaults | backup
   savedTab: 'bookmarks', // bookmarks | notes | mnemonics | recents
   crossSearchFilter: 'ALL',
@@ -248,7 +248,188 @@ function formatIastTitle(title) {
   return IAST_TITLE_MAP[key] || key;
 }
 
-/* ---- View: Library (Grantha Switcher → Sthana Grid) ---- */
+
+/* ---- Research panels (You → Research; kept off Library surfaces) ---- */
+function renderResearchPanels() {
+  return `
+    <details class="info-details" id="cross-search-panel" aria-label="Cross-Samhita search">
+      <summary>Cross-Samhita Search (${state.cachedChapters.size} cached ch)</summary>
+      <div class="info-details-body">
+        <p style="margin:0 0 0.55rem;font-size:0.8rem;color:var(--ink-muted);">Searches cached chapters across all bundled texts without eagerly downloading the full corpus.</p>
+        <div class="row" style="gap:0.35rem;flex-wrap:wrap;margin-bottom:0.55rem;" role="group" aria-label="Filter by Samhita">
+          ${[{ id: 'ALL', label: 'All' }, ...state.manifest.granthas.map((g) => ({ id: g.id, label: g.code }))]
+            .map((f) => `<button type="button" class="btn sm ${state.crossSearchFilter === f.id ? 'primary' : ''}" data-cross-grantha="${escapeHtml(f.id)}">${escapeHtml(f.label)}</button>`)
+            .join('')}
+        </div>
+        <div class="search-bar" style="margin:0 0 0.55rem;">
+          ${ICONS.search}
+          <input type="search" id="cross-samhita-search" class="search-input" placeholder="Search across cached chapters (ref, Devanagari, or IAST)…" autocomplete="off" spellcheck="false" aria-label="Cross-Samhita search" />
+        </div>
+        <div id="cross-search-results" class="search-results" hidden></div>
+      </div>
+    </details>
+
+    <details class="info-details" style="margin-top:0.85rem;" aria-label="Research layer">
+      <summary>Research Layer · Collections (${state.researchCollections.length})</summary>
+      <div class="info-details-body" style="display:grid;gap:0.65rem;">
+        <div style="border:1px solid var(--hairline);border-radius:10px;padding:0.65rem 0.85rem;background:var(--bg);">
+          <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.3rem;">
+            <strong style="font-family:var(--font-serif);font-size:0.94rem;">Saved Research Collections</strong>
+            <span class="badge accent">Local-first</span>
+          </div>
+          ${
+            state.researchCollections.length > 0
+              ? state.researchCollections
+                  .map(
+                    (col) => `<div class="row-between" style="padding:0.35rem 0;border-top:1px solid var(--hairline);gap:0.5rem;flex-wrap:wrap;">
+                      <div style="font-size:0.82rem;"><strong>${escapeHtml(col.title)}</strong> <span style="color:var(--ink-muted);">· ${(col.items || []).length} verse(s)</span></div>
+                      <button type="button" class="btn sm" data-export-col="${escapeHtml(col.id)}">Export JSON</button>
+                    </div>`
+                  )
+                  .join('')
+              : `<p style="margin:0;font-size:0.8rem;color:var(--ink-muted);">No saved research collections yet. Tap the ⓘ on any verse → <strong>+ Collection</strong>.</p>`
+          }
+        </div>
+        ${RESEARCH_LAYER_PLACEHOLDERS.map((pl) => {
+          const comCount = (state.manifest.commentaries || []).reduce((a, c) => a + (c.record_count || 0), 0);
+          const isCom = pl.id === 'commentaries' && comCount > 0;
+          const detail = isCom
+            ? `${comCount} commentary records bundled (draft): ${(state.manifest.commentaries || []).map((c) => `${c.commentator} on ${c.grantha_code}.${c.sthana_code}.${c.adhyaya} (${c.record_count})`).join('; ')}. Open a verse drawer → Tika tab.`
+            : pl.detail;
+          return `<div style="border:1px solid var(--hairline);border-radius:10px;padding:0.65rem 0.85rem;background:var(--bg);">
+            <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.2rem;">
+              <strong style="font-family:var(--font-serif);font-size:0.94rem;">${escapeHtml(pl.title)}</strong>
+              <span class="badge ${isCom ? 'accent' : 'draft'}">${isCom ? 'Pilot bundled' : 'Planned'}</span>
+            </div>
+            <p style="margin:0;font-size:0.8rem;color:var(--ink-muted);line-height:1.45;">${escapeHtml(detail)}</p>
+          </div>`;
+        }).join('')}
+        <p style="margin:0;font-size:0.74rem;color:var(--ink-muted);">Schema spec: <code>docs/research-layer-schema.md</code> · No fabricated commentaries or glossary entries.</p>
+      </div>
+    </details>
+    ${
+      Array.isArray(state.manifest.tiers) && state.manifest.tiers.length > 0
+        ? `<details class="info-details" style="margin-top:0.85rem;" aria-label="About and planned texts">
+             <summary>About &amp; planned texts</summary>
+             <div class="info-details-body"><div style="display:grid;gap:0.6rem;">
+               ${state.manifest.tiers.map((tier) => `<div style="border:1px solid var(--hairline);border-radius:10px;padding:0.65rem 0.85rem;background:var(--bg);">
+                  <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.25rem;">
+                    <strong style="font-family:var(--font-serif);font-size:0.94rem;">${escapeHtml(tier.label)}</strong>
+                    <span class="badge ${tier.status === 'active' ? 'accent' : 'draft'}">${tier.status === 'active' ? 'Active' : 'Planned'}</span>
+                  </div>
+                  <div style="font-size:0.8rem;color:var(--ink-secondary);line-height:1.5;">${tier.works.map((w) => w.status === 'optional' ? `${escapeHtml(w.title_en)} <em>(optional)</em>` : escapeHtml(w.title_en)).join(' · ')}</div>
+                </div>`).join('')}
+             </div></div>
+           </details>`
+        : ''
+    }`;
+}
+
+function wireResearchPanels() {
+  appEl.querySelectorAll('[data-export-col]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const col = state.researchCollections.find((c) => c.id === btn.dataset.exportCol);
+      if (!col) return;
+      downloadJsonPayload(exportResearchCollectionPayload(col), `ayurveda-collection-${col.id}.json`);
+      showToast(`Exported "${col.title}"`);
+    });
+  });
+  const crossInput = document.getElementById('cross-samhita-search');
+  const crossResults = document.getElementById('cross-search-results');
+  const runCrossSearch = async () => {
+    if (!crossInput || !crossResults) return;
+    const q = crossInput.value.trim();
+    if (!q) { crossResults.hidden = true; crossResults.innerHTML = ''; return; }
+    if (!state.crossSearchIndex) {
+      crossResults.hidden = false;
+      crossResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>Indexing ${state.cachedChapters.size} cached chapter(s)…</p></div>`;
+      const loaded = [];
+      for (const g of state.manifest.granthas || []) {
+        for (const st of g.sthanas || []) {
+          for (const chMeta of st.chapters || []) {
+            if (!state.cachedChapters.has(chMeta.path)) continue;
+            try { loaded.push(await loadChapter(chMeta.path, chMeta.sha256)); } catch { /* skip unreadable */ }
+          }
+        }
+      }
+      state.crossSearchIndex = buildSthanaIndex(loaded);
+    }
+    const pool = state.crossSearchFilter === 'ALL'
+      ? state.crossSearchIndex
+      : state.crossSearchIndex.filter((it) => it.grantha === state.crossSearchFilter);
+    const hits = searchSthanaIndex(pool, q, { limit: 30 });
+    crossResults.hidden = false;
+    if (pool.length === 0) {
+      crossResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>No cached chapters in this filter yet. Open a chapter or use <em>Offline Packs</em> in <strong>You</strong> to cache a sthana.</p></div>`;
+      return;
+    }
+    if (hits.length === 0) {
+      crossResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>No matches across ${pool.length} cached shloka(s).</p></div>`;
+      return;
+    }
+    crossResults.innerHTML = hits.map((h) => `<button type="button" class="search-hit" data-cross-jump="#/read/${escapeHtml(h.grantha)}/${escapeHtml(h.sthana)}/${h.adhyaya}/${encodeURIComponent(h.id)}">
+          <div class="row-between" style="width:100%;"><span class="shloka-ref">${escapeHtml(h.id)}</span><span class="badge">${escapeHtml(h.grantha)}</span></div>
+          <div style="font-family:var(--font-shloka);font-size:0.96rem;margin-top:0.2rem;">${highlightMatch(h.devanagari.split('\n')[0], q)}</div>
+        </button>`).join('');
+    crossResults.querySelectorAll('[data-cross-jump]').forEach((b) => b.addEventListener('click', () => navigate(b.dataset.crossJump)));
+  };
+  appEl.querySelectorAll('[data-cross-grantha]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.crossSearchFilter = btn.dataset.crossGrantha;
+      appEl.querySelectorAll('[data-cross-grantha]').forEach((b) => b.classList.toggle('primary', b.dataset.crossGrantha === state.crossSearchFilter));
+      runCrossSearch();
+    });
+  });
+  let crossTimer = null;
+  crossInput?.addEventListener('input', () => { clearTimeout(crossTimer); crossTimer = setTimeout(runCrossSearch, 180); });
+}
+
+/* ---- About this text / verse source sheets (provenance demoted, not deleted) ---- */
+const PARTIAL_GRANTHA_IDS = new Set(['rasaratnakara', 'ayurvedasutram']);
+function openGranthaAboutSheet(g) {
+  const ep = g.edition_provenance || {};
+  const avail = g.sthanas.reduce((a, st) => a + (st.available_chapters || 0), 0);
+  const rows = [
+    ['Author', g.author],
+    ['Chapters bundled', `${avail} of ${g.total_chapters}${PARTIAL_GRANTHA_IDS.has(g.id) ? ' (partial — see description)' : ''}`],
+    ['Primary edition', ep.primary_edition],
+    ['Secondary edition', ep.secondary_edition],
+    ['Year', ep.year],
+    ['Publisher', ep.publisher],
+    ['Verification', ep.verification_note || 'Draft transcription — pending print verification.'],
+  ].filter(([, v]) => v);
+  openSheet(`About · ${formatIastTitle(g.title_en)}`, `
+    <p lang="sa" style="margin:0 0 0.4rem;color:var(--ink-secondary);">${escapeHtml(g.title_sanskrit || '')}</p>
+    ${g.description ? `<p style="margin:0 0 0.85rem;font-size:0.88rem;line-height:1.6;color:var(--ink-secondary);">${escapeHtml(g.description)}</p>` : ''}
+    <div class="kv-list">${rows.map(([k, v]) => `<div class="kv-item"><div class="kv-label">${escapeHtml(k)}</div><div class="kv-val" style="font-size:0.82rem;">${escapeHtml(String(v))}</div></div>`).join('')}</div>
+    <p style="margin:0.85rem 0 0;font-size:0.78rem;color:var(--ink-muted);line-height:1.55;">Draft corpus: sourced mula with per-verse provenance and licence in the data files. Nothing is marked verified until print-checked.</p>`);
+}
+
+function openVerseInfoSheet(shloka, chapter, grantha) {
+  const statusLabel = shloka.verification_status === 'verified' ? 'Verified' : 'Draft';
+  const reviewerText = shloka.reviewer
+    ? `Reviewer: ${escapeHtml(shloka.reviewer)}${shloka.reviewed_at ? ` (${escapeHtml(shloka.reviewed_at)})` : ''}`
+    : 'Reviewer: Unassigned (pending human print-edition review)';
+  openSheet(`Source · ${shloka.id}`, `<div style="font-size:0.84rem;line-height:1.65;color:var(--ink-secondary);">
+      <div style="margin-bottom:0.5rem;"><strong>Status:</strong> ${statusLabel} · <span style="color:var(--ink-muted);">${reviewerText}</span></div>
+      ${shloka.notes ? `<div style="margin-bottom:0.5rem;"><strong>Variant / Critical Notes:</strong> ${escapeHtml(shloka.notes)}</div>` : ''}
+      ${shloka.source_edition ? `<div style="margin-bottom:0.65rem;"><strong>Source &amp; Edition:</strong> ${escapeHtml(shloka.source_edition)}</div>` : (!shloka.notes ? `<div style="color:var(--ink-muted);margin-bottom:0.65rem;">No edition notes recorded for this verse.</div>` : '')}
+      <div class="row" style="gap:0.4rem;flex-wrap:wrap;">
+        <button type="button" class="btn sm" id="verse-info-citation">Copy Citation</button>
+        <button type="button" class="btn sm" id="verse-info-report">Report Error</button>
+        <button type="button" class="btn ghost sm" id="verse-info-collection">+ Collection</button>
+      </div>
+    </div>`);
+  document.getElementById('verse-info-citation')?.addEventListener('click', async () => {
+    const citation = formatVerseCitation(shloka, chapter, grantha);
+    try { await navigator.clipboard.writeText(citation); showToast(`Copied citation for ${shloka.id}`); }
+    catch { openSheet(`Citation · ${shloka.id}`, `<textarea class="textarea" rows="4" readonly>${escapeHtml(citation)}</textarea>`); }
+  });
+  document.getElementById('verse-info-report')?.addEventListener('click', () => openErrorReportSheet(shloka, chapter, grantha));
+  document.getElementById('verse-info-collection')?.addEventListener('click', () => openAddToCollectionSheet(shloka, chapter, grantha));
+}
+
+/* ---- View: Library (grouped texts only) ---- */
 function renderLibrary(route) {
   setActiveNav('library');
   if (route.granthaId) state.selectedGranthaId = route.granthaId;
@@ -257,76 +438,6 @@ function renderLibrary(route) {
   let activeGrantha = granthas.find((g) => g.id === state.selectedGranthaId) || granthas[0];
   state.selectedGranthaId = activeGrantha.id;
 
-  const recentContinue = state.recents[0];
-  const continueHash = recentContinue
-    ? `#/read/${escapeHtml(recentContinue.grantha)}/${escapeHtml(recentContinue.sthana)}/${recentContinue.adhyaya}/${encodeURIComponent(recentContinue.id)}`
-    : '#/read/charaka/sutrasthana/1';
-  const revisionTotal = state.mistakesActiveCount + state.srDueCount;
-
-  const dashboardHtml = `
-    <section class="dash-grid" aria-label="Study next">
-      <button type="button" class="dash-card" data-continue-hash="${continueHash}">
-        <span class="dash-label">Continue Reading</span>
-        <span class="dash-value" style="color:var(--accent-text);">${recentContinue ? escapeHtml(recentContinue.id) : 'CS.SU.1'}</span>
-        <span class="dash-meta">${recentContinue ? escapeHtml(recentContinue.title_en || 'Resume study') : 'Begin Sutrasthana Ch. 1'}</span>
-      </button>
-      <button type="button" class="dash-card" data-continue-hash="#/practice">
-        <span class="dash-label">Daily Set</span>
-        <span class="dash-value">${state.todayAttemptCount > 0 ? `${state.todayAttemptCount} done today` : 'Start sprint'}</span>
-        <span class="dash-meta">${state.streakDays > 0 ? `${state.streakDays}-day local streak` : `${escapeHtml(state.settings.examTrack || 'AIAPGET')} track`}</span>
-      </button>
-      <button type="button" class="dash-card" data-continue-hash="#/practice">
-        <span class="dash-label">Weak / Revision Queue</span>
-        <span class="dash-value">${revisionTotal > 0 ? `${revisionTotal} queued` : 'All clear'}</span>
-        <span class="dash-meta">${state.mistakesActiveCount} mistake(s) · ${state.srDueCount} SM-2 due</span>
-      </button>
-    </section>
-  `;
-
-  const recentSaved = [
-    ...[...state.bookmarks.values()].map((b) => ({
-      kind: 'Bookmark',
-      id: b.id,
-      grantha: b.grantha,
-      sthana: b.sthana,
-      adhyaya: b.adhyaya,
-      excerpt: b.excerpt || '',
-      ts: b.updated_at || b.created_at || '',
-    })),
-    ...[...state.notes.values()].map((n) => ({
-      kind: 'Note',
-      id: n.id,
-      grantha: n.grantha,
-      sthana: n.sthana,
-      adhyaya: n.adhyaya,
-      excerpt: n.body || n.excerpt || '',
-      ts: n.updated_at || '',
-    })),
-  ]
-    .sort((a, b) => b.ts.localeCompare(a.ts))
-    .slice(0, 3);
-
-  const savedPreviewHtml =
-    recentSaved.length > 0
-      ? `<section class="saved-preview" aria-label="Recent bookmarks and notes">
-           <div class="row-between" style="margin-bottom:0.35rem;">
-             <span class="dash-label">Recent Bookmarks &amp; Notes</span>
-             <button type="button" class="btn ghost sm" data-continue-hash="#/bookmarks" style="color:var(--accent-text);">View all</button>
-           </div>
-           ${recentSaved
-             .map(
-               (it) => `<button type="button" class="saved-preview-item" data-continue-hash="#/read/${escapeHtml(it.grantha)}/${escapeHtml(it.sthana)}/${it.adhyaya}/${encodeURIComponent(it.id)}">
-                 <div class="row-between" style="width:100%;">
-                   <span class="shloka-ref">${escapeHtml(it.id)}</span>
-                   <span class="badge">${escapeHtml(it.kind)}</span>
-                 </div>
-                 <span style="font-size:0.82rem;color:var(--ink-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(it.excerpt)}</span>
-               </button>`
-             )
-             .join('')}
-         </section>`
-      : '';
-  const continueHtml = dashboardHtml + savedPreviewHtml;
 
   // Library display grouping (manifest `phase` stays internal data, never shown).
   const LIBRARY_GROUPS = [
@@ -341,7 +452,7 @@ function renderLibrary(route) {
     ayurvedasutram: 'Ayurvedasutram',
   };
   // Works bundled only in part; detail stays in the grantha description inside.
-  const PARTIAL_IDS = new Set(['rasaratnakara', 'ayurvedasutram']);
+  const PARTIAL_IDS = PARTIAL_GRANTHA_IDS;
   const pillHtml = (g) => {
     const isActive = g.id === activeGrantha.id;
     const shortName = DISPLAY_NAMES[g.id] || g.title_en.replace(' Samhita', '');
@@ -414,135 +525,19 @@ function renderLibrary(route) {
       </div>
     </section>
 
-    ${continueHtml}
-
     <section class="grantha-meta">
       <div>
         <p class="grantha-sanskrit">${escapeHtml(activeGrantha.title_sanskrit)}</p>
         <h2>${escapeHtml(formatIastTitle(activeGrantha.title_en))}</h2>
         <p class="grantha-author">${escapeHtml(activeGrantha.author)}</p>
       </div>
-      <div class="edition-chip" title="${escapeHtml(activeGrantha.edition_provenance.verification_note || 'Draft transcription — pending print verification.')}">
-        <span>Draft · Pending print verification</span>
-      </div>
+      <button type="button" class="btn ghost sm" id="btn-about-grantha" aria-label="About this text: edition, licence and provenance">ⓘ About this text</button>
     </section>
 
     <section class="sthana-grid" aria-label="Sthanas">
       ${sthanaCardsHtml}
     </section>
 
-    <details class="info-details" id="cross-search-panel" style="margin-top:1.35rem;" aria-label="Cross-Samhita search">
-      <summary>Cross-Samhita Search (${state.cachedChapters.size} cached ch)</summary>
-      <div class="info-details-body">
-        <p style="margin:0 0 0.55rem;font-size:0.8rem;color:var(--ink-muted);">Searches cached chapters across Brihat Trayi, Aṣṭāṅga Saṅgraha, Mādhava Nidāna, Śārṅgadhara, Bhela &amp; Bhāvaprakāśa Nighaṇṭu without eagerly downloading the full 52.55 MB corpus.</p>
-        <div class="row" style="gap:0.35rem;flex-wrap:wrap;margin-bottom:0.55rem;" role="group" aria-label="Filter by Samhita">
-          ${[
-            { id: 'ALL', label: 'All' },
-            { id: 'charaka', label: 'CS' },
-            { id: 'sushruta', label: 'SS' },
-            { id: 'ashtanga-hridaya', label: 'AH' },
-            { id: 'ashtanga-sangraha', label: 'AS' },
-            { id: 'madhava-nidana', label: 'MN' },
-            { id: 'sharangadhara', label: 'SH' },
-            { id: 'bhela', label: 'BH' },
-            { id: 'bhavaprakasha', label: 'BP' },
-            { id: 'chakradatta', label: 'CD' },
-            { id: 'siddhayoga', label: 'SY' },
-            { id: 'rasa-ratna-samuccaya', label: 'RR' },
-            { id: 'rasarnava', label: 'RA' },
-            { id: 'rasaratnakara', label: 'RK' },
-            { id: 'rasa-hridaya-tantra', label: 'RH' },
-            { id: 'kalyanakaraka', label: 'KK' },
-            { id: 'ayurvedasutram', label: 'AY' },
-          ]
-            .map(
-              (f) =>
-                `<button type="button" class="btn sm ${state.crossSearchFilter === f.id ? 'primary' : ''}" data-cross-grantha="${f.id}">${f.label}</button>`
-            )
-            .join('')}
-        </div>
-        <div class="search-bar" style="margin:0 0 0.55rem;">
-          ${ICONS.search}
-          <input type="search" id="cross-samhita-search" class="search-input" placeholder="Search across cached chapters (ref, Devanagari, or IAST)…" autocomplete="off" spellcheck="false" />
-        </div>
-        <div id="cross-search-results" class="search-results" hidden></div>
-      </div>
-    </details>
-
-    <details class="info-details" style="margin-top:0.85rem;" aria-label="Research layer">
-      <summary>Research Layer · Collections (${state.researchCollections.length})</summary>
-      <div class="info-details-body" style="display:grid;gap:0.65rem;">
-        <div style="border:1px solid var(--hairline);border-radius:10px;padding:0.65rem 0.85rem;background:var(--bg);">
-          <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.3rem;">
-            <strong style="font-family:var(--font-serif);font-size:0.94rem;">Saved Research Collections</strong>
-            <span class="badge accent">Local-first</span>
-          </div>
-          ${
-            state.researchCollections.length > 0
-              ? state.researchCollections
-                  .map(
-                    (col) => `<div class="row-between" style="padding:0.35rem 0;border-top:1px solid var(--hairline);gap:0.5rem;flex-wrap:wrap;">
-                      <div style="font-size:0.82rem;"><strong>${escapeHtml(col.title)}</strong> <span style="color:var(--ink-muted);">· ${(col.items || []).length} verse(s)</span></div>
-                      <button type="button" class="btn sm" data-export-col="${escapeHtml(col.id)}">Export JSON</button>
-                    </div>`
-                  )
-                  .join('')
-              : `<p style="margin:0;font-size:0.8rem;color:var(--ink-muted);">No saved research collections yet. Open any verse drawer → <em>Source &amp; Edition</em> → <strong>+ Collection</strong>.</p>`
-          }
-        </div>
-        ${RESEARCH_LAYER_PLACEHOLDERS.map((p) => {
-          const comCount = (state.manifest.commentaries || []).reduce((a, c) => a + (c.record_count || 0), 0);
-          const isCom = p.id === 'commentaries' && comCount > 0;
-          const detail = isCom
-            ? `${comCount} commentary records bundled (draft): ${(state.manifest.commentaries || []).map((c) => `${c.commentator} on ${c.grantha_code}.${c.sthana_code}.${c.adhyaya} (${c.record_count})`).join('; ')}. Open a verse drawer → Tika tab.`
-            : p.detail;
-          return `<div style="border:1px solid var(--hairline);border-radius:10px;padding:0.65rem 0.85rem;background:var(--bg);">
-            <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.2rem;">
-              <strong style="font-family:var(--font-serif);font-size:0.94rem;">${escapeHtml(p.title)}</strong>
-              <span class="badge ${isCom ? 'accent' : 'draft'}">${isCom ? 'Pilot bundled' : 'Planned'}</span>
-            </div>
-            <p style="margin:0;font-size:0.8rem;color:var(--ink-muted);line-height:1.45;">${escapeHtml(detail)}</p>
-          </div>`;
-        }).join('')}
-        <p style="margin:0;font-size:0.74rem;color:var(--ink-muted);">Schema spec: <code>docs/research-layer-schema.md</code> · No fabricated commentaries or glossary entries.</p>
-      </div>
-    </details>
-
-    ${
-      (Array.isArray(state.manifest.tiers) && state.manifest.tiers.length > 0)
-        ? `<details class="info-details" style="margin-top:0.85rem;" aria-label="About and planned texts">
-             <summary>About &amp; planned texts</summary>
-             <div class="info-details-body">
-               ${
-                 Array.isArray(state.manifest.tiers) && state.manifest.tiers.length > 0
-                   ? `<div style="display:grid;gap:0.6rem;">
-                        ${state.manifest.tiers
-                          .map((tier) => {
-                            const isActive = tier.status === 'active';
-                            return `<div style="border:1px solid var(--hairline);border-radius:10px;padding:0.65rem 0.85rem;background:var(--bg);">
-                              <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.25rem;">
-                                <strong style="font-family:var(--font-serif);font-size:0.94rem;">${escapeHtml(tier.label)}</strong>
-                                <span class="badge ${isActive ? 'accent' : 'draft'}">${isActive ? 'Active' : 'Planned'}</span>
-                              </div>
-                              <div style="font-size:0.8rem;color:var(--ink-secondary);line-height:1.5;">
-                                ${tier.works
-                                  .map((w) =>
-                                    w.status === 'optional'
-                                      ? `${escapeHtml(w.title_en)} <em>(optional)</em>`
-                                      : escapeHtml(w.title_en)
-                                  )
-                                  .join(' · ')}
-                              </div>
-                            </div>`;
-                          })
-                          .join('')}
-                      </div>`
-                   : ''
-               }
-             </div>
-           </details>`
-        : ''
-    }
   `;
 
   wireStatusStrip();
@@ -557,93 +552,7 @@ function renderLibrary(route) {
       navigate(`#/sthana/${activeGrantha.id}/${btn.dataset.sthana}`);
     });
   });
-  appEl.querySelectorAll('[data-continue-hash]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      navigate(btn.dataset.continueHash);
-    });
-  });
-  appEl.querySelectorAll('[data-export-col]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const col = state.researchCollections.find((c) => c.id === btn.dataset.exportCol);
-      if (!col) return;
-      const payload = exportResearchCollectionPayload(col);
-      downloadJsonPayload(payload, `ayurveda-collection-${col.id}.json`);
-      showToast(`Exported "${col.title}"`);
-    });
-  });
-
-  // Cross-Samhita search (indexes cached chapters on demand only)
-  const crossInput = document.getElementById('cross-samhita-search');
-  const crossResults = document.getElementById('cross-search-results');
-  const runCrossSearch = async () => {
-    if (!crossInput || !crossResults) return;
-    const q = crossInput.value.trim();
-    if (!q) {
-      crossResults.hidden = true;
-      crossResults.innerHTML = '';
-      return;
-    }
-    if (!state.crossSearchIndex) {
-      crossResults.hidden = false;
-      crossResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>Indexing ${state.cachedChapters.size} cached chapter(s)…</p></div>`;
-      const loaded = [];
-      for (const g of state.manifest.granthas || []) {
-        for (const st of g.sthanas || []) {
-          for (const chMeta of st.chapters || []) {
-            if (!state.cachedChapters.has(chMeta.path)) continue;
-            try {
-              loaded.push(await loadChapter(chMeta.path, chMeta.sha256));
-            } catch {
-              // Skip unreadable cached entry
-            }
-          }
-        }
-      }
-      state.crossSearchIndex = buildSthanaIndex(loaded);
-    }
-    const pool =
-      state.crossSearchFilter === 'ALL'
-        ? state.crossSearchIndex
-        : state.crossSearchIndex.filter((it) => it.grantha === state.crossSearchFilter);
-    const hits = searchSthanaIndex(pool, q, { limit: 30 });
-    crossResults.hidden = false;
-    if (pool.length === 0) {
-      crossResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>No cached chapters in this filter yet. Open a chapter or use <em>Offline Packs</em> in <strong>You</strong> to cache a sthana.</p></div>`;
-      return;
-    }
-    if (hits.length === 0) {
-      crossResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>No matches across ${pool.length} cached shloka(s).</p></div>`;
-      return;
-    }
-    crossResults.innerHTML = hits
-      .map(
-        (h) => `<button type="button" class="search-hit" data-cross-jump="#/read/${escapeHtml(h.grantha)}/${escapeHtml(h.sthana)}/${h.adhyaya}/${encodeURIComponent(h.id)}">
-          <div class="row-between" style="width:100%;">
-            <span class="shloka-ref">${escapeHtml(h.id)}</span>
-            <span class="badge">${escapeHtml(h.grantha)}</span>
-          </div>
-          <div style="font-family:var(--font-shloka);font-size:0.96rem;margin-top:0.2rem;">${highlightMatch(h.devanagari.split('\n')[0], q)}</div>
-        </button>`
-      )
-      .join('');
-    crossResults.querySelectorAll('[data-cross-jump]').forEach((b) => {
-      b.addEventListener('click', () => navigate(b.dataset.crossJump));
-    });
-  };
-  appEl.querySelectorAll('[data-cross-grantha]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.crossSearchFilter = btn.dataset.crossGrantha;
-      appEl.querySelectorAll('[data-cross-grantha]').forEach((b) =>
-        b.classList.toggle('primary', b.dataset.crossGrantha === state.crossSearchFilter)
-      );
-      runCrossSearch();
-    });
-  });
-  let crossTimer = null;
-  crossInput?.addEventListener('input', () => {
-    clearTimeout(crossTimer);
-    crossTimer = setTimeout(runCrossSearch, 180);
-  });
+  document.getElementById('btn-about-grantha')?.addEventListener('click', () => openGranthaAboutSheet(activeGrantha));
 }
 
 /* ---- View: Sthana (Chapter List + Client-Side Search + Offline Cache) ---- */
@@ -678,7 +587,6 @@ async function renderSthana(granthaId, sthanaId) {
           <div class="chapter-title-en">${escapeHtml(formatIastTitle(meta.title_en))}</div>
           <div class="chapter-title-sa">${escapeHtml(meta.title_sanskrit)}</div>
           <div class="row" style="margin-top:0.35rem;">
-            <span class="badge ${meta.verification_status === 'verified' ? 'accent' : 'draft'}">${escapeHtml(meta.verification_status)}</span>
             <span class="badge">${meta.verse_count} shloka${meta.verse_count === 1 ? '' : 's'}</span>
             ${bookmarkedInCh > 0 ? `<span class="badge accent">${bookmarkedInCh} saved</span>` : ''}
             ${isCached ? `<span class="badge">offline</span>` : ''}
@@ -913,7 +821,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
         .map((lang) => {
           const e = trMap[lang];
           return `<div>
-            <span class="badge accent" style="margin-bottom:0.4rem;">${escapeHtml(lang.toUpperCase())} · ${escapeHtml(e.verification_status || 'cached')}</span>
+            <div style="margin-bottom:0.35rem;font-size:0.72rem;letter-spacing:0.04em;color:var(--ink-muted);">${escapeHtml(lang.toUpperCase())}${e.verification_status && e.verification_status !== 'verified' ? ' · draft' : ''}</div>
             <div>${escapeHtml(e.text)}</div>
             ${Array.isArray(e.word_by_word) && e.word_by_word.length ? `<div class="tr-word-by-word" style="margin-top:0.5rem;font-size:0.85rem;">${e.word_by_word.map((w) => `<div><em>${escapeHtml(w.term)}</em> — ${escapeHtml(w.gloss)}</div>`).join('')}</div>` : ''}
             <div class="tr-source">Source: ${escapeHtml(e.source)}${e.provenance ? ` · ${escapeHtml(e.provenance)}` : ''}</div>
@@ -930,7 +838,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
   const mnemonic = state.mnemonics.get(`shloka::${shloka.id}`);
   const examTagsHtml =
     Array.isArray(shloka.exam_tags) && shloka.exam_tags.length > 0
-      ? shloka.exam_tags.map((t) => `<span class="badge">${escapeHtml(t)}</span>`).join('')
+      ? `<span class="shloka-meter">${shloka.exam_tags.map((t) => escapeHtml(t)).join(' · ')}</span>`
       : '';
   const hooksHtml =
     Array.isArray(shloka.high_yield_hooks) && shloka.high_yield_hooks.length > 0
@@ -949,9 +857,8 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
        </div>`
     : '';
 
-  const statusLabel = shloka.verification_status === 'verified' ? 'Verified' : 'Draft';
-  const drawerTab = state.drawerTabs.get(shloka.id) || 'translation';
-  const hasInfo = Boolean(shloka.source_edition || shloka.notes);
+  const rawDrawerTab = state.drawerTabs.get(shloka.id) || 'translation';
+  const drawerTab = ['translation', 'tika', 'linked'].includes(rawDrawerTab) ? rawDrawerTab : 'translation';
 
   const tikaRecords = (state.currentCommentary || []).filter(
     (r) => Array.isArray(r.verse_refs) && r.verse_refs.includes(shloka.id)
@@ -963,8 +870,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
             <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;margin-bottom:0.35rem;">
               <strong style="font-family:var(--font-serif);">${escapeHtml(r.commentator)}</strong>
               <span style="color:var(--ink-muted);font-size:0.8rem;">${escapeHtml(r.work)}</span>
-              <span class="badge draft">Draft</span>
-              <span class="badge">${escapeHtml(r.alignment_confidence)}${r.verse_refs.length > 1 ? ` · ${escapeHtml(r.verse_refs[0])}–${escapeHtml(r.verse_refs[r.verse_refs.length - 1])}` : ''}</span>
+              <span style="color:var(--ink-muted);font-size:0.72rem;">draft${r.verse_refs.length > 1 ? ` · on ${escapeHtml(r.verse_refs[0])}–${escapeHtml(r.verse_refs[r.verse_refs.length - 1])}` : ''}</span>
             </div>
             <div lang="sa" style="line-height:1.75;">${escapeHtml(r.text_devanagari)}</div>
             ${state.settings.showTransliteration ? `<div class="shloka-translit" style="margin-top:0.4rem;">${escapeHtml(r.text_iast)}</div>` : ''}
@@ -978,23 +884,6 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
   let drawerBody = '';
   if (drawerTab === 'tika') {
     drawerBody = tikaContent;
-  } else if (drawerTab === 'source') {
-    const reviewerText = shloka.reviewer
-      ? `Reviewer: ${escapeHtml(shloka.reviewer)}${shloka.reviewed_at ? ` (${escapeHtml(shloka.reviewed_at)})` : ''}`
-      : 'Reviewer: Unassigned (pending human print-edition review)';
-    drawerBody = `<div class="verse-info-details" style="font-size:0.82rem;line-height:1.6;color:var(--ink-secondary);">
-      <div style="margin-bottom:0.45rem;display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
-        <span class="badge ${shloka.verification_status === 'verified' ? 'accent' : 'draft'}">${statusLabel}</span>
-        <span style="color:var(--ink-muted);font-size:0.75rem;">${reviewerText}</span>
-      </div>
-      ${shloka.notes ? `<div style="margin-bottom:0.5rem;"><strong>Variant / Critical Notes:</strong> ${escapeHtml(shloka.notes)}</div>` : ''}
-      ${shloka.source_edition ? `<div style="margin-bottom:0.65rem;"><strong>Source &amp; Edition:</strong> ${escapeHtml(shloka.source_edition)}</div>` : (!shloka.notes ? `<div style="color:var(--ink-muted);margin-bottom:0.65rem;">No edition notes recorded for this verse.</div>` : '')}
-      <div class="row" style="gap:0.4rem;flex-wrap:wrap;">
-        <button type="button" class="btn sm" data-action="copy-citation" data-id="${escapeHtml(shloka.id)}">Copy Citation</button>
-        <button type="button" class="btn sm" data-action="report-error" data-id="${escapeHtml(shloka.id)}">Report Error</button>
-        <button type="button" class="btn ghost sm" data-action="add-collection" data-id="${escapeHtml(shloka.id)}">+ Collection</button>
-      </div>
-    </div>`;
   } else if (drawerTab === 'linked') {
     drawerBody = `<div style="font-size:0.84rem;line-height:1.55;color:var(--ink-secondary);">
       <p style="margin:0 0 0.65rem;">Practice questions linked to <strong>${escapeHtml(chapter.title_en || `Adhyāya ${chapter.adhyaya}`)}</strong> (filtered by canonical <code>shloka_refs</code> when available).</p>
@@ -1016,7 +905,6 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
       <div class="shloka-ref-group">
         <span class="shloka-ref">${escapeHtml(shloka.id)}</span>
         ${shloka.meter ? `<span class="shloka-meter">· ${escapeHtml(shloka.meter)}</span>` : ''}
-        <span class="badge ${shloka.verification_status === 'verified' ? 'accent' : 'draft'}">${statusLabel}</span>
         ${examTagsHtml}
       </div>
       <div class="shloka-actions">
@@ -1026,6 +914,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
         <button type="button" class="icon-btn ${note ? 'active' : ''}" data-action="note" data-id="${escapeHtml(shloka.id)}" aria-label="Study note">
           ${ICONS.note}
         </button>
+        <button type="button" class="icon-btn verse-info-btn" data-action="verse-info" data-id="${escapeHtml(shloka.id)}" aria-label="Source and edition for ${escapeHtml(shloka.id)}">ⓘ</button>
         <button type="button" class="icon-btn" data-action="copy" data-id="${escapeHtml(shloka.id)}" aria-label="Copy shloka">
           ${ICONS.copy}
         </button>
@@ -1040,7 +929,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
 
     <div class="translation-slot verse-info-details">
       <button type="button" class="translation-toggle" data-action="toggle-tr" data-id="${escapeHtml(shloka.id)}" aria-expanded="${trOpen}">
-        <span>Details · Translation${trLangs.length ? ` (${trLangs.length})` : ''} · Tika${tikaRecords.length ? ` (${tikaRecords.length})` : ''}${hasInfo ? ' · Source' : ''} · Linked Qs</span>
+        <span>Translation${trLangs.length ? ` (${trLangs.length})` : ''} · Tika${tikaRecords.length ? ` (${tikaRecords.length})` : ''} · Linked Qs</span>
         <span>${trOpen ? 'Hide' : 'Show'}</span>
       </button>
       ${
@@ -1049,7 +938,6 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
                <div class="row" role="tablist" aria-label="Verse detail tabs" style="gap:0.35rem;flex-wrap:wrap;margin-bottom:0.75rem;">
                  <button type="button" class="btn sm ${drawerTab === 'translation' ? 'primary' : ''}" data-action="drawer-tab" data-tab="translation" data-id="${escapeHtml(shloka.id)}">Translation${trLangs.length ? ` (${trLangs.length})` : ''}</button>
                  <button type="button" class="btn sm ${drawerTab === 'tika' ? 'primary' : ''}" data-action="drawer-tab" data-tab="tika" data-id="${escapeHtml(shloka.id)}">Tika${tikaRecords.length ? ` (${tikaRecords.length})` : ''}</button>
-                 <button type="button" class="btn sm ${drawerTab === 'source' ? 'primary' : ''}" data-action="drawer-tab" data-tab="source" data-id="${escapeHtml(shloka.id)}">Source &amp; Edition</button>
                  <button type="button" class="btn sm ${drawerTab === 'linked' ? 'primary' : ''}" data-action="drawer-tab" data-tab="linked" data-id="${escapeHtml(shloka.id)}">Linked Qs</button>
                </div>
                ${drawerBody}
@@ -1185,9 +1073,8 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
         <p class="eyebrow">${escapeHtml(grantha.code)}.${escapeHtml(sthana.code)}.${adhyaya}</p>
         <h1 class="reader-title-en">${escapeHtml(formatIastTitle(chapter.title_en))}</h1>
         <p class="reader-title-sa" lang="sa">${escapeHtml(chapter.title_sanskrit)}</p>
+        <p class="chapter-draft-note">${chapter.verification_status === 'verified' ? 'Verified' : 'Draft transcription · pending print verification'} · ${chapter.is_sample_subset ? `Subset (${shlokas.length}${chapter.total_expected_verses ? ` of ~${chapter.total_expected_verses}` : ''})` : `${shlokas.length} shlokas`}</p>
         <div class="reader-meta-row">
-          <span class="badge ${chapter.verification_status === 'verified' ? 'accent' : 'draft'}">${chapter.verification_status === 'verified' ? 'Verified' : 'Draft'}</span>
-          ${chapter.is_sample_subset ? `<span class="badge">Subset (${shlokas.length}${chapter.total_expected_verses ? ` of ~${chapter.total_expected_verses}` : ''})</span>` : `<span class="badge">${shlokas.length} shlokas</span>`}
           <button type="button" class="btn sm ${prog?.completed ? 'primary' : ''}" id="btn-mark-complete">
             ${prog?.completed ? `${ICONS.check} Completed` : 'Mark Chapter Read'}
           </button>
@@ -1465,6 +1352,8 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
         openLocalTranslationSheet(shloka, () =>
           renderReader(grantha.id, sthana.id, chapter.adhyaya, vid)
         );
+      } else if (action === 'verse-info') {
+        openVerseInfoSheet(shloka, chapter, grantha);
       } else if (action === 'copy-citation') {
         const citation = formatVerseCitation(shloka, chapter, grantha);
         try {
@@ -1793,6 +1682,8 @@ async function renderSettings() {
     tabContent = renderSavedStudySection();
   } else if (youTab === 'packs') {
     tabContent = renderOfflinePacksSection(persistState, usageLabel);
+  } else if (youTab === 'research') {
+    tabContent = renderResearchPanels();
   } else if (youTab === 'defaults') {
     tabContent = renderDefaultsSection();
   } else {
@@ -1871,6 +1762,7 @@ async function renderSettings() {
         <button type="button" class="pill-tab ${youTab === 'saved' ? 'active' : ''}" data-you-tab="saved">Saved Study</button>
         <button type="button" class="pill-tab ${youTab === 'packs' ? 'active' : ''}" data-you-tab="packs">Offline Packs</button>
         <button type="button" class="pill-tab ${youTab === 'defaults' ? 'active' : ''}" data-you-tab="defaults">Defaults</button>
+        <button type="button" class="pill-tab ${youTab === 'research' ? 'active' : ''}" data-you-tab="research">Research</button>
         <button type="button" class="pill-tab ${youTab === 'backup' ? 'active' : ''}" data-you-tab="backup">Backup &amp; Data</button>
       </div>
     </section>
@@ -1878,6 +1770,7 @@ async function renderSettings() {
   `;
 
   wireStatusStrip();
+  if (youTab === 'research') wireResearchPanels();
 
   appEl.querySelectorAll('[data-you-tab]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -2262,7 +2155,7 @@ function openAddToCollectionSheet(shloka, chapter, grantha) {
   const cols = state.researchCollections || [];
   openSheet(
     `Save to Collection · ${shloka.id}`,
-    `<p style="font-size:0.82rem;color:var(--ink-muted);line-height:1.5;margin-top:0;">Saved locally in IndexedDB and exportable as JSON from the <em>Research Layer</em> panel on Library.</p>
+    `<p style="font-size:0.82rem;color:var(--ink-muted);line-height:1.5;margin-top:0;">Saved locally in IndexedDB and exportable as JSON from <em>You → Research</em>.</p>
      ${
        cols.length > 0
          ? `<label class="control-label" for="col-existing">Existing Collection</label>
@@ -2365,6 +2258,13 @@ async function renderRoute() {
       showToast,
       renderStatusStrip,
       wireStatusStrip,
+      continueReading: state.recents[0]
+        ? {
+            hash: `#/read/${state.recents[0].grantha}/${state.recents[0].sthana}/${state.recents[0].adhyaya}/${encodeURIComponent(state.recents[0].id)}`,
+            id: state.recents[0].id,
+            meta: state.recents[0].title_en || 'Resume study',
+          }
+        : { hash: '#/read/charaka/sutrasthana/1', id: 'CS.SU.1', meta: 'Begin Sutrasthana Ch. 1' },
     });
   } else if (route.view === 'bookmarks') await renderSaved();
   else if (route.view === 'notes') await renderNotes();

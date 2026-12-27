@@ -176,10 +176,21 @@
 
 .shloka-ref {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  color: var(--accent-text);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+.verse-info-btn {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.chapter-draft-note {
+  margin: 0.35rem 0 0.6rem;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
 }
 
 .shloka-meter {

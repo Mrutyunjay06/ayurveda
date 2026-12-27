@@ -85,30 +85,36 @@ def main():
             assert nav_labels == ["Library", "Practice", "You"], f"Unexpected nav labels: {nav_labels}"
             print("PASS  3-tab bottom nav (Library, Practice, You)")
 
-            # 3) Dashboard strip
+            # 3) Library is grouped texts only; study-next cards live in Practice
+            body_text = page.locator("main#app").inner_text().upper()
+            assert "CONTINUE READING" not in body_text, "Library must not carry dashboard cards"
+            assert "BRIHAT TRAYI" in body_text, "Library grouping missing"
+            page.goto(f"{base_url}/#/practice", wait_until="domcontentloaded")
+            page.wait_for_selector("#dash-continue")
             body_text = page.locator("main#app").inner_text().upper()
             for label in ("Continue Reading", "Daily Set", "Weak / Revision Queue"):
-                assert label.upper() in body_text, f"Missing dashboard card: {label}"
-            print("PASS  Dashboard strip renders Continue Reading, Daily Set, Weak / Revision Queue")
+                assert label.upper() in body_text, f"Missing study-next card: {label}"
+            print("PASS  Library texts-only; Practice study-next strip renders")
 
-            # 4) Wave B Reader drawer (Translation / Source & Edition / Linked Qs)
+            # 4) Reader drawer (Translation / Tika / Linked Qs; source behind info sheet)
             page.goto(f"{base_url}/#/read/charaka/sutrasthana/1", wait_until="domcontentloaded")
             page.wait_for_selector('[data-verse-id="CS.SU.1.1"]')
             card = page.locator('[data-verse-id="CS.SU.1.1"]')
             card.locator('[data-action="toggle-tr"]').click()
             page.wait_for_selector('[data-verse-id="CS.SU.1.1"] [data-action="drawer-tab"][data-tab="translation"]')
             card = page.locator('[data-verse-id="CS.SU.1.1"]')
-            for tab_label in ("Translation", "Source & Edition", "Linked Qs"):
+            for tab_label in ("Translation", "Tika", "Linked Qs"):
                 assert tab_label in card.inner_text(), f"Missing drawer tab: {tab_label}"
-            card.locator('[data-action="drawer-tab"][data-tab="source"]').click()
-            page.wait_for_selector('[data-verse-id="CS.SU.1.1"] [data-action="drawer-tab"][data-tab="source"].primary')
-            card = page.locator('[data-verse-id="CS.SU.1.1"]')
-            assert "Source & Edition:" in card.inner_text() or "Pending print-edition check" in card.inner_text()
+            assert card.locator('[data-action="drawer-tab"][data-tab="source"]').count() == 0
+            card.locator('[data-action="verse-info"]').click()
+            page.wait_for_selector("#verse-info-citation")
+            assert "Source" in page.locator("body").inner_text()
+            page.keyboard.press("Escape")
             card.locator('[data-action="drawer-tab"][data-tab="linked"]').click()
             page.wait_for_selector('[data-verse-id="CS.SU.1.1"] [data-action="chapter-quiz"]')
             card = page.locator('[data-verse-id="CS.SU.1.1"]')
             assert "Open Chapter Micro-Quiz" in card.inner_text()
-            print("PASS  Wave B Reader drawer switches Translation / Source & Edition / Linked Qs")
+            print("PASS  Reader drawer Translation / Tika / Linked Qs + verse info sheet")
 
             # 5) Diacritic-insensitive 'dirgha' search
             page.goto(f"{base_url}/#/sthana/charaka/sutrasthana", wait_until="domcontentloaded")

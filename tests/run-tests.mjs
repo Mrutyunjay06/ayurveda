@@ -1430,9 +1430,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.21.0 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.22.0 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.21.0');
+  assert.equal(exp.app_version, '3.22.0');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -1998,13 +1998,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.21.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.22.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.21.0');
+  assert.equal(dbMod.APP_VERSION, '3.22.0');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2122,9 +2122,10 @@ await test('Milestone 4: 3-tab nav, consolidated You hub, dashboard strip, --ink
   assert.ok(gitignore.includes('staging/sarit-preview/'), '.gitignore must ignore staging/sarit-preview/');
 
   const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
-  assert.ok(appJs.includes('Continue Reading') && appJs.includes('Daily Set') && appJs.includes('Weak / Revision Queue'));
-  assert.ok(appJs.includes('Recent Bookmarks &amp; Notes'));
-  assert.ok(appJs.includes('data-you-tab="saved"') && appJs.includes('data-you-tab="packs"') && appJs.includes('data-you-tab="defaults"') && appJs.includes('data-you-tab="backup"'));
+  const practiceJs2 = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+  assert.ok(practiceJs2.includes('Continue Reading') && practiceJs2.includes('Daily Set') && practiceJs2.includes('Weak / Revision Queue'), 'study-next cards live in Practice');
+  assert.ok(!appJs.includes('dash-grid'), 'Library has no dashboard cards');
+  assert.ok(appJs.includes('data-you-tab="saved"') && appJs.includes('data-you-tab="packs"') && appJs.includes('data-you-tab="defaults"') && appJs.includes('data-you-tab="research"') && appJs.includes('data-you-tab="backup"'));
   assert.ok(appJs.includes('Technical Details (Inspection)'));
 });
 
@@ -2220,7 +2221,10 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
 
   // Wave B Reader drawer tabs
   assert.ok(appJs.includes('data-action="drawer-tab" data-tab="translation"'));
-  assert.ok(appJs.includes('data-action="drawer-tab" data-tab="source"'));
+  assert.ok(appJs.includes('data-action="drawer-tab" data-tab="tika"'));
+  assert.ok(!appJs.includes('data-tab="source"'), 'no Source tab in verse drawer');
+  assert.ok(appJs.includes('data-action="verse-info"') && appJs.includes('openVerseInfoSheet'), 'source behind verse info sheet');
+  assert.ok(appJs.includes('btn-about-grantha') && appJs.includes('openGranthaAboutSheet'), 'About this text sheet');
   assert.ok(appJs.includes('data-action="drawer-tab" data-tab="linked"'));
   assert.ok(appJs.includes('data-action="chapter-quiz"'));
   assert.ok(appJs.includes('Open Chapter Micro-Quiz'));
@@ -2233,12 +2237,12 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.21.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
+await test('v3.22.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.21.0');
+  assert.equal(pkg.version, '3.22.0');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
 
@@ -2517,7 +2521,7 @@ await test('Branch 2: Noto Devanagari bundled, mobile reader tightened, AS visib
   assert.ok(pillsBlock.includes('flex-wrap: wrap') && !swBlock.includes('overflow-x: auto') && !pillsBlock.includes('overflow-x: auto'));
 
   const appSrc = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
-  assert.ok(appSrc.includes('Dīrghañjīvitīyādhyāya') && appSrc.includes('Draft · Pending print verification'));
+  assert.ok(appSrc.includes('Dīrghañjīvitīyādhyāya') && appSrc.includes('Draft transcription · pending print verification'));
 
   const practiceCss = fs.readFileSync(path.join(ROOT, 'assets/css/practice.css'), 'utf8');
   const practiceSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
@@ -2569,9 +2573,9 @@ await test('Branch 3: research-layer-v1 citations, error reports, collections & 
   assert.ok(fs.existsSync(path.join(ROOT, 'docs/research-layer-schema.md')));
 
   const appSrc = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
-  assert.ok(appSrc.includes('data-action="copy-citation"') && appSrc.includes('data-action="report-error"'));
+  assert.ok(appSrc.includes('id="verse-info-citation"') && appSrc.includes('id="verse-info-report"'));
   assert.ok(appSrc.includes('id="cross-samhita-search"') && appSrc.includes('data-cross-grantha'));
-  assert.ok(appSrc.includes('data-action="add-collection"') && appSrc.includes('data-export-col'));
+  assert.ok(appSrc.includes('id="verse-info-collection"') && appSrc.includes('data-export-col'));
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   assert.ok(swSrc.includes('./assets/js/research.js'));
 });

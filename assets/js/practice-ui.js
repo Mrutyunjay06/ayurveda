@@ -150,6 +150,7 @@ export async function renderPracticeHub({
   showToast,
   renderStatusStrip,
   wireStatusStrip,
+  continueReading = null,
 }) {
   stopTimer();
   let qData;
@@ -214,6 +215,24 @@ export async function renderPracticeHub({
     </section>
 
     ${resumeBannerHtml}
+
+    <section class="dash-grid" aria-label="Study next">
+      <button type="button" class="dash-card" id="dash-continue">
+        <span class="dash-label">Continue Reading</span>
+        <span class="dash-value" style="color:var(--accent-text);">${escapeHtml(continueReading?.id || 'CS.SU.1')}</span>
+        <span class="dash-meta">${escapeHtml(continueReading?.meta || 'Begin Sutrasthana Ch. 1')}</span>
+      </button>
+      <button type="button" class="dash-card" id="dash-daily">
+        <span class="dash-label">Daily Set</span>
+        <span class="dash-value">${streak.todayCount > 0 ? `${streak.todayCount} done today` : 'Start sprint'}</span>
+        <span class="dash-meta">${streak.streakDays > 0 ? `${streak.streakDays}-day local streak` : `${escapeHtml(settings.examTrack || 'AIAPGET')} track`}</span>
+      </button>
+      <button type="button" class="dash-card" id="dash-weak">
+        <span class="dash-label">Weak / Revision Queue</span>
+        <span class="dash-value">${activeMistakes.length + dueSr.length > 0 ? `${activeMistakes.length + dueSr.length} queued` : 'All clear'}</span>
+        <span class="dash-meta">${activeMistakes.length} mistake(s) · ${dueSr.length} SM-2 due</span>
+      </button>
+    </section>
 
     <div class="practice-stats">
       <div class="kv-item"><div class="kv-label">Streak</div><div class="kv-val">${streak.streakDays}d</div></div>
@@ -305,6 +324,9 @@ export async function renderPracticeHub({
   `;
 
   wireStatusStrip();
+  document.getElementById('dash-continue')?.addEventListener('click', () => navigate(continueReading?.hash || '#/read/charaka/sutrasthana/1'));
+  document.getElementById('dash-daily')?.addEventListener('click', () => document.getElementById('mode-sprint')?.click());
+  document.getElementById('dash-weak')?.addEventListener('click', () => document.getElementById('mode-revision')?.click());
 
   document.getElementById('btn-resume-mock')?.addEventListener('click', () => {
     if (!activeMock) return;
@@ -345,7 +367,7 @@ export async function renderPracticeHub({
       closeSheet();
       await clearActiveMockSession();
       showToast('Discarded active mock session.');
-      renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
+      renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip, continueReading });
     });
   });
 
@@ -353,7 +375,7 @@ export async function renderPracticeHub({
     btn.addEventListener('click', async () => {
       settings.examTrack = btn.dataset.examPreset;
       await saveSetting('examTrack', settings.examTrack);
-      renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
+      renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip, continueReading });
     });
   });
 
@@ -366,7 +388,7 @@ export async function renderPracticeHub({
   document.getElementById('chk-exclude-ai')?.addEventListener('change', async (e) => {
     settings.excludeAiAssisted = e.target.checked;
     await saveSetting('excludeAiAssisted', settings.excludeAiAssisted);
-    renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
+    renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip, continueReading });
   });
 
   document.getElementById('btn-edit-rules')?.addEventListener('click', () => {
@@ -415,7 +437,7 @@ export async function renderPracticeHub({
       await saveSetting('examRulesOverrides', next);
       closeSheet();
       showToast(`Reset ${preset.label} rules to default.`);
-      renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
+      renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip, continueReading });
     });
     document.getElementById('rule-save')?.addEventListener('click', async () => {
       const c = Number.parseFloat(document.getElementById('rule-correct').value);
@@ -443,7 +465,7 @@ export async function renderPracticeHub({
       await saveSetting('examRulesOverrides', next);
       closeSheet();
       showToast(`Saved ${preset.label} scoring rules.`);
-      renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip });
+      renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip, continueReading });
     });
   });
 

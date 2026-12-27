@@ -84,18 +84,18 @@
         "properties": {
           "id": {
             "type": "string",
-            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha"]
+            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha", "bhela"]
           },
           "code": {
             "type": "string",
-            "enum": ["CS", "SS", "AH", "AS"]
+            "enum": ["CS", "SS", "AH", "AS", "BH"]
           },
           "title_en": { "type": "string", "minLength": 1 },
           "title_sanskrit": { "type": "string", "minLength": 1 },
           "author": { "type": "string", "minLength": 1 },
           "phase": {
             "type": "integer",
-            "enum": [1, 2]
+            "enum": [1, 2, 3]
           },
           "is_brihat_trayi": { "type": "boolean" },
           "description": { "type": "string" },

@@ -29,7 +29,8 @@
         "charaka",
         "sushruta",
         "ashtanga-hridaya",
-        "ashtanga-sangraha"
+        "ashtanga-sangraha",
+        "bhela"
       ]
     },
     "grantha_code": {
@@ -38,7 +39,8 @@
         "CS",
         "SS",
         "AH",
-        "AS"
+        "AS",
+        "BH"
       ]
     },
     "sthana": {
@@ -106,7 +108,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(CS|SS|AH|AS)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+            "pattern": "^(CS|SS|AH|AS|BH)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
           },
           "grantha": {
             "type": "string",
@@ -114,7 +116,8 @@
               "charaka",
               "sushruta",
               "ashtanga-hridaya",
-              "ashtanga-sangraha"
+              "ashtanga-sangraha",
+              "bhela"
             ]
           },
           "sthana": {

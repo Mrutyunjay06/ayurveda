@@ -1,6 +1,6 @@
 # Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
 
-A zero-login, ad-free, offline-capable Progressive Web App (**v3.21.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
+A zero-login, ad-free, offline-capable Progressive Web App (**v3.22.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
 
 ## Core Philosophy ("Original Text First" + Tiered Corpus)
 - **Tier 1 — `brihat_trayi` (`active` — 576 chapters / 34,973 draft shlokas):**
@@ -20,8 +20,8 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.21.0**) designe
 - **Wave A & Wave B UI (v3.4.0):**
   - **Locked header:** `Ayurveda` / `आयुर्वेदोऽमृतानाम्` with calm `#FAF8F5` / `#121212` / `#E86A33` theming (`#B84718` light-mode AA accent text, `#1C1917` dark ink on coral buttons, `#69625B` AA muted text on `--surface`).
   - **Locally bundled fonts:** Variable WOFF2 **Lora** and **JetBrains Mono** (+ SIL OFL 1.1 texts) served from `./assets/fonts/` — zero external Google Fonts requests.
-  - **3-tab primary navigation:** `Library` (with **Dashboard strip**: `Continue Reading`, `Daily Set`, `Weak / Revision Queue` + 3-item recent Bookmarks/Notes preview), `Practice`, and consolidated **`You` hub** (`Saved Study`, `Offline Packs` with selective per-*sthana* cache/remove and exact MB from `manifest.json`, `Defaults`, and `Backup & Data`).
-  - **Wave B Reader drawer:** Per-verse collapsible drawer cleanly separated into **Translation** (draft/queued + local BYO cache), **Tika** (commentary layer), **Source & Edition** (verification status, variant notes, provenance), and **Linked Qs** (`Open Chapter Micro-Quiz`).
+  - **3-tab primary navigation:** `Library` (grouped texts only, with an **ⓘ About this text** sheet per grantha), `Practice` (with **Study-next strip**: `Continue Reading`, `Daily Set`, `Weak / Revision Queue`), and consolidated **`You` hub** (`Saved Study`, `Offline Packs`, `Research` with cross-Samhita search + research collections, with selective per-*sthana* cache/remove and exact MB from `manifest.json`, `Defaults`, and `Backup & Data`).
+  - **Reader drawer:** Per-verse collapsible drawer with **Translation** (draft + local BYO cache), **Tika** (commentary layer), and **Linked Qs** (`Open Chapter Micro-Quiz`); source/edition/provenance lives behind the verse **ⓘ** sheet, with one quiet draft note per chapter.
 - **Zero accounts · Zero ads · Zero trackers:** All study data lives exclusively in IndexedDB (`ayurveda_db` v3, 11 stores) with LWW timestamp merge on **all 11 stores** and portable `v1`/`v2`/`v3` JSON export/import backup.
 
 ## Repository Structure

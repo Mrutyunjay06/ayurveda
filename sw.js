@@ -29,6 +29,12 @@ const APP_SHELL_ASSETS = [
   './assets/fonts/lora-italic-latin-ext.woff2',
   './assets/fonts/jetbrains-mono-latin.woff2',
   './assets/fonts/jetbrains-mono-latin-ext.woff2',
+  './assets/fonts/noto-serif-devanagari-devanagari.woff2',
+  './assets/fonts/noto-serif-devanagari-latin.woff2',
+  './assets/fonts/noto-serif-devanagari-latin-ext.woff2',
+  './assets/fonts/noto-sans-devanagari-devanagari.woff2',
+  './assets/fonts/noto-sans-devanagari-latin.woff2',
+  './assets/fonts/noto-sans-devanagari-latin-ext.woff2',
   './assets/js/app.js',
   './assets/js/corpus.js',
   './assets/js/db.js',
@@ -108,7 +114,7 @@ async function pruneSupersededVersionedEntries(cache, request) {
 function matchAndFetchVersioned(cacheName, request) {
   return caches.open(cacheName).then(async (cache) => {
     // Exact URL match (including ?sha=<sha256>) ensures atomic manifest+shard pairing
-    // while keeping the full 259-chapter corpus lazy/on-demand.
+    // while keeping the full 576-chapter corpus lazy/on-demand.
     const cached = await cache.match(request, { ignoreSearch: false });
     if (cached) return cached;
     try {

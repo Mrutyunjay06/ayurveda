@@ -2445,4 +2445,42 @@ await test('Branch 1: import-samhita.mjs gates staged chapters and unambiguous a
   assert.ok(v106?.sanskrit_devanagari.includes('निःस्नेअतां'), 'excluded AS.SU.3.106 must remain untouched');
 });
 
+await test('Branch 2: Noto Devanagari bundled, mobile reader tightened, AS visible, IAST titles & pending NSP label', () => {
+  const fontsCss = fs.readFileSync(path.join(ROOT, 'assets/css/fonts.css'), 'utf8');
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  const notoFiles = [
+    'assets/fonts/noto-serif-devanagari-devanagari.woff2',
+    'assets/fonts/noto-serif-devanagari-latin.woff2',
+    'assets/fonts/noto-serif-devanagari-latin-ext.woff2',
+    'assets/fonts/noto-sans-devanagari-devanagari.woff2',
+    'assets/fonts/noto-sans-devanagari-latin.woff2',
+    'assets/fonts/noto-sans-devanagari-latin-ext.woff2',
+  ];
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/fonts/licenses/NotoDevanagari-OFL.txt')));
+  for (const rel of notoFiles) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `missing ${rel}`);
+    assert.ok(fontsCss.includes(path.basename(rel)), `fonts.css missing ${rel}`);
+    assert.ok(swSrc.includes(`./${rel}`), `sw.js missing ${rel}`);
+  }
+  assert.ok(swSrc.includes('576-chapter corpus'));
+
+  const readingCss = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
+  assert.ok(readingCss.includes('@media (max-width: 480px)') && readingCss.includes('.reader-header'));
+
+  const appCss = fs.readFileSync(path.join(ROOT, 'assets/css/app.css'), 'utf8');
+  const swBlock = appCss.match(/\.grantha-switcher\s*\{[^}]*\}/)?.[0] || '';
+  assert.ok(swBlock.includes('flex-wrap: wrap') && !swBlock.includes('overflow-x: auto'));
+
+  const appSrc = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appSrc.includes('Dīrghañjīvitīyādhyāya') && appSrc.includes('Draft · Pending print verification'));
+
+  const practiceCss = fs.readFileSync(path.join(ROOT, 'assets/css/practice.css'), 'utf8');
+  const practiceSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+  assert.ok(practiceCss.includes('.mode-cta') && practiceSrc.includes('<span class="mode-cta">Choose chapter →</span>'));
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manifest.json'), 'utf8'));
+  const charaka = manifest.granthas.find((g) => g.id === 'charaka');
+  assert.ok(/pending verification/i.test(charaka.edition_provenance.publisher));
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

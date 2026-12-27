@@ -251,7 +251,7 @@ export async function renderPracticeHub({
         <span class="mono-code">01</span>
         <h3>Chapter Quiz</h3>
         <p>Short quizzes linked directly to chapters you read.</p>
-        <span class="badge accent">Choose chapter →</span>
+        <span class="mode-cta">Choose chapter →</span>
       </button>
 
       <button type="button" class="mode-card" id="mode-drill">

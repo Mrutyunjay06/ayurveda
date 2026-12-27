@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T13:29:38.635Z",
+  "generated_at": "2026-12-27T13:41:11.335Z",
   "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import) and Sushruta Project eTexts CC0 1.0 (MN) (see docs/LICENSING.md and NOTICE).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava Nidana bundled draft 70/70, rest planned), other_samhita (Bhela bundled draft 98/120, rest planned). Checksums auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
@@ -6889,6 +6889,381 @@
       ]
     },
     {
+      "id": "sharangadhara",
+      "code": "SH",
+      "title_en": "Sharangadhara Samhita",
+      "title_sanskrit": "शार्ङ्गधरसंहिता",
+      "author": "Sharangadhara",
+      "phase": 2,
+      "is_brihat_trayi": false,
+      "description": "Laghu Trayi samhita: 32 adhyayas in 3 khandas (Purva 7, Madhyama 12, Uttara 13); adhyaya numbering per-khanda as in the TEI. Draft mula only.",
+      "total_chapters": 32,
+      "edition_provenance": {
+        "primary_edition": "Sushruta Project eTexts TEI sarngadharasamhita-mula.xml (CC0 1.0), CCRAS e-Sharngadhara digitization; TEI header names no print editor or year (open provenance item)",
+        "year": "unknown (not in TEI header)",
+        "publisher": "CCRAS digitization; Sushruta Project eTexts TEI",
+        "verification_note": "Draft transcription of eTexts TEI mula; editorial notes in per-verse notes; print numbering typos/gaps/duplicates retained verbatim; pending print verification. 32 of 32 chapters."
+      },
+      "sthanas": [
+        {
+          "id": "purvakhanda",
+          "code": "PU",
+          "order": 1,
+          "title_en": "Purvakhanda",
+          "title_sanskrit": "पूर्वखण्डम्",
+          "description": "Purvakhanda: 7 adhyayas (paribhasha, bhaishajya, nadi-pariksha, dipana-pachana, kala, ahara-gati, roga-ganana).",
+          "chapter_count": 7,
+          "available_chapters": 7,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Atha manaparibhasadhyayah (Purvakhanda Adhyaya 1)",
+              "title_sanskrit": "अथ मानपरिभाषाध्यायः अध्यायः 1",
+              "path": "samhita/sharangadhara/purvakhanda/chapter-01.json",
+              "verse_count": 62,
+              "verification_status": "draft",
+              "sha256": "48af9bc47772113ea59fade7c2d35237988a034218342a5e5792199e808b145a",
+              "bytes": 77008
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Atha bhaisajyakhyanakadhyayah (Purvakhanda Adhyaya 2)",
+              "title_sanskrit": "अथ भैषज्याख्यानकाध्यायः अध्यायः 2",
+              "path": "samhita/sharangadhara/purvakhanda/chapter-02.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "726b9b9b6792bbb6f24294c7a5c54bcd4b1ec69d79fd264e4d9a094a8ad9afaa",
+              "bytes": 43714
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Atha nadipariksadividhir adhyayah (Purvakhanda Adhyaya 3)",
+              "title_sanskrit": "अथ नाडीपरीक्षादिविधिर् अध्यायः अध्यायः 3",
+              "path": "samhita/sharangadhara/purvakhanda/chapter-03.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "d353aa630dc0578df8a5bf59f8009f573da5418cf446a2f6b6d08bcd4c7a9bd4",
+              "bytes": 33597
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Atha dipanapacanadhyayah (Purvakhanda Adhyaya 4)",
+              "title_sanskrit": "अथ दीपनपाचनाध्यायः अध्यायः 4",
+              "path": "samhita/sharangadhara/purvakhanda/chapter-04.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "de118db6aaadb43a08f13d905458fda060f905b8968d187342588e66bfe8f86d",
+              "bytes": 31779
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Atha kaladikakhyanadhyayah (Purvakhanda Adhyaya 5)",
+              "title_sanskrit": "अथ कलादिकाख्यानाध्यायः अध्यायः 5",
+              "path": "samhita/sharangadhara/purvakhanda/chapter-05.json",
+              "verse_count": 74,
+              "verification_status": "draft",
+              "sha256": "aedf654f021e3ec3120bba8a9207a1563f95f30bb6a440f06903c535c11466e4",
+              "bytes": 89739
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Athaharadigatir adhyayah (Purvakhanda Adhyaya 6)",
+              "title_sanskrit": "अथाहारादिगतिर् अध्यायः अध्यायः 6",
+              "path": "samhita/sharangadhara/purvakhanda/chapter-06.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "1ae6956e365980fab4b1e4649632c5757bb2c7973e12ea5d254a81813fef3896",
+              "bytes": 35544
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Atha rogagananadhyayah (Purvakhanda Adhyaya 7)",
+              "title_sanskrit": "अथ रोगगणनाध्यायः अध्यायः 7",
+              "path": "samhita/sharangadhara/purvakhanda/chapter-07.json",
+              "verse_count": 199,
+              "verification_status": "draft",
+              "sha256": "b7d71cef0c2f4f085faa583c6aac0e809be3c0bc9de9ccd043ec3ca033a9c0f6",
+              "bytes": 242673
+            }
+          ]
+        },
+        {
+          "id": "madhyamakhanda",
+          "code": "MA",
+          "order": 2,
+          "title_en": "Madhyamakhanda",
+          "title_sanskrit": "मध्यमखण्डम्",
+          "description": "Madhyamakhanda: 12 adhyayas (svarasa to rasa-kalpana).",
+          "chapter_count": 12,
+          "available_chapters": 12,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Atha svarasadhyayah (Madhyamakhanda Adhyaya 1)",
+              "title_sanskrit": "अथ स्वरसाध्यायः अध्यायः 1",
+              "path": "samhita/sharangadhara/madhyamakhanda/chapter-01.json",
+              "verse_count": 43,
+              "verification_status": "draft",
+              "sha256": "c10bea57403bd6e19acfc007b1eae63609aea62d6718746c94de505e42467a1f",
+              "bytes": 58150
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Atha kvathakalpanadhyayah (Madhyamakhanda Adhyaya 2)",
+              "title_sanskrit": "अथ क्वाथकल्पनाध्यायः अध्यायः 2",
+              "path": "samhita/sharangadhara/madhyamakhanda/chapter-02.json",
+              "verse_count": 177,
+              "verification_status": "draft",
+              "sha256": "01eb86c5996ab1c713d277cd60e7e77d6c93dfbfac6e3de0ca68fa3a84fef043",
+              "bytes": 223067
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Atha phantadikalpanadhyayah (Madhyamakhanda Adhyaya 3)",
+              "title_sanskrit": "अथ फाण्टादिकल्पनाध्यायः अध्यायः 3",
+              "path": "samhita/sharangadhara/madhyamakhanda/chapter-03.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "d4d4cb48f951ceec9a7ba9bc9c03debc214403d66514987196988f30a99a0a2b",
+              "bytes": 18650
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Atha himakalpanadhyayah (Madhyamakhanda Adhyaya 4)",
+              "title_sanskrit": "अथ हिमकल्पनाध्यायः अध्यायः 4",
+              "path": "samhita/sharangadhara/madhyamakhanda/chapter-04.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "5ab42ed7353801ccbfb60838815442816462a2d6f7e03e30afe2177e17f1363b",
+              "bytes": 13443
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Atha kalkakalpanadhyayah (Madhyamakhanda Adhyaya 5)",
+              "title_sanskrit": "अथ कल्ककल्पनाध्यायः अध्यायः 5",
+              "path": "samhita/sharangadhara/madhyamakhanda/chapter-05.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "0687cb749b8004f48ca5b6ff710706b781f0d2c9f95cb3a4a956f7847ca53ba8",
+              "bytes": 38754
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Atha curnakalpanadhyayah (Madhyamakhanda Adhyaya 6)",
+              "title_sanskrit": "अथ चूर्णकल्पनाध्यायः अध्यायः 6",
+              "path": "samhita/sharangadhara/madhyamakhanda/chapter-06.json",
+              "verse_count": 165,
+              "verification_status": "draft",
+              "sha256": "9276a0f4dffba83fd67739e02f8c00622917683fba34e3f51940ab31f6760edf",
+              "bytes": 204675
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Atha gutikadhikaradhyayah (Madhyamakhanda Adhyaya 7)",
+              "title_sanskrit": "अथ गुटिकाधिकाराध्यायः अध्यायः 7",
+              "path": "samhita/sharangadhara/madhyamakhanda/chapter-07.json",
+              "verse_count": 105,
+              "verification_status": "draft",
+              "sha256": "722d33e01c9dfb7d38eab057472a681768c8aaec9f1a82a001200da282c71f2c",
+              "bytes": 130695
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Atha avalehadhikaradhyayah (Madhyamakhanda Adhyaya 8)",
+              "title_sanskrit": "अथ अवलेहाधिकाराध्यायः अध्यायः 8",
+              "path": "samhita/sharangadhara/madhyamakhanda/chapter-08.json",
+              "verse_count": 48,
+              "verification_status": "draft",
+              "sha256": "9fd3b0f3e51b70b34df15697b8ce985642dee01920146ff8ba5a8d524ac0071c",
+              "bytes": 60973
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Atha tailadhikaradhyayah (Madhyamakhanda Adhyaya 9)",
+              "title_sanskrit": "अथ तैलाधिकाराध्यायः अध्यायः 9",
+              "path": "samhita/sharangadhara/madhyamakhanda/chapter-09.json",
+              "verse_count": 212,
+              "verification_status": "draft",
+              "sha256": "26551e05b7c04589a96407375e8482e0963833e96a6e68087357ddecbdbcd4af",
+              "bytes": 260591
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Atha asavaristakalpanadhyayah (Madhyamakhanda Adhyaya 10)",
+              "title_sanskrit": "अथ आसवारिष्टकल्पनाध्यायः अध्यायः 10",
+              "path": "samhita/sharangadhara/madhyamakhanda/chapter-10.json",
+              "verse_count": 92,
+              "verification_status": "draft",
+              "sha256": "b73b6b83250176d225a0be3e50af11fac89ae428f12dff176c953926c99e3837",
+              "bytes": 115973
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Atha dhatusodhanamaranakalpanadhyayah (Madhyamakhanda Adhyaya 11)",
+              "title_sanskrit": "अथ धातुशोधनमारणकल्पनाध्यायः अध्यायः 11",
+              "path": "samhita/sharangadhara/madhyamakhanda/chapter-11.json",
+              "verse_count": 103,
+              "verification_status": "draft",
+              "sha256": "0226f864d30227b1e162153124b39768ecc9f004a390c86c31c003fb9635e8b7",
+              "bytes": 132228
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Atha rasakalpanadhyayah (Madhyamakhanda Adhyaya 12)",
+              "title_sanskrit": "अथ रसकल्पनाध्यायः अध्यायः 12",
+              "path": "samhita/sharangadhara/madhyamakhanda/chapter-12.json",
+              "verse_count": 293,
+              "verification_status": "draft",
+              "sha256": "2e1fb538a4c1c8daed674ff942f44547bc8357b48a64391b5c362b150b0e0e14",
+              "bytes": 361117
+            }
+          ]
+        },
+        {
+          "id": "uttarakhanda",
+          "code": "UT",
+          "order": 3,
+          "title_en": "Uttarakhanda",
+          "title_sanskrit": "उत्तरखण्डम्",
+          "description": "Uttarakhanda: 13 adhyayas (sneha to netra-karma).",
+          "chapter_count": 13,
+          "available_chapters": 13,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Atha snehadhyayah (Uttarakhanda Adhyaya 1)",
+              "title_sanskrit": "अथ स्नेहाध्यायः अध्यायः 1",
+              "path": "samhita/sharangadhara/uttarakhanda/chapter-01.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "51383b6796db37e2047f948ca05d1adec66dd88956f6480a7ed0e2e20389d29a",
+              "bytes": 49031
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Atha svedavidhir adhyayah (Uttarakhanda Adhyaya 2)",
+              "title_sanskrit": "अथ स्वेदविधिर् अध्यायः अध्यायः 2",
+              "path": "samhita/sharangadhara/uttarakhanda/chapter-02.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "011e80714b327cdaef9f13c345fc4197a6111f47913ce1fc6dca0f4fc1b531f8",
+              "bytes": 47124
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Atha vamanavidhir adhyayah (Uttarakhanda Adhyaya 3)",
+              "title_sanskrit": "अथ वमनविधिर् अध्यायः अध्यायः 3",
+              "path": "samhita/sharangadhara/uttarakhanda/chapter-03.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "c5058fd0a789bef6eab41f3fac3a7c61cad996b1558c4360d43ba7c8705f85bd",
+              "bytes": 45151
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Atha virecanavidhir adhyayah (Uttarakhanda Adhyaya 4)",
+              "title_sanskrit": "अथ विरेचनविधिर् अध्यायः अध्यायः 4",
+              "path": "samhita/sharangadhara/uttarakhanda/chapter-04.json",
+              "verse_count": 49,
+              "verification_status": "draft",
+              "sha256": "ddbdb7968a6e3250d18f9d38297ae2d1481d49722ee8ea2ece2124b5fe8ad2c8",
+              "bytes": 65199
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Atha snehabastividhir adhyayah (Uttarakhanda Adhyaya 5)",
+              "title_sanskrit": "अथ स्नेहबस्तिविधिर् अध्यायः अध्यायः 5",
+              "path": "samhita/sharangadhara/uttarakhanda/chapter-05.json",
+              "verse_count": 51,
+              "verification_status": "draft",
+              "sha256": "8761d53a1867315bb36d5268b5f55e4182d35e88a446dd1d63302ed9a93dfa0c",
+              "bytes": 74511
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Atha niruhabastividhir adhyayah (Uttarakhanda Adhyaya 6)",
+              "title_sanskrit": "अथ निरूहबस्तिविधिर् अध्यायः अध्यायः 6",
+              "path": "samhita/sharangadhara/uttarakhanda/chapter-06.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "ef6bc359fbe1cfd350552ac6b6c4d5fa8e9f8655b673bb846ac49e1a9a4b0b5e",
+              "bytes": 46502
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Atha uttarabastividhir adhyayah (Uttarakhanda Adhyaya 7)",
+              "title_sanskrit": "अथ उत्तरबस्तिविधिर् अध्यायः अध्यायः 7",
+              "path": "samhita/sharangadhara/uttarakhanda/chapter-07.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "e0bea3a38fcfd80827e2b13f7393dbb3c48a1be2e4cd25b048189b7972b577ad",
+              "bytes": 23370
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Atha nasyavidhir adhyayah (Uttarakhanda Adhyaya 8)",
+              "title_sanskrit": "अथ नस्यविधिर् अध्यायः अध्यायः 8",
+              "path": "samhita/sharangadhara/uttarakhanda/chapter-08.json",
+              "verse_count": 63,
+              "verification_status": "draft",
+              "sha256": "520b23c6e5d3441df931c8d83acfbd98c146b7b586ca3c5fa9d561a7ded4d26c",
+              "bytes": 81892
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Atha dhumapanavidhir adhyayah (Uttarakhanda Adhyaya 9)",
+              "title_sanskrit": "अथ धूमपानविधिर् अध्यायः अध्यायः 9",
+              "path": "samhita/sharangadhara/uttarakhanda/chapter-09.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "1ef63494b59b4dad16f0cb8b0aef23fd2738c3cb7ef2de9f64be78c9909459cd",
+              "bytes": 33758
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Atha gandusavidhir adhyayah (Uttarakhanda Adhyaya 10)",
+              "title_sanskrit": "अथ गण्डूषविधिर् अध्यायः अध्यायः 10",
+              "path": "samhita/sharangadhara/uttarakhanda/chapter-10.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "fce192f46bd98618e030ae6af473de46b965da3d7d4faf41c2caf0e7cf58063b",
+              "bytes": 28430
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Atha lepanadividhir adhyayah (Uttarakhanda Adhyaya 11)",
+              "title_sanskrit": "अथ लेपनादिविधिर् अध्यायः अध्यायः 11",
+              "path": "samhita/sharangadhara/uttarakhanda/chapter-11.json",
+              "verse_count": 154,
+              "verification_status": "draft",
+              "sha256": "5edf424fcffb1e5d50383fff5439148b73ae3161c8db8481a88460eb32483262",
+              "bytes": 191154
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Atha raktamoksavidhir adhyayah (Uttarakhanda Adhyaya 12)",
+              "title_sanskrit": "अथ रक्तमोक्षविधिर् अध्यायः अध्यायः 12",
+              "path": "samhita/sharangadhara/uttarakhanda/chapter-12.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "6456eb163a2cbd9a0478ed353c13421e4c2f9449bbcba1cc9001e48b016eb937",
+              "bytes": 58844
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Atha netrakarmavidhir adhyayah (Uttarakhanda Adhyaya 13)",
+              "title_sanskrit": "अथ नेत्रकर्मविधिर् अध्यायः अध्यायः 13",
+              "path": "samhita/sharangadhara/uttarakhanda/chapter-13.json",
+              "verse_count": 129,
+              "verification_status": "draft",
+              "sha256": "fc7800b0b68216aae861bc197f57120c8a7d5f7fdde171073bf490dbfbf126f6",
+              "bytes": 165347
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "bhela",
       "code": "BH",
       "title_en": "Bhela Samhita",
@@ -8022,7 +8397,7 @@
       "id": "laghu_trayi",
       "label": "Laghu Trayi",
       "status": "active",
-      "note": "Madhava Nidana bundled as draft (70/70 chapters, CC0 eTexts TEI); Bhavaprakasha/Sharangdhara Planned / Not yet bundled.",
+      "note": "Madhava Nidana (70/70) and Sharangadhara Samhita (32/32) bundled as draft (CC0 eTexts TEI); Bhavaprakasha Planned / Not yet bundled.",
       "works": [
         {
           "id": "madhava-nidana",
@@ -8038,10 +8413,11 @@
           "note": "Planned / Not yet bundled"
         },
         {
-          "id": "sharangdhara",
-          "title_en": "Sharangdhara Samhita",
-          "status": "planned",
-          "note": "Planned / Not yet bundled"
+          "id": "sharangadhara",
+          "title_en": "Sharangadhara Samhita",
+          "status": "optional",
+          "note": "Bundled draft: 32 chapters, 2,430 records from Sushruta Project eTexts TEI (CC0 1.0); CCRAS digitization, no print editor/year in TEI header.",
+          "phase": 2
         }
       ]
     },

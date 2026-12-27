@@ -12,6 +12,7 @@ const GRANTHA_IAST = {
   'ashtanga-hridaya': 'Aṣṭāṅga Hṛdaya',
   'ashtanga-sangraha': 'Aṣṭāṅga Saṅgraha',
   'madhava-nidana': 'Mādhavanidāna',
+  sharangadhara: 'Śārṅgadharasaṃhitā',
   bhela: 'Bhela Saṃhitā',
 };
 

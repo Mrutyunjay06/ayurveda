@@ -1,6 +1,6 @@
 # Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
 
-A zero-login, ad-free, offline-capable Progressive Web App (**v3.7.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
+A zero-login, ad-free, offline-capable Progressive Web App (**v3.8.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
 
 ## Core Philosophy ("Original Text First" + Tiered Corpus)
 - **Tier 1 — `brihat_trayi` (`active` — 576 chapters / 34,973 draft shlokas):**
@@ -9,9 +9,9 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.7.0**) designed
   - **Ashtanga Hridaya (`AH`):** 120 chapters · 7,726 shlokas (SARIT TEI `CC BY-SA 3.0`; legacy `AH.SU.1.1` demo translation removed when full chapter landed)
   - **Ashtanga Sangraha (`AS`):** 150 chapters · 9,385 shlokas (SARIT TEI `CC BY-SA 3.0`)
   - **Verification status:** All **34,973 shlokas** remain honestly marked `"draft"` pending manual print-edition checks (only a human reviewer can promote status to `"verified"`).
-- **Tier 2 — `laghu_trayi` (`active` for Madhava Nidana):** **Madhava Nidana (`MN`):** 70 chapters · 1,579 draft records (Sushruta Project eTexts TEI mula `CC0 1.0`, NIIMH/CCRAS digitization of Acharya 1955 edition; no sthana division, filed under pseudo-sthana `nidanasthana/NI`; ch. 70 is the visayanukramanika index). Bhavaprakasha, Sharangdhara Samhita (*Planned / Not yet bundled*).
+- **Tier 2 — `laghu_trayi` (`active` for Madhava Nidana & Sharangadhara):** **Madhava Nidana (`MN`):** 70 chapters · 1,579 draft records (Sushruta Project eTexts TEI mula `CC0 1.0`, NIIMH/CCRAS digitization of Acharya 1955 edition; no sthana division, filed under pseudo-sthana `nidanasthana/NI`; ch. 70 is the visayanukramanika index). **Sharangadhara Samhita (`SH`):** 32 chapters · 2,430 draft records (Sushruta Project eTexts TEI mula `CC0 1.0`, CCRAS digitization, no print editor/year in TEI header; 3 khandas Purva 7 / Madhyama 12 / Uttara 13, per-khanda adhyaya numbering). Bhavaprakasha (*Planned / Not yet bundled*).
 - **Tier 3 — `other_samhita` (`active` for Bhela):** **Bhela Samhita (`BH`):** 98 of 120 planned chapters · 2,819 draft shlokas (SARIT TEI `CC BY-SA 3.0`, 1977 Sastri & Sarma edition, single Thanjavur manuscript; missing chapters/lacunae flagged, never renumbered). Kashyapa, Harita, Yogaratnakara, Bhaishajya Ratnavali, Nighantus (*Planned / Not yet bundled*).
-  - **Corpus total:** 744 chapters / 39,371 draft shlokas, 0 verified.
+  - **Corpus total:** 776 chapters / 41,801 draft shlokas, 0 verified.
 - **Exam Prep Engine (AIAPGET / UPSC MO / State PSC):**
   - Shloka-linked Q-Bank (starter prototype: **3 shards / 21 draft questions**; **PYQ schema v2** supports nullable/`"modern"` `grantha`, nullable `sthana`/`adhyaya`, `pyq_occurrences[]`, and default exclusion of `disputed`/`retired` items).
   - Practice modes with **shuffled options** (preserving `original_correct_index` for stable SM-2 signatures), **Clear Response**, **in-app Submit / Replace / Discard confirmation sheets**, **Mistake Bank** (single lucky guess keeps mistakes active; `Wrong (2)` / `Correct guess (3)` post-answer ratings revert mastery to active), **single-event SM-2 replacement** (`replaceReviewLogQuality`), and **write-before-clear** idempotent mock commits.
@@ -36,7 +36,7 @@ ayurveda/
 │   ├── js/{app,corpus,db,search,ui-icons,sw-register,exam-engine,qbank,practice-ui}.js
 │   └── icons/                           # Opaque iOS apple-touch-icon, PWA 192/512/maskable
 ├── data/
-│   ├── manifest.json                    # 744 chapters, tiered metadata, edition provenance, SHA-256
+│   ├── manifest.json                    # 776 chapters, tiered metadata, edition provenance, SHA-256
 │   ├── qbank/                           # Q-Bank manifest + sharded question JSONs (3 shards, 21 Qs)
 │   ├── schema/                          # JSON Schemas (manifest, chapter, backup, qbank, qbank-manifest)
 │   ├── templates/                       # PYQ / tika JSON & CSV authoring templates

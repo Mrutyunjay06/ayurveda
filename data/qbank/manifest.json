@@ -1,9 +1,19 @@
 {
   "schema_version": "1.0.0",
   "qbank_version": "0.1.0",
-  "generated_at": "2026-12-27T14:58:37.937Z",
+  "generated_at": "2026-12-27T17:50:31.391Z",
   "notes": "Starter Q-Bank manifest for AIAPGET, UPSC, and State PSC tracks. SHA-256 checksums and shard counts are maintained by scripts/update-manifest.mjs.",
   "shards": [
+    {
+      "exam": "aiapget",
+      "subject": "pyq-2020",
+      "title": "AIAPGET 2020 · Ayurveda PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/aiapget/pyq-2020.json",
+      "question_count": 120,
+      "verification_status": "ai_assisted",
+      "sha256": "b7aead271822ec455ce5ba7734c2e41658b4b6d46b2f3ed4bb6ed06d3940e528",
+      "bytes": 188654
+    },
     {
       "exam": "aiapget",
       "subject": "pyq-2021",
@@ -13,6 +23,36 @@
       "verification_status": "ai_assisted",
       "sha256": "8409c4960ababf0c5337cad116f1748afd132a51fc5564c5f55ddb8934d31f8d",
       "bytes": 194032
+    },
+    {
+      "exam": "aiapget",
+      "subject": "pyq-2022",
+      "title": "AIAPGET 2022 · Ayurveda PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/aiapget/pyq-2022.json",
+      "question_count": 120,
+      "verification_status": "ai_assisted",
+      "sha256": "2d6321cb4a244e009b01c607627c4a2b16287e5e7ad11d99e97b837737f1f648",
+      "bytes": 195694
+    },
+    {
+      "exam": "aiapget",
+      "subject": "pyq-2024",
+      "title": "AIAPGET 2024 · Ayurveda PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/aiapget/pyq-2024.json",
+      "question_count": 120,
+      "verification_status": "ai_assisted",
+      "sha256": "5e16388bda45e0148081318a1e930749c777525dbad2aa7537d1c7ddfc077b8a",
+      "bytes": 208985
+    },
+    {
+      "exam": "aiapget",
+      "subject": "pyq-2025",
+      "title": "AIAPGET 2025 · Ayurveda PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/aiapget/pyq-2025.json",
+      "question_count": 120,
+      "verification_status": "ai_assisted",
+      "sha256": "f759a96046346fb3cfef407844a39e0b7bac2af26c64f593ef2de70b992bcbcc",
+      "bytes": 204753
     },
     {
       "exam": "aiapget",
@@ -33,6 +73,16 @@
       "verification_status": "mixed",
       "sha256": "e3d09cf691370073e9b3fe2e3b30ead1459d07c99635e0c69309ee21363476c5",
       "bytes": 5653
+    },
+    {
+      "exam": "upsc",
+      "subject": "pyq-2024-rt-ayurveda",
+      "title": "UPSC RT 2024 · Medical Officer (Ayurveda) PYQs (Official Paper + Key, Draft)",
+      "path": "qbank/upsc/pyq-2024-rt-ayurveda.json",
+      "question_count": 150,
+      "verification_status": "ai_assisted",
+      "sha256": "ce651277796192c2e3f9f4195415e793b3c859fc3084b0e3c9461df335ee83a4",
+      "bytes": 245974
     },
     {
       "exam": "upsc",

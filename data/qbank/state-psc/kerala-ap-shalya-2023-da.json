@@ -270,14 +270,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 5,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.5.16"
+      ],
       "prompt": "As per susrutha, choose the correct statement : (i) generally it is advised to take laghu food before surgery. (ii) patients with bhagandara is advised not to take food before sastrakarma, as per susrutha soothra. (iii) snigda seetha agni deepana food is generally advised for vrana rogi. (iv) yavagu is contraindicated 3 days after sastrakarma in asmari.",
       "options": [
         "statement (i) and (iii) only are correct",
@@ -305,6 +307,14 @@
           "q_no": 7,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.5.16",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Abhuktavata karma indications (Sushruta)"
         }
       ]
     },
@@ -485,14 +495,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.13.11"
+      ],
       "prompt": "As per susrutha correct statement about jalouka is (i) savarika jalouka is snigda and is a savisha type jalouka. (ii) alagarda jalouka has maha parswa krishna mukhi and is nirvisha type jalouka. (iii) sankha muki jalouka is sheekhrapayini jalouka and is savisha type jalouka. (iv) karbura jalouka has chinnonnatha kukshi and is nirvisha type.",
       "options": [
         "none of the statements are correct",
@@ -520,6 +532,14 @@
           "q_no": 12,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.13.11",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens alagard, karbur, savis (score 26.7, margin 7.8, grantha named in prompt)"
         }
       ]
     },
@@ -571,14 +591,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 7,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.7.36"
+      ],
       "prompt": "Select the correct statement/statements about complications of sastra karma of asmari as per susrutha : (i) chedana of mutravaha (srotas) will result in mutra poorna vasthi. (ii) chedana of sukla vaha (srotas) will result in klaibya. (iii) chedana of mutravaha (srotas) will result in death. (iv) upaghata of Mushka srotas will result in klaibya.",
       "options": [
         "statements (i), (ii) and (iii) only are correct",
@@ -606,6 +628,14 @@
           "q_no": 14,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.7.36",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens klaiby, mutravah, upaghat (score 25.4, margin 8.8, grantha named in prompt)"
         }
       ]
     },
@@ -700,14 +730,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.14.17"
+      ],
       "prompt": "\"vaasayechainam thaila dronyaam sarpir dronyaam vaa payovrithim ithi\" is typically indicated by susrutha in the context of (i) parisravi udara (ii) prista vamsha bhagnam (iii) nasa sandhana (iv) sadyo vrana.",
       "options": [
         "(i) and (iii) both are correct answers",
@@ -735,6 +767,14 @@
           "q_no": 17,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.14.17",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens parisrav, sarpir, udar (score 24.4, margin 4.2, grantha named in prompt)"
         }
       ]
     },
@@ -1087,14 +1127,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.16.43"
+      ],
       "prompt": "\"Priyangu dhathaki rodra katphalatheenisain dhavam Ethath thailam vipakthavyam .............. vrana ropana\". Susrutha advises this special yoga for ropana in the context of",
       "options": [
         "sadyovrana",
@@ -1122,6 +1164,14 @@
           "q_no": 26,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.16.43",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) advises, dhav, priyang, susruth and answer term(s) asth, vidradh"
         }
       ]
     },
@@ -1474,14 +1524,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 16,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.16.16"
+      ],
       "prompt": "\"Vighattanam diwaswapnam vyaayamam athibhojanam Vyaayam agnisanthapam vaakshramam cha vivarjayeth\" This pathya is specially mentioned by susrutha in the context of",
       "options": [
         "krikaatika chinna",
@@ -1509,6 +1561,14 @@
           "q_no": 35,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.16.16",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens divasvapn, vaksram, vighatt, vivarjayeth, vyayam (score 42.4, margin 21.0, grantha named in prompt)"
         }
       ]
     },
@@ -1689,14 +1749,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.1.96"
+      ],
       "prompt": "\"Navam kapaalika choornam vaidalam sarjanama cha Kaseesam madukam chaiwa ksowdrayuktham pralepayeth\". Sustruth specially advises this yoga for",
       "options": [
         "karna sandhi bandhana",
@@ -1724,6 +1786,14 @@
           "q_no": 40,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.1.96",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kapalik, kasis, navam, pralepayeth, sarjanam (score 37.9, margin 12.5)"
         }
       ]
     },
@@ -2205,14 +2275,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.2.15"
+      ],
       "prompt": "As per susrutha, \"krodhano\" is features found in patients with which variety of arsas ? (i) rakta (ii) pitta (iii) sahaja (iv) vatika",
       "options": [
         "(i) only",
@@ -2240,6 +2312,14 @@
           "q_no": 52,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.2.15",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens krodhano, sahaj (score 16.5, margin 8.9, grantha named in prompt)"
         }
       ]
     },
@@ -2291,14 +2371,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 9,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.9.36"
+      ],
       "prompt": "\"Vikaram shalya bhootho ayam kleshayeth athuro chiram\" is specially mentioned by susrutha as feature of",
       "options": [
         "aganthu vidradhi",
@@ -2327,6 +2409,14 @@
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.9.36",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) athuro, ciram, susruth and answer term(s) asth, vidradh"
+        }
       ]
     },
     {
@@ -2334,14 +2424,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.13.13"
+      ],
       "prompt": "As per susrutha 'Mahaashana' is mentioned typically as feature of ______ jalouka.",
       "options": [
         "krishna",
@@ -2369,6 +2461,14 @@
           "q_no": 55,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.13.13",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) mahasan, susruth and answer term(s) nirvis"
         }
       ]
     },
@@ -2463,14 +2563,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.8.30"
+      ],
       "prompt": "\"aaragwadha nisha kaalachurnam madhu ghritah plutham agravarthi pranihitham vrananaam shodhanam hitham\" Susrutha indicates the mentioned shodhana yoga for the treatment of",
       "options": [
         "apachi vrana",
@@ -2498,6 +2600,14 @@
           "q_no": 58,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.8.30",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens aragvadh, kalacurn, sodh, vran (score 28.8, margin 11.1, grantha named in prompt)"
         }
       ]
     },
@@ -2635,14 +2745,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.18.18"
+      ],
       "prompt": "'Pralipya darvim adha lakshaya vaa pratapthaya swedanamasya karyam\" is specially indicated by surutha for the treatment of",
       "options": [
         "kaphaja granthi",
@@ -2670,6 +2782,14 @@
           "q_no": 62,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.18.18",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens darvim, kary, laks, medo, pralipy, pratapth, svedanam (score 50.5, margin 37.3)"
         }
       ]
     },
@@ -2764,14 +2884,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 17,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.17.33"
+      ],
       "prompt": "Fill with the correct statement for kshara-sutra in arbuda, as per susrutha, \"Arbudadishu cho ulkshipya .......\"",
       "options": [
         "moolae suthram nidapayeth suchibhir dhanurvakthraabhi",
@@ -2799,6 +2921,14 @@
           "q_no": 65,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.17.33",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) arbud, arbudadis, susruth, sutr and answer term(s) sucibhir"
         }
       ]
     },
@@ -3022,14 +3152,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 9,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.9.5"
+      ],
       "prompt": "\"....... sopham shanai ghoram janayathi uchritha bhrisham Mahamoolam rujavantham vritham cha (vaa) apyadhavaayatham\" is specially indicated by susrutha, as feature of",
       "options": [
         "arbuda",
@@ -3057,6 +3189,14 @@
           "q_no": 71,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.9.5",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens mahamul, rujavanth, vidradh (score 23.1, margin 8.0, grantha named in prompt)"
         }
       ]
     },
@@ -3151,14 +3291,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.14.6"
+      ],
       "prompt": "As per susrutha, 'vidarigandhadi siddha ksheera/payas' is indicated for bhojana in (i) vatodara (ii) pittodara (iii) kaphodara (iv) sannipathodara",
       "options": [
         "(i) and (ii) only are correct",
@@ -3186,6 +3328,14 @@
           "q_no": 74,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.14.6",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens payas, pittodar, vidarigandhad (score 21.3, margin 3.5, grantha named in prompt)"
         }
       ]
     },
@@ -3237,14 +3387,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 11,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.11.11"
+      ],
       "prompt": "As per susrutha, the medicine \"tila apamarga kadali palasha yava kalkaja ksharapeyo aavi muthrena .... param\" is specially indicated for",
       "options": [
         "sarkara",
@@ -3272,6 +3424,14 @@
           "q_no": 76,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.11.11",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) apamarg, kadal, kalkaj, ksarapeyo and answer term(s) sarkar"
         }
       ]
     },
@@ -4140,14 +4300,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.8.25"
+      ],
       "prompt": "\"Vaamaneeya owshadhai karyaa parishekascha maathraya\" is specially indicated by susrutha in the context of",
       "options": [
         "parisravi bhagandara",
@@ -4175,6 +4337,14 @@
           "q_no": 97,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.8.25",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kary, parisekasc, vamaniy (score 23.3, margin 8.9, grantha named in prompt)"
         }
       ]
     },
@@ -4269,14 +4439,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 11,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.11.11"
+      ],
       "prompt": "Incorrect statement about kshara preparation as per susrutha is/are (i) madhyama vayasam mushkaka plant has to be selected for kshara preparation. (ii) during kshara preparation tila-nala is also added for burning fire. (iii) 8 types of koshathaki can be used for kshara preparation. (iv) prepared kshara is to be kept in aayasa kumbha.",
       "options": [
         "statements (i) and (ii) only are incorrect",
@@ -4304,6 +4476,14 @@
           "q_no": 100,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key__asst__professor_shalyatantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.11.11",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens kumbh, madhyam, muskak (score 24.0, margin 8.9, grantha named in prompt)"
         }
       ]
     }

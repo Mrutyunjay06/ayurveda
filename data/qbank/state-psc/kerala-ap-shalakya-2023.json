@@ -2248,14 +2248,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 38,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "MN.NI.38.1"
+      ],
       "prompt": "'MushkavatLambathe' is a feature of",
       "options": [
         "Vathika Galaganda",
@@ -2283,6 +2285,14 @@
           "q_no": 53,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-06/final_answer_key__asst__professor_shalakya_tantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-06/final_answer_key__asst__professor_shalakya_tantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "MN.NI.38.1",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) muskavatlambath and answer term(s) galagand, samanyalaksan"
         }
       ]
     },
@@ -2420,14 +2430,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 16,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.16.33"
+      ],
       "prompt": "SushruthaSamhitha explains, (i) DanthaSharkara is DanthanamGunakari (ii) DanthaSharkara is Danthanam Gunahari (iii) Kpaalika is Dashananam Vinashinee (iv) In Dantha Sharkara, Dantha valka loses along with Sharkara",
       "options": [
         "Only (ii) is correct",
@@ -2455,6 +2467,14 @@
           "q_no": 57,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-06/final_answer_key__asst__professor_shalakya_tantra.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-06/final_answer_key__asst__professor_shalakya_tantra.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.16.33",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens danthasarkar, dasan, sarkar, vinas (score 24.8, margin 5.8, grantha named in prompt)"
         }
       ]
     },

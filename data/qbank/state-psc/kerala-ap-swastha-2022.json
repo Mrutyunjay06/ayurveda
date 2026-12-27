@@ -184,14 +184,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 64,
       "subject": "swasthavritta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.64.61"
+      ],
       "prompt": "Sushka dehan pipasaarthan durbalanapi cha... in this conditions Acharya Susruta recommends",
       "options": [
         "Liquid food",
@@ -219,6 +221,14 @@
           "q_no": 5,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/fky_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/fky_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.64.61",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens durbalanap, pipasarth (score 18.2, margin 10.4, grantha named in prompt)"
         }
       ]
     },

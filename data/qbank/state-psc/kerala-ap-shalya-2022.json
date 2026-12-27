@@ -1474,14 +1474,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 2,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.2.37"
+      ],
       "prompt": "Tailadahana and kosabandhana are the treatment of which disease condition in Sushrutha Samhitha?",
       "options": [
         "Medovarti nirgatha udaravrana",
@@ -1509,6 +1511,14 @@
           "q_no": 35,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.2.37",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) kosabandhan, samhith, susruth, tailadahan and answer term(s) cinnavran, sakh"
         }
       ]
     },
@@ -2635,14 +2645,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.13.12"
+      ],
       "prompt": "Which Nirvisha Jalouka is 18 angula length as per Sushrutha Samhitha?",
       "options": [
         "Mooshika",
@@ -2671,6 +2683,14 @@
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key.pdf"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.13.12",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) angul, nirvis, samhith, susruth and answer term(s) savarik"
+        }
       ]
     },
     {
@@ -2678,14 +2698,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 4,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.4.9"
+      ],
       "prompt": "According to Sushrutha Samhitha, worms develops in the site of which Bhagandara?",
       "options": [
         "Sambukavartha",
@@ -2713,6 +2735,14 @@
           "q_no": 63,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.4.9",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) bhagandar, samhith, susruth and answer term(s) unmarg"
         }
       ]
     },
@@ -3323,14 +3353,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 12,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.12.10"
+      ],
       "prompt": "Treatment mentioned in Tilakalaka as per Sushrutha Samhitha",
       "options": [
         "Chedana, Kshara Karma, Agnikarma",
@@ -3358,6 +3390,14 @@
           "q_no": 78,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.12.10",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) samhith, susruth, tilakalak and answer term(s) agnikarm, cedan"
         }
       ]
     },

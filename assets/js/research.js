@@ -11,6 +11,7 @@ const GRANTHA_IAST = {
   sushruta: 'Suśruta Saṃhitā',
   'ashtanga-hridaya': 'Aṣṭāṅga Hṛdaya',
   'ashtanga-sangraha': 'Aṣṭāṅga Saṅgraha',
+  bhela: 'Bhela Saṃhitā',
 };
 
 const STHANA_IAST = {

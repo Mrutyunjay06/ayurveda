@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T11:49:36.715Z",
-  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS) and Charaka caraka.net/CSO review pending (see docs/LICENSING.md and NOTICE).",
-  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), and other_samhita (planned / not yet bundled). Checksums and chapter entries are auto-maintained by scripts/update-manifest.mjs.",
+  "generated_at": "2026-12-27T13:03:31.194Z",
+  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import) (see docs/LICENSING.md and NOTICE).",
+  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), other_samhita (Bhela bundled draft 98/120, rest planned). Checksums auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
     {
       "id": "charaka",
@@ -6156,6 +6156,1101 @@
           ]
         }
       ]
+    },
+    {
+      "id": "bhela",
+      "code": "BH",
+      "title_en": "Bhela Samhita",
+      "title_sanskrit": "भेलसंहिता",
+      "author": "Bhela (Atreya school)",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Atreya-school Samhita surviving in a single incomplete Thanjavur manuscript: 98 of 120 planned chapters preserved, lacunae flagged, draft mula only.",
+      "total_chapters": 120,
+      "edition_provenance": {
+        "primary_edition": "Bhelasamhita ed. V. S. Venkatasubramania Sastri & C. Raja Rajeswara Sarma (CCRIH, New Delhi, 1977), via SARIT TEI bhelasamhita.xml (CC BY-SA 3.0)",
+        "year": "1977",
+        "publisher": "Central Council for Research in Indian Medicine and Homoeopathy, New Delhi",
+        "verification_note": "Draft transcription of SARIT TEI; manuscript gaps/lacunae retained; pending print verification. 98 of 120 planned chapters survive."
+      },
+      "sthanas": [
+        {
+          "id": "sutrasthana",
+          "code": "SU",
+          "order": 1,
+          "title_en": "Sutrasthana",
+          "title_sanskrit": "सूत्रस्थानम्",
+          "description": "Sutrasthana of Bhela Samhita (surviving chapters only; missing chapters not preserved in manuscript).",
+          "chapter_count": 30,
+          "available_chapters": 24,
+          "chapters": [
+            {
+              "adhyaya": 4,
+              "title_en": "Sutrasthana Adhyaya 4",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 4",
+              "path": "samhita/bhela/sutrasthana/chapter-04.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "ee89aae5c06a9edb1baebace29a91688928c3453accc2b9f571f560cf6bf0483",
+              "bytes": 35675
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Sutrasthana Adhyaya 5",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 5",
+              "path": "samhita/bhela/sutrasthana/chapter-05.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "96d5f390def6ee07d2eab04a00c530e945ef5dde952645732a28c701b543df05",
+              "bytes": 32343
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Sutrasthana Adhyaya 6",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 6",
+              "path": "samhita/bhela/sutrasthana/chapter-06.json",
+              "verse_count": 51,
+              "verification_status": "draft",
+              "sha256": "208f5209dac152a6340dca1f9db484d6ad7609c73533044279eb6be371f9bce0",
+              "bytes": 56837
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Sutrasthana Adhyaya 7",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 7",
+              "path": "samhita/bhela/sutrasthana/chapter-07.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "dac09b2c013a01c64fc51c17edf957f04c56aa707c35f0b7db15c6030b570979",
+              "bytes": 20275
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Sutrasthana Adhyaya 8",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 8",
+              "path": "samhita/bhela/sutrasthana/chapter-08.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "9448f5818852652e76041250c52f4c7bcceae062ba9af717ee19c5f81c20ab82",
+              "bytes": 31549
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Sutrasthana Adhyaya 9",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 9",
+              "path": "samhita/bhela/sutrasthana/chapter-09.json",
+              "verse_count": 38,
+              "verification_status": "draft",
+              "sha256": "2882c6fe1bdc020c07f0f158536fb371e4986e0c68b4efda61c28729320ecd02",
+              "bytes": 43125
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Sutrasthana Adhyaya 10",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 10",
+              "path": "samhita/bhela/sutrasthana/chapter-10.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "f2446ec7eb6b93fa137221e1f3699da3b45e61d318131b7d207cfc1c408c3d3c",
+              "bytes": 23727
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Sutrasthana Adhyaya 11",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 11",
+              "path": "samhita/bhela/sutrasthana/chapter-11.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "773a251ad2089d916372630a985e8e2263a873197f98b074c9923e16e7802685",
+              "bytes": 18926
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Sutrasthana Adhyaya 12",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 12",
+              "path": "samhita/bhela/sutrasthana/chapter-12.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "ebf8c2551a245e04acf8bf191a0d4c5f54a8fe53bedcd32cc2388202fa25b563",
+              "bytes": 20743
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Sutrasthana Adhyaya 13",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 13",
+              "path": "samhita/bhela/sutrasthana/chapter-13.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "0fafcb763e4a3600a35ae9b1f15b123c3381a1e5fc5640bf513a3946f84cd610",
+              "bytes": 21659
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Sutrasthana Adhyaya 14",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 14",
+              "path": "samhita/bhela/sutrasthana/chapter-14.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "2f3225dac69c257aef35f969edf14bff785684097bb51e660f1ccb91243adff6",
+              "bytes": 23533
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Sutrasthana Adhyaya 15",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 15",
+              "path": "samhita/bhela/sutrasthana/chapter-15.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "b89238a308e950e06952044e057836768e608f893fe596ea6f95679bc101d67f",
+              "bytes": 13780
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Sutrasthana Adhyaya 16",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 16",
+              "path": "samhita/bhela/sutrasthana/chapter-16.json",
+              "verse_count": 22,
+              "verification_status": "draft",
+              "sha256": "bbc8ba17a43c3c96141a8ae88a10b9febd1c1e5409173740d8dadbeb9655959d",
+              "bytes": 25858
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Sutrasthana Adhyaya 17",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 17",
+              "path": "samhita/bhela/sutrasthana/chapter-17.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "ecba40117c94e7acf423daae58c5e361f94b6e7aa4d3f47e11fdc10cac895537",
+              "bytes": 18663
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Sutrasthana Adhyaya 18",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 18",
+              "path": "samhita/bhela/sutrasthana/chapter-18.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "3c69d70928b65c7dac3acd5ffae56567d63e6223c7ec2e9ddcb92694773d7012",
+              "bytes": 32909
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Sutrasthana Adhyaya 19",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 19",
+              "path": "samhita/bhela/sutrasthana/chapter-19.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "31bee2792ee878fb31501dfdbd45eb67601c3356f62632f35786a574b5a8afe9",
+              "bytes": 14758
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Sutrasthana Adhyaya 20",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 20",
+              "path": "samhita/bhela/sutrasthana/chapter-20.json",
+              "verse_count": 10,
+              "verification_status": "draft",
+              "sha256": "3744a3f6b03c96ca6eaab254b1c8700418a5cf2768a63d35a4738b37b49f3802",
+              "bytes": 13907
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Sutrasthana Adhyaya 21",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 21",
+              "path": "samhita/bhela/sutrasthana/chapter-21.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "3ccfb7e902c467967fe3594d9dfee6c70f19ae91bf3acf9cc4b196d4e1d7d219",
+              "bytes": 12028
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Sutrasthana Adhyaya 22",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 22",
+              "path": "samhita/bhela/sutrasthana/chapter-22.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "e2ab760b3e8b48d440216093ff65d301f8aef8a79dff4e5a12b0f12e7295a46c",
+              "bytes": 38209
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Sutrasthana Adhyaya 23",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 23",
+              "path": "samhita/bhela/sutrasthana/chapter-23.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "3629c0eb7c1846d650e91c87480a94efc91f5084d59980ac96631e5996527d9e",
+              "bytes": 14850
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Sutrasthana Adhyaya 25",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 25",
+              "path": "samhita/bhela/sutrasthana/chapter-25.json",
+              "verse_count": 39,
+              "verification_status": "draft",
+              "sha256": "5e82db1dc3447b3aa5d1ba6b7906e6012248a4c0458811e063b71fa4b886a93e",
+              "bytes": 43856
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Sutrasthana Adhyaya 26",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 26",
+              "path": "samhita/bhela/sutrasthana/chapter-26.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "97d6c3882d40ccca96d13d8d0609caf2d50aef6298a05eed8cfc47237a6d41f1",
+              "bytes": 39118
+            },
+            {
+              "adhyaya": 27,
+              "title_en": "Sutrasthana Adhyaya 27",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 27",
+              "path": "samhita/bhela/sutrasthana/chapter-27.json",
+              "verse_count": 38,
+              "verification_status": "draft",
+              "sha256": "6e32f4df551da7415eb5fc8681fc1d0011cf25a0b51113235198f94d40c2e886",
+              "bytes": 42874
+            },
+            {
+              "adhyaya": 28,
+              "title_en": "Sutrasthana Adhyaya 28",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 28",
+              "path": "samhita/bhela/sutrasthana/chapter-28.json",
+              "verse_count": 48,
+              "verification_status": "draft",
+              "sha256": "6470be6af681b60ae86027bb9f450f0901db993198bb077960e9ce2e7b4aa01a",
+              "bytes": 52268
+            }
+          ]
+        },
+        {
+          "id": "nidanasthana",
+          "code": "NI",
+          "order": 2,
+          "title_en": "Nidanasthana",
+          "title_sanskrit": "निदानस्थानम्",
+          "description": "Nidanasthana of Bhela Samhita (surviving chapters only; missing chapters not preserved in manuscript).",
+          "chapter_count": 8,
+          "available_chapters": 7,
+          "chapters": [
+            {
+              "adhyaya": 2,
+              "title_en": "Nidanasthana Adhyaya 2",
+              "title_sanskrit": "निदानस्थानम् अध्यायः 2",
+              "path": "samhita/bhela/nidanasthana/chapter-02.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "bc894c29b3768c6cab7137958e691a31454d38b6e161047bad8d7895c210902c",
+              "bytes": 23458
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Nidanasthana Adhyaya 3",
+              "title_sanskrit": "निदानस्थानम् अध्यायः 3",
+              "path": "samhita/bhela/nidanasthana/chapter-03.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "e0e009a6b7e4ce531aa62524684445cffb73bacb9aafcbd9846c7c334bc32cf7",
+              "bytes": 31799
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Nidanasthana Adhyaya 4",
+              "title_sanskrit": "निदानस्थानम् अध्यायः 4",
+              "path": "samhita/bhela/nidanasthana/chapter-04.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "0aaff201c630a1ee4e744fb40077d2793743d25666a726089d54a106160fa77e",
+              "bytes": 20115
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Nidanasthana Adhyaya 5",
+              "title_sanskrit": "निदानस्थानम् अध्यायः 5",
+              "path": "samhita/bhela/nidanasthana/chapter-05.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "61ef26381c475a50b99551929ac5e7698a2378841c91bdec5d0f1a1901761a90",
+              "bytes": 31879
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Nidanasthana Adhyaya 6",
+              "title_sanskrit": "निदानस्थानम् अध्यायः 6",
+              "path": "samhita/bhela/nidanasthana/chapter-06.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "90362690614fd174126b742a6dae2e989f4b09c3021bb6f262b3fe0d25889e8e",
+              "bytes": 15607
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Nidanasthana Adhyaya 7",
+              "title_sanskrit": "निदानस्थानम् अध्यायः 7",
+              "path": "samhita/bhela/nidanasthana/chapter-07.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "cdb902dd718b9dc55374867910c70c37e13aecc7bb65b16f2e393c7cdf7a5cb7",
+              "bytes": 13825
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Nidanasthana Adhyaya 8",
+              "title_sanskrit": "निदानस्थानम् अध्यायः 8",
+              "path": "samhita/bhela/nidanasthana/chapter-08.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "791fb8fe567c895d85b28f27faf43853ad33d6524a7017253de85d9395f73c6f",
+              "bytes": 19295
+            }
+          ]
+        },
+        {
+          "id": "vimanasthana",
+          "code": "VI",
+          "order": 3,
+          "title_en": "Vimanasthana",
+          "title_sanskrit": "विमानस्थानम्",
+          "description": "Vimanasthana of Bhela Samhita (surviving chapters only; missing chapters not preserved in manuscript).",
+          "chapter_count": 8,
+          "available_chapters": 5,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Vimanasthana Adhyaya 1",
+              "title_sanskrit": "विमानस्थानम् अध्यायः 1",
+              "path": "samhita/bhela/vimanasthana/chapter-01.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "9df6c97874d6b6c1a67501f2c3ea6878173b20a1920b47d1a20f6c2a8528264d",
+              "bytes": 30971
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Vimanasthana Adhyaya 3",
+              "title_sanskrit": "विमानस्थानम् अध्यायः 3",
+              "path": "samhita/bhela/vimanasthana/chapter-03.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "faa69e84cb884072287ea907b32a83311b1f45303490ff8415c1ed840f6e621f",
+              "bytes": 22348
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Vimanasthana Adhyaya 4",
+              "title_sanskrit": "विमानस्थानम् अध्यायः 4",
+              "path": "samhita/bhela/vimanasthana/chapter-04.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "e0237922537ac82f5a322ead6f8b0132afdd0135836f26fa805adc109fcc24c7",
+              "bytes": 31136
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Vimanasthana Adhyaya 5",
+              "title_sanskrit": "विमानस्थानम् अध्यायः 5",
+              "path": "samhita/bhela/vimanasthana/chapter-05.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "5ad69cf133ee7b2dc72e293c9ea2aab6d3906729284def0449efeb779a519d1c",
+              "bytes": 9614
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Vimanasthana Adhyaya 6",
+              "title_sanskrit": "विमानस्थानम् अध्यायः 6",
+              "path": "samhita/bhela/vimanasthana/chapter-06.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "143b0fc64a855ecd9a6a2f47faa761746849039748a5992bc774f91c88ce2c2f",
+              "bytes": 28209
+            }
+          ]
+        },
+        {
+          "id": "sharirasthana",
+          "code": "SA",
+          "order": 4,
+          "title_en": "Sharirasthana",
+          "title_sanskrit": "शारीरस्थानम्",
+          "description": "Sharirasthana of Bhela Samhita (surviving chapters only; missing chapters not preserved in manuscript).",
+          "chapter_count": 8,
+          "available_chapters": 7,
+          "chapters": [
+            {
+              "adhyaya": 2,
+              "title_en": "Sharirasthana Adhyaya 2",
+              "title_sanskrit": "शारीरस्थानम् अध्यायः 2",
+              "path": "samhita/bhela/sharirasthana/chapter-02.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "3822381d41d3bb777021cb3597c3d35e16649b0ac8db7a9315ee2e7eb9a33a21",
+              "bytes": 14703
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Sharirasthana Adhyaya 3",
+              "title_sanskrit": "शारीरस्थानम् अध्यायः 3",
+              "path": "samhita/bhela/sharirasthana/chapter-03.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "e2ffc47b0374e694a8f0645b4192f6a418bbd9968fed0047904bd3e1af9073e5",
+              "bytes": 24168
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Sharirasthana Adhyaya 4",
+              "title_sanskrit": "शारीरस्थानम् अध्यायः 4",
+              "path": "samhita/bhela/sharirasthana/chapter-04.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "6593e7701c09785f42da09dd6d52b6f1eacc35fa0ed1bb1a545ba142616555f5",
+              "bytes": 66118
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Sharirasthana Adhyaya 5",
+              "title_sanskrit": "शारीरस्थानम् अध्यायः 5",
+              "path": "samhita/bhela/sharirasthana/chapter-05.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "639913f396e6ecb7a96dc793fafb6af666af91123ab26e08f6cc46f9e6fc0bc2",
+              "bytes": 47015
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Sharirasthana Adhyaya 6",
+              "title_sanskrit": "शारीरस्थानम् अध्यायः 6",
+              "path": "samhita/bhela/sharirasthana/chapter-06.json",
+              "verse_count": 6,
+              "verification_status": "draft",
+              "sha256": "1176d75b1365cc5d831a9fc80b5f3f82608ab0a8ffb52f976f2c423732b827e6",
+              "bytes": 16786
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Sharirasthana Adhyaya 7",
+              "title_sanskrit": "शारीरस्थानम् अध्यायः 7",
+              "path": "samhita/bhela/sharirasthana/chapter-07.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "4542b0b824afee606da15499538e23a56c866451490bcb9d419e6a7b1ae411ac",
+              "bytes": 30031
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Sharirasthana Adhyaya 8",
+              "title_sanskrit": "शारीरस्थानम् अध्यायः 8",
+              "path": "samhita/bhela/sharirasthana/chapter-08.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "9ff669f603eb92af4690a8ae7aba79a49ab982bef4ad5951e7032b4e1da57d91",
+              "bytes": 31142
+            }
+          ]
+        },
+        {
+          "id": "indriyasthana",
+          "code": "IN",
+          "order": 5,
+          "title_en": "Indriyasthana",
+          "title_sanskrit": "इन्द्रियस्थानम्",
+          "description": "Indriyasthana of Bhela Samhita (surviving chapters only; missing chapters not preserved in manuscript).",
+          "chapter_count": 12,
+          "available_chapters": 12,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Indriyasthana Adhyaya 1",
+              "title_sanskrit": "इन्द्रियस्थानम् अध्यायः 1",
+              "path": "samhita/bhela/indriyasthana/chapter-01.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "bbdf3bacdec1d7b21a412cac175c8bfc8c26191c2bca62ce2c9523bcd68c9bc2",
+              "bytes": 21392
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Indriyasthana Adhyaya 2",
+              "title_sanskrit": "इन्द्रियस्थानम् अध्यायः 2",
+              "path": "samhita/bhela/indriyasthana/chapter-02.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "ace8ae49f6e04deb7a20f48a743a0db002a6a987ea9cbca7bd47a8b4e3327344",
+              "bytes": 10199
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Indriyasthana Adhyaya 3",
+              "title_sanskrit": "इन्द्रियस्थानम् अध्यायः 3",
+              "path": "samhita/bhela/indriyasthana/chapter-03.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "6d1c8fd6badf8d5eb71a3095286a8273b2f2016747e53ac224917c232007cf55",
+              "bytes": 11297
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Indriyasthana Adhyaya 4",
+              "title_sanskrit": "इन्द्रियस्थानम् अध्यायः 4",
+              "path": "samhita/bhela/indriyasthana/chapter-04.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "079fad748e4be72955061c1088e1b7c222527bb3462872b431e147871f264962",
+              "bytes": 14219
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Indriyasthana Adhyaya 5",
+              "title_sanskrit": "इन्द्रियस्थानम् अध्यायः 5",
+              "path": "samhita/bhela/indriyasthana/chapter-05.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "717203a0805de2b209aefc9851d7345e85a0ccff43d9faff9b062190ff6c1493",
+              "bytes": 18866
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Indriyasthana Adhyaya 6",
+              "title_sanskrit": "इन्द्रियस्थानम् अध्यायः 6",
+              "path": "samhita/bhela/indriyasthana/chapter-06.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "4f91bc9dca3bcc715177855dfc9f4db5f7000f04cf620fb14fe81926b94bfacf",
+              "bytes": 20165
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Indriyasthana Adhyaya 7",
+              "title_sanskrit": "इन्द्रियस्थानम् अध्यायः 7",
+              "path": "samhita/bhela/indriyasthana/chapter-07.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "22dd54f3f9b0a27ebc709fb8c64cf911abb8be2faac5b58a1ac298cc17cd1cf3",
+              "bytes": 26959
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Indriyasthana Adhyaya 8",
+              "title_sanskrit": "इन्द्रियस्थानम् अध्यायः 8",
+              "path": "samhita/bhela/indriyasthana/chapter-08.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "c7a5c1d5741097d0b302a6291715f2dd68e9e17d065feb182b08a44951c19178",
+              "bytes": 19121
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Indriyasthana Adhyaya 9",
+              "title_sanskrit": "इन्द्रियस्थानम् अध्यायः 9",
+              "path": "samhita/bhela/indriyasthana/chapter-09.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "620eed1c01e61e3f40a9c591978d3f6f8f4bffc3287e2d5d36303625497002bc",
+              "bytes": 24056
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Indriyasthana Adhyaya 10",
+              "title_sanskrit": "इन्द्रियस्थानम् अध्यायः 10",
+              "path": "samhita/bhela/indriyasthana/chapter-10.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "02a618eb24428b4d8fc290ecc18c72ae984d9ed42abd0e5fcf386ff2f883a151",
+              "bytes": 15896
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Indriyasthana Adhyaya 11",
+              "title_sanskrit": "इन्द्रियस्थानम् अध्यायः 11",
+              "path": "samhita/bhela/indriyasthana/chapter-11.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "05e563875742a401a63fef04226276e2cd2a6cd9ca74ec323a6e487bba0c6c78",
+              "bytes": 23192
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Indriyasthana Adhyaya 12",
+              "title_sanskrit": "इन्द्रियस्थानम् अध्यायः 12",
+              "path": "samhita/bhela/indriyasthana/chapter-12.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "e29b2e707f24bf5d931fe96981e9a75f767f402b6e7db6820a157d62e22094ec",
+              "bytes": 20799
+            }
+          ]
+        },
+        {
+          "id": "chikitsasthana",
+          "code": "CI",
+          "order": 6,
+          "title_en": "Chikitsasthana",
+          "title_sanskrit": "चिकित्सास्थानम्",
+          "description": "Chikitsasthana of Bhela Samhita (surviving chapters only; missing chapters not preserved in manuscript).",
+          "chapter_count": 30,
+          "available_chapters": 28,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Chikitsasthana Adhyaya 1",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 1",
+              "path": "samhita/bhela/chikitsasthana/chapter-01.json",
+              "verse_count": 51,
+              "verification_status": "draft",
+              "sha256": "c65daf983d53bfb7a31c136e064c9268c2a42794a5308ba6689e552ae4bd1c9c",
+              "bytes": 56640
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Chikitsasthana Adhyaya 2",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 2",
+              "path": "samhita/bhela/chikitsasthana/chapter-02.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "1e7cd627925d30b021305d911db27c9d43e2d68a372fac4efeaa42488fc74a2d",
+              "bytes": 44954
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Chikitsasthana Adhyaya 3",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 3",
+              "path": "samhita/bhela/chikitsasthana/chapter-03.json",
+              "verse_count": 8,
+              "verification_status": "draft",
+              "sha256": "974ce40886522c54bf574ca7659b993ef5d5a1c9a753bde1b5caa8ec77a74ad0",
+              "bytes": 10761
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Chikitsasthana Adhyaya 4",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 4",
+              "path": "samhita/bhela/chikitsasthana/chapter-04.json",
+              "verse_count": 95,
+              "verification_status": "draft",
+              "sha256": "cbe5ae94bb35ab8cbd2a293a05f8b605062892a1f8f5ca98596b757b8694246e",
+              "bytes": 102953
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Chikitsasthana Adhyaya 5",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 5",
+              "path": "samhita/bhela/chikitsasthana/chapter-05.json",
+              "verse_count": 47,
+              "verification_status": "draft",
+              "sha256": "f4107e6b6ef75dbc0fac5c243b4791fd280f25264f756dda727fc4b7d9514cc0",
+              "bytes": 53185
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Chikitsasthana Adhyaya 6",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 6",
+              "path": "samhita/bhela/chikitsasthana/chapter-06.json",
+              "verse_count": 70,
+              "verification_status": "draft",
+              "sha256": "8a52cb133b758d2d46bb047bed0ef5357fefb8b1ab46baf9625b0cfe53be1e13",
+              "bytes": 77507
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Chikitsasthana Adhyaya 7",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 7",
+              "path": "samhita/bhela/chikitsasthana/chapter-07.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "ff0d22105e658b0010428ccbb1e8ef8bfa53ca061ed59b0dd7b004dd7f9591a1",
+              "bytes": 39448
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Chikitsasthana Adhyaya 8",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 8",
+              "path": "samhita/bhela/chikitsasthana/chapter-08.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "16e51d38682d92202b42a2fca93cd04d3cbe00ed82fa8bda82d809343e5e9109",
+              "bytes": 37632
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Chikitsasthana Adhyaya 9",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 9",
+              "path": "samhita/bhela/chikitsasthana/chapter-09.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "8e06896c57725c7a4c6b3fac255781993a759ec5011d5f74d32826af3ea6ddfa",
+              "bytes": 11156
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Chikitsasthana Adhyaya 10",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 10",
+              "path": "samhita/bhela/chikitsasthana/chapter-10.json",
+              "verse_count": 72,
+              "verification_status": "draft",
+              "sha256": "0b1c62b9695da178cb39b7eaf6a0f91b7f1d963d894f47d313ced79997312893",
+              "bytes": 89969
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Chikitsasthana Adhyaya 11",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 11",
+              "path": "samhita/bhela/chikitsasthana/chapter-11.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "37bec3169034c91dfd6456fe31fdcd4f06b6c56505bb90595567dbdb706b5fd1",
+              "bytes": 28738
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Chikitsasthana Adhyaya 12",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 12",
+              "path": "samhita/bhela/chikitsasthana/chapter-12.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "8836d6a2791ea914eb40b4b55d6204ebd8608653ff810ef811675734f1b4fb3f",
+              "bytes": 11852
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Chikitsasthana Adhyaya 13",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 13",
+              "path": "samhita/bhela/chikitsasthana/chapter-13.json",
+              "verse_count": 55,
+              "verification_status": "draft",
+              "sha256": "48a650026c6af8df0686c2d2e052347cb7a457a1dd2b098decd69a70771c5e3c",
+              "bytes": 62284
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Chikitsasthana Adhyaya 14",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 14",
+              "path": "samhita/bhela/chikitsasthana/chapter-14.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "363056aacec0f504544f59014287cc18955dd6a157acd11c2c7bd483ab734444",
+              "bytes": 27258
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Chikitsasthana Adhyaya 15",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 15",
+              "path": "samhita/bhela/chikitsasthana/chapter-15.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "063175a0fdcf02afec72d278a7a2820999bbba1720ea42b7bf7c9300f0656884",
+              "bytes": 50313
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Chikitsasthana Adhyaya 16",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 16",
+              "path": "samhita/bhela/chikitsasthana/chapter-16.json",
+              "verse_count": 87,
+              "verification_status": "draft",
+              "sha256": "8a1c0a7c6a0b54576bc445ea0e19423680cd0d9abfe1c6fd20123b3971a830d9",
+              "bytes": 94854
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Chikitsasthana Adhyaya 17",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 17",
+              "path": "samhita/bhela/chikitsasthana/chapter-17.json",
+              "verse_count": 50,
+              "verification_status": "draft",
+              "sha256": "35036a8ec362dc3ac77b4fc6ef63b66a2300c87641ced917b44ba18152097a0f",
+              "bytes": 55400
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Chikitsasthana Adhyaya 18",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 18",
+              "path": "samhita/bhela/chikitsasthana/chapter-18.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "2eb3189dcd56dd0778fca7d05ba3caa56ab4e3f678366f6bc91c9fefa42b2642",
+              "bytes": 18698
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Chikitsasthana Adhyaya 19",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 19",
+              "path": "samhita/bhela/chikitsasthana/chapter-19.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "a8034e3e6e3ed4579a67c9ec32bc1ff6b091801f1291e6a8f6fd1105df20369d",
+              "bytes": 28861
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Chikitsasthana Adhyaya 20",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 20",
+              "path": "samhita/bhela/chikitsasthana/chapter-20.json",
+              "verse_count": 43,
+              "verification_status": "draft",
+              "sha256": "a4bf635fb32fa967150ed7c133f191bb62390c148c05599f9308f114771e5dd7",
+              "bytes": 48051
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Chikitsasthana Adhyaya 21",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 21",
+              "path": "samhita/bhela/chikitsasthana/chapter-21.json",
+              "verse_count": 77,
+              "verification_status": "draft",
+              "sha256": "6793afe15cfacb9459ecbea114f64b818eae18152eb3e5b792dd5b3ebc12eadd",
+              "bytes": 83137
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Chikitsasthana Adhyaya 22",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 22",
+              "path": "samhita/bhela/chikitsasthana/chapter-22.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "f1569c70706eb2b097bac1c16966b73d93b071b48f4aef08aee4f3f6aacf5f3d",
+              "bytes": 15885
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Chikitsasthana Adhyaya 23",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 23",
+              "path": "samhita/bhela/chikitsasthana/chapter-23.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "170a06daadc359809d33bbb1e0c112eb23d9ab0779d4b9b121d94b14d42d151f",
+              "bytes": 19404
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Chikitsasthana Adhyaya 24",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 24",
+              "path": "samhita/bhela/chikitsasthana/chapter-24.json",
+              "verse_count": 57,
+              "verification_status": "draft",
+              "sha256": "c28cb15bff7b6e56f9e650ac82541b62322a9033224e4747c416de6dee32d571",
+              "bytes": 62596
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Chikitsasthana Adhyaya 25",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 25",
+              "path": "samhita/bhela/chikitsasthana/chapter-25.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "abbdfe83007d402f68e79bc57a268c37614321e389c14d6d7457579c610f2263",
+              "bytes": 13999
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Chikitsasthana Adhyaya 26",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 26",
+              "path": "samhita/bhela/chikitsasthana/chapter-26.json",
+              "verse_count": 32,
+              "verification_status": "draft",
+              "sha256": "670c3d9aa1ad57aef06c875f6227dbc156f280db0d889054cb80ac16f997c812",
+              "bytes": 35701
+            },
+            {
+              "adhyaya": 27,
+              "title_en": "Chikitsasthana Adhyaya 27",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 27",
+              "path": "samhita/bhela/chikitsasthana/chapter-27.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "beaedf05e5640e6747eb693b012c514a734a762abc57fa5a12a2ee95369d1bbb",
+              "bytes": 23421
+            },
+            {
+              "adhyaya": 28,
+              "title_en": "Chikitsasthana Adhyaya 28",
+              "title_sanskrit": "चिकित्सास्थानम् अध्यायः 28",
+              "path": "samhita/bhela/chikitsasthana/chapter-28.json",
+              "verse_count": 95,
+              "verification_status": "draft",
+              "sha256": "d74ff4e20231b7c0a6036ab89d5bad8ee639bce78e336998b714ee5327dba21c",
+              "bytes": 103334
+            }
+          ]
+        },
+        {
+          "id": "kalpasthana",
+          "code": "KA",
+          "order": 7,
+          "title_en": "Kalpasthana",
+          "title_sanskrit": "कल्पस्थानम्",
+          "description": "Kalpasthana of Bhela Samhita (surviving chapters only; missing chapters not preserved in manuscript).",
+          "chapter_count": 12,
+          "available_chapters": 8,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Kalpasthana Adhyaya 1",
+              "title_sanskrit": "कल्पस्थानम् अध्यायः 1",
+              "path": "samhita/bhela/kalpasthana/chapter-01.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "cb8c81339ab73dd752402be8bbfb75ed794f9fc572a3037e2be50cdaf8b7996e",
+              "bytes": 19738
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Kalpasthana Adhyaya 3",
+              "title_sanskrit": "कल्पस्थानम् अध्यायः 3",
+              "path": "samhita/bhela/kalpasthana/chapter-03.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "0cd6ad89be282dd67f282a4ff05bc8c691678b051795052d7b5967902676b12d",
+              "bytes": 17766
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Kalpasthana Adhyaya 4",
+              "title_sanskrit": "कल्पस्थानम् अध्यायः 4",
+              "path": "samhita/bhela/kalpasthana/chapter-04.json",
+              "verse_count": 22,
+              "verification_status": "draft",
+              "sha256": "7d5be000a286cad20af8b966d2165db2632e83497db0e18fb62d64c075d11fea",
+              "bytes": 25283
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Kalpasthana Adhyaya 5",
+              "title_sanskrit": "कल्पस्थानम् अध्यायः 5",
+              "path": "samhita/bhela/kalpasthana/chapter-05.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "320f7a17eec33524d5ea949b27b137fa22e0e203e3daa7538568b93d41317817",
+              "bytes": 14117
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Kalpasthana Adhyaya 6",
+              "title_sanskrit": "कल्पस्थानम् अध्यायः 6",
+              "path": "samhita/bhela/kalpasthana/chapter-06.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "60b59104f0f0d1456e076dd3238a7d3f7e98bc25ca77323246485043e9e289bb",
+              "bytes": 28799
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Kalpasthana Adhyaya 7",
+              "title_sanskrit": "कल्पस्थानम् अध्यायः 7",
+              "path": "samhita/bhela/kalpasthana/chapter-07.json",
+              "verse_count": 10,
+              "verification_status": "draft",
+              "sha256": "5f737d801029bd60934c971e1b2d2d68e9e37635d6ceec1775fdf9678e720f80",
+              "bytes": 13109
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Kalpasthana Adhyaya 8",
+              "title_sanskrit": "कल्पस्थानम् अध्यायः 8",
+              "path": "samhita/bhela/kalpasthana/chapter-08.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "cc9bab9bf944162dadce344f3a0c9e6dc736e5d97d44afe8ab45e67b591ff03e",
+              "bytes": 26500
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Kalpasthana Adhyaya 9",
+              "title_sanskrit": "कल्पस्थानम् अध्यायः 9",
+              "path": "samhita/bhela/kalpasthana/chapter-09.json",
+              "verse_count": 47,
+              "verification_status": "draft",
+              "sha256": "239724fb71d587dcd768c904592b7e6572e36861486725db086e2a8c3792e5d5",
+              "bytes": 51033
+            }
+          ]
+        },
+        {
+          "id": "siddhisthana",
+          "code": "SI",
+          "order": 8,
+          "title_en": "Siddhisthana",
+          "title_sanskrit": "सिद्धिस्थानम्",
+          "description": "Siddhisthana of Bhela Samhita (surviving chapters only; missing chapters not preserved in manuscript).",
+          "chapter_count": 12,
+          "available_chapters": 7,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Siddhisthana Adhyaya 1",
+              "title_sanskrit": "सिद्धिस्थानम् अध्यायः 1",
+              "path": "samhita/bhela/siddhisthana/chapter-01.json",
+              "verse_count": 41,
+              "verification_status": "draft",
+              "sha256": "bef33b42909ccfff73ad5e39920d8a48323c975f51cac2476ea58cf7b6aa198f",
+              "bytes": 45247
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Siddhisthana Adhyaya 2",
+              "title_sanskrit": "सिद्धिस्थानम् अध्यायः 2",
+              "path": "samhita/bhela/siddhisthana/chapter-02.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "487f0aa13ba0ddeb291ebb22bb9a1d3c58ec275cf532a9c008c864eb2debefa3",
+              "bytes": 35106
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Siddhisthana Adhyaya 4",
+              "title_sanskrit": "सिद्धिस्थानम् अध्यायः 4",
+              "path": "samhita/bhela/siddhisthana/chapter-04.json",
+              "verse_count": 81,
+              "verification_status": "draft",
+              "sha256": "2d58bf7354b9550a23da297fd10fe3f48188aecb3be2316b02c088f4101b6fad",
+              "bytes": 87321
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Siddhisthana Adhyaya 5",
+              "title_sanskrit": "सिद्धिस्थानम् अध्यायः 5",
+              "path": "samhita/bhela/siddhisthana/chapter-05.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "b8125daae8c98775c2d30539e26fa230783a2a4623a3278b1d393f12446732ee",
+              "bytes": 37402
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Siddhisthana Adhyaya 6",
+              "title_sanskrit": "सिद्धिस्थानम् अध्यायः 6",
+              "path": "samhita/bhela/siddhisthana/chapter-06.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "8359026619a72adb9f11d3d0f033fcc1017ec7d70242229c81c2041cb02278da",
+              "bytes": 37590
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Siddhisthana Adhyaya 7",
+              "title_sanskrit": "सिद्धिस्थानम् अध्यायः 7",
+              "path": "samhita/bhela/siddhisthana/chapter-07.json",
+              "verse_count": 50,
+              "verification_status": "draft",
+              "sha256": "870ce5feaeb66ca80b82f6a8db991c5780f850a9cf81c19c81856fdd11508769",
+              "bytes": 55337
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Siddhisthana Adhyaya 8",
+              "title_sanskrit": "सिद्धिस्थानम् अध्यायः 8",
+              "path": "samhita/bhela/siddhisthana/chapter-08.json",
+              "verse_count": 88,
+              "verification_status": "draft",
+              "sha256": "95470b6ffac6947ef033aace5201ceb477dd10eb95d8c67381815af73997097e",
+              "bytes": 93732
+            }
+          ]
+        }
+      ]
     }
   ],
   "tiers": [
@@ -6221,8 +7316,8 @@
     {
       "id": "other_samhita",
       "label": "Other Samhitas & Nighantus",
-      "status": "planned",
-      "note": "Planned / Not yet bundled (ingest via staging pipeline once curated).",
+      "status": "active",
+      "note": "Bhela Samhita bundled as draft (98/120 chapters); remaining works Planned / Not yet bundled.",
       "works": [
         {
           "id": "kashyapa",
@@ -6233,8 +7328,9 @@
         {
           "id": "bhela",
           "title_en": "Bhela Samhita",
-          "status": "planned",
-          "note": "Planned / Not yet bundled"
+          "status": "optional",
+          "note": "Bundled draft: 98 of 120 planned chapters from SARIT TEI (CC BY-SA 3.0); manuscript lacunae flagged.",
+          "phase": 3
         },
         {
           "id": "harita",

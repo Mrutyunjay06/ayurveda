@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T13:03:31.194Z",
-  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import) (see docs/LICENSING.md and NOTICE).",
-  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (planned), other_samhita (Bhela bundled draft 98/120, rest planned). Checksums auto-maintained by scripts/update-manifest.mjs.",
+  "generated_at": "2026-12-27T13:29:38.635Z",
+  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import) and Sushruta Project eTexts CC0 1.0 (MN) (see docs/LICENSING.md and NOTICE).",
+  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava Nidana bundled draft 70/70, rest planned), other_samhita (Bhela bundled draft 98/120, rest planned). Checksums auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
     {
       "id": "charaka",
@@ -6158,6 +6158,737 @@
       ]
     },
     {
+      "id": "madhava-nidana",
+      "code": "MN",
+      "title_en": "Madhava Nidana",
+      "title_sanskrit": "माधवनिदानम्",
+      "author": "Madhavakara",
+      "phase": 2,
+      "is_brihat_trayi": false,
+      "description": "Laghu Trayi nidana text: 70 adhyayas with no sthana division in the source (filed under pseudo-sthana nidanasthana/NI); ch. 70 is the visayanukramanika index. Draft mula only.",
+      "total_chapters": 70,
+      "edition_provenance": {
+        "primary_edition": "Madhavanidana ed. Yadavasarman Trivikrama Acharya (1955), via Sushruta Project eTexts TEI madhavanidana-mula.xml (CC0 1.0), NIIMH/CCRAS digitization",
+        "year": "1955",
+        "publisher": "NIIMH/CCRAS digitization; Sushruta Project eTexts TEI",
+        "verification_note": "Draft transcription of eTexts TEI mula; variant notes/citations in per-verse notes; inserted/restarted source numbering retained verbatim; pending print verification. 70 of 70 chapters."
+      },
+      "sthanas": [
+        {
+          "id": "nidanasthana",
+          "code": "NI",
+          "order": 1,
+          "title_en": "Nidanasthana",
+          "title_sanskrit": "निदानस्थानम्",
+          "description": "Pseudo-sthana: Madhava Nidana has no sthana division; all 70 adhyayas filed here to keep canonical MN.NI.<adhyaya>.<verse> IDs.",
+          "chapter_count": 70,
+          "available_chapters": 70,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Pancanidanalaksanam (Adhyaya 1)",
+              "title_sanskrit": "पञ्चनिदानलक्षणम् अध्यायः 1",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-01.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "beea6c844db027c1c9051f7971a0f8d84610de631ccebb47270138377ad6aaae",
+              "bytes": 26858
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Jvaranidanam (Adhyaya 2)",
+              "title_sanskrit": "ज्वरनिदानम् अध्यायः 2",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-02.json",
+              "verse_count": 84,
+              "verification_status": "draft",
+              "sha256": "8e79e04afafc1a75d7796717697fbf4f21701f6cee5f02110932a354e3368b67",
+              "bytes": 101851
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Atisaranidanam (Adhyaya 3)",
+              "title_sanskrit": "अतीसारनिदानम् अध्यायः 3",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-03.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "f956208e9e039bd5567f01e80e94909f5d3a174eb55b03ecdaf2e7d4a5b49dfc",
+              "bytes": 33605
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Grahaninidanam (Adhyaya 4)",
+              "title_sanskrit": "ग्रहणीनिदानम् अध्यायः 4",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-04.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "34d514d8d2f1756b6052444c6bd2bd9b1dce218f194b0dd387b8c2af0389d04f",
+              "bytes": 28957
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Arsonidanam (Adhyaya 5)",
+              "title_sanskrit": "अर्शोनिदानम् अध्यायः 5",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-05.json",
+              "verse_count": 44,
+              "verification_status": "draft",
+              "sha256": "87930962359f47a31849b36f724b8c34f8c9d71374d16a9b84f382eb95071ab9",
+              "bytes": 51856
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Agnimandyajirnavisucikalasakavilambikanidanam (Adhyaya 6)",
+              "title_sanskrit": "अग्निमान्द्याजीर्णविसूचिकालसकविलम्बिकानिदानम् अध्यायः 6",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-06.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "88a9ab25a6d9156a175f440c6efd5a68a843927ab390dcbe0e986710001584a4",
+              "bytes": 34449
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Krminidanam (Adhyaya 7)",
+              "title_sanskrit": "कृमिनिदानम् अध्यायः 7",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-07.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "411f035bd36447f851791af742cca3547c52160b9579dbc1a0339af01ceeddba",
+              "bytes": 20299
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Pandurogakamalakumbhakamalahalimakanidanam (Adhyaya 8)",
+              "title_sanskrit": "पाण्डुरोगकामलाकुम्भकामलाहलीमकनिदानम् अध्यायः 8",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-08.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "9968ff4d2dd3c9e3c677d60610ca0ddfc12725082b659031576fbc7baaeb1621",
+              "bytes": 31408
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Raktapittanidanam (Adhyaya 9)",
+              "title_sanskrit": "रक्तपित्तनिदानम् अध्यायः 9",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-09.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "d5b25d0c3b045c720b40ab59bd34a03e30a21ead9d09ac63c483b7ddf4ddf312",
+              "bytes": 21538
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Rajayaksmaksataksinanidanam (Adhyaya 10)",
+              "title_sanskrit": "राजयक्ष्मक्षतक्षीणनिदानम् अध्यायः 10",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-10.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "8cf734fca088c45345d969b7795ba2a93eba318f276d4caa3583ff3522137405",
+              "bytes": 39388
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Kasanidanam (Adhyaya 11)",
+              "title_sanskrit": "कासनिदानम् अध्यायः 11",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-11.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "c85057a76e1d271d7b8eb701d1e39bb4984b3dba2ccea0aae1bac9fb09fbc325",
+              "bytes": 20957
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Hikkasvasanidanam (Adhyaya 12)",
+              "title_sanskrit": "हिक्काश्वासनिदानम् अध्यायः 12",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-12.json",
+              "verse_count": 42,
+              "verification_status": "draft",
+              "sha256": "461be5327a10afd27f27f5139eb53b67c4c394ef2ff0267322961fe6a9461682",
+              "bytes": 50424
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Svarabhedanidanam (Adhyaya 13)",
+              "title_sanskrit": "स्वरभेदनिदानम् अध्यायः 13",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-13.json",
+              "verse_count": 6,
+              "verification_status": "draft",
+              "sha256": "dd94cae74ac49d0dd6e98c69445f4763eb82d462056f1ff7fc53c62abd156562",
+              "bytes": 10078
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Arocakanidanam (Adhyaya 14)",
+              "title_sanskrit": "अरोचकनिदानम् अध्यायः 14",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-14.json",
+              "verse_count": 4,
+              "verification_status": "draft",
+              "sha256": "32e03f2d02eb672679b2a2f3eeb243ad57d726a5467d158c53c2a9542bfadc04",
+              "bytes": 7194
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Chardinidanam (Adhyaya 15)",
+              "title_sanskrit": "छर्दिनिदानम् अध्यायः 15",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-15.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "67ddc2ee75b060b7981320b4904930760b47a1649c8e6fff3f4a9daab2169478",
+              "bytes": 22560
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Trsnanidanam (Adhyaya 16)",
+              "title_sanskrit": "तृष्णानिदानम् अध्यायः 16",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-16.json",
+              "verse_count": 10,
+              "verification_status": "draft",
+              "sha256": "eaada3a7acddca31ed73b652994fc18dc9ae544a2cf53240938d31d166926568",
+              "bytes": 15828
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Murchabhramanidratandrasannyasanidanam (Adhyaya 17)",
+              "title_sanskrit": "मूर्छाभ्रमनिद्रातन्द्रासन्न्यासनिदानम् अध्यायः 17",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-17.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "c9972462fa07123df9bf1b9e0f5fa98d50eb7936999e985aa230a2422e99e6f1",
+              "bytes": 29507
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Panatyayaparamadapanajirnapanavibhramanidanam (Adhyaya 18)",
+              "title_sanskrit": "पानात्ययपरमदपानाजीर्णपानविभ्रमनिदानम् अध्यायः 18",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-18.json",
+              "verse_count": 22,
+              "verification_status": "draft",
+              "sha256": "bba61baa820231e778a31105acc54987531e4819743414f8992ba19b7d2a09a6",
+              "bytes": 29535
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Dahanidanam (Adhyaya 19)",
+              "title_sanskrit": "दाहनिदानम् अध्यायः 19",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-19.json",
+              "verse_count": 8,
+              "verification_status": "draft",
+              "sha256": "e25ed5023c8d952c2da0428210715d96dafb6c0cc8af8b3ba76b3d5b02fb4095",
+              "bytes": 11012
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Unmadanidanam (Adhyaya 20)",
+              "title_sanskrit": "उन्मादनिदानम् अध्यायः 20",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-20.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "d0bde21ba9b437f49c3ed6c11bc046e12ac3b318d9cad4b622263f98b8f963b0",
+              "bytes": 46494
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Apasmaranidanam (Adhyaya 21)",
+              "title_sanskrit": "अपस्मारनिदानम् अध्यायः 21",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-21.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "2eda61faf0bf0d3e65471268c61b58804801e77767dee86c941f0924389035fc",
+              "bytes": 13017
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Vatavyadhinidanam (Adhyaya 22)",
+              "title_sanskrit": "वातव्याधिनिदानम् अध्यायः 22",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-22.json",
+              "verse_count": 82,
+              "verification_status": "draft",
+              "sha256": "b0ba24d47ae0f14ca71a5aafce01d04796bfda91928ef0afb946ac7a29de20de",
+              "bytes": 98950
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Vataraktanidanam (Adhyaya 23)",
+              "title_sanskrit": "वातरक्तनिदानम् अध्यायः 23",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-23.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "d2562b67e2af766f0387ea47baf5391b616f082f091c2d8a2e5adcecc4129ff0",
+              "bytes": 23593
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Urustambhanidanam (Adhyaya 24)",
+              "title_sanskrit": "ऊरुस्तम्भनिदानम् अध्यायः 24",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-24.json",
+              "verse_count": 10,
+              "verification_status": "draft",
+              "sha256": "618c5bd450f59d7d38b69a97db880e5d2e7569491d0c3a56d1fba9a1f3ba4ca4",
+              "bytes": 12935
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Amavatanidanam (Adhyaya 25)",
+              "title_sanskrit": "आमवातनिदानम् अध्यायः 25",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-25.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "719f6ad3b45d767167633aea0b1522079551933b224fda69396dee9014b45842",
+              "bytes": 15361
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Sulaparinamasulannadravasulanidanam (Adhyaya 26)",
+              "title_sanskrit": "शूलपरिणामशूलान्नद्रवशूलनिदानम् अध्यायः 26",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-26.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "3e34bd0d7bd1a93e11ca19c3c7a4aa0a96235c728ee7d38c57c9e74a5194a51e",
+              "bytes": 29763
+            },
+            {
+              "adhyaya": 27,
+              "title_en": "Udavartanahanidanam (Adhyaya 27)",
+              "title_sanskrit": "उदावर्तानाहनिदानम् अध्यायः 27",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-27.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "d2d26ff42f88e3e677d02b228c729408d648f93e72c6f1f7d2eeeaefe5e540a0",
+              "bytes": 26753
+            },
+            {
+              "adhyaya": 28,
+              "title_en": "Gulmanidanam (Adhyaya 28)",
+              "title_sanskrit": "गुल्मनिदानम् अध्यायः 28",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-28.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "26fe3093a0529154b81adc742ab6229e8060ab0fa21e270a136f94c06f2592fb",
+              "bytes": 27275
+            },
+            {
+              "adhyaya": 29,
+              "title_en": "Hrdroganidanam (Adhyaya 29)",
+              "title_sanskrit": "हृद्रोगनिदानम् अध्यायः 29",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-29.json",
+              "verse_count": 8,
+              "verification_status": "draft",
+              "sha256": "fa60c877d67d5e65c815c485edc9c95736832cb7ddcc1009809e6a8550c47b9b",
+              "bytes": 11383
+            },
+            {
+              "adhyaya": 30,
+              "title_en": "Mutrakrcchranidanam (Adhyaya 30)",
+              "title_sanskrit": "मूत्रकृच्छ्रनिदानम् अध्यायः 30",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-30.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "17286b4597eec5801d815a699d8115136537c5d7803910e366ec71c5b3859cba",
+              "bytes": 15994
+            },
+            {
+              "adhyaya": 31,
+              "title_en": "Mutraghatanidanam (Adhyaya 31)",
+              "title_sanskrit": "मूत्राघातनिदानम् अध्यायः 31",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-31.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "aad9cb6754deb244e2942fa842245671a16a06564496e98db2eaadd8a1a1ba97",
+              "bytes": 31657
+            },
+            {
+              "adhyaya": 32,
+              "title_en": "Asmarinidanam (Adhyaya 32)",
+              "title_sanskrit": "अश्मरीनिदानम् अध्यायः 32",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-32.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "4fd88f04557feab79d02e543c3715929b9fbba4652b005985c4d1bc5f3252a10",
+              "bytes": 21422
+            },
+            {
+              "adhyaya": 33,
+              "title_en": "Pramehapramehapidakanidanam (Adhyaya 33)",
+              "title_sanskrit": "प्रमेहप्रमेहपिडकानिदानम् अध्यायः 33",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-33.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "9b8d1badbc498f3a2d1b0e258dd24f454dd73d26129a99c0f3339045101dbb6f",
+              "bytes": 43083
+            },
+            {
+              "adhyaya": 34,
+              "title_en": "Medoroganidanam (Adhyaya 34)",
+              "title_sanskrit": "मेदोरोगनिदानम् अध्यायः 34",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-34.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "483a06728254e3195bb3b58c66390a0937098cc84015735c59fc70d1116a597b",
+              "bytes": 11469
+            },
+            {
+              "adhyaya": 35,
+              "title_en": "Udaranidanam (Adhyaya 35)",
+              "title_sanskrit": "उदरनिदानम् अध्यायः 35",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-35.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "c1f790a013793104933d7f4c91346bb725587a3b18f07afad0166e47e822a5e9",
+              "bytes": 36744
+            },
+            {
+              "adhyaya": 36,
+              "title_en": "Sothanidanam (Adhyaya 36)",
+              "title_sanskrit": "शोथनिदानम् अध्यायः 36",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-36.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "b001f2f8469641067eab50f05aeda9bdffb0545edbcb839de4c0109e2dc31721",
+              "bytes": 26367
+            },
+            {
+              "adhyaya": 37,
+              "title_en": "Vrddhinidanam (Adhyaya 37)",
+              "title_sanskrit": "वृद्धिनिदानम् अध्यायः 37",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-37.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "d126d104385ced6f6eacfbaf0f302cd3a34c698a04d7fa929b0fe1cca5552cb1",
+              "bytes": 14368
+            },
+            {
+              "adhyaya": 38,
+              "title_en": "Galagandagandamalapacigranthyarbudanidanam (Adhyaya 38)",
+              "title_sanskrit": "गलगण्डगण्डमालापचीग्रन्थ्यर्बुदनिदानम् अध्यायः 38",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-38.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "6800b78d49ff269ee24e4d822f55d67542604307e7e790bd1d94b0b987373a03",
+              "bytes": 38036
+            },
+            {
+              "adhyaya": 39,
+              "title_en": "Slipadanidanam (Adhyaya 39)",
+              "title_sanskrit": "श्लीपदनिदानम् अध्यायः 39",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-39.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "e48f001b502111c9240fe419816b469ff6d8c33224b8f9752c79a9a36873e138",
+              "bytes": 9783
+            },
+            {
+              "adhyaya": 40,
+              "title_en": "Vidradhinidanam (Adhyaya 40)",
+              "title_sanskrit": "विद्रधिनिदानम् अध्यायः 40",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-40.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "680e32d6a20c067e0d386b4fc0cf19621d72fd3324374bd1695050784ecbe963",
+              "bytes": 24773
+            },
+            {
+              "adhyaya": 41,
+              "title_en": "Vranasothanidanam (Adhyaya 41)",
+              "title_sanskrit": "व्रणशोथनिदानम् अध्यायः 41",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-41.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "b2803eb4d6be1f40e37160cab304f5da0252870e723a0d69004810830910aa02",
+              "bytes": 19994
+            },
+            {
+              "adhyaya": 42,
+              "title_en": "Sariravrananidanam (Adhyaya 42)",
+              "title_sanskrit": "शारीरव्रणनिदानम् अध्यायः 42",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-42.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "c0692fab56cefd45a56624e06bceb982834fcd5afb872df175741771312b1080",
+              "bytes": 21476
+            },
+            {
+              "adhyaya": 43,
+              "title_en": "Sadyovrananidanam (Adhyaya 43)",
+              "title_sanskrit": "सद्योव्रणनिदानम् अध्यायः 43",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-43.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "4fc90263418c9abd52bc3a6d6d5a6c1ce0d20e666976f8d6c9e484a2c064b135",
+              "bytes": 33510
+            },
+            {
+              "adhyaya": 44,
+              "title_en": "Bhagnanidanam (Adhyaya 44)",
+              "title_sanskrit": "भग्ननिदानम् अध्यायः 44",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-44.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "e99617c1be6441e07b7c7157fe462777318c98172dea0b44296d84c8571fa444",
+              "bytes": 16492
+            },
+            {
+              "adhyaya": 45,
+              "title_en": "Nadivrananidanam (Adhyaya 45)",
+              "title_sanskrit": "नाडीव्रणनिदानम् अध्यायः 45",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-45.json",
+              "verse_count": 6,
+              "verification_status": "draft",
+              "sha256": "4a5b8188c8eeb61efc47848b5f21fb31fd8321d774f669054e003572feb75c66",
+              "bytes": 10950
+            },
+            {
+              "adhyaya": 46,
+              "title_en": "Bhagandaranidanam (Adhyaya 46)",
+              "title_sanskrit": "भगन्दरनिदानम् अध्यायः 46",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-46.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "f843f14abeb642a1980a47b6c6be7783427b0293c6cd55c52fef6049be38144e",
+              "bytes": 12368
+            },
+            {
+              "adhyaya": 47,
+              "title_en": "Upadamsanidanam (Adhyaya 47)",
+              "title_sanskrit": "उपदंशनिदानम् अध्यायः 47",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-47.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "4e37b8bf7fd8738d9268b1dfec74fd551c8f8949c9bda3d7adc8d9eea7315aea",
+              "bytes": 10588
+            },
+            {
+              "adhyaya": 48,
+              "title_en": "Sukadosanidanam (Adhyaya 48)",
+              "title_sanskrit": "शूकदोषनिदानम् अध्यायः 48",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-48.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "91d61c9ecb1c86e25387829dd6c2c206f9872f76a9b019341ef6d275914c9387",
+              "bytes": 21052
+            },
+            {
+              "adhyaya": 49,
+              "title_en": "Kusthanidanam (Adhyaya 49)",
+              "title_sanskrit": "कुष्ठनिदानम् अध्यायः 49",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-49.json",
+              "verse_count": 43,
+              "verification_status": "draft",
+              "sha256": "1b2b356495a59309d9ce7c44ddc214a5532f65af4ed6e73d565c29abc04fc4c8",
+              "bytes": 51256
+            },
+            {
+              "adhyaya": 50,
+              "title_en": "Sitapittodardakothanidanam (Adhyaya 50)",
+              "title_sanskrit": "शीतपित्तोदर्दकोठनिदानम् अध्यायः 50",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-50.json",
+              "verse_count": 6,
+              "verification_status": "draft",
+              "sha256": "16a37d2ce44c2b0dd12e53a0d35e992e13f75bfc0a5ec9864bc297c6ca60c282",
+              "bytes": 8284
+            },
+            {
+              "adhyaya": 51,
+              "title_en": "Amlapittanidanam (Adhyaya 51)",
+              "title_sanskrit": "अम्लपित्तनिदानम् अध्यायः 51",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-51.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "a825a2a0e090e7a4dcaf5f378d33839c84b4192afd6464592761e6b405c6feb1",
+              "bytes": 15882
+            },
+            {
+              "adhyaya": 52,
+              "title_en": " (Adhyaya 52)",
+              "title_sanskrit": " अध्यायः 52",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-52.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "a7ccccddf207f0f00b2d5ef7f6976f43b04d019ff327b8e809eb67a6416eb33a",
+              "bytes": 30095
+            },
+            {
+              "adhyaya": 53,
+              "title_en": "Visphotanidanam (Adhyaya 53)",
+              "title_sanskrit": "विस्फोटनिदानम् अध्यायः 53",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-53.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "091272848e84088c0ddfc450c9ca4d8c1c33ed910b5783ffcf1cc28bedba796f",
+              "bytes": 14551
+            },
+            {
+              "adhyaya": 54,
+              "title_en": "Masurikanidanam (Adhyaya 54)",
+              "title_sanskrit": "मसूरिकानिदानम् अध्यायः 54",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-54.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "a173e9841ae420b01b5f57b8a936646db3c0691754156027bf780178134237d2",
+              "bytes": 36491
+            },
+            {
+              "adhyaya": 55,
+              "title_en": "Ksudraroganidanam (Adhyaya 55)",
+              "title_sanskrit": "क्षुद्ररोगनिदानम् अध्यायः 55",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-55.json",
+              "verse_count": 55,
+              "verification_status": "draft",
+              "sha256": "d38da1dc03c2213268500d7836bf3e949ec0621a69fe20138fb1a18e34a9fa76",
+              "bytes": 65207
+            },
+            {
+              "adhyaya": 56,
+              "title_en": "Mukharoganidanam (Adhyaya 56)",
+              "title_sanskrit": "मुखरोगनिदानम् अध्यायः 56",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-56.json",
+              "verse_count": 59,
+              "verification_status": "draft",
+              "sha256": "16f7486358d29e48dc526f719844dfb4d158bc9430efb1eee07d73a7506e11bf",
+              "bytes": 76089
+            },
+            {
+              "adhyaya": 57,
+              "title_en": "Karnaroganidanam (Adhyaya 57)",
+              "title_sanskrit": "कर्णरोगनिदानम् अध्यायः 57",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-57.json",
+              "verse_count": 22,
+              "verification_status": "draft",
+              "sha256": "fb0e6e3974a7483c51d0a99daf1f089a9050d5a34b206f845ad0f07dd29a0b86",
+              "bytes": 28264
+            },
+            {
+              "adhyaya": 58,
+              "title_en": "Nasaroganidanam (Adhyaya 58)",
+              "title_sanskrit": "नासारोगनिदानम् अध्यायः 58",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-58.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "a2df372b283e89bd42c1888d3f2f37acf92839dc1a61c6bb7b4ac70feae2d43d",
+              "bytes": 38129
+            },
+            {
+              "adhyaya": 59,
+              "title_en": "Netraroganidanam (Adhyaya 59)",
+              "title_sanskrit": "नेत्ररोगनिदानम् अध्यायः 59",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-59.json",
+              "verse_count": 104,
+              "verification_status": "draft",
+              "sha256": "e6cec2ba3f632592e7678ffd66546540f1b1fab953c11530f10558b45b48367e",
+              "bytes": 136158
+            },
+            {
+              "adhyaya": 60,
+              "title_en": "Siroroganidanam (Adhyaya 60)",
+              "title_sanskrit": "शिरोरोगनिदानम् अध्यायः 60",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-60.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "54585055312a73f7bace5234ffe313b19ad66d6c6c5342d6e11781fb69274f02",
+              "bytes": 22320
+            },
+            {
+              "adhyaya": 61,
+              "title_en": "Asrgdaranidanam (Adhyaya 61)",
+              "title_sanskrit": "असृग्दरनिदानम् अध्यायः 61",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-61.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "8ae92f53571831c97979946e29740f1622f87d64c562f53dc48a793d48de2ae0",
+              "bytes": 11569
+            },
+            {
+              "adhyaya": 62,
+              "title_en": "Yonivyapannidanam (Adhyaya 62)",
+              "title_sanskrit": "योनिव्यापन्निदानम् अध्यायः 62",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-62.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "2e2637dd6c434ccde97da3564c776c21aa0cbacd14eee853283b5cc1197247c7",
+              "bytes": 16690
+            },
+            {
+              "adhyaya": 63,
+              "title_en": "Yonikandanidanam (Adhyaya 63)",
+              "title_sanskrit": "योनिकन्दनिदानम् अध्यायः 63",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-63.json",
+              "verse_count": 4,
+              "verification_status": "draft",
+              "sha256": "a50c1cf1d9dfc9069d4b22be713388228b1629967aef129aff13186a7e5a98dc",
+              "bytes": 6089
+            },
+            {
+              "adhyaya": 64,
+              "title_en": "Mudhagarbhanidanam (Adhyaya 64)",
+              "title_sanskrit": "मूढगर्भनिदानम् अध्यायः 64",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-64.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "3339756b57801003a11ef7771f3fcebd76a25ca02e44c3e30e06b149dbfe472f",
+              "bytes": 16128
+            },
+            {
+              "adhyaya": 65,
+              "title_en": "Sutikaroganidanam (Adhyaya 65)",
+              "title_sanskrit": "सूतिकारोगनिदानम् अध्यायः 65",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-65.json",
+              "verse_count": 4,
+              "verification_status": "draft",
+              "sha256": "3316afa0e186c49ea5360133f7f8038e7534215d7f2d1d29b5506ee65daa1070",
+              "bytes": 6076
+            },
+            {
+              "adhyaya": 66,
+              "title_en": "Stanaroganidanam (Adhyaya 66)",
+              "title_sanskrit": "स्तनरोगनिदानम् अध्यायः 66",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-66.json",
+              "verse_count": 2,
+              "verification_status": "draft",
+              "sha256": "74519e868109cc9587195e122685e90ff84c473dd26fe13bffb294741511161c",
+              "bytes": 3788
+            },
+            {
+              "adhyaya": 67,
+              "title_en": "Stanyadustinidanam (Adhyaya 67)",
+              "title_sanskrit": "स्तन्यदुष्टिनिदानम् अध्यायः 67",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-67.json",
+              "verse_count": 8,
+              "verification_status": "draft",
+              "sha256": "144a8a9e46d1ae018f98b2ae33d782b8e10f0a34ea54bb6ef46fe7408b1b2d23",
+              "bytes": 10953
+            },
+            {
+              "adhyaya": 68,
+              "title_en": "Balaroganidanam (Adhyaya 68)",
+              "title_sanskrit": "बालरोगनिदानम् अध्यायः 68",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-68.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "e8ecb8f8dd8d44b661d03b9c908ef2a56390b830f8a6b01e8b2b9c7f36363997",
+              "bytes": 37144
+            },
+            {
+              "adhyaya": 69,
+              "title_en": "Visaroganidanam (Adhyaya 69)",
+              "title_sanskrit": "विषरोगनिदानम् अध्यायः 69",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-69.json",
+              "verse_count": 65,
+              "verification_status": "draft",
+              "sha256": "10bbf2ff83db6a9adeb2f167b1a315b83ce07fc0d57cf31030eacda8d031e9e8",
+              "bytes": 81568
+            },
+            {
+              "adhyaya": 70,
+              "title_en": "Visayanukramanika (Adhyaya 70)",
+              "title_sanskrit": "विषयानुक्रमणिका अध्यायः 70",
+              "path": "samhita/madhava-nidana/nidanasthana/chapter-70.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "aac159a8434c162a809b36abcfc6400976abeb55a9efd2c6af2c33bb0d314622",
+              "bytes": 14018
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "bhela",
       "code": "BH",
       "title_en": "Bhela Samhita",
@@ -7290,14 +8021,15 @@
     {
       "id": "laghu_trayi",
       "label": "Laghu Trayi",
-      "status": "planned",
-      "note": "Planned / Not yet bundled (zero verses staged in PWA).",
+      "status": "active",
+      "note": "Madhava Nidana bundled as draft (70/70 chapters, CC0 eTexts TEI); Bhavaprakasha/Sharangdhara Planned / Not yet bundled.",
       "works": [
         {
           "id": "madhava-nidana",
           "title_en": "Madhava Nidana",
-          "status": "planned",
-          "note": "Planned / Not yet bundled"
+          "status": "optional",
+          "note": "Bundled draft: 70 chapters, 1,579 records from Sushruta Project eTexts TEI (CC0 1.0); ch. 70 visayanukramanika index.",
+          "phase": 2
         },
         {
           "id": "bhavaprakasha",

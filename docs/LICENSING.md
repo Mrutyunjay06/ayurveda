@@ -21,6 +21,8 @@ AI-generated draft translations, or starter Question Bank items.
 | `data/samhita/ashtanga-sangraha/` (150 ch, 9,385 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `astangasangraha.xml` (Copyright 2014–2018 SARIT). **Draft** (0 verified). |
 | `data/samhita/charaka/` (120 ch, 9,540 shlokas) | **Mixed / Review Pending** | See Section 2 below (`CS.SU.1–13` CSO-primary, `CC BY-NC-SA` conflict note, `CS.SU.3` missing license tag). **Draft** (0 verified). |
 | `data/samhita/charaka/**/translations.en` (4,217 entries) | **AI-generated draft** | Generated strictly from *mūla*; **0** non-AI translations exist in the corpus. Pending human review. |
+| `data/samhita/bhela/` (98 of 120 ch, 2,819 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `bhelasamhita.xml` (Yamashita, Sastri & Sarma 1977, single Thanjavur manuscript). **Draft** (0 verified). |
+| `data/samhita/madhava-nidana/` (70 ch, 1,579 records) | **CC0 1.0** | Sushruta Project eTexts `madhavanidana-mula.xml` (NIIMH/CCRAS digitization, Acharya 1955). **Draft** (0 verified). |
 | `data/qbank/` (3 shards, 21 items) | **Starter draft / Review Pending** | All 21 items have `status: "draft"` (0 verified; 2 marked `ai_assisted`, 19 marked `origin: "human"` placeholder pending owner confirmation). |
 
 ## 2. Classical Sanskrit *Mūla* & Source Flags
@@ -39,6 +41,13 @@ AI-generated draft translations, or starter Question Bank items.
 - Primary source: SARIT TEI `astangasangraha.xml` (Copyright 2014–2018 SARIT), **CC BY-SA 3.0**.
 - Translations: `0`.
 
+### Madhava Nidana (`MN` — 70 chapters, 1,579 records)
+- Primary source: Sushruta Project eTexts TEI `madhavanidana-mula.xml`, **CC0 1.0 Universal** (public domain dedication) per TEI header; NIIMH/CCRAS digitization of Yadavasarman Trivikrama Acharya's 1955 edition. Root text only, no commentary copied.
+- No sthana division in the source; filed under pseudo-sthana `nidanasthana`/`NI`. Chapter 70 is the visayanukramanika (index). Inserted/restarted source numbering retained verbatim with ID disambiguation notes.
+
+### Bhela Samhita (`BH` — 98 of 120 chapters, 2,819 shlokas)
+- Primary source: SARIT TEI `bhelasamhita.xml`, **CC BY-SA 3.0** (Yamashita transcription of Sastri & Sarma, CCRIH 1977, single Thanjavur manuscript); missing chapters/lacunae flagged.
+
 ### Charaka Samhita (`CS` — 120 chapters, 9,540 shlokas) — **Pending Clearance**
 - **13 chapters (`CS.SU.1–13`)** list Charaka Samhita Online (CSO) as primary *mūla* source.
 - **107 chapters (`CS.SU.14–30` + Nidana, Vimana, Sharira, Indriya, Chikitsa, Kalpa, Siddhi)** list `caraka.net` as primary *mūla* source.
@@ -50,7 +59,7 @@ AI-generated draft translations, or starter Question Bank items.
 - `caraka.net` reuse terms for structured *mūla* remain queued for confirmation before redistribution under `CC-BY-SA-4.0`.
 
 ## 3. Verification Status (Corpus & Q-Bank)
-- **All `34,973` shlokas** across `576` chapters remain strictly `verification_status: "draft"` (`0` `"verified"`).
+- **All `39,371` shlokas/records** across `744` chapters remain strictly `verification_status: "draft"` (`0` `"verified"`).
 - **All `21` starter Q-Bank items** across `3` shards remain strictly `status: "draft"` (`0` `"verified"`; `2` tagged `verification_status: "ai_assisted"` / `origin: "ai_assisted"`, `19` tagged `verification_status: "draft"` with `origin: "human"` schema-default placeholder).
 
 ## 4. Queued Follow-Up Backlog (Separate PR)

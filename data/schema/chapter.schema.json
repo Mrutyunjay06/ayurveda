@@ -30,6 +30,7 @@
         "sushruta",
         "ashtanga-hridaya",
         "ashtanga-sangraha",
+        "madhava-nidana",
         "bhela"
       ]
     },
@@ -40,6 +41,7 @@
         "SS",
         "AH",
         "AS",
+        "MN",
         "BH"
       ]
     },
@@ -108,7 +110,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(CS|SS|AH|AS|BH)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+            "pattern": "^(CS|SS|AH|AS|MN|BH)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
           },
           "grantha": {
             "type": "string",
@@ -117,6 +119,7 @@
               "sushruta",
               "ashtanga-hridaya",
               "ashtanga-sangraha",
+              "madhava-nidana",
               "bhela"
             ]
           },

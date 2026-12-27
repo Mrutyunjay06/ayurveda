@@ -4,14 +4,15 @@
    caching (never mixes old shards with a new manifest), and offline fallback.
    ========================================================================== */
 
-const APP_VERSION = '3.38.0';
+const APP_VERSION = '3.39.0';
 const SHELL_CACHE = `ayurveda-shell-v${APP_VERSION}`;
 const CORPUS_CACHE = 'ayurveda-corpus-v1';
+const COMMENTARY_CACHE = 'ayurveda-commentary-v1';
 const QBANK_CACHE = 'ayurveda-qbank-v1';
 const FONT_CACHE = 'ayurveda-fonts-v1';
 
 // Strict allowlist regex so sibling apps on a shared GitHub Pages origin are never touched
-const OWN_CACHE_RE = /^ayurveda-(shell|corpus|qbank|fonts)-v/;
+const OWN_CACHE_RE = /^ayurveda-(shell|corpus|commentary|qbank|fonts)-v/;
 
 const APP_SHELL_ASSETS = [
   './',
@@ -79,6 +80,7 @@ self.addEventListener('activate', (event) => {
             return (
               key !== SHELL_CACHE &&
               key !== CORPUS_CACHE &&
+              key !== COMMENTARY_CACHE &&
               key !== QBANK_CACHE &&
               key !== FONT_CACHE
             );
@@ -189,13 +191,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 5. Q-Bank shard JSONs: strict ?sha=-keyed immutable cache-first
+  // 5. Commentary (tika) shard JSONs: strict ?sha=-keyed immutable cache-first (separate from SHELL_CACHE)
+  if (url.pathname.includes('/data/commentary/')) {
+    event.respondWith(matchAndFetchVersioned(COMMENTARY_CACHE, request));
+    return;
+  }
+
+  // 6. Q-Bank shard JSONs: strict ?sha=-keyed immutable cache-first
   if (url.pathname.includes('/data/qbank/')) {
     event.respondWith(matchAndFetchVersioned(QBANK_CACHE, request));
     return;
   }
 
-  // 6. App shell static assets: SHELL_CACHE-scoped cache-first so old versions never mix
+  // 7. App shell static assets: SHELL_CACHE-scoped cache-first so old versions never mix
   event.respondWith(
     caches.open(SHELL_CACHE).then(async (shellCache) => {
       const cached = await shellCache.match(request);

@@ -704,8 +704,11 @@ await testAsync('SW uses strict own-cache allowlist, ?sha= versioned URLs, and s
   const ownRe = new RegExp(reMatch[1].slice(1, -1));
   assert.equal(ownRe.test('ayurveda-shell-v1.0.0'), true);
   assert.equal(ownRe.test('ayurveda-corpus-v1'), true);
+  assert.equal(ownRe.test('ayurveda-commentary-v1'), true);
   assert.equal(ownRe.test('ayurveda-qbank-v1'), true);
   assert.equal(ownRe.test('ayurveda-fonts-v1'), true);
+  assert.equal(swSrc.includes("url.pathname.includes('/data/commentary/')"), true, 'sw.js must route /data/commentary/ separately');
+  assert.equal(swSrc.includes('matchAndFetchVersioned(COMMENTARY_CACHE, request)'), true, 'sw.js must cache commentary immutably by ?sha=');
   assert.equal(ownRe.test('ayurveda-other-app-v1'), false, 'Must not delete sibling apps on shared origin');
   assert.equal(ownRe.test('other-project-cache-v1'), false);
 
@@ -1494,9 +1497,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.38.0 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.39.0 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.38.0');
+  assert.equal(exp.app_version, '3.39.0');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2062,13 +2065,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.38.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.39.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.38.0');
+  assert.equal(dbMod.APP_VERSION, '3.39.0');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2305,22 +2308,42 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.38.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
+await test('v3.39.0 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.38.0');
+  assert.equal(pkg.version, '3.39.0');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
+  assert.ok(!pkg.licenseNote.includes('Charaka provenance pending'), 'stale licenseNote removed');
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,095 chapters') && readme.includes('67,753'));
+  assert.ok(readme.includes('64 shards / 6,491 questions') && readme.includes('v3.39.0'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
   assert.ok(contract.includes('pyq_occurrences_json') && contract.includes('"modern"'));
   assert.ok(contract.includes('original_correct_index') && contract.includes('Offline Packs'));
+  assert.ok(contract.includes('pre_log_state') && contract.includes('ayurveda-commentary-v1'));
+  assert.ok(contract.includes('6,491'));
+
+  const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.ok(!/<main[^>]*aria-live=/.test(indexHtml), '<main> must not carry aria-live="polite"');
+  assert.ok(indexHtml.includes('id="toast"') && indexHtml.includes('aria-live="polite"'), 'toast keeps live region');
+
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appJs.includes('class="verse-detail-buttons" role="tablist" aria-label="Verse details"'), 'verse detail buttons stay accessible');
+  assert.ok(appJs.includes('Cakrapāṇidatta on Charaka'), 'Tika empty state lists all commentary sets');
+
+  const notice = fs.readFileSync(path.join(ROOT, 'NOTICE'), 'utf8');
+  assert.ok(notice.includes('19 Texts') && notice.includes('64 Shards, 6,491 Items') && notice.includes('LICENCE CLARIFICATION PENDING'));
+
+  const rootReports = fs.readdirSync(ROOT).filter((f) => /^CORPUS-BATCH-.*\.md$/.test(f));
+  const archivedReports = fs.readdirSync(path.join(ROOT, 'docs/reports')).filter((f) => /^CORPUS-BATCH-.*\.md$/.test(f));
+  assert.equal(rootReports.length, 0, 'no CORPUS-BATCH-*.md left in repo root');
+  assert.equal(archivedReports.length, 113, 'all 113 batch reports archived in docs/reports/');
 
   const e2eWf = fs.readFileSync(path.join(ROOT, '.github/workflows/playwright-e2e.yml'), 'utf8');
   assert.ok(e2eWf.includes('python3 tests/browser-e2e.py'));

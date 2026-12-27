@@ -172,7 +172,7 @@ def main():
                 "() => { const b = document.querySelector('[data-pack-remove=\"charaka::nidanasthana\"]'); return b && b.disabled; }",
                 timeout=10000,
             )
-            print("PASS  4-tab You hub & selective charaka::nidanasthana pack cache/remove")
+            print("PASS  5-tab You hub & selective charaka::nidanasthana pack cache/remove")
 
             # 7) In-app Wipe Local Study Data confirmation sheet (no native confirm dialog)
             page.locator('[data-you-tab="backup"]').click()

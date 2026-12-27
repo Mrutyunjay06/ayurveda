@@ -35,7 +35,8 @@
         "bhela",
         "bhavaprakasha",
         "chakradatta",
-        "siddhayoga"
+        "siddhayoga",
+        "rasa-ratna-samuccaya"
       ]
     },
     "grantha_code": {
@@ -50,7 +51,8 @@
         "BH",
         "BP",
         "CD",
-        "SY"
+        "SY",
+        "RR"
       ]
     },
     "sthana": {
@@ -118,7 +120,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY|RR)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
           },
           "grantha": {
             "type": "string",
@@ -133,7 +135,8 @@
               "bhela",
               "bhavaprakasha",
               "chakradatta",
-              "siddhayoga"
+              "siddhayoga",
+              "rasa-ratna-samuccaya"
             ]
           },
           "sthana": {

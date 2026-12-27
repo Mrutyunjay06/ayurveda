@@ -27,6 +27,7 @@ AI-generated draft translations, or starter Question Bank items.
 | `data/samhita/bhavaprakasha/` (24 varga, 2,314 records, Nighantu only) | **CC BY-SA 4.0** | Sanskrit Wikisource transcription of Bhavaprakasha ed. Brahmashankar Mishra (1969); no scan backing. **Draft** (0 verified). |
 | `data/samhita/chakradatta/` (78 adhikaras, 4,708 records) | **PD *mūla* + CC BY-SA 4.0** | SARIT TEI `cakradatta.xml` (Copyright 2018 SARIT and Dagmar Wujastyk, Nirnayasagara 1893); commentary not digitized. **Draft** (0 verified). |
 | `data/samhita/siddhayoga/` (81 divs, 3,732 records) | **PD *mūla* + CC BY-SA 4.0** | SARIT TEI `siddhayoga.xml` (Copyright 2018 SARIT and Dagmar Wujastyk, Anandashrama 1894); Kusumavali not digitized. **Draft** (0 verified). |
+| `data/samhita/rasa-ratna-samuccaya/` (18 of 30 ch, 2,199 records) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `vagbhata-rasaratnasamuccaya-comms.xml` (Hellwig 2013-2017 ch.1-17,22, Calcutta 1927); commentaries excluded; partial. **Draft** (0 verified). |
 | `data/qbank/` (4 shards, 141 items) | **Starter draft + PYQ verbatim/attribution** | 21 starter items draft (0 verified). 120 AIAPGET 2021 PYQs: see Section 3A. |
 
 ## 2. Classical Sanskrit *Mūla* & Source Flags

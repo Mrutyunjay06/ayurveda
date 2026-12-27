@@ -25,7 +25,7 @@ AI-generated draft translations, or starter Question Bank items.
 | `data/samhita/madhava-nidana/` (70 ch, 1,579 records) | **CC0 1.0** | Sushruta Project eTexts `madhavanidana-mula.xml` (NIIMH/CCRAS digitization, Acharya 1955). **Draft** (0 verified). |
 | `data/samhita/sharangadhara/` (32 ch, 2,430 records) | **CC0 1.0** | Sushruta Project eTexts `sarngadharasamhita-mula.xml` (CCRAS digitization; no print editor/year in TEI header). **Draft** (0 verified). |
 | `data/samhita/bhavaprakasha/` (24 varga, 2,314 records, Nighantu only) | **CC BY-SA 4.0** | Sanskrit Wikisource transcription of Bhavaprakasha ed. Brahmashankar Mishra (1969); no scan backing. **Draft** (0 verified). |
-| `data/qbank/` (3 shards, 21 items) | **Starter draft / Review Pending** | All 21 items have `status: "draft"` (0 verified; 2 marked `ai_assisted`, 19 marked `origin: "human"` placeholder pending owner confirmation). |
+| `data/qbank/` (4 shards, 141 items) | **Starter draft + PYQ verbatim/attribution** | 21 starter items draft (0 verified). 120 AIAPGET 2021 PYQs: see Section 3A. |
 
 ## 2. Classical Sanskrit *Mūla* & Source Flags
 
@@ -66,7 +66,26 @@ AI-generated draft translations, or starter Question Bank items.
 
 ## 3. Verification Status (Corpus & Q-Bank)
 - **All `44,115` shlokas/records** across `800` chapters remain strictly `verification_status: "draft"` (`0` `"verified"`).
-- **All `21` starter Q-Bank items** across `3` shards remain strictly `status: "draft"` (`0` `"verified"`; `2` tagged `verification_status: "ai_assisted"` / `origin: "ai_assisted"`, `19` tagged `verification_status: "draft"` with `origin: "human"` schema-default placeholder).
+- **All `141` Q-Bank items** across `4` shards remain unverified (`0` `"verified"`): 21 starter items draft, 120 AIAPGET 2021 PYQs `ai_assisted`/`draft` (2 dual-answer `disputed`).
+
+## 3A. PYQ (Previous Year Questions) — Owner Decision 2026-12-27
+- **Decision:** verbatim + attribution, takedown-ready. Exam papers are not public
+  domain in India and NTA/UPSC grant no open licence; this is a documented owner
+  risk decision for a free, non-commercial educational app, **to be revisited
+  before any monetisation** or commercial redistribution.
+- **Scope so far:** AIAPGET 2021 Ayurveda Set 01, 120 questions
+  (`data/qbank/aiapget/pyq-2021.json`), English stem/options verbatim from the
+  official NTA paper PDF, answers joined from the official NTA final key
+  (13 Jan 2022, Kerala HC-revised for QID 745/752) by Question/Option ID.
+  Each question carries `source_ref` + `pyq_occurrences` with both URLs.
+- **Hygiene:** raw paper/key PDFs are kept only in gitignored `staging/raw/`,
+  never shipped; explanations are original or an explicit pending placeholder
+  (never copied coaching solutions); dual-answer questions are `disputed` and
+  excluded from default practice.
+- **Removal by source:** to honour a takedown, delete the shard for that
+  exam/year (or filter questions by `source_ref`), run
+  `node scripts/update-manifest.mjs`, bump `APP_VERSION`, and redeploy.
+  Provenance fields make this a minutes-long operation per source.
 
 ## 4. Queued Follow-Up Backlog (Separate PR)
 The following items are intentionally tracked without modifying `data/samhita/` or `data/qbank/` in this licensing PR:

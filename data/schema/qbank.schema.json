@@ -52,7 +52,7 @@
           },
           "grantha": {
             "type": ["string", "null"],
-            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha", "modern", null]
+            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha", "bhela", "madhava-nidana", "sharangadhara", "bhavaprakasha", "modern", null]
           },
           "sthana": { "type": ["string", "null"], "pattern": "^[a-z0-9-]+$" },
           "adhyaya": { "type": ["integer", "null"], "minimum": 1 },
@@ -67,7 +67,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^(CS|SS|AH|AS)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+              "pattern": "^(CS|SS|AH|AS|BH|MN|SH|BP)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
             }
           },
           "prompt": { "type": "string", "minLength": 1 },

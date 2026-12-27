@@ -1,9 +1,19 @@
 {
   "schema_version": "1.0.0",
   "qbank_version": "0.1.0",
-  "generated_at": "2026-12-27T11:49:36.719Z",
+  "generated_at": "2026-12-27T13:58:34.273Z",
   "notes": "Starter Q-Bank manifest for AIAPGET, UPSC, and State PSC tracks. SHA-256 checksums and shard counts are maintained by scripts/update-manifest.mjs.",
   "shards": [
+    {
+      "exam": "aiapget",
+      "subject": "pyq-2021",
+      "title": "AIAPGET 2021 · Ayurveda PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/aiapget/pyq-2021.json",
+      "question_count": 120,
+      "verification_status": "ai_assisted",
+      "sha256": "8409c4960ababf0c5337cad116f1748afd132a51fc5564c5f55ddb8934d31f8d",
+      "bytes": 194032
+    },
     {
       "exam": "aiapget",
       "subject": "samhita-siddhanta",

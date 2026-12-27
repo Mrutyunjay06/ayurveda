@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "qbank_version": "0.1.0",
-  "generated_at": "2026-12-27T18:11:13.564Z",
+  "generated_at": "2026-12-27T18:14:05.322Z",
   "notes": "Starter Q-Bank manifest for AIAPGET, UPSC, and State PSC tracks. SHA-256 checksums and shard counts are maintained by scripts/update-manifest.mjs.",
   "shards": [
     {
@@ -83,6 +83,56 @@
       "verification_status": "mixed",
       "sha256": "e3d09cf691370073e9b3fe2e3b30ead1459d07c99635e0c69309ee21363476c5",
       "bytes": 5653
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-pyq-2014",
+      "title": "Kerala PSC 2014 · Medical Officer (Ayurveda) PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-pyq-2014.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "29f70e680bd8e16c6aaa773dd9f9f0c00635f90b954009d75317976a6d568d7f",
+      "bytes": 160245
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-pyq-2018",
+      "title": "Kerala PSC 2018 · Medical Officer (Ayurveda) PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-pyq-2018.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "43c6398c249760f8114f3a1a93644f85b794be57b25ea7e21a4cb34a87c23159",
+      "bytes": 163967
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-pyq-2021",
+      "title": "Kerala PSC 2021 · Medical Officer (Ayurveda) PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-pyq-2021.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "329e756802038a18af50d762cc22b9c86d8178709ac50de4646ce90a3b017efe",
+      "bytes": 161118
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-pyq-2024",
+      "title": "Kerala PSC 2024 · Medical Officer (Ayurveda) PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-pyq-2024.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "c6b657f768cf65c97a003a927ee6df097bf12003ea78390044688102f6c30149",
+      "bytes": 166838
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-pyq-2025",
+      "title": "Kerala PSC 2025 · Medical Officer (Ayurveda) PYQs (Official Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-pyq-2025.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "a9ae440cba51f7acee55a0d57556ec8462291e5b6b53d80b3eab052912744b8e",
+      "bytes": 176839
     },
     {
       "exam": "upsc",

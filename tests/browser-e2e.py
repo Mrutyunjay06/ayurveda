@@ -125,7 +125,7 @@ def main():
             assert hit_count >= 1, "Expected at least one diacritic-insensitive hit for 'dirgha'"
             print(f"PASS  Diacritic-insensitive 'dirgha' search returned {hit_count} hit(s)")
 
-            # 6) 5-tab You hub (v3.30.0 includes research) & selective sthana pack cache / remove
+            # 6) 5-tab You hub (v3.31.0 includes research) & selective sthana pack cache / remove
             page.locator('.nav-item[data-nav="settings"]').click()
             page.wait_for_selector('[data-you-tab="saved"]')
             you_tabs = page.eval_on_selector_all("[data-you-tab]", "els => els.map(e => e.dataset.youTab)")

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "qbank_version": "0.1.0",
-  "generated_at": "2026-12-27T19:24:25.313Z",
+  "generated_at": "2026-12-27T19:35:12.230Z",
   "notes": "Starter Q-Bank manifest for AIAPGET, UPSC, and State PSC tracks. SHA-256 checksums and shard counts are maintained by scripts/update-manifest.mjs.",
   "shards": [
     {
@@ -103,6 +103,16 @@
       "verification_status": "ai_assisted",
       "sha256": "075002e312a907600cae1d1ecfcd818c1ea85ee3c1ec1a2d3ef3c1d5bf99f486",
       "bytes": 352282
+    },
+    {
+      "exam": "state-psc",
+      "subject": "hpsc-amo-2024",
+      "title": "HPSC 2024 · Ayurvedic Medical Officer PYQs (Official Master Paper + Final Key, Draft)",
+      "path": "qbank/state-psc/hpsc-amo-2024.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "e9f9fa56a51b257830fa85886801c9a7ad1abdbd81b0ef1af2a1953b1cee9495",
+      "bytes": 149317
     },
     {
       "exam": "state-psc",

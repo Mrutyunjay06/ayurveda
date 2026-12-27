@@ -1430,9 +1430,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.25.0 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.26.0 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.25.0');
+  assert.equal(exp.app_version, '3.26.0');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -1998,13 +1998,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.25.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.26.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.25.0');
+  assert.equal(dbMod.APP_VERSION, '3.26.0');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2237,12 +2237,12 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.25.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
+await test('v3.26.0 parity: package.json, README, Android contract & Playwright CI workflow', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.25.0');
+  assert.equal(pkg.version, '3.26.0');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
 
@@ -2812,6 +2812,8 @@ await test('Commentary layer: Chakrapani all CS chapters + Arunadatta all AH cha
   assert.equal(chaptersBy.adhamalla, 32, 'Adhamalla covers all 32 Sharangadhara chapters');
   assert.equal(chaptersBy.kashirama, 32, 'Kashirama covers all 32 Sharangadhara chapters');
   assert.equal(chaptersBy.unattributed, 2, '2 unattributed Sharangadhara tika chapters (UT.3-4)');
+  assert.equal(chaptersBy.madhukosha, 70, 'Madhukosha covers all 70 Madhava chapters');
+  assert.equal(chaptersBy.vachaspati, 69, 'Atankadarpana extant on 69 Madhava chapters in eTexts edition');
   const mulaVerses = manifest.granthas.flatMap((g) => g.sthanas.flatMap((s) => s.chapters))
     .reduce((a, c) => a + c.verse_count, 0);
   assert.equal(mulaVerses, 63273, 'commentary must not inflate mula total');

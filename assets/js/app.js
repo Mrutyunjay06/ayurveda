@@ -911,9 +911,11 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
       ? `<div class="shloka-padas">${shloka.pada_breaks.map((p) => `<div class="shloka-pada">${escapeHtml(p)}</div>`).join('')}</div>`
       : `<div class="shloka-devanagari" lang="sa">${escapeHtml(shloka.sanskrit_devanagari)}</div>`;
 
+  // IAST is opt-in (default off): Devanagari only until the reader
+  // toolbar / sticky IAST toggle is switched on. See DEFAULT_SETTINGS.
   const translitBlock =
     state.settings.showTransliteration && shloka.transliteration
-      ? `<div class="shloka-translit">${escapeHtml(shloka.transliteration)}</div>`
+      ? `<div class="shloka-translit" data-iast="verse" lang="sa-Latn">${escapeHtml(shloka.transliteration)}</div>`
       : '';
 
   const noteBlock = note
@@ -985,7 +987,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
               <button type="button" class="icon-btn verse-info-btn" data-action="tika-info" data-id="${escapeHtml(shloka.id)}" data-tika="${escapeHtml(r.id)}" aria-label="Source and status for ${escapeHtml(r.commentator)} tika">ⓘ</button>
             </div>
             <div lang="sa" style="line-height:1.75;">${escapeHtml(r.text_devanagari)}</div>
-            ${state.settings.showTransliteration ? `<div class="shloka-translit" style="margin-top:0.4rem;">${escapeHtml(r.text_iast)}</div>` : ''}
+            ${state.settings.showTransliteration && r.text_iast ? `<div class="shloka-translit" data-iast="tika" lang="sa-Latn" style="margin-top:0.4rem;">${escapeHtml(r.text_iast)}</div>` : ''}
           </div>`
         )
         .join('<hr style="border:none;border-top:1px solid var(--hairline);margin:0.75rem 0;">')
@@ -1209,8 +1211,8 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
           <button type="button" class="btn sm" id="btn-jump-go">Jump</button>
         </div>
         <div class="row">
-          <button type="button" class="btn sm ${state.settings.showTransliteration ? 'primary' : ''}" id="btn-quick-translit">IAST</button>
-          <button type="button" class="btn sm ${state.settings.showPadaBreaks ? 'primary' : ''}" id="btn-quick-pada">Pada</button>
+          <button type="button" class="btn sm ${state.settings.showTransliteration ? 'primary' : ''}" id="btn-quick-translit" aria-pressed="${Boolean(state.settings.showTransliteration)}" aria-label="IAST transliteration" title="Show or hide IAST transliteration under the Devanagari (verse and tika)">IAST: ${state.settings.showTransliteration ? 'On' : 'Off'}</button>
+          <button type="button" class="btn sm ${state.settings.showPadaBreaks ? 'primary' : ''}" id="btn-quick-pada" aria-pressed="${Boolean(state.settings.showPadaBreaks)}">Pada</button>
         </div>
       </div>
 
@@ -1219,6 +1221,7 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
           <div class="sticky-ref"><span id="sticky-ref-text">${escapeHtml(state.activeVerseRef)}</span></div>
           <div class="sticky-divider"></div>
           <button type="button" class="sticky-action ${isSingle ? 'active' : ''}" id="btn-toggle-mode" aria-pressed="${isSingle}">${isSingle ? 'All verses' : 'One verse at a time'}</button>
+          <button type="button" class="sticky-action ${state.settings.showTransliteration ? 'active' : ''}" id="btn-sticky-translit" aria-pressed="${Boolean(state.settings.showTransliteration)}" aria-label="IAST transliteration" title="Show or hide IAST transliteration under the Devanagari (verse and tika)">IAST: ${state.settings.showTransliteration ? 'On' : 'Off'}</button>
           <button type="button" class="sticky-action" id="btn-sticky-aa">Aa</button>
         </div>
       </div>
@@ -1269,11 +1272,15 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
     renderReader(grantha.id, sthana.id, chapter.adhyaya);
   });
 
-  document.getElementById('btn-quick-translit')?.addEventListener('click', async () => {
+  // IAST toggle (toolbar + sticky pill): persisted across chapters and
+  // sessions via settings; default off = Devanagari only.
+  const toggleTransliteration = async () => {
     state.settings.showTransliteration = !state.settings.showTransliteration;
     await saveSetting('showTransliteration', state.settings.showTransliteration);
     renderReader(grantha.id, sthana.id, chapter.adhyaya);
-  });
+  };
+  document.getElementById('btn-quick-translit')?.addEventListener('click', toggleTransliteration);
+  document.getElementById('btn-sticky-translit')?.addEventListener('click', toggleTransliteration);
 
   document.getElementById('btn-quick-pada')?.addEventListener('click', async () => {
     state.settings.showPadaBreaks = !state.settings.showPadaBreaks;
@@ -2128,7 +2135,7 @@ function openTypographySheet() {
      <div class="control-group">
        <div class="row-between">
          <span>Show IAST Transliteration</span>
-         <button type="button" class="btn sm ${s.showTransliteration ? 'primary' : ''}" id="sheet-toggle-tr">${s.showTransliteration ? 'On' : 'Off'}</button>
+         <button type="button" class="btn sm ${s.showTransliteration ? 'primary' : ''}" id="sheet-toggle-tr" aria-pressed="${Boolean(s.showTransliteration)}" aria-label="IAST transliteration">${s.showTransliteration ? 'On' : 'Off'}</button>
        </div>
      </div>
      <div class="control-group">

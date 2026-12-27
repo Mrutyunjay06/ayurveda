@@ -100,7 +100,7 @@ def main():
             page.goto(f"{base_url}/#/read/charaka/sutrasthana/1", wait_until="domcontentloaded")
             page.wait_for_selector('[data-verse-id="CS.SU.1.1"]')
             card = page.locator('[data-verse-id="CS.SU.1.1"]')
-            card.locator('[data-action="toggle-tr"]').click()
+            card.locator('[data-action="drawer-tab"][data-tab="translation"]').click()
             page.wait_for_selector('[data-verse-id="CS.SU.1.1"] [data-action="drawer-tab"][data-tab="translation"]')
             card = page.locator('[data-verse-id="CS.SU.1.1"]')
             for tab_label in ("Translation", "Tika", "Linked Qs"):
@@ -115,6 +115,33 @@ def main():
             card = page.locator('[data-verse-id="CS.SU.1.1"]')
             assert "Open Chapter Micro-Quiz" in card.inner_text()
             print("PASS  Reader drawer Translation / Tika / Linked Qs + verse info sheet")
+
+
+            # 4b) IAST toggle (AH.SU.3.1): default off = Devanagari only,
+            # on shows verse + tika IAST, persists across reload/chapter
+            page.goto(f"{base_url}/#/read/ashtanga-hridaya/sutrasthana/3", wait_until="domcontentloaded")
+            page.wait_for_selector('[data-verse-id="AH.SU.3.1"]')
+            page.wait_for_selector("#btn-quick-translit")
+            assert page.locator("#btn-quick-translit").inner_text().strip() == "IAST: Off"
+            assert page.locator("#btn-quick-translit").get_attribute("aria-pressed") == "false"
+            assert page.locator('[data-verse-id="AH.SU.3.1"] [data-iast]').count() == 0, "IAST must be hidden by default"
+            page.locator("#btn-quick-translit").click()
+            page.wait_for_selector('[data-verse-id="AH.SU.3.1"] [data-iast="verse"]')
+            assert page.locator("#btn-quick-translit").inner_text().strip() == "IAST: On"
+            assert "māsair" in page.locator('[data-verse-id="AH.SU.3.1"] [data-iast="verse"]').inner_text()
+            card = page.locator('[data-verse-id="AH.SU.3.1"]')
+            card.locator('[data-action="drawer-tab"][data-tab="tika"]').click()
+            page.wait_for_selector('[data-verse-id="AH.SU.3.1"] [data-iast="tika"]')
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_selector("#btn-quick-translit")
+            assert page.locator("#btn-quick-translit").inner_text().strip() == "IAST: On", "IAST choice must persist across sessions"
+            page.goto(f"{base_url}/#/read/ashtanga-hridaya/sutrasthana/4", wait_until="domcontentloaded")
+            page.wait_for_selector("#btn-sticky-translit")
+            assert page.locator("#btn-sticky-translit").inner_text().strip() == "IAST: On", "IAST choice must persist across chapters"
+            page.locator("#btn-sticky-translit").click()
+            page.wait_for_function("() => document.querySelector('#btn-quick-translit')?.textContent.trim() === 'IAST: Off'")
+            assert page.locator("[data-iast]").count() == 0, "IAST must hide again when toggled off"
+            print("PASS  IAST toggle default off, verse+tika on, persists reload/chapter, sticky off")
 
             # 5) Diacritic-insensitive 'dirgha' search
             page.goto(f"{base_url}/#/sthana/charaka/sutrasthana", wait_until="domcontentloaded")

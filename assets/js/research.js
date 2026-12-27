@@ -18,6 +18,7 @@ const GRANTHA_IAST = {
   'chakradatta': 'Cakradatta',
   'siddhayoga': 'Siddhayoga',
   'rasa-ratna-samuccaya': 'Rasaratnasamuccaya',
+  rasarnava: 'Rasārṇava',
 };
 
 const STHANA_IAST = {
@@ -31,6 +32,7 @@ const STHANA_IAST = {
   siddhisthana: 'Siddhisthāna',
   uttaratantra: 'Uttaratantra',
   uttarasthana: 'Uttarasthāna',
+  patala: 'Paṭala',
 };
 
 export const ERROR_CATEGORIES = [

@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-27T14:22:14.351Z",
-  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE).",
-  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30 bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs.",
+  "generated_at": "2026-12-27T14:35:35.940Z",
+  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE).",
+  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18 bundled draft). Checksums auto-maintained by scripts/update-manifest.mjs.",
   "granthas": [
     {
       "id": "charaka",
@@ -10611,6 +10611,217 @@
           ]
         }
       ]
+    },
+    {
+      "id": "rasarnava",
+      "code": "RA",
+      "title_en": "Rasarnava",
+      "title_sanskrit": "रसार्णवः",
+      "author": "Anonymous (Bhairava-Parvati dialogue)",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Rasarnava — 18/18 patalas from SARIT TEI (CC BY-SA 4.0; Ray & Kaviratna, Calcutta 1910). Draft mula only; editorial topic notes in patalas 13-18 excised to per-verse notes.",
+      "total_chapters": 18,
+      "edition_provenance": {
+        "primary_edition": "Rasarnava, ed. Praphulla Chandra Ray and Harishchandra Kaviratna, Asiatic Society of Bengal, Calcutta 1910, via SARIT TEI rasarnava.xml (CC BY-SA 4.0, Copyright Oliver Hellwig and SARIT)",
+        "year": "1910",
+        "publisher": "Asiatic Society of Bengal, Calcutta (via SARIT)",
+        "verification_note": "Draft transcription; 18/18 patalas, 2,324 records (2,318 distinct verse numbers + 6 sub-numbered); 117 editorial topic-note prefixes excised to notes, uncertain cases flagged; pending 1910 print verification."
+      },
+      "sthanas": [
+        {
+          "id": "patala",
+          "code": "PA",
+          "order": 1,
+          "title_en": "Patala",
+          "title_sanskrit": "पटलः",
+          "description": "Filed as patala chapters; IDs RA.PA.<patala>.<verse>.",
+          "chapter_count": 18,
+          "available_chapters": 18,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Patala 1",
+              "title_sanskrit": "पटलः 1",
+              "path": "samhita/rasarnava/patala/chapter-01.json",
+              "verse_count": 60,
+              "verification_status": "draft",
+              "sha256": "22b0a5953b3a94593123f876aa5c76fa8947dd19236bbe389539fa26b3e6176a",
+              "bytes": 65448
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Patala 2",
+              "title_sanskrit": "पटलः 2",
+              "path": "samhita/rasarnava/patala/chapter-02.json",
+              "verse_count": 133,
+              "verification_status": "draft",
+              "sha256": "a1c0a27ec4dca2a4775958e81cd1a15bc3bcbaccd181c7a97e1ec5c11a82b786",
+              "bytes": 150173
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Patala 3",
+              "title_sanskrit": "पटलः 3",
+              "path": "samhita/rasarnava/patala/chapter-03.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "311bd4f5e61ed2854fe0304f95ba3aae2ae187ad5ac5f51313932974771546aa",
+              "bytes": 37628
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Patala 4",
+              "title_sanskrit": "पटलः 4",
+              "path": "samhita/rasarnava/patala/chapter-04.json",
+              "verse_count": 65,
+              "verification_status": "draft",
+              "sha256": "4ff9ebb90b84c02cbd0aba7802e63b99a45188230b71bbe8b111021696bfe1dc",
+              "bytes": 72653
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Patala 5",
+              "title_sanskrit": "पटलः 5",
+              "path": "samhita/rasarnava/patala/chapter-05.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "092282069c2e8b5c1dfb07618a7d8df441c20c472fde3d204da26cf0e6a748bd",
+              "bytes": 51610
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Patala 6",
+              "title_sanskrit": "पटलः 6",
+              "path": "samhita/rasarnava/patala/chapter-06.json",
+              "verse_count": 139,
+              "verification_status": "draft",
+              "sha256": "1c3438964e48e605fdeee92c530668d43555905c36a1f0f9ef26cf0e9cf7e67e",
+              "bytes": 155721
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Patala 7",
+              "title_sanskrit": "पटलः 7",
+              "path": "samhita/rasarnava/patala/chapter-07.json",
+              "verse_count": 154,
+              "verification_status": "draft",
+              "sha256": "cfac068c9f42af2ad7809226db6b37686449ff631d2c5e272fe94c4f90f9bce1",
+              "bytes": 168856
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Patala 8",
+              "title_sanskrit": "पटलः 8",
+              "path": "samhita/rasarnava/patala/chapter-08.json",
+              "verse_count": 88,
+              "verification_status": "draft",
+              "sha256": "42ec18ff17e47b8a1d38c0931805d7ccab7d2483bf42c077c7f31fb961dba1c5",
+              "bytes": 99033
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Patala 9",
+              "title_sanskrit": "पटलः 9",
+              "path": "samhita/rasarnava/patala/chapter-09.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "3e42312180a2b18fc891877012525304af1a40be73f09e0dc0c57b031ce2c59c",
+              "bytes": 22796
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Patala 10",
+              "title_sanskrit": "पटलः 10",
+              "path": "samhita/rasarnava/patala/chapter-10.json",
+              "verse_count": 62,
+              "verification_status": "draft",
+              "sha256": "71c9efa0b02368b89b8e80cb17b88582ef85f56681420593ca24f41fbd70b631",
+              "bytes": 67255
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Patala 11",
+              "title_sanskrit": "पटलः 11",
+              "path": "samhita/rasarnava/patala/chapter-11.json",
+              "verse_count": 221,
+              "verification_status": "draft",
+              "sha256": "552ae4691f07f8d925c0719ab6b786fcc80b9b7abf3414222a54da06135a30e2",
+              "bytes": 238527
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Patala 12",
+              "title_sanskrit": "पटलः 12",
+              "path": "samhita/rasarnava/patala/chapter-12.json",
+              "verse_count": 387,
+              "verification_status": "draft",
+              "sha256": "c53df3b1c2fe4f878dab4ff5ddf2d11ed655ba6bca5b3f4803fd41a843b28f9f",
+              "bytes": 430371
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Patala 13",
+              "title_sanskrit": "पटलः 13",
+              "path": "samhita/rasarnava/patala/chapter-13.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "ccbf18da356079d7100a0c27543550e129b968a110f904280f443ea46ac71d7e",
+              "bytes": 36740
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Patala 14",
+              "title_sanskrit": "पटलः 14",
+              "path": "samhita/rasarnava/patala/chapter-14.json",
+              "verse_count": 174,
+              "verification_status": "draft",
+              "sha256": "20a6f5b75fdfd4b2fd733e16f20d00fd274f689a07b83edc79397cc86303adce",
+              "bytes": 186140
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Patala 15",
+              "title_sanskrit": "पटलः 15",
+              "path": "samhita/rasarnava/patala/chapter-15.json",
+              "verse_count": 207,
+              "verification_status": "draft",
+              "sha256": "3f5a02b330dd49d6d86b3842ec6a3a93ca51156df2505eb7c89dcdfba601cc56",
+              "bytes": 235600
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Patala 16",
+              "title_sanskrit": "पटलः 16",
+              "path": "samhita/rasarnava/patala/chapter-16.json",
+              "verse_count": 110,
+              "verification_status": "draft",
+              "sha256": "0bf67d2adecccb3d43a518d64204b3a41f514f9258fbdc9fac96c5c0f161ebb1",
+              "bytes": 119663
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Patala 17",
+              "title_sanskrit": "पटलः 17",
+              "path": "samhita/rasarnava/patala/chapter-17.json",
+              "verse_count": 166,
+              "verification_status": "draft",
+              "sha256": "fc090cc00b10d7382953bfee98e97bdc70265e42ee1d202327ee117318f8a204",
+              "bytes": 177219
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Patala 18",
+              "title_sanskrit": "पटलः 18",
+              "path": "samhita/rasarnava/patala/chapter-18.json",
+              "verse_count": 230,
+              "verification_status": "draft",
+              "sha256": "acf2595136523956bcac1d8bb6bd8f62fb24f7cc4f7cd98885b411a241082038",
+              "bytes": 249291
+            }
+          ]
+        }
+      ]
     }
   ],
   "tiers": [
@@ -10680,7 +10891,7 @@
       "id": "other_samhita",
       "label": "Other Samhitas & Nighantus",
       "status": "active",
-      "note": "Bhela Samhita bundled as draft (98/120 chapters); Chakradatta, Siddhayoga and Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending) bundled as draft; remaining works Planned / Not yet bundled.",
+      "note": "Bhela Samhita bundled as draft (98/120 chapters); Chakradatta, Siddhayoga, Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending) and Rasarnava (18/18) bundled as draft; remaining works Planned / Not yet bundled.",
       "works": [
         {
           "id": "kashyapa",
@@ -10738,6 +10949,13 @@
           "title_en": "Rasa Ratna Samuccaya",
           "status": "optional",
           "note": "Bundled draft: 30/30 chapters, 3,922 records from SARIT TEI (Calcutta 1927); ch.1-17,22 CC BY-SA 3.0, ch.18-21,23-30 AYURYOG licence clarification pending, takedown-ready.",
+          "phase": 3
+        },
+        {
+          "id": "rasarnava",
+          "title_en": "Rasarnava",
+          "status": "optional",
+          "note": "Bundled draft: 18/18 patalas, 2,324 records from SARIT TEI (CC BY-SA 4.0, Ray & Kaviratna 1910); editorial topic notes excised to per-verse notes.",
           "phase": 3
         }
       ]

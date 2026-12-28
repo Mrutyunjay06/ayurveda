@@ -545,8 +545,9 @@ function renderLibrary(route) {
 
   // Library display grouping (manifest `phase` stays internal data, never shown).
   const LIBRARY_GROUPS = [
-    { label: 'Brihat Trayi', ids: ['charaka', 'sushruta', 'ashtanga-hridaya', 'ashtanga-sangraha', 'bhela', 'kashyapa', 'harita'] },
+    { label: 'Brihat Trayi', ids: ['charaka', 'sushruta', 'ashtanga-hridaya', 'ashtanga-sangraha'] },
     { label: 'Laghu Trayi', ids: ['madhava-nidana', 'sharangadhara', 'bhavaprakasha'] },
+    { label: 'Other Samhitas', ids: ['bhela', 'kashyapa', 'harita'] },
     { label: 'Rasashastra', ids: ['rasa-ratna-samuccaya', 'rasarnava', 'rasaratnakara', 'rasa-hridaya-tantra'] },
     { label: 'Nighantus', ids: ['raja-nighantu', 'dhanvantari-nighantu', 'madanapala-nighantu', 'ashtanga-nighantu'] },
     { label: 'Chikitsa & Other', ids: ['chakradatta', 'siddhayoga', 'kalyanakaraka', 'ayurvedasutram'] },

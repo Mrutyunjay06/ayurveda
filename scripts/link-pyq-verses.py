@@ -99,6 +99,7 @@ GRAN = [(r'carak', 'charaka'), (r'susrut|susrula', 'sushruta'),
         (r'astanga|vagbhat', 'ashtanga-hridaya'), (r'madhav', 'madhava-nidana'),
         (r'sarang', 'sharangadhara'), (r'bhavaprakas|bhava prakas', 'bhavaprakasha'),
         (r'cakradat', 'chakradatta'), (r'\bbhela\b', 'bhela'),
+        (r'kashyap|kasyap', 'kashyapa'),
         (r'rasa ratna|rasaratna', 'rasa-ratna-samuccaya'),
         (r'raj nighantu|raja nighantu', 'raja-nighantu')]
 def named_granthas(prompt):
@@ -222,14 +223,36 @@ FORCE = overrides.get('force', {})   # qid -> [{ref, confidence, method, basis}]
 STHANA_CODE = {'sutra': 'SU', 'sutrasthana': 'SU', 'nidana': 'NI', 'nidanasthana': 'NI',
                'vimana': 'VI', 'vimanasthana': 'VI', 'sharira': 'SA', 'sharirasthana': 'SA',
                'sarira': 'SA', 'indriya': 'IN', 'indriyasthana': 'IN',
-               'chikitsa': 'CI', 'chikitsasthana': 'CI', 'kalpa': 'KA', 'kalpasthana': 'KA',
-               'siddhi': 'SI', 'siddhisthana': 'SI', 'uttara': 'UT', 'uttaratantra': 'UT'}
+               'chikitsa': 'CI', 'cikitsa': 'CI', 'chikitsasthana': 'CI',
+               'kalpa': 'KA', 'kalpasthana': 'KA',
+               'kalpasiddhi': 'KS', 'kalpasiddhisthana': 'KS',
+               'siddhi': 'SI', 'siddhisthana': 'SI',
+               'khila': 'KH', 'khilasthana': 'KH',
+               'uttara': 'UT', 'uttaratantra': 'UT'}
 GRAN_CODE = {'charaka': 'CS', 'sushruta': 'SS', 'ashtanga-hridaya': 'AH',
              'ashtanga-sangraha': 'AS', 'madhava-nidana': 'MN', 'sharangadhara': 'SH',
-             'bhavaprakasha': 'BP', 'bhela': 'BH', 'chakradatta': 'CD'}
+             'bhela': 'BH', 'kashyapa': 'KS', 'harita': 'HA', 'bhavaprakasha': 'BP',
+             'chakradatta': 'CD', 'siddhayoga': 'SY', 'rasa-ratna-samuccaya': 'RR',
+             'rasarnava': 'RA', 'rasaratnakara': 'RK', 'rasa-hridaya-tantra': 'RH',
+             'kalyanakaraka': 'KK', 'ayurvedasutram': 'AY', 'raja-nighantu': 'RN',
+             'dhanvantari-nighantu': 'DN', 'madanapala-nighantu': 'MP',
+             'ashtanga-nighantu': 'AN'}
+GRAN_CODE_ALT = '|'.join(GRAN_CODE.values())
+# Anchored positional parser: segment 0 is grantha_code (KS = Kashyapa),
+# segment 1 is sthana_code (AH.KS = Ashtanga Hridaya Kalpasiddhisthana).
+SHLOKA_REF_RE = re.compile(rf'^({GRAN_CODE_ALT})\.([A-Z]{{2,3}})\.(\d+)\.([A-Za-z0-9-]+)$')
+INLINE_SHLOKA_REF_RE = re.compile(rf'(?<![A-Za-z0-9.])({GRAN_CODE_ALT})\.([A-Z]{{2,3}})\.(\d+)\.([A-Za-z0-9-]+)(?![A-Za-z0-9.-])')
+
+def parse_shloka_ref(ref):
+    m = SHLOKA_REF_RE.match((ref or '').strip())
+    if not m:
+        return None
+    return {'grantha_code': m.group(1), 'sthana_code': m.group(2),
+            'adhyaya': int(m.group(3)), 'verse': m.group(4)}
+
 def explicit_refs(q):
     refs = []
-    for m in re.finditer(r'\b(CS|SS|AH|AS|MN|SH|BH|BP|CD)\.([A-Z]{2,3})\.(\d+)\.([A-Za-z0-9-]+)\b', q['prompt']):
+    for m in INLINE_SHLOKA_REF_RE.finditer(q['prompt']):
         refs.append(m.group(0))
     txt = ' '.join(norm(q['prompt']))
     allow, _ = named_granthas(q['prompt'])
@@ -239,7 +262,8 @@ def explicit_refs(q):
             continue
         for m in re.finditer(r'\b(sutrasthana|sutra|nidanasthana|nidana|vimanasthana|vimana|'
                              r'sharirasthana|sharira|sarira|indriyasthana|indriya|'
-                             r'chikitsasthana|chikitsa|kalpasthana|kalpa|siddhisthana|siddhi|'
+                             r'chikitsasthana|chikitsa|cikitsa|kalpasiddhisthana|kalpasiddhi|'
+                             r'kalpasthana|kalpa|siddhisthana|siddhi|khilasthana|khila|'
                              r'uttaratantra|uttara)\s*(?:sthana)?\s*(\d+)\s*[./]\s*(\d+)', txt):
             refs.append(f"{code}.{STHANA_CODE[m.group(1)]}.{m.group(2)}.{m.group(3)}")
     return [r for r in dict.fromkeys(refs) if r in by_id]
@@ -313,13 +337,11 @@ def lexical(q):
     allow, txt = named_granthas(q['prompt'])
     # chapter named in prompt, e.g. "nidana sthana 15th chapter" / "sutra sthana 21"
     chapter = None
-    m = re.search(r'(sutra|nidana|vimana|sarira|sharira|indriya|cikitsa|kalpa|siddhi|uttara)'
+    m = re.search(r'(sutra|nidana|vimana|sarira|sharira|indriya|cikitsa|kalpasiddhi|kalpa|siddhi|khila|uttara)'
                   r'(?:sthana)?\s*(\d+)', txt)
     if m and allow:
         code = STHANA_CODE.get(m.group(1))
         chapter = {(g, code, int(m.group(2))) for g in allow}
-    if 'kasyap' in txt and not allow:
-        return None
     cand = collections.Counter(); matched = collections.defaultdict(set)
     for text, w in [(q['prompt'], 1.0), (q['options'][q['correct_index']], 0.7)]:
         for t in set(stem(x) for x in norm(text) if len(x) >= 4):
@@ -364,8 +386,6 @@ def lexical(q):
 
 def unique_cooccurrence(q):
     allow, txt = named_granthas(q['prompt'])
-    if 'kasyap' in txt and not allow:
-        return None
     def rare(text):
         return sorted(t for t in set(stem(x) for x in norm(text) if len(x) >= 5)
                       if t not in STOP and expand(t)

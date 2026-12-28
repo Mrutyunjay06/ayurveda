@@ -347,8 +347,8 @@ await testAsync('all shlokas remain honestly marked draft pending print verifica
   assert.ok(res.stats.verseCount >= 21);
   assert.equal(res.stats.verifiedCount, 0);
   assert.equal(res.stats.draftCount, res.stats.verseCount);
-  assert.equal(res.stats.qShardCount, 64);
-  assert.equal(res.stats.questionCount, 6491);
+  assert.equal(res.stats.qShardCount, 82);
+  assert.equal(res.stats.questionCount, 8391);
 });
 
 await testAsync('Q-Bank validator catches broken shloka_refs and invalid options length', async () => {
@@ -1497,9 +1497,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.41.0 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.42.0 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.41.0');
+  assert.equal(exp.app_version, '3.42.0');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2065,13 +2065,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.41.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.42.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.41.0');
+  assert.equal(dbMod.APP_VERSION, '3.42.0');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2308,19 +2308,19 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.41.0 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
+await test('v3.42.0 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.41.0');
+  assert.equal(pkg.version, '3.42.0');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(!pkg.licenseNote.includes('Charaka provenance pending'), 'stale licenseNote removed');
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,095 chapters') && readme.includes('67,753'));
-  assert.ok(readme.includes('64 shards / 6,491 questions') && readme.includes('v3.41.0'));
+  assert.ok(readme.includes('82 shards / 8,391 questions') && readme.includes('v3.42.0'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -2343,7 +2343,7 @@ await test('v3.41.0 parity: package.json, README, Android contract, a11y, COMMEN
   const rootReports = fs.readdirSync(ROOT).filter((f) => /^CORPUS-BATCH-.*\.md$/.test(f));
   const archivedReports = fs.readdirSync(path.join(ROOT, 'docs/reports')).filter((f) => /^CORPUS-BATCH-.*\.md$/.test(f));
   assert.equal(rootReports.length, 0, 'no CORPUS-BATCH-*.md left in repo root');
-  assert.equal(archivedReports.length, 113, 'all 113 batch reports archived in docs/reports/');
+  assert.equal(archivedReports.length, 114, 'all 114 batch reports archived in docs/reports/');
 
   const e2eWf = fs.readFileSync(path.join(ROOT, '.github/workflows/playwright-e2e.yml'), 'utf8');
   assert.ok(e2eWf.includes('python3 tests/browser-e2e.py'));
@@ -3173,7 +3173,7 @@ await test('Charaka drift flags preserve all 4,217 en translations, validate sch
   assert.ok(!ci1456.translations?.en?.drift_status, 'CS.CI.1.4-56 en matches mūla — cleared');
   assert.equal(ci1352.translations?.en?.drift_status, 'major_drift', 'CS.CI.1.3-52 real mismatch — retained hidden');
   const heat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/qbank/heat-map.json'), 'utf8'));
-  assert.equal(heat.linked_questions, 713, `expected 713 linked PYQs (up from 556), got ${heat.linked_questions}`);
+  assert.equal(heat.linked_questions, 833, `expected 833 linked PYQs (up from 713), got ${heat.linked_questions}`);
 
   // Validator accepts valid drift_status and rejects invalid values
   const mkChapter = (driftStatus) => ({

@@ -686,6 +686,7 @@ export async function renderPracticeHub({
              <option value="AIAPGET" ${presetKey === 'AIAPGET' ? 'selected' : ''}>AIAPGET</option>
              <option value="UPSC" ${presetKey === 'UPSC' ? 'selected' : ''}>UPSC MO</option>
              <option value="STATE_PSC" ${presetKey === 'STATE_PSC' ? 'selected' : ''}>State PSC</option>
+             <option value="UGC_NET" ${presetKey === 'UGC_NET' ? 'selected' : ''}>UGC NET</option>
            </select>
          </div>
          <div class="filter-field">

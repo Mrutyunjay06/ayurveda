@@ -60,6 +60,21 @@ export const EXAM_PRESETS = {
     editable: true,
     description: 'UPPSC / MPSC / RPSC / GPSC · editable marking',
   },
+  UGC_NET: {
+    id: 'UGC_NET',
+    label: 'UGC NET',
+    defaultCount: 100,
+    durationMin: 180,
+    correctMarks: 2,
+    wrongMarks: 0,
+    negativeFraction: 0,
+    skipMarks: 0,
+    source: 'UGC NET Paper 2: +2 per question, no negative marking',
+    year: 2025,
+    confirmed: true,
+    editable: true,
+    description: 'Ayurveda Biology (105) · +2 / 0',
+  },
 };
 
 export function resolveExamPreset(presetId, overridesMap = {}) {

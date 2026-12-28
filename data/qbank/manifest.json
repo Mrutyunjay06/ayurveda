@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "qbank_version": "0.1.0",
-  "generated_at": "2026-12-28T04:45:50.720Z",
+  "generated_at": "2026-12-28T05:34:08.995Z",
   "notes": "Starter Q-Bank manifest for AIAPGET, UPSC, and State PSC tracks. SHA-256 checksums and shard counts are maintained by scripts/update-manifest.mjs.",
   "shards": [
     {
@@ -93,6 +93,16 @@
       "verification_status": "mixed",
       "sha256": "97abacdc52041945c996cb5f56f4ab34b69f8b0a85922317c4369240c677a3ea",
       "bytes": 6731
+    },
+    {
+      "exam": "state-psc",
+      "subject": "dsssb-pharmacist-ayurveda-2022",
+      "title": "DSSSB 2022 · Pharmacist (Ayurveda) 18/21 PYQs (Official Paper, Embedded Green Key, Draft)",
+      "path": "qbank/state-psc/dsssb-pharmacist-ayurveda-2022.json",
+      "question_count": 200,
+      "verification_status": "ai_assisted",
+      "sha256": "71c89a26c5694ba5170990866fc9692bae0f2cec4ed79fd39b631225382e551c",
+      "bytes": 417551
     },
     {
       "exam": "state-psc",
@@ -376,6 +386,16 @@
     },
     {
       "exam": "state-psc",
+      "subject": "kerala-asst-insurance-mo-2016",
+      "title": "Kerala PSC 2016 · Assistant Insurance Medical Officer Ayurveda PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-asst-insurance-mo-2016.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "63208008c53e2b6f7fbec8b400fb5885cd978163e9d3da35e16d9a234999678d",
+      "bytes": 176306
+    },
+    {
+      "exam": "state-psc",
       "subject": "kerala-asst-insurance-mo-2025",
       "title": "Kerala PSC 2025 · Assistant Insurance Medical Officer (Ayurveda) PYQs (Official Paper + Final Key, Draft)",
       "path": "qbank/state-psc/kerala-asst-insurance-mo-2025.json",
@@ -393,6 +413,36 @@
       "verification_status": "ai_assisted",
       "sha256": "936bc04e585f48eacefba15acd896281ba732a64967ee866e133b7dc2afcdd64",
       "bytes": 184102
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-lecturer-rachana-2017",
+      "title": "Kerala PSC 2017 · Lecturer in Rachana Sharir PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-lecturer-rachana-2017.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "853c6e9d080abed286dee7187c50f4e37b044f6b49f801db3b01831afb8ee4d0",
+      "bytes": 174086
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-lecturer-samhita-2016",
+      "title": "Kerala PSC 2016 · Lecturer in Samhitha Sanskrit and Sidhanta PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-lecturer-samhita-2016.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "53d236994fdece0f9b446ec5e620cf1466f12a72783cb1e04bdee29a0dee8c5d",
+      "bytes": 174567
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-lecturer-various-nca-2016",
+      "title": "Kerala PSC 2016 · Lecturer in Various Subjects Ayurveda NCA PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-lecturer-various-nca-2016.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "c5d3e94c74f1950f9cf81d9ff498e9eb64723d4f6d50cca8338da10fd297e4f4",
+      "bytes": 177560
     },
     {
       "exam": "state-psc",
@@ -426,6 +476,16 @@
     },
     {
       "exam": "state-psc",
+      "subject": "kerala-mo-netra-2019",
+      "title": "Kerala PSC 2019 · Medical Officer Netra PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-mo-netra-2019.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "144fa330b2b0eb32a3ce6dd34eb7d22c8c886fea1c79535667d7c7e7438c7e0d",
+      "bytes": 171437
+    },
+    {
+      "exam": "state-psc",
       "subject": "kerala-mo-netra-2025",
       "title": "Kerala PSC 2025 · Medical Officer (NETRA) ISM PYQs (Official Final Key, Draft)",
       "path": "qbank/state-psc/kerala-mo-netra-2025.json",
@@ -446,6 +506,26 @@
     },
     {
       "exam": "state-psc",
+      "subject": "kerala-mo-sicklecell-2016",
+      "title": "Kerala PSC 2016 · Medical Officer Sickle Cell Anaemia PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-mo-sicklecell-2016.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "03c9c3f75a166fa4bc7b9c173dbddd8463087ab926cc727e634a4597b959e3c7",
+      "bytes": 177818
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-mo-visha-2017",
+      "title": "Kerala PSC 2017 · Medical Officer Visha PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-mo-visha-2017.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "53e48afa9319ff46f9299c3a0b495696819010b15ac42beb9ef5de6d4bb92599",
+      "bytes": 170971
+    },
+    {
+      "exam": "state-psc",
       "subject": "kerala-mo-visha-2024",
       "title": "Kerala PSC 2024 · Medical Officer (Visha) PYQs (Official Final Key, Draft)",
       "path": "qbank/state-psc/kerala-mo-visha-2024.json",
@@ -453,6 +533,56 @@
       "verification_status": "ai_assisted",
       "sha256": "48471209dbd19c7687ea1fba6c2a92f4954739fba4b8b94379b613a148505127",
       "bytes": 193566
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-nurse-2016",
+      "title": "Kerala PSC 2016 · Nurse Gr II Ayurveda PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-nurse-2016.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "3e607fee0ea319d96f6666ca7fc1ae6daf5ffe7854e3a3494b612b7e8e0d84ea",
+      "bytes": 169800
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-nurse-nca-2017",
+      "title": "Kerala PSC 2017 · Nurse Gr II Ayurveda NCA-LC/AI PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-nurse-nca-2017.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "b47242f9f9724235aa8e5bce1d67071abc638aedbddd1f55db8bed445b21de45",
+      "bytes": 173013
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-pharmacist-2015",
+      "title": "Kerala PSC 2015 · Pharmacist Gr II Ayurveda PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-pharmacist-2015.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "5704f253ca3348d5673d61280628342fe9ed64803fd5a8005922ca48d004c1e1",
+      "bytes": 171191
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-pharmacist-2016",
+      "title": "Kerala PSC 2016 · Pharmacist Grade II Ayurveda PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-pharmacist-2016.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "234cb5b10eebeef9c1421c8b2c20864cbf824716d919c81f8038ca772956d609",
+      "bytes": 171184
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-pharmacist-2017",
+      "title": "Kerala PSC 2017 · Pharmacist Gr II Ayurveda PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-pharmacist-2017.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "0b44871bc5a3ae49a633f1a34db511d2942c0b4e02fcd075318928350c089809",
+      "bytes": 171503
     },
     {
       "exam": "state-psc",
@@ -516,6 +646,16 @@
     },
     {
       "exam": "state-psc",
+      "subject": "kerala-specialist-manasika-2018",
+      "title": "Kerala PSC 2018 · Specialist Manasika PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-specialist-manasika-2018.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "698e857adefae905d2f6bce76a38d1c4ad0954f94f004e6677c1e57819093a83",
+      "bytes": 187338
+    },
+    {
+      "exam": "state-psc",
       "subject": "kerala-specialist-manasika-2025",
       "title": "Kerala PSC 2025 · Specialist (Manasika) - Indian Systems of Medicine PYQs (Official Final Key, Draft)",
       "path": "qbank/state-psc/kerala-specialist-manasika-2025.json",
@@ -523,6 +663,26 @@
       "verification_status": "ai_assisted",
       "sha256": "55fd91f66d9ad44d4cc6333edf258ba4cea93619dc3f16ec7b2bfb623c548a19",
       "bytes": 187668
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-staff-nurse-2016",
+      "title": "Kerala PSC 2016 · Staff Nurse Grade II Ayurveda PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-staff-nurse-2016.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "63d36356db322af3d63505645c3d91d9519f428e38da1dbccd4773dfcff5afeb",
+      "bytes": 173062
+    },
+    {
+      "exam": "state-psc",
+      "subject": "kerala-therapist-2017",
+      "title": "Kerala PSC 2017 · Ayurveda Therapist PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/kerala-therapist-2017.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "8ab89bde651136a2cd595e0d96344d55a074eb0ec09367acad54378d23284f3a",
+      "bytes": 171988
     },
     {
       "exam": "state-psc",
@@ -623,6 +783,26 @@
       "verification_status": "ai_assisted",
       "sha256": "086696f184b889d9c93af5e67ac9c63f4d311d248e395c3f2085ee064cda65e8",
       "bytes": 286223
+    },
+    {
+      "exam": "ugc-net",
+      "subject": "ugcnet-ayurveda-biology-dec-2025",
+      "title": "UGC NET December 2025 · Ayurveda Biology (105) Paper 2 PYQs (Official NTA Paper + Final Key, Draft)",
+      "path": "qbank/ugcnet/ugcnet-ayurveda-biology-dec-2025.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "a54cad5852419ad334b83b6c56b7475a7c9f7f2dad9c55ffacb7190efabf0eee",
+      "bytes": 183488
+    },
+    {
+      "exam": "ugc-net",
+      "subject": "ugcnet-ayurveda-biology-jun-2025",
+      "title": "UGC NET June 2025 · Ayurveda Biology (105) Paper 2 PYQs (Official NTA Paper + Final Key, Draft)",
+      "path": "qbank/ugcnet/ugcnet-ayurveda-biology-jun-2025.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "cfa35daa990cc0bf48717e9d679f1178ed0c0ef80fc353295efe25d230c74da4",
+      "bytes": 163581
     },
     {
       "exam": "upsc",

@@ -76,6 +76,7 @@ export function updateQBankManifest({ rootDir = ROOT, write = true } = {}) {
     }
   }
 
+  qManifest.total_questions = totalQuestions;
   qManifest.shards = shards;
   qManifest.generated_at = new Date().toISOString();
 

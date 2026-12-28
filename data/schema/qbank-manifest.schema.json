@@ -17,6 +17,7 @@
     "qbank_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
     "generated_at": { "type": "string", "format": "date-time" },
     "notes": { "type": "string" },
+    "total_questions": { "type": "integer", "minimum": 0 },
     "shards": {
       "type": "array",
       "items": {

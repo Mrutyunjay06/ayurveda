@@ -1504,9 +1504,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.50.1 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.50.2 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.50.1');
+  assert.equal(exp.app_version, '3.50.2');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2072,13 +2072,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.50.1) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.50.2) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.50.1');
+  assert.equal(dbMod.APP_VERSION, '3.50.2');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2315,12 +2315,12 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.50.1 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
+await test('v3.50.2 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.50.1');
+  assert.equal(pkg.version, '3.50.2');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(swSrc.includes('./assets/js/study-tools.js'), 'sw.js must precache study-tools.js');
@@ -2328,7 +2328,7 @@ await test('v3.50.1 parity: package.json, README, Android contract, a11y, COMMEN
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,401 chapters') && readme.includes('86,640'));
-  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.50.1'));
+  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.50.2'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -3469,7 +3469,7 @@ await testAsync('Exam Heat Map v3.47.2: unique-ID deduplication, exam & multi-ye
   assert.ok(practiceJs.includes('data-hm-year=') && practiceJs.includes('data-hm-exam='));
 });
 
-await testAsync('Phase 3 & 4 v3.50.1: SM-2 cloze recall masking, non-mutation & Charaka tap-a-word glosses', async () => {
+await testAsync('Phase 3 & 4 v3.50.2: SM-2 cloze recall masking, non-mutation & Charaka tap-a-word glosses', async () => {
   const {
     makeShlokaSrKey,
     buildClozeSegments,
@@ -3573,7 +3573,7 @@ await testAsync('Phase 3 & 4 v3.50.1: SM-2 cloze recall masking, non-mutation & 
   assert.ok(readingCss.includes('prefers-reduced-motion: reduce') && readingCss.includes('.cloze-seg.masked'));
 });
 
-await testAsync('Practise hub v3.50.1: daily/challenge determinism, mastery, readiness, bot, plan', async () => {
+await testAsync('Practise hub v3.50.2: daily/challenge determinism, mastery, readiness, bot, plan', async () => {
   const px = await import('../assets/js/practise-extras.js');
   const qs = Array.from({length: 60}, (_, i) => ({
     id: `Q${i}`, subject: i % 2 ? 'shalya' : 'kaya', status: i === 59 ? 'retired' : 'draft',
@@ -3611,7 +3611,85 @@ await testAsync('Practise hub v3.50.1: daily/challenge determinism, mastery, rea
   const ui = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(ui.includes('wirePractiseExtras') && ui.includes('data-qb-star-q'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.1'));
+  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.2'));
+});
+
+await testAsync('Stage 2A parity: schemas, optional relationships, AN in qbank.js, total_questions & tiers prose', async () => {
+  const valSrc = fs.readFileSync(path.join(ROOT, 'scripts/validate-corpus.mjs'), 'utf8');
+  const mapPairs = [...valSrc.matchAll(/\['([a-z0-9-]+)',\s*'([A-Z]{2})'\]/g)];
+  const expectedIds = mapPairs.map((m) => m[1]);
+  const expectedCodes = mapPairs.map((m) => m[2]);
+  assert.equal(expectedIds.length, 22);
+  assert.equal(new Set(expectedIds).size, 22);
+  assert.equal(new Set(expectedCodes).size, 22);
+
+  // 1) qbank.schema.json
+  const qbSchema = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/schema/qbank.schema.json'), 'utf8'));
+  const qp = qbSchema.properties.questions.items.properties;
+  assert.deepEqual(qp.exam_tracks.items.enum, ['AIAPGET', 'UPSC', 'STATE_PSC', 'UGC_NET', 'BHU_RET']);
+  assert.deepEqual(qp.pyq_occurrences.items.properties.exam.enum, ['AIAPGET', 'UPSC', 'STATE_PSC', 'UGC_NET', 'BHU_RET']);
+  assert.deepEqual(qp.grantha.enum, [...expectedIds, 'modern', null]);
+  for (const pat of [qp.shloka_refs.items.pattern, qp.shloka_links.items.properties.ref.pattern]) {
+    const re = new RegExp(pat);
+    for (const c of expectedCodes) {
+      assert.ok(re.test(`${c}.SU.1.1`), `qbank.schema regex should match ${c}.SU.1.1`);
+    }
+  }
+
+  // 2) chapter.schema.json (no duplicate enum entries + optional relationships block)
+  const chSchema = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/schema/chapter.schema.json'), 'utf8'));
+  assert.deepEqual(chSchema.properties.grantha.enum, expectedIds);
+  assert.deepEqual(chSchema.properties.grantha_code.enum, expectedCodes);
+  const shlokaSchema = chSchema.properties.shlokas.items;
+  assert.deepEqual(shlokaSchema.properties.grantha.enum, expectedIds);
+  assert.equal(new Set(shlokaSchema.properties.grantha.enum).size, shlokaSchema.properties.grantha.enum.length);
+  const shlokaIdRe = new RegExp(shlokaSchema.properties.id.pattern);
+  for (const c of expectedCodes) {
+    assert.ok(shlokaIdRe.test(`${c}.SU.1.1`), `chapter.schema shloka id regex should match ${c}.SU.1.1`);
+  }
+  assert.ok(!shlokaSchema.required.includes('relationships'), 'relationships must remain optional');
+  const rel = shlokaSchema.properties.relationships;
+  assert.equal(rel.type, 'array');
+  assert.equal(rel.items.properties.status.default, 'draft');
+  assert.deepEqual(rel.items.properties.type.enum, ['parallel', 'citation', 'commentary', 'variant']);
+  assert.ok(new RegExp(rel.items.properties.target_ref.pattern).test('KS.KH.1.1'));
+  assert.ok(new RegExp(rel.items.properties.target_ref.pattern).test('AN.VA.1.1'));
+
+  // 3) manifest.schema.json
+  const mfSchema = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/schema/manifest.schema.json'), 'utf8'));
+  assert.deepEqual(mfSchema.properties.granthas.items.properties.id.enum, expectedIds);
+  assert.deepEqual(mfSchema.properties.granthas.items.properties.code.enum, expectedCodes);
+
+  // 4) qbank-manifest.schema.json + data/qbank/manifest.json total_questions
+  const qmSchema = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/schema/qbank-manifest.schema.json'), 'utf8'));
+  assert.equal(qmSchema.properties.total_questions.type, 'integer');
+  const qm = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/qbank/manifest.json'), 'utf8'));
+  const sumQ = qm.shards.reduce((acc, s) => acc + s.question_count, 0);
+  assert.equal(qm.total_questions, sumQ);
+  assert.equal(qm.total_questions, 14991);
+
+  // 5) data/manifest.json tiers/works prose consistency
+  const dm = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manifest.json'), 'utf8'));
+  const other = dm.tiers.find((t) => t.id === 'other_samhita');
+  assert.ok(!/Ashtanga Nighantu not imported/i.test(other.note));
+  assert.ok(!/chapters 1-5 of 16/i.test(other.note));
+  assert.ok(other.note.includes('408 draft records') && other.note.includes('38 chapters'));
+  const rk = other.works.find((w) => w.id === 'rasaratnakara');
+  const ay = other.works.find((w) => w.id === 'ayurvedasutram');
+  const an = other.works.find((w) => w.id === 'ashtanga-nighantu');
+  assert.ok(rk.note.includes('38 chapters') && rk.note.includes('3,790'));
+  assert.ok(ay.note.includes('16/16 chapters') && ay.note.includes('1,321'));
+  assert.ok(an.note.includes('408 records'));
+
+  // 6) assets/js/qbank.js AN handling + zero AH.KS / KS.* prefix collision
+  const qbMod = await import('../assets/js/qbank.js');
+  assert.ok(qbMod.CANONICAL_GRANTHA_ORDER.includes('AN'));
+  assert.deepEqual(qbMod.CANONICAL_STHANA_ORDER.AN, ['VA']);
+  assert.equal(qbMod.parseShlokaRef('AN.VA.1.1')?.granthaCode, 'AN');
+  assert.equal(qbMod.parseShlokaRef('AH.KS.1.1')?.granthaCode, 'AH');
+  assert.equal(qbMod.parseShlokaRef('AH.KS.1.1')?.sthanaCode, 'KS');
+  assert.equal(qbMod.parseShlokaRef('KS.KH.1.1')?.granthaCode, 'KS');
+  assert.equal(qbMod.parseShlokaRef('KS.KH.1.1')?.sthanaCode, 'KH');
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

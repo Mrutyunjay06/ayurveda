@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-28T12:56:02.625Z",
+  "generated_at": "2026-12-28T15:14:17.071Z",
   "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/AY-partial/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu, Harita, Kashyapa), SARIT CC BY-SA 4.0 (CD/SY/RA/RK/RH/KK) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE); commentary layer data/commentary/ eTexts CC0 1.0 (Chakrapanidatta on all 120 Charaka chapters + Arunadatta on all 120 AH chapters + Hemadri on 49, draft).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL), Rasa Hridaya Tantra 19/19, Kalyanakaraka 25 paricchedas + appendix, Ayurvedasutram chapters 1-5 of 16 (PARTIAL), Raja/Dhanvantari/Madanapala Nighantus bundled draft). Total: 1,274 chapters / 74,731 draft shlokas (0 verified), 21 texts incl. Harita 103/103 and fragmentary Kashyapa 76 files. Checksums auto-maintained by scripts/update-manifest.mjs. Commentary layer (separate, not counted in mula totals): 494 files / 15,324 draft tika records (14,866 mapped, 458 unmapped, 0 verified; eTexts CC0 1.0) — Chakrapanidatta Ayurvedadipika on Charaka (120 ch, 3,440), Arunadatta Sarvangasundara (120 ch, 5,797) + Hemadri Ayurvedarasayana (49 ch, 2,226) on Ashtanga Hridaya, Madhukosha (70 ch, 1,031) + Atankadarpana (69 ch, 1,010) on Madhava Nidana, Adhamalla Dipika (934) + Kashirama Gudharthadipika (884) + 2 unattributed on Sharangadhara (32 ch, 1,820).",
   "granthas": [
@@ -15357,7 +15357,7 @@
       "id": "other_samhita",
       "label": "Other Samhitas & Nighantus",
       "status": "active",
-      "note": "Bhela Samhita bundled as draft (98/120 chapters); Chakradatta, Siddhayoga, Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending), Rasarnava (18/18) Rasaratnakara Rasayana-khanda only (8 upadeshas, PARTIAL work) Rasa Hridaya Tantra (19/19 avabodhas) Kalyanakaraka (25 paricchedas + appendix) and Ayurvedasutram chapters 1-5 of 16 (PARTIAL) bundled as draft; remaining works Planned / Not yet bundled. Raja Nighantu (23 vargas), Dhanvantari Nighantu PARTIAL (4/7 vargas) and Madanapala Nighantu PARTIAL (3/13 vargas) bundled as draft from DCS CoNLL-U. Ashtanga Nighantu not imported (1973 Sharma edition rights).",
+      "note": "Bhela Samhita bundled as draft (98/120 chapters); Kashyapa Samhita (76 chapters, fragmentary), Harita Samhita (103/103 chapters), Chakradatta (78 adhikaras), Siddhayoga (81 divs), Rasa Ratna Samuccaya (30/30; AYURYOG chapters licence clarification pending), Rasarnava (18/18), Rasaratnakara (38 chapters across Rasakhanda, Vadakhanda, and Rasayana-khanda; Mantra-khanda missing), Rasa Hridaya Tantra (19/19 avabodhas), Kalyanakaraka (25 paricchedas + appendix), and Ayurvedasutram (16/16 chapters) bundled as draft; Yogaratnakara and Bhaishajya Ratnavali remain Planned / Not yet bundled. Raja Nighantu (23 vargas), Dhanvantari Nighantu PARTIAL (4/7 vargas), Madanapala Nighantu PARTIAL (3/13 vargas) bundled as draft from DCS CoNLL-U, and Ashtanga Nighantu (1 chapter file, 408 draft records; probable 1973 edition-rights flag) bundled from Sanskrit Wikisource.",
       "works": [
         {
           "id": "kashyapa",
@@ -15422,9 +15422,9 @@
         },
         {
           "id": "rasaratnakara",
-          "title_en": "Rasaratnakara (Rasayana-khanda)",
+          "title_en": "Rasaratnakara",
           "status": "optional",
-          "note": "Bundled draft: PARTIAL work, Rasayana-khanda only, 8/8 upadeshas, 1,040 records from SARIT TEI (CC BY-SA 4.0, Acharya & Panashikara 1939); other khandas not imported.",
+          "note": "Bundled draft: 38 chapters (Rasakhanda 10, Vadakhanda 20, Rasayana-khanda 8 upadeshas), 3,790 records; khandas 1-3 via Sanskrit Wikisource (CC BY-SA 4.0, edition unstated), khanda 4 via SARIT TEI (CC BY-SA 4.0, Acharya & Panashikara 1939); khanda 5 Mantra missing.",
           "phase": 3
         },
         {
@@ -15443,9 +15443,9 @@
         },
         {
           "id": "ayurvedasutram",
-          "title_en": "Ayurvedasutram (PARTIAL)",
+          "title_en": "Ayurvedasutram",
           "status": "optional",
-          "note": "Bundled draft: PARTIAL, chapters 1-5 of 16 only, 460 sutras from SARIT TEI (CC BY-SA 3.0, Shamasastry Mysore 1922); chapters 6-16 not imported.",
+          "note": "Bundled draft: 16/16 chapters, 1,321 sutras; prashnas 1-5 via SARIT TEI (CC BY-SA 3.0), 6-16 via Sanskrit Wikisource proofread scan (CC BY-SA 4.0), Shamasastry Mysore 1922; numbering gaps/duplicates preserved verbatim.",
           "phase": 3
         },
         {
@@ -15473,7 +15473,7 @@
           "id": "ashtanga-nighantu",
           "title_en": "Ashtanga Nighantu",
           "status": "optional",
-          "note": "Bundled draft: 407 records from Sanskrit Wikisource (CC BY-SA 4.0); probable 1973 edition flag.",
+          "note": "Bundled draft: 1 chapter file, 408 records from Sanskrit Wikisource (CC BY-SA 4.0); probable 1973 edition-rights flag; verse 383 missing in source.",
           "phase": 3
         }
       ]

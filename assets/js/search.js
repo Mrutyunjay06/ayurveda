@@ -52,6 +52,108 @@ function sandhiVariant(q) {
   return null;
 }
 
+const DEVA_VOWELS_SIMPLE = {
+  अ: 'a', आ: 'ā', इ: 'i', ई: 'ī', उ: 'u', ऊ: 'ū',
+  ऋ: 'ṛ', ॠ: 'ṝ', ऌ: 'ḷ', ॡ: 'ḹ', ए: 'e', ऐ: 'ai',
+  ओ: 'o', औ: 'au',
+};
+
+const DEVA_MATRAS_SIMPLE = {
+  'ा': 'ā', 'ि': 'i', 'ी': 'ī', 'ु': 'u', 'ू': 'ū',
+  'ृ': 'ṛ', 'ॄ': 'ṝ', 'ॢ': 'ḷ', 'ॣ': 'ḹ', 'े': 'e',
+  'ै': 'ai', 'ो': 'o', 'ौ': 'au',
+};
+
+const DEVA_CONSONANTS_SIMPLE = {
+  क: 'k', ख: 'kh', ग: 'g', घ: 'gh', ङ: 'ṅ',
+  च: 'c', छ: 'ch', ज: 'j', झ: 'jh', ञ: 'ñ',
+  ट: 'ṭ', ठ: 'ṭh', ड: 'ḍ', ढ: 'ḍh', ण: 'ṇ',
+  त: 't', थ: 'th', द: 'd', ध: 'dh', न: 'n',
+  प: 'p', फ: 'ph', ब: 'b', भ: 'bh', म: 'm',
+  य: 'y', र: 'r', ल: 'l', ळ: 'ḷ', व: 'v',
+  श: 'ś', ष: 'ṣ', स: 's', ह: 'h',
+};
+
+const DEVA_MODIFIERS_SIMPLE = {
+  'ं': 'ṃ', 'ः': 'ḥ', 'ँ': 'ṃ', 'ऽ': "'",
+};
+
+function devanagariToIastSimple(input) {
+  const s = String(input || '').normalize('NFC');
+  let out = '';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch in DEVA_CONSONANTS_SIMPLE) {
+      out += DEVA_CONSONANTS_SIMPLE[ch];
+      const next = s[i + 1];
+      if (next === '्') {
+        i += 1;
+      } else if (next && next in DEVA_MATRAS_SIMPLE) {
+        out += DEVA_MATRAS_SIMPLE[next];
+        i += 1;
+      } else {
+        out += 'a';
+      }
+    } else if (ch in DEVA_VOWELS_SIMPLE) {
+      out += DEVA_VOWELS_SIMPLE[ch];
+    } else if (ch in DEVA_MATRAS_SIMPLE) {
+      out += DEVA_MATRAS_SIMPLE[ch];
+    } else if (ch in DEVA_MODIFIERS_SIMPLE) {
+      out += DEVA_MODIFIERS_SIMPLE[ch];
+    } else if (ch === '।' || ch === '॥') {
+      out += ' ';
+    } else if (ch === '्' || ch === '\u200c' || ch === '\u200d') {
+      continue;
+    } else {
+      out += ch;
+    }
+  }
+  return out.replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Sanskrit-aware normalisation producing Devanagari, sandhi-relaxed, IAST,
+ * stripped-diacritic ASCII, and tokenised search variants without mutating
+ * source text. Self-contained so search.js stays acyclic with study-tools.js.
+ */
+export function normalizeSanskritVariants(str) {
+  const raw = String(str ?? '');
+  const normalized = normalizeQuery(raw);
+  const hasDevanagari = /[\u0900-\u097F]/.test(normalized);
+  const folded = foldDiacritics(normalized);
+  const devanagari = hasDevanagari ? normalized : '';
+  const sandhi = hasDevanagari ? sandhiVariant(normalized) : null;
+  const iast = hasDevanagari ? normalizeQuery(devanagariToIastSimple(normalized)) : normalized;
+  const iastFolded = foldDiacritics(iast);
+  const sibilantFolded = iastFolded.includes('sh') ? iastFolded.replace(/sh/g, 's') : '';
+  const variants = Array.from(
+    new Set([normalized, folded, sandhi, iast, iastFolded, sibilantFolded].filter(Boolean))
+  );
+  const tokens = Array.from(
+    new Set(
+      iastFolded
+        .replace(/[।॥,.;:!?()[\]{}"“”'’|/\\-]+/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean)
+    )
+  );
+  return {
+    raw,
+    normalized,
+    folded,
+    devanagari,
+    sandhi,
+    iast,
+    iastFolded,
+    sibilantFolded,
+    variants,
+    tokens,
+    hasDevanagari,
+    hasDiacritics: normalized !== folded,
+  };
+}
+
+
 export function buildSthanaIndex(chapters) {
   const entries = [];
   for (const ch of chapters) {
@@ -86,10 +188,13 @@ export function buildSthanaIndex(chapters) {
 }
 
 export function searchSthanaIndex(index, rawQuery, { limit = 40 } = {}) {
-  const q = normalizeQuery(rawQuery);
+  const qv = normalizeSanskritVariants(rawQuery);
+  const q = qv.normalized;
   if (!q) return [];
-  const qFolded = foldDiacritics(q);
-  const qSandhi = sandhiVariant(q);
+  const qFolded = qv.folded;
+  const qSandhi = qv.sandhi;
+  const qIastFolded = qv.hasDevanagari ? qv.iastFolded : '';
+  const qSibilant = qv.sibilantFolded;
 
   const results = [];
   for (const item of index) {
@@ -101,7 +206,13 @@ export function searchSthanaIndex(index, rawQuery, { limit = 40 } = {}) {
     else if (qSandhi && item.devNorm.includes(qSandhi)) score = 45;
     else if (item.translitNorm.includes(q)) score = 38;
     else if (qFolded && item.translitFolded.includes(qFolded)) score = 35;
-    else if (item.titleEnNorm?.includes(q) || (qFolded && item.titleEnFolded?.includes(qFolded))) score = 25;
+    else if (qIastFolded && item.translitFolded.includes(qIastFolded)) score = 32;
+    else if (qSibilant && item.translitFolded.includes(qSibilant)) score = 30;
+    else if (
+      item.titleEnNorm?.includes(q) ||
+      (qFolded && item.titleEnFolded?.includes(qFolded)) ||
+      (qSibilant && item.titleEnFolded?.includes(qSibilant))
+    ) score = 25;
     else if (item.notesNorm.includes(q) || (qFolded && item.notesFolded.includes(qFolded))) score = 20;
 
     if (score > 0) {

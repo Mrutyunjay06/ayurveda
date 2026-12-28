@@ -1407,7 +1407,11 @@ await test('v2.6.1 QA: diacritic-insensitive search, cold-load guards, summary c
 
   const appSrc = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
   assert.ok(appSrc.includes('activeRenderToken'), 'app.js should guard async cold-load renders');
-  assert.ok(appSrc.includes('indexPromise'), 'sthana search should serialize cold-load indexing');
+  const searchCacheSrc = fs.readFileSync(path.join(ROOT, 'assets/js/search-cache.js'), 'utf8');
+  assert.ok(
+    appSrc.includes('sthanaSearchCache.getOrBuild') && searchCacheSrc.includes('inFlight'),
+    'sthana search should serialize cold-load indexing'
+  );
   assert.ok(appSrc.includes('Indexing ${done}/${count} chapter(s)…'), 'search should show progress while indexing');
   assert.ok(appSrc.includes('forceCompleted: !already'), 'Mark Chapter Read toggle should support unmarking');
   assert.ok(appSrc.includes('state.progress.set(updated.chapterKey, updated)'), 'scroll observer should sync in-memory progress');
@@ -1504,9 +1508,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.50.4 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.50.5 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.50.4');
+  assert.equal(exp.app_version, '3.50.5');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2072,13 +2076,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.50.4) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.50.5) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.50.4');
+  assert.equal(dbMod.APP_VERSION, '3.50.5');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2315,12 +2319,12 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.50.4 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
+await test('v3.50.5 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.50.4');
+  assert.equal(pkg.version, '3.50.5');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(swSrc.includes('./assets/js/study-tools.js'), 'sw.js must precache study-tools.js');
@@ -2328,7 +2332,7 @@ await test('v3.50.4 parity: package.json, README, Android contract, a11y, COMMEN
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,401 chapters') && readme.includes('86,640'));
-  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.50.4'));
+  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.50.5'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -3469,7 +3473,7 @@ await testAsync('Exam Heat Map v3.47.2: unique-ID deduplication, exam & multi-ye
   assert.ok(practiceJs.includes('data-hm-year=') && practiceJs.includes('data-hm-exam='));
 });
 
-await testAsync('Phase 3 & 4 v3.50.4: SM-2 cloze recall masking, non-mutation & Charaka tap-a-word glosses', async () => {
+await testAsync('Phase 3 & 4 v3.50.5: SM-2 cloze recall masking, non-mutation & Charaka tap-a-word glosses', async () => {
   const {
     makeShlokaSrKey,
     buildClozeSegments,
@@ -3573,7 +3577,7 @@ await testAsync('Phase 3 & 4 v3.50.4: SM-2 cloze recall masking, non-mutation & 
   assert.ok(readingCss.includes('prefers-reduced-motion: reduce') && readingCss.includes('.cloze-seg.masked'));
 });
 
-await testAsync('Practise hub v3.50.4: daily/challenge determinism, mastery, readiness, bot, plan', async () => {
+await testAsync('Practise hub v3.50.5: daily/challenge determinism, mastery, readiness, bot, plan', async () => {
   const px = await import('../assets/js/practise-extras.js');
   const qs = Array.from({length: 60}, (_, i) => ({
     id: `Q${i}`, subject: i % 2 ? 'shalya' : 'kaya', status: i === 59 ? 'retired' : 'draft',
@@ -3611,7 +3615,7 @@ await testAsync('Practise hub v3.50.4: daily/challenge determinism, mastery, rea
   const ui = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(ui.includes('wirePractiseExtras') && ui.includes('data-qb-star-q'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.4'));
+  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.5'));
 });
 
 await testAsync('Stage 2A parity: schemas, optional relationships, AN in qbank.js, total_questions & tiers prose', async () => {
@@ -3969,11 +3973,125 @@ await testAsync('Stage 3: Collapsible Reader Context Drawer (4 tabs, optional re
 
   // 6) SW precaches reader-drawer.js, index.html mounts aside portal, CSS honors reduced motion
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.4';"));
+  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.5';"));
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.ok(html.includes('id="reader-context-drawer"') && html.includes('aria-labelledby="ctx-drawer-title"'));
   const css = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
   assert.ok(css.includes('.reader-context-drawer') && css.includes('body.context-drawer-open'));
+});
+
+await testAsync('Stage 4 v3.50.5: Sanskrit normalisation variants, lazy shard LRU/byte-budget cache & SW parity', async () => {
+  const { normalizeSanskritVariants, buildSthanaIndex, searchSthanaIndex } = await import('../assets/js/search.js');
+  const { createShardSearchCache, estimateIndexBytes } = await import('../assets/js/search-cache.js');
+
+  // 1) Sanskrit-aware normalisation covers Devanagari, sandhi, IAST, diacritic-stripped & tokens
+  const deva = normalizeSanskritVariants('आयुर्वेदः दीर्घ');
+  assert.equal(deva.hasDevanagari, true);
+  assert.equal(deva.sandhi, 'ायुर्वेदः दीर्घ');
+  assert.ok(deva.iast.includes('āyurvedaḥ'), `Expected IAST translit, got ${deva.iast}`);
+  assert.ok(deva.iastFolded.includes('ayurvedah') && deva.iastFolded.includes('dirgha'));
+  assert.ok(deva.tokens.includes('ayurvedah') && deva.tokens.includes('dirgha'));
+
+  const iast = normalizeSanskritVariants('Dīrgha Suśruta');
+  assert.equal(iast.hasDevanagari, false);
+  assert.equal(iast.hasDiacritics, true);
+  assert.equal(iast.folded, 'dirgha susruta');
+  assert.ok(iast.variants.includes('dīrgha suśruta') && iast.variants.includes('dirgha susruta'));
+
+  const shAscii = normalizeSanskritVariants('Sushruta');
+  assert.equal(shAscii.sibilantFolded, 'susruta');
+
+  // 2) Cross-script Devanagari -> IAST & sh->s matching in searchSthanaIndex
+  const sampleChapters = [
+    {
+      title_en: 'Dirghanjivitiyadhyaya',
+      title_sanskrit: 'दीर्घञ्जीवितीयाध्यायः',
+      shlokas: [
+        {
+          id: 'CS.SU.1.1',
+          grantha: 'charaka',
+          sthana: 'sutrasthana',
+          adhyaya: 1,
+          verse_number: '1',
+          sanskrit_devanagari: 'यत्रोक्तमायुर्वेदः',
+          transliteration: 'dīrghañjīvitam anvicchan suśruta',
+          notes: '',
+        },
+      ],
+    },
+  ];
+  const idx = buildSthanaIndex(sampleChapters);
+  assert.equal(searchSthanaIndex(idx, 'आयुर्वेदः').length, 1, 'Sandhi leading-vowel query should match');
+  assert.equal(searchSthanaIndex(idx, 'dirgha').length, 1, 'ASCII folded query should match IAST');
+  assert.equal(searchSthanaIndex(idx, 'दीर्घ').length, 1, 'Devanagari query should match IAST translit');
+  assert.equal(searchSthanaIndex(idx, 'sushruta').length, 1, 'sh->s query should match ś/ṣ IAST');
+  assert.equal(sampleChapters[0].shlokas[0].sanskrit_devanagari, 'यत्रोक्तमायुर्वेदः', 'Source verse must stay unmutated');
+  assert.ok(estimateIndexBytes(idx) > 0, 'estimateIndexBytes must return positive byte estimate');
+
+  // 3) LRU eviction by maxShards (promoting MRU on get())
+  const builtKeys = [];
+  const shardCache = createShardSearchCache({ maxShards: 2, maxBytes: 1024 * 1024 });
+  await shardCache.getOrBuild('charaka/sutrasthana', async () => {
+    builtKeys.push('charaka/sutrasthana');
+    return idx;
+  });
+  await shardCache.getOrBuild('sushruta/sutrasthana', async () => {
+    builtKeys.push('sushruta/sutrasthana');
+    return idx;
+  });
+  // Access charaka/sutrasthana so it becomes MRU; sushruta/sutrasthana becomes LRU
+  assert.ok(shardCache.get('charaka/sutrasthana') !== null);
+  await shardCache.getOrBuild('ashtanga-hridaya/sutrasthana', async () => {
+    builtKeys.push('ashtanga-hridaya/sutrasthana');
+    return idx;
+  });
+  assert.deepEqual(shardCache.keys(), ['charaka/sutrasthana', 'ashtanga-hridaya/sutrasthana']);
+  assert.equal(shardCache.has('sushruta/sutrasthana'), false, 'LRU shard must be evicted on maxShards overflow');
+  assert.equal(shardCache.stats().evictions, 1);
+  assert.equal(shardCache.stats().hits, 1);
+  assert.equal(builtKeys.length, 3);
+
+  // 4) Explicit maxBytes eviction & oversized shard skip
+  const byteCache = createShardSearchCache({ maxShards: 10, maxBytes: 100 });
+  assert.equal(byteCache.set('a', [{ id: '1' }], 60), true);
+  assert.equal(byteCache.set('b', [{ id: '2' }], 60), true);
+  assert.deepEqual(byteCache.keys(), ['b'], 'maxBytes must evict oldest shard before exceeding budget');
+  assert.equal(byteCache.stats().approxBytes, 60);
+  assert.equal(byteCache.stats().evictions, 1);
+  assert.equal(byteCache.set('huge', [{ id: '3' }], 250), false, 'Oversized single shard must not blow budget');
+  assert.equal(byteCache.stats().oversizedSkips, 1);
+  assert.equal(byteCache.stats().approxBytes, 60);
+
+  // 5) Concurrent getOrBuild deduplication & clear() generation guard
+  let builds = 0;
+  let release;
+  const gate = new Promise((res) => { release = res; });
+  const dedupCache = createShardSearchCache({ maxShards: 4, maxBytes: 1024 * 1024 });
+  const p1 = dedupCache.getOrBuild('k1', async () => { builds += 1; await gate; return idx; });
+  const p2 = dedupCache.getOrBuild('k1', async () => { builds += 1; return idx; });
+  release();
+  const [r1, r2] = await Promise.all([p1, p2]);
+  assert.equal(builds, 1, 'Concurrent getOrBuild for same key must deduplicate');
+  assert.equal(r1.length, r2.length);
+
+  let releaseStale;
+  const staleGate = new Promise((res) => { releaseStale = res; });
+  const stalePromise = dedupCache.getOrBuild('k2', async () => { await staleGate; return idx; });
+  dedupCache.clear();
+  releaseStale();
+  await stalePromise;
+  assert.equal(dedupCache.has('k2'), false, 'clear() during in-flight build must discard stale insertion');
+
+  // 6) SW precache & app.js wiring parity (no eager boot-time corpus indexing)
+  const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('./assets/js/search-cache.js') && sw.includes("const APP_VERSION = '3.50.5';"));
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appJs.includes('sthanaSearchCache: createShardSearchCache('));
+  assert.ok(appJs.includes('crossSearchCache: createShardSearchCache('));
+  assert.ok(appJs.includes('state.sthanaSearchCache.getOrBuild('));
+  assert.ok(appJs.includes('state.crossSearchCache.getOrBuild('));
+  const bootSection = appJs.slice(appJs.indexOf('async function boot()'));
+  assert.equal(bootSection.includes('buildSthanaIndex('), false, 'boot() must never eagerly index the corpus');
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

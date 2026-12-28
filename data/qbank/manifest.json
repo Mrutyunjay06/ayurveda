@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "qbank_version": "0.1.0",
-  "generated_at": "2026-12-28T07:08:51.000Z",
+  "generated_at": "2026-12-28T07:47:56.187Z",
   "notes": "Starter Q-Bank manifest for AIAPGET, UPSC, and State PSC tracks. SHA-256 checksums and shard counts are maintained by scripts/update-manifest.mjs.",
   "shards": [
     {
@@ -393,6 +393,46 @@
       "verification_status": "ai_assisted",
       "sha256": "a802bfa9384d02a247296da9a1f91bf805697ddf5137a83bac4f4ab1d18e364e",
       "bytes": 173942
+    },
+    {
+      "exam": "state-psc",
+      "subject": "appsc-lecturer-kriya-2023",
+      "title": "APPSC Andhra Pradesh 2023 · Lecturer (Ayurveda) Kriya Sharir, Paper II PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/appsc-lecturer-kriya-2023.json",
+      "question_count": 150,
+      "verification_status": "ai_assisted",
+      "sha256": "face234ff6a64b5c2d57461d55f4a6eeb9952e3ffccb4ddcf16994f10d2e5e4a",
+      "bytes": 243008
+    },
+    {
+      "exam": "state-psc",
+      "subject": "appsc-lecturer-rachana-2023",
+      "title": "APPSC Andhra Pradesh 2023 · Lecturer (Ayurveda) Rachana Sharir, Paper II PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/appsc-lecturer-rachana-2023.json",
+      "question_count": 150,
+      "verification_status": "ai_assisted",
+      "sha256": "66df5a34777b477b83ee8833a193ebcc731ed730e08e1e6b3f37dfea178ef74a",
+      "bytes": 241944
+    },
+    {
+      "exam": "state-psc",
+      "subject": "appsc-lecturer-samhita-2023",
+      "title": "APPSC Andhra Pradesh 2023 · Lecturer (Ayurveda) Samhita Siddhanta, Paper II PYQs (Official Final Key, Draft)",
+      "path": "qbank/state-psc/appsc-lecturer-samhita-2023.json",
+      "question_count": 150,
+      "verification_status": "ai_assisted",
+      "sha256": "a7360fcd5160e17b9b02b5271ff228a2c6691658b19bc64084be6ad42fd1af11",
+      "bytes": 240428
+    },
+    {
+      "exam": "state-psc",
+      "subject": "appsc-mo-ayurveda-2023",
+      "title": "APPSC Andhra Pradesh 2023 · Medical Officer (Ayurveda) PYQs (Official INITIAL/Provisional Key, Draft)",
+      "path": "qbank/state-psc/appsc-mo-ayurveda-2023.json",
+      "question_count": 150,
+      "verification_status": "ai_assisted",
+      "sha256": "05d6a1642d4c3f491cf38d4d5b65c724108b0eec767eca6a807a88023f098b12",
+      "bytes": 285144
     },
     {
       "exam": "state-psc",
@@ -1001,8 +1041,8 @@
       "path": "qbank/state-psc/mpsc-mh-prof-asstprof-ayurvedic-2025.json",
       "question_count": 100,
       "verification_status": "ai_assisted",
-      "sha256": "8e8e1de954b306c052d4d332d9b057f6c222124681dd0e5e7a1a7a44a55680b7",
-      "bytes": 169544
+      "sha256": "10af97d26302f4d6f7210b3c1768b72d40f76109a70e1ee7105010f88a415f9a",
+      "bytes": 173182
     },
     {
       "exam": "state-psc",
@@ -1011,8 +1051,8 @@
       "path": "qbank/state-psc/mpsc-mh-rmo-ayush-2024.json",
       "question_count": 100,
       "verification_status": "ai_assisted",
-      "sha256": "08a71e87c1b837bab4fbc624ff4bd1e580f1ec3000d60beb63f0a5557fa8a905",
-      "bytes": 175212
+      "sha256": "8aabeb2a081850acfeb5f67d87828bfbd7083ad3bfa99a2641c86ef5dad3b0e6",
+      "bytes": 176155
     },
     {
       "exam": "state-psc",
@@ -1113,6 +1153,56 @@
       "verification_status": "ai_assisted",
       "sha256": "086696f184b889d9c93af5e67ac9c63f4d311d248e395c3f2085ee064cda65e8",
       "bytes": 286223
+    },
+    {
+      "exam": "state-psc",
+      "subject": "rpsc-lecturer-agad-2021",
+      "title": "RPSC Rajasthan 2021 · Lecturer Ayurved (Agad Tantra) PYQs (Official Paper + Model Key 16-02-2022, Draft)",
+      "path": "qbank/state-psc/rpsc-lecturer-agad-2021.json",
+      "question_count": 150,
+      "verification_status": "ai_assisted",
+      "sha256": "8ba88b3b43c1ac21889a923bc9598fe5b83007532cddac67996acd5e4fd3a852",
+      "bytes": 288511
+    },
+    {
+      "exam": "state-psc",
+      "subject": "rpsc-lecturer-kayachikitsa-2021",
+      "title": "RPSC Rajasthan 2021 · Lecturer Ayurved (Kayachikitsa) PYQs (Official Paper + Model Key 16-02-2022, Draft)",
+      "path": "qbank/state-psc/rpsc-lecturer-kayachikitsa-2021.json",
+      "question_count": 150,
+      "verification_status": "ai_assisted",
+      "sha256": "d77af70202609e854b6bd46792538fed9f4ee19392fcd6072951357e48160d97",
+      "bytes": 292147
+    },
+    {
+      "exam": "state-psc",
+      "subject": "rpsc-lecturer-prasuti-2021",
+      "title": "RPSC Rajasthan 2021 · Lecturer Ayurved (Prasuti Tantra and Stri Roga) PYQs (Official Paper + Model Key 16-02-2022, Draft)",
+      "path": "qbank/state-psc/rpsc-lecturer-prasuti-2021.json",
+      "question_count": 150,
+      "verification_status": "ai_assisted",
+      "sha256": "70f719e73178aca81c06db012b2e925a290a8da980451fc2319ed1ff118f0a32",
+      "bytes": 296445
+    },
+    {
+      "exam": "state-psc",
+      "subject": "rpsc-lecturer-rachna-2021",
+      "title": "RPSC Rajasthan 2021 · Lecturer Ayurved (Rachna Sharir) PYQs (Official Paper + Model Key 16-02-2022, Draft)",
+      "path": "qbank/state-psc/rpsc-lecturer-rachna-2021.json",
+      "question_count": 150,
+      "verification_status": "ai_assisted",
+      "sha256": "a051fc163a9335274c050c0a82dd7a1e2ac711490293e5550a2a66ed9f4c70bf",
+      "bytes": 290167
+    },
+    {
+      "exam": "state-psc",
+      "subject": "rpsc-lecturer-shalya-2021",
+      "title": "RPSC Rajasthan 2021 · Lecturer Ayurved (Shalya Tantra) PYQs (Official Paper + Model Key 16-02-2022, Draft)",
+      "path": "qbank/state-psc/rpsc-lecturer-shalya-2021.json",
+      "question_count": 150,
+      "verification_status": "ai_assisted",
+      "sha256": "ec35628cdd938a1cc73fc2f9ce5c726255b240090ddc3d3a2b35df3f082bd73b",
+      "bytes": 304101
     },
     {
       "exam": "ugc-net",

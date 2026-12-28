@@ -67,6 +67,9 @@ AI-generated draft translations, or starter Question Bank items.
 ### Bhela Samhita (`BH` — 98 of 120 chapters, 2,819 shlokas)
 - Primary source: SARIT TEI `bhelasamhita.xml`, **CC BY-SA 3.0** (Yamashita transcription of Sastri & Sarma, CCRIH 1977, single Thanjavur manuscript); missing chapters/lacunae flagged.
 
+### Harita Samhita (`HA` — 103 chapters, 3,407 records) / Kashyapa Samhita (`KS` — 76 chapter files, 3,571 records)
+- Primary source: Sanskrit Wikisource plain transcriptions, **CC BY-SA 4.0**; **source edition unstated, no scan backing** — flagged in every file. Harita complete (Tritiya page triplicated in source, first copy only; variants vs 1895 Bombay print recorded). Kashyapa fragmentary (Nidana lost; Sutra 18-28, Siddhi 1-8, Khila headings 1-19/22/24/25 with 20-21/23 merged in source; lacunae `---` preserved). Draft pending proof against 1895/1938 prints; e-Samhita/MIU copies not used (no licence).
+
 ### Charaka Samhita (`CS` — 120 chapters, 9,540 shlokas) — **SARIT Migrated (PR #39)**
 - **120 / 120 chapters (`9,540 / 9,540` shlokas):** Primary *mūla* source is SARIT TEI `carakasamhita.xml` (`github.com/sarit/SARIT-corpus`, Copyright 2014–2018 SARIT, based on NSP 1941 ed.), **CC BY-SA 3.0**.
 - **Legacy sources cleared:** `0` Charaka Samhita Online (`CSO` / `CC BY-NC-SA`) and `0` `caraka.net` primary chapter/shloka entries remain after PR #39.
@@ -75,7 +78,7 @@ AI-generated draft translations, or starter Question Bank items.
 - **Translations (`4,217` `en` entries):** Migrated verbatim by canonical ID as `AI-generated draft` (`0` human or CSO translations copied). Print/SARIT drift review tracked in [`docs/charaka-translation-drift-report.md`](charaka-translation-drift-report.md): **`29` retained `major_drift`** entries hidden in UI pending re-translation/collation (`47` of `76` cleared on manual recheck; `CS.CI.3.188` cured in PR #66) and **`587` minor-drift** entries remain visible drafts.
 
 ## 3. Verification Status (Corpus & Q-Bank)
-- **All `67,753` shlokas/records** across `1,095` chapters (`19` texts) remain strictly `verification_status: "draft"` (`0` `"verified"`).
+- **All `74,731` shlokas/records** across `1,274` chapters (`21` texts) remain strictly `verification_status: "draft"` (`0` `"verified"`).
 - **All `15,324` commentary records** across `494` files (`14,866` mapped, `458` unmapped) remain `verification_status: "draft"` (`0` `"verified"`).
 - **All `6,491` Q-Bank items** across `64` shards remain unverified (`0` `"verified"`): `6,173` draft, `125` disputed, `193` retired (`6,472` `ai_assisted`, `19` `human` schema placeholder; `556` linked to canonical `shloka_refs`).
 

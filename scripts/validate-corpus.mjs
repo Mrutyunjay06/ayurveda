@@ -28,6 +28,8 @@ const VALID_GRANTHAS = new Map([
   ['madhava-nidana', 'MN'],
   ['sharangadhara', 'SH'],
   ['bhela', 'BH'],
+  ['kashyapa', 'KS'],
+  ['harita', 'HA'],
   ['bhavaprakasha', 'BP'],
   ['chakradatta', 'CD'],
   ['siddhayoga', 'SY'],
@@ -56,7 +58,7 @@ const SHA256_RE = /^[a-f0-9]{64}$/;
 const STHANA_ID_RE = /^[a-z0-9-]+$/;
 const STHANA_CODE_RE = /^[A-Z]{2,3}$/;
 const CHAPTER_FILE_RE = /^chapter-\d{2,3}\.json$/;
-const SHLOKA_ID_RE = /^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP)\.[A-Z]{2,3}\.\d+\.[A-Za-z0-9-]+$/;
+const SHLOKA_ID_RE = /^(CS|SS|AH|AS|MN|SH|BH|KS|HA|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP)\.[A-Z]{2,3}\.\d+\.[A-Za-z0-9-]+$/;
 const QUESTION_ID_RE = /^Q\.[A-Z0-9-]+\.[A-Z0-9.-]+$/;
 
 function isNonEmptyString(v) {

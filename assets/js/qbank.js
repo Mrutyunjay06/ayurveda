@@ -12,7 +12,7 @@ const questionShardMeta = new WeakMap();
 
 export const CANONICAL_GRANTHA_ORDER = Object.freeze([
   'CS', 'SS', 'AH', 'AS', 'MN', 'SH', 'BH', 'KS', 'HA', 'BP',
-  'CD', 'SY', 'RR', 'RA', 'RK', 'RH', 'KK', 'AY', 'RN', 'DN', 'MP',
+  'CD', 'SY', 'RR', 'RA', 'RK', 'RH', 'KK', 'AY', 'RN', 'DN', 'MP', 'AN',
 ]);
 
 export const CANONICAL_STHANA_ORDER = Object.freeze({
@@ -37,6 +37,7 @@ export const CANONICAL_STHANA_ORDER = Object.freeze({
   RN: ['VA'],
   DN: ['VA'],
   MP: ['VA'],
+  AN: ['VA'],
 });
 
 const GRANTHA_LABELS = Object.freeze({
@@ -61,6 +62,7 @@ const GRANTHA_LABELS = Object.freeze({
   RN: 'Rāja Nighaṇṭu',
   DN: 'Dhanvantari Nighaṇṭu',
   MP: 'Madanapāla Nighaṇṭu',
+  AN: 'Aṣṭāṅga Nighaṇṭu',
 });
 
 const EXAM_LABELS = Object.freeze({

@@ -33,6 +33,8 @@
         "madhava-nidana",
         "sharangadhara",
         "bhela",
+        "kashyapa",
+        "harita",
         "bhavaprakasha",
         "chakradatta",
         "siddhayoga",
@@ -41,7 +43,11 @@
         "rasaratnakara",
         "rasa-hridaya-tantra",
         "kalyanakaraka",
-        "ayurvedasutram", "raja-nighantu", "dhanvantari-nighantu", "madanapala-nighantu"
+        "ayurvedasutram",
+        "raja-nighantu",
+        "dhanvantari-nighantu",
+        "madanapala-nighantu",
+        "ashtanga-nighantu"
       ]
     },
     "grantha_code": {
@@ -54,6 +60,8 @@
         "MN",
         "SH",
         "BH",
+        "KS",
+        "HA",
         "BP",
         "CD",
         "SY",
@@ -62,7 +70,11 @@
         "RK",
         "RH",
         "KK",
-        "AY"
+        "AY",
+        "RN",
+        "DN",
+        "MP",
+        "AN"
       ]
     },
     "sthana": {
@@ -130,7 +142,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|BP|CD|SY|RR|RA|RK|RH|KK|AY)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|KS|HA|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP|AN)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
           },
           "grantha": {
             "type": "string",
@@ -141,8 +153,9 @@
               "ashtanga-sangraha",
               "madhava-nidana",
               "sharangadhara",
-        "sharangadhara",
               "bhela",
+              "kashyapa",
+              "harita",
               "bhavaprakasha",
               "chakradatta",
               "siddhayoga",
@@ -150,8 +163,12 @@
               "rasarnava",
               "rasaratnakara",
               "rasa-hridaya-tantra",
-        "kalyanakaraka",
-        "ayurvedasutram", "raja-nighantu", "dhanvantari-nighantu", "madanapala-nighantu"
+              "kalyanakaraka",
+              "ayurvedasutram",
+              "raja-nighantu",
+              "dhanvantari-nighantu",
+              "madanapala-nighantu",
+              "ashtanga-nighantu"
             ]
           },
           "sthana": {
@@ -217,6 +234,60 @@
             "items": {
               "type": "string",
               "minLength": 1
+            }
+          },
+          "relationships": {
+            "type": "array",
+            "description": "Optional cross-text verse relationships (parallel, citation, commentary, variant). Human-curated or draft-only; never auto-verified. Existing records without relationships remain valid.",
+            "items": {
+              "type": "object",
+              "required": [
+                "type",
+                "target_ref"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "parallel",
+                    "citation",
+                    "commentary",
+                    "variant"
+                  ]
+                },
+                "target_ref": {
+                  "type": "string",
+                  "pattern": "^(CS|SS|AH|AS|MN|SH|BH|KS|HA|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP|AN)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "bidirectional",
+                    "outgoing",
+                    "incoming"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "draft",
+                    "reviewed",
+                    "verified"
+                  ],
+                  "default": "draft"
+                },
+                "basis": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
             }
           },
           "translations": {

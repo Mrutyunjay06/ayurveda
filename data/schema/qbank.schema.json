@@ -48,11 +48,11 @@
           "exam_tracks": {
             "type": "array",
             "minItems": 1,
-            "items": { "type": "string", "enum": ["AIAPGET", "UPSC", "STATE_PSC"] }
+            "items": { "type": "string", "enum": ["AIAPGET", "UPSC", "STATE_PSC", "UGC_NET", "BHU_RET"] }
           },
           "grantha": {
             "type": ["string", "null"],
-            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha", "bhela", "madhava-nidana", "sharangadhara", "bhavaprakasha", "chakradatta", "siddhayoga", "rasa-ratna-samuccaya", "rasarnava", "rasaratnakara", "rasa-hridaya-tantra", "kalyanakaraka", "ayurvedasutram", "raja-nighantu", "dhanvantari-nighantu", "madanapala-nighantu", "modern", null]
+            "enum": ["charaka", "sushruta", "ashtanga-hridaya", "ashtanga-sangraha", "madhava-nidana", "sharangadhara", "bhela", "kashyapa", "harita", "bhavaprakasha", "chakradatta", "siddhayoga", "rasa-ratna-samuccaya", "rasarnava", "rasaratnakara", "rasa-hridaya-tantra", "kalyanakaraka", "ayurvedasutram", "raja-nighantu", "dhanvantari-nighantu", "madanapala-nighantu", "ashtanga-nighantu", "modern", null]
           },
           "sthana": { "type": ["string", "null"], "pattern": "^[a-z0-9-]+$" },
           "adhyaya": { "type": ["integer", "null"], "minimum": 1 },
@@ -67,7 +67,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^(CS|SS|AH|AS|BH|MN|SH|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+              "pattern": "^(CS|SS|AH|AS|MN|SH|BH|KS|HA|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP|AN)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
             }
           },
           "shloka_links": {
@@ -78,7 +78,7 @@
               "required": ["ref", "confidence", "method", "basis"],
               "additionalProperties": false,
               "properties": {
-                "ref": { "type": "string", "pattern": "^(CS|SS|AH|AS|BH|MN|SH|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$" },
+                "ref": { "type": "string", "pattern": "^(CS|SS|AH|AS|MN|SH|BH|KS|HA|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP|AN)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$" },
                 "confidence": { "type": "string", "enum": ["high", "medium"] },
                 "method": { "type": "string", "enum": ["manual_existing", "curated_override", "explicit_ref", "quoted_text", "curated_rule", "unique_cooccurrence", "lexical_distinctive"] },
                 "basis": { "type": "string", "minLength": 1 }
@@ -111,7 +111,7 @@
               "required": ["exam", "year", "kind"],
               "additionalProperties": false,
               "properties": {
-                "exam": { "type": "string", "enum": ["AIAPGET", "UPSC", "STATE_PSC"] },
+                "exam": { "type": "string", "enum": ["AIAPGET", "UPSC", "STATE_PSC", "UGC_NET", "BHU_RET"] },
                 "year": { "type": "integer", "minimum": 1980, "maximum": 2100 },
                 "paper": { "type": ["string", "null"] },
                 "q_no": { "type": ["integer", "string", "null"] },

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-28T12:16:01.766Z",
+  "generated_at": "2026-12-28T12:45:15.296Z",
   "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/AY-partial/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu, Harita, Kashyapa), SARIT CC BY-SA 4.0 (CD/SY/RA/RK/RH/KK) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE); commentary layer data/commentary/ eTexts CC0 1.0 (Chakrapanidatta on all 120 Charaka chapters + Arunadatta on all 120 AH chapters + Hemadri on 49, draft).",
   "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL), Rasa Hridaya Tantra 19/19, Kalyanakaraka 25 paricchedas + appendix, Ayurvedasutram chapters 1-5 of 16 (PARTIAL), Raja/Dhanvantari/Madanapala Nighantus bundled draft). Total: 1,274 chapters / 74,731 draft shlokas (0 verified), 21 texts incl. Harita 103/103 and fragmentary Kashyapa 76 files. Checksums auto-maintained by scripts/update-manifest.mjs. Commentary layer (separate, not counted in mula totals): 494 files / 15,324 draft tika records (14,866 mapped, 458 unmapped, 0 verified; eTexts CC0 1.0) — Chakrapanidatta Ayurvedadipika on Charaka (120 ch, 3,440), Arunadatta Sarvangasundara (120 ch, 5,797) + Hemadri Ayurvedarasayana (49 ch, 2,226) on Ashtanga Hridaya, Madhukosha (70 ch, 1,031) + Atankadarpana (69 ch, 1,010) on Madhava Nidana, Adhamalla Dipika (934) + Kashirama Gudharthadipika (884) + 2 unattributed on Sharangadhara (32 ch, 1,820).",
   "granthas": [
@@ -10357,24 +10357,86 @@
     {
       "id": "bhavaprakasha",
       "code": "BP",
-      "title_en": "Bhavaprakasha Nighantu",
-      "title_sanskrit": "भावप्रकाशनिघण्टुः",
+      "title_en": "Bhavaprakasha",
+      "title_sanskrit": "भावप्रकाशः",
       "author": "Bhavamishra",
       "phase": 2,
       "is_brihat_trayi": false,
-      "description": "Laghu Trayi Bhavaprakasha — NIGHANTU ONLY (Purvakhanda Mishraprakarana, 24 varga); rest of Bhavaprakasha not bundled. Draft mula only.",
-      "total_chapters": 24,
+      "description": "Laghu Trayi Bhavaprakasha complete as transcribed: Purvakhanda prakarana 1-5, Nighantu 24 varga (deduped, earlier import), Paribhasha 7, Madhyakhanda adhikara 1-71, Uttarakhanda 72-73. Draft mula only; 1969 edition-rights flag.",
+      "total_chapters": 109,
       "edition_provenance": {
-        "primary_edition": "Bhavaprakasha ed. Brahmashankar Mishra (1969), via Sanskrit Wikisource transcription (CC BY-SA 4.0), no scan backing",
+        "primary_edition": "Bhavaprakasha ed. Brahmashankar Mishra (1969), via Sanskrit Wikisource transcription (CC BY-SA 4.0), no scan backing; edition-rights flag: 1969 edition, mula classical",
         "year": "1969",
         "publisher": "Sanskrit Wikisource (sa.wikisource.org)",
-        "verification_note": "Draft transcription; font-conversion artefacts cleaned/flagged; source numbering verbatim (skips/duplicates retained); Anekarthavarga only 4 verses as transcribed, print check needed. 24 of 24 varga, Nighantu only."
+        "verification_note": "Draft transcription; '!' font-conversion artefacts retained/flagged; source numbering verbatim; Nighantu deduped not re-imported; Anekarthavarga 4 verses print check needed."
       },
       "sthanas": [
         {
+          "id": "purvakhanda",
+          "code": "PU",
+          "order": 1,
+          "title_en": "Purvakhanda (prakarana 1-5)",
+          "title_sanskrit": "पूर्वखण्डम्",
+          "description": "Prakarana 1-5; IDs BP.PU.<prakarana>.<verse>.",
+          "chapter_count": 5,
+          "available_chapters": 5,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Purvakhanda Prakarana 1",
+              "title_sanskrit": "आयुर्वेदप्रवक्तृप्रादुर्भावप्रकरणम्",
+              "path": "samhita/bhavaprakasha/purvakhanda/chapter-01.json",
+              "verse_count": 89,
+              "verification_status": "draft",
+              "sha256": "4dfcbd45fe98c998a30ad5928049168bd593e02e911ccf94e18fb4ade0dacec4",
+              "bytes": 102531
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Purvakhanda Prakarana 2",
+              "title_sanskrit": "सृष्टिप्रकरणम्",
+              "path": "samhita/bhavaprakasha/purvakhanda/chapter-02.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "522f52f3ddbf36c1d02b609b6b9907a67b80c98cd2f9e7076da4aabc34293804",
+              "bytes": 43743
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Purvakhanda Prakarana 3",
+              "title_sanskrit": "गर्भप्रकरणम्",
+              "path": "samhita/bhavaprakasha/purvakhanda/chapter-03.json",
+              "verse_count": 353,
+              "verification_status": "draft",
+              "sha256": "41fcf04c73e0b5ca9c023baf56c274f7216e6613ddcb77b1d24130eb9123df19",
+              "bytes": 404039
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Purvakhanda Prakarana 4",
+              "title_sanskrit": "बालप्रकरणम्",
+              "path": "samhita/bhavaprakasha/purvakhanda/chapter-04.json",
+              "verse_count": 81,
+              "verification_status": "draft",
+              "sha256": "fd529a0d0dac1fc01e6104e5aa8c175cffa2a2de6d818942790549498eaa37ed",
+              "bytes": 98842
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Purvakhanda Prakarana 5",
+              "title_sanskrit": "दिनचर्यादिप्रकरणम्",
+              "path": "samhita/bhavaprakasha/purvakhanda/chapter-05.json",
+              "verse_count": 357,
+              "verification_status": "draft",
+              "sha256": "e8ca1f76b8dbdc1fcf99b308242a546c7a7a9cdf49eb679daab7aa8239512301",
+              "bytes": 406048
+            }
+          ]
+        },
+        {
           "id": "nighantu",
           "code": "NI",
-          "order": 1,
+          "order": 2,
           "title_en": "Nighantu",
           "title_sanskrit": "निघण्टुः",
           "description": "Mishraprakarana Nighantu: 24 varga filed as chapters; IDs BP.NI.<varga>.<verse>.",
@@ -10620,6 +10682,842 @@
               "verification_status": "draft",
               "sha256": "6c6a02a3f1db90367a04eb2742cdfe2c6825610dac3ed93ed777144a1d077b3a",
               "bytes": 6927
+            }
+          ]
+        },
+        {
+          "id": "paribhasha",
+          "code": "PA",
+          "order": 3,
+          "title_en": "Paribhasha (prakarana 7)",
+          "title_sanskrit": "परिभाषाप्रकरणम्",
+          "description": "Paribhasha sub-prakarana 1-7; IDs BP.PA.<sub>.<verse>.",
+          "chapter_count": 7,
+          "available_chapters": 7,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Paribhasha Prakarana 1 (Purvakhanda prakarana 7.1)",
+              "title_sanskrit": "मानपरिभाषा प्रकरणम्",
+              "path": "samhita/bhavaprakasha/paribhasha/chapter-01.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "3a51d67c7910dbbfaeb753368c01290a20452ebc8f0db5ab25aff6a89cb2c344",
+              "bytes": 33710
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Paribhasha Prakarana 2 (Purvakhanda prakarana 7.2)",
+              "title_sanskrit": "भेषजविधानप्रकरणम्",
+              "path": "samhita/bhavaprakasha/paribhasha/chapter-02.json",
+              "verse_count": 79,
+              "verification_status": "draft",
+              "sha256": "7eb8d3a57482eed787fe9f690a7ef12e50436e411cbaddaa5555f3c3d4fc9a26",
+              "bytes": 90974
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Paribhasha Prakarana 3 (Purvakhanda prakarana 7.3)",
+              "title_sanskrit": "धात्वादिशोधनमारण विधिप्रकरणम्",
+              "path": "samhita/bhavaprakasha/paribhasha/chapter-03.json",
+              "verse_count": 259,
+              "verification_status": "draft",
+              "sha256": "ccf697fb35673bd47986eb8b25a99145c24fccd6a961dc5fd52b210143ff2d72",
+              "bytes": 303286
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Paribhasha Prakarana 4 (Purvakhanda prakarana 7.4)",
+              "title_sanskrit": "स्नेहपानविधिप्रकरणम्",
+              "path": "samhita/bhavaprakasha/paribhasha/chapter-04.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "9aebea94085cca1c7ef71878d63d1fdd66d4cfdb44d142f500aff58bea2e1d80",
+              "bytes": 42007
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Paribhasha Prakarana 5 (Purvakhanda prakarana 7.5)",
+              "title_sanskrit": "पञ्चकर्मविधिप्रकरणम्",
+              "path": "samhita/bhavaprakasha/paribhasha/chapter-05.json",
+              "verse_count": 250,
+              "verification_status": "draft",
+              "sha256": "1b870967ca4452e1a782c35e9e625f205d08a4e02bcbfbbb1f8a3748368a7c8e",
+              "bytes": 286116
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Paribhasha Prakarana 6 (Purvakhanda prakarana 7.6)",
+              "title_sanskrit": "धूमपानादिविधिप्रकणम्",
+              "path": "samhita/bhavaprakasha/paribhasha/chapter-06.json",
+              "verse_count": 257,
+              "verification_status": "draft",
+              "sha256": "5019fbe75811116dbb8bae0a7d85cda2a91081fae04965c23c0b0ae48430fe1f",
+              "bytes": 294493
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Paribhasha Prakarana 7 (Purvakhanda prakarana 7.7)",
+              "title_sanskrit": "रोगिपरीक्षाप्रकरणम्",
+              "path": "samhita/bhavaprakasha/paribhasha/chapter-07.json",
+              "verse_count": 118,
+              "verification_status": "draft",
+              "sha256": "781ca2c95a38d7256046f9b6e75e42e68932ee4b2cba858232817a53d67e27af",
+              "bytes": 143354
+            }
+          ]
+        },
+        {
+          "id": "madhyakhanda",
+          "code": "MA",
+          "order": 4,
+          "title_en": "Madhyakhanda (adhikara 1-71)",
+          "title_sanskrit": "मध्यखण्डम्",
+          "description": "Adhikara 1-71; IDs BP.MA.<adhikara>.<verse>.",
+          "chapter_count": 71,
+          "available_chapters": 71,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Madhyakhanda Adhikara 1",
+              "title_sanskrit": "ज्वराधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-01.json",
+              "verse_count": 881,
+              "verification_status": "draft",
+              "sha256": "b3f5ddfba94f7444855784793ea0b3adb5f44017cf0b17ba46cbcb246d9c4c6e",
+              "bytes": 1035193
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Madhyakhanda Adhikara 2",
+              "title_sanskrit": "अतिसाराधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-02.json",
+              "verse_count": 148,
+              "verification_status": "draft",
+              "sha256": "a0131bf7dd1dd513c6c9094c49ff3184428656ef7187c90f21610ae034dc18a6",
+              "bytes": 174059
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Madhyakhanda Adhikara 3",
+              "title_sanskrit": "ज्वरातिसाराधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-03.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "3545d2cc43341a65354aef72bd84db41a09027655271d0086bf3cccef4494152",
+              "bytes": 17123
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Madhyakhanda Adhikara 4",
+              "title_sanskrit": "ग्रहणीरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-04.json",
+              "verse_count": 85,
+              "verification_status": "draft",
+              "sha256": "ec76adc2a58146ec740302c154b57da92498f0178dfbc170840a223fd02d03c8",
+              "bytes": 99109
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Madhyakhanda Adhikara 5",
+              "title_sanskrit": "अशोऽधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-05.json",
+              "verse_count": 148,
+              "verification_status": "draft",
+              "sha256": "1ee7fa08fb3992664f231910d93d3514c10d57d8448733b55504fedb2760dae6",
+              "bytes": 168056
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Madhyakhanda Adhikara 6",
+              "title_sanskrit": "जठरान्निगविकाराधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-06.json",
+              "verse_count": 149,
+              "verification_status": "draft",
+              "sha256": "adbc095718df5e9dd5a399d0dedb8760e5ac1e98cb011fdae3019f601836915c",
+              "bytes": 176009
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Madhyakhanda Adhikara 7",
+              "title_sanskrit": "कृमिरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-07.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "4437ffb54cf4464b0dd01bece607c5d745998db16ab27ddcfd0c80cc30d70941",
+              "bytes": 34488
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Madhyakhanda Adhikara 8",
+              "title_sanskrit": "पाण्डुरोगकामलाहलीमकाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-08.json",
+              "verse_count": 60,
+              "verification_status": "draft",
+              "sha256": "e77f35e135c80b453f464b26bba15782c301c7ef7c4f5a92e9311841e9192036",
+              "bytes": 71128
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Madhyakhanda Adhikara 9",
+              "title_sanskrit": "रक्तपित्ताधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-09.json",
+              "verse_count": 92,
+              "verification_status": "draft",
+              "sha256": "7e0485ff5a279a3ff52d8ede8dba4e1184c710928ebf7327828507eae5b5db28",
+              "bytes": 106809
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Madhyakhanda Adhikara 10",
+              "title_sanskrit": "अम्लपित्तश्लेष्मपित्ताधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-10.json",
+              "verse_count": 40,
+              "verification_status": "draft",
+              "sha256": "195a58ed1fd31b8b418c72c0d8aeaed7693077c4ddf88c2cc0be360ef9a6a1c7",
+              "bytes": 49455
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Madhyakhanda Adhikara 11",
+              "title_sanskrit": "राजयक्ष्माधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-11.json",
+              "verse_count": 92,
+              "verification_status": "draft",
+              "sha256": "cc45ea69d569db1923b8114447c2ccc4dc9b92dd817946b6997cf2f4aa888a5b",
+              "bytes": 106411
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Madhyakhanda Adhikara 12",
+              "title_sanskrit": "कासरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-12.json",
+              "verse_count": 53,
+              "verification_status": "draft",
+              "sha256": "3b2ffee636d5f8c809cf478fffe1f60ff8e87a61637b792c5c2fbaf90477c9fe",
+              "bytes": 63606
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Madhyakhanda Adhikara 13",
+              "title_sanskrit": "हिक्काऽधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-13.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "3935fc86c2958cfdcf7bcc94765f87c690d7b99100c6fe8eeeda379244715e66",
+              "bytes": 30703
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Madhyakhanda Adhikara 14",
+              "title_sanskrit": "श्वासरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-14.json",
+              "verse_count": 52,
+              "verification_status": "draft",
+              "sha256": "c8bc86b79ea8b16b5d4fb3bef90f66d18232a15de2bcb18a175a4961c94429ca",
+              "bytes": 61281
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Madhyakhanda Adhikara 15",
+              "title_sanskrit": "स्वरभेदाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-15.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "bedb7309a8b5645c84448ae59fb4d1fd72cb0ec62d05e2d26de5afc8cb000e46",
+              "bytes": 24419
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Madhyakhanda Adhikara 16",
+              "title_sanskrit": "अरोचकाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-16.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "44200102242567d81ad32fe13b8652473dc5cd07d118f9541e544120ea433010",
+              "bytes": 30592
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Madhyakhanda Adhikara 17",
+              "title_sanskrit": "छर्द्यधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-17.json",
+              "verse_count": 32,
+              "verification_status": "draft",
+              "sha256": "d12a21abf1e400fb1fd8b3fb83fe982605fc8511445c9e4f90df84c913d87d62",
+              "bytes": 39045
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Madhyakhanda Adhikara 18",
+              "title_sanskrit": "तृष्णाऽधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-18.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "b5d49948fe255291c2113803f7e0f502b87170ac42a37166f83d7a1fc70a8660",
+              "bytes": 41814
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Madhyakhanda Adhikara 19",
+              "title_sanskrit": "मूर्च्छाभ्रमनिद्रा तन्द्रा संन्यासाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-19.json",
+              "verse_count": 47,
+              "verification_status": "draft",
+              "sha256": "c4594611a26ea9c8cd44ba4caac6195fd2192ac65cb4eb8fa1327d4cca44d28e",
+              "bytes": 56316
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Madhyakhanda Adhikara 20",
+              "title_sanskrit": "मदात्ययाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-20.json",
+              "verse_count": 86,
+              "verification_status": "draft",
+              "sha256": "9c441e2d38244713447c9d28ac8ed9f9b895307d63343654d86e5136fa05d682",
+              "bytes": 100779
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Madhyakhanda Adhikara 21",
+              "title_sanskrit": "दाहाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-21.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "bede7a51b5fa56b2ab93697bc665ef758ec230c9f87b4f929be636c85829c536",
+              "bytes": 22920
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Madhyakhanda Adhikara 22",
+              "title_sanskrit": "उन्मादाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-22.json",
+              "verse_count": 67,
+              "verification_status": "draft",
+              "sha256": "42aefba002b5840d68a21236b4b7e6bf335cb337be770614359c3eadbf2277e6",
+              "bytes": 83663
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Madhyakhanda Adhikara 23",
+              "title_sanskrit": "अपस्माराधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-23.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "d34e7b2dc59887bd9db6ab20eac316d357cda015a0f59498785e506cd5c89fd6",
+              "bytes": 33721
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Madhyakhanda Adhikara 24",
+              "title_sanskrit": "वातव्याध्यधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-24.json",
+              "verse_count": 364,
+              "verification_status": "draft",
+              "sha256": "2a27f3be0e397b8dccd06d681bc735eeebf55176fa09c12a11751967bb123fa0",
+              "bytes": 420913
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Madhyakhanda Adhikara 25",
+              "title_sanskrit": "ऊरुस्तम्भाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-25.json",
+              "verse_count": 52,
+              "verification_status": "draft",
+              "sha256": "2d12cb983cd25b8801b8cc3193e6e812dabcb81db697437aa63d15a5f3b4af9a",
+              "bytes": 60407
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Madhyakhanda Adhikara 26",
+              "title_sanskrit": "आमवाताधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-26.json",
+              "verse_count": 145,
+              "verification_status": "draft",
+              "sha256": "1315f5a1cbced39e10bbef0b06ea009394c6adfeac8c7b0ae0ec4c0fbd306d7d",
+              "bytes": 164449
+            },
+            {
+              "adhyaya": 27,
+              "title_en": "Madhyakhanda Adhikara 27",
+              "title_sanskrit": "पित्तव्याध्यधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-27.json",
+              "verse_count": 10,
+              "verification_status": "draft",
+              "sha256": "8fcfbb9311f649fc624ca20fc52518bb3df85429422bbd0ab469c5a22fc11004",
+              "bytes": 12807
+            },
+            {
+              "adhyaya": 28,
+              "title_en": "Madhyakhanda Adhikara 28",
+              "title_sanskrit": "श्लेष्मव्याध्यधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-28.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "d796d64049ad9eec65ff4fb258f806c4effd6904d40897a87db80436109fcdf9",
+              "bytes": 11489
+            },
+            {
+              "adhyaya": 29,
+              "title_en": "Madhyakhanda Adhikara 29",
+              "title_sanskrit": "वातरक्ताधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-29.json",
+              "verse_count": 254,
+              "verification_status": "draft",
+              "sha256": "b2c5167e62ede318cbb105f665431c40cbcd26e85a0f8e6f2ce0c2ca4625a5ea",
+              "bytes": 295995
+            },
+            {
+              "adhyaya": 30,
+              "title_en": "Madhyakhanda Adhikara 30",
+              "title_sanskrit": "शूलाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-30.json",
+              "verse_count": 92,
+              "verification_status": "draft",
+              "sha256": "469148e8fe292227a9abb62b5b35687b9dec8bfc3b3992a8cc8d8a7a75c43ae0",
+              "bytes": 106851
+            },
+            {
+              "adhyaya": 31,
+              "title_en": "Madhyakhanda Adhikara 31",
+              "title_sanskrit": "उदावर्त्तानाहाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-31.json",
+              "verse_count": 50,
+              "verification_status": "draft",
+              "sha256": "d95e3847d8b0c2dc26d03df3ba83cfa3174b68c645766878986b4c44c4ede876",
+              "bytes": 59794
+            },
+            {
+              "adhyaya": 32,
+              "title_en": "Madhyakhanda Adhikara 32",
+              "title_sanskrit": "गुल्माधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-32.json",
+              "verse_count": 53,
+              "verification_status": "draft",
+              "sha256": "0cf855f1af4aca79d6ed5ea05c1683f65b473518ef5c3612df8fbfe3b7925bc9",
+              "bytes": 65735
+            },
+            {
+              "adhyaya": 33,
+              "title_en": "Madhyakhanda Adhikara 33",
+              "title_sanskrit": "प्लीहयकृदधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-33.json",
+              "verse_count": 22,
+              "verification_status": "draft",
+              "sha256": "07667fd35f8712d25255e5c33d08bcbb4b3abdc6bbf9670b406cba73be765486",
+              "bytes": 26030
+            },
+            {
+              "adhyaya": 34,
+              "title_en": "Madhyakhanda Adhikara 34",
+              "title_sanskrit": "हृद्रोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-34.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "2a889b17b282d2548c0f53e56694fcda8264dd292be242bcb41a2591f810dcff",
+              "bytes": 21445
+            },
+            {
+              "adhyaya": 35,
+              "title_en": "Madhyakhanda Adhikara 35",
+              "title_sanskrit": "मूत्रकृच्छ्राधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-35.json",
+              "verse_count": 57,
+              "verification_status": "draft",
+              "sha256": "cd6b2cefc2f95a608ff9dc14edca0dd069211c006d6c610dd68f1dc2bf673a6b",
+              "bytes": 69632
+            },
+            {
+              "adhyaya": 36,
+              "title_en": "Madhyakhanda Adhikara 36",
+              "title_sanskrit": "मूत्राघाताधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-36.json",
+              "verse_count": 68,
+              "verification_status": "draft",
+              "sha256": "8d9f89f2414fd6d0a9deb011ef12ab2f6b581d24daa0937ef874a23ea98e1e35",
+              "bytes": 78723
+            },
+            {
+              "adhyaya": 37,
+              "title_en": "Madhyakhanda Adhikara 37",
+              "title_sanskrit": "अश्मरीरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-37.json",
+              "verse_count": 102,
+              "verification_status": "draft",
+              "sha256": "c2d2aa83fa4290bac655038d2fac4ccdcebef5ec00f373964cf9d766e230502e",
+              "bytes": 121022
+            },
+            {
+              "adhyaya": 38,
+              "title_en": "Madhyakhanda Adhikara 38",
+              "title_sanskrit": "प्रमेहपिडिकाऽधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-38.json",
+              "verse_count": 130,
+              "verification_status": "draft",
+              "sha256": "a028af3ac690c5cb76c9bac4c23dfaad73ec55b6d0fdc6aa05a9714ae0d182fd",
+              "bytes": 153224
+            },
+            {
+              "adhyaya": 39,
+              "title_en": "Madhyakhanda Adhikara 39",
+              "title_sanskrit": "स्थौल्याधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-39.json",
+              "verse_count": 87,
+              "verification_status": "draft",
+              "sha256": "21938b2f6fa55c8383384c86042070ed1b22f8fb663a28d0247291020dcee27e",
+              "bytes": 100948
+            },
+            {
+              "adhyaya": 40,
+              "title_en": "Madhyakhanda Adhikara 40",
+              "title_sanskrit": "कार्श्याधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-40.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "e7edf7a873149a607e56dd6a57985f963c6fb05227f15cc41c4d9c52726ad084",
+              "bytes": 14888
+            },
+            {
+              "adhyaya": 41,
+              "title_en": "Madhyakhanda Adhikara 41",
+              "title_sanskrit": "उदराधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-41.json",
+              "verse_count": 63,
+              "verification_status": "draft",
+              "sha256": "8a7745492759b6dfa359b8056f8ef6ecc32f5fe1507cfb15b5287490e52c64af",
+              "bytes": 74703
+            },
+            {
+              "adhyaya": 42,
+              "title_en": "Madhyakhanda Adhikara 42",
+              "title_sanskrit": "शोथाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-42.json",
+              "verse_count": 38,
+              "verification_status": "draft",
+              "sha256": "8296146f1dd221ad0b3ccdde365e8badb60662499da4c27939a30ec7254738b3",
+              "bytes": 46427
+            },
+            {
+              "adhyaya": 43,
+              "title_en": "Madhyakhanda Adhikara 43",
+              "title_sanskrit": "वृद्धिब्रध्नाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-43.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "7cc13c798c9a9d172d4bf9f7f3130bd2aecd442541721824b1eaa09830d69127",
+              "bytes": 42171
+            },
+            {
+              "adhyaya": 44,
+              "title_en": "Madhyakhanda Adhikara 44",
+              "title_sanskrit": "गलगण्डगण्डमाला ग्रन्थ्यर्बुदाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-44.json",
+              "verse_count": 58,
+              "verification_status": "draft",
+              "sha256": "dbe466ab3aafeffa7c67e72ccd8ff5fb846aa6d0257c629885b03de321b7c36b",
+              "bytes": 72254
+            },
+            {
+              "adhyaya": 45,
+              "title_en": "Madhyakhanda Adhikara 45",
+              "title_sanskrit": "श्लीपदाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-45.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "f949a44671c930182590fd070ed299a4dce14fb7437790fc5d5b4faf0984af3e",
+              "bytes": 19379
+            },
+            {
+              "adhyaya": 46,
+              "title_en": "Madhyakhanda Adhikara 46",
+              "title_sanskrit": "विद्रध्यधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-46.json",
+              "verse_count": 37,
+              "verification_status": "draft",
+              "sha256": "076b6f1036cba2ac62ea03847d2ba16f46b6cf75260829eff1d1c846b637e075",
+              "bytes": 43569
+            },
+            {
+              "adhyaya": 47,
+              "title_en": "Madhyakhanda Adhikara 47",
+              "title_sanskrit": "व्रणशोथाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-47.json",
+              "verse_count": 110,
+              "verification_status": "draft",
+              "sha256": "0b023361bb4fccb01ccbfa2851493dc4d27e4e205fa36386dd38fa5f83337798",
+              "bytes": 127413
+            },
+            {
+              "adhyaya": 48,
+              "title_en": "Madhyakhanda Adhikara 48",
+              "title_sanskrit": "भग्नाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-48.json",
+              "verse_count": 56,
+              "verification_status": "draft",
+              "sha256": "48fd76334fbd40de9ee7d8cdd4219a5142efb1adebd88bbb554516f9c78e86e3",
+              "bytes": 66333
+            },
+            {
+              "adhyaya": 49,
+              "title_en": "Madhyakhanda Adhikara 49",
+              "title_sanskrit": "नाडीव्रणाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-49.json",
+              "verse_count": 39,
+              "verification_status": "draft",
+              "sha256": "109f9913ce832e4e5bcbe836eaefb354911d2a4e91fb996cb0bd61a0e3881e28",
+              "bytes": 50852
+            },
+            {
+              "adhyaya": 50,
+              "title_en": "Madhyakhanda Adhikara 50",
+              "title_sanskrit": "भगन्दराधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-50.json",
+              "verse_count": 47,
+              "verification_status": "draft",
+              "sha256": "021d1771df2d5c9848736b7b90c3bb15300392a5acea9db8c578a114d2d35f9f",
+              "bytes": 54340
+            },
+            {
+              "adhyaya": 51,
+              "title_en": "Madhyakhanda Adhikara 51",
+              "title_sanskrit": "उपदंशाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-51.json",
+              "verse_count": 51,
+              "verification_status": "draft",
+              "sha256": "87b5237c00832395a408b809cdbe2889d88b3e5d598cd8c5ec27ef1f1bacbc78",
+              "bytes": 59281
+            },
+            {
+              "adhyaya": 52,
+              "title_en": "Madhyakhanda Adhikara 52",
+              "title_sanskrit": "लिङ्गार्शोऽधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-52.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "6b57e87322bc6e1d4d7f0dbd32d22cb28b851fc274eb9f4e79d207fb86774cc9",
+              "bytes": 9616
+            },
+            {
+              "adhyaya": 53,
+              "title_en": "Madhyakhanda Adhikara 53",
+              "title_sanskrit": "शूकदोषाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-53.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "1974c556f6c2a410100a57d8796574e17ac3cc4a29bcc26db550c35138df797a",
+              "bytes": 27483
+            },
+            {
+              "adhyaya": 54,
+              "title_en": "Madhyakhanda Adhikara 54",
+              "title_sanskrit": "कुष्ठरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-54.json",
+              "verse_count": 159,
+              "verification_status": "draft",
+              "sha256": "6cfc9a5b2a26b2f188036a5fa8da5645dcbab45fc72af343171f2c1dc69763b8",
+              "bytes": 186102
+            },
+            {
+              "adhyaya": 55,
+              "title_en": "Madhyakhanda Adhikara 55",
+              "title_sanskrit": "शीतपित्तोदर्दकोठोत्कोठाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-55.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "e36afd793e2e8fc6a08bcf21086bbc6f84e2a3e9dfe6c579d09af8fcf4fb6bef",
+              "bytes": 25851
+            },
+            {
+              "adhyaya": 56,
+              "title_en": "Madhyakhanda Adhikara 56",
+              "title_sanskrit": "विसर्पाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-56.json",
+              "verse_count": 38,
+              "verification_status": "draft",
+              "sha256": "117c015bf84b1788edea4bace969c2a66b1c5fabb0e3b1e62643a003d9beacab",
+              "bytes": 45381
+            },
+            {
+              "adhyaya": 57,
+              "title_en": "Madhyakhanda Adhikara 57",
+              "title_sanskrit": "स्नायुरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-57.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "ee9c844042986c55d8f38c8708645428d8a64ba2674ad794ab4e13e4001158d7",
+              "bytes": 15126
+            },
+            {
+              "adhyaya": 58,
+              "title_en": "Madhyakhanda Adhikara 58",
+              "title_sanskrit": "विस्फोटकाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-58.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "1ec1f08121f2ca17d778e70627b08e696552e8733387c84d0df1871fbf5a2d3e",
+              "bytes": 35159
+            },
+            {
+              "adhyaya": 59,
+              "title_en": "Madhyakhanda Adhikara 59",
+              "title_sanskrit": "फिरङ्गरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-59.json",
+              "verse_count": 32,
+              "verification_status": "draft",
+              "sha256": "1dcfee74928e3c0fbc54923b86d07039e1b08c97f01669c03f61ac2ac55327fe",
+              "bytes": 37859
+            },
+            {
+              "adhyaya": 60,
+              "title_en": "Madhyakhanda Adhikara 60",
+              "title_sanskrit": "मसूरिकाशीतलाऽधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-60.json",
+              "verse_count": 93,
+              "verification_status": "draft",
+              "sha256": "75587dfc3d51ec12f0aff8a5c545b9974ae31c7a2f011c383866260f2d73ca06",
+              "bytes": 109297
+            },
+            {
+              "adhyaya": 61,
+              "title_en": "Madhyakhanda Adhikara 61",
+              "title_sanskrit": "क्षुद्र रोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-61.json",
+              "verse_count": 162,
+              "verification_status": "draft",
+              "sha256": "2fc702c3a9593be2f0467680148ba687d6cc80fe985aa33783faab4c58bc0893",
+              "bytes": 188837
+            },
+            {
+              "adhyaya": 62,
+              "title_en": "Madhyakhanda Adhikara 62",
+              "title_sanskrit": "शिरोरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-62.json",
+              "verse_count": 62,
+              "verification_status": "draft",
+              "sha256": "7eaa7c534f6a946f23e27719f398f3d42b17d47d0d356832f24682236c348f0b",
+              "bytes": 74322
+            },
+            {
+              "adhyaya": 63,
+              "title_en": "Madhyakhanda Adhikara 63",
+              "title_sanskrit": "नेत्ररोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-63.json",
+              "verse_count": 249,
+              "verification_status": "draft",
+              "sha256": "83f0c74ff5939b82a7021481884cc982f08015374803f355453c10b388d0d0c6",
+              "bytes": 296021
+            },
+            {
+              "adhyaya": 64,
+              "title_en": "Madhyakhanda Adhikara 64",
+              "title_sanskrit": "कर्णरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-64.json",
+              "verse_count": 55,
+              "verification_status": "draft",
+              "sha256": "4771f0bcf42dee31ec6f19f153db95b24b7932e53370ec1845a629ab67708588",
+              "bytes": 66302
+            },
+            {
+              "adhyaya": 65,
+              "title_en": "Madhyakhanda Adhikara 65",
+              "title_sanskrit": "नासारोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-65.json",
+              "verse_count": 56,
+              "verification_status": "draft",
+              "sha256": "c32ee93c7efe956a35ec5074f8d8d7b2c418d966ac5fb28547ff1e591cf1c6e8",
+              "bytes": 67713
+            },
+            {
+              "adhyaya": 66,
+              "title_en": "Madhyakhanda Adhikara 66",
+              "title_sanskrit": "मुखरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-66.json",
+              "verse_count": 166,
+              "verification_status": "draft",
+              "sha256": "16311b0906711cdff1a07c1e071080df26ed78a0ae2706c5155d4a73c1d1193a",
+              "bytes": 196386
+            },
+            {
+              "adhyaya": 67,
+              "title_en": "Madhyakhanda Adhikara 67",
+              "title_sanskrit": "विषाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-67.json",
+              "verse_count": 90,
+              "verification_status": "draft",
+              "sha256": "523f065bf2f458ea3967137b7bf421de60277dcffc0f91e06365364b6a8764f1",
+              "bytes": 108557
+            },
+            {
+              "adhyaya": 68,
+              "title_en": "Madhyakhanda Adhikara 68",
+              "title_sanskrit": "प्रदराधिकारः (स्त्रीरोगाधिकाराः)",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-68.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "517e6f5db34d2290c145f2e903fe001d88bdd9ec31e90852abe08c2e99fe705c",
+              "bytes": 24656
+            },
+            {
+              "adhyaya": 69,
+              "title_en": "Madhyakhanda Adhikara 69",
+              "title_sanskrit": "सोमरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-69.json",
+              "verse_count": 14,
+              "verification_status": "draft",
+              "sha256": "7e0b53c3c3556675620a6c529dd9e7c65836f2fbf3fb0dc2746722abd7e78faf",
+              "bytes": 16412
+            },
+            {
+              "adhyaya": 70,
+              "title_en": "Madhyakhanda Adhikara 70",
+              "title_sanskrit": "योनिरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-70.json",
+              "verse_count": 172,
+              "verification_status": "draft",
+              "sha256": "977377d93fad6824c035079b02af993975e6c2e4f214d8511f93123d6f125e45",
+              "bytes": 200579
+            },
+            {
+              "adhyaya": 71,
+              "title_en": "Madhyakhanda Adhikara 71",
+              "title_sanskrit": "बालरोगाधिकारः",
+              "path": "samhita/bhavaprakasha/madhyakhanda/chapter-71.json",
+              "verse_count": 190,
+              "verification_status": "draft",
+              "sha256": "bc9b64501da1b27831957dfa3998a9826d2c6173b3bc59419b7b8eeb14f92c62",
+              "bytes": 218046
+            }
+          ]
+        },
+        {
+          "id": "uttarakhanda",
+          "code": "UT",
+          "order": 5,
+          "title_en": "Uttarakhanda (adhikara 72-73)",
+          "title_sanskrit": "उत्तरखण्डम्",
+          "description": "Adhikara 72-73; IDs BP.UT.<adhikara>.<verse>.",
+          "chapter_count": 2,
+          "available_chapters": 2,
+          "chapters": [
+            {
+              "adhyaya": 72,
+              "title_en": "Uttarakhanda Adhikara 72",
+              "title_sanskrit": "वाजीकरणाधिकारः",
+              "path": "samhita/bhavaprakasha/uttarakhanda/chapter-72.json",
+              "verse_count": 79,
+              "verification_status": "draft",
+              "sha256": "49d7010bcd7838f41f99e6bd477cddb903c23328166e56de70ed9b0934767ab3",
+              "bytes": 99342
+            },
+            {
+              "adhyaya": 73,
+              "title_en": "Uttarakhanda Adhikara 73",
+              "title_sanskrit": "रसायनाधिकारः",
+              "path": "samhita/bhavaprakasha/uttarakhanda/chapter-73.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "57f99e34c7a737ea9a36d868105011b23f5b219a0c8d75d9d18297bbafd76a1a",
+              "bytes": 23835
             }
           ]
         }
@@ -12822,27 +13720,351 @@
     {
       "id": "rasaratnakara",
       "code": "RK",
-      "title_en": "Rasaratnakara (Rasayana-khanda)",
+      "title_en": "Rasaratnakara (Rasa, Vada, Rasayana khandas; Rasendra+Mantra missing)",
       "title_sanskrit": "रसरत्नाकरः (रसायनखण्डः)",
       "author": "Nityanatha Siddha",
       "phase": 3,
       "is_brihat_trayi": false,
-      "description": "Rasaratnakara — Rasayana-khanda only (PARTIAL work; fourth khanda, other khandas not in source/import), 8/8 upadeshas from SARIT TEI (CC BY-SA 4.0; Acharya & Panashikara, Banaras 1939). Draft mula only; unnumbered passages retained with editorial locator numbers.",
-      "total_chapters": 8,
+      "description": "Rasaratnakara Rasa (10 upadesha) + Vada (20) from Sanskrit Wikisource (CC BY-SA 4.0, edition unstated; source khanda 2 is Rasayana and deduped against SARIT khanda 4 Rasayana, 8 upadesha); Rasendra and Mantra khandas missing, work still partial. Draft mula only.",
+      "total_chapters": 38,
       "edition_provenance": {
-        "primary_edition": "Rasaratnakara, fourth Rasayana-khanda, ed. Yadavasharma Trivikrama Acharya and Ramachandrashastri Panashikara, Chaukhamba Sanskrit Pustakalaya, Banaras 1939, via SARIT TEI nityanatha-rasaratnakara-rasayanakhanda.xml (CC BY-SA 4.0, Copyright 2017-2018 SARIT and Dagmar Wujastyk)",
-        "year": "1939",
-        "publisher": "Chaukhamba Sanskrit Pustakalaya, Banaras (via SARIT)",
-        "verification_note": "Draft transcription; PARTIAL work (Rasayana-khanda only); 8 upadeshas, 1,040 records (950 numbered + 74 unnumbered lg + 16 unnumbered prose passages); section headings/print footnotes in notes, colophons excluded; pending 1939 print verification."
+        "primary_edition": "Khandas 1-3: Sanskrit Wikisource Unicode conversion of upstream e-text, edition unstated (CC BY-SA 4.0); khanda 4: Acharya & Panashikara, Banaras 1939 via SARIT TEI (CC BY-SA 4.0)",
+        "year": "1939 (khanda 4); unstated (khandas 1-3)",
+        "publisher": "Sanskrit Wikisource; Chaukhamba Sanskrit Pustakalaya, Banaras (via SARIT)",
+        "verification_note": "Draft; khanda 5 Mantra missing; {gloss} headings in notes; pending print verification."
       },
       "sthanas": [
         {
+          "id": "rasakhanda",
+          "code": "RA",
+          "order": 1,
+          "title_en": "Rasakhanda (khanda 1)",
+          "title_sanskrit": "रसखण्डः",
+          "description": "Upadesha 1-10; IDs RK.RA.<upadesha>.<verse>.",
+          "chapter_count": 10,
+          "available_chapters": 10,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Rasakhanda Upadesha 1",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 1 उपदेशः 1",
+              "path": "samhita/rasaratnakara/rasakhanda/chapter-01.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "bffc60260778a51f21127028f91c6eecbd59153783723f5409c555dad24613af",
+              "bytes": 41197
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Rasakhanda Upadesha 2",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 1 उपदेशः 2",
+              "path": "samhita/rasaratnakara/rasakhanda/chapter-02.json",
+              "verse_count": 46,
+              "verification_status": "draft",
+              "sha256": "c37e4f325df567f94972e3164d5f56ce5313e6075ae02c84365590b60b13365e",
+              "bytes": 58318
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Rasakhanda Upadesha 3",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 1 उपदेशः 3",
+              "path": "samhita/rasaratnakara/rasakhanda/chapter-03.json",
+              "verse_count": 46,
+              "verification_status": "draft",
+              "sha256": "db660f3955cc2b859363b2150330cfb671b88e7bf245752c38d26f763c293c82",
+              "bytes": 55794
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Rasakhanda Upadesha 4",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 1 उपदेशः 4",
+              "path": "samhita/rasaratnakara/rasakhanda/chapter-04.json",
+              "verse_count": 54,
+              "verification_status": "draft",
+              "sha256": "f1c179ef020d426554d985f960cd969251e4b4a6a342ff4672ed0f3bddeaa5ff",
+              "bytes": 65977
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Rasakhanda Upadesha 5",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 1 उपदेशः 5",
+              "path": "samhita/rasaratnakara/rasakhanda/chapter-05.json",
+              "verse_count": 48,
+              "verification_status": "draft",
+              "sha256": "0ed342dc83e863f3806a62504479fbbadb0d8f6cb252bd37ef6621ee78552dd2",
+              "bytes": 59606
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Rasakhanda Upadesha 6",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 1 उपदेशः 6",
+              "path": "samhita/rasaratnakara/rasakhanda/chapter-06.json",
+              "verse_count": 44,
+              "verification_status": "draft",
+              "sha256": "1b96ef3c9f95b31e60058390033d20688291e5b8a08ea72da79d9d992f40b9c8",
+              "bytes": 52928
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Rasakhanda Upadesha 7",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 1 उपदेशः 7",
+              "path": "samhita/rasaratnakara/rasakhanda/chapter-07.json",
+              "verse_count": 56,
+              "verification_status": "draft",
+              "sha256": "ef410ae59d7587a461ace4af4de0b684bcdf6747fd55888d2c6a86765a65d47d",
+              "bytes": 67458
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Rasakhanda Upadesha 8",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 1 उपदेशः 8",
+              "path": "samhita/rasaratnakara/rasakhanda/chapter-08.json",
+              "verse_count": 101,
+              "verification_status": "draft",
+              "sha256": "21a494330a1f53eb606ba9c2412859dec0db1543c8679fa289a155e357107704",
+              "bytes": 121100
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Rasakhanda Upadesha 9",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 1 उपदेशः 9",
+              "path": "samhita/rasaratnakara/rasakhanda/chapter-09.json",
+              "verse_count": 67,
+              "verification_status": "draft",
+              "sha256": "4b476b810a218c0f6ee7d5fc6663307f6fee8d046404e995b1d55b9a6cdf0c26",
+              "bytes": 81447
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Rasakhanda Upadesha 10",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 1 उपदेशः 10",
+              "path": "samhita/rasaratnakara/rasakhanda/chapter-10.json",
+              "verse_count": 85,
+              "verification_status": "draft",
+              "sha256": "935436a8663eba3bc3d345a5ce9e137ae908adc9792cd857371df7070860713e",
+              "bytes": 106179
+            }
+          ]
+        },
+        {
+          "id": "vadakhanda",
+          "code": "VA",
+          "order": 2,
+          "title_en": "Vadakhanda (khanda 3)",
+          "title_sanskrit": "वादखण्डः",
+          "description": "Upadesha 1-20; IDs RK.VA.<upadesha>.<verse>. Verse gap 3,18.13-56 in source retained.",
+          "chapter_count": 20,
+          "available_chapters": 20,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Vadakhanda Upadesha 1",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 1",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-01.json",
+              "verse_count": 76,
+              "verification_status": "draft",
+              "sha256": "f9346eaa1fa72e249771f0e8f7438a7aa9e9a9f7ca97a8747bf6f18e6e206b46",
+              "bytes": 91294
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Vadakhanda Upadesha 2",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 2",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-02.json",
+              "verse_count": 54,
+              "verification_status": "draft",
+              "sha256": "aa7bda0a86517a009d9136732b8ca6307c446f0c673721582eb33a290d95f134",
+              "bytes": 68120
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Vadakhanda Upadesha 3",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 3",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-03.json",
+              "verse_count": 128,
+              "verification_status": "draft",
+              "sha256": "bedee3d80240def97b1acacdd93ed12269edc324a735e4186255cd87e2c47ec8",
+              "bytes": 155793
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Vadakhanda Upadesha 4",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 4",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-04.json",
+              "verse_count": 163,
+              "verification_status": "draft",
+              "sha256": "0fb0f8e75e297d33b2551bd0b101567204cf6139efbc021877259640fee56d48",
+              "bytes": 196732
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Vadakhanda Upadesha 5",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 5",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-05.json",
+              "verse_count": 56,
+              "verification_status": "draft",
+              "sha256": "69ead2237c08b417833245433ca9f1f12a468a5b60dff283fcc296c76e29a746",
+              "bytes": 68180
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Vadakhanda Upadesha 6",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 6",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-06.json",
+              "verse_count": 125,
+              "verification_status": "draft",
+              "sha256": "c58e07af3234198d429dafa8e7024cbb9365c66a95b06b6f69eaa8d16fd935ff",
+              "bytes": 149583
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Vadakhanda Upadesha 7",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 7",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-07.json",
+              "verse_count": 127,
+              "verification_status": "draft",
+              "sha256": "1203744914f6181b702530850bfef2fdca852408c0bbe35c12cf7c7689d1c506",
+              "bytes": 151529
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Vadakhanda Upadesha 8",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 8",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-08.json",
+              "verse_count": 144,
+              "verification_status": "draft",
+              "sha256": "6e19abed1f1286b3b6ecea46145cbab6d6544719f463f521ac78a0d72407ad02",
+              "bytes": 172155
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Vadakhanda Upadesha 9",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 9",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-09.json",
+              "verse_count": 131,
+              "verification_status": "draft",
+              "sha256": "c07fcf9ab77b02dbbaf7e2ed02dabeec70f6d41a1edb65f9f27867fb5e404bab",
+              "bytes": 155140
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Vadakhanda Upadesha 10",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 10",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-10.json",
+              "verse_count": 90,
+              "verification_status": "draft",
+              "sha256": "eb48156182de887c49d029b7332dbb1eefbe7a8d7be73a291e5537690727a594",
+              "bytes": 107569
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Vadakhanda Upadesha 11",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 11",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-11.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "50bda8c49974108765dd7443ea560d026fe9407c8a020ed8013fc7d468d8163c",
+              "bytes": 45593
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Vadakhanda Upadesha 12",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 12",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-12.json",
+              "verse_count": 85,
+              "verification_status": "draft",
+              "sha256": "37ac9dc96242e076b2b580d4fd69c13eae511343b5d8869e81a104bf9f899cf5",
+              "bytes": 101258
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Vadakhanda Upadesha 13",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 13",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-13.json",
+              "verse_count": 105,
+              "verification_status": "draft",
+              "sha256": "a98c906880b3e648e3709d58b905411cbaac84c0544202b1ff2c2321423dc097",
+              "bytes": 129390
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Vadakhanda Upadesha 14",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 14",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-14.json",
+              "verse_count": 106,
+              "verification_status": "draft",
+              "sha256": "2387b2f7a2e1e83b1760f45ddb7dfa5dc3dbde8d0c14fcba5870d80a82f8b439",
+              "bytes": 127444
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Vadakhanda Upadesha 15",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 15",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-15.json",
+              "verse_count": 128,
+              "verification_status": "draft",
+              "sha256": "470aefbd099c5d221021c2011cd3dcdcda517322bef9da3b837d22b822964b3b",
+              "bytes": 153293
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Vadakhanda Upadesha 16",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 16",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-16.json",
+              "verse_count": 121,
+              "verification_status": "draft",
+              "sha256": "1e4c7e0d98029f78c56f13fd1abb2054c1b551548a68fd62067f8a3c6292dbb8",
+              "bytes": 143104
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Vadakhanda Upadesha 17",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 17",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-17.json",
+              "verse_count": 73,
+              "verification_status": "draft",
+              "sha256": "f77a6ff73bdc409db7e96347464e923e99b24371e1a6add848fe00ce2dcd8d51",
+              "bytes": 90303
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Vadakhanda Upadesha 18",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 18",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-18.json",
+              "verse_count": 139,
+              "verification_status": "draft",
+              "sha256": "ddaca00acd94bd429c05c6ebcd409a91d9b2a58cbf6c635d5be12c230f503639",
+              "bytes": 165526
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Vadakhanda Upadesha 19",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 19",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-19.json",
+              "verse_count": 140,
+              "verification_status": "draft",
+              "sha256": "2bbca4601f003ac8d58d251cfd2093264ea2841c56927801c088d39f8fef0a3d",
+              "bytes": 173401
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Vadakhanda Upadesha 20",
+              "title_sanskrit": "रसरत्नाकरः खण्डः 3 उपदेशः 20",
+              "path": "samhita/rasaratnakara/vadakhanda/chapter-20.json",
+              "verse_count": 143,
+              "verification_status": "draft",
+              "sha256": "fa46f5c794aef383e43ab644bece761f3a531553e05e8eb4a2645d75b14cf95f",
+              "bytes": 172183
+            }
+          ]
+        },
+        {
           "id": "upadesha",
           "code": "UP",
-          "order": 1,
-          "title_en": "Upadesha",
+          "order": 3,
+          "title_en": "Rasayana-khanda (khanda 4) Upadesha",
           "title_sanskrit": "उपदेशः",
-          "description": "Filed as upadesha chapters; IDs RK.UP.<upadesha>.<verse>. Rasayana-khanda only (PARTIAL).",
+          "description": "Rasayana-khanda upadeshas; IDs RK.UP.<upadesha>.<verse>.",
           "chapter_count": 8,
           "available_chapters": 8,
           "chapters": [
@@ -13445,29 +14667,29 @@
     {
       "id": "ayurvedasutram",
       "code": "AY",
-      "title_en": "Ayurvedasutram (PARTIAL: chapters 1-5 of 16)",
+      "title_en": "Ayurvedasutram",
       "title_sanskrit": "आयुर्वेदसूत्रम्",
       "author": "Anonymous",
       "phase": 3,
       "is_brihat_trayi": false,
-      "description": "Ayurvedasutram — PARTIAL text: chapters 1-5 of 16 only (460 prose sutras) from SARIT TEI (CC BY-SA 3.0; Shamasastry, Mysore 1922). Chapters 6-16 not in source/import. Draft mula only; Yoganandanatha commentary not digitized, numbering gaps/corrupt readings flagged verbatim.",
+      "description": "Ayurvedasutram complete 16/16 prashnas: 1-5 from SARIT TEI (CC BY-SA 3.0; Shamasastry, Mysore 1922), 6-16 from Sanskrit Wikisource proofread scan of same 1922 edition (CC BY-SA 4.0). Draft mula only; bhashya excluded.",
       "total_chapters": 16,
       "edition_provenance": {
-        "primary_edition": "Ayurvedasutram with Yoganandanatha commentary, ed. Rudrapatnam Shamasastry, University of Mysore, Mysore 1922, via SARIT TEI ayurvedasutram.xml (CC BY-SA 3.0 Unported; machine-readable version copyright Zoe Slatoff 2010; TEI by D. Wujastyk and Patrick McAllister)",
+        "primary_edition": "Ayurvedasutram ed. Rudrapatnam Shamasastry, University of Mysore, 1922; prashnas 1-5 via SARIT TEI (CC BY-SA 3.0), 6-16 via Sanskrit Wikisource proofread scan (CC BY-SA 4.0)",
         "year": "1922",
-        "publisher": "University of Mysore, Mysore (via SARIT)",
-        "verification_note": "Draft transcription; PARTIAL 5 of 16 chapters, 460 sutras; commentary not digitized; numbering gaps and corrupt readings retained verbatim/flagged; pending 1922 print verification."
+        "publisher": "University of Mysore (via SARIT / Sanskrit Wikisource)",
+        "verification_note": "Draft; numbering gaps/duplicates verbatim; footnote markers in notes; pending 1922 print verification."
       },
       "sthanas": [
         {
           "id": "sutra",
           "code": "SU",
           "order": 1,
-          "title_en": "Sutra (PARTIAL: chapters 1-5 of 16)",
+          "title_en": "Sutra (prashna 1-16)",
           "title_sanskrit": "सूत्रम्",
-          "description": "Prose sutra chapters 1-5 of 16 (PARTIAL); IDs AY.SU.<chapter>.<sutra>. Chapters 6-16 not in SARIT source.",
+          "description": "Prose sutra prashnas 1-16; IDs AY.SU.<prashna>.<sutra>.",
           "chapter_count": 16,
-          "available_chapters": 5,
+          "available_chapters": 16,
           "chapters": [
             {
               "adhyaya": 1,
@@ -13518,6 +14740,116 @@
               "verification_status": "draft",
               "sha256": "8de47dc181b7f48d0f20cf6febd4ea3143b11d5b141d99291d2f3f1fc319dd84",
               "bytes": 108155
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Prashna 6 of 16",
+              "title_sanskrit": "प्रश्नः 6",
+              "path": "samhita/ayurvedasutram/sutra/chapter-06.json",
+              "verse_count": 94,
+              "verification_status": "draft",
+              "sha256": "edc7bfc01e3bdfc9896fcbb19f390a6e9f86bd8e336caa12d369f8e824d5a7d6",
+              "bytes": 82097
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Prashna 7 of 16",
+              "title_sanskrit": "प्रश्नः 7",
+              "path": "samhita/ayurvedasutram/sutra/chapter-07.json",
+              "verse_count": 97,
+              "verification_status": "draft",
+              "sha256": "57a59a4bddc29aeb7d09a4af66bc94826b61fa9dd2fdb7d41585fda29c304aba",
+              "bytes": 93943
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Prashna 8 of 16",
+              "title_sanskrit": "प्रश्नः 8",
+              "path": "samhita/ayurvedasutram/sutra/chapter-08.json",
+              "verse_count": 104,
+              "verification_status": "draft",
+              "sha256": "231dd3dd4558549c8b4127a327377f82749048862dd18f194465d528218cc317",
+              "bytes": 91251
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Prashna 9 of 16",
+              "title_sanskrit": "प्रश्नः 9",
+              "path": "samhita/ayurvedasutram/sutra/chapter-09.json",
+              "verse_count": 93,
+              "verification_status": "draft",
+              "sha256": "8dc59fa19a1157705d9ba19032fc4e91cafab74a65bd795094465452332a8ec4",
+              "bytes": 79201
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Prashna 10 of 16",
+              "title_sanskrit": "प्रश्नः 10",
+              "path": "samhita/ayurvedasutram/sutra/chapter-10.json",
+              "verse_count": 85,
+              "verification_status": "draft",
+              "sha256": "5851942d5a8260fc1bf6257ca27cbd58363f93e6589fe89d3d70527e89ffb0b8",
+              "bytes": 81065
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Prashna 11 of 16",
+              "title_sanskrit": "प्रश्नः 11",
+              "path": "samhita/ayurvedasutram/sutra/chapter-11.json",
+              "verse_count": 54,
+              "verification_status": "draft",
+              "sha256": "d1df781b4a81ac45c608950b45cdad474dd55f4a1372717816b841f586b941b7",
+              "bytes": 49531
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Prashna 12 of 16",
+              "title_sanskrit": "प्रश्नः 12",
+              "path": "samhita/ayurvedasutram/sutra/chapter-12.json",
+              "verse_count": 76,
+              "verification_status": "draft",
+              "sha256": "a5826bc46fcdb03b30518034ac6095583b157b66b7c8fd633cf97c8276e31bb6",
+              "bytes": 69631
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Prashna 13 of 16",
+              "title_sanskrit": "प्रश्नः 13",
+              "path": "samhita/ayurvedasutram/sutra/chapter-13.json",
+              "verse_count": 46,
+              "verification_status": "draft",
+              "sha256": "153aad510ce99a60e078a93bd3c566c7b07d638851dc765ebaee7e46d78d6582",
+              "bytes": 52051
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Prashna 14 of 16",
+              "title_sanskrit": "प्रश्नः 14",
+              "path": "samhita/ayurvedasutram/sutra/chapter-14.json",
+              "verse_count": 85,
+              "verification_status": "draft",
+              "sha256": "f9bee2e2e17b54cb210d5b20fa64890e41b477b39936774df841c37fdcf51197",
+              "bytes": 87314
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Prashna 15 of 16",
+              "title_sanskrit": "प्रश्नः 15",
+              "path": "samhita/ayurvedasutram/sutra/chapter-15.json",
+              "verse_count": 79,
+              "verification_status": "draft",
+              "sha256": "9120f0451ca37ce626409cd322fbeea821c7f6ac6562873a96e8deeb864a5884",
+              "bytes": 90128
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Prashna 16 of 16",
+              "title_sanskrit": "प्रश्नः 16",
+              "path": "samhita/ayurvedasutram/sutra/chapter-16.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "9cb4bb7528531fc3f0f6195598a9328aeeb0fb8ff3e7cac74a5adb612bb21a84",
+              "bytes": 61944
             }
           ]
         }
@@ -13915,6 +15247,47 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ashtanga-nighantu",
+      "code": "AN",
+      "title_en": "Ashtanga Nighantu",
+      "title_sanskrit": "अष्टाङ्गनिघण्टुः",
+      "author": "Vahata (attributed)",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Ashtanga Nighantu complete as transcribed, 407 records (verse 383 absent in source, numbering to 408), from Sanskrit Wikisource (CC BY-SA 4.0). Edition-rights flag: probable 1973 edition upstream, no edition on page. Systematic प्ह for फ normalised to फ, noted per verse. Draft mula only.",
+      "total_chapters": 1,
+      "edition_provenance": {
+        "primary_edition": "Sanskrit Wikisource transcription (CC BY-SA 4.0), no edition stated; probable 1973 printed edition upstream, edition-rights flagged",
+        "year": "probable 1973 (upstream, unverified)",
+        "publisher": "Sanskrit Wikisource (sa.wikisource.org)",
+        "verification_note": "Draft; प्ह->फ documented normalisation; verse 383 missing in source; pending print verification."
+      },
+      "sthanas": [
+        {
+          "id": "nighantu",
+          "code": "VA",
+          "order": 1,
+          "title_en": "Nighantu (complete)",
+          "title_sanskrit": "निघण्टुः",
+          "description": "Single chapter file, 407 records; IDs AN.VA.1.<verse>.",
+          "chapter_count": 1,
+          "available_chapters": 1,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Ashtanga Nighantu (complete, 408 verses)",
+              "title_sanskrit": "अष्टाङ्गनिघण्टुः",
+              "path": "samhita/ashtanga-nighantu/nighantu/chapter-01.json",
+              "verse_count": 407,
+              "verification_status": "draft",
+              "sha256": "f45165a845f1c07a949e63ea1a0333db94ae4693343843dacce5fc55b551750a",
+              "bytes": 479649
+            }
+          ]
+        }
+      ]
     }
   ],
   "tiers": [
@@ -13955,7 +15328,7 @@
       "id": "laghu_trayi",
       "label": "Laghu Trayi",
       "status": "active",
-      "note": "Madhava Nidana (70/70), Sharangadhara Samhita (32/32) and Bhavaprakasha Nighantu (24 varga, Nighantu only) bundled as draft.",
+      "note": "Madhava Nidana (70/70), Sharangadhara Samhita (32/32) and full Bhavaprakasha (109 chapter files) bundled as draft.",
       "works": [
         {
           "id": "madhava-nidana",
@@ -14094,6 +15467,13 @@
           "title_en": "Madanapala Nighantu (PARTIAL)",
           "status": "optional",
           "note": "Bundled draft PARTIAL: vargas 1,2,4 of 13, 461 records from DCS CoNLL-U; edition unknown.",
+          "phase": 3
+        },
+        {
+          "id": "ashtanga-nighantu",
+          "title_en": "Ashtanga Nighantu",
+          "status": "optional",
+          "note": "Bundled draft: 407 records from Sanskrit Wikisource (CC BY-SA 4.0); probable 1973 edition flag.",
           "phase": 3
         }
       ]

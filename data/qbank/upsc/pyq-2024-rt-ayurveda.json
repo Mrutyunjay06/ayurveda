@@ -2077,8 +2077,8 @@
         {
           "ref": "CS.SU.13.57",
           "confidence": "high",
-          "method": "lexical_distinctive",
-          "basis": "distinctive mula tokens asnigdhalaks, kharatv, mrduh, pakt (score 32.7, margin 12.3, grantha named in prompt)"
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },
@@ -3200,7 +3200,7 @@
       "year": 2024,
       "state_psc_tag": null,
       "shloka_refs": [
-        "SS.UT.3.18"
+        "SS.UT.3.20"
       ],
       "prompt": "Match the List I with List II and select the correct answer using the code given below the lists : List I (Lakṣaṇa) — A. Śyāvaṃ śūnam savedanam B. Śūnamantaḥ klinnam sravatyapi C. Dhautāni dhautāni sambadhyante punaḥ punaḥ D. Mṛdvalpavedanam tāmram yadvartma samameva ; List II (Akṣi Roga) — 1. Apariklinna vartma 2. Śyāva vartma 3. Kliṣṭa vartma 4. Praklinna vartma Code : A B C D",
       "options": [
@@ -3233,10 +3233,10 @@
       ],
       "shloka_links": [
         {
-          "ref": "SS.UT.3.18",
-          "confidence": "medium",
-          "method": "lexical_distinctive",
-          "basis": "distinctive mula tokens mrdvalpaved, samamev, tamr, yadvartm (score 34.6, margin 2.6)"
+          "ref": "SS.UT.3.20",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },
@@ -3245,14 +3245,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 1,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.1.30"
+      ],
       "prompt": "According to Ācārya Suśruta which of the following is/are vātaja asādhya roga? 1. Nimiṣa 2. Jalasrāva 3. Parimlāyi kāca 4. Gambhīrikā dṛṣṭi Select the correct answer using the code given below :",
       "options": [
         "2 only",
@@ -3280,6 +3282,14 @@
           "q_no": 72,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.1.30",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Neighbour of candidate: vataja asadhya list (1.29 hatadhimantha, nimisha, gambhirika drishti) na sidhyanti; jalasrava is paittika (1.31), parimlai yapya (1.32)."
         }
       ]
     },
@@ -3394,14 +3404,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 8,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.8.10"
+      ],
       "prompt": "According to Ācārya Suśruta, Aśastrakṛtya Roga are 1. Piṣṭaka 2. Sirotpāta 3. Dhūmadarśī 4. Śuktikā Select the correct answer using the code given below :",
       "options": [
         "1 and 2",
@@ -3429,6 +3441,14 @@
           "q_no": 75,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.8.10",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: na shastrapatanam list incl. dhumadarshi (hutabhugdhvajadarshi) and shukti"
         }
       ]
     },
@@ -5548,14 +5568,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "madhyamakhanda",
+      "adhyaya": 8,
       "subject": "rasashastra-bhaishajya",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.MA.8.4"
+      ],
       "prompt": "Anupāna with Avaleha as prescribed by Āchārya Śārṅigadhara are",
       "options": [
         "Yūṣa, Maṇḍa, Pañcamūla kvātha, Vāsā svarasa",
@@ -5583,6 +5605,14 @@
           "q_no": 123,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.MA.8.4",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Anupana list: dugdha, yusha, panchamuli kashaya, vasakvatha"
         }
       ]
     },
@@ -6610,14 +6640,16 @@
       "exam_tracks": [
         "UPSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sharirasthana",
+      "adhyaya": 2,
       "subject": "prasuti-tantra",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SA.2.30"
+      ],
       "prompt": "Consider the following statements about the Cikitsā of Mūḍhagarbha : 1. Sacetana Mūḍhagarbha should be removed by Dāraṇa to save the life of the Garbha and the woman both 2. Viṣkambha Mūḍhagarbha should be removed by Dāraṇa to save the life of the woman Which of the statement(s) given above is/are correct ?",
       "options": [
         "Both 1 and 2",
@@ -6645,6 +6677,14 @@
           "q_no": 147,
           "kind": "official",
           "source_ref": "paper: https://www.upsc.gov.in/uploads/2026/06/QP-24040725113.pdf ; answer key: https://www.upsc.gov.in/uploads/2026/06/RTAnsKey-40-MedicalOfficerAyurvedaMCD-2024-04082026.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SA.2.30",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: vishkambha mudhagarbha shastra-darana arhatah"
         }
       ]
     },

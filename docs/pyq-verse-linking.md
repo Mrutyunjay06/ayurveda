@@ -7,17 +7,23 @@ can be identified with confidence as containing the asked fact. Unlinked
 questions are left unlinked deliberately — unlinked does **not** mean
 unimportant.
 
-## Current state (2026-12-28, on qbank 4,691 questions / 48 shards)
+## Current state (2026-12-28, on qbank 6,491 questions / 64 shards, v3.41.0)
 
-- **384 / 4,691 questions linked (8.2%)**, 388 links total
-  (209 high confidence, 179 medium).
-- Per exam: AIAPGET 147/830, State PSC 199/3,705, UPSC 38/156.
-- Links by method: `lexical_distinctive` 188, `unique_cooccurrence` 99,
-  `curated_rule` 48, `quoted_text` 28, `manual_existing` 25.
-- Hottest chapters (linked questions): CS.SU.4 (12), CS.SU.1 (10), CS.VI.8 (7),
-  AH.SU.1 (6), SS.KA.2 (6), SS.SA.6 (6), CS.VI.5 (5), CS.SU.25 (5),
-  SS.SU.13 (5), SS.SU.1 (5). Full table: `data/qbank/heat-map.json`
-  (210 chapters with at least one linked question).
+- **713 / 6,491 questions linked (11.0%)**, 722 links total
+  (411 high confidence, 311 medium), up from 556 linked.
+- Per exam: AIAPGET 206/830, State PSC 465/5,505, UPSC 42/156.
+- Links by method: `lexical_distinctive` 231, `curated_override` 192,
+  `unique_cooccurrence` 158, `quoted_text` 61, `curated_rule` 55,
+  `manual_existing` 25.
+- Hottest chapters (linked questions): CS.SU.4 (19), CS.SU.1 (15), CS.VI.8 (14),
+  CS.VI.5 (10), AH.SU.1 (8), SS.SU.13 (8), CS.SU.26 (8), SS.KA.2 (7),
+  SS.SU.15 (7), CS.CI.1 (7). Full table: `data/qbank/heat-map.json`
+  (334 chapters with at least one linked question).
+- 2026-12-28 expansion: 470 lexical/commentary-retrieved candidates were
+  manually reviewed against the mula; 156 accepted (recorded as `force`
+  overrides with basis), 314 rejected (added to `deny`). The linker also
+  gained unquoted Sanskrit-phrase matching and a duplicate-aware effective
+  margin (parallel passages no longer tie the margin to zero).
 
 Links are draft/ai-assisted quality, like the rest of the qbank
 (0 verified). Medium-confidence links in particular should be spot-checked
@@ -63,9 +69,10 @@ automatic links are regenerated each run, manual links are preserved.
 2. `explicit_ref` — a canonical verse id, or a "Grantha + Sthana C.V"
    citation, appears in the prompt and resolves to a real verse.
 3. `quoted_text` — quoted Sanskrit matched in the mula: a Devanagari segment
-   verbatim in the verse, or a roman quoted phrase with ≥3–4 contiguous
-   stemmed tokens in the verse transliteration. Grantha-constrained when the
-   prompt names a grantha.
+   verbatim in the verse, a roman quoted phrase with ≥3–4 contiguous
+   stemmed tokens in the verse transliteration, or (since 2026-12-28) an
+   unquoted distinctive 3-token contiguous run in the prompt occurring in
+   exactly one verse. Grantha-constrained when the prompt names a grantha.
 4. `curated_rule` — hand-written rules for named concepts/formulations whose
    locus is fixed (e.g. agrya-sangraha → CS.SU.25.40, Sitopaladi →
    CS.CI.8.103, Shadanga paniya → SH.MA.2.158). A rule fires only if the
@@ -83,8 +90,14 @@ automatic links are regenerated each run, manual links are preserved.
    constrained when the prompt names a grantha, chapter-constrained when it
    names sthana + chapter. Only strict score/margin tiers are accepted;
    mega-list prose verses (e.g. CS.SU.25.40, CS.SU.4.8) need a much higher
-   score because they otherwise false-match everything. High confidence
-   requires score ≥ 22 and margin ≥ 4, otherwise medium.
+   score because they otherwise false-match everything. Since 2026-12-28 an
+   effective margin is also computed against the best runner whose verse
+   text is genuinely different (token Jaccard < 0.45), so parallel passages
+   in another grantha do not tie the margin to zero; duplicate-aware tiers
+   (n≥3, score≥20, eff-margin≥4; n≥3, score≥16, eff-margin≥8; n≥2,
+   score≥18, eff-margin≥8) were calibrated on the manually reviewed
+   candidate pool, with reviewed rejects in the deny list. High confidence
+   requires score ≥ 22 and effective margin ≥ 4, otherwise medium.
 
 Acceptance criterion throughout: the verse must actually contain the asked
 fact. A parallel-text verse is acceptable as the source unless the prompt
@@ -97,10 +110,11 @@ names a specific grantha, in which case matching is grantha-constrained.
 - `deny` — question ids whose automatic candidate was reviewed against the
   mula and rejected (wrong verse/chapter, or the fact is not in the verse).
   Deny blocks the quoted/lexical/co-occurrence methods, not explicit
-  citations, curated rules, or force entries. 148 ids as of 2026-12-28,
-  from manual review of every accepted link in the 2026-12-28 pass.
+  citations, curated rules, or force entries. 462 ids as of 2026-12-28
+  (148 from the first pass, +314 reviewed rejects in the expansion pass).
 - `force` — hand-verified links the automatic methods miss
-  (`{qid: [{ref, confidence, basis}]}`; currently empty).
+  (`{qid: [{ref, confidence, basis}]}`; 189 questions as of 2026-12-28,
+  including the 156 manually reviewed expansion accepts).
 
 When reviewing new candidates, add wrong ones to `deny` rather than lowering
 thresholds to chase count.
@@ -140,5 +154,9 @@ landing; check the manifest still shows the expected shard/question counts
 - Answer-key oddities in source papers do not block linking when the verse
   is genuinely the quoted/source locus; the link records the source, not an
   endorsement of the key.
-- Only ~8% of questions are linked. That is the honest confident subset
-  under the current thresholds, not a coverage target.
+- Only ~11% of questions are linked. That is the honest confident subset
+  under the current thresholds plus manual review, not a coverage target.
+  The remaining ~89% are mostly questions whose fact is not in a single
+  mula verse (modern/PSM, other texts such as API/Bhaishajya Ratnavali,
+  author/history, multi-statement composites, or facts spread across a
+  passage), plus retired/disputed items.

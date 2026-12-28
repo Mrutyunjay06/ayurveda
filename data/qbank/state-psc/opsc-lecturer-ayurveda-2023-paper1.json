@@ -313,14 +313,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 20,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Odisha",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.20.10"
+      ],
       "prompt": "The types of Pittaj Nanatmaj Vikar are",
       "options": [
         "80",
@@ -348,6 +350,14 @@
           "q_no": 8,
           "kind": "official",
           "source_ref": "paper: https://opsc.gov.in/previous_question_papers/ file Lect.-inAyurveda-P_II.pdf (Series A; direct PDF URL not in saved OPSC pages) ; final key: https://opsc.gov.in/wp-content/uploads/2026/09/10-Jul-2024-Notice-relating-to-Cut-Off-Marks-Answer-Key-of-Written-Examination-held-for-Recruitment-to-the-post-of-.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.20.10",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: catvarimshat pitta-vikara nanatmaja"
         }
       ]
     },
@@ -839,14 +849,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Odisha",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.16.35"
+      ],
       "prompt": "‘Bhekavarna Hatendriya’ is/are the characteristics of which disease(s)?",
       "options": [
         "Pandu Roga",
@@ -874,6 +886,14 @@
           "q_no": 20,
           "kind": "official",
           "source_ref": "paper: https://opsc.gov.in/previous_question_papers/ file Lect.-inAyurveda-P_II.pdf (Series A; direct PDF URL not in saved OPSC pages) ; final key: https://opsc.gov.in/wp-content/uploads/2026/09/10-Jul-2024-Notice-relating-to-Cut-Off-Marks-Answer-Key-of-Written-Examination-held-for-Recruitment-to-the-post-of-.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.16.35",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Kamala lakshana: bhekavarno hatendriyah exact"
         }
       ]
     },
@@ -3191,14 +3211,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "raja-nighantu",
+      "sthana": "nighantu",
+      "adhyaya": 22,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Odisha",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "RN.VA.22.5"
+      ],
       "prompt": "Which is not mentioned in ‘Sugandhi Triphala’?",
       "options": [
         "Lavang",
@@ -3226,6 +3248,14 @@
           "q_no": 74,
           "kind": "official",
           "source_ref": "paper: https://opsc.gov.in/previous_question_papers/ file Lect.-inAyurveda-P_II.pdf (Series A; direct PDF URL not in saved OPSC pages) ; final key: https://opsc.gov.in/wp-content/uploads/2026/09/10-Jul-2024-Notice-relating-to-Cut-Off-Marks-Answer-Key-of-Written-Examination-held-for-Recruitment-to-the-post-of-.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "RN.VA.22.5",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Sugandhi-triphala = jatiphala, pugaphala, lavanga; gambhari absent."
         }
       ]
     },
@@ -5780,9 +5810,9 @@
       "shloka_links": [
         {
           "ref": "AH.SU.1.2",
-          "confidence": "medium",
-          "method": "lexical_distinctive",
-          "basis": "distinctive mula tokens dharmarth, sadh, sukh (score 21.0, margin 6.2)"
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },

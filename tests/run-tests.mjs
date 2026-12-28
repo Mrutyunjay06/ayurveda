@@ -1497,9 +1497,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.47.3 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.48.0 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.47.3');
+  assert.equal(exp.app_version, '3.48.0');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2065,13 +2065,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.47.3) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.48.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.47.3');
+  assert.equal(dbMod.APP_VERSION, '3.48.0');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2308,12 +2308,12 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.47.3 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
+await test('v3.48.0 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.47.3');
+  assert.equal(pkg.version, '3.48.0');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(swSrc.includes('./assets/js/study-tools.js'), 'sw.js must precache study-tools.js');
@@ -2321,7 +2321,7 @@ await test('v3.47.3 parity: package.json, README, Android contract, a11y, COMMEN
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,095 chapters') && readme.includes('67,753'));
-  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.47.3'));
+  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.48.0'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -3462,7 +3462,7 @@ await testAsync('Exam Heat Map v3.47.2: unique-ID deduplication, exam & multi-ye
   assert.ok(practiceJs.includes('data-hm-year=') && practiceJs.includes('data-hm-exam='));
 });
 
-await testAsync('Phase 3 & 4 v3.47.3: SM-2 cloze recall masking, non-mutation & Charaka tap-a-word glosses', async () => {
+await testAsync('Phase 3 & 4 v3.48.0: SM-2 cloze recall masking, non-mutation & Charaka tap-a-word glosses', async () => {
   const {
     makeShlokaSrKey,
     buildClozeSegments,
@@ -3564,6 +3564,47 @@ await testAsync('Phase 3 & 4 v3.47.3: SM-2 cloze recall masking, non-mutation & 
   assert.ok(appJs.includes('scheduleSrReview(makeShlokaSrKey(vid)'));
   const readingCss = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
   assert.ok(readingCss.includes('prefers-reduced-motion: reduce') && readingCss.includes('.cloze-seg.masked'));
+});
+
+await testAsync('Practise hub v3.48.0: daily/challenge determinism, mastery, readiness, bot, plan', async () => {
+  const px = await import('../assets/js/practise-extras.js');
+  const qs = Array.from({length: 60}, (_, i) => ({
+    id: `Q${i}`, subject: i % 2 ? 'shalya' : 'kaya', status: i === 59 ? 'retired' : 'draft',
+    shloka_refs: i % 3 ? [`CS.SU.1.${i + 1}`] : [], options: ['a','b'], correct_index: 0, prompt: `p${i}`,
+  }));
+  const d1 = px.dailyChallenge(qs, '2026-12-28', 10).map(q => q.id);
+  const d2 = px.dailyChallenge(qs, '2026-12-28', 10).map(q => q.id);
+  assert.deepEqual(d1, d2);
+  assert.equal(d1.length, 10);
+  assert.ok(!d1.includes('Q59'));
+  assert.ok(px.shlokaOfDay(qs, '2026-12-28').ref.startsWith('CS.SU.1.'));
+  assert.deepEqual(
+    px.challengeQuestions(qs, 'abc', 10).map(q => q.id),
+    px.challengeQuestions(qs, 'abc', 10).map(q => q.id));
+  assert.equal(px.parseChallengeSeed('#/practice/challenge/abc123'), 'abc123');
+  const bot = px.botTarget('2026-12-28', 10);
+  assert.ok(bot >= 3 && bot <= 10);
+  const attempts = [
+    {question_id:'Q0', is_correct:true, is_skipped:false},
+    {question_id:'Q2', is_correct:false, is_skipped:false},
+    {question_id:'Q1', is_correct:true, is_skipped:false},
+  ];
+  const mastery = px.subjectMastery(qs, attempts);
+  assert.ok(mastery.length >= 2 && mastery.every(r => r.coveragePct >= 0));
+  const ready = px.readinessScore(qs, attempts, 7);
+  assert.ok(ready.score > 0 && ready.accuracyPct === 67);
+  assert.equal(px.readinessScore(qs, [], 0).score, 0);
+  const plan = px.studyPlan(qs, attempts, '2027-01-27', Date.parse('2026-12-28'));
+  assert.equal(plan.daysLeft, 30);
+  assert.equal(plan.dailyTarget, 50);
+  const html = px.practiseExtrasHtml({questions: qs, attempts, mistakes: [], qBookmarks: ['Q1'],
+    streak: {streakDays: 2}, heatChapters: [{key:'CS.SU.4', count: 28}], examDate: null});
+  for (const label of ['Daily Challenge','High-Yield','Previous Papers','Flashcards','Saved Questions','Mastery','Challenge a Friend','Bot Battle','Readiness'])
+    assert.ok(html.includes(label), label);
+  const ui = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+  assert.ok(ui.includes('wirePractiseExtras') && ui.includes('data-qb-star-q'));
+  const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.48.0'));
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

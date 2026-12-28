@@ -1,6 +1,6 @@
 # Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
 
-A zero-login, ad-free, offline-capable Progressive Web App (**v3.39.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
+A zero-login, ad-free, offline-capable Progressive Web App (**v3.40.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
 
 ## Core Philosophy ("Original Text First" + Tiered Corpus)
 - **Tier 1 — `brihat_trayi` (`active` — 576 chapters / 34,973 draft shlokas):**
@@ -24,7 +24,7 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.39.0**) designe
 - **Exam Prep Engine (AIAPGET / UPSC MO / State PSC):**
   - Shloka-linked Q-Bank (**64 shards / 6,491 questions: 0 verified, 6,173 draft, 125 disputed, 193 retired, 6,472 `ai_assisted`, 19 `human` placeholder, 525 linked to `shloka_refs`** — `aiapget`: 8 shards / 830 Qs [2019–2025 PYQs + starter], `state-psc`: 54 shards / 5,505 Qs [Kerala PSC, OPSC, GPSC, HPSC + starter], `upsc`: 2 shards / 156 Qs [RT 2024 + starter]; includes `data/qbank/heat-map.json`; **PYQ schema v2** supports nullable/`"modern"` `grantha`, nullable `sthana`/`adhyaya`, `pyq_occurrences[]`, and default exclusion of `disputed`/`retired` items; see owner takedown-ready risk decision in [`docs/LICENSING.md`](docs/LICENSING.md)).
   - Practice modes with **shuffled options** (preserving `original_correct_index` for stable SM-2 signatures), **Clear Response**, **in-app Submit / Replace / Discard confirmation sheets**, **Mistake Bank** (single lucky guess keeps mistakes active; `Wrong (2)` / `Correct guess (3)` post-answer ratings revert mastery to active), **single-event SM-2 replacement** (`replaceReviewLogQuality`), **pre-log SM-2 state preservation** on backup import/re-rating, **source-shloka linking**, and **write-before-clear** idempotent mock commits.
-- **Wave A & Wave B UI (v3.39.0):**
+- **Wave A & Wave B UI (v3.40.0):**
   - **Locked header:** `Ayurveda` / `आयुर्वेदोऽमृतानाम्` with calm `#FAF8F5` / `#121212` / `#E86A33` theming (`#B84718` light-mode AA accent text, `#1C1917` dark ink on coral buttons, `#69625B` AA muted text on `--surface`).
   - **Locally bundled fonts:** Variable WOFF2 **Lora**, **JetBrains Mono**, **Noto Serif Devanagari**, and **Noto Sans Devanagari** (+ SIL OFL 1.1 texts) served from `./assets/fonts/` — zero external requests.
   - **3-tab primary navigation (side menu on `>= 1024px` desktop):** `Library` (home search, Continue reading, collapsed book groups, **ⓘ About this text** sheet per grantha), `Practice` (with **Study-next strip**: `Continue Reading`, `Daily Set`, `Weak / Revision Queue`), and consolidated **5-tab `You` hub** (`Saved Study`, `Offline Packs` with selective per-*sthana* cache/remove and exact MB from `manifest.json`, `Defaults`, `Research` with cross-Samhita search + research collections, and `Backup & Data`).
@@ -37,7 +37,7 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.39.0**) designe
 ayurveda/
 ├── index.html                           # iOS-hardened PWA shell (3-tab nav, local fonts, safe-area)
 ├── manifest.webmanifest                 # Standalone manifest (relative ./ paths for GitHub Pages)
-├── sw.js                                # Versioned Service Worker (APP_VERSION 3.39.0, separate corpus/commentary/qbank ?sha= caches)
+├── sw.js                                # Versioned Service Worker (APP_VERSION 3.40.0, separate corpus/commentary/qbank ?sha= caches)
 ├── offline.html                         # Editorial offline fallback page (AA contrast)
 ├── assets/
 │   ├── css/{fonts,tokens,app,reading,practice}.css
@@ -62,7 +62,7 @@ ayurveda/
 │   └── generate-icons.py                # Zero-dependency anti-aliased PNG icon generator
 ├── docs/
 │   ├── LICENSING.md                     # Split licensing matrix, RRS/DCS flags & PYQ owner decision
-│   ├── android-corpus-contract.md       # Kotlin Room/SQLite mapping, PYQ v2 & v3.39.0 parity notes
+│   ├── android-corpus-contract.md       # Kotlin Room/SQLite mapping, PYQ v2 & v3.40.0 parity notes
 │   ├── charaka-translation-drift-report.md # Exact d447494 vs SARIT drift report (76 major_drift, 587 minor)
 │   ├── pyq-verse-linking.md             # PYQ-to-shloka linking notes & heat-map contract
 │   ├── edition-verification-checklist.md# Manual philological + iOS Safari cache checklist

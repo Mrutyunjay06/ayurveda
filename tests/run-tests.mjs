@@ -1497,9 +1497,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.47.0 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.47.1 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.47.0');
+  assert.equal(exp.app_version, '3.47.1');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2065,13 +2065,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.47.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.47.1) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.47.0');
+  assert.equal(dbMod.APP_VERSION, '3.47.1');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2308,19 +2308,19 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.47.0 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
+await test('v3.47.1 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.47.0');
+  assert.equal(pkg.version, '3.47.1');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(!pkg.licenseNote.includes('Charaka provenance pending'), 'stale licenseNote removed');
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,095 chapters') && readme.includes('67,753'));
-  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.47.0'));
+  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.47.1'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -3281,6 +3281,91 @@ await testAsync('Practice tab: concurrent Q-Bank loading, partial-load tracking 
 
   const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
   assert.ok(appJs.includes('let routeRenderSeq = 0;') && appJs.includes("isActive: () => seq === routeRenderSeq && parseRoute().view === 'practice'"));
+});
+
+await testAsync('Practice v3.47.1: deterministic Samhita/Exam/Subject sorting, link filtering, lazy grouping & Open <verse>', async () => {
+  const {
+    parseShlokaRef,
+    compareBySamhita,
+    compareByExamYear,
+    compareBySubject,
+    filterQuestionsByLinkStatus,
+    groupQuestions,
+  } = await import('../assets/js/qbank.js');
+
+  assert.deepEqual(parseShlokaRef('CS.CI.10.3-5'), {
+    ref: 'CS.CI.10.3-5',
+    granthaCode: 'CS',
+    sthanaCode: 'CI',
+    adhyaya: 10,
+    verseNum: 3,
+    verseSub: '5',
+    verseSubNum: 5,
+  });
+  assert.equal(parseShlokaRef(''), null);
+
+  const sample = [
+    { id: 'Q.UNLINKED', exam_tracks: ['UPSC'], year: null, subject: 'swasthavritta', shloka_refs: [] },
+    { id: 'Q.CS.CI.10.2', exam_tracks: ['AIAPGET'], year: 2021, subject: 'kayachikitsa', shloka_refs: ['CS.CI.10.2'] },
+    { id: 'Q.CS.SU.2.10', exam_tracks: ['AIAPGET'], year: 2025, subject: 'samhita-siddhanta', shloka_refs: ['CS.SU.2.10'] },
+    { id: 'Q.CS.SU.10.1', exam_tracks: ['STATE_PSC'], year: 2024, subject: 'samhita-siddhanta', shloka_refs: ['CS.SU.10.1'] },
+    { id: 'Q.SS.SU.1.1', exam_tracks: ['AIAPGET'], year: 2025, subject: 'shalya-tantra', shloka_refs: ['SS.SU.1.1'] },
+    { id: 'Q.CS.SU.2.3', exam_tracks: ['STATE_PSC'], year: 2020, subject: 'kayachikitsa', shloka_refs: ['CS.SU.2.3'] },
+  ];
+
+  // Canonical Samhita order: CS.SU.2.3 < CS.SU.2.10 < CS.SU.10.1 < CS.CI.10.2 < SS.SU.1.1 < unlinked
+  const bySamhita = sample.slice().sort((a, b) => compareBySamhita(a, b));
+  assert.deepEqual(
+    bySamhita.map((q) => q.id),
+    ['Q.CS.SU.2.3', 'Q.CS.SU.2.10', 'Q.CS.SU.10.1', 'Q.CS.CI.10.2', 'Q.SS.SU.1.1', 'Q.UNLINKED']
+  );
+
+  // Exam & Year order: AIAPGET 2025 -> 2021 -> State PSC 2024 -> 2020 -> UPSC undated
+  const byExam = sample.slice().sort(compareByExamYear);
+  assert.deepEqual(
+    byExam.map((q) => q.id),
+    ['Q.CS.SU.2.10', 'Q.SS.SU.1.1', 'Q.CS.CI.10.2', 'Q.CS.SU.10.1', 'Q.CS.SU.2.3', 'Q.UNLINKED']
+  );
+
+  // Subject order
+  const bySubj = sample.slice().sort((a, b) => compareBySubject(a, b));
+  assert.deepEqual(
+    bySubj.map((q) => q.id),
+    ['Q.CS.SU.2.3', 'Q.CS.CI.10.2', 'Q.CS.SU.2.10', 'Q.CS.SU.10.1', 'Q.SS.SU.1.1', 'Q.UNLINKED']
+  );
+
+  // Link filtering
+  assert.equal(filterQuestionsByLinkStatus(sample, 'all').length, 6);
+  assert.equal(filterQuestionsByLinkStatus(sample, 'linked').length, 5);
+  assert.equal(filterQuestionsByLinkStatus(sample, 'unlinked').length, 1);
+
+  // Grouping keeps Unlinked / General cleanly last under Samhita view
+  const sGroups = groupQuestions(sample, { groupBy: 'samhita', linkFilter: 'all' });
+  assert.deepEqual(
+    sGroups.map((g) => g.key),
+    ['samhita::CS', 'samhita::SS', 'samhita::unlinked']
+  );
+  assert.equal(sGroups[2].title, 'Unlinked / General');
+  assert.equal(sGroups[0].linkedCount, 4);
+
+  const eGroups = groupQuestions(sample, { groupBy: 'exam', linkFilter: 'linked' });
+  assert.deepEqual(
+    eGroups.map((g) => g.key),
+    ['exam::aiapget::2025', 'exam::aiapget::2021', 'exam::state-psc::2024', 'exam::state-psc::2020']
+  );
+
+  // UI contracts: lazy accordions, Open <verse>, unlinked fallback, temporary source-highlight
+  const practiceJs = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+  assert.ok(practiceJs.includes('Open ${escapeHtml(ref)}'), 'renders Open <verse> button');
+  assert.ok(practiceJs.includes('showEmptyFallback: true'), 'renders graceful fallback when unlinked');
+  assert.ok(practiceJs.includes('data-qb-group-by="samhita"') && practiceJs.includes('data-qb-group-by="exam"') && practiceJs.includes('data-qb-group-by="subject"'));
+  assert.ok(practiceJs.includes('data-qb-link-filter="all"') && practiceJs.includes('data-qb-link-filter="linked"') && practiceJs.includes('data-qb-link-filter="unlinked"'));
+  assert.ok(practiceJs.includes('data-qb-body="${escapeHtml(g.key)}" hidden'), 'accordion bodies stay unrendered/hidden until expanded');
+
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appJs.includes("classList.add('focused', 'source-highlight')") && appJs.includes("classList.remove('focused', 'source-highlight')"));
+  const appCss = fs.readFileSync(path.join(ROOT, 'assets/css/app.css'), 'utf8');
+  assert.ok(appCss.includes('@keyframes source-verse-pulse') && appCss.includes('.qb-group-summary'));
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

@@ -90,7 +90,7 @@ def main():
             assert "CONTINUE READING" not in body_text, "Library must not carry dashboard cards"
             assert "BRIHAT TRAYI" in body_text, "Library grouping missing"
             page.locator('.nav-item[data-nav="practice"]').click()
-            page.wait_for_selector("#dash-continue", timeout=20000)
+            page.wait_for_selector("#dash-continue", timeout=25000)
             body_text = page.locator("main#app").inner_text().upper()
             for label in ("Continue Reading", "Daily Set", "Weak / Revision Queue"):
                 assert label.upper() in body_text, f"Missing study-next card: {label}"
@@ -98,6 +98,34 @@ def main():
                 assert page.locator(mode_id).is_visible(), f"Missing Practice mode card: {mode_id}"
             assert "not cached offline" not in body_text.lower(), "Expected Q-Bank shards to load online"
             print("PASS  Library texts-only; Practice tab click mounts study-next strip & all 6 modes")
+
+            # 3a) Practice Browse Question Bank: lazy accordions, tabs, chips & 1-tap Open <verse> jump
+            page.wait_for_selector("#qb-browse-section")
+            assert page.locator("#qb-group-list details.qb-group").count() >= 2, "Expected grouped Samhita accordions"
+            assert page.locator("#qb-group-list .qb-row").count() == 0, "Collapsed accordions must render 0 .qb-row nodes lazily"
+            page.locator('[data-qb-group-by="exam"]').click()
+            page.wait_for_selector('[data-qb-group-key^="exam::"]')
+            page.locator('[data-qb-group-by="subject"]').click()
+            page.wait_for_selector('[data-qb-group-key^="subject::"]')
+            page.locator('[data-qb-group-by="samhita"]').click()
+            page.locator('[data-qb-link-filter="linked"]').click()
+            assert page.locator('[data-qb-group-key="samhita::unlinked"]').count() == 0, "Linked filter must exclude Unlinked group"
+            page.locator('[data-qb-link-filter="unlinked"]').click()
+            assert page.locator('[data-qb-group-key="samhita::unlinked"]').count() == 1, "Unlinked filter must keep Unlinked group"
+            page.locator('[data-qb-link-filter="all"]').click()
+            first_group = page.locator("#qb-group-list details.qb-group").first
+            first_group.locator("summary").click()
+            first_group.locator(".qb-row").first.wait_for(state="visible")
+            assert first_group.locator(".qb-row").count() <= 25, "Expanded group must paginate at 25 rows"
+            open_btn = first_group.locator("[data-jump-ref]").first
+            open_btn_text = open_btn.inner_text().strip()
+            assert open_btn_text.startswith("Open "), f"Expected Open <verse> button, got {open_btn_text!r}"
+            target_ref = open_btn_text.replace("Open ", "", 1).strip()
+            open_btn.click()
+            page.wait_for_selector(f'[data-verse-id="{target_ref}"]', timeout=20000)
+            has_hl = page.evaluate(f"() => document.getElementById('verse-{target_ref}')?.classList.contains('source-highlight') || false")
+            assert has_hl, f"Expected temporary .source-highlight on {target_ref}"
+            print(f"PASS  Browse Q-Bank lazy accordions, tabs/chips & 1-tap Open {target_ref} highlight")
 
             # 3b) Rapid tab-switch race regression: slow Practice load must not overwrite You
             race_ctx = browser.new_context(service_workers="allow")

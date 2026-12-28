@@ -1405,7 +1405,12 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
     cards.forEach((c) => state.intersectionObserver.observe(c));
     if (focusVerseId) {
       setTimeout(() => {
-        document.getElementById(`verse-${focusVerseId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const targetEl = document.getElementById(`verse-${focusVerseId}`);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          targetEl.classList.add('focused', 'source-highlight');
+          setTimeout(() => targetEl.classList.remove('focused', 'source-highlight'), 2800);
+        }
       }, 60);
     }
   }

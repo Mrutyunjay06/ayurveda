@@ -4,7 +4,15 @@
  * Mistake Bank, revision-due queue, Mnemonics, and deep jumps
  * back to exact canonical shloka cards inside the Samhita Reader.
  */
-import { loadAllQuestions, cacheQBankOffline } from './qbank.js';
+import {
+  loadAllQuestions,
+  cacheQBankOffline,
+  groupQuestions,
+  isQuestionLinked,
+  getPrimaryShlokaRef,
+  getQuestionShardMeta,
+  getExamDisplayLabel,
+} from './qbank.js';
 import {
   EXAM_PRESETS,
   resolveExamPreset,
@@ -93,15 +101,25 @@ export function getQuestionShlokaRefs(question) {
   return refs;
 }
 
-function sourceShlokaButtonsHtml(question, manifest, { primary = true } = {}) {
-  return getQuestionShlokaRefs(question)
+let browseGroupBy = 'samhita';
+let browseLinkFilter = 'all';
+const QB_PAGE_SIZE = 25;
+
+function sourceShlokaButtonsHtml(question, manifest, { primary = true, showEmptyFallback = false } = {}) {
+  const buttons = getQuestionShlokaRefs(question)
     .map((ref) => {
       const h = shlokaRefToHash(ref, manifest);
       return h
-        ? `<button type="button" class="btn ${primary ? 'primary ' : ''}sm" data-jump-ref="${escapeHtml(h)}">See source shloka · ${escapeHtml(ref)}</button>`
+        ? `<button type="button" class="btn ${primary ? 'primary ' : ''}sm" data-jump-ref="${escapeHtml(h)}" aria-label="Open ${escapeHtml(ref)} — See source shloka">Open ${escapeHtml(ref)}</button>`
         : '';
     })
+    .filter(Boolean)
     .join('');
+  if (buttons) return buttons;
+  if (showEmptyFallback) {
+    return `<span class="badge" style="color:var(--ink-muted);" aria-label="No linked verse for this question">Unlinked</span>`;
+  }
+  return '';
 }
 
 function shlokaRefToHash(ref, manifest) {
@@ -377,6 +395,26 @@ export async function renderPracticeHub({
       </button>
     </section>
 
+    <section class="qb-browse" id="qb-browse-section" aria-label="Browse question bank">
+      <div class="qb-browse-head">
+        <h2 class="qb-browse-title">Browse Question Bank</h2>
+        <span class="mono-code" id="qb-browse-summary"></span>
+      </div>
+      <div class="qb-controls">
+        <div class="qb-seg" role="tablist" aria-label="Group questions by">
+          <button type="button" class="qb-seg-btn ${browseGroupBy === 'samhita' ? 'active' : ''}" data-qb-group-by="samhita" role="tab" aria-selected="${browseGroupBy === 'samhita'}">Saṃhitā</button>
+          <button type="button" class="qb-seg-btn ${browseGroupBy === 'exam' ? 'active' : ''}" data-qb-group-by="exam" role="tab" aria-selected="${browseGroupBy === 'exam'}">Exam &amp; Year</button>
+          <button type="button" class="qb-seg-btn ${browseGroupBy === 'subject' ? 'active' : ''}" data-qb-group-by="subject" role="tab" aria-selected="${browseGroupBy === 'subject'}">Subject</button>
+        </div>
+        <div class="qb-chip-row" role="group" aria-label="Filter by verse link status">
+          <button type="button" class="qb-chip ${browseLinkFilter === 'all' ? 'active' : ''}" data-qb-link-filter="all" aria-pressed="${browseLinkFilter === 'all'}">All (${questions.length})</button>
+          <button type="button" class="qb-chip ${browseLinkFilter === 'linked' ? 'active' : ''}" data-qb-link-filter="linked" aria-pressed="${browseLinkFilter === 'linked'}">Linked (${questions.filter(isQuestionLinked).length})</button>
+          <button type="button" class="qb-chip ${browseLinkFilter === 'unlinked' ? 'active' : ''}" data-qb-link-filter="unlinked" aria-pressed="${browseLinkFilter === 'unlinked'}">Unlinked (${questions.length - questions.filter(isQuestionLinked).length})</button>
+        </div>
+      </div>
+      <div class="qb-group-list" id="qb-group-list"></div>
+    </section>
+
     <details class="info-details" style="margin-top:1.2rem;">
       <summary>
         <span>Offline question pack</span>
@@ -392,6 +430,179 @@ export async function renderPracticeHub({
   `;
 
   wireStatusStrip();
+
+  // Wire Browse Question Bank (lazy accordions: zero .qb-row DOM nodes rendered while collapsed)
+  const renderBrowseRowHtml = (q) => {
+    const primaryRef = getPrimaryShlokaRef(q);
+    const meta = getQuestionShardMeta(q);
+    const examLabel = getExamDisplayLabel(meta?.exam || q.exam_tracks?.[0] || 'general');
+    const yearLabel = q.year ? ` ${q.year}` : '';
+    const refHash = primaryRef ? shlokaRefToHash(primaryRef, manifest) : null;
+    const promptSnippet = q.prompt.length > 160 ? `${q.prompt.slice(0, 157)}…` : q.prompt;
+    return `<article class="qb-row" data-qb-q="${escapeHtml(q.id)}">
+      <div class="qb-row-head">
+        <span class="shloka-ref">${escapeHtml(q.id)}</span>
+        <div class="row" style="gap:0.35rem;flex-wrap:wrap;">
+          <span class="badge">${escapeHtml(`${examLabel}${yearLabel}`)}</span>
+          ${primaryRef ? `<span class="badge accent">${escapeHtml(primaryRef)}</span>` : `<span class="badge">Unlinked</span>`}
+        </div>
+      </div>
+      <p class="qb-row-prompt">${escapeHtml(promptSnippet)}</p>
+      <div class="qb-row-actions">
+        ${refHash ? `<button type="button" class="btn primary sm" data-jump-ref="${escapeHtml(refHash)}" aria-label="Open ${escapeHtml(primaryRef)} — See source shloka">Open ${escapeHtml(primaryRef)}</button>` : ''}
+        <button type="button" class="btn sm" data-qb-open-q="${escapeHtml(q.id)}">Practice Q</button>
+      </div>
+    </article>`;
+  };
+
+  const renderBrowseGroups = () => {
+    const listEl = document.getElementById('qb-group-list');
+    const summaryEl = document.getElementById('qb-browse-summary');
+    if (!listEl) return;
+
+    const groups = groupQuestions(questions, {
+      groupBy: browseGroupBy,
+      linkFilter: browseLinkFilter,
+      manifest,
+    });
+    const totalShown = groups.reduce((acc, g) => acc + g.count, 0);
+    if (summaryEl) {
+      summaryEl.textContent = `${groups.length} group(s) · ${totalShown} Qs`;
+    }
+
+    if (groups.length === 0) {
+      listEl.innerHTML = `<div class="empty-state" style="padding:1.2rem;"><p style="margin:0;">No questions match this filter.</p></div>`;
+      return;
+    }
+
+    const groupMap = new Map(groups.map((g) => [g.key, g]));
+    listEl.innerHTML = groups
+      .map(
+        (g) => `<details class="qb-group" data-qb-group-key="${escapeHtml(g.key)}">
+          <summary class="qb-group-summary">
+            <span class="qb-group-meta">
+              <span class="qb-group-name">${escapeHtml(g.title)}</span>
+              <span class="qb-group-sub">${escapeHtml(g.subtitle)}</span>
+            </span>
+            <span class="qb-group-badges">
+              ${g.linkedCount > 0 && browseGroupBy !== 'samhita' ? `<span class="badge accent">${g.linkedCount} linked</span>` : ''}
+              <span class="badge">${g.count} Qs</span>
+            </span>
+          </summary>
+          <div class="qb-group-body" data-qb-body="${escapeHtml(g.key)}" hidden></div>
+        </details>`
+      )
+      .join('');
+
+    const hydrateGroupBody = (key, limit) => {
+      const grp = groupMap.get(key);
+      const bodyEl = listEl.querySelector(`[data-qb-body="${CSS.escape ? CSS.escape(key) : key}"]`);
+      if (!grp || !bodyEl) return;
+      const slice = grp.items.slice(0, limit);
+      const remaining = grp.items.length - slice.length;
+      const eligibleCount = filterQuestions(grp.items, { excludeAiAssisted: settings.excludeAiAssisted }).length;
+
+      bodyEl.hidden = false;
+      bodyEl.innerHTML = `
+        <div class="row-between" style="flex-wrap:wrap;gap:0.5rem;">
+          <span class="mono-code">${slice.length} / ${grp.items.length} shown</span>
+          <button type="button" class="btn primary sm" data-qb-start-group="${escapeHtml(key)}" ${eligibleCount === 0 ? 'disabled' : ''}>Practice group (${eligibleCount}) →</button>
+        </div>
+        ${slice.map(renderBrowseRowHtml).join('')}
+        ${remaining > 0 ? `<button type="button" class="btn sm qb-load-more" data-qb-more="${escapeHtml(key)}" data-qb-limit="${limit + QB_PAGE_SIZE}">Show ${Math.min(QB_PAGE_SIZE, remaining)} more (${remaining} left)</button>` : ''}
+      `;
+
+      bodyEl.querySelectorAll('[data-jump-ref]').forEach((b) =>
+        b.addEventListener('click', () => navigate(b.dataset.jumpRef))
+      );
+      bodyEl.querySelectorAll('[data-qb-open-q]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const targetQ = grp.items.find((item) => item.id === b.dataset.qbOpenQ);
+          if (!targetQ) return;
+          startQuizSession({
+            appEl,
+            manifest,
+            settings,
+            navigate,
+            openSheet,
+            closeSheet,
+            showToast,
+            renderStatusStrip,
+            wireStatusStrip,
+            mode: 'drill',
+            preset,
+            questions: [targetQ],
+            title: `${targetQ.id}`,
+            timedMinutes: null,
+          });
+        })
+      );
+      bodyEl.querySelector('[data-qb-start-group]')?.addEventListener('click', () => {
+        const pool = filterQuestions(grp.items, { excludeAiAssisted: settings.excludeAiAssisted });
+        if (pool.length === 0) {
+          showToast('No eligible questions in this group.');
+          return;
+        }
+        startQuizSession({
+          appEl,
+          manifest,
+          settings,
+          navigate,
+          openSheet,
+          closeSheet,
+          showToast,
+          renderStatusStrip,
+          wireStatusStrip,
+          mode: 'drill',
+          preset,
+          questions: pool,
+          title: grp.title,
+          timedMinutes: null,
+        });
+      });
+      bodyEl.querySelector('[data-qb-more]')?.addEventListener('click', (ev) => {
+        hydrateGroupBody(key, Number(ev.currentTarget.dataset.qbLimit) || limit + QB_PAGE_SIZE);
+      });
+    };
+
+    listEl.querySelectorAll('details.qb-group').forEach((det) => {
+      det.addEventListener('toggle', () => {
+        if (!det.open) return;
+        const key = det.dataset.qbGroupKey;
+        const bodyEl = det.querySelector('[data-qb-body]');
+        if (bodyEl && bodyEl.hidden) {
+          hydrateGroupBody(key, QB_PAGE_SIZE);
+        }
+      });
+    });
+  };
+
+  appEl.querySelectorAll('[data-qb-group-by]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      browseGroupBy = btn.dataset.qbGroupBy;
+      appEl.querySelectorAll('[data-qb-group-by]').forEach((b) => {
+        const active = b.dataset.qbGroupBy === browseGroupBy;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      renderBrowseGroups();
+    });
+  });
+
+  appEl.querySelectorAll('[data-qb-link-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      browseLinkFilter = btn.dataset.qbLinkFilter;
+      appEl.querySelectorAll('[data-qb-link-filter]').forEach((b) => {
+        const active = b.dataset.qbLinkFilter === browseLinkFilter;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      renderBrowseGroups();
+    });
+  });
+
+  renderBrowseGroups();
+
   document.getElementById('dash-continue')?.addEventListener('click', () => navigate(continueReading?.hash || '#/read/charaka/sutrasthana/1'));
   document.getElementById('dash-daily')?.addEventListener('click', () => document.getElementById('mode-sprint')?.click());
   document.getElementById('dash-weak')?.addEventListener('click', () => document.getElementById('mode-revision')?.click());
@@ -1254,7 +1465,7 @@ async function startQuizSession(ctx) {
                    <div><strong>${r.selectedIndex === q.correct_index ? `Correct (${formatMarks(preset.correctMarks)})` : `Incorrect (${formatMarks(preset.wrongMarks)})`}</strong> — ${escapeHtml(q.explanation)}</div>
                    ${q.tika_note ? `<div class="quiz-tika"><strong>Ṭīkā / Verification:</strong> ${escapeHtml(q.tika_note)}</div>` : ''}
                    <div class="ref-pill-list">
-                     ${sourceShlokaButtonsHtml(q, ctx.manifest)}
+                     ${sourceShlokaButtonsHtml(q, ctx.manifest, { showEmptyFallback: true })}
                      <button type="button" class="btn ghost sm" id="btn-q-mnem">${mnem ? 'Edit Mnemonic' : '+ Mnemonic'}</button>
                    </div>
                    <div class="sr-rating-row">

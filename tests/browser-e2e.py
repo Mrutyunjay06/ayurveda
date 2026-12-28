@@ -298,6 +298,57 @@ def main():
             assert page.locator("[data-iast]").count() == 0, "IAST must hide again when toggled off"
             print("PASS  IAST toggle default off, verse+tika on, persists reload/chapter, sticky off")
 
+            # 4c) AH.SU.4.2 visarga/danda isolation (desktop + 390px mobile, reduced motion)
+            for label, vp in (("desktop", {"width": 1280, "height": 800}), ("mobile", {"width": 390, "height": 844})):
+                page.set_viewport_size(vp)
+                page.emulate_media(reduced_motion="reduce")
+                card42 = page.locator('[data-verse-id="AH.SU.4.2"]')
+                card42.wait_for(state="visible")
+                metrics = page.evaluate("""() => {
+                  const card = document.querySelector('[data-verse-id="AH.SU.4.2"]');
+                  const dev = card.querySelector('.shloka-devanagari');
+                  const dandas = [...dev.querySelectorAll('.skt-danda')];
+                  const groups = [...dev.querySelectorAll('.skt-danda-group')];
+                  const lastBtn = [...dev.querySelectorAll('.skt-word')].at(-1);
+                  const dandaStats = dandas.map((d) => {
+                    const r = d.getBoundingClientRect();
+                    return { text: d.textContent, bg: getComputedStyle(d).backgroundColor, top: Math.round(r.top), bottom: Math.round(r.bottom) };
+                  });
+                  const groupStats = groups.map((g) => {
+                    const btn = g.querySelector('.skt-word');
+                    const d = g.querySelector('.skt-danda');
+                    const br = btn?.getBoundingClientRect();
+                    const dr = d?.getBoundingClientRect();
+                    return {
+                      text: g.textContent,
+                      sameLine: Boolean(br && dr && Math.abs(br.top - dr.top) < 6),
+                      gapPx: br && dr ? Math.round((dr.left - br.right) * 10) / 10 : null,
+                    };
+                  });
+                  return {
+                    text: dev.textContent,
+                    scrollOverflow: dev.scrollWidth - dev.clientWidth,
+                    dandaStats,
+                    groupStats,
+                    lastWord: lastBtn?.dataset.glossWord || null,
+                    hasNbsp: dev.textContent.includes('\\u00a0'),
+                  };
+                }""")
+                assert not metrics["hasNbsp"], f"{label}: must not inject non-breaking spaces"
+                assert metrics["text"] == "अधोवातस्य रोधेन गुल्मोदावर्तरुक्क्लमाः ।\nवातमूत्रशकृत्सङ्गदृष्ट्यग्निवधहृद्गदाः ॥", f"{label}: altered verse text: {metrics['text']!r}"
+                assert len(metrics["dandaStats"]) == 2 and [d["text"] for d in metrics["dandaStats"]] == ["।", "॥"]
+                assert all(d["bg"] == "rgba(0, 0, 0, 0)" for d in metrics["dandaStats"]), f"{label}: danda must stay unhighlighted"
+                assert all(g["sameLine"] for g in metrics["groupStats"]), f"{label}: orphan danda detected: {metrics['groupStats']}"
+                assert metrics["scrollOverflow"] <= 1, f"{label}: horizontal overflow {metrics['scrollOverflow']}px"
+                assert metrics["lastWord"] == "वातमूत्रशकृत्सङ्गदृष्ट्यग्निवधहृद्गदाः"
+                # Hover last word ending in visarga and verify danda remains transparent and separated
+                card42.locator('.skt-word').last.hover()
+                after_hover = page.evaluate("""() => [...document.querySelectorAll('[data-verse-id="AH.SU.4.2"] .skt-danda')].map(d => getComputedStyle(d).backgroundColor)""")
+                assert all(bg == "rgba(0, 0, 0, 0)" for bg in after_hover), f"{label}: hover leaked onto danda: {after_hover}"
+            page.set_viewport_size({"width": 1280, "height": 720})
+            page.emulate_media(reduced_motion="no-preference")
+            print("PASS  AH.SU.4.2 visarga/danda isolation (desktop & 390px mobile, reduced motion)")
+
             # 5) Diacritic-insensitive 'dirgha' search
             page.goto(f"{base_url}/#/sthana/charaka/sutrasthana", wait_until="domcontentloaded")
             page.wait_for_selector("#sthana-search")

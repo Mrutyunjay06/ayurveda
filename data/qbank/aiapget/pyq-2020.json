@@ -2206,14 +2206,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 30,
       "subject": "kaumarabhritya",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.30.264"
+      ],
       "prompt": "According to Charak Samhita, external application of ‘Panchakola’ and ‘Kulattha’ over breasts is indicated for the management of which of the following type of stanya dushti?",
       "options": [
         "Vairasyata",
@@ -2241,6 +2243,14 @@
           "q_no": 49,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.30.264",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Panchakola-kulattha paste applied to breasts; preceding 30.263 is virasa-kshira (vairasyata stanya-dushti)."
         }
       ]
     },
@@ -2732,8 +2742,8 @@
         {
           "ref": "CS.CI.15.75",
           "confidence": "high",
-          "method": "lexical_distinctive",
-          "basis": "distinctive mula tokens langhan, linampakvasayasth, rase, same, sariranugat, sravy (score 44.6, margin 27.8, grantha named in prompt)"
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },
@@ -2871,14 +2881,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.3.42"
+      ],
       "prompt": "Which of the following Jwara is Sukha Sadhya?",
       "options": [
         "Hemanta‐ Shishira Udbhava",
@@ -2906,6 +2918,14 @@
           "q_no": 64,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.3.42",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Prakrita jvara vasanta-sharad-udbhava sukha-sadhya verbatim."
         }
       ]
     },
@@ -3060,7 +3080,10 @@
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.NI.16.18",
+        "CS.CI.29.35"
+      ],
       "prompt": "Given below are two statements:‐ Which of the following statement is correct regarding management of Vatarakta? Statement I: Raktamarg nihantyashu shakha sandhishu marutah. Statement II: Tatra munchedasrika shringa jalaukah suchyalabubhih. Choose the most appropriate answer from the options given below.",
       "options": [
         "Both statement I and II are correct",
@@ -3088,6 +3111,20 @@
           "q_no": 68,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.NI.16.18",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
+        },
+        {
+          "ref": "CS.CI.29.35",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Statement I quoted verbatim; Statement II is next verse 29.36 (munced asrk sringa-jalauka-sucyalabu)."
         }
       ]
     },
@@ -3364,14 +3401,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "siddhisthana",
+      "adhyaya": 2,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2020,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SI.2.12"
+      ],
       "prompt": "Given below are two statements:‐ Statement I: Virechana Karma is contraindicated in ‘Kshataguda’. Statement II: Virechana Karma if given to a patient having ‘Kshataguda’ causes ‘ Atipravrutti’ Choose the correct answer from the options given below.",
       "options": [
         "Both Statement I and Statement II are true",
@@ -3399,6 +3438,14 @@
           "q_no": 75,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20201111094927.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20201103102126.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SI.2.12",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Kshataguda: virechana causes ruja at kshata-guda; atipravritti is for muktanala, not kshataguda (avirecya list 2.11)."
         }
       ]
     },
@@ -5379,8 +5426,8 @@
         {
           "ref": "CS.CI.3.201",
           "confidence": "high",
-          "method": "lexical_distinctive",
-          "basis": "distinctive mula tokens katukaroh, must, nimb, path, patol, sariv, trifal, vatsak (score 54.2, margin 20.9, grantha named in prompt)"
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },

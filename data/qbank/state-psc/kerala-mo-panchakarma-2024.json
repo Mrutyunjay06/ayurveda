@@ -687,14 +687,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 43,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.43.3"
+      ],
       "prompt": "In the process of madanaphalapippali samskarana, the madana phala should be tied up inside a bundle of kusa grass and kept inside a heap of either barley husk masa, kulatha or mudga for ________ nights.",
       "options": [
         "7",
@@ -722,6 +724,14 @@
           "q_no": 16,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.43.3",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: madana kusha-bound, ashta-ratra in yavatusha-mudga-masha-shali rashi"
         }
       ]
     },
@@ -2039,9 +2049,9 @@
       "shloka_links": [
         {
           "ref": "AH.KS.3.30",
-          "confidence": "medium",
-          "method": "lexical_distinctive",
-          "basis": "distinctive mula tokens draks, kalk, tila (score 17.8, margin 3.7)"
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },
@@ -3542,14 +3552,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 16,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.16.35"
+      ],
       "prompt": "The symptoms of proper rookshana will be similar to",
       "options": [
         "Samyak langhana lakshana",
@@ -3577,6 +3589,14 @@
           "q_no": 81,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/M.O%20pancha.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.16.35",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Virukshane langhanavat krita-atikrita-lakshanam"
         }
       ]
     },

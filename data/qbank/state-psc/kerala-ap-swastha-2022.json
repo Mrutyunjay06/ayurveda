@@ -280,14 +280,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 26,
       "subject": "swasthavritta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.26.104"
+      ],
       "prompt": "Which of the following panchakarma chikitsa are beneﬁcial for the management of complication of virudhahara as per Acharya Caraka?",
       "options": [
         "Vamana karma and Vasthi karma",
@@ -315,6 +317,14 @@
           "q_no": 7,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/fky_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/fky_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.26.104",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: vairodhika vyadhi pratikara: vamanam virechanam cha (Charaka)"
         }
       ]
     },

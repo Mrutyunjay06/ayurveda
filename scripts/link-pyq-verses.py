@@ -283,6 +283,27 @@ def quoted_refs(q):
             hits.sort(reverse=True)
             if hits[0][0] >= 4 or len(hits) == 1:
                 out.append((hits[0][1], f'quoted Sanskrit phrase ({hits[0][0]} contiguous words) in mula'))
+    # Unquoted Sanskrit phrase: a distinctive 3-token contiguous run anywhere
+    # in the prompt that occurs in exactly one verse (grantha-constrained when
+    # a grantha is named). Many papers print the mula phrase without quotes.
+    if not out:
+        toks = [stem(t) for t in norm(q['prompt']) if len(t) >= 3]
+        for j in range(len(toks) - 2):
+            gram = toks[j:j + 3]
+            if any(t in STOP or df.get(t, 9999) > 400 for t in gram):
+                continue
+            rare = min(gram, key=lambda t: df.get(t, 9999))
+            hits = []
+            for i in inv.get(rare, []):
+                v = verses[i]
+                if allow and v['grantha'] not in allow:
+                    continue
+                vt = v['toks']
+                if any(vt[k:k + 3] == gram for k in range(len(vt) - 2)):
+                    hits.append(v['id'])
+            if len(hits) == 1:
+                out.append((hits[0], 'Sanskrit phrase (3 contiguous words) in mula'))
+                break
     return out
 
 # ---------- lexical ----------
@@ -321,12 +342,25 @@ def lexical(q):
                 cand[i] += sc; matched[i].add(t)
     if not cand:
         return None
-    best = cand.most_common(4)
+    best = cand.most_common(25)
     score, i = best[0][1], best[0][0]
     margin = score - (best[1][1] if len(best) > 1 else 0)
+    # Effective margin: parallel passages (near-identical mula in another
+    # grantha, or the adjacent verse splitting one statement) tie at margin
+    # ~0 without making the locus ambiguous. Compare against the best
+    # runner whose verse text is genuinely different (token Jaccard < 0.45).
+    top_toks = set(verses[i]['toks'])
+    eff_margin = score
+    for j, c in best[1:]:
+        rt = set(verses[j]['toks'])
+        jac = len(top_toks & rt) / len(top_toks | rt) if top_toks | rt else 0
+        if jac < 0.45:
+            eff_margin = score - c
+            break
     return dict(ref=verses[i]['id'], score=score, n=len(matched[i]), margin=margin,
+                eff_margin=eff_margin,
                 tokens=sorted(matched[i]), constrained=bool(allow), chapter=bool(chapter),
-                runners=[(verses[j]['id'], round(c, 1)) for j, c in best[1:]])
+                runners=[(verses[j]['id'], round(c, 1)) for j, c in best[1:4]])
 
 def unique_cooccurrence(q):
     allow, txt = named_granthas(q['prompt'])
@@ -423,8 +457,13 @@ for f in files:
                         (lx['n'] >= 4 and lx['score'] >= 10 and lx['margin'] >= 4) or
                         (lx['n'] >= 2 and lx['score'] >= 18 and lx['margin'] >= 9) or
                         (lx['constrained'] and lx['n'] >= 2 and lx['score'] >= 16 and lx['margin'] >= 4) or
-                        (lx['chapter'] and lx['n'] >= 2 and lx['score'] >= 12 and lx['margin'] >= 3)):
-                    conf = 'high' if lx['score'] >= 22 and lx['margin'] >= 4 else 'medium'
+                        (lx['chapter'] and lx['n'] >= 2 and lx['score'] >= 12 and lx['margin'] >= 3) or
+                        # duplicate-aware tiers (2026-12-28 manual review of
+                        # 470 candidates; reviewed rejects are in deny list)
+                        (lx['n'] >= 3 and lx['score'] >= 20 and lx['eff_margin'] >= 4) or
+                        (lx['n'] >= 3 and lx['score'] >= 16 and lx['eff_margin'] >= 8) or
+                        (lx['n'] >= 2 and lx['score'] >= 18 and lx['eff_margin'] >= 8)):
+                    conf = 'high' if lx['score'] >= 22 and lx['eff_margin'] >= 4 else 'medium'
                     add(lx['ref'], conf, 'lexical_distinctive',
                         f"distinctive mula tokens {', '.join(lx['tokens'][:8])} "
                         f"(score {lx['score']:.1f}, margin {lx['margin']:.1f}"

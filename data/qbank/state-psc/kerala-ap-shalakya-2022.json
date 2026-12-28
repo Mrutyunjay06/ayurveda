@@ -98,14 +98,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 3,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.3.12"
+      ],
       "prompt": "Khara and Sookshma Pidaka is a clinical feature of",
       "options": [
         "Vartma Sharkara",
@@ -133,6 +135,14 @@
           "q_no": 3,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-05/final.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-05/final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.3.12",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Vartma-sharkara: covered by susukshma pidakas, pidaka khara sthula."
         }
       ]
     },
@@ -1656,14 +1666,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "siddhayoga",
+      "sthana": "adhikara",
+      "adhyaya": 62,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SY.AD.62.46"
+      ],
       "prompt": "Use of Ksheerasarpi for Nasya and Pana is speciﬁcally advised in",
       "options": [
         "Vathika Shirasholola",
@@ -1691,6 +1703,14 @@
           "q_no": 39,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-05/final.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-05/final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SY.AD.62.46",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Kshira-sarpi praised for nasya and pana in shankhaka."
         }
       ]
     },

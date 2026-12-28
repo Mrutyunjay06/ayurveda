@@ -2903,14 +2903,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 5,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.5.14"
+      ],
       "prompt": "Match the types of incision with its site (sthana): 1. Chandramandala a. Guda, Medra 2. Tiryak b. Bhru, ganda 3. Ardhachandrakruthi c. Pani, pada",
       "options": [
         "1-c, 2-b, 3-a",
@@ -2938,6 +2940,14 @@
           "q_no": 68,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-12/123-2025%20Final.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-12/123-2025%20Final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.5.14",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: chandramandala pani-pada, ardhachandra guda-medhra"
         }
       ]
     },

@@ -290,8 +290,8 @@
         {
           "ref": "CS.VI.5.8",
           "confidence": "high",
-          "method": "lexical_distinctive",
-          "basis": "distinctive mula tokens asthivah, jagh, majjavah, mamsavah, srotas, tvak, vapavah (score 63.5, margin 47.6, grantha named in prompt)"
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },
@@ -661,14 +661,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "dhanvantari-nighantu",
+      "sthana": "nighantu",
+      "adhyaya": 2,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "DN.VA.2.13"
+      ],
       "prompt": "Which are the synonyms of Kutaja? A. Vatsaka B. Kalinga C. Veeravriksha D. Girimallika Choose the correct answer from the options given below: A. व सक B. किलंग C. वीरवृ D. िगरीमि लका",
       "options": [
         "A, B and D only",
@@ -696,6 +698,14 @@
           "q_no": 14,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "DN.VA.2.13",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: kutaja synonyms vatsaka, girimallika, kalinga in verse"
         }
       ]
     },
@@ -1581,14 +1591,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 11,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.11.8"
+      ],
       "prompt": "Which of the following is NOT included in the list of 'Pratyaksha Anupalabdhi' by Acharya Charaka?",
       "options": [
         "Ati Viprakarshad",
@@ -1616,6 +1628,14 @@
           "q_no": 34,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.11.8",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Pratyaksha-anupalabdhi list verbatim; svabhava absent."
         }
       ]
     },
@@ -2829,14 +2849,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 15,
       "subject": "prasuti-tantra",
       "question_type": "pyq",
       "year": 2021,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.15.18"
+      ],
       "prompt": "According to Sushruta, 'Artava atipravriti', 'Angamarda', and 'Daurgandhya' are the features of which of the following condition?",
       "options": [
         "Asrigdara",
@@ -2864,6 +2886,14 @@
           "q_no": 61,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20211222150842.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20220113191239.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.15.18",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Artava vriddhi: angamarda, atipravritti, daurgandhya."
         }
       ]
     },

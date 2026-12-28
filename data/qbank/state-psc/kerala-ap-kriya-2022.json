@@ -141,14 +141,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sharirasthana",
+      "adhyaya": 5,
       "subject": "kriya-sharira",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.SA.5.29"
+      ],
       "prompt": "________ vahinam srothasam mahabhootam cha prasadhat indriyani.",
       "options": [
         "Vata Rakta",
@@ -176,6 +178,14 @@
           "q_no": 4,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key__asst_pro.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key__asst_pro.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.SA.5.29",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: kapharaktavahinam srotasam mahabhutanam prasada indriyani"
         }
       ]
     },
@@ -710,14 +720,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "purvakhanda",
+      "adhyaya": 5,
       "subject": "kriya-sharira",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.PU.5.17"
+      ],
       "prompt": "Which of the following statement is true about Upadhatu as per Sarghadhara Samhita? i. Upadhatu of Mamsa dhatu is Vasa and that of Majja dhatu is Kesha ii. Upadhatu of Medo dhatu is Kesha and that of Majja dhatu is Danta iii. Upadhatu of Medo dhatu is Dantha and that of Majja dhatu is Kesha iv. Upadhatu of Medo dhatu is Sweda and that of Majja dhatu is Kesha",
       "options": [
         "i and ii are true",
@@ -745,6 +757,14 @@
           "q_no": 17,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/final_key__asst_pro.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/final_key__asst_pro.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.PU.5.17",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Upadhatu sequence continued from 5.16 (mamsa-vasa): sveda, danta, kesa in dhatu order = meda-sveda, majja-kesa."
         }
       ]
     },

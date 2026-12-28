@@ -409,14 +409,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 8,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Haryana",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "BP.NI.8.188"
+      ],
       "prompt": "Match properly: (a) Manikya (i) Chandra (b) Mukta (ii) Surya (c) Vidruma (iii) Mangala (d) Pushparaga (iv) Guru",
       "options": [
         "(a) –(ii), (b) –(i), (c) –(iii), (d) –(iv)",
@@ -444,6 +446,14 @@
           "q_no": 10,
           "kind": "official",
           "source_ref": "master paper + final key: https://hpsc.gov.in/Portals/0/Master_QP_Answer_Key_AMO_18_10_2024.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "BP.NI.8.188",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: manikya-tarani, mukta-shitagu, vidruma-maheya, pushparaga-devejya"
         }
       ]
     },
@@ -1161,14 +1171,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 12,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Haryana",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.12.16"
+      ],
       "prompt": "Talaphala Varna is the prodromal sign of which Dagdha",
       "options": [
         "Samyak Dagdha",
@@ -1196,6 +1208,14 @@
           "q_no": 27,
           "kind": "official",
           "source_ref": "master paper + final key: https://hpsc.gov.in/Portals/0/Master_QP_Answer_Key_AMO_18_10_2024.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.12.16",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: samyagdagdha talaphalavarna"
         }
       ]
     },
@@ -1783,14 +1803,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Haryana",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.4.9"
+      ],
       "prompt": "Shoola Prashamana and Deepaniya Kashaya Dravya by Charaka Samhita are",
       "options": [
         "Panchakola, Maricha, and Ajamoda",
@@ -1818,6 +1840,14 @@
           "q_no": 41,
           "kind": "official",
           "source_ref": "master paper + final key: https://hpsc.gov.in/Portals/0/Master_QP_Answer_Key_AMO_18_10_2024.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.4.9",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Neighbour of candidate 4.8: dipaniya list = panchakola (pippali,mula,cavya,citraka,sringavera)+maricha+ajamoda, the common core with shula-prashamana list."
         }
       ]
     },

@@ -75,6 +75,21 @@ export const EXAM_PRESETS = {
     editable: true,
     description: 'Ayurveda Biology (105) · +2 / 0',
   },
+  BHU_RET: {
+    id: 'BHU_RET',
+    label: 'BHU RET',
+    defaultCount: 100,
+    durationMin: 120,
+    correctMarks: 1,
+    wrongMarks: 0,
+    negativeFraction: 0,
+    skipMarks: 0,
+    source: 'BHU RET PhD entrance — verify marking in latest notice',
+    year: null,
+    confirmed: false,
+    editable: true,
+    description: 'PhD entrance · editable marking',
+  },
 };
 
 export function resolveExamPreset(presetId, overridesMap = {}) {

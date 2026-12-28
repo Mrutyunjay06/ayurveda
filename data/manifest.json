@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "corpus_version": "0.1.0",
-  "generated_at": "2026-12-28T08:23:14.819Z",
-  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/AY-partial/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu), SARIT CC BY-SA 4.0 (CD/SY/RA/RK/RH/KK) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE); commentary layer data/commentary/ eTexts CC0 1.0 (Chakrapanidatta on all 120 Charaka chapters + Arunadatta on all 120 AH chapters + Hemadri on 49, draft).",
-  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL), Rasa Hridaya Tantra 19/19, Kalyanakaraka 25 paricchedas + appendix, Ayurvedasutram chapters 1-5 of 16 (PARTIAL), Raja/Dhanvantari/Madanapala Nighantus bundled draft). Total: 1,095 chapters / 67,753 draft shlokas (0 verified). Checksums auto-maintained by scripts/update-manifest.mjs. Commentary layer (separate, not counted in mula totals): 494 files / 15,324 draft tika records (14,866 mapped, 458 unmapped, 0 verified; eTexts CC0 1.0) — Chakrapanidatta Ayurvedadipika on Charaka (120 ch, 3,440), Arunadatta Sarvangasundara (120 ch, 5,797) + Hemadri Ayurvedarasayana (49 ch, 2,226) on Ashtanga Hridaya, Madhukosha (70 ch, 1,031) + Atankadarpana (69 ch, 1,010) on Madhava Nidana, Adhamalla Dipika (934) + Kashirama Gudharthadipika (884) + 2 unattributed on Sharangadhara (32 ch, 1,820).",
+  "generated_at": "2026-12-28T12:16:01.766Z",
+  "license": "Split licensing — app code MIT (LICENSE); bundled fonts SIL OFL 1.1 (assets/fonts/licenses/); corpus: ancient PD mula with SARIT CC BY-SA 3.0 (SS/AH/AS/BH/AY-partial/Charaka re-import), Sushruta Project eTexts CC0 1.0 (MN/SH) and Sanskrit Wikisource CC BY-SA 4.0 (BP Nighantu, Harita, Kashyapa), SARIT CC BY-SA 4.0 (CD/SY/RA/RK/RH/KK) and SARIT CC BY-SA 3.0 (RR ch.1-17,22) + SARIT/AYURYOG RR ch.18-21,23-30 licence clarification pending, takedown-ready (see docs/LICENSING.md and NOTICE); commentary layer data/commentary/ eTexts CC0 1.0 (Chakrapanidatta on all 120 Charaka chapters + Arunadatta on all 120 AH chapters + Hemadri on 49, draft).",
+  "notes": "Samhita Reader & Exam Prep Engine structural manifest. Tiered corpus: brihat_trayi (active, plus optional Phase 2 Ashtanga Sangraha), laghu_trayi (Madhava 70/70, Sharangadhara 32/32, Bhavaprakasha Nighantu 24 varga bundled draft), other_samhita (Bhela 98/120, Chakradatta, Siddhayoga, Rasa Ratna Samuccaya 30/30, Rasarnava 18/18, Rasaratnakara Rasayana-khanda only 8 upadeshas (PARTIAL), Rasa Hridaya Tantra 19/19, Kalyanakaraka 25 paricchedas + appendix, Ayurvedasutram chapters 1-5 of 16 (PARTIAL), Raja/Dhanvantari/Madanapala Nighantus bundled draft). Total: 1,274 chapters / 74,731 draft shlokas (0 verified), 21 texts incl. Harita 103/103 and fragmentary Kashyapa 76 files. Checksums auto-maintained by scripts/update-manifest.mjs. Commentary layer (separate, not counted in mula totals): 494 files / 15,324 draft tika records (14,866 mapped, 458 unmapped, 0 verified; eTexts CC0 1.0) — Chakrapanidatta Ayurvedadipika on Charaka (120 ch, 3,440), Arunadatta Sarvangasundara (120 ch, 5,797) + Hemadri Ayurvedarasayana (49 ch, 2,226) on Ashtanga Hridaya, Madhukosha (70 ch, 1,031) + Atankadarpana (69 ch, 1,010) on Madhava Nidana, Adhamalla Dipika (934) + Kashirama Gudharthadipika (884) + 2 unattributed on Sharangadhara (32 ch, 1,820).",
   "granthas": [
     {
       "id": "charaka",
@@ -8359,6 +8359,2002 @@
       ]
     },
     {
+      "id": "kashyapa",
+      "code": "KS",
+      "title_en": "Kashyapa Samhita",
+      "title_sanskrit": "काश्यपसंहिता",
+      "author": "Kashyapa / Vriddha Jivaka (Vatsya redaction)",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Vriddhajivakiya Tantra (Kaumarabhritya), fragmentary survival: 76 chapter files of 192 planned (120 + 80 Khila; Nidana lost, not bundled). Sutra 18-28, Siddhi 1-8, Khila 1-19/22/24/25 headings (20-21,23 merged in source blocks); other sthanas in surviving order. Draft mula from Sanskrit Wikisource (CC BY-SA 4.0), edition unstated, no scan backing; lacunae preserved; proof against 1938 print pending.",
+      "total_chapters": 192,
+      "edition_provenance": {
+        "primary_edition": "Sanskrit Wikisource transcription (CC BY-SA 4.0), source edition unstated, no scan backing",
+        "year": "",
+        "publisher": "Sanskrit Wikisource (sa.wikisource.org)",
+        "verification_note": "Draft fragmentary; sequential adhyaya in Vimana/Sharira/Indriya/Chikitsa/Kalpa = surviving order, original numbers not asserted; 0 verified."
+      },
+      "sthanas": [
+        {
+          "id": "sutrasthana",
+          "code": "SU",
+          "order": 1,
+          "title_en": "Sutrasthana",
+          "title_sanskrit": "सूत्रस्थानम्",
+          "description": "Surviving ch.18-28 of 30. IDs KS.SU.<adhyaya>.<verse>.",
+          "chapter_count": 30,
+          "available_chapters": 11,
+          "chapters": [
+            {
+              "adhyaya": 18,
+              "title_en": "Sutrasthana Adhyaya 18",
+              "title_sanskrit": "सूत्रस्थानम् अध्यायः 18",
+              "path": "samhita/kashyapa/sutrasthana/chapter-18.json",
+              "verse_count": 40,
+              "verification_status": "draft",
+              "sha256": "1bc79e89be806fdeefe662a4bcf8013048b2fb3c89042f8a3a7cfe3eeb1872b4",
+              "bytes": 48413
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Sutrasthana Adhyaya 19",
+              "title_sanskrit": "एकोनविंशोऽध्यायः",
+              "path": "samhita/kashyapa/sutrasthana/chapter-19.json",
+              "verse_count": 43,
+              "verification_status": "draft",
+              "sha256": "1d15b8a0f15600ff526a2cd7389871745dd95c1d2fbfe415b08ce876eb98354a",
+              "bytes": 52156
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Sutrasthana Adhyaya 20",
+              "title_sanskrit": "विंशतितमोऽध्यायः",
+              "path": "samhita/kashyapa/sutrasthana/chapter-20.json",
+              "verse_count": 8,
+              "verification_status": "draft",
+              "sha256": "142fb0505e4568934ab082bd102d9f7e5407433c2fcd514cb01f8deb5ace0438",
+              "bytes": 22157
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Sutrasthana Adhyaya 21",
+              "title_sanskrit": "एकविंशतितमोऽध्यायः",
+              "path": "samhita/kashyapa/sutrasthana/chapter-21.json",
+              "verse_count": 5,
+              "verification_status": "draft",
+              "sha256": "0519fe051d6afe1fd59b7fabf303b29626d03bb63b74b4f3a2155b2d6039cdfe",
+              "bytes": 9161
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Sutrasthana Adhyaya 22",
+              "title_sanskrit": "द्वाविंशतितमोऽध्यायः",
+              "path": "samhita/kashyapa/sutrasthana/chapter-22.json",
+              "verse_count": 57,
+              "verification_status": "draft",
+              "sha256": "5e964ab879b66dcc4a30b5585e4718a804e8f39f1273b08e15c97b9194674dd4",
+              "bytes": 67827
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Sutrasthana Adhyaya 23",
+              "title_sanskrit": "त्रयोविंशतितमोऽध्यायः",
+              "path": "samhita/kashyapa/sutrasthana/chapter-23.json",
+              "verse_count": 44,
+              "verification_status": "draft",
+              "sha256": "6c5363c61815edbd13ef8f32b665b87f42e63a7242c9a07d8cda9f9de2aa5dd8",
+              "bytes": 48274
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Sutrasthana Adhyaya 24",
+              "title_sanskrit": "चतुर्विंशतितमोऽध्यायः",
+              "path": "samhita/kashyapa/sutrasthana/chapter-24.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "72ec67ea35c21f8cca29767b0cd1a02b2ba10801a1479d089c8cc2d43f9574bb",
+              "bytes": 31907
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Sutrasthana Adhyaya 25",
+              "title_sanskrit": "पञ्चविंशतितमोऽध्यायः",
+              "path": "samhita/kashyapa/sutrasthana/chapter-25.json",
+              "verse_count": 52,
+              "verification_status": "draft",
+              "sha256": "3acc71307173914e893fa19fb24a8ebfc24df049404a814b93ba53ad6c8d6853",
+              "bytes": 56757
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Sutrasthana Adhyaya 26",
+              "title_sanskrit": "षड्विंशतितमोऽध्यायः",
+              "path": "samhita/kashyapa/sutrasthana/chapter-26.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "743a08c6b3b409f6d3064f866bfc832f0cfaaff2ba160947a50d711318622302",
+              "bytes": 17715
+            },
+            {
+              "adhyaya": 27,
+              "title_en": "Sutrasthana Adhyaya 27",
+              "title_sanskrit": "सप्तविंशतितमोऽध्यायः",
+              "path": "samhita/kashyapa/sutrasthana/chapter-27.json",
+              "verse_count": 66,
+              "verification_status": "draft",
+              "sha256": "3646f7e0bfaaf28ff6f405600c440c7e0bd87ede43b8086851547763cecb19ec",
+              "bytes": 75789
+            },
+            {
+              "adhyaya": 28,
+              "title_en": "Sutrasthana Adhyaya 28",
+              "title_sanskrit": "अष्टाविंशतितमोऽध्यायः",
+              "path": "samhita/kashyapa/sutrasthana/chapter-28.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "6b76eeb81ab35bc26735cf3a24439d33febce6de311b4228d9cc200cf14dfebd",
+              "bytes": 75121
+            }
+          ]
+        },
+        {
+          "id": "vimanasthana",
+          "code": "VI",
+          "order": 2,
+          "title_en": "Vimanasthana",
+          "title_sanskrit": "विमानस्थानम्",
+          "description": "Fragment + Shishyopakramaniya, surviving order. IDs KS.VI.",
+          "chapter_count": 8,
+          "available_chapters": 2,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Vimanasthana Adhyaya 1",
+              "title_sanskrit": "विमानस्थानम् अध्यायः 1",
+              "path": "samhita/kashyapa/vimanasthana/chapter-01.json",
+              "verse_count": 1,
+              "verification_status": "draft",
+              "sha256": "3250c42f4c764ce53c8fbeed73213359603599c8354ace8deb53f033bb4a0084",
+              "bytes": 2605
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Vimanasthana Adhyaya 2",
+              "title_sanskrit": "शिष्योपक्रमणीयविमानाध्यायः",
+              "path": "samhita/kashyapa/vimanasthana/chapter-02.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "6d3d0a7e525f88b772f467818e5020b69b4623a2d656f0e63e0ebbf1d6316f9a",
+              "bytes": 55197
+            }
+          ]
+        },
+        {
+          "id": "sharirasthana",
+          "code": "SA",
+          "order": 3,
+          "title_en": "Sharirasthana",
+          "title_sanskrit": "शारीरस्थानम्",
+          "description": "Fragments in surviving order. IDs KS.SA.",
+          "chapter_count": 8,
+          "available_chapters": 5,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Sharirasthana Adhyaya 1",
+              "title_sanskrit": "शारीरस्थानम् अध्यायः 1",
+              "path": "samhita/kashyapa/sharirasthana/chapter-01.json",
+              "verse_count": 2,
+              "verification_status": "draft",
+              "sha256": "0285f3e8a1263e3099f7d9dd51a0aadb0715049cbb68178a069a9d7f2b1739c7",
+              "bytes": 26076
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Sharirasthana Adhyaya 2",
+              "title_sanskrit": "असमानगोत्रीयशारीराध्यायः",
+              "path": "samhita/kashyapa/sharirasthana/chapter-02.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "17f7ee2ed42ca4782eb0fe60b8d166ccb36c18f460c2f274c27eddd47bf3f4db",
+              "bytes": 14221
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Sharirasthana Adhyaya 3",
+              "title_sanskrit": "गर्भावक्रान्तिशारीराध्यायः",
+              "path": "samhita/kashyapa/sharirasthana/chapter-03.json",
+              "verse_count": 10,
+              "verification_status": "draft",
+              "sha256": "1410ad4b258d083df79da5995b9e6ed4838b262af70a37a401f39d57705774a3",
+              "bytes": 23305
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Sharirasthana Adhyaya 4",
+              "title_sanskrit": "शरीरविचयशारीराध्यायः",
+              "path": "samhita/kashyapa/sharirasthana/chapter-04.json",
+              "verse_count": 14,
+              "verification_status": "draft",
+              "sha256": "960af9718ec7e54cf8dd7e633c4daf4e2600e6d59941a2862637096c4a1540a9",
+              "bytes": 32320
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Sharirasthana Adhyaya 5",
+              "title_sanskrit": "जातिसूत्रीयशारीराध्यायः",
+              "path": "samhita/kashyapa/sharirasthana/chapter-05.json",
+              "verse_count": 42,
+              "verification_status": "draft",
+              "sha256": "c45074ac262a51ef653f16148074a9f7c8d7c5186b24050d1c3e703ba09789b6",
+              "bytes": 74413
+            }
+          ]
+        },
+        {
+          "id": "indriyasthana",
+          "code": "IN",
+          "order": 4,
+          "title_en": "Indriyasthana",
+          "title_sanskrit": "इन्द्रियस्थानम्",
+          "description": "Only last chapter (Aushadhabheshaja) survives, filed as ch.1. IDs KS.IN.",
+          "chapter_count": 12,
+          "available_chapters": 1,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Indriyasthana Adhyaya 1",
+              "title_sanskrit": "पञ्चममिन्द्रियस्थानम् ओषधभेषजेन्द्रियाध्यायः",
+              "path": "samhita/kashyapa/indriyasthana/chapter-01.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "023d9f72c3a92dd941aba9ba0853de5da3a59139d9f3bc39aee5b5709bb92e73",
+              "bytes": 41707
+            }
+          ]
+        },
+        {
+          "id": "chikitsasthana",
+          "code": "CI",
+          "order": 5,
+          "title_en": "Chikitsasthana",
+          "title_sanskrit": "चिकित्सास्थानम्",
+          "description": "18 surviving chapters in source order. IDs KS.CI.",
+          "chapter_count": 30,
+          "available_chapters": 18,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Chikitsasthana Adhyaya 1",
+              "title_sanskrit": "षष्ठं चिकित्सितस्थानम् ज्वरचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-01.json",
+              "verse_count": 8,
+              "verification_status": "draft",
+              "sha256": "d2841c073d95bacf7d42f927eb2c19913e4b38d405b5715b34638ba963f0324d",
+              "bytes": 8973
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Chikitsasthana Adhyaya 2",
+              "title_sanskrit": "गर्भिणीचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-02.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "0a919db00dfe9f3b058e7a24f2390c1663762cdf5caf691b9e295da7e634b4e4",
+              "bytes": 16912
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Chikitsasthana Adhyaya 3",
+              "title_sanskrit": "दुष्प्रजाताचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-03.json",
+              "verse_count": 25,
+              "verification_status": "draft",
+              "sha256": "6530c5e94806a1c634c3929d2a84a31c043aab333b9bf919903e2e53f2a0a2ad",
+              "bytes": 27603
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Chikitsasthana Adhyaya 4",
+              "title_sanskrit": "बालग्रहचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-04.json",
+              "verse_count": 71,
+              "verification_status": "draft",
+              "sha256": "8f0068f3c5f9032e4db002e1e5ec6af64f9070eb0b4c953c5f1c6561474496fc",
+              "bytes": 91720
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Chikitsasthana Adhyaya 5",
+              "title_sanskrit": "प्लीहहलीमकचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-05.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "7b8f7ff8062ef3c151b5db28c448729eab481efb2e3e8c871d8d259822e71478",
+              "bytes": 10655
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Chikitsasthana Adhyaya 6",
+              "title_sanskrit": "उदावर्तचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-06.json",
+              "verse_count": 6,
+              "verification_status": "draft",
+              "sha256": "2b37a03a668b42f7eb25e8abaff91072ca7813471a3dad880f51b1a424cd3136",
+              "bytes": 21586
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Chikitsasthana Adhyaya 7",
+              "title_sanskrit": "राजयक्ष्मचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-07.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "7c2e089d3136d7471dd06fad406b830a573e3e351288651752064588aac17c15",
+              "bytes": 37086
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Chikitsasthana Adhyaya 8",
+              "title_sanskrit": "गुल्मचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-08.json",
+              "verse_count": 38,
+              "verification_status": "draft",
+              "sha256": "3dc504627db8ec1a8db43ea0f7d425106bb534f9c3aa26dfcdf57eeeab837c13",
+              "bytes": 41742
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Chikitsasthana Adhyaya 9",
+              "title_sanskrit": "कुष्ठचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-09.json",
+              "verse_count": 2,
+              "verification_status": "draft",
+              "sha256": "1365e5cf42b7f00831010b6402d985914b7c6a3770f32e64042e57d70debeb97",
+              "bytes": 19453
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Chikitsasthana Adhyaya 10",
+              "title_sanskrit": "मूत्रकृच्छ्रचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-10.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "9f77efeec6635c03211802c8a69c2568a03fd41fa518070ce317c83c844cdc39",
+              "bytes": 36373
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Chikitsasthana Adhyaya 11",
+              "title_sanskrit": "अथ द्विव्रणीयचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-11.json",
+              "verse_count": 56,
+              "verification_status": "draft",
+              "sha256": "2d48c842bd1fcb3f0e26159fb971289695aa6eb052064e3ec3aabd7d5f697642",
+              "bytes": 79841
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Chikitsasthana Adhyaya 12",
+              "title_sanskrit": "प्रतिश्यायचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-12.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "8668ec1eff5a5aad489824202aada6286b95b1342a99441f30bbdde899dae7d3",
+              "bytes": 29004
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Chikitsasthana Adhyaya 13",
+              "title_sanskrit": "उरोघातचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-13.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "b4b20d0aa3ad8d1fa5664f9e131ddb4556f1b4f54eb550f93aaa289cdedd73c1",
+              "bytes": 8275
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Chikitsasthana Adhyaya 14",
+              "title_sanskrit": "अथ शोफचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-14.json",
+              "verse_count": 3,
+              "verification_status": "draft",
+              "sha256": "68792a904f2689d0b48035b5370793176ccb2721580080dffb57db9dedf125ef",
+              "bytes": 6266
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Chikitsasthana Adhyaya 15",
+              "title_sanskrit": "कृमिचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-15.json",
+              "verse_count": 6,
+              "verification_status": "draft",
+              "sha256": "27fa4d6fde6a4c5e6752bc5ab4850da51b4bbbca7a83967ea35e51dfff14dd71",
+              "bytes": 8814
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Chikitsasthana Adhyaya 16",
+              "title_sanskrit": "मदात्ययचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-16.json",
+              "verse_count": 52,
+              "verification_status": "draft",
+              "sha256": "9219d9950ee3d0ad77966086bdab0a240cdd9425e30b9fa59c7f7965dc588efb",
+              "bytes": 56316
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Chikitsasthana Adhyaya 17",
+              "title_sanskrit": "फक्कचिकित्सिताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-17.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "0d90db21bf253ebbdc758f66a31e1c814be66fe47baea4b974482ccee7775a2c",
+              "bytes": 43002
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Chikitsasthana Adhyaya 18",
+              "title_sanskrit": "धात्रीचिकित्सताध्यायः",
+              "path": "samhita/kashyapa/chikitsasthana/chapter-18.json",
+              "verse_count": 53,
+              "verification_status": "draft",
+              "sha256": "1124966c59cd99fe9281ff715911372fdbc077c696ed64bef729a422fb4bb910",
+              "bytes": 67772
+            }
+          ]
+        },
+        {
+          "id": "siddhisthana",
+          "code": "SI",
+          "order": 6,
+          "title_en": "Siddhisthana",
+          "title_sanskrit": "सिद्धिस्थानम्",
+          "description": "Ch.1-8 of 12. IDs KS.SI.",
+          "chapter_count": 12,
+          "available_chapters": 8,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Siddhisthana Adhyaya 1",
+              "title_sanskrit": "राजपुत्रीया सिद्धिर्नाम प्रथमोऽध्यायः",
+              "path": "samhita/kashyapa/siddhisthana/chapter-01.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "3fbb25fb55fc96bc78f6298d8f8c00f39068975e31686c73dfb7a2e2ed80abac",
+              "bytes": 45391
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Siddhisthana Adhyaya 2",
+              "title_sanskrit": "त्रिलक्षणा सिद्धिर्नाम द्वितीयोऽध्यायः",
+              "path": "samhita/kashyapa/siddhisthana/chapter-02.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "4af4695db0912fc3e8c668f76c9e589929fc54e16e3cc12ce6487b8df84af95e",
+              "bytes": 29984
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Siddhisthana Adhyaya 3",
+              "title_sanskrit": "वमनविरेचनीयासिद्धिर्नाम तृतीयोऽध्यायः",
+              "path": "samhita/kashyapa/siddhisthana/chapter-03.json",
+              "verse_count": 31,
+              "verification_status": "draft",
+              "sha256": "121cdce0677c7ef28ad7d595bae23432d03f9fb942923e0a90c9161b017ee9e3",
+              "bytes": 68620
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Siddhisthana Adhyaya 4",
+              "title_sanskrit": "नस्तःकर्मीयासिद्धिर्नाम चतुर्थोऽध्यायः",
+              "path": "samhita/kashyapa/siddhisthana/chapter-04.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "0ae088f3a18ebdc817ef74f3095bab41003fb3492592e2e89aae68bcbd698eb2",
+              "bytes": 32562
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Siddhisthana Adhyaya 5",
+              "title_sanskrit": "क्रियासिद्धिर्नाम पञ्चमोऽध्यायः",
+              "path": "samhita/kashyapa/siddhisthana/chapter-05.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "6f6dd39f1406d59ca8a826385653b17fd339506cd491932ba8065e9115e4ff70",
+              "bytes": 19198
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Siddhisthana Adhyaya 6",
+              "title_sanskrit": "बस्तिकर्मीयासिद्धिर्नाम षष्ठोऽध्यायः",
+              "path": "samhita/kashyapa/siddhisthana/chapter-06.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "a13b581e78c10c1f30cbb5b2b02449ca49f2e10ca0068afef79f021d9a8de9ef",
+              "bytes": 22640
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Siddhisthana Adhyaya 7",
+              "title_sanskrit": "पञ्च कर्मीया सिद्धिर्नाम सप्तमोऽध्यायः",
+              "path": "samhita/kashyapa/siddhisthana/chapter-07.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "1dd7a0a846281f0317db7e06dceb22515aacf9165cba3dc1331ed085f843ea9d",
+              "bytes": 31505
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Siddhisthana Adhyaya 8",
+              "title_sanskrit": "मङ्गलसिद्धिर्नामाष्टमोऽध्यायः",
+              "path": "samhita/kashyapa/siddhisthana/chapter-08.json",
+              "verse_count": 24,
+              "verification_status": "draft",
+              "sha256": "c6d5cb21624479203d8a192c96aa1016353d0b39ea3f4bd517777724256a759a",
+              "bytes": 28697
+            }
+          ]
+        },
+        {
+          "id": "kalpasthana",
+          "code": "KA",
+          "order": 7,
+          "title_en": "Kalpasthana",
+          "title_sanskrit": "कल्पस्थानम्",
+          "description": "9 surviving kalpas in source order. IDs KS.KA.",
+          "chapter_count": 12,
+          "available_chapters": 9,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Kalpasthana Adhyaya 1",
+              "title_sanskrit": "कल्पस्थानम् धूपकल्पाध्यायः",
+              "path": "samhita/kashyapa/kalpasthana/chapter-01.json",
+              "verse_count": 57,
+              "verification_status": "draft",
+              "sha256": "5d160ffe87c34da17c14b30f9572ddace75d23c4f46e40b085c6942f6af81c06",
+              "bytes": 77412
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Kalpasthana Adhyaya 2",
+              "title_sanskrit": "लशुनकल्पाध्यायः",
+              "path": "samhita/kashyapa/kalpasthana/chapter-02.json",
+              "verse_count": 115,
+              "verification_status": "draft",
+              "sha256": "f899dd24de74cea2983336d874acd7842bc0eff4090b77febbf84e2b1e706038",
+              "bytes": 123786
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Kalpasthana Adhyaya 3",
+              "title_sanskrit": "कटुतैलकल्पाध्यायः",
+              "path": "samhita/kashyapa/kalpasthana/chapter-03.json",
+              "verse_count": 27,
+              "verification_status": "draft",
+              "sha256": "e530fcb01efec312964935cbe32c165ee3d26c92c9038e235502efb0912628a9",
+              "bytes": 29292
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Kalpasthana Adhyaya 4",
+              "title_sanskrit": "षट्कल्पाध्यायः",
+              "path": "samhita/kashyapa/kalpasthana/chapter-04.json",
+              "verse_count": 40,
+              "verification_status": "draft",
+              "sha256": "94ed5eff9e04c588bc147286c3b2b78a1ea109ad28c5967a9537cac70cf6ed7f",
+              "bytes": 43888
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Kalpasthana Adhyaya 5",
+              "title_sanskrit": "शतपुष्पाशतावरीकल्पाध्यायः",
+              "path": "samhita/kashyapa/kalpasthana/chapter-05.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "81de55c36d07dffbb116c208a9fa645161f8b23441673bf94a803ac5dd86d357",
+              "bytes": 28275
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Kalpasthana Adhyaya 6",
+              "title_sanskrit": "रेवतीकल्पाध्यायः",
+              "path": "samhita/kashyapa/kalpasthana/chapter-06.json",
+              "verse_count": 81,
+              "verification_status": "draft",
+              "sha256": "a42c663d0a2f8c310eec103a8d9a5f056424689bac2b27f55f878282751b016b",
+              "bytes": 192698
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Kalpasthana Adhyaya 7",
+              "title_sanskrit": "भोजनकल्पाध्यायः",
+              "path": "samhita/kashyapa/kalpasthana/chapter-07.json",
+              "verse_count": 113,
+              "verification_status": "draft",
+              "sha256": "c62baaa7b64ed0280bf33398e6332800331421b15b34497907caa3dab0128ede",
+              "bytes": 150074
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Kalpasthana Adhyaya 8",
+              "title_sanskrit": "विशेषकल्पाध्यायः",
+              "path": "samhita/kashyapa/kalpasthana/chapter-08.json",
+              "verse_count": 155,
+              "verification_status": "draft",
+              "sha256": "0505aa76402c2c1a69c22b149664f259d40ff82457324ae9fab691bdec126620",
+              "bytes": 189977
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Kalpasthana Adhyaya 9",
+              "title_sanskrit": "संहिताकल्पाध्यायः",
+              "path": "samhita/kashyapa/kalpasthana/chapter-09.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "885b65d48961b2d4ae985738530cf8f4c3d55fa579c55e945314a1ee77511079",
+              "bytes": 32121
+            }
+          ]
+        },
+        {
+          "id": "khilasthana",
+          "code": "KH",
+          "order": 8,
+          "title_en": "Khilasthana",
+          "title_sanskrit": "खिलस्थानम्",
+          "description": "Headings 1-19,22,24,25 of 80; 20-21 and 23 merged in source. IDs KS.KH.",
+          "chapter_count": 80,
+          "available_chapters": 22,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Khilasthana Adhyaya 1",
+              "title_sanskrit": "विषमज्वरनिर्देशीयाध्यायः प्रथमः",
+              "path": "samhita/kashyapa/khilasthana/chapter-01.json",
+              "verse_count": 97,
+              "verification_status": "draft",
+              "sha256": "3ba1ca69481213433582c5a9f7ccb41c06919783b4035eb59c01682989833f6f",
+              "bytes": 104883
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Khilasthana Adhyaya 2",
+              "title_sanskrit": "विशेषनिर्देशीयो नाम द्वितीयोऽध्यायः",
+              "path": "samhita/kashyapa/khilasthana/chapter-02.json",
+              "verse_count": 78,
+              "verification_status": "draft",
+              "sha256": "46e2f663226f576023e2485ae4eec7abbacab18a02b369c2ad5a5e7f205d9998",
+              "bytes": 84426
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Khilasthana Adhyaya 3",
+              "title_sanskrit": "भैषज्योपक्रमणीयस्तृतीयाध्यायः",
+              "path": "samhita/kashyapa/khilasthana/chapter-03.json",
+              "verse_count": 118,
+              "verification_status": "draft",
+              "sha256": "9c3afdb3f572493a9e043700133382b47c53118c8d87d6c42e3fa04b060a5a6b",
+              "bytes": 128854
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Khilasthana Adhyaya 4",
+              "title_sanskrit": "अथ यूषनिर्देशीयो नाम चतुर्थोध्यायः",
+              "path": "samhita/kashyapa/khilasthana/chapter-04.json",
+              "verse_count": 88,
+              "verification_status": "draft",
+              "sha256": "bb6d11d0159151e495fadf01f6f2fd85ccc56141561db42d727d1e0e610a18f7",
+              "bytes": 97130
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Khilasthana Adhyaya 5",
+              "title_sanskrit": "भोज्योपक्रमणीयाध्यायः पञ्चमः",
+              "path": "samhita/kashyapa/khilasthana/chapter-05.json",
+              "verse_count": 65,
+              "verification_status": "draft",
+              "sha256": "9c967ee8833c046f1a300858e780ff576385944c098cdc7f2a595b118006a4ac",
+              "bytes": 75352
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Khilasthana Adhyaya 6",
+              "title_sanskrit": "अथ रसदोषविभागीयाध्यायः षष्ठः",
+              "path": "samhita/kashyapa/khilasthana/chapter-06.json",
+              "verse_count": 76,
+              "verification_status": "draft",
+              "sha256": "db8acbeb48449775e6d6fbadf7347eae0c1a4143c2421a41da83402316b37a73",
+              "bytes": 101432
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Khilasthana Adhyaya 7",
+              "title_sanskrit": "अथ संशुद्धिविशेषणीयो नाम सप्तमोऽध्यायः",
+              "path": "samhita/kashyapa/khilasthana/chapter-07.json",
+              "verse_count": 86,
+              "verification_status": "draft",
+              "sha256": "28b9198257ec388003ff568d6c8f18ff8e87bff68f02747ef9dcadb6d1f09c8b",
+              "bytes": 93972
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Khilasthana Adhyaya 8",
+              "title_sanskrit": "अथ बस्तिविशेषणीयो नामाष्टमोऽध्यायः",
+              "path": "samhita/kashyapa/khilasthana/chapter-08.json",
+              "verse_count": 115,
+              "verification_status": "draft",
+              "sha256": "5d0590db86309b77381d7dd894b9c64d66091d06bbb5b817cce079c46ab16fdd",
+              "bytes": 124319
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Khilasthana Adhyaya 9",
+              "title_sanskrit": "अथ रक्तशुल्मविनिश्चयाध्यायो नवमः",
+              "path": "samhita/kashyapa/khilasthana/chapter-09.json",
+              "verse_count": 90,
+              "verification_status": "draft",
+              "sha256": "374053cea84356a2ed318e6491820af4af6eb2c26be8c586985c0d8e9eef64af",
+              "bytes": 97841
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Khilasthana Adhyaya 10",
+              "title_sanskrit": "अथ अन्तर्वत्नीचिकित्सिताध्यायो दशमः",
+              "path": "samhita/kashyapa/khilasthana/chapter-10.json",
+              "verse_count": 183,
+              "verification_status": "draft",
+              "sha256": "e07f3f8b10595906dbaf30a32de49e814a545e55aff6f53262ac325aa936b490",
+              "bytes": 197190
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Khilasthana Adhyaya 11",
+              "title_sanskrit": "सूतिकोपक्रमणीयाध्याय एकादशः",
+              "path": "samhita/kashyapa/khilasthana/chapter-11.json",
+              "verse_count": 169,
+              "verification_status": "draft",
+              "sha256": "3cacfd981a69aca766ffa380facbd1181936698658d292bb9358171b8fbc481b",
+              "bytes": 182889
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Khilasthana Adhyaya 12",
+              "title_sanskrit": "अथ जातकर्मोत्तराध्यायो द्वादशः",
+              "path": "samhita/kashyapa/khilasthana/chapter-12.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "07490b2b5f4673efc8b9f8159e435c00f7f2920881e1770ac47306df5150a410",
+              "bytes": 40403
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Khilasthana Adhyaya 13",
+              "title_sanskrit": "अथ कुक्कुणकचिकित्सिताध्यायस्त्रयोदशः",
+              "path": "samhita/kashyapa/khilasthana/chapter-13.json",
+              "verse_count": 88,
+              "verification_status": "draft",
+              "sha256": "143866cec539c1fc1e2dafc665f224319de0ea7ac1371e9134783d3fe76c1d16",
+              "bytes": 94971
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Khilasthana Adhyaya 14",
+              "title_sanskrit": "अथ विसर्पचिकित्सिताध्यायश्चतुर्दशः",
+              "path": "samhita/kashyapa/khilasthana/chapter-14.json",
+              "verse_count": 85,
+              "verification_status": "draft",
+              "sha256": "b3cbf3d8be7a55d7e4a1792aa5db8d96b26adb0aaccee90d77487d02ab976661",
+              "bytes": 102499
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Khilasthana Adhyaya 15",
+              "title_sanskrit": "अथ चर्मदलचिकित्सिताध्यायः पञ्चदशः",
+              "path": "samhita/kashyapa/khilasthana/chapter-15.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "40ea66d590b6cb57ae67ae51c4b1490fea6a181bf48c7fcc16d31eb6a25610c2",
+              "bytes": 55172
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Khilasthana Adhyaya 16",
+              "title_sanskrit": "अथाम्लपित्तचिकित्सिताध्यायः षोडशः",
+              "path": "samhita/kashyapa/khilasthana/chapter-16.json",
+              "verse_count": 49,
+              "verification_status": "draft",
+              "sha256": "969964e2d3c3272185b730b44029fd41e0cdad0eb5aa4fc3c1ab3756da198d2e",
+              "bytes": 53021
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Khilasthana Adhyaya 17",
+              "title_sanskrit": "अथ शोथचिकित्साध्यायः सप्तदशः",
+              "path": "samhita/kashyapa/khilasthana/chapter-17.json",
+              "verse_count": 97,
+              "verification_status": "draft",
+              "sha256": "a0233de4311dc1f291846c181751f748f975b6bb2f1a705388c08f5645a26476",
+              "bytes": 104972
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Khilasthana Adhyaya 18",
+              "title_sanskrit": "अथ शूलचिकित्साध्यायोऽष्टादशः",
+              "path": "samhita/kashyapa/khilasthana/chapter-18.json",
+              "verse_count": 67,
+              "verification_status": "draft",
+              "sha256": "cb77f135de3bf896b22b3fc146912b0244eca7cd45c8e99aef591f7a1e923c1d",
+              "bytes": 76597
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Khilasthana Adhyaya 19",
+              "title_sanskrit": "अथाष्टज्वरचिकित्सितोत्तराध्याय एकोनविंशतितमः",
+              "path": "samhita/kashyapa/khilasthana/chapter-19.json",
+              "verse_count": 61,
+              "verification_status": "draft",
+              "sha256": "7f704bac23c37ac6c6728f3606dbce00bf7f7b16f04fef71879a21eb5f17c7c3",
+              "bytes": 74879
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Khilasthana Adhyaya 22",
+              "title_sanskrit": "अथ क्षीरगुणविशेषीयाध्यायो द्वाविंशतितमः",
+              "path": "samhita/kashyapa/khilasthana/chapter-22.json",
+              "verse_count": 53,
+              "verification_status": "draft",
+              "sha256": "e5ef7dd0891b062a0556c827b369bb7459eb263b8c48b1ce833de8f3811fb9e1",
+              "bytes": 62395
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Khilasthana Adhyaya 24",
+              "title_sanskrit": "अथ मांसगुणविशेषीयाध्यायश्चतुर्विंशः",
+              "path": "samhita/kashyapa/khilasthana/chapter-24.json",
+              "verse_count": 69,
+              "verification_status": "draft",
+              "sha256": "0ee5628fd5f8f380647bfbf756b609f3599405e7a787674e07066b38000b4d8b",
+              "bytes": 75286
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Khilasthana Adhyaya 25",
+              "title_sanskrit": "अथ देशसात्म्याध्यायः पञ्चविंशः",
+              "path": "samhita/kashyapa/khilasthana/chapter-25.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "a46efb065d1092e2ab394570bf7511cb3d3ac582acd06dab11008b312237cfc1",
+              "bytes": 16773
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harita",
+      "code": "HA",
+      "title_en": "Harita Samhita",
+      "title_sanskrit": "हारीतसंहिता",
+      "author": "Harita (Atreya-Harita dialogue; pseudo-Harita/Haritottara)",
+      "phase": 3,
+      "is_brihat_trayi": false,
+      "description": "Haritottara in six sthanas, 103 chapters (Prathama 23, Dvitiya 9, Tritiya/Chikitsa 58, Chaturtha/Sutra 6, Panchama/Kalpa 5, Shashtha/Sharira 1 + Parishishta). Draft mula from Sanskrit Wikisource (CC BY-SA 4.0), edition unstated, no scan backing; proof against 1895 Bombay print pending.",
+      "total_chapters": 103,
+      "edition_provenance": {
+        "primary_edition": "Sanskrit Wikisource transcription (CC BY-SA 4.0), source edition unstated, no scan backing",
+        "year": "",
+        "publisher": "Sanskrit Wikisource (sa.wikisource.org)",
+        "verification_note": "Draft; Tritiya page triplicated in source (first copy only); variants vs 1895 print recorded in importer/report; 0 verified."
+      },
+      "sthanas": [
+        {
+          "id": "prathamasthana",
+          "code": "PR",
+          "order": 1,
+          "title_en": "Prathamasthana",
+          "title_sanskrit": "प्रथमस्थानम्",
+          "description": "IDs HA.PR.<adhyaya>.<verse>.",
+          "chapter_count": 23,
+          "available_chapters": 23,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Prathamasthana Adhyaya 1",
+              "title_sanskrit": "प्रथमोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-01.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "56dc3f7a540c45b7ed109922112ff9f0ce4967002f6fbd3f71d63505ab3459d9",
+              "bytes": 42972
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Prathamasthana Adhyaya 2",
+              "title_sanskrit": "द्वितीयोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-02.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "0ca396b7ffba4bf280ef0de1c5bf0e9828c44f8fffba2dcdf1fa713d6da1f0b9",
+              "bytes": 29154
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Prathamasthana Adhyaya 3",
+              "title_sanskrit": "तृतीयोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-03.json",
+              "verse_count": 34,
+              "verification_status": "draft",
+              "sha256": "bfa33bae49ebfc88aa8a0fd9dfc7a26ab38b001de5339f9b0367e9a90034e717",
+              "bytes": 40371
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Prathamasthana Adhyaya 4",
+              "title_sanskrit": "चतुर्थोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-04.json",
+              "verse_count": 67,
+              "verification_status": "draft",
+              "sha256": "85f3ae921fb3061c154ba7b88b1bc2e52846a7e8cd8590e85620e736acd5a6ac",
+              "bytes": 77307
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Prathamasthana Adhyaya 5",
+              "title_sanskrit": "पञ्चमोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-05.json",
+              "verse_count": 68,
+              "verification_status": "draft",
+              "sha256": "c385fa016ad0904425858d3fa3cc809423a5822a705fdb82be04328c4dc6d8d4",
+              "bytes": 83928
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Prathamasthana Adhyaya 6",
+              "title_sanskrit": "षष्ठोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-06.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "f04989470b893d00809c2ddcd3db98f029cb7627388f2d849c796f6093f19e6d",
+              "bytes": 22276
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Prathamasthana Adhyaya 7",
+              "title_sanskrit": "सप्तमोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-07.json",
+              "verse_count": 102,
+              "verification_status": "draft",
+              "sha256": "79748c96a9a9a0049b11ffeb57cc798648a1f82cd167ec7ddb19c8f480e42bfb",
+              "bytes": 115921
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Prathamasthana Adhyaya 8",
+              "title_sanskrit": "अष्टमोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-08.json",
+              "verse_count": 83,
+              "verification_status": "draft",
+              "sha256": "1b8c3c9dec62469de01af8dfc622f16b56a8583c7843934c3b3d6a595be82feb",
+              "bytes": 93136
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Prathamasthana Adhyaya 9",
+              "title_sanskrit": "नवमोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-09.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "4a20c674a68bf3d031a9365a5cea9dd845dc9f14e25b2a21890aa14c2c8f78fc",
+              "bytes": 19551
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Prathamasthana Adhyaya 10",
+              "title_sanskrit": "दशमोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-10.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "4505c684517d7290e121b9ee89e362af92a8733d660b664c2dbe66ea9867fbeb",
+              "bytes": 22437
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Prathamasthana Adhyaya 11",
+              "title_sanskrit": "एकादशोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-11.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "28a2c1bc560058684b798f75b477e0251d1fbe96942d7bfa047807f31ffbc9b7",
+              "bytes": 12199
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Prathamasthana Adhyaya 12",
+              "title_sanskrit": "द्वादशोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-12.json",
+              "verse_count": 6,
+              "verification_status": "draft",
+              "sha256": "8708c8e772dab5a55b037bf2cb27a2b534b6632121a4e0a8c2f7745019c54ec6",
+              "bytes": 8106
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Prathamasthana Adhyaya 13",
+              "title_sanskrit": "त्रयोदशोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-13.json",
+              "verse_count": 6,
+              "verification_status": "draft",
+              "sha256": "303ebf8dc49406a4780488664ba2f6a475cdc5481f9929f3ecdd02f718856e64",
+              "bytes": 8191
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Prathamasthana Adhyaya 14",
+              "title_sanskrit": "चतुर्दशोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-14.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "f4b0d398f2eb20beed3319e754d62a4bfe31bd53b5230c780c6f430779c5437d",
+              "bytes": 28508
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Prathamasthana Adhyaya 15",
+              "title_sanskrit": "पञ्चदशोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-15.json",
+              "verse_count": 32,
+              "verification_status": "draft",
+              "sha256": "49ee9a4e81d6a5812a9094d667d57fd1a5cc0697c44abf6f5029cebd35405da0",
+              "bytes": 37182
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Prathamasthana Adhyaya 16",
+              "title_sanskrit": "षोडशोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-16.json",
+              "verse_count": 37,
+              "verification_status": "draft",
+              "sha256": "24c822671a34f705f5dea03597dda850b720e08ce43510ca3939f80667bd7d76",
+              "bytes": 40963
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Prathamasthana Adhyaya 17",
+              "title_sanskrit": "सप्तदशोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-17.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "09b652a83b51f697f6cf0122fb8ff294c5ac94bd70fa3a64078da2a3f6395e3a",
+              "bytes": 37290
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Prathamasthana Adhyaya 18",
+              "title_sanskrit": "अष्टादशोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-18.json",
+              "verse_count": 8,
+              "verification_status": "draft",
+              "sha256": "9bce272ba6539d5b027109786b3cea41b58eb21ddd43d17242f7751984f05656",
+              "bytes": 10703
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Prathamasthana Adhyaya 19",
+              "title_sanskrit": "एकोनविंशोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-19.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "2c37f05d667744cbeb64900e78d752be7440a9b2d777695262ea87575bf687d6",
+              "bytes": 19139
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Prathamasthana Adhyaya 20",
+              "title_sanskrit": "विंशोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-20.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "d28ef07ef7d04be76a3b963d5cf99e288bfc71083b6a63d9a6024f89a1f7eb1d",
+              "bytes": 31574
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Prathamasthana Adhyaya 21",
+              "title_sanskrit": "एकविंशोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-21.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "b794ee327722005c00095fcece1f38ed637aadfc5522ea50f676a7be6cd15532",
+              "bytes": 19676
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Prathamasthana Adhyaya 22",
+              "title_sanskrit": "द्वाविंशोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-22.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "22042604a30ada80fd887b0f79744d0563d715df6c2f205cba31dd170ff017ba",
+              "bytes": 16371
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Prathamasthana Adhyaya 23",
+              "title_sanskrit": "त्रयोविंशोऽध्यायः",
+              "path": "samhita/harita/prathamasthana/chapter-23.json",
+              "verse_count": 55,
+              "verification_status": "draft",
+              "sha256": "eb858bff061e177735e501cadbb9d7847675a7f472b8c3316384fd4ae2a45d70",
+              "bytes": 59271
+            }
+          ]
+        },
+        {
+          "id": "dvitiyasthana",
+          "code": "DV",
+          "order": 2,
+          "title_en": "Dvitiyasthana",
+          "title_sanskrit": "द्वितीयस्थानम्",
+          "description": "IDs HA.DV.<adhyaya>.<verse>.",
+          "chapter_count": 9,
+          "available_chapters": 9,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Dvitiyasthana Adhyaya 1",
+              "title_sanskrit": "प्रथमोऽध्यायः",
+              "path": "samhita/harita/dvitiyasthana/chapter-01.json",
+              "verse_count": 46,
+              "verification_status": "draft",
+              "sha256": "c5d1b766f143397bab5356cc005d2b1e2992156ef456efc5b12b2d870d718624",
+              "bytes": 50925
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Dvitiyasthana Adhyaya 2",
+              "title_sanskrit": "द्वितीयोऽध्यायः",
+              "path": "samhita/harita/dvitiyasthana/chapter-02.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "68eda150e91dd2c14eef18ecc28208cdd78bc98892068f3efe32958d4ff52d17",
+              "bytes": 37606
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Dvitiyasthana Adhyaya 3",
+              "title_sanskrit": "तृतीयोऽध्यायः",
+              "path": "samhita/harita/dvitiyasthana/chapter-03.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "9075469f53e7bf989ce5122e1c9b4a5c8fcc54decf8b8c95debd17d20d10f028",
+              "bytes": 16916
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Dvitiyasthana Adhyaya 4",
+              "title_sanskrit": "चतुर्थोऽध्यायः",
+              "path": "samhita/harita/dvitiyasthana/chapter-04.json",
+              "verse_count": 47,
+              "verification_status": "draft",
+              "sha256": "19bbb99a8bfdc4fe234603fd240c77477426b99e2843147ee0739c0a67aefbf8",
+              "bytes": 51435
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Dvitiyasthana Adhyaya 5",
+              "title_sanskrit": "पञ्चमोऽध्यायः",
+              "path": "samhita/harita/dvitiyasthana/chapter-05.json",
+              "verse_count": 6,
+              "verification_status": "draft",
+              "sha256": "6b6035134b76a55a809df69750fc7c3f3d0c2fe340c1430461ffe5535a24848f",
+              "bytes": 9345
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Dvitiyasthana Adhyaya 6",
+              "title_sanskrit": "षष्ठोऽध्यायः",
+              "path": "samhita/harita/dvitiyasthana/chapter-06.json",
+              "verse_count": 52,
+              "verification_status": "draft",
+              "sha256": "a0178399869226f156158a3110e356b80b3fd24f6b44daa9e61646930e81ab19",
+              "bytes": 59537
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Dvitiyasthana Adhyaya 7",
+              "title_sanskrit": "सप्तमोऽध्यायः",
+              "path": "samhita/harita/dvitiyasthana/chapter-07.json",
+              "verse_count": 4,
+              "verification_status": "draft",
+              "sha256": "25ce619ad0207bcca7c52def87477581f1d377effe6f6fce800d4de2a25ec52d",
+              "bytes": 16979
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Dvitiyasthana Adhyaya 8",
+              "title_sanskrit": "अष्टमोऽध्यायः",
+              "path": "samhita/harita/dvitiyasthana/chapter-08.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "6c373b5c0c4d2d4f747b6b546c4fab3be3e1b8a723663932e3043d29d8e5f730",
+              "bytes": 25884
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Dvitiyasthana Adhyaya 9",
+              "title_sanskrit": "नवमोऽध्यायः",
+              "path": "samhita/harita/dvitiyasthana/chapter-09.json",
+              "verse_count": 19,
+              "verification_status": "draft",
+              "sha256": "166375ce2771b838944a07836c674d63170ba83e0385f1a181acb1b3d11dff92",
+              "bytes": 23714
+            }
+          ]
+        },
+        {
+          "id": "tritiyasthana",
+          "code": "TR",
+          "order": 3,
+          "title_en": "Tritiyasthana (Chikitsa)",
+          "title_sanskrit": "तृतीयस्थानम्",
+          "description": "IDs HA.TR.<adhyaya>.<verse>.",
+          "chapter_count": 58,
+          "available_chapters": 58,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 1",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 1",
+              "path": "samhita/harita/tritiyasthana/chapter-01.json",
+              "verse_count": 74,
+              "verification_status": "draft",
+              "sha256": "1a81f64843c2ef476731a960db9874b3c04fbc1bed8b0ce29ab9671254e8a681",
+              "bytes": 79629
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 2",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 2",
+              "path": "samhita/harita/tritiyasthana/chapter-02.json",
+              "verse_count": 245,
+              "verification_status": "draft",
+              "sha256": "1d44306c17866d6ecf38798e5c2d53d34852b7db77849eee45efbb14ed17fee4",
+              "bytes": 286063
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 3",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 3",
+              "path": "samhita/harita/tritiyasthana/chapter-03.json",
+              "verse_count": 109,
+              "verification_status": "draft",
+              "sha256": "7082daa11b110d56722f01b1c7bc83103c2d365d746753877b515c730c024c19",
+              "bytes": 131666
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 4",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 4",
+              "path": "samhita/harita/tritiyasthana/chapter-04.json",
+              "verse_count": 38,
+              "verification_status": "draft",
+              "sha256": "06f2c1a6f875899fa913bb6172eaf57983e3a4ac3b1f12b0e3a71875d1052e5f",
+              "bytes": 45690
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 5",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 5",
+              "path": "samhita/harita/tritiyasthana/chapter-05.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "0d04432ca488b2ed360f153f93cabcdeef9e586074a31e629d13f631edaff6b8",
+              "bytes": 38094
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 6",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 6",
+              "path": "samhita/harita/tritiyasthana/chapter-06.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "619260fb8044294d975dbce3ae2f8fb5e2aa1d5cb3c26f2a7d8dca7fc83097ec",
+              "bytes": 41386
+            },
+            {
+              "adhyaya": 7,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 7",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 7",
+              "path": "samhita/harita/tritiyasthana/chapter-07.json",
+              "verse_count": 72,
+              "verification_status": "draft",
+              "sha256": "0bfcba5a2618c32f56ace2caf87a3ae7d94cc006150497153aa9d3dd1bcbc840",
+              "bytes": 85083
+            },
+            {
+              "adhyaya": 8,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 8",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 8",
+              "path": "samhita/harita/tritiyasthana/chapter-08.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "716dd993f87c18ecccaf2bfafe9313495dee6b3fb6456bba92e112d8231f40d4",
+              "bytes": 45697
+            },
+            {
+              "adhyaya": 9,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 9",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 9",
+              "path": "samhita/harita/tritiyasthana/chapter-09.json",
+              "verse_count": 133,
+              "verification_status": "draft",
+              "sha256": "faabab83d52d697177628d85a389ae3f12bbf2d1f4340d23be5adaa0905fdf6d",
+              "bytes": 154075
+            },
+            {
+              "adhyaya": 10,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 10",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 10",
+              "path": "samhita/harita/tritiyasthana/chapter-10.json",
+              "verse_count": 84,
+              "verification_status": "draft",
+              "sha256": "ddbc121e00e3e470e425b67099e3b9c1c657005f17c7b7c0fe95983b4df272a2",
+              "bytes": 105649
+            },
+            {
+              "adhyaya": 11,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 11",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 11",
+              "path": "samhita/harita/tritiyasthana/chapter-11.json",
+              "verse_count": 111,
+              "verification_status": "draft",
+              "sha256": "7a6ed440ee38e145d5ddf33f5345d3dd260d8bb2123d3e01080e94465c476906",
+              "bytes": 137346
+            },
+            {
+              "adhyaya": 12,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 12",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 12",
+              "path": "samhita/harita/tritiyasthana/chapter-12.json",
+              "verse_count": 76,
+              "verification_status": "draft",
+              "sha256": "34932972f32a3bfe01566fd9a176fdea865e0fd9ff2bfa25d331fbf05dd54347",
+              "bytes": 89480
+            },
+            {
+              "adhyaya": 13,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 13",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 13",
+              "path": "samhita/harita/tritiyasthana/chapter-13.json",
+              "verse_count": 36,
+              "verification_status": "draft",
+              "sha256": "59ba85b7a0d2211bb511987542d5ce20fcd4a78ef34adea1ec345e56238e1980",
+              "bytes": 40620
+            },
+            {
+              "adhyaya": 14,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 14",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 14",
+              "path": "samhita/harita/tritiyasthana/chapter-14.json",
+              "verse_count": 33,
+              "verification_status": "draft",
+              "sha256": "3b6451fe42648df12b06335ef67a3e7412e386001419e87e95ba9e5d0b35a4d8",
+              "bytes": 38192
+            },
+            {
+              "adhyaya": 15,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 15",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 15",
+              "path": "samhita/harita/tritiyasthana/chapter-15.json",
+              "verse_count": 6,
+              "verification_status": "draft",
+              "sha256": "7d5886805a869a0925084bd7df1cb1cb53921ab27507f8d7f0e800aedf902a1d",
+              "bytes": 8404
+            },
+            {
+              "adhyaya": 16,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 16",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 16",
+              "path": "samhita/harita/tritiyasthana/chapter-16.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "06c1abc4fa83110a019c97e5c8077061860ce04e8d7bc2d8c82642d208ca36b9",
+              "bytes": 20153
+            },
+            {
+              "adhyaya": 17,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 17",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 17",
+              "path": "samhita/harita/tritiyasthana/chapter-17.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "8de1a5a64def9c8d53e3d84e8e613a0894e53e5080fa2a219ccedadfa762dc5e",
+              "bytes": 14460
+            },
+            {
+              "adhyaya": 18,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 18",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 18",
+              "path": "samhita/harita/tritiyasthana/chapter-18.json",
+              "verse_count": 39,
+              "verification_status": "draft",
+              "sha256": "0bb3a67d6a49f78558278f28f9210cc17e928b348c4d7808a30f7d860d29b715",
+              "bytes": 44440
+            },
+            {
+              "adhyaya": 19,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 19",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 19",
+              "path": "samhita/harita/tritiyasthana/chapter-19.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "65a7953df936927c9dacdca9a5b611de16cda9938fb51203c087b87203b00f26",
+              "bytes": 10119
+            },
+            {
+              "adhyaya": 20,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 20",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 20",
+              "path": "samhita/harita/tritiyasthana/chapter-20.json",
+              "verse_count": 119,
+              "verification_status": "draft",
+              "sha256": "90abc9f680871f6ff835564c130d7e95eb463f65c59c5399b8a5b9f65678aeff",
+              "bytes": 127824
+            },
+            {
+              "adhyaya": 21,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 21",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 21",
+              "path": "samhita/harita/tritiyasthana/chapter-21.json",
+              "verse_count": 49,
+              "verification_status": "draft",
+              "sha256": "f20dabb93fd617bcd24b0d506a5d0f11b7bbe61d62945f1304bd1706cc93ab2f",
+              "bytes": 52994
+            },
+            {
+              "adhyaya": 22,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 22",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 22",
+              "path": "samhita/harita/tritiyasthana/chapter-22.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "065c8efa7b486aecaf3d0cbcbdc405c7ea837cc0b26a542831b3a38ec1aff1d3",
+              "bytes": 12668
+            },
+            {
+              "adhyaya": 23,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 23",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 23",
+              "path": "samhita/harita/tritiyasthana/chapter-23.json",
+              "verse_count": 11,
+              "verification_status": "draft",
+              "sha256": "9f5270af4e826782917b7330ceb031490af45f0352072c4f7e4090e696d07af3",
+              "bytes": 13382
+            },
+            {
+              "adhyaya": 24,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 24",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 24",
+              "path": "samhita/harita/tritiyasthana/chapter-24.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "4cd691492162f63153a2d71fbf7da29d5f9b1ab3cfbe849a0e9700e55272a807",
+              "bytes": 8938
+            },
+            {
+              "adhyaya": 25,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 25",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 25",
+              "path": "samhita/harita/tritiyasthana/chapter-25.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "66b6d2e06096f7cd6f989c61453a7dccb2eb9f22bf02236fb163cd065fb548d0",
+              "bytes": 21483
+            },
+            {
+              "adhyaya": 26,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 26",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 26",
+              "path": "samhita/harita/tritiyasthana/chapter-26.json",
+              "verse_count": 74,
+              "verification_status": "draft",
+              "sha256": "d8e6442e1d37d49ebb8823e82b365c8375bb19d19771cbc4545c55d9ff725aec",
+              "bytes": 82891
+            },
+            {
+              "adhyaya": 27,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 27",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 27",
+              "path": "samhita/harita/tritiyasthana/chapter-27.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "9684468aa71709ef9ced0dc70769daa1015d61d368d697552e3a7b11830889f7",
+              "bytes": 11159
+            },
+            {
+              "adhyaya": 28,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 28",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 28",
+              "path": "samhita/harita/tritiyasthana/chapter-28.json",
+              "verse_count": 45,
+              "verification_status": "draft",
+              "sha256": "cc0faca1e306c61bb2210da437f7f8059ae6b4a1d3184c09f5dc5b835c62ae50",
+              "bytes": 52144
+            },
+            {
+              "adhyaya": 29,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 29",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 29",
+              "path": "samhita/harita/tritiyasthana/chapter-29.json",
+              "verse_count": 12,
+              "verification_status": "draft",
+              "sha256": "dba7b07db199af7994acacbfb9d7ffe3dd2483b1e93d4c36f8b903abe80545e4",
+              "bytes": 14464
+            },
+            {
+              "adhyaya": 30,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 30",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 30",
+              "path": "samhita/harita/tritiyasthana/chapter-30.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "60f300a3c114ab339c80b012336aa4712df32f0cb2abf66e258d264b1971eb1a",
+              "bytes": 22966
+            },
+            {
+              "adhyaya": 31,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 31",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 31",
+              "path": "samhita/harita/tritiyasthana/chapter-31.json",
+              "verse_count": 17,
+              "verification_status": "draft",
+              "sha256": "3308c80112de4315103c3b25efb8b1f90d8673557aaec817ecb533822aa0db62",
+              "bytes": 19181
+            },
+            {
+              "adhyaya": 32,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 32",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 32",
+              "path": "samhita/harita/tritiyasthana/chapter-32.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "8a9b05418562af5fa6d312666ec980e27aa941eb804e62fb55cd63baaf37dd95",
+              "bytes": 15510
+            },
+            {
+              "adhyaya": 33,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 33",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 33",
+              "path": "samhita/harita/tritiyasthana/chapter-33.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "54a89af7b1782be8657789e36b95ab11c879a1afb8d7e949019fc953b5c9bb55",
+              "bytes": 17615
+            },
+            {
+              "adhyaya": 34,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 34",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 34",
+              "path": "samhita/harita/tritiyasthana/chapter-34.json",
+              "verse_count": 26,
+              "verification_status": "draft",
+              "sha256": "5475623a380e7b874c318ca3f5db47e62ec790e2fb8c4c2d3851da79049d3c44",
+              "bytes": 28965
+            },
+            {
+              "adhyaya": 35,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 35",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 35",
+              "path": "samhita/harita/tritiyasthana/chapter-35.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "42d0c42f8c676d27435dc4603071a574538d6fd9a865640350e24d2b5dc98418",
+              "bytes": 31845
+            },
+            {
+              "adhyaya": 36,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 36",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 36",
+              "path": "samhita/harita/tritiyasthana/chapter-36.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "ee7dd5e8b46876d8c00533a497f5d64d9d84a569a7eef04a2adc14f936180b03",
+              "bytes": 9118
+            },
+            {
+              "adhyaya": 37,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 37",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 37",
+              "path": "samhita/harita/tritiyasthana/chapter-37.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "f51abf5757dd9cc2b5e0b3c163898e62cff3e7b9ecadcbe5ebc04e6c59f0a733",
+              "bytes": 9031
+            },
+            {
+              "adhyaya": 38,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 38",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 38",
+              "path": "samhita/harita/tritiyasthana/chapter-38.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "853b4ab49e308780bf6b5398029f7d4d7d892f9aa31217e53f4291933b9b432a",
+              "bytes": 26754
+            },
+            {
+              "adhyaya": 39,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 39",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 39",
+              "path": "samhita/harita/tritiyasthana/chapter-39.json",
+              "verse_count": 60,
+              "verification_status": "draft",
+              "sha256": "69d0f57bb04165a3e36b6de832e9f97cd13d8f58d29327754eec115c4f6f82cd",
+              "bytes": 73068
+            },
+            {
+              "adhyaya": 40,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 40",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 40",
+              "path": "samhita/harita/tritiyasthana/chapter-40.json",
+              "verse_count": 35,
+              "verification_status": "draft",
+              "sha256": "cb171652c9e6f68515fb776a7a54e527a689347a8f40ece2d3b6cd0ec77e431c",
+              "bytes": 40232
+            },
+            {
+              "adhyaya": 41,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 41",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 41",
+              "path": "samhita/harita/tritiyasthana/chapter-41.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "2486d086824b0a7c906471385232029b03c541ab978cd6d65afb6914da93e174",
+              "bytes": 12207
+            },
+            {
+              "adhyaya": 42,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 42",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 42",
+              "path": "samhita/harita/tritiyasthana/chapter-42.json",
+              "verse_count": 5,
+              "verification_status": "draft",
+              "sha256": "7581ab4cc101a4d1f692d1d11c97a0c78887b47e3ff4cac24fb70a2f7ca9dc56",
+              "bytes": 6857
+            },
+            {
+              "adhyaya": 43,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 43",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 43",
+              "path": "samhita/harita/tritiyasthana/chapter-43.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "4390f2a9fc01c248e51380ecaa5f97d6687934505264677e833e9a072069ec21",
+              "bytes": 16656
+            },
+            {
+              "adhyaya": 44,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 44",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 44",
+              "path": "samhita/harita/tritiyasthana/chapter-44.json",
+              "verse_count": 15,
+              "verification_status": "draft",
+              "sha256": "eb77326363a888a62f2765f5df5a18dfdb7b0bcfec213fee4b10f59e0560f8e8",
+              "bytes": 17668
+            },
+            {
+              "adhyaya": 45,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 45",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 45",
+              "path": "samhita/harita/tritiyasthana/chapter-45.json",
+              "verse_count": 30,
+              "verification_status": "draft",
+              "sha256": "0d173e69f22438c0043e8dfac4db569dfc3f61e10cb624d513c5df2576511125",
+              "bytes": 34102
+            },
+            {
+              "adhyaya": 46,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 46",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 46",
+              "path": "samhita/harita/tritiyasthana/chapter-46.json",
+              "verse_count": 40,
+              "verification_status": "draft",
+              "sha256": "f78ea95acb6b80ac97b8f5b7ceddb03e4cf3332add665e86ef02397b31ec39c7",
+              "bytes": 43720
+            },
+            {
+              "adhyaya": 47,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 47",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 47",
+              "path": "samhita/harita/tritiyasthana/chapter-47.json",
+              "verse_count": 20,
+              "verification_status": "draft",
+              "sha256": "2d0bc5185984012ceab7fb279b72f60ec69011f1195b3c424cc88b9500bae949",
+              "bytes": 23690
+            },
+            {
+              "adhyaya": 48,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 48",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 48",
+              "path": "samhita/harita/tritiyasthana/chapter-48.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "8aba53772b84734481cf9890b63a1b833a05a4a33a89ab8e11d9ade66bd2e59b",
+              "bytes": 32053
+            },
+            {
+              "adhyaya": 49,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 49",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 49",
+              "path": "samhita/harita/tritiyasthana/chapter-49.json",
+              "verse_count": 10,
+              "verification_status": "draft",
+              "sha256": "a913dc0d6fa27f0764eb95927f514070e0d55774f287f0a14fe1572cc4a94844",
+              "bytes": 12781
+            },
+            {
+              "adhyaya": 50,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 50",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 50",
+              "path": "samhita/harita/tritiyasthana/chapter-50.json",
+              "verse_count": 5,
+              "verification_status": "draft",
+              "sha256": "c0a63f189d46b9aade735a65d311b2bcd17d32bbd9b72d644865ac496ddc3166",
+              "bytes": 8913
+            },
+            {
+              "adhyaya": 51,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 51",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 51",
+              "path": "samhita/harita/tritiyasthana/chapter-51.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "2218eb3d73d1b1abb25ed9321e84540bf9f5903a4ddcfe1a2142e5fceb050b38",
+              "bytes": 15740
+            },
+            {
+              "adhyaya": 52,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 52",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 52",
+              "path": "samhita/harita/tritiyasthana/chapter-52.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "f2e5d70e5eb4091838797f121fe96659a6ddba69ca5918b1b6d7df2207331240",
+              "bytes": 34613
+            },
+            {
+              "adhyaya": 53,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 53",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 53",
+              "path": "samhita/harita/tritiyasthana/chapter-53.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "c4915fd1b2b3b30d2d00e214e95f7dc3c070d73cca983191b848864d5e5a27e2",
+              "bytes": 11385
+            },
+            {
+              "adhyaya": 54,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 54",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 54",
+              "path": "samhita/harita/tritiyasthana/chapter-54.json",
+              "verse_count": 57,
+              "verification_status": "draft",
+              "sha256": "6bbf08fd3d60f092ba0835774a56a194507e5a223176760b4232fb0cbb5c78a5",
+              "bytes": 60999
+            },
+            {
+              "adhyaya": 55,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 55",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 55",
+              "path": "samhita/harita/tritiyasthana/chapter-55.json",
+              "verse_count": 28,
+              "verification_status": "draft",
+              "sha256": "b4d5d00a2e2696ed03a834e3fd379dd444118f8d6ebc564b8182847c1bfabcee",
+              "bytes": 35267
+            },
+            {
+              "adhyaya": 56,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 56",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 56",
+              "path": "samhita/harita/tritiyasthana/chapter-56.json",
+              "verse_count": 32,
+              "verification_status": "draft",
+              "sha256": "2d4b0685f9543941176ab6aff4cd673a5f1940cb8ddda13dd2315efdad3f0ea0",
+              "bytes": 39379
+            },
+            {
+              "adhyaya": 57,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 57",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 57",
+              "path": "samhita/harita/tritiyasthana/chapter-57.json",
+              "verse_count": 46,
+              "verification_status": "draft",
+              "sha256": "c50ddd46fb8c850e33f8555269e1730825b7f28821da4079dfda487d323364dd",
+              "bytes": 51844
+            },
+            {
+              "adhyaya": 58,
+              "title_en": "Tritiyasthana (Chikitsa) Adhyaya 58",
+              "title_sanskrit": "तृतीयस्थानम् अध्यायः 58",
+              "path": "samhita/harita/tritiyasthana/chapter-58.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "255f6e3c252f0933c8e7241ed4c258f66181ec6d46a6fcc5e956837b9e3ed104",
+              "bytes": 14962
+            }
+          ]
+        },
+        {
+          "id": "chaturthasthana",
+          "code": "SU",
+          "order": 4,
+          "title_en": "Chaturthasthana (Sutra)",
+          "title_sanskrit": "चतुर्थस्थानम्",
+          "description": "IDs HA.SU.<adhyaya>.<verse>.",
+          "chapter_count": 6,
+          "available_chapters": 6,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Chaturthasthana (Sutra) Adhyaya 1",
+              "title_sanskrit": "प्रथमोऽध्यायः",
+              "path": "samhita/harita/chaturthasthana/chapter-01.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "715f90763c0969706f6d950c32847f3d1160c44acd0a628a43cccb2373fd18ed",
+              "bytes": 16614
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Chaturthasthana (Sutra) Adhyaya 2",
+              "title_sanskrit": "द्वितीयोऽध्यायः",
+              "path": "samhita/harita/chaturthasthana/chapter-02.json",
+              "verse_count": 9,
+              "verification_status": "draft",
+              "sha256": "b2a240c1c634b9535a5a14eede6dd0f14aea16de173ab58372914f3d8de59d7f",
+              "bytes": 10734
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Chaturthasthana (Sutra) Adhyaya 3",
+              "title_sanskrit": "तृतीयोऽध्यायः",
+              "path": "samhita/harita/chaturthasthana/chapter-03.json",
+              "verse_count": 4,
+              "verification_status": "draft",
+              "sha256": "666b01072a1d6833b8b0af3b02ad1de394c0d40945400c58b716af707e8e077b",
+              "bytes": 8669
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Chaturthasthana (Sutra) Adhyaya 4",
+              "title_sanskrit": "चतुर्थोऽध्यायः",
+              "path": "samhita/harita/chaturthasthana/chapter-04.json",
+              "verse_count": 3,
+              "verification_status": "draft",
+              "sha256": "e45525e059e7c89f1516f8231be85d4f109837ee6f4fdfc056900399bf893a94",
+              "bytes": 5495
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Chaturthasthana (Sutra) Adhyaya 5",
+              "title_sanskrit": "पञ्चमोऽध्यायः",
+              "path": "samhita/harita/chaturthasthana/chapter-05.json",
+              "verse_count": 5,
+              "verification_status": "draft",
+              "sha256": "0f99d157e5e49581c6f33e1163c92da1139bdd88a5c474284b681b394851b20f",
+              "bytes": 8872
+            },
+            {
+              "adhyaya": 6,
+              "title_en": "Chaturthasthana (Sutra) Adhyaya 6",
+              "title_sanskrit": "षष्ठोऽध्यायः",
+              "path": "samhita/harita/chaturthasthana/chapter-06.json",
+              "verse_count": 7,
+              "verification_status": "draft",
+              "sha256": "7f4c15e7760a3618356454ed56aa98cf2ef9570c29341d39f4270cc91eef75aa",
+              "bytes": 10321
+            }
+          ]
+        },
+        {
+          "id": "panchamasthana",
+          "code": "KA",
+          "order": 5,
+          "title_en": "Panchamasthana (Kalpa)",
+          "title_sanskrit": "पञ्चमस्थानम्",
+          "description": "IDs HA.KA.<adhyaya>.<verse>.",
+          "chapter_count": 5,
+          "available_chapters": 5,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Panchamasthana (Kalpa) Adhyaya 1",
+              "title_sanskrit": "प्रथमोऽध्यायः",
+              "path": "samhita/harita/panchamasthana/chapter-01.json",
+              "verse_count": 21,
+              "verification_status": "draft",
+              "sha256": "0e578c9b6a03c90f65b4435a2bd6908b8464dd1e9e9c683d09dfb066f230e1e8",
+              "bytes": 23745
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Panchamasthana (Kalpa) Adhyaya 2",
+              "title_sanskrit": "द्वितीयोऽध्यायः",
+              "path": "samhita/harita/panchamasthana/chapter-02.json",
+              "verse_count": 16,
+              "verification_status": "draft",
+              "sha256": "e1ec29b7145516e2e5cd72e948462a9fc70329fe5c7162ced07ced44418fd82e",
+              "bytes": 18654
+            },
+            {
+              "adhyaya": 3,
+              "title_en": "Panchamasthana (Kalpa) Adhyaya 3",
+              "title_sanskrit": "तृतीयोऽध्यायः",
+              "path": "samhita/harita/panchamasthana/chapter-03.json",
+              "verse_count": 18,
+              "verification_status": "draft",
+              "sha256": "fee8ff583f263c4f27819a0c6fe962221f4ee68c9180b55034d8a0cfc0695e38",
+              "bytes": 22625
+            },
+            {
+              "adhyaya": 4,
+              "title_en": "Panchamasthana (Kalpa) Adhyaya 4",
+              "title_sanskrit": "चतुर्थोऽध्यायः",
+              "path": "samhita/harita/panchamasthana/chapter-04.json",
+              "verse_count": 29,
+              "verification_status": "draft",
+              "sha256": "e7d4f04466a6a15dac9511e59b72e24493ca15eae47fbcda13a32045917e5508",
+              "bytes": 33435
+            },
+            {
+              "adhyaya": 5,
+              "title_en": "Panchamasthana (Kalpa) Adhyaya 5",
+              "title_sanskrit": "पञ्चमोऽध्यायः",
+              "path": "samhita/harita/panchamasthana/chapter-05.json",
+              "verse_count": 23,
+              "verification_status": "draft",
+              "sha256": "9b2cb28637d87d458fea4d8c62935375b24a8ee8272d6bc453fd3e9824da4b6c",
+              "bytes": 27253
+            }
+          ]
+        },
+        {
+          "id": "shashthasthana",
+          "code": "SA",
+          "order": 6,
+          "title_en": "Shashthasthana (Sharira + Parishishta)",
+          "title_sanskrit": "षष्ठस्थानम्",
+          "description": "Sharira ch.1 + Parishishta filed as ch.2. IDs HA.SA.<adhyaya>.<verse>.",
+          "chapter_count": 2,
+          "available_chapters": 2,
+          "chapters": [
+            {
+              "adhyaya": 1,
+              "title_en": "Shashthasthana (Sharira + Parishishta) Adhyaya 1",
+              "title_sanskrit": "प्रथमोऽध्यायः",
+              "path": "samhita/harita/shashthasthana/chapter-01.json",
+              "verse_count": 59,
+              "verification_status": "draft",
+              "sha256": "7323a43beab9b350bea3f8d59f607d66c7aee42cf0089fd33d326e9684a765b8",
+              "bytes": 72449
+            },
+            {
+              "adhyaya": 2,
+              "title_en": "Shashthasthana (Sharira + Parishishta) Adhyaya 2",
+              "title_sanskrit": "परिशिष्टाध्यायः",
+              "path": "samhita/harita/shashthasthana/chapter-02.json",
+              "verse_count": 13,
+              "verification_status": "draft",
+              "sha256": "0910c7394abccdcbf7879c59d86c6b54f0591b2c1bf26a56213fc5b278fc7728",
+              "bytes": 15004
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "bhavaprakasha",
       "code": "BP",
       "title_en": "Bhavaprakasha Nighantu",
@@ -11993,8 +13989,9 @@
         {
           "id": "kashyapa",
           "title_en": "Kashyapa Samhita",
-          "status": "planned",
-          "note": "Planned / Not yet bundled"
+          "status": "optional",
+          "note": "Bundled draft PARTIAL/fragmentary: 76 chapter files, 3,571 records from Sanskrit Wikisource (CC BY-SA 4.0, edition unstated); Nidana lost; lacunae preserved.",
+          "phase": 3
         },
         {
           "id": "bhela",
@@ -12006,8 +14003,9 @@
         {
           "id": "harita",
           "title_en": "Harita Samhita",
-          "status": "planned",
-          "note": "Planned / Not yet bundled"
+          "status": "optional",
+          "note": "Bundled draft: 103/103 chapters, 3,407 records from Sanskrit Wikisource (CC BY-SA 4.0, edition unstated, no scan backing); Tritiya triplication in source, first copy only.",
+          "phase": 3
         },
         {
           "id": "yogaratnakara",

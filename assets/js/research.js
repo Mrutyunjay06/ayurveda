@@ -14,6 +14,8 @@ const GRANTHA_IAST = {
   'madhava-nidana': 'Mādhavanidāna',
   sharangadhara: 'Śārṅgadharasaṃhitā',
   bhela: 'Bhela Saṃhitā',
+  kashyapa: 'Kāśyapa Saṃhitā (fragmentary)',
+  harita: 'Hārīta Saṃhitā',
   bhavaprakasha: 'Bhāvaprakāśa Nighaṇṭu',
   'chakradatta': 'Cakradatta',
   'siddhayoga': 'Siddhayoga',
@@ -44,6 +46,13 @@ const STHANA_IAST = {
   avabodha: 'Avabodha',
   pariccheda: 'Pariccheda',
   sutra: 'Sūtra',
+  prathamasthana: 'Prathamasthāna',
+  dvitiyasthana: 'Dvitīyasthāna',
+  tritiyasthana: 'Tṛtīyasthāna',
+  chaturthasthana: 'Caturthasthāna',
+  panchamasthana: 'Pañcamasthāna',
+  shashthasthana: 'Ṣaṣṭhasthāna',
+  khilasthana: 'Khilasthāna',
 };
 
 export const ERROR_CATEGORIES = [

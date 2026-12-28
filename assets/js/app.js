@@ -31,6 +31,7 @@ import {
   getBackupReminderStatus,
   markBackupExported,
   getDueSrItems,
+  scheduleSrReview,
   deleteStudyRecord,
   APP_VERSION,
   DEFAULT_SETTINGS,
@@ -50,6 +51,13 @@ import {
   buildErrorReportPayload,
   exportResearchCollectionPayload,
 } from './research.js';
+import {
+  buildClozeSegments,
+  makeShlokaSrKey,
+  tokenizeSanskritLine,
+  buildWordGlossIndex,
+  lookupWordGloss,
+} from './study-tools.js';
 import { ICONS } from './ui-icons.js';
 import { registerServiceWorker, activateWaitingWorker } from './sw-register.js';
 import {
@@ -90,6 +98,10 @@ const state = {
   activeVerseRef: '',
   expandedTranslations: new Set(),
   drawerTabs: new Map(), // verseId -> 'translation' | 'tika' | 'linked'
+  recallMode: false,
+  revealedClozes: new Set(), // verseId values revealed in Recall mode
+  shlokaSrRatings: new Map(), // verseId -> { quality, intervalDays }
+  currentGlossIndex: null,
   youTab: 'saved', // saved | packs | defaults | backup
   savedTab: 'bookmarks', // bookmarks | notes | mnemonics | recents
   crossSearchFilter: 'ALL',
@@ -914,15 +926,67 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
   const trLangs = Object.keys(trMap);
   const trOpen = state.expandedTranslations.has(shloka.id);
 
-  const textBlock =
-    state.settings.showPadaBreaks && Array.isArray(shloka.pada_breaks) && shloka.pada_breaks.length > 0
-      ? `<div class="shloka-padas">${shloka.pada_breaks.map((p) => `<div class="shloka-pada">${escapeHtml(p)}</div>`).join('')}</div>`
-      : `<div class="shloka-devanagari" lang="sa">${escapeHtml(shloka.sanskrit_devanagari)}</div>`;
+  const renderClickableLine = (lineText, verseId) =>
+    tokenizeSanskritLine(lineText)
+      .map((tok) =>
+        tok.isWord
+          ? `<button type="button" class="skt-word" data-gloss-word="${escapeHtml(tok.text)}" data-gloss-verse="${escapeHtml(verseId)}">${escapeHtml(tok.text)}</button>`
+          : escapeHtml(tok.text)
+      )
+      .join('');
+
+  const isRecallRevealed = state.revealedClozes.has(shloka.id);
+  const shlokaRating = state.shlokaSrRatings.get(shloka.id) || null;
+  const clozePlan = state.recallMode
+    ? buildClozeSegments(shloka, { usePadaBreaks: state.settings.showPadaBreaks })
+    : null;
+
+  const textBlock = state.recallMode
+    ? clozePlan.mode === 'lines'
+      ? `<div class="shloka-padas" lang="sa">${clozePlan.segments
+          .map((seg) => {
+            if (!seg.masked) return `<span class="cloze-line">${escapeHtml(seg.text)}</span>`;
+            const shown = isRecallRevealed;
+            return `<button type="button" class="cloze-seg cloze-line ${shown ? 'revealed' : 'masked'}" data-action="recall-toggle" data-id="${escapeHtml(shloka.id)}" aria-expanded="${shown}" aria-label="${shown ? 'Hide masked line' : 'Tap to reveal masked line'}">${escapeHtml(seg.text)}</button>`;
+          })
+          .join('')}</div>`
+      : `<div class="shloka-devanagari" lang="sa">${clozePlan.segments
+          .map((seg) => {
+            if (!seg.masked) return escapeHtml(seg.text);
+            const shown = isRecallRevealed;
+            return `<button type="button" class="cloze-seg ${shown ? 'revealed' : 'masked'}" data-action="recall-toggle" data-id="${escapeHtml(shloka.id)}" aria-expanded="${shown}" aria-label="${shown ? 'Hide masked word' : 'Tap to reveal masked word'}">${escapeHtml(seg.text)}</button>`;
+          })
+          .join(' ')}</div>`
+    : state.settings.showPadaBreaks && Array.isArray(shloka.pada_breaks) && shloka.pada_breaks.length > 0
+      ? `<div class="shloka-padas">${shloka.pada_breaks.map((p) => `<div class="shloka-pada" lang="sa">${renderClickableLine(p, shloka.id)}</div>`).join('')}</div>`
+      : `<div class="shloka-devanagari" lang="sa">${String(shloka.sanskrit_devanagari || '')
+          .split(/\r?\n/)
+          .map((line) => renderClickableLine(line, shloka.id))
+          .join('\n')}</div>`;
+
+  const recallBlock = state.recallMode
+    ? `<div class="recall-bar" data-recall-bar="${escapeHtml(shloka.id)}">
+         <div class="recall-bar-head">
+           <span class="row" style="gap:0.4rem;">
+             <span class="badge draft">${escapeHtml(shloka.verification_status || 'draft')}</span>
+             <span style="font-size:0.76rem;color:var(--ink-muted);">${isRecallRevealed ? 'Rate your recall' : 'Tap masked text or Reveal to check'}</span>
+           </span>
+           <button type="button" class="btn sm ${isRecallRevealed ? '' : 'primary'}" data-action="recall-toggle" data-id="${escapeHtml(shloka.id)}" aria-expanded="${isRecallRevealed}">${isRecallRevealed ? 'Hide' : 'Reveal'}</button>
+         </div>
+         <div class="recall-ratings" role="group" aria-label="Shloka recall rating">
+           <button type="button" class="btn sm ${shlokaRating?.quality === 2 ? 'primary' : ''}" data-shloka-sr-q="2" data-id="${escapeHtml(shloka.id)}">Wrong (2)</button>
+           <button type="button" class="btn sm ${shlokaRating?.quality === 3 ? 'primary' : ''}" data-shloka-sr-q="3" data-id="${escapeHtml(shloka.id)}">Guess (3)</button>
+           <button type="button" class="btn sm ${shlokaRating?.quality === 4 ? 'primary' : ''}" data-shloka-sr-q="4" data-id="${escapeHtml(shloka.id)}">Good (4)</button>
+           <button type="button" class="btn sm ${shlokaRating?.quality === 5 ? 'primary' : ''}" data-shloka-sr-q="5" data-id="${escapeHtml(shloka.id)}">Easy (5)</button>
+           ${shlokaRating ? `<span class="mono-code">${shlokaRating.intervalDays}d</span>` : ''}
+         </div>
+       </div>`
+    : '';
 
   // IAST is opt-in (default off): Devanagari only until the reader
   // toolbar / sticky IAST toggle is switched on. See DEFAULT_SETTINGS.
   const translitBlock =
-    state.settings.showTransliteration && shloka.transliteration
+    !state.recallMode && state.settings.showTransliteration && shloka.transliteration
       ? `<div class="shloka-translit" data-iast="verse" lang="sa-Latn">${escapeHtml(shloka.transliteration)}</div>`
       : '';
 
@@ -1054,6 +1118,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
 
     ${textBlock}
     ${translitBlock}
+    ${recallBlock}
     ${hooksHtml}
     ${noteBlock}
     ${mnemonicBlock}
@@ -1133,6 +1198,7 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
   if (myToken !== activeRenderToken) return;
 
   state.currentChapter = chapter;
+  state.currentGlossIndex = buildWordGlossIndex([chapter]);
   const shlokas = chapter.shlokas || [];
 
   if (focusVerseId) {
@@ -1231,6 +1297,7 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
         <div class="row">
           <button type="button" class="btn sm ${state.settings.showTransliteration ? 'primary' : ''}" id="btn-quick-translit" aria-pressed="${Boolean(state.settings.showTransliteration)}" aria-label="IAST transliteration" title="Show or hide IAST transliteration under the Devanagari (verse and tika)">IAST: ${state.settings.showTransliteration ? 'On' : 'Off'}</button>
           <button type="button" class="btn sm ${state.settings.showPadaBreaks ? 'primary' : ''}" id="btn-quick-pada" aria-pressed="${Boolean(state.settings.showPadaBreaks)}">Pada</button>
+          <button type="button" class="btn sm ${state.recallMode ? 'primary' : ''}" id="btn-recall-mode" aria-pressed="${Boolean(state.recallMode)}" title="Toggle tap-to-reveal shloka recall mode">Recall: ${state.recallMode ? 'On' : 'Off'}</button>
         </div>
       </div>
 
@@ -1304,6 +1371,64 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
     state.settings.showPadaBreaks = !state.settings.showPadaBreaks;
     await saveSetting('showPadaBreaks', state.settings.showPadaBreaks);
     renderReader(grantha.id, sthana.id, chapter.adhyaya);
+  });
+
+  document.getElementById('btn-recall-mode')?.addEventListener('click', () => {
+    state.recallMode = !state.recallMode;
+    if (!state.recallMode) {
+      state.revealedClozes.clear();
+    }
+    renderReader(grantha.id, sthana.id, chapter.adhyaya, state.activeVerseRef || null);
+  });
+
+  appEl.querySelectorAll('[data-shloka-sr-q]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const vid = btn.dataset.id;
+      const quality = Number(btn.dataset.shlokaSrQ);
+      const saved = await scheduleSrReview(makeShlokaSrKey(vid), quality, Date.now(), {
+        examMode: 'shloka_recall',
+        examDate: state.settings.examDate || null,
+      });
+      state.shlokaSrRatings.set(vid, { quality, intervalDays: saved.interval_days });
+      await hydrateLocalStores();
+      showToast(`Recall saved for ${vid}: next review in ${saved.interval_days} day(s).`);
+      renderReader(grantha.id, sthana.id, chapter.adhyaya, vid);
+    });
+  });
+
+  appEl.querySelectorAll('.skt-word').forEach((wordBtn) => {
+    wordBtn.addEventListener('click', () => {
+      const word = wordBtn.dataset.glossWord;
+      const verseId = wordBtn.dataset.glossVerse;
+      const res = lookupWordGloss(word, state.currentGlossIndex, { preferredRef: verseId });
+      const title = res.queryWord || 'Word Gloss';
+      const body = res.found
+        ? `<div class="row" style="gap:0.4rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+             <span class="badge draft">draft</span>
+             <span class="mono-code">${escapeHtml(res.matchType)}</span>
+             ${res.queryIast ? `<span style="font-family:var(--font-serif);font-style:italic;color:var(--ink-secondary);">${escapeHtml(res.queryIast)}</span>` : ''}
+           </div>
+           <div class="gloss-list">
+             ${res.matches
+               .map(
+                 (m) => `<div class="gloss-item">
+                   <div class="gloss-term">${escapeHtml(m.term)}</div>
+                   <p class="gloss-def">${escapeHtml(m.gloss)}</p>
+                   <div class="gloss-meta">${escapeHtml(m.sourceRef)} · ${escapeHtml(m.chapterTitle)} · ${escapeHtml(m.verificationStatus)}</div>
+                 </div>`
+               )
+               .join('')}
+           </div>`
+        : `<div class="row" style="gap:0.4rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+             <span class="badge draft">Draft / Unlisted gloss</span>
+             ${res.queryIast ? `<span style="font-family:var(--font-serif);font-style:italic;color:var(--ink-secondary);">${escapeHtml(res.queryIast)}</span>` : ''}
+           </div>
+           <div class="gloss-unlisted">
+             <strong>Draft / Unlisted gloss</strong><br/>
+             No Charaka <code>word_by_word</code> entry matches <em>${escapeHtml(res.queryWord)}</em> in the loaded chapter (${escapeHtml(chapter.title_en || `Adhyāya ${chapter.adhyaya}`)}). Definitions are never auto-invented.
+           </div>`;
+      openSheet(title, body);
+    });
   });
 
   document.getElementById('btn-mark-complete')?.addEventListener('click', async () => {
@@ -1423,7 +1548,11 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
       const shloka = shlokas.find((s) => s.id === vid);
       if (!shloka) return;
 
-      if (action === 'bookmark') {
+      if (action === 'recall-toggle') {
+        if (state.revealedClozes.has(vid)) state.revealedClozes.delete(vid);
+        else state.revealedClozes.add(vid);
+        renderReader(grantha.id, sthana.id, chapter.adhyaya, vid);
+      } else if (action === 'bookmark') {
         const added = await toggleBookmark(shloka, chapter);
         await hydrateLocalStores();
         showToast(added ? `Bookmarked ${vid}` : `Removed bookmark ${vid}`);

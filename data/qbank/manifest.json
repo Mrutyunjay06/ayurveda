@@ -1,9 +1,29 @@
 {
   "schema_version": "1.0.0",
   "qbank_version": "0.1.0",
-  "generated_at": "2026-12-28T08:09:43.501Z",
+  "generated_at": "2026-12-28T08:23:15.150Z",
   "notes": "Starter Q-Bank manifest for AIAPGET, UPSC, and State PSC tracks. SHA-256 checksums and shard counts are maintained by scripts/update-manifest.mjs.",
   "shards": [
+    {
+      "exam": "aiapget",
+      "subject": "pyq-2017",
+      "title": "AIAPGET 2017 · Ayurveda PYQs (Official Grievance-Stage Paper + Key, Draft)",
+      "path": "qbank/aiapget/pyq-2017.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "b15390aac94acce92a46a406f86889cee1b7e85297d70e154226b7a7e9cb7b28",
+      "bytes": 217665
+    },
+    {
+      "exam": "aiapget",
+      "subject": "pyq-2018",
+      "title": "AIAPGET 2018 · Ayurveda PYQs (Official Grievance-Stage Paper + Key, Draft)",
+      "path": "qbank/aiapget/pyq-2018.json",
+      "question_count": 100,
+      "verification_status": "ai_assisted",
+      "sha256": "8db03f0eecbadb391600bfdf9e1d05c2c72136f1040f26ee9b46ff36ed826934",
+      "bytes": 214554
+    },
     {
       "exam": "aiapget",
       "subject": "pyq-2019",

@@ -50,6 +50,7 @@ import {
 } from './db.js';
 import { escapeHtml } from './search.js';
 import { ICONS } from './ui-icons.js';
+import { practiseExtrasHtml, wirePractiseExtras } from './practise-extras.js';
 
 const MODE_LABELS = {
   micro: 'Chapter Micro-Quiz',
@@ -402,6 +403,8 @@ export async function renderPracticeHub({
       </button>
     </section>
 
+    ${practiseExtrasHtml({ questions, attempts, mistakes: activeMistakes, qBookmarks: settings.qBookmarks || [], streak, heatChapters: computeExamHeatMap(questions, { manifest }).chapters, examDate: settings.examDate })}
+
     <section class="qb-browse" id="qb-browse-section" aria-label="Browse question bank">
       <div class="qb-browse-head">
         <h2 class="qb-browse-title">Browse Question Bank</h2>
@@ -471,6 +474,7 @@ export async function renderPracticeHub({
       <div class="qb-row-actions">
         ${refHash ? `<button type="button" class="btn primary sm" data-jump-ref="${escapeHtml(refHash)}" aria-label="Open ${escapeHtml(primaryRef)} — See source shloka">Open ${escapeHtml(primaryRef)}</button>` : ''}
         <button type="button" class="btn sm" data-qb-open-q="${escapeHtml(q.id)}">Practice Q</button>
+        <button type="button" class="btn sm" data-qb-star-q="${escapeHtml(q.id)}" aria-label="Save question ${escapeHtml(q.id)}">${(settings.qBookmarks || []).includes(q.id) ? '★ Saved' : '☆ Save'}</button>
       </div>
     </article>`;
   };
@@ -555,6 +559,17 @@ export async function renderPracticeHub({
             title: `${targetQ.id}`,
             timedMinutes: null,
           });
+        })
+      );
+      bodyEl.querySelectorAll('[data-qb-star-q]').forEach((b) =>
+        b.addEventListener('click', async () => {
+          const id = b.dataset.qbStarQ;
+          const cur = new Set(settings.qBookmarks || []);
+          if (cur.has(id)) cur.delete(id); else cur.add(id);
+          settings.qBookmarks = [...cur];
+          await saveSetting('qBookmarks', settings.qBookmarks);
+          b.textContent = cur.has(id) ? '★ Saved' : '☆ Save';
+          showToast(cur.has(id) ? 'Saved to your questions.' : 'Removed from saved questions.');
         })
       );
       bodyEl.querySelector('[data-qb-start-group]')?.addEventListener('click', () => {
@@ -946,6 +961,14 @@ export async function renderPracticeHub({
   });
 
   const launchArgs = { appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip };
+  wirePractiseExtras({
+    questions, attempts, mistakes: activeMistakes, settings, saveSetting, streak,
+    heatChapters: computeExamHeatMap(questions, { manifest }).chapters,
+    openSheet, closeSheet, showToast,
+    launch: ({ questions: qs, title, timedMinutes, mode }) =>
+      startQuizSession({ ...launchArgs, mode, preset, questions: qs, title, timedMinutes }),
+    jumpToRef: (ref) => { const h = shlokaRefToHash(ref, manifest); if (h) navigate(h); },
+  });
 
   // 1. Chapter Micro-Quiz picker
   document.getElementById('mode-micro')?.addEventListener('click', () => {

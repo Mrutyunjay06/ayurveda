@@ -718,6 +718,7 @@ export const DEFAULT_SETTINGS = {
   examRulesOverrides: {},   // { UPSC?: {...}, STATE_PSC?: {...} }
   excludeAiAssisted: false,
   examDate: null,           // YYYY-MM-DD local target exam date for SM-2 cap
+  qBookmarks: [],           // starred question ids (local only)
   lastBackupAt: null,       // ISO string when user last exported JSON backup
 };
 
@@ -809,7 +810,7 @@ function pickNewerRecord(existing, incoming, { tombstoneWinsTie = true } = {}) {
 
 const LWW_TOMBSTONE_STORES = new Set(['bookmarks', 'notes', 'mnemonics', 'review_log']);
 
-export const APP_VERSION = '3.47.3';
+export const APP_VERSION = '3.48.0';
 
 /**
  * Compare two dotted numeric semver strings (e.g. "2.3.9" vs "2.4.0").

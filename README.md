@@ -1,6 +1,6 @@
 # Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
 
-A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.0**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
+A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.1**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
 
 ## Core Philosophy ("Original Text First" + Tiered Corpus)
 - **Tier 1 — `brihat_trayi` (`active` — 576 chapters / 34,973 draft shlokas):**
@@ -9,7 +9,7 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.0**) designe
   - **Ashtanga Hridaya (`AH`):** 120 chapters · 7,726 shlokas (SARIT TEI `CC BY-SA 3.0`; legacy `AH.SU.1.1` demo translation removed when full chapter landed)
   - **Ashtanga Sangraha (`AS`):** 150 chapters · 9,385 shlokas (SARIT TEI `CC BY-SA 3.0`)
   - **Tier 1 status:** All **34,973** Brihat Trayi shlokas remain `"draft"` pending manual print-edition checks.
-- **Tier 2 — `laghu_trayi` (`active` for Madhava Nidana, Sharangadhara & Bhavaprakasha):** **Madhava Nidana (`MN`):** 70 chapters · 1,579 draft records (Sushruta Project eTexts TEI mula `CC0 1.0`, NIIMH/CCRAS digitization of Acharya 1955 edition; no sthana division, filed under pseudo-sthana `nidanasthana/NI`; ch. 70 is the visayanukramanika index). **Sharangadhara Samhita (`SH`):** 32 chapters · 2,430 draft records (Sushruta Project eTexts TEI mula `CC0 1.0`, CCRAS digitization, no print editor/year in TEI header; 3 khandas Purva 7 / Madhyama 12 / Uttara 13, per-khanda adhyaya numbering). **Bhavaprakasha (`BP`):** 109 chapter files · 10,308 draft records — Purva prakarana 1–5, Nighantu 24 varga (deduped), Paribhasha 7, Madhya adhikara 1–71, Uttara 72–73 (Sanskrit Wikisource `CC BY-SA 4.0`, 1969 Brahmashankar Mishra edition transcription, no scan backing, edition-rights flagged).
+- **Tier 2 — `laghu_trayi` (`active` for Madhava Nidana, Sharangadhara & Bhavaprakasha):** **Madhava Nidana (`MN`):** 70 chapters · 1,579 draft records (Sushruta Project eTexts TEI mula `CC0 1.0`, NIIMH/CCRAS digitization of Acharya 1955 edition; no sthana division, filed under pseudo-sthana `nidanasthana/NI`; ch. 70 is the visayanukramanika index). **Sharangadhara Samhita (`SH`):** 32 chapters · 2,430 draft records (Sushruta Project eTexts TEI mula `CC0 1.0`, CCRAS digitization, no print editor/year in TEI header; 3 khandas Purva 7 / Madhyama 12 / Uttara 13, per-khanda adhyaya numbering). **Bhavaprakasha (`BP`):** 109 chapter files · 10,204 draft records — Purva prakarana 1–5, Nighantu 24 varga (deduped), Paribhasha 7, Madhya adhikara 1–71, Uttara 72–73 (Sanskrit Wikisource `CC BY-SA 4.0`, 1969 Brahmashankar Mishra edition transcription, no scan backing, edition-rights flagged).
 - **Tier 3 — `other_samhita` (12 texts bundled as draft):**
   - **Bhela Samhita (`BH`):** 98 of 120 planned chapters · 2,819 draft shlokas (SARIT TEI `CC BY-SA 3.0`, 1977 Sastri & Sarma edition, single Thanjavur manuscript; missing chapters/lacunae flagged, never renumbered).
   - **Chakradatta (`CD`):** 78 adhikaras · 4,708 draft records (`CC BY-SA 4.0`). **Siddhayoga (`SY`):** 81 divs · 3,732 draft records (`CC BY-SA 4.0`).
@@ -21,12 +21,12 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.0**) designe
   - **Madanapala Nighantu (`MP`):** PARTIAL vargas 1,2,4 of 13 · 461 draft records (DCS CoNLL-U; edition unknown).
   - **Harita Samhita (`HA`):** 103/103 chapters · 3,407 draft records (Sanskrit Wikisource `CC BY-SA 4.0`, edition unstated, no scan backing; Tritiya triplicated in source, first copy only).
   - **Kashyapa Samhita (`KS`):** fragmentary, 76 chapter files · 3,571 draft records (Sanskrit Wikisource `CC BY-SA 4.0`, edition unstated; Nidana lost, lacunae preserved).
-  - **Corpus total:** **22 texts · 1,401 chapters · 86,740 draft shlokas, 0 verified** (only a human reviewer can promote status to `"verified"`).
+  - **Corpus total:** **22 texts · 1,401 chapters · 86,640 draft shlokas, 0 verified** (only a human reviewer can promote status to `"verified"`).
   - **Commentary (tika) layer:** **494 files / 15,324 draft records** (`14,866` mapped, `458` unmapped, `0` verified; eTexts `CC0 1.0`, cached independently in `ayurveda-commentary-v1`): Chakrapanidatta (Ayurvedadipika) on all 120 Charaka chapters (`3,440` records), Arunadatta (Sarvangasundara) on all 120 Ashtanga Hridaya chapters (`5,797` records) + Hemadri (Ayurvedarasayana) on 49 chapters (`2,226` records), Adhamalla (Dipika, `934`) + Kashirama (Gudharthadipika, `884`) + 2 unattributed on all 32 Sharangadhara chapters (`1,820` records), Madhukosha (`1,031`, 70 chapters) + Atankadarpana (`1,010`, 69 chapters) on Madhava Nidana (`2,041` records). Separate layer, never counted in *mūla* totals. See `docs/reports/CORPUS-BATCH-102-REPORT.md`–`105-REPORT.md`.
 - **Exam Prep Engine (AIAPGET / UPSC MO / State PSC):**
   - Shloka-linked Q-Bank (**139 shards / 14,991 questions: 0 verified, 13,476 draft, 129 disputed, 1,386 retired, 1,275 linked to `shloka_refs`** — aiapget 1,030, state-psc 10,505, upsc 156, ugc-net 200, bhu-ret 3,100; includes `data/qbank/heat-map.json`)).
   - Practice modes with **shuffled options** (preserving `original_correct_index` for stable SM-2 signatures), **Clear Response**, **in-app Submit / Replace / Discard confirmation sheets**, **Mistake Bank** (single lucky guess keeps mistakes active; `Wrong (2)` / `Correct guess (3)` post-answer ratings revert mastery to active), **single-event SM-2 replacement** (`replaceReviewLogQuality`), **pre-log SM-2 state preservation** on backup import/re-rating, **source-shloka linking**, and **write-before-clear** idempotent mock commits.
-- **Wave A & Wave B UI (v3.50.0):**
+- **Wave A & Wave B UI (v3.50.1):**
   - **Locked header:** `Ayurveda` / `आयुर्वेदोऽमृतानाम्` with calm `#FAF8F5` / `#121212` / `#E86A33` theming (`#B84718` light-mode AA accent text, `#1C1917` dark ink on coral buttons, `#69625B` AA muted text on `--surface`).
   - **Locally bundled fonts:** Variable WOFF2 **Lora**, **JetBrains Mono**, **Noto Serif Devanagari**, and **Noto Sans Devanagari** (+ SIL OFL 1.1 texts) served from `./assets/fonts/` — zero external requests.
   - **3-tab primary navigation (side menu on `>= 1024px` desktop):** `Library` (home search, Continue reading, collapsed book groups, **ⓘ About this text** sheet per grantha), `Practice` (with **Study-next strip**: `Continue Reading`, `Daily Set`, `Weak / Revision Queue`), and consolidated **5-tab `You` hub** (`Saved Study`, `Offline Packs` with selective per-*sthana* cache/remove and exact MB from `manifest.json`, `Defaults`, `Research` with cross-Samhita search + research collections, and `Backup & Data`).
@@ -39,7 +39,7 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.0**) designe
 ayurveda/
 ├── index.html                           # iOS-hardened PWA shell (3-tab nav, local fonts, safe-area)
 ├── manifest.webmanifest                 # Standalone manifest (relative ./ paths for GitHub Pages)
-├── sw.js                                # Versioned Service Worker (APP_VERSION 3.50.0, separate corpus/commentary/qbank ?sha= caches)
+├── sw.js                                # Versioned Service Worker (APP_VERSION 3.50.1, separate corpus/commentary/qbank ?sha= caches)
 ├── offline.html                         # Editorial offline fallback page (AA contrast)
 ├── assets/
 │   ├── css/{fonts,tokens,app,reading,practice}.css
@@ -64,7 +64,7 @@ ayurveda/
 │   └── generate-icons.py                # Zero-dependency anti-aliased PNG icon generator
 ├── docs/
 │   ├── LICENSING.md                     # Split licensing matrix, RRS/DCS flags & PYQ owner decision
-│   ├── android-corpus-contract.md       # Kotlin Room/SQLite mapping, PYQ v2 & v3.50.0 parity notes
+│   ├── android-corpus-contract.md       # Kotlin Room/SQLite mapping, PYQ v2 & v3.50.1 parity notes
 │   ├── charaka-translation-drift-report.md # Exact d447494 vs SARIT drift report (76 major_drift, 587 minor)
 │   ├── pyq-verse-linking.md             # PYQ-to-shloka linking notes & heat-map contract
 │   ├── edition-verification-checklist.md# Manual philological + iOS Safari cache checklist

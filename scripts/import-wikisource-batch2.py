@@ -59,7 +59,8 @@ SRC = {
    "verification. Licensing: CC BY-SA 4.0."),
 }
 SRC_V = {k: v.split(', retrieved')[0] + " — draft, pending print verification" for k,v in SRC.items()}
-NUM_END = re.compile(r'\s([०-९]+)\s*$')
+NUM_END = re.compile(r'(?:\s|^)([०-९]+)\s*$')
+NUM_UNSPACED = re.compile(r'(?<=[\u0900-\u097F])([०-९]{1,4})\s*$')
 
 def make_records(grantha, code, sthana_id, sthana_code, adhyaya, items):
     """items: list of (verse_number_or_None, [lines], [notes])"""
@@ -139,16 +140,25 @@ def parse_numbered(lines):
             pending.append(f"Heading in source (not mula): {s.strip('= ').strip()}"); continue
         if s.startswith('{') and s.endswith('}'):
             pending.append(f"Section gloss heading in source (not mula): {s.strip('{}')}"); continue
-        if ('इति' in s and 'समाप्त' in s and len(s)<160) or s.startswith('समाप्त'):
+        if (('इति' in s or 'इत्य' in s) and 'समाप्त' in s and len(s)<160) or s.startswith('समाप्त'):
             if buf: items.append((None,buf,pending)); pending,buf=[],[]
             colophons.append(s); continue
-        if re.match(r'^(अथ|तत्र).*(अधिकारः|प्रकरणम्|खण्डम्|प्रकरणे)\s*[०-९]*$',s) and len(s)<80:
+        if re.match(r'^(अथ|तत्र)?.*(धिकारः|प्रकरणम्|खण्डम्|प्रकरणे|धिकाराः)\s*[०-९]*$',s) and len(s)<80 and ('अथ' in s[:4] or 'तत्र' in s[:4] or len(s.split())<=3):
             pending.append(f"Chapter intro line in source: {s}"); continue
+        if (re.match(r'^(इति|इत्य).*धिकार',s) or ('धिकार' in s and 'समाप्त' in s)) and len(s)<70:
+            colophons.append(s); continue
+        if re.match(r'^(इति श्री|मध्यखण्डे|तृतीयोभागेऽपि समाप्त|.*धिकार लिखितं)',s) and len(s)<120:
+            colophons.append(s); continue
         if re.match(r'^(श्रीमद्भावमिश्रप्रणीतः|अथ मध्यखण्डम्|अथ चिकित्साप्रकरणे)',s):
             pending.append(f"Title line in source: {s}"); continue
         m=NUM_END.search(s)
+        if not m and buf:
+            m=re.search(r'(?<=[\u0900-\u097F])([०-९]{1,4})\s*$',s)  # unspaced verse number
         if m and len(s)>len(m.group(0))+3:
             buf.append(s[:m.start()].rstrip())
+            heads=[n.split(': ',1)[1] for n in pending if n.startswith('Heading in source')]
+            if heads and len(buf)>1 and buf[0].rstrip('।॥ ') in heads:
+                pending.append(f"Heading line repeated in body, removed from mula: {buf[0]}"); buf=buf[1:]
             items.append((m.group(1).translate(DEV),buf,pending)); pending,buf=[],[]
         else:
             buf.append(s)
@@ -243,7 +253,7 @@ def main():
     for raw in read('अष्टाङ्गनिघण्टु.txt'):
         s=raw.strip().replace('<br>','').strip()
         if not s or s.startswith(('==','*','[[')): continue
-        m=re.search(r'\(([०-९]+)\.([१२])\)\s*$',s)
+        m=re.search(r'\(([०-९]+)\.([०१२])\)\s*$',s)
         if not m: continue
         num=m.group(1).translate(DEV); line=s[:m.start()].strip()
         if 'प्ह' in line:
@@ -258,7 +268,7 @@ def main():
     recs=make_records('ashtanga-nighantu','AN','nighantu','VA',1,items)
     tot=write_chapter(outroot,'ashtanga-nighantu','AN','nighantu','VA',1,
         "Ashtanga Nighantu (complete, 408 verses)","अष्टाङ्गनिघण्टुः",recs,
-        " Single-page text filed as one chapter; verse halves numbered (n.1)/(n.2) in source; verse 383 absent in source (407 records, numbering to 408).")
+        " Single-page text filed as one chapter; verse halves numbered (n.1)/(n.2) in source; verse 383 is a single line numbered (383.0) in source.")
     summary['AN']=(1,tot); print('AN',1,tot)
 
     # ---- Rasaratnakara khandas 1-3 ----
@@ -307,7 +317,10 @@ def main():
                 buf.append(s); continue
             if in_fn and s in (']','॥]'):
                 buf.append(']'); in_fn=False; continue
-            if re.fullmatch(r'[०-९]+',s):
+            mrh=re.match(r'\{\{rh\|left=(.+?)\|right=([०-९]+)\s*$',s)
+            if mrh:
+                buf.append(mrh.group(1).strip()); s=mrh.group(2)
+            if re.fullmatch(r'[०-९]+|[0-9]+',s):
                 if buf:
                     # footnote markers [ n ] inside buf
                     joined=' '.join(buf)
@@ -318,6 +331,13 @@ def main():
                     if fns:
                         pending.append(f"Footnote marker(s) {', '.join(fns)} in source; footnote text not imported.")
                         joined=re.sub(r'\s*\[\s*[०-९]+\s*\]\s*',' ',joined).strip()
+                    while items and items[-1][0] and str(s.translate(DEV)).isdigit() and int(s.translate(DEV))==int(items[-1][0])+2 and joined.count('।')>=2:
+                        # unnumbered sutra merged before this numbered one (e.g. 16.11)
+                        parts=joined.split('।',1)
+                        if len(parts[0])>25 and parts[1].strip():
+                            items.append((None,[parts[0].strip()+' ।'],pending+['Unnumbered sutra in source between numbered sutras; sequence position retained.']))
+                            pending=[]; joined=parts[1].strip(); break
+                        break
                     items.append((s.translate(DEV),[joined],pending)); pending,buf=[],[]
                 continue
             if s in ('[',']') or re.fullmatch(r'\[\s*[०-९]+\s*\]',s):

@@ -186,7 +186,7 @@ test('Manifest contains Brihat Trayi + Phase 2 Ashtanga Sangraha/Madhava Nidana/
   assert.equal(m.granthas[9].total_chapters, 109);
   assert.equal(m.granthas[9].phase, 2);
   assert.equal(m.granthas[9].sthanas.reduce((a, s) => a + s.available_chapters, 0), 109);
-  assert.equal(m.granthas[9].sthanas.reduce((a, s) => a + s.chapters.reduce((x, c) => x + c.verse_count, 0), 0), 10308);
+  assert.equal(m.granthas[9].sthanas.reduce((a, s) => a + s.chapters.reduce((x, c) => x + c.verse_count, 0), 0), 10204);
 });
 
 test('Ashtanga Hridaya Sutrasthana 1 is a complete draft chapter (sample replaced, batch 58)', () => {
@@ -1504,9 +1504,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.50.0 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.50.1 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.50.0');
+  assert.equal(exp.app_version, '3.50.1');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2072,13 +2072,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.50.0) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.50.1) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.50.0');
+  assert.equal(dbMod.APP_VERSION, '3.50.1');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2315,20 +2315,20 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.50.0 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
+await test('v3.50.1 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.50.0');
+  assert.equal(pkg.version, '3.50.1');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(swSrc.includes('./assets/js/study-tools.js'), 'sw.js must precache study-tools.js');
   assert.ok(!pkg.licenseNote.includes('Charaka provenance pending'), 'stale licenseNote removed');
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-  assert.ok(readme.includes('1,401 chapters') && readme.includes('86,740'));
-  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.50.0'));
+  assert.ok(readme.includes('1,401 chapters') && readme.includes('86,640'));
+  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.50.1'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -2915,7 +2915,7 @@ await test('Commentary layer: Chakrapani all CS chapters + Arunadatta all AH cha
   assert.equal(chaptersBy.vachaspati, 69, 'Atankadarpana extant on 69 Madhava chapters in eTexts edition');
   const mulaVerses = manifest.granthas.flatMap((g) => g.sthanas.flatMap((s) => s.chapters))
     .reduce((a, c) => a + c.verse_count, 0);
-  assert.equal(mulaVerses, 86740, 'commentary must not inflate mula total');
+  assert.equal(mulaVerses, 86640, 'commentary must not inflate mula total');
   for (const meta of manifest.commentaries) {
     const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', meta.path), 'utf8'));
     assert.equal(doc.layer, 'commentary');
@@ -3469,7 +3469,7 @@ await testAsync('Exam Heat Map v3.47.2: unique-ID deduplication, exam & multi-ye
   assert.ok(practiceJs.includes('data-hm-year=') && practiceJs.includes('data-hm-exam='));
 });
 
-await testAsync('Phase 3 & 4 v3.50.0: SM-2 cloze recall masking, non-mutation & Charaka tap-a-word glosses', async () => {
+await testAsync('Phase 3 & 4 v3.50.1: SM-2 cloze recall masking, non-mutation & Charaka tap-a-word glosses', async () => {
   const {
     makeShlokaSrKey,
     buildClozeSegments,
@@ -3573,7 +3573,7 @@ await testAsync('Phase 3 & 4 v3.50.0: SM-2 cloze recall masking, non-mutation & 
   assert.ok(readingCss.includes('prefers-reduced-motion: reduce') && readingCss.includes('.cloze-seg.masked'));
 });
 
-await testAsync('Practise hub v3.50.0: daily/challenge determinism, mastery, readiness, bot, plan', async () => {
+await testAsync('Practise hub v3.50.1: daily/challenge determinism, mastery, readiness, bot, plan', async () => {
   const px = await import('../assets/js/practise-extras.js');
   const qs = Array.from({length: 60}, (_, i) => ({
     id: `Q${i}`, subject: i % 2 ? 'shalya' : 'kaya', status: i === 59 ? 'retired' : 'draft',
@@ -3611,7 +3611,7 @@ await testAsync('Practise hub v3.50.0: daily/challenge determinism, mastery, rea
   const ui = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(ui.includes('wirePractiseExtras') && ui.includes('data-qb-star-q'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.0'));
+  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.1'));
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

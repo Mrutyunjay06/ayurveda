@@ -40,3 +40,10 @@ Converter: `scripts/import-wikisource-batch2.py` (raw staged in `/tmp/ws-batch2`
 - Library: Ashtanga Nighantu in Nighantus group; Ayurvedasutram no longer
   partial; Rasaratnakara remains partial (Mantra khanda).
 - Open PR #94 (PYQ linker, scripts/docs only) untouched, no conflict.
+
+## Correction v3.50.1 (same day, post-merge audit vs independent inspection)
+Independent per-chapter inspection found parser defects in v3.50.0, fixed in converter and re-imported:
+- Bhavaprakasha: chapter intro lines (अथ …ाधिकारः N, incl. no-अथ variants) and colophons (इति …ाधिकारः, सम्पूर्णः, two-line) were emitted as verses; unspaced verse numbers (रसानुगाः३) were missed. BP new 7,994 -> 7,890; BP total 10,308 -> 10,204. Residual vs inspection estimate: PU.2/PA.6 duplicate numbers are genuine source duplicates kept verbatim; MA.15 verse 4 absent in source numbering.
+- Ashtanga Nighantu: verse 383 single line (383.0) recovered: 407 -> 408.
+- Ayurvedasutram: 14.6 (ASCII number), 14.66 (unclosed rh template), 16.11 (unnumbered) recovered: 6-16 = 861, total 1,321.
+- Corpus total: 86,740 -> 86,640 draft, 0 verified. Validator PASS, 64 tests.

@@ -78,7 +78,7 @@ AI-generated draft translations, or starter Question Bank items.
 - **Translations (`4,217` `en` entries):** Migrated verbatim by canonical ID as `AI-generated draft` (`0` human or CSO translations copied). Print/SARIT drift review tracked in [`docs/charaka-translation-drift-report.md`](charaka-translation-drift-report.md): **`29` retained `major_drift`** entries hidden in UI pending re-translation/collation (`47` of `76` cleared on manual recheck; `CS.CI.3.188` cured in PR #66) and **`587` minor-drift** entries remain visible drafts.
 
 ## 3. Verification Status (Corpus & Q-Bank)
-- **All `86,740` shlokas/records** across `1,401` chapters (`22` texts) remain strictly `verification_status: "draft"` (`0` `"verified"`).
+- **All `86,640` shlokas/records** across `1,401` chapters (`22` texts) remain strictly `verification_status: "draft"` (`0` `"verified"`).
 - **All `15,324` commentary records** across `494` files (`14,866` mapped, `458` unmapped) remain `verification_status: "draft"` (`0` `"verified"`).
 - **All `6,491` Q-Bank items** across `64` shards remain unverified (`0` `"verified"`): `6,173` draft, `125` disputed, `193` retired (`6,472` `ai_assisted`, `19` `human` schema placeholder; `556` linked to canonical `shloka_refs`).
 

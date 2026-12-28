@@ -3218,4 +3218,62 @@ await test('Charaka drift flags preserve all 4,217 en translations, validate sch
   assert.ok(appJs.includes("['Drift Flag', driftLabel]"), 'info sheet surfaces drift flag');
 });
 
+await testAsync('Practice tab: concurrent Q-Bank loading, partial-load tracking & stale-route guard', async () => {
+  const { loadAllQuestions } = await import('../assets/js/qbank.js');
+  const origFetch = globalThis.fetch;
+  let inFlight = 0;
+  let maxInFlight = 0;
+  try {
+    globalThis.fetch = async (url) => {
+      const s = String(url);
+      if (s.endsWith('/data/qbank/manifest.json')) {
+        return {
+          ok: true,
+          json: async () => ({
+            shards: [
+              { path: 'qbank/t/s1.json', sha256: '1' },
+              { path: 'qbank/t/s2.json', sha256: '2' },
+              { path: 'qbank/t/s3.json', sha256: '3' },
+              { path: 'qbank/t/s4.json', sha256: '4' },
+            ],
+          }),
+        };
+      }
+      inFlight += 1;
+      maxInFlight = Math.max(maxInFlight, inFlight);
+      await new Promise((r) => setTimeout(r, 20));
+      inFlight -= 1;
+      if (s.includes('s3.json')) {
+        return { ok: false, status: 503, json: async () => ({}) };
+      }
+      const id = s.match(/s(\d)\.json/)[1];
+      return {
+        ok: true,
+        json: async () => ({ questions: [{ id: `Q.${id}` }] }),
+      };
+    };
+
+    const res = await loadAllQuestions({ forceRefresh: true, concurrency: 4 });
+    assert.ok(maxInFlight >= 2, `expected concurrent shard fetches, got maxInFlight=${maxInFlight}`);
+    assert.equal(res.totalShards, 4);
+    assert.equal(res.loadedShards, 3);
+    assert.equal(res.isComplete, false, 'missing shard must mark load incomplete');
+    assert.deepEqual(
+      res.questions.map((q) => q.id),
+      ['Q.1', 'Q.2', 'Q.4'],
+      'concurrent load must preserve manifest shard order'
+    );
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+
+  const practiceJs = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+  assert.ok(practiceJs.includes('Loading question bank…'), 'Practice renders immediate loading state');
+  assert.ok(practiceJs.includes('if (!isActive()) return;'), 'Practice guards against stale async route overwrite');
+  assert.ok(practiceJs.includes('allQuestionsComplete'), 'Practice does not permanently pin partial shard loads');
+
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appJs.includes('let routeRenderSeq = 0;') && appJs.includes("isActive: () => seq === routeRenderSeq && parseRoute().view === 'practice'"));
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

@@ -34,20 +34,43 @@ export async function loadQBankShard(shardPath, sha256 = null) {
   return data;
 }
 
-export async function loadAllQuestions({ forceRefresh = false } = {}) {
+export async function loadAllQuestions({ forceRefresh = false, concurrency = 8 } = {}) {
   const manifest = await loadQBankManifest({ forceRefresh });
-  const questions = [];
-  for (const shardMeta of manifest.shards || []) {
-    try {
-      const shard = await loadQBankShard(shardMeta.path, shardMeta.sha256);
-      for (const q of shard.questions || []) {
-        questions.push(q);
+  const shards = manifest.shards || [];
+  const results = new Array(shards.length);
+  let loadedShards = 0;
+  let nextIdx = 0;
+  const workerCount = Math.max(1, Math.min(concurrency, shards.length || 1));
+
+  async function worker() {
+    while (nextIdx < shards.length) {
+      const i = nextIdx++;
+      const shardMeta = shards[i];
+      try {
+        const shard = await loadQBankShard(shardMeta.path, shardMeta.sha256);
+        results[i] = shard.questions || [];
+        loadedShards += 1;
+      } catch {
+        // Skip uncached shards gracefully while offline
+        results[i] = [];
       }
-    } catch {
-      // Skip uncached shards gracefully while offline
     }
   }
-  return { manifest, questions };
+
+  await Promise.all(Array.from({ length: workerCount }, () => worker()));
+  const questions = [];
+  for (const list of results) {
+    if (list) {
+      for (const q of list) questions.push(q);
+    }
+  }
+  return {
+    manifest,
+    questions,
+    loadedShards,
+    totalShards: shards.length,
+    isComplete: loadedShards === shards.length,
+  };
 }
 
 export async function cacheQBankOffline(onProgress) {

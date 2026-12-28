@@ -53,6 +53,9 @@ const MODE_LABELS = {
 const OPT_LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
 let allQuestionsCache = [];
+let allQuestionsComplete = false;
+let loadedShardCount = 0;
+let totalShardCount = 0;
 let qManifestCache = null;
 let timerHandle = null;
 let visibilityCleanup = null;
@@ -109,13 +112,22 @@ function shlokaRefToHash(ref, manifest) {
   return `#/read/${g.id}/${st.id}/${Number.parseInt(adhyayaStr, 10)}/${encodeURIComponent(ref)}`;
 }
 
-async function ensureQuestions() {
-  if (allQuestionsCache.length > 0 && qManifestCache) {
-    return { manifest: qManifestCache, questions: allQuestionsCache };
+async function ensureQuestions({ forceRefresh = false } = {}) {
+  if (!forceRefresh && allQuestionsComplete && allQuestionsCache.length > 0 && qManifestCache) {
+    return {
+      manifest: qManifestCache,
+      questions: allQuestionsCache,
+      loadedShards: loadedShardCount,
+      totalShards: totalShardCount,
+      isComplete: true,
+    };
   }
-  const loaded = await loadAllQuestions();
+  const loaded = await loadAllQuestions({ forceRefresh });
   qManifestCache = loaded.manifest;
   allQuestionsCache = loaded.questions;
+  loadedShardCount = loaded.loadedShards ?? (loaded.manifest?.shards?.length || 0);
+  totalShardCount = loaded.totalShards ?? (loaded.manifest?.shards?.length || 0);
+  allQuestionsComplete = loaded.isComplete ?? loadedShardCount === totalShardCount;
   return loaded;
 }
 
@@ -180,17 +192,36 @@ export async function renderPracticeHub({
   renderStatusStrip,
   wireStatusStrip,
   continueReading = null,
+  isActive = () => true,
 }) {
   stopTimer();
+  if (!isActive()) return;
+  if (!allQuestionsComplete || allQuestionsCache.length === 0) {
+    appEl.innerHTML = `
+      ${renderStatusStrip()}
+      <section class="library-hero">
+        <h1 class="page-title">Practice</h1>
+      </section>
+      <div class="empty-state" role="status" aria-live="polite">
+        <p style="margin:0;color:var(--ink-muted);font-family:var(--font-mono);font-size:0.78rem;">Loading question bank…</p>
+      </div>
+    `;
+    wireStatusStrip();
+  }
   let qData;
   try {
     qData = await ensureQuestions();
   } catch (err) {
+    if (!isActive()) return;
     appEl.innerHTML = `<div class="empty-state"><h3>Q-Bank failed to load</h3><p>${escapeHtml(err.message)}</p></div>`;
     return;
   }
+  if (!isActive()) return;
 
   const { questions, manifest: qManifest } = qData;
+  const qLoadedShards = qData.loadedShards ?? qManifest.shards.length;
+  const qTotalShards = qData.totalShards ?? qManifest.shards.length;
+  const qIsPartial = qTotalShards > 0 && qLoadedShards < qTotalShards;
   const [attempts, mistakes, dueSr, mnemonics, activeMock] = await Promise.all([
     getAll('attempt_history'),
     getAll('mistake_bank'),
@@ -198,6 +229,7 @@ export async function renderPracticeHub({
     getAll('mnemonics'),
     loadActiveMockSession(),
   ]);
+  if (!isActive()) return;
 
   const activeMistakes = mistakes.filter((m) => m.status === 'active');
   const activeMnemonics = mnemonics.filter(isActiveRecord);
@@ -212,6 +244,12 @@ export async function renderPracticeHub({
     examTrack: presetKey,
     excludeAiAssisted: settings.excludeAiAssisted,
   }).length;
+
+  const qbankNoticeHtml = qIsPartial
+    ? `<div class="status-strip offline" style="flex-wrap:wrap;margin-bottom:1.1rem;" role="status">
+         <span><span class="status-dot"></span><strong>${questions.length === 0 ? 'Question bank not cached offline.' : `Partial question bank (${qLoadedShards}/${qTotalShards} files loaded).`}</strong> Connect and tap <em>Cache Q-Bank Offline</em> below to store all questions locally.</span>
+       </div>`
+    : '';
 
   const resumeBannerHtml = activeMock && Array.isArray(activeMock.responses)
     ? (() => {
@@ -243,6 +281,7 @@ export async function renderPracticeHub({
       </div>
     </section>
 
+    ${qbankNoticeHtml}
     ${resumeBannerHtml}
 
     <section class="dash-grid" aria-label="Study next">
@@ -504,6 +543,13 @@ export async function renderPracticeHub({
     const res = await cacheQBankOffline();
     btn.textContent = `Cached ${res.cached}/${res.total}`;
     showToast(`Cached ${res.cached} Q-Bank shard(s) offline.`);
+    if (res.cached > 0 && (qIsPartial || !allQuestionsComplete)) {
+      allQuestionsComplete = false;
+      allQuestionsCache = [];
+      if (isActive()) {
+        renderPracticeHub({ appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip, continueReading, isActive });
+      }
+    }
   });
 
   const launchArgs = { appEl, manifest, settings, navigate, openSheet, closeSheet, showToast, renderStatusStrip, wireStatusStrip };

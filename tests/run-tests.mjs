@@ -2335,7 +2335,7 @@ await test('v3.50.3 parity: package.json, README, Android contract, a11y, COMMEN
   assert.ok(contract.includes('pyq_occurrences_json') && contract.includes('"modern"'));
   assert.ok(contract.includes('original_correct_index') && contract.includes('Offline Packs'));
   assert.ok(contract.includes('pre_log_state') && contract.includes('ayurveda-commentary-v1'));
-  assert.ok(contract.includes('6,491'));
+  assert.ok(contract.includes('14,991') && contract.includes('139') && contract.includes('`22` texts'));
 
   const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.ok(!/<main[^>]*aria-live=/.test(indexHtml), '<main> must not carry aria-live="polite"');
@@ -2346,7 +2346,7 @@ await test('v3.50.3 parity: package.json, README, Android contract, a11y, COMMEN
   assert.ok(appJs.includes('Cakrapāṇidatta on Charaka'), 'Tika empty state lists all commentary sets');
 
   const notice = fs.readFileSync(path.join(ROOT, 'NOTICE'), 'utf8');
-  assert.ok(notice.includes('22 Texts') && notice.includes('64 Shards, 6,491 Items') && notice.includes('LICENCE CLARIFICATION PENDING'));
+  assert.ok(notice.includes('22 Texts') && notice.includes('139 Shards, 14,991 Items') && notice.includes('LICENCE CLARIFICATION PENDING'));
 
   const rootReports = fs.readdirSync(ROOT).filter((f) => /^CORPUS-BATCH-.*\.md$/.test(f));
   const archivedReports = fs.readdirSync(path.join(ROOT, 'docs/reports')).filter((f) => /^CORPUS-BATCH-.*\.md$/.test(f));
@@ -3822,10 +3822,10 @@ await testAsync('Stage 2B: AH.KS vs KS.* anchored parsing/grouping, AN sorting, 
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 
-  // 5) Live checkDocCounts passes (warnings allowed, non-blocking; stale KS claim resolved in Stage 2C)
+  // 5) Live checkDocCounts passes with 0 doc drift warnings after Stage 2D sync
   const liveDocs = checkDocCounts({ rootDir: ROOT });
   assert.equal(liveDocs.ok, true, liveDocs.errors.join('; '));
-  assert.ok(!liveDocs.warnings.some((w) => w.includes('Kashyapa Samhita is not in the corpus')));
+  assert.equal(liveDocs.warnings.length, 0, `Unexpected doc drift warnings: ${liveDocs.warnings.join('; ')}`);
 
   // 6) Workflow runs both scripts and excludes docs/audits/**
   const wf = fs.readFileSync(path.join(ROOT, '.github/workflows/validate-corpus.yml'), 'utf8');

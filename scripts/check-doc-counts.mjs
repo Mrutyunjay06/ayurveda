@@ -102,7 +102,7 @@ export function checkDocCounts({ rootDir = ROOT } = {}) {
   const staleQbankChecks = [
     ['docs/LICENSING.md', /64\s+shards|6,491\s+items/i],
     ['NOTICE', /64\s+Shards|6,491\s+Items/i],
-    ['docs/android-corpus-contract.md', /`21`\s+texts|64.*Q-Bank shards|6,491/i],
+    ['docs/android-corpus-contract.md', /`21`\s+texts|\b64\s+Q-Bank shards|\b6,491\b/i],
     ['docs/pyq-verse-linking.md', /6,491\s+questions|64\s+shards/i],
   ];
   for (const [rel, re] of staleQbankChecks) {

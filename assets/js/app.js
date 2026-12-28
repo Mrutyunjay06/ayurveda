@@ -2377,7 +2377,10 @@ function openLocalTranslationSheet(shloka, onSaved) {
 }
 
 /* ---- Route Dispatcher ---- */
+let routeRenderSeq = 0;
+
 async function renderRoute() {
+  const seq = ++routeRenderSeq;
   cleanupPracticeTimer();
   const route = parseRoute();
   if (route.view === 'library') renderLibrary(route);
@@ -2395,6 +2398,7 @@ async function renderRoute() {
       showToast,
       renderStatusStrip,
       wireStatusStrip,
+      isActive: () => seq === routeRenderSeq && parseRoute().view === 'practice',
       continueReading: state.recents[0]
         ? {
             hash: `#/read/${state.recents[0].grantha}/${state.recents[0].sthana}/${state.recents[0].adhyaya}/${encodeURIComponent(state.recents[0].id)}`,
@@ -2406,7 +2410,9 @@ async function renderRoute() {
   } else if (route.view === 'bookmarks') await renderSaved();
   else if (route.view === 'notes') await renderNotes();
   else if (route.view === 'settings') await renderSettings();
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (seq === routeRenderSeq) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 }
 
 /* ---- Boot ---- */

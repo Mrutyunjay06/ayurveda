@@ -85,16 +85,46 @@ def main():
             assert nav_labels == ["Library", "Practice", "You"], f"Unexpected nav labels: {nav_labels}"
             print("PASS  3-tab bottom nav (Library, Practice, You)")
 
-            # 3) Library is grouped texts only; study-next cards live in Practice
+            # 3) Library is grouped texts only; click Practice tab directly and verify mount
             body_text = page.locator("main#app").inner_text().upper()
             assert "CONTINUE READING" not in body_text, "Library must not carry dashboard cards"
             assert "BRIHAT TRAYI" in body_text, "Library grouping missing"
-            page.goto(f"{base_url}/#/practice", wait_until="domcontentloaded")
-            page.wait_for_selector("#dash-continue")
+            page.locator('.nav-item[data-nav="practice"]').click()
+            page.wait_for_selector("#dash-continue", timeout=20000)
             body_text = page.locator("main#app").inner_text().upper()
             for label in ("Continue Reading", "Daily Set", "Weak / Revision Queue"):
                 assert label.upper() in body_text, f"Missing study-next card: {label}"
-            print("PASS  Library texts-only; Practice study-next strip renders")
+            for mode_id in ("#mode-micro", "#mode-drill", "#mode-pyq", "#mode-sprint", "#mode-mock", "#mode-revision"):
+                assert page.locator(mode_id).is_visible(), f"Missing Practice mode card: {mode_id}"
+            assert "not cached offline" not in body_text.lower(), "Expected Q-Bank shards to load online"
+            print("PASS  Library texts-only; Practice tab click mounts study-next strip & all 6 modes")
+
+            # 3b) Rapid tab-switch race regression: slow Practice load must not overwrite You
+            race_ctx = browser.new_context(service_workers="allow")
+            race_ctx.route("**/*", block_external)
+
+            def delay_qbank(route):
+                import time
+                url = route.request.url
+                if url.startswith("http://127.0.0.1") and "/data/qbank/" in url and not url.endswith("manifest.json"):
+                    time.sleep(0.03)
+                block_external(route)
+
+            race_ctx.route("**/data/qbank/**", delay_qbank)
+            race_page = race_ctx.new_page()
+            race_page.set_default_timeout(15000)
+            race_page.on("pageerror", lambda err: page_errors.append(f"race: {err}"))
+            race_page.goto(base_url, wait_until="load")
+            race_page.wait_for_selector('.nav-item[data-nav="practice"]')
+            race_page.locator('.nav-item[data-nav="practice"]').click()
+            race_page.wait_for_timeout(120)
+            race_page.locator('.nav-item[data-nav="settings"]').click()
+            race_page.wait_for_selector('[data-you-tab="saved"]')
+            race_page.wait_for_timeout(1500)
+            assert race_page.url.endswith("#/settings"), f"Expected #/settings after rapid switch, got {race_page.url}"
+            assert race_page.locator('[data-you-tab="saved"]').is_visible(), "Late Practice load overwrote You hub"
+            race_ctx.close()
+            print("PASS  Practice -> You rapid switch does not overwrite You hub")
 
             # 4) Reader drawer (Translation / Tika / Linked questions; source behind info sheet)
             page.goto(f"{base_url}/#/read/charaka/sutrasthana/1", wait_until="domcontentloaded")

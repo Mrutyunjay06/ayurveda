@@ -12,10 +12,24 @@ export const CONTEXT_DRAWER_TABS = Object.freeze(['commentary', 'pyqs', 'gloss',
 
 const DANDA_ONLY_RE = /^[।॥]+$/;
 const DANDA_GLUE_MAX_WORD_LEN = 42;
+const VISARGA = '\u0903';
+
+/**
+ * Splits a trailing visarga (ः U+0903) into its own inline presentation span
+ * (.skt-visarga) while keeping it inside the same shaping run as the preceding
+ * syllable so HarfBuzz never inserts a dotted circle (◌ U+25CC).
+ */
+function formatWordInnerHtml(text) {
+  if (text.length >= 2 && text.endsWith(VISARGA)) {
+    return `<span class="skt-word-stem">${escapeHtml(text.slice(0, -1))}</span><span class="skt-visarga">${VISARGA}</span>`;
+  }
+  return escapeHtml(text);
+}
 
 /**
  * Wraps Devanagari danda tokens (। U+0964, ॥ U+0965) in isolated presentation
- * spans without altering stored text or injecting non-breaking spaces.
+ * spans and trailing visargas (ः U+0903) in inline .skt-visarga spans without
+ * altering stored text or injecting non-breaking/zero-width spaces.
  * Glues a short preceding word + optional space + danda via .skt-danda-group
  * so dandas never wrap onto orphan lines, while leaving ultra-long prose
  * compounds (>42 code units, e.g. AS.SU.18.24) free to wrap safely.
@@ -26,8 +40,8 @@ export function renderSanskritLineHtml(lineText, verseId = '', { clickable = tru
 
   const renderWord = (text) =>
     clickable
-      ? `<button type="button" class="skt-word" data-gloss-word="${escapeHtml(text)}" data-gloss-verse="${escapeHtml(verseId)}">${escapeHtml(text)}</button>`
-      : escapeHtml(text);
+      ? `<button type="button" class="skt-word" data-gloss-word="${escapeHtml(text)}" data-gloss-verse="${escapeHtml(verseId)}">${formatWordInnerHtml(text)}</button>`
+      : formatWordInnerHtml(text);
 
   const out = [];
   for (let i = 0; i < tokens.length; i++) {

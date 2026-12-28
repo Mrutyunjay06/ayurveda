@@ -298,21 +298,40 @@ def main():
             assert page.locator("[data-iast]").count() == 0, "IAST must hide again when toggled off"
             print("PASS  IAST toggle default off, verse+tika on, persists reload/chapter, sticky off")
 
-            # 4c) AH.SU.4.2 visarga/danda isolation (desktop + 390px mobile, reduced motion)
-            for label, vp in (("desktop", {"width": 1280, "height": 800}), ("mobile", {"width": 390, "height": 844})):
+            # 4c) AH.SU.4.2 visarga/danda isolation (light & dark, desktop + 390px mobile, reduced motion)
+            for label, vp, scheme in (
+                ("desktop-light", {"width": 1280, "height": 800}, "light"),
+                ("desktop-dark", {"width": 1280, "height": 800}, "dark"),
+                ("mobile-light", {"width": 390, "height": 844}, "light"),
+                ("mobile-dark", {"width": 390, "height": 844}, "dark"),
+            ):
                 page.set_viewport_size(vp)
-                page.emulate_media(reduced_motion="reduce")
+                page.emulate_media(reduced_motion="reduce", color_scheme=scheme)
                 card42 = page.locator('[data-verse-id="AH.SU.4.2"]')
                 card42.wait_for(state="visible")
                 metrics = page.evaluate("""() => {
                   const card = document.querySelector('[data-verse-id="AH.SU.4.2"]');
                   const dev = card.querySelector('.shloka-devanagari');
                   const dandas = [...dev.querySelectorAll('.skt-danda')];
+                  const visargas = [...dev.querySelectorAll('.skt-visarga')];
                   const groups = [...dev.querySelectorAll('.skt-danda-group')];
                   const lastBtn = [...dev.querySelectorAll('.skt-word')].at(-1);
                   const dandaStats = dandas.map((d) => {
-                    const r = d.getBoundingClientRect();
-                    return { text: d.textContent, bg: getComputedStyle(d).backgroundColor, top: Math.round(r.top), bottom: Math.round(r.bottom) };
+                    const cs = getComputedStyle(d);
+                    return { text: d.textContent, bg: cs.backgroundColor, borderTop: cs.borderTopStyle, textDeco: cs.textDecorationLine };
+                  });
+                  const visargaStats = visargas.map((v) => {
+                    const cs = getComputedStyle(v);
+                    return {
+                      text: v.textContent,
+                      display: cs.display,
+                      padding: cs.padding,
+                      margin: cs.margin,
+                      bidi: cs.unicodeBidi,
+                      bg: cs.backgroundColor,
+                      borderTop: cs.borderTopStyle,
+                      textDeco: cs.textDecorationLine,
+                    };
                   });
                   const groupStats = groups.map((g) => {
                     const btn = g.querySelector('.skt-word');
@@ -329,25 +348,36 @@ def main():
                     text: dev.textContent,
                     scrollOverflow: dev.scrollWidth - dev.clientWidth,
                     dandaStats,
+                    visargaStats,
                     groupStats,
                     lastWord: lastBtn?.dataset.glossWord || null,
-                    hasNbsp: dev.textContent.includes('\\u00a0'),
+                    hasBadChars: /[\\u00a0\\u200c\\u200d\\u25cc]/.test(dev.textContent),
                   };
                 }""")
-                assert not metrics["hasNbsp"], f"{label}: must not inject non-breaking spaces"
+                assert not metrics["hasBadChars"], f"{label}: must not inject NBSP/ZWNJ/ZWJ/dotted-circle"
                 assert metrics["text"] == "अधोवातस्य रोधेन गुल्मोदावर्तरुक्क्लमाः ।\nवातमूत्रशकृत्सङ्गदृष्ट्यग्निवधहृद्गदाः ॥", f"{label}: altered verse text: {metrics['text']!r}"
                 assert len(metrics["dandaStats"]) == 2 and [d["text"] for d in metrics["dandaStats"]] == ["।", "॥"]
-                assert all(d["bg"] == "rgba(0, 0, 0, 0)" for d in metrics["dandaStats"]), f"{label}: danda must stay unhighlighted"
+                assert all(d["bg"] == "rgba(0, 0, 0, 0)" and d["borderTop"] == "none" and d["textDeco"] == "none" for d in metrics["dandaStats"]), f"{label}: danda must stay unhighlighted without top bar"
+                assert len(metrics["visargaStats"]) == 2 and all(v["text"] == "ः" for v in metrics["visargaStats"]), f"{label}: expected 2 .skt-visarga spans"
+                for v in metrics["visargaStats"]:
+                    assert v["display"] == "inline", f"{label}: .skt-visarga must stay display:inline (no U+25CC dotted circle)"
+                    assert v["padding"] == "0px" and v["margin"] == "0px", f"{label}: .skt-visarga must have zero padding/margin"
+                    assert v["bidi"] != "isolate", f"{label}: .skt-visarga must not set unicode-bidi:isolate"
+                    assert v["bg"] == "rgba(0, 0, 0, 0)" and v["borderTop"] == "none" and v["textDeco"] == "none"
                 assert all(g["sameLine"] for g in metrics["groupStats"]), f"{label}: orphan danda detected: {metrics['groupStats']}"
                 assert metrics["scrollOverflow"] <= 1, f"{label}: horizontal overflow {metrics['scrollOverflow']}px"
                 assert metrics["lastWord"] == "वातमूत्रशकृत्सङ्गदृष्ट्यग्निवधहृद्गदाः"
-                # Hover last word ending in visarga and verify danda remains transparent and separated
+                # Hover last word ending in visarga and verify danda & visarga stay transparent and un-bordered
                 card42.locator('.skt-word').last.hover()
-                after_hover = page.evaluate("""() => [...document.querySelectorAll('[data-verse-id="AH.SU.4.2"] .skt-danda')].map(d => getComputedStyle(d).backgroundColor)""")
-                assert all(bg == "rgba(0, 0, 0, 0)" for bg in after_hover), f"{label}: hover leaked onto danda: {after_hover}"
+                after_hover = page.evaluate("""() => ({
+                  dandas: [...document.querySelectorAll('[data-verse-id="AH.SU.4.2"] .skt-danda')].map(d => getComputedStyle(d).backgroundColor),
+                  visargas: [...document.querySelectorAll('[data-verse-id="AH.SU.4.2"] .skt-visarga')].map(v => getComputedStyle(v).backgroundColor),
+                })""")
+                assert all(bg == "rgba(0, 0, 0, 0)" for bg in after_hover["dandas"]), f"{label}: hover leaked onto danda: {after_hover}"
+                assert all(bg == "rgba(0, 0, 0, 0)" for bg in after_hover["visargas"]), f"{label}: hover painted visarga span: {after_hover}"
             page.set_viewport_size({"width": 1280, "height": 720})
-            page.emulate_media(reduced_motion="no-preference")
-            print("PASS  AH.SU.4.2 visarga/danda isolation (desktop & 390px mobile, reduced motion)")
+            page.emulate_media(reduced_motion="no-preference", color_scheme="light")
+            print("PASS  AH.SU.4.2 visarga/danda boundary isolation (light & dark, desktop & 390px mobile, reduced motion)")
 
             # 5) Diacritic-insensitive 'dirgha' search
             page.goto(f"{base_url}/#/sthana/charaka/sutrasthana", wait_until="domcontentloaded")

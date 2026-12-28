@@ -2590,7 +2590,7 @@ function openNoteSheet(shloka, chapter, onSaved) {
   const existing = state.notes.get(shloka.id)?.body || '';
   openSheet(
     `Study Note · ${shloka.id}`,
-    `<div style="font-family:var(--font-shloka);color:var(--ink-secondary);margin-bottom:0.75rem;font-size:1.05rem;">${escapeHtml(shloka.sanskrit_devanagari)}</div>
+    `<div style="font-family:var(--font-shloka);color:var(--ink-secondary);margin-bottom:0.75rem;font-size:1.05rem;">${isolateDandaHtml(shloka.sanskrit_devanagari)}</div>
      <textarea id="note-editor" class="note-textarea" placeholder="Write personal glosses, cross-references, or clinical notes…">${escapeHtml(existing)}</textarea>
      <div class="row-between" style="margin-top:0.9rem;">
        ${existing ? '<button type="button" class="btn ghost sm" id="note-delete">Delete Note</button>' : '<span></span>'}

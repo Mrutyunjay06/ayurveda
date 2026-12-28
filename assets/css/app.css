@@ -1453,3 +1453,151 @@ details.grantha-group .grantha-group-pills { padding: 0.45rem 0 0.35rem; }
     animation: none;
   }
 }
+
+/* ---- Exam Heat Map (Unique Linked PYQs with Exam & Multi-Year Filters) ---- */
+.hm-section {
+  margin-top: 1.5rem;
+}
+
+.hm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.hm-note {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.hm-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.hm-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.hm-filter-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  min-width: 3.1rem;
+}
+
+.hm-chip {
+  border: 1px solid var(--hairline);
+  background: var(--surface-elevated);
+  color: var(--ink-secondary);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 30px;
+}
+
+.hm-chip.active {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.hm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.hm-row {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  overflow: hidden;
+}
+
+.hm-summary {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+}
+
+.hm-summary::-webkit-details-marker {
+  display: none;
+}
+
+.hm-summary:hover {
+  background: var(--surface);
+}
+
+.hm-summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.hm-ch-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.hm-ch-title {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.hm-bar-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.hm-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.hm-body {
+  border-top: 1px solid var(--hairline);
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.hm-verse-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+}

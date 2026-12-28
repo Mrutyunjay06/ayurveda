@@ -278,6 +278,218 @@ export function groupQuestions(questions, { groupBy = 'samhita', linkFilter = 'a
   return Array.from(map.values());
 }
 
+export const HEATMAP_EXAM_KEYS = Object.freeze(['aiapget', 'bhu-ret', 'state-psc', 'ugc-net', 'upsc']);
+export const UNDATED_YEAR_KEY = 'undated';
+
+export function getQuestionExamKey(question) {
+  return normalizeExamKey(question);
+}
+
+export function getQuestionYearKey(question) {
+  const raw = question?.year;
+  if (raw === null || raw === undefined || raw === '') return UNDATED_YEAR_KEY;
+  const n = Number(raw);
+  if (Number.isInteger(n) && n >= 1900 && n <= 2200) return String(n);
+  return UNDATED_YEAR_KEY;
+}
+
+export function getQuestionShlokaRefList(question) {
+  const refs = question?.shloka_refs;
+  if (!Array.isArray(refs)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of refs) {
+    const raw = typeof item === 'string' ? item : item?.ref || item?.id || item?.shloka_ref;
+    if (typeof raw !== 'string') continue;
+    const trimmed = raw.trim();
+    if (!trimmed || seen.has(trimmed)) continue;
+    seen.add(trimmed);
+    out.push(trimmed);
+  }
+  return out;
+}
+
+function getSthanaDisplayTitle(granthaCode, sthanaCode, manifest = null) {
+  if (manifest?.granthas) {
+    const g = manifest.granthas.find((item) => item.code === granthaCode);
+    const st = g?.sthanas?.find((s) => s.code === sthanaCode);
+    if (st?.title_en) return st.title_en;
+  }
+  return sthanaCode;
+}
+
+function normalizeYearSet(years) {
+  if (!years) return null;
+  const raw = years instanceof Set ? [...years] : Array.isArray(years) ? years : [years];
+  const cleaned = raw
+    .map((y) => {
+      if (y === null || y === undefined || y === '') return '';
+      const s = String(y).trim().toLowerCase();
+      return s === 'undated' || s === 'unknown' ? UNDATED_YEAR_KEY : s;
+    })
+    .filter(Boolean);
+  return cleaned.length > 0 ? new Set(cleaned) : null;
+}
+
+export function filterQuestionsByExamAndYears(questions, { exam = 'all', years = null } = {}) {
+  if (!Array.isArray(questions)) return [];
+  const normExam = exam && String(exam).toLowerCase() !== 'all'
+    ? String(exam).toLowerCase().replace(/[_\s]+/g, '-').replace(/^upsc-mo$/, 'upsc').replace(/^ugcnet$/, 'ugc-net')
+    : 'all';
+  const yearSet = normalizeYearSet(years);
+  if (normExam === 'all' && !yearSet) return questions.slice();
+  return questions.filter((q) => {
+    if (normExam !== 'all' && normalizeExamKey(q) !== normExam) return false;
+    if (yearSet && !yearSet.has(getQuestionYearKey(q))) return false;
+    return true;
+  });
+}
+
+export function getAvailableHeatMapFacets(questions) {
+  const examSet = new Set();
+  const numericYears = new Set();
+  let hasUndated = false;
+  for (const q of questions || []) {
+    examSet.add(normalizeExamKey(q));
+    const yk = getQuestionYearKey(q);
+    if (yk === UNDATED_YEAR_KEY) hasUndated = true;
+    else numericYears.add(Number(yk));
+  }
+  const orderedExams = HEATMAP_EXAM_KEYS.filter((k) => examSet.has(k));
+  for (const k of [...examSet].sort()) {
+    if (!orderedExams.includes(k)) orderedExams.push(k);
+  }
+  const years = [...numericYears].sort((a, b) => b - a).map(String);
+  if (hasUndated) years.push(UNDATED_YEAR_KEY);
+  return { exams: orderedExams, years };
+}
+
+/**
+ * Compute deduplicated Exam Heat Map counts using unique question IDs
+ * per (grantha, sthana, adhyaya) chapter bucket and per verse bucket so
+ * multi-link items (2+ shloka_refs or cross-method overlaps) never double-count.
+ */
+export function computeExamHeatMap(questions, { exam = 'all', years = null, manifest = null } = {}) {
+  const normExam = exam && String(exam).toLowerCase() !== 'all'
+    ? String(exam).toLowerCase().replace(/[_\s]+/g, '-').replace(/^upsc-mo$/, 'upsc').replace(/^ugcnet$/, 'ugc-net')
+    : 'all';
+  const yearSet = normalizeYearSet(years);
+  const filtered = filterQuestionsByExamAndYears(questions, { exam: normExam, years: yearSet });
+
+  const uniqueTotalIds = new Set();
+  const uniqueLinkedIds = new Set();
+  const chapterMap = new Map();
+
+  for (let i = 0; i < filtered.length; i++) {
+    const q = filtered[i];
+    const qid = typeof q?.id === 'string' && q.id.trim() ? q.id.trim() : `__idx_${i}`;
+    uniqueTotalIds.add(qid);
+
+    const refs = getQuestionShlokaRefList(q);
+    if (refs.length === 0) continue;
+
+    // Collect valid parsed refs for this question; deduplicate IDs per chapter and per verse
+    const validRefs = [];
+    for (const ref of refs) {
+      const parsed = parseShlokaRef(ref);
+      if (parsed && Number.isFinite(parsed.adhyaya)) {
+        validRefs.push(parsed);
+      }
+    }
+    if (validRefs.length === 0) continue;
+    uniqueLinkedIds.add(qid);
+
+    for (const parsed of validRefs) {
+      const chKey = `${parsed.granthaCode}.${parsed.sthanaCode}.${parsed.adhyaya}`;
+      let ch = chapterMap.get(chKey);
+      if (!ch) {
+        ch = {
+          key: chKey,
+          granthaCode: parsed.granthaCode,
+          granthaTitle: getGranthaDisplayTitle(parsed.granthaCode, manifest),
+          sthanaCode: parsed.sthanaCode,
+          sthanaTitle: getSthanaDisplayTitle(parsed.granthaCode, parsed.sthanaCode, manifest),
+          adhyaya: parsed.adhyaya,
+          questionIds: new Set(),
+          itemsById: new Map(),
+          verses: new Map(),
+        };
+        chapterMap.set(chKey, ch);
+      }
+      ch.questionIds.add(qid);
+      if (!ch.itemsById.has(qid)) ch.itemsById.set(qid, q);
+
+      let vSet = ch.verses.get(parsed.ref);
+      if (!vSet) {
+        vSet = new Set();
+        ch.verses.set(parsed.ref, vSet);
+      }
+      vSet.add(qid);
+    }
+  }
+
+  const chapters = [];
+  for (const ch of chapterMap.values()) {
+    const verses = Array.from(ch.verses.entries())
+      .map(([ref, idSet]) => ({ ref, count: idSet.size, questionIds: [...idSet].sort() }))
+      .sort((a, b) => {
+        if (b.count !== a.count) return b.count - a.count;
+        const pa = parseShlokaRef(a.ref);
+        const pb = parseShlokaRef(b.ref);
+        if (pa && pb) {
+          if (pa.verseNum !== pb.verseNum) return pa.verseNum - pb.verseNum;
+          if (pa.verseSubNum !== null && pb.verseSubNum !== null && pa.verseSubNum !== pb.verseSubNum) {
+            return pa.verseSubNum - pb.verseSubNum;
+          }
+        }
+        return a.ref.localeCompare(b.ref);
+      });
+
+    chapters.push({
+      key: ch.key,
+      granthaCode: ch.granthaCode,
+      granthaTitle: ch.granthaTitle,
+      sthanaCode: ch.sthanaCode,
+      sthanaTitle: ch.sthanaTitle,
+      adhyaya: ch.adhyaya,
+      count: ch.questionIds.size,
+      verseCount: verses.length,
+      topRef: verses[0]?.ref || null,
+      topRefCount: verses[0]?.count || 0,
+      verses,
+      items: Array.from(ch.itemsById.values()),
+    });
+  }
+
+  chapters.sort((a, b) => {
+    if (b.count !== a.count) return b.count - a.count;
+    const ga = getGranthaRank(a.granthaCode, manifest);
+    const gb = getGranthaRank(b.granthaCode, manifest);
+    if (ga !== gb) return ga - gb;
+    const sa = getSthanaRank(a.granthaCode, a.sthanaCode, manifest);
+    const sb = getSthanaRank(b.granthaCode, b.sthanaCode, manifest);
+    if (sa !== sb) return sa - sb;
+    if (a.adhyaya !== b.adhyaya) return a.adhyaya - b.adhyaya;
+    return a.key.localeCompare(b.key);
+  });
+
+  const yearFilter = yearSet ? [...yearSet].sort((a, b) => {
+    if (a === UNDATED_YEAR_KEY) return 1;
+    if (b === UNDATED_YEAR_KEY) return -1;
+    return Number(b) - Number(a);
+  }) : [];
+
+  return {
+    examFilter: normExam,
+    yearFilter,
+    totalQuestions: uniqueTotalIds.size,
+    linkedUniqueCount: uniqueLinkedIds.size,
+    unlinkedCount: uniqueTotalIds.size - uniqueLinkedIds.size,
+    chapterCount: chapters.length,
+    chapters,
+  };
+}
+
 export async function loadQBankManifest({ forceRefresh = false } = {}) {
   if (qManifestCache && !forceRefresh) return qManifestCache;
   const res = await fetch('./data/qbank/manifest.json', {

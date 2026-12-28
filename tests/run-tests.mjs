@@ -1497,9 +1497,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.47.1 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.47.2 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.47.1');
+  assert.equal(exp.app_version, '3.47.2');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2065,13 +2065,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.47.1) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.47.2) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.47.1');
+  assert.equal(dbMod.APP_VERSION, '3.47.2');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2308,19 +2308,19 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.47.1 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
+await test('v3.47.2 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.47.1');
+  assert.equal(pkg.version, '3.47.2');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(!pkg.licenseNote.includes('Charaka provenance pending'), 'stale licenseNote removed');
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,095 chapters') && readme.includes('67,753'));
-  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.47.1'));
+  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.47.2'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -3366,6 +3366,99 @@ await testAsync('Practice v3.47.1: deterministic Samhita/Exam/Subject sorting, l
   assert.ok(appJs.includes("classList.add('focused', 'source-highlight')") && appJs.includes("classList.remove('focused', 'source-highlight')"));
   const appCss = fs.readFileSync(path.join(ROOT, 'assets/css/app.css'), 'utf8');
   assert.ok(appCss.includes('@keyframes source-verse-pulse') && appCss.includes('.qb-group-summary'));
+});
+
+await testAsync('Exam Heat Map v3.47.2: unique-ID deduplication, exam & multi-year/undated filters, live Q-Bank parity', async () => {
+  const {
+    computeExamHeatMap,
+    filterQuestionsByExamAndYears,
+    getAvailableHeatMapFacets,
+    UNDATED_YEAR_KEY,
+  } = await import('../assets/js/qbank.js');
+
+  // Synthetic multi-link & duplicate-ref items to prove zero double-counting
+  const sample = [
+    {
+      id: 'Q.MULTI.SAME_CH',
+      exam_tracks: ['AIAPGET'],
+      year: 2025,
+      shloka_refs: ['CS.CI.13.129', 'CS.CI.13.130', 'CS.CI.13.129'],
+    },
+    {
+      id: 'Q.MULTI.CROSS_CH',
+      exam_tracks: ['AIAPGET'],
+      year: 2024,
+      shloka_refs: ['CS.SU.1.2', 'SS.SU.1.2'],
+    },
+    {
+      id: 'Q.UNDATED',
+      exam_tracks: ['UPSC'],
+      year: null,
+      shloka_refs: ['CS.SU.1.2'],
+    },
+    {
+      id: 'Q.NO_LINK',
+      exam_tracks: ['BHU_RET'],
+      year: 2023,
+      shloka_refs: [],
+    },
+    {
+      id: 'Q.DUP_OBJ',
+      exam_tracks: ['STATE_PSC'],
+      year: 2022,
+      shloka_refs: ['CS.SU.1.2'],
+    },
+    {
+      id: 'Q.DUP_OBJ',
+      exam_tracks: ['STATE_PSC'],
+      year: 2022,
+      shloka_refs: ['CS.SU.1.2'],
+    },
+  ];
+
+  const all = computeExamHeatMap(sample);
+  assert.equal(all.totalQuestions, 5, 'duplicate question IDs must deduplicate in totalQuestions');
+  assert.equal(all.linkedUniqueCount, 4, 'multi-ref and cross-chapter items count once in linkedUniqueCount');
+  assert.equal(all.unlinkedCount, 1);
+
+  const csCi13 = all.chapters.find((c) => c.key === 'CS.CI.13');
+  assert.equal(csCi13.count, 1, '3 refs inside same chapter count as 1 unique question');
+  assert.equal(csCi13.verseCount, 2, 'duplicate CS.CI.13.129 ref deduplicates to 2 unique verses');
+
+  const csSu1 = all.chapters.find((c) => c.key === 'CS.SU.1');
+  assert.equal(csSu1.count, 3, 'Q.DUP_OBJ counted once in CS.SU.1');
+
+  const ssSu1 = all.chapters.find((c) => c.key === 'SS.SU.1');
+  assert.equal(ssSu1.count, 1, 'cross-chapter Q.MULTI.CROSS_CH appears once in SS.SU.1');
+
+  // Exam & multi-year filtering incl. undated
+  const aiapgetMultiYear = computeExamHeatMap(sample, { exam: 'aiapget', years: ['2025', '2024'] });
+  assert.equal(aiapgetMultiYear.linkedUniqueCount, 2);
+  assert.equal(aiapgetMultiYear.chapterCount, 3);
+
+  const onlyUndated = filterQuestionsByExamAndYears(sample, { years: new Set([UNDATED_YEAR_KEY]) });
+  assert.deepEqual(onlyUndated.map((q) => q.id), ['Q.UNDATED']);
+
+  const facets = getAvailableHeatMapFacets(sample);
+  assert.deepEqual(facets.years, ['2025', '2024', '2023', '2022', 'undated']);
+  assert.ok(facets.exams.includes('aiapget') && facets.exams.includes('upsc') && facets.exams.includes('bhu-ret'));
+
+  // Sanity check against live 139-shard / 14,991-question Q-Bank manifest on disk
+  const qbManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/qbank/manifest.json'), 'utf8'));
+  const diskHeat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/qbank/heat-map.json'), 'utf8'));
+  const allDiskQuestions = [];
+  for (const s of qbManifest.shards) {
+    const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', s.path), 'utf8'));
+    for (const q of d.questions || []) allDiskQuestions.push(q);
+  }
+  const liveHm = computeExamHeatMap(allDiskQuestions);
+  assert.equal(liveHm.totalQuestions, 14991);
+  assert.equal(liveHm.linkedUniqueCount, diskHeat.linked_questions);
+
+  const practiceJs = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+  assert.ok(practiceJs.includes('Linked PYQs (unique)'), 'explicit unique linked PYQs label');
+  assert.ok(practiceJs.includes('id="hm-reset-filters"'), 'clear/reset control present');
+  assert.ok(practiceJs.includes('data-hm-year=') && practiceJs.includes('data-hm-exam='));
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

@@ -3692,4 +3692,147 @@ await testAsync('Stage 2A parity: schemas, optional relationships, AN in qbank.j
   assert.equal(qbMod.parseShlokaRef('KS.KH.1.1')?.sthanaCode, 'KH');
 });
 
+await testAsync('Stage 2B: AH.KS vs KS.* anchored parsing/grouping, AN sorting, parity/doc guards & CI paths', async () => {
+  const os = await import('node:os');
+  const qb = await import('../assets/js/qbank.js');
+  const { checkSchemaParity } = await import('../scripts/check-schema-parity.mjs');
+  const { checkDocCounts } = await import('../scripts/check-doc-counts.mjs');
+
+  // 1) Anchored AH.KS (sthana) vs KS.* (grantha) parsing, sorting, grouping & heat map
+  const qAH = { id: 'Q.TEST.AH.KS.1', exam_tracks: ['AIAPGET'], year: 2024, shloka_refs: ['AH.KS.1.2'], subject: 'kalpa' };
+  const qKSsu = { id: 'Q.TEST.KS.SU.1', exam_tracks: ['AIAPGET'], year: 2024, shloka_refs: ['KS.SU.18.1'], subject: 'kaumarabhritya' };
+  const qKSkh = { id: 'Q.TEST.KS.KH.1', exam_tracks: ['AIAPGET'], year: 2024, shloka_refs: ['KS.KH.1.1'], subject: 'kaumarabhritya' };
+  const qMP = { id: 'Q.TEST.MP.VA.1', exam_tracks: ['STATE_PSC'], year: 2023, shloka_refs: ['MP.VA.1.5'], subject: 'dravyaguna' };
+  const qAN = { id: 'Q.TEST.AN.VA.1', exam_tracks: ['STATE_PSC'], year: 2023, shloka_refs: ['AN.VA.1.1'], subject: 'dravyaguna' };
+
+  const ahParsed = qb.parseShlokaRef('AH.KS.1.2');
+  const ksParsed = qb.parseShlokaRef('KS.KH.1.1');
+  assert.deepEqual(
+    { g: ahParsed.granthaCode, s: ahParsed.sthanaCode, a: ahParsed.adhyaya, v: ahParsed.verseNum },
+    { g: 'AH', s: 'KS', a: 1, v: 2 },
+  );
+  assert.deepEqual(
+    { g: ksParsed.granthaCode, s: ksParsed.sthanaCode, a: ksParsed.adhyaya, v: ksParsed.verseNum },
+    { g: 'KS', s: 'KH', a: 1, v: 1 },
+  );
+
+  const sorted = [qAN, qKSkh, qMP, qAH, qKSsu].sort((a, b) => qb.compareBySamhita(a, b));
+  assert.deepEqual(
+    sorted.map((q) => q.id),
+    ['Q.TEST.AH.KS.1', 'Q.TEST.KS.SU.1', 'Q.TEST.KS.KH.1', 'Q.TEST.MP.VA.1', 'Q.TEST.AN.VA.1'],
+    'AH.KS must sort under AH before KS, KS.SU before KS.KH, and AN right after MP',
+  );
+
+  const groups = qb.groupQuestions([qAN, qKSkh, qMP, qAH, qKSsu], { groupBy: 'samhita' });
+  assert.deepEqual(groups.map((g) => g.key), ['samhita::AH', 'samhita::KS', 'samhita::MP', 'samhita::AN']);
+  assert.deepEqual(groups.find((g) => g.key === 'samhita::AH').items.map((q) => q.id), ['Q.TEST.AH.KS.1']);
+  assert.deepEqual(groups.find((g) => g.key === 'samhita::KS').items.map((q) => q.id), ['Q.TEST.KS.SU.1', 'Q.TEST.KS.KH.1']);
+  assert.equal(groups.find((g) => g.key === 'samhita::AN').title, 'Aṣṭāṅga Nighaṇṭu');
+
+  const heat = qb.computeExamHeatMap([qAH, qKSkh, qAN]);
+  const heatKeys = heat.chapters.map((c) => `${c.granthaCode}.${c.sthanaCode}.${c.adhyaya}`);
+  assert.deepEqual(heatKeys.sort(), ['AH.KS.1', 'AN.VA.1', 'KS.KH.1']);
+
+  // 2) Live repo check-schema-parity.mjs passes with 0 errors and recognizes partial texts
+  const parity = await checkSchemaParity({ rootDir: ROOT });
+  assert.equal(parity.ok, true, parity.errors.join('; '));
+  assert.equal(parity.stats.granthas, 22);
+  assert.equal(parity.stats.chapters, 1401);
+  assert.equal(parity.stats.shlokas, 86640);
+  assert.equal(parity.stats.verifiedShlokas, 0);
+  assert.equal(parity.stats.commentaryFiles, 494);
+  assert.equal(parity.stats.commentaryRecords, 15324);
+  assert.equal(parity.stats.qbankShards, 139);
+  assert.equal(parity.stats.qbankQuestions, 14991);
+  assert.ok(parity.stats.partialSthanas > 0);
+  assert.ok(parity.warnings.some((w) => w.includes('kashyapa/khilasthana')));
+
+  // 3) Synthetic fixture: missing enum + duplicate enum + wrong total_questions FAIL; declared partial WARNs
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ayur-parity-'));
+  try {
+    fs.mkdirSync(path.join(tmp, 'data', 'schema'), { recursive: true });
+    fs.mkdirSync(path.join(tmp, 'data', 'samhita', 'kashyapa', 'sutrasthana'), { recursive: true });
+    fs.mkdirSync(path.join(tmp, 'data', 'qbank', 'aiapget'), { recursive: true });
+
+    fs.writeFileSync(path.join(tmp, 'data', 'samhita', 'kashyapa', 'sutrasthana', 'chapter-01.json'), JSON.stringify({
+      shlokas: [{ id: 'KS.SU.1.1', verification_status: 'draft' }],
+    }));
+    fs.writeFileSync(path.join(tmp, 'data', 'qbank', 'aiapget', 's.json'), JSON.stringify({
+      questions: [{ id: 'Q.TEST.1' }],
+    }));
+    fs.writeFileSync(path.join(tmp, 'data', 'manifest.json'), JSON.stringify({
+      granthas: [{
+        id: 'kashyapa', code: 'KS', total_chapters: 3, description: 'fragmentary',
+        sthanas: [{
+          id: 'sutrasthana', code: 'SU', chapter_count: 3, available_chapters: 1,
+          chapters: [{ path: 'samhita/kashyapa/sutrasthana/chapter-01.json', verse_count: 1 }],
+        }],
+      }],
+      tiers: [{ id: 'other_samhita', works: [{ id: 'kashyapa', note: 'fragmentary draft' }] }],
+      commentaries: [],
+    }));
+    fs.writeFileSync(path.join(tmp, 'data', 'qbank', 'manifest.json'), JSON.stringify({
+      total_questions: 99,
+      shards: [{ path: 'qbank/aiapget/s.json', question_count: 1 }],
+    }));
+    fs.writeFileSync(path.join(tmp, 'data', 'schema', 'qbank.schema.json'), JSON.stringify({
+      properties: { questions: { items: { properties: {
+        exam_tracks: { items: { enum: ['AIAPGET', 'UPSC', 'STATE_PSC', 'UGC_NET', 'BHU_RET'] } },
+        pyq_occurrences: { items: { properties: { exam: { enum: ['AIAPGET', 'UPSC', 'STATE_PSC', 'UGC_NET', 'BHU_RET'] } } } },
+        grantha: { enum: ['modern', null] },
+        shloka_refs: { items: { pattern: '^(CS)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$' } },
+        shloka_links: { items: { properties: { ref: { pattern: '^(CS)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$' } } } },
+      } } } },
+    }));
+    fs.writeFileSync(path.join(tmp, 'data', 'schema', 'chapter.schema.json'), JSON.stringify({
+      properties: {
+        grantha: { enum: ['kashyapa', 'kashyapa'] },
+        grantha_code: { enum: ['KS'] },
+        shlokas: { items: { required: ['id'], properties: {
+          id: { pattern: '^(AH|KS)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$' },
+          grantha: { enum: ['kashyapa'] },
+        } } },
+      },
+    }));
+    fs.writeFileSync(path.join(tmp, 'data', 'schema', 'manifest.schema.json'), JSON.stringify({
+      properties: { granthas: { items: { properties: { id: { enum: ['kashyapa'] }, code: { enum: ['KS'] } } } } },
+    }));
+    fs.writeFileSync(path.join(tmp, 'data', 'schema', 'qbank-manifest.schema.json'), JSON.stringify({
+      properties: { total_questions: { type: 'integer' } },
+    }));
+
+    const bad = await checkSchemaParity({ rootDir: tmp });
+    assert.equal(bad.ok, false);
+    assert.ok(bad.errors.some((e) => e.includes('duplicate enum entries: kashyapa')));
+    assert.ok(bad.errors.some((e) => e.includes('missing enum entries: kashyapa')));
+    assert.ok(bad.errors.some((e) => e.includes('total_questions (99)')));
+    assert.ok(bad.warnings.some((w) => w.includes('partial/fragmentary text (declared): kashyapa/sutrasthana')));
+    assert.ok(!bad.errors.some((e) => e.includes('undeclared missing chapters')));
+
+    // 4) checkDocCounts fails cleanly on synthetic version mismatch
+    fs.writeFileSync(path.join(tmp, 'package.json'), JSON.stringify({ version: '1.0.0' }));
+    fs.writeFileSync(path.join(tmp, 'sw.js'), "const APP_VERSION = '1.0.1';");
+    fs.mkdirSync(path.join(tmp, 'assets', 'js'), { recursive: true });
+    fs.writeFileSync(path.join(tmp, 'assets', 'js', 'db.js'), "export const APP_VERSION = '1.0.0';");
+    fs.writeFileSync(path.join(tmp, 'README.md'), '# Ayurveda (**v1.0.0**)\n');
+    const badDocs = checkDocCounts({ rootDir: tmp });
+    assert.equal(badDocs.ok, false);
+    assert.ok(badDocs.errors.some((e) => e.includes('sw.js APP_VERSION')));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  // 5) Live checkDocCounts passes (warnings allowed, non-blocking)
+  const liveDocs = checkDocCounts({ rootDir: ROOT });
+  assert.equal(liveDocs.ok, true, liveDocs.errors.join('; '));
+  assert.ok(liveDocs.warnings.some((w) => w.includes('Kashyapa Samhita is not in the corpus')));
+
+  // 6) Workflow runs both scripts and excludes docs/audits/**
+  const wf = fs.readFileSync(path.join(ROOT, '.github/workflows/validate-corpus.yml'), 'utf8');
+  assert.ok(wf.includes('node scripts/check-schema-parity.mjs'));
+  assert.ok(wf.includes('node scripts/check-doc-counts.mjs'));
+  assert.ok(wf.includes("'package.json'") && wf.includes("'README.md'"));
+  assert.ok(!wf.includes('docs/audits'));
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

@@ -239,8 +239,11 @@
   overflow-wrap: break-word;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
-  letter-spacing: normal;
-  word-spacing: normal;
+  /* Slight cluster tracking breaks the continuous shirorekha rail across
+     long compounds without splitting any syllable (visarga stays shaped). */
+  letter-spacing: 0.012em;
+  word-spacing: 0.06em;
+  font-weight: 400;
 }
 
 .shloka-padas {
@@ -260,8 +263,9 @@
   overflow-wrap: break-word;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
-  letter-spacing: normal;
-  word-spacing: normal;
+  letter-spacing: 0.012em;
+  word-spacing: 0.06em;
+  font-weight: 400;
 }
 
 .shloka-translit {

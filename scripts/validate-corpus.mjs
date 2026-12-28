@@ -47,7 +47,7 @@ const CHAPTER_STATUS_ENUM = new Set(['verified', 'draft', 'mixed']);
 const TRANSLATION_STATUS_ENUM = new Set(['verified', 'draft', 'machine_cached']);
 const Q_VERIFICATION_ENUM = new Set(['verified', 'draft', 'ai_assisted']);
 const Q_SHARD_STATUS_ENUM = new Set(['verified', 'draft', 'mixed', 'ai_assisted']);
-const Q_TRACK_ENUM = new Set(['AIAPGET', 'UPSC', 'STATE_PSC', 'UGC_NET']);
+const Q_TRACK_ENUM = new Set(['AIAPGET', 'UPSC', 'STATE_PSC', 'UGC_NET', 'BHU_RET']);
 const Q_TYPE_ENUM = new Set(['direct_ref', 'assertion_reason', 'match_pairs', 'clinical_case', 'pyq']);
 
 const SEMVER_RE = /^\d+\.\d+\.\d+$/;
@@ -598,7 +598,7 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
     }
 
     if (!Array.isArray(q.exam_tracks) || q.exam_tracks.length === 0 || !q.exam_tracks.every((t) => Q_TRACK_ENUM.has(t))) {
-      errors.push(`${qCtx}: exam_tracks must contain valid values (AIAPGET, UPSC, STATE_PSC, UGC_NET)`);
+      errors.push(`${qCtx}: exam_tracks must contain valid values (AIAPGET, UPSC, STATE_PSC, UGC_NET, BHU_RET)`);
     }
     const isNonSamhita = q.grantha === null || q.grantha === 'modern';
     if (!isNonSamhita && !VALID_GRANTHAS.has(q.grantha)) {
@@ -674,7 +674,7 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
             if (!Q_OCC_ALLOWED.has(ok)) errors.push(`${oCtx}: unexpected field "${ok}"`);
           }
           if (!Q_TRACK_ENUM.has(occ.exam)) {
-            errors.push(`${oCtx}: invalid exam "${occ.exam}" (expected AIAPGET | UPSC | STATE_PSC | UGC_NET)`);
+            errors.push(`${oCtx}: invalid exam "${occ.exam}" (expected AIAPGET | UPSC | STATE_PSC | UGC_NET, BHU_RET)`);
           }
           if (!Number.isInteger(occ.year) || occ.year < 1980 || occ.year > 2100) {
             errors.push(`${oCtx}: year must be integer 1980..2100`);

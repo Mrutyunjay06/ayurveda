@@ -24,7 +24,7 @@ Bundled Fonts (SIL Open Font License 1.1)
   (https://github.com/notofonts/devanagari).
   License: assets/fonts/licenses/NotoDevanagari-OFL.txt
 
-Classical Sanskrit Corpus (data/samhita/) — 21 Texts, 1,274 Chapters, 74,731 Shlokas (All Draft, 0 Verified)
+Classical Sanskrit Corpus (data/samhita/) — 22 Texts, 1,401 Chapters, 86,740 Shlokas (All Draft, 0 Verified)
 Harita Samhita (103 chapters, 3,407 records) and Kashyapa Samhita (76 chapter files, 3,571 records):
    Source: Sanskrit Wikisource transcription, edition unstated, no scan backing. License: CC BY-SA 4.0.
 -------------------------------------------------------------------------------------------------------------
@@ -75,7 +75,7 @@ and licence notes (full matrix: docs/LICENSING.md):
    e-Sharngadhara; no print editor or year named in TEI header).
    License: CC0 1.0 Universal per TEI header.
 
-8. Bhavaprakasha Nighantu (24 vargas, 2,314 records; Nighantu only)
+8. Bhavaprakasha (109 chapter files, 10,308 records; Nighantu deduped)
    Source: Sanskrit Wikisource (sa.wikisource.org), Brahmashankar Mishra (1969)
    transcription (no scan backing). License: CC BY-SA 4.0.
 
@@ -102,10 +102,11 @@ and licence notes (full matrix: docs/LICENSING.md):
     Ray & Kaviratna, Asiatic Society of Bengal, Calcutta 1910).
     License: CC BY-SA 4.0.
 
-13. Rasaratnakara — Rasayana-khanda only (8 upadeshas, 1,040 records; PARTIAL)
-    Source: SARIT TEI nityanatha-rasaratnakara-rasayanakhanda.xml (Copyright
-    2017-2018 SARIT and Dagmar Wujastyk; Acharya & Panashikara, Banaras 1939).
-    License: CC BY-SA 4.0.
+13. Rasaratnakara — Rasa+Vada+Rasayana khandas (38 upadeshas, 3,790 records;
+    Rasendra+Mantra missing, PARTIAL)
+    Source: Rasa+Vada Sanskrit Wikisource (edition unstated; source khanda 2
+    Rasayana deduped); Rasayana SARIT
+    TEI (Acharya & Panashikara, Banaras 1939). License: CC BY-SA 4.0.
 
 14. Rasa Hridaya Tantra (19 avabodhas, 513 records)
     Source: SARIT TEI govindabhagavatpada-rasahrdayatantra.xml (Copyright
@@ -117,10 +118,10 @@ and licence notes (full matrix: docs/LICENSING.md):
     Dagmar Wujastyk, EU Horizon 2020 grant 639363, Aurorachana/Olalde;
     Solapura/Sholapur 1940; Hindi commentary excluded). License: CC BY-SA 4.0.
 
-16. Ayurvedasutram (5 of 16 chapters, 460 sutras; PARTIAL)
-    Source: SARIT TEI ayurvedasutram.xml (Copyright Zoe Slatoff 2010;
-    Rudrapatnam Shamasastry, University of Mysore 1922; commentary excluded).
-    License: CC BY-SA 3.0 Unported.
+16. Ayurvedasutram (16 of 16 chapters, 1,318 sutras)
+    Source: prashnas 1-5 SARIT TEI (Shamasastry, Mysore 1922, CC BY-SA 3.0);
+    prashnas 6-16 Sanskrit Wikisource proofread scan of 1922 edition
+    (CC BY-SA 4.0; commentary excluded).
 
 17. Raja Nighantu (23 vargas, 3,506 records)
     Source: Digital Corpus of Sanskrit (DCS) CoNLL-U dump (Oliver Hellwig,
@@ -135,6 +136,19 @@ and licence notes (full matrix: docs/LICENSING.md):
 19. Madanapala Nighantu (3 of 13 vargas, 461 records; PARTIAL)
     Source: DCS CoNLL-U dump (Oliver Hellwig, commit 8aeed5a; unidentified
     edition). License: CC BY (CC BY 4.0 readme / CC BY 3.0 impressum flagged).
+
+20. Harita Samhita (103 chapters, 3,407 records)
+    Source: Sanskrit Wikisource transcription, edition unstated, no scan
+    backing. License: CC BY-SA 4.0.
+
+21. Kashyapa Samhita (76 chapter files, 3,571 records; fragmentary)
+    Source: Sanskrit Wikisource transcription, edition unstated, no scan
+    backing. License: CC BY-SA 4.0.
+
+22. Ashtanga Nighantu (1 chapter file, 407 records)
+    Source: Sanskrit Wikisource transcription, no edition on page; probable
+    1973 printed edition upstream, edition-rights flagged.
+    License: CC BY-SA 4.0 (transcription layer).
 
 Classical Commentary Layer (data/commentary/) — 494 Files, 15,324 Records (All Draft, 0 Verified)
 -------------------------------------------------------------------------------------------------

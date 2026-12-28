@@ -404,7 +404,7 @@ function wireResearchPanels() {
 }
 
 /* ---- About this text / verse source sheets (provenance demoted, not deleted) ---- */
-const PARTIAL_GRANTHA_IDS = new Set(['rasaratnakara', 'ayurvedasutram', 'dhanvantari-nighantu', 'madanapala-nighantu', 'kashyapa']);
+const PARTIAL_GRANTHA_IDS = new Set(['rasaratnakara', 'dhanvantari-nighantu', 'madanapala-nighantu', 'kashyapa']);
 function openGranthaAboutSheet(g) {
   const ep = g.edition_provenance || {};
   const avail = g.sthanas.reduce((a, st) => a + (st.available_chapters || 0), 0);
@@ -548,7 +548,7 @@ function renderLibrary(route) {
     { label: 'Brihat Trayi', ids: ['charaka', 'sushruta', 'ashtanga-hridaya', 'ashtanga-sangraha', 'bhela', 'kashyapa', 'harita'] },
     { label: 'Laghu Trayi', ids: ['madhava-nidana', 'sharangadhara', 'bhavaprakasha'] },
     { label: 'Rasashastra', ids: ['rasa-ratna-samuccaya', 'rasarnava', 'rasaratnakara', 'rasa-hridaya-tantra'] },
-    { label: 'Nighantus', ids: ['raja-nighantu', 'dhanvantari-nighantu', 'madanapala-nighantu'] },
+    { label: 'Nighantus', ids: ['raja-nighantu', 'dhanvantari-nighantu', 'madanapala-nighantu', 'ashtanga-nighantu'] },
     { label: 'Chikitsa & Other', ids: ['chakradatta', 'siddhayoga', 'kalyanakaraka', 'ayurvedasutram'] },
   ];
   const DISPLAY_NAMES = {
@@ -557,6 +557,8 @@ function renderLibrary(route) {
     ayurvedasutram: 'Ayurvedasutram',
     'dhanvantari-nighantu': 'Dhanvantari Nighantu',
     'madanapala-nighantu': 'Madanapala Nighantu',
+    'ashtanga-nighantu': 'Ashtanga Nighantu',
+    bhavaprakasha: 'Bhavaprakasha',
   };
   // Works bundled only in part; detail stays in the grantha description inside.
   const PARTIAL_IDS = PARTIAL_GRANTHA_IDS;

@@ -2045,7 +2045,7 @@
       "year": 2022,
       "state_psc_tag": null,
       "shloka_refs": [
-        "CS.CI.7.25"
+        "CS.CI.7.26"
       ],
       "prompt": "Match List-I with List-II (As per Charak) : List-I (Lakshana): (A) Shvet-Aruna Shyavah Kandulah pidaka (B) Sakandu sasphotam sarug dalati (C) Sakanduh pidaka shyava (D) Svetarunabhaso tanutvachah. List-II (Disease): (I) Pama (II) Charmadala (III) Vicharchika (IV) Visphota. Choose the correct answer from the options given below :",
       "options": [
@@ -2078,10 +2078,10 @@
       ],
       "shloka_links": [
         {
-          "ref": "CS.CI.7.25",
+          "ref": "CS.CI.7.26",
           "confidence": "high",
-          "method": "lexical_distinctive",
-          "basis": "distinctive mula tokens kandul, pama, pidak, svetarunabhaso, tanutvac, visfot (score 50.2, margin 13.3, grantha named in prompt)"
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },
@@ -2827,9 +2827,9 @@
       "shloka_links": [
         {
           "ref": "SS.SA.10.60",
-          "confidence": "medium",
-          "method": "lexical_distinctive",
-          "basis": "distinctive mula tokens anant, lata, madhuk, padm, payasy, rasn, sariv (score 46.2, margin 3.3, grantha named in prompt)"
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },
@@ -3930,14 +3930,16 @@
       "exam_tracks": [
         "AIAPGET"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "siddhisthana",
+      "adhyaya": 6,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": null,
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SI.6.25"
+      ],
       "prompt": "Given below are two statements, one is labelled as Assertion (A) and the other is labelled as Reason (R) : Assertion (A) : According to Charak 'Tarpanadi Kramam' is advised in case of \"Alpa vishuddhi of kapha pitta\". Reason (R) : Tarpana provides immediate nourishment. In the light of the above two statements, choose the most appropriate answer from the options given below.",
       "options": [
         "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
@@ -3965,6 +3967,14 @@
           "q_no": 87,
           "kind": "official",
           "source_ref": "paper: https://nta.ac.in/Download/ExamPaper/Paper_20230312182421.pdf ; final key: https://nta.ac.in/Download/Notice/Notice_20221109211342.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SI.6.25",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Kaphapitte alpa-vishuddhe tarpanadi-krama stated verbatim (assertion locus)."
         }
       ]
     },

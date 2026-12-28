@@ -11,6 +11,12 @@ on:
       - 'index.html'
       - 'sw.js'
       - 'manifest.webmanifest'
+      - 'package.json'
+      - 'README.md'
+      - 'NOTICE'
+      - 'docs/LICENSING.md'
+      - 'docs/android-corpus-contract.md'
+      - 'docs/pyq-verse-linking.md'
   push:
     branches: [main]
 
@@ -36,6 +42,12 @@ jobs:
 
       - name: Validate corpus JSON schema & SHA-256 checksums
         run: node scripts/validate-corpus.mjs
+
+      - name: Verify schema, manifest & loader parity
+        run: node scripts/check-schema-parity.mjs
+
+      - name: Check doc version alignment & count drift
+        run: node scripts/check-doc-counts.mjs
 
       - name: Run automated unit tests
         run: node tests/run-tests.mjs

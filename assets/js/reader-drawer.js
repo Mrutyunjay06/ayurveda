@@ -6,9 +6,63 @@
  * shloka::<id> SM-2 SR persistence with explicit draft badges.
  */
 import { escapeHtml } from './search.js';
-import { buildClozeSegments, lookupWordGloss } from './study-tools.js';
+import { buildClozeSegments, lookupWordGloss, tokenizeSanskritLine } from './study-tools.js';
 
 export const CONTEXT_DRAWER_TABS = Object.freeze(['commentary', 'pyqs', 'gloss', 'recall']);
+
+const DANDA_ONLY_RE = /^[।॥]+$/;
+const DANDA_GLUE_MAX_WORD_LEN = 42;
+
+/**
+ * Wraps Devanagari danda tokens (। U+0964, ॥ U+0965) in isolated presentation
+ * spans without altering stored text or injecting non-breaking spaces.
+ * Glues a short preceding word + optional space + danda via .skt-danda-group
+ * so dandas never wrap onto orphan lines, while leaving ultra-long prose
+ * compounds (>42 code units, e.g. AS.SU.18.24) free to wrap safely.
+ */
+export function renderSanskritLineHtml(lineText, verseId = '', { clickable = true } = {}) {
+  const tokens = tokenizeSanskritLine(lineText);
+  if (tokens.length === 0) return '';
+
+  const renderWord = (text) =>
+    clickable
+      ? `<button type="button" class="skt-word" data-gloss-word="${escapeHtml(text)}" data-gloss-verse="${escapeHtml(verseId)}">${escapeHtml(text)}</button>`
+      : escapeHtml(text);
+
+  const out = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i];
+    if (DANDA_ONLY_RE.test(tok.text)) {
+      out.push(`<span class="skt-danda">${escapeHtml(tok.text)}</span>`);
+      continue;
+    }
+
+    if (tok.isWord && tok.text.length <= DANDA_GLUE_MAX_WORD_LEN) {
+      const next = tokens[i + 1];
+      const next2 = tokens[i + 2];
+      if (next && DANDA_ONLY_RE.test(next.text)) {
+        out.push(`<span class="skt-danda-group">${renderWord(tok.text)}<span class="skt-danda">${escapeHtml(next.text)}</span></span>`);
+        i += 1;
+        continue;
+      }
+      if (next && /^\s+$/.test(next.text) && !/[\r\n]/.test(next.text) && next2 && DANDA_ONLY_RE.test(next2.text)) {
+        out.push(`<span class="skt-danda-group">${renderWord(tok.text)}${escapeHtml(next.text)}<span class="skt-danda">${escapeHtml(next2.text)}</span></span>`);
+        i += 2;
+        continue;
+      }
+    }
+
+    out.push(tok.isWord ? renderWord(tok.text) : escapeHtml(tok.text));
+  }
+  return out.join('');
+}
+
+export function isolateDandaHtml(text) {
+  return String(text ?? '')
+    .split(/\r?\n/)
+    .map((line) => renderSanskritLineHtml(line, '', { clickable: false }))
+    .join('\n');
+}
 
 const TAB_LABELS = Object.freeze({
   commentary: 'Commentary',
@@ -99,7 +153,7 @@ function renderCommentaryTab({ shloka, commentaryRecords, showTransliteration })
               <span class="badge draft">${escapeHtml(r.verification_status || 'draft')}</span>
               <button type="button" class="icon-btn verse-info-btn" data-ctx-tika-info="${escapeHtml(r.id)}" aria-label="Source and status for ${escapeHtml(r.commentator)} tika">ⓘ</button>
             </div>
-            <div lang="sa" class="ctx-sanskrit">${escapeHtml(r.text_devanagari || '')}</div>
+            <div lang="sa" class="ctx-sanskrit">${isolateDandaHtml(r.text_devanagari || '')}</div>
             ${showTransliteration && r.text_iast ? `<div class="shloka-translit ctx-iast" data-iast="tika" lang="sa-Latn">${escapeHtml(r.text_iast)}</div>` : ''}
           </article>`
         )
@@ -213,16 +267,16 @@ function renderRecallTab({ shloka, usePadaBreaks, recallRevealed, srRecord }) {
     plan.mode === 'lines'
       ? `<div class="shloka-sanskrit ctx-sanskrit" lang="sa">${plan.segments
           .map((seg) => {
-            if (!seg.masked) return `<span class="cloze-line">${escapeHtml(seg.text)}</span>`;
+            if (!seg.masked) return `<span class="cloze-line">${isolateDandaHtml(seg.text)}</span>`;
             const shown = Boolean(recallRevealed);
-            return `<button type="button" class="cloze-seg cloze-line ${shown ? 'revealed' : 'masked'}" data-ctx-recall-toggle="${escapeHtml(shloka.id)}" aria-expanded="${shown}" aria-label="${shown ? 'Hide masked line' : 'Tap to reveal masked line'}">${escapeHtml(seg.text)}</button>`;
+            return `<button type="button" class="cloze-seg cloze-line ${shown ? 'revealed' : 'masked'}" data-ctx-recall-toggle="${escapeHtml(shloka.id)}" aria-expanded="${shown}" aria-label="${shown ? 'Hide masked line' : 'Tap to reveal masked line'}">${isolateDandaHtml(seg.text)}</button>`;
           })
           .join('')}</div>`
       : `<div class="shloka-sanskrit ctx-sanskrit" lang="sa">${plan.segments
           .map((seg) => {
-            if (!seg.masked) return `<span>${escapeHtml(seg.text)}</span>`;
+            if (!seg.masked) return isolateDandaHtml(seg.text);
             const shown = Boolean(recallRevealed);
-            return `<button type="button" class="cloze-seg ${shown ? 'revealed' : 'masked'}" data-ctx-recall-toggle="${escapeHtml(shloka.id)}" aria-expanded="${shown}" aria-label="${shown ? 'Hide masked word' : 'Tap to reveal masked word'}">${escapeHtml(seg.text)}</button>`;
+            return `<button type="button" class="cloze-seg ${shown ? 'revealed' : 'masked'}" data-ctx-recall-toggle="${escapeHtml(shloka.id)}" aria-expanded="${shown}" aria-label="${shown ? 'Hide masked word' : 'Tap to reveal masked word'}">${isolateDandaHtml(seg.text)}</button>`;
           })
           .join(' ')}</div>`;
 

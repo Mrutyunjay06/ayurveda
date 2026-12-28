@@ -59,7 +59,6 @@ import {
 import {
   buildClozeSegments,
   makeShlokaSrKey,
-  tokenizeSanskritLine,
   buildWordGlossIndex,
   lookupWordGloss,
 } from './study-tools.js';
@@ -67,6 +66,8 @@ import {
   renderContextDrawerInnerHtml,
   findLinkedPyqsForVerse,
   normalizeContextTab,
+  renderSanskritLineHtml,
+  isolateDandaHtml,
 } from './reader-drawer.js';
 import { loadAllQuestions } from './qbank.js';
 import { ICONS } from './ui-icons.js';
@@ -981,13 +982,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
   const trOpen = state.expandedTranslations.has(shloka.id);
 
   const renderClickableLine = (lineText, verseId) =>
-    tokenizeSanskritLine(lineText)
-      .map((tok) =>
-        tok.isWord
-          ? `<button type="button" class="skt-word" data-gloss-word="${escapeHtml(tok.text)}" data-gloss-verse="${escapeHtml(verseId)}">${escapeHtml(tok.text)}</button>`
-          : escapeHtml(tok.text)
-      )
-      .join('');
+    renderSanskritLineHtml(lineText, verseId, { clickable: true });
 
   const isRecallRevealed = state.revealedClozes.has(shloka.id);
   const shlokaRating = state.shlokaSrRatings.get(shloka.id) || null;
@@ -999,16 +994,16 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
     ? clozePlan.mode === 'lines'
       ? `<div class="shloka-padas" lang="sa">${clozePlan.segments
           .map((seg) => {
-            if (!seg.masked) return `<span class="cloze-line">${escapeHtml(seg.text)}</span>`;
+            if (!seg.masked) return `<span class="cloze-line">${isolateDandaHtml(seg.text)}</span>`;
             const shown = isRecallRevealed;
-            return `<button type="button" class="cloze-seg cloze-line ${shown ? 'revealed' : 'masked'}" data-action="recall-toggle" data-id="${escapeHtml(shloka.id)}" aria-expanded="${shown}" aria-label="${shown ? 'Hide masked line' : 'Tap to reveal masked line'}">${escapeHtml(seg.text)}</button>`;
+            return `<button type="button" class="cloze-seg cloze-line ${shown ? 'revealed' : 'masked'}" data-action="recall-toggle" data-id="${escapeHtml(shloka.id)}" aria-expanded="${shown}" aria-label="${shown ? 'Hide masked line' : 'Tap to reveal masked line'}">${isolateDandaHtml(seg.text)}</button>`;
           })
           .join('')}</div>`
       : `<div class="shloka-devanagari" lang="sa">${clozePlan.segments
           .map((seg) => {
-            if (!seg.masked) return escapeHtml(seg.text);
+            if (!seg.masked) return isolateDandaHtml(seg.text);
             const shown = isRecallRevealed;
-            return `<button type="button" class="cloze-seg ${shown ? 'revealed' : 'masked'}" data-action="recall-toggle" data-id="${escapeHtml(shloka.id)}" aria-expanded="${shown}" aria-label="${shown ? 'Hide masked word' : 'Tap to reveal masked word'}">${escapeHtml(seg.text)}</button>`;
+            return `<button type="button" class="cloze-seg ${shown ? 'revealed' : 'masked'}" data-action="recall-toggle" data-id="${escapeHtml(shloka.id)}" aria-expanded="${shown}" aria-label="${shown ? 'Hide masked word' : 'Tap to reveal masked word'}">${isolateDandaHtml(seg.text)}</button>`;
           })
           .join(' ')}</div>`
     : state.settings.showPadaBreaks && Array.isArray(shloka.pada_breaks) && shloka.pada_breaks.length > 0

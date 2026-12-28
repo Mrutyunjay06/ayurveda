@@ -1755,6 +1755,7 @@ function renderDefaultsSection() {
             <option value="UPSC" ${s.examTrack === 'UPSC' ? 'selected' : ''}>UPSC MO (editable)</option>
             <option value="STATE_PSC" ${s.examTrack === 'STATE_PSC' ? 'selected' : ''}>State PSC (editable)</option>
             <option value="UGC_NET" ${s.examTrack === 'UGC_NET' ? 'selected' : ''}>UGC NET</option>
+            <option value="BHU_RET" ${s.examTrack === 'BHU_RET' ? 'selected' : ''}>BHU RET</option>
           </select>
         </div>
         <div class="filter-field">

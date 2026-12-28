@@ -1497,9 +1497,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.47.2 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.47.3 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.47.2');
+  assert.equal(exp.app_version, '3.47.3');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2065,13 +2065,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.47.2) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.47.3) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.47.2');
+  assert.equal(dbMod.APP_VERSION, '3.47.3');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2308,19 +2308,20 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.47.2 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
+await test('v3.47.3 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.47.2');
+  assert.equal(pkg.version, '3.47.3');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
+  assert.ok(swSrc.includes('./assets/js/study-tools.js'), 'sw.js must precache study-tools.js');
   assert.ok(!pkg.licenseNote.includes('Charaka provenance pending'), 'stale licenseNote removed');
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,095 chapters') && readme.includes('67,753'));
-  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.47.2'));
+  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.47.3'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -3459,6 +3460,110 @@ await testAsync('Exam Heat Map v3.47.2: unique-ID deduplication, exam & multi-ye
   assert.ok(practiceJs.includes('Linked PYQs (unique)'), 'explicit unique linked PYQs label');
   assert.ok(practiceJs.includes('id="hm-reset-filters"'), 'clear/reset control present');
   assert.ok(practiceJs.includes('data-hm-year=') && practiceJs.includes('data-hm-exam='));
+});
+
+await testAsync('Phase 3 & 4 v3.47.3: SM-2 cloze recall masking, non-mutation & Charaka tap-a-word glosses', async () => {
+  const {
+    makeShlokaSrKey,
+    buildClozeSegments,
+    devanagariToIast,
+    tokenizeSanskritLine,
+    buildWordGlossIndex,
+    lookupWordGloss,
+  } = await import('../assets/js/study-tools.js');
+  const dbMod = await import('../assets/js/db.js');
+
+  // 1) SM-2 shloka key namespacing
+  assert.equal(makeShlokaSrKey('CS.SU.1.1'), 'shloka::CS.SU.1.1');
+  assert.equal(makeShlokaSrKey('shloka::CS.SU.1.1'), 'shloka::CS.SU.1.1');
+
+  // 2) Multi-line cloze keeps line 0 as cue, masks lines 1+, never mutates source
+  const multi = {
+    id: 'CS.SU.1.42',
+    sanskrit_devanagari: 'शरीरेन्द्रियसत्त्वात्मसंयोगो धारि जीवितम्।\nनित्यगश्चानुबन्धश्च पर्यायैरायुरुच्यते॥',
+    pada_breaks: [
+      'शरीरेन्द्रियसत्त्वात्मसंयोगो धारि जीवितम्।',
+      'नित्यगश्चानुबन्धश्च पर्यायैरायुरुच्यते॥',
+    ],
+  };
+  const origText = multi.sanskrit_devanagari;
+  const planLines = buildClozeSegments(multi, { usePadaBreaks: true });
+  assert.equal(planLines.mode, 'lines');
+  assert.equal(planLines.segments.length, 2);
+  assert.equal(planLines.segments[0].masked, false);
+  assert.equal(planLines.segments[1].masked, true);
+  assert.equal(multi.sanskrit_devanagari, origText, 'cloze masking must never mutate sanskrit_devanagari');
+
+  // 3) Single-line sutra falls back to word masking
+  const single = {
+    id: 'CS.SU.1.1',
+    sanskrit_devanagari: 'अथातो दीर्घञ्जीवितीयमध्यायं व्याख्यास्यामः॥',
+  };
+  const planWords = buildClozeSegments(single);
+  assert.equal(planWords.mode, 'words');
+  assert.equal(planWords.segments[0].masked, false);
+  assert.equal(planWords.segments[planWords.segments.length - 1].masked, true);
+
+  // 4) SM-2 rating persists into sr_queue via scheduleSrReview
+  const srKey = makeShlokaSrKey('CS.SU.1.1');
+  const savedSr = await dbMod.scheduleSrReview(srKey, 4, Date.now(), { examMode: 'shloka_recall' });
+  assert.equal(savedSr.question_id, srKey);
+  assert.equal(savedSr.last_quality, 4);
+  assert.ok(savedSr.reps >= 1 && savedSr.interval_days >= 1);
+
+  // 5) Devanagari -> IAST & word tokenization
+  assert.equal(devanagariToIast('व्याख्यास्यामः'), 'vyākhyāsyāmaḥ');
+  const toks = tokenizeSanskritLine('अथातो व्याख्यास्यामः॥');
+  assert.equal(toks.filter((t) => t.isWord).length, 2);
+
+  // 6) Real Charaka CS.SU.1 word_by_word index + major_drift exclusion
+  const ch1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/samhita/charaka/sutrasthana/chapter-01.json'), 'utf8'));
+  const driftFixture = {
+    grantha: 'charaka',
+    sthana: 'sutrasthana',
+    adhyaya: 99,
+    title_en: 'Drift Test',
+    shlokas: [
+      {
+        id: 'CS.SU.99.1',
+        translations: {
+          en: {
+            drift_status: 'major_drift',
+            word_by_word: [{ term: 'driftedword', gloss: 'should never be indexed' }],
+          },
+        },
+      },
+    ],
+  };
+  const glossIdx = buildWordGlossIndex([ch1, driftFixture]);
+  assert.ok(glossIdx.size > 1000, `expected >1000 CS.SU.1 gloss entries, got ${glossIdx.size}`);
+
+  const exactHit = lookupWordGloss('व्याख्यास्यामः', glossIdx, { preferredRef: 'CS.SU.1.1' });
+  assert.equal(exactHit.found, true);
+  assert.equal(exactHit.matchType, 'exact');
+  assert.equal(exactHit.matches[0].sourceRef, 'CS.SU.1.1');
+  assert.ok(exactHit.matches[0].gloss.toLowerCase().includes('expound'));
+
+  const compoundHit = lookupWordGloss('दीर्घञ्जीवितीयमध्यायं', glossIdx, { preferredRef: 'CS.SU.1.1' });
+  assert.equal(compoundHit.found, true);
+  assert.equal(compoundHit.matchType, 'compound');
+  assert.ok(compoundHit.matches.some((m) => m.term === 'adhyāyam'));
+
+  const driftedMiss = lookupWordGloss('driftedword', glossIdx);
+  assert.equal(driftedMiss.found, false, 'major_drift glosses must be excluded from lookup index');
+  assert.equal(driftedMiss.label, 'Draft / Unlisted gloss');
+
+  const unknownMiss = lookupWordGloss('क्स्झ्फ', glossIdx);
+  assert.equal(unknownMiss.found, false);
+  assert.equal(unknownMiss.status, 'unlisted');
+  assert.equal(unknownMiss.label, 'Draft / Unlisted gloss');
+
+  // 7) UI & reduced-motion contracts
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appJs.includes('id="btn-recall-mode"') && appJs.includes('Draft / Unlisted gloss'));
+  assert.ok(appJs.includes('scheduleSrReview(makeShlokaSrKey(vid)'));
+  const readingCss = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
+  assert.ok(readingCss.includes('prefers-reduced-motion: reduce') && readingCss.includes('.cloze-seg.masked'));
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

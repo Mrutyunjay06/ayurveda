@@ -535,3 +535,144 @@
   .shloka-card.drawer-open .verse-side .translation-panel { margin-top: 0; }
   .shloka-card.drawer-open .shloka-foot { grid-column: 1 / -1; }
 }
+
+/* ---- Phase 3: SM-2 Shloka Recall Mode (Cloze Masking) ---- */
+.cloze-seg {
+  display: inline;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  padding: 0.04rem 0.22rem;
+  border-radius: 6px;
+  text-align: left;
+  transition: background 140ms var(--ease), color 140ms var(--ease);
+}
+
+.cloze-seg.masked {
+  cursor: pointer;
+  background: var(--surface);
+  color: transparent;
+  text-shadow: none;
+  border: 1px dashed var(--hairline-strong, var(--hairline));
+  user-select: none;
+}
+
+.cloze-seg.masked:hover,
+.cloze-seg.masked:focus-visible {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.cloze-seg.revealed {
+  cursor: pointer;
+  background: var(--accent-soft);
+  color: var(--ink);
+  border: 1px solid transparent;
+}
+
+.cloze-line {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.recall-bar {
+  margin-top: 0.7rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.recall-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.recall-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloze-seg {
+    transition: none;
+  }
+}
+
+/* ---- Phase 4: Tap-a-Word Charaka Glosses ---- */
+.skt-word {
+  display: inline;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  padding: 0 1px;
+  margin: 0;
+  cursor: pointer;
+  border-radius: 4px;
+  text-align: inherit;
+}
+
+.skt-word:hover,
+.skt-word:focus-visible {
+  background: var(--accent-soft);
+  color: var(--ink);
+  outline: none;
+  box-shadow: 0 1px 0 0 var(--accent);
+}
+
+.gloss-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.gloss-item {
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+}
+
+.gloss-term {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gloss-def {
+  margin: 0.25rem 0 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.gloss-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.gloss-unlisted {
+  margin-top: 0.65rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--hairline);
+  background: var(--surface);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}

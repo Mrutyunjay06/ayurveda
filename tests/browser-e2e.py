@@ -202,11 +202,47 @@ def main():
             assert "Open Chapter Micro-Quiz" in card.inner_text()
             print("PASS  Reader drawer Translation / Tika / Linked questions + verse info sheet")
 
+            # 4a) Phase 4 Tap-a-Word Charaka glosses (exact hit + unlisted fallback)
+            card.locator('.skt-word[data-gloss-word="व्याख्यास्यामः"]').click()
+            page.wait_for_selector("#sheet-body .gloss-item")
+            gloss_text = page.locator("#sheet-body").inner_text()
+            assert "we shall expound" in gloss_text.lower(), f"Expected Charaka gloss, got: {gloss_text!r}"
+            assert "CS.SU.1.1" in gloss_text and "draft" in gloss_text.lower()
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(150)
+
+            # 4a-bis) Phase 3 SM-2 Shloka Recall mode: mask, reveal, rate -> persists in sr_queue
+            page.locator("#btn-recall-mode").click()
+            page.wait_for_selector('[data-verse-id="CS.SU.1.1"] .cloze-seg.masked')
+            assert page.locator('[data-verse-id="CS.SU.1.1"] .recall-bar .badge.draft').count() >= 1
+            page.locator('[data-verse-id="CS.SU.1.1"] [data-action="recall-toggle"]').first.click()
+            page.wait_for_selector('[data-verse-id="CS.SU.1.1"] .cloze-seg.revealed')
+            page.locator('[data-verse-id="CS.SU.1.1"] [data-shloka-sr-q="4"]').click()
+            page.wait_for_function(
+                """async () => {
+                  const req = indexedDB.open('ayurveda_db');
+                  const db = await new Promise((res, rej) => { req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); });
+                  const tx = db.transaction('sr_queue', 'readonly');
+                  const row = await new Promise((res, rej) => { const r = tx.objectStore('sr_queue').get('shloka::CS.SU.1.1'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+                  db.close();
+                  return Boolean(row && row.reps >= 1 && row.last_quality === 4);
+                }""",
+                timeout=10000,
+            )
+            page.locator("#btn-recall-mode").click()
+            page.wait_for_selector('[data-verse-id="CS.SU.1.1"] .skt-word')
+            print("PASS  Tap-a-Word Charaka gloss & SM-2 Shloka Recall persisted to sr_queue")
+
 
             # 4b) IAST toggle (AH.SU.3.1): default off = Devanagari only,
             # on shows verse + tika IAST, persists across reload/chapter
             page.goto(f"{base_url}/#/read/ashtanga-hridaya/sutrasthana/3", wait_until="domcontentloaded")
             page.wait_for_selector('[data-verse-id="AH.SU.3.1"]')
+            page.locator('[data-verse-id="AH.SU.3.1"] .skt-word').first.click()
+            page.wait_for_selector("#sheet-body .gloss-unlisted")
+            assert "Draft / Unlisted gloss" in page.locator("#sheet-body").inner_text()
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(150)
             page.wait_for_selector("#btn-quick-translit")
             assert page.locator("#btn-quick-translit").inner_text().strip() == "IAST: Off"
             assert page.locator("#btn-quick-translit").get_attribute("aria-pressed") == "false"

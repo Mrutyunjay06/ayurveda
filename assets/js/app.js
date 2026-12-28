@@ -44,6 +44,11 @@ import {
   highlightMatch,
 } from './search.js';
 import {
+  createShardSearchCache,
+  DEFAULT_MAX_SEARCH_SHARDS,
+  DEFAULT_MAX_SEARCH_BYTES,
+} from './search-cache.js';
+import {
   ERROR_CATEGORIES,
   RESEARCH_COLLECTIONS_KEY,
   RESEARCH_LAYER_PLACEHOLDERS,
@@ -100,8 +105,8 @@ const state = {
   cachedChapters: new Set(),
   currentChapter: null,
   currentCommentary: [], // tika records for current chapter (separate layer)
-  currentSthanaIndex: [],
-  currentSthanaSearchKey: '',
+  sthanaSearchCache: createShardSearchCache({ maxShards: DEFAULT_MAX_SEARCH_SHARDS, maxBytes: DEFAULT_MAX_SEARCH_BYTES }),
+  crossSearchCache: createShardSearchCache({ maxShards: 8, maxBytes: DEFAULT_MAX_SEARCH_BYTES }),
   singleIndex: 0,
   activeVerseRef: '',
   expandedTranslations: new Set(),
@@ -120,7 +125,6 @@ const state = {
   youTab: 'saved', // saved | packs | defaults | backup
   savedTab: 'bookmarks', // bookmarks | notes | mnemonics | recents
   crossSearchFilter: 'ALL',
-  crossSearchIndex: null,
   researchCollections: [],
   mistakesActiveCount: 0,
   srDueCount: 0,
@@ -276,13 +280,21 @@ function formatIastTitle(title) {
 }
 
 
+function formatSearchCacheSummary(cache) {
+  const s = cache.stats();
+  const kb = Math.round(s.approxBytes / 1024);
+  const maxMb = (s.maxBytes / (1024 * 1024)).toFixed(0);
+  return `Lazy shard cache: ${s.shardCount}/${s.maxShards} shards · ${kb} KB / ${maxMb} MB budget${s.evictions ? ` · ${s.evictions} evicted` : ''}`;
+}
+
 /* ---- Research panels (You → Research; kept off Library surfaces) ---- */
 function renderResearchPanels() {
   return `
     <details class="info-details" id="cross-search-panel" aria-label="Cross-Samhita search">
       <summary>Cross-Samhita Search (${state.cachedChapters.size} cached ch)</summary>
       <div class="info-details-body">
-        <p style="margin:0 0 0.55rem;font-size:0.8rem;color:var(--ink-muted);">Searches cached chapters across all bundled texts without eagerly downloading the full corpus.</p>
+        <p style="margin:0 0 0.4rem;font-size:0.8rem;color:var(--ink-muted);">Searches cached chapters lazily per sthana shard without eagerly indexing the full corpus.</p>
+        <p id="cross-search-cache-status" style="margin:0 0 0.55rem;font-size:0.74rem;font-family:var(--font-mono);color:var(--ink-muted);">${escapeHtml(formatSearchCacheSummary(state.crossSearchCache))}</p>
         <div class="row" style="gap:0.35rem;flex-wrap:wrap;margin-bottom:0.55rem;" role="group" aria-label="Filter by Samhita">
           ${[{ id: 'ALL', label: 'All' }, ...state.manifest.granthas.map((g) => ({ id: g.id, label: g.code }))]
             .map((f) => `<button type="button" class="btn sm ${state.crossSearchFilter === f.id ? 'primary' : ''}" data-cross-grantha="${escapeHtml(f.id)}">${escapeHtml(f.label)}</button>`)
@@ -370,38 +382,67 @@ function wireResearchPanels() {
   });
   const crossInput = document.getElementById('cross-samhita-search');
   const crossResults = document.getElementById('cross-search-results');
+  const crossCacheStatus = document.getElementById('cross-search-cache-status');
+  const updateCacheStatus = () => {
+    if (crossCacheStatus) crossCacheStatus.textContent = formatSearchCacheSummary(state.crossSearchCache);
+  };
+  let crossSeq = 0;
   const runCrossSearch = async () => {
     if (!crossInput || !crossResults) return;
+    const seq = ++crossSeq;
     const q = crossInput.value.trim();
     if (!q) { crossResults.hidden = true; crossResults.innerHTML = ''; return; }
-    if (!state.crossSearchIndex) {
-      crossResults.hidden = false;
-      crossResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>Indexing ${state.cachedChapters.size} cached chapter(s)…</p></div>`;
-      const loaded = [];
-      for (const g of state.manifest.granthas || []) {
-        for (const st of g.sthanas || []) {
-          for (const chMeta of st.chapters || []) {
-            if (!state.cachedChapters.has(chMeta.path)) continue;
-            try { loaded.push(await loadChapter(chMeta.path, chMeta.sha256)); } catch { /* skip unreadable */ }
-          }
-        }
+
+    const shards = [];
+    for (const g of state.manifest.granthas || []) {
+      if (state.crossSearchFilter !== 'ALL' && g.id !== state.crossSearchFilter) continue;
+      for (const st of g.sthanas || []) {
+        const cachedList = (st.chapters || []).filter((chMeta) => state.cachedChapters.has(chMeta.path));
+        if (cachedList.length > 0) shards.push({ grantha: g, sthana: st, cachedList });
       }
-      state.crossSearchIndex = buildSthanaIndex(loaded);
     }
-    const pool = state.crossSearchFilter === 'ALL'
-      ? state.crossSearchIndex
-      : state.crossSearchIndex.filter((it) => it.grantha === state.crossSearchFilter);
-    const hits = searchSthanaIndex(pool, q, { limit: 30 });
-    crossResults.hidden = false;
-    if (pool.length === 0) {
+
+    if (shards.length === 0) {
+      crossResults.hidden = false;
       crossResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>No cached chapters in this filter yet. Open a chapter or use <em>Offline Packs</em> in <strong>You</strong> to cache a sthana.</p></div>`;
       return;
     }
-    if (hits.length === 0) {
-      crossResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>No matches across ${pool.length} cached shloka(s).</p></div>`;
+
+    crossResults.hidden = false;
+    crossResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>Searching ${shards.length} cached sthana shard(s)…</p></div>`;
+
+    let totalShlokas = 0;
+    const combinedHits = [];
+    for (const shard of shards) {
+      if (seq !== crossSeq) return;
+      const shardKey = `cached::${shard.grantha.id}/${shard.sthana.id}`;
+      const shardEntries = await state.crossSearchCache.getOrBuild(shardKey, async () => {
+        const loaded = [];
+        for (const chMeta of shard.cachedList) {
+          try { loaded.push(await loadChapter(chMeta.path, chMeta.sha256)); } catch { /* skip unreadable */ }
+        }
+        return buildSthanaIndex(loaded);
+      });
+      if (seq !== crossSeq) return;
+      totalShlokas += shardEntries.length;
+      const hits = searchSthanaIndex(shardEntries, q, { limit: 30 });
+      for (const h of hits) combinedHits.push(h);
+    }
+
+    updateCacheStatus();
+    combinedHits.sort((a, b) => b.score - a.score || a.adhyaya - b.adhyaya);
+    const topHits = combinedHits.slice(0, 30);
+
+    crossResults.hidden = false;
+    if (totalShlokas === 0) {
+      crossResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>No readable cached shlokas in this filter yet.</p></div>`;
       return;
     }
-    crossResults.innerHTML = hits.map((h) => `<button type="button" class="search-hit" data-cross-jump="#/read/${escapeHtml(h.grantha)}/${escapeHtml(h.sthana)}/${h.adhyaya}/${encodeURIComponent(h.id)}">
+    if (topHits.length === 0) {
+      crossResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>No matches across ${totalShlokas} cached shloka(s).</p></div>`;
+      return;
+    }
+    crossResults.innerHTML = topHits.map((h) => `<button type="button" class="search-hit" data-cross-jump="#/read/${escapeHtml(h.grantha)}/${escapeHtml(h.sthana)}/${h.adhyaya}/${encodeURIComponent(h.id)}">
           <div class="row-between" style="width:100%;"><span class="shloka-ref">${escapeHtml(h.id)}</span><span class="badge">${escapeHtml(h.grantha)}</span></div>
           <div style="font-family:var(--font-shloka);font-size:0.96rem;margin-top:0.2rem;">${highlightMatch(h.devanagari.split('\n')[0], q)}</div>
         </button>`).join('');
@@ -816,6 +857,7 @@ async function renderSthana(granthaId, sthanaId) {
         span.textContent = `Caching ${done}/${total}…`;
       });
       state.cachedChapters = await getCachedChapterSet();
+      state.crossSearchCache.delete(`cached::${grantha.id}/${sthana.id}`);
       span.textContent = `Cached ${result.cached}/${result.total}`;
       showToast(`Saved ${result.cached} chapter(s) for offline reading.`);
       setTimeout(() => {
@@ -830,13 +872,11 @@ async function renderSthana(granthaId, sthanaId) {
   const resultsEl = document.getElementById('search-results');
   if (searchInput && resultsEl) {
     const searchKey = `${grantha.id}/${sthana.id}`;
-    let indexPromise = null;
     let searchSeq = 0;
 
     const ensureIndex = async ({ showProgress = false } = {}) => {
-      if (state.currentSthanaSearchKey === searchKey) return;
-      if (!indexPromise) {
-        indexPromise = (async () => {
+      try {
+        return await state.sthanaSearchCache.getOrBuild(searchKey, async () => {
           const total = sthana.chapters.length;
           if (showProgress) {
             resultsEl.hidden = false;
@@ -851,15 +891,11 @@ async function renderSthana(granthaId, sthanaId) {
               resultsEl.innerHTML = `<div class="empty-state" style="padding:1.1rem;"><p>Indexing ${done}/${count} chapter(s)…</p></div>`;
             },
           });
-          if (myToken !== activeRenderToken) return;
-          state.currentSthanaIndex = buildSthanaIndex(chapters);
-          state.currentSthanaSearchKey = searchKey;
-        })().finally(() => {
-          indexPromise = null;
-          resultsEl.removeAttribute('aria-busy');
+          return buildSthanaIndex(chapters);
         });
+      } finally {
+        resultsEl.removeAttribute('aria-busy');
       }
-      await indexPromise;
     };
 
     const runSearch = async () => {
@@ -871,10 +907,10 @@ async function renderSthana(granthaId, sthanaId) {
         resultsEl.innerHTML = '';
         return;
       }
-      await ensureIndex({ showProgress: true });
+      const sthanaIndex = await ensureIndex({ showProgress: true });
       if (myToken !== activeRenderToken || seq !== searchSeq) return;
       if (searchInput.value.trim() !== q) return;
-      const hits = searchSthanaIndex(state.currentSthanaIndex, q);
+      const hits = searchSthanaIndex(sthanaIndex, q);
       resultsEl.hidden = false;
       if (hits.length === 0) {
         resultsEl.innerHTML = `<div class="empty-state" style="padding:1.4rem;"><p>No matching shlokas in loaded ${escapeHtml(sthana.title_en)} chapters.</p></div>`;
@@ -2295,6 +2331,7 @@ async function renderSettings() {
       b.textContent = origLabel;
       b.disabled = false;
       state.cachedChapters = await getCachedChapterSet();
+      state.crossSearchCache.delete(`cached::${gId}/${sId}`);
       showToast(`Cached ${res.cached}/${res.total} chapter(s) for ${st.title_en}.`);
       renderSettings();
     })
@@ -2307,6 +2344,7 @@ async function renderSettings() {
       if (!st) return;
       const res = await removeSthanaCache(st);
       state.cachedChapters = await getCachedChapterSet();
+      state.crossSearchCache.delete(`cached::${gId}/${sId}`);
       showToast(`Removed ${res.removed} cached chapter(s) from ${st.title_en}.`);
       renderSettings();
     })
@@ -2428,6 +2466,8 @@ async function renderSettings() {
 
   document.getElementById('btn-clear-corpus-cache')?.addEventListener('click', async () => {
     await clearCorpusCaches();
+    state.sthanaSearchCache.clear();
+    state.crossSearchCache.clear();
     state.cachedChapters = await getCachedChapterSet();
     showToast('Cleared cached corpus chapters.');
     renderSettings();
@@ -2778,8 +2818,8 @@ async function boot() {
       const freshManifest = await loadManifest({ forceRefresh: true });
       if (freshManifest && freshManifest !== state.manifest) {
         state.manifest = freshManifest;
-        state.currentSthanaSearchKey = '';
-        state.currentSthanaIndex = [];
+        state.sthanaSearchCache.clear();
+        state.crossSearchCache.clear();
       }
     } catch {
       // Keep current manifest if network flap persists

@@ -53,8 +53,9 @@ and licence notes (full matrix: docs/LICENSING.md):
    Note: 0 legacy Charaka Samhita Online (CSO / CC BY-NC-SA) or caraka.net
    primary sources remain. 4,217 English translation entries are tagged
    "AI-generated draft" (generated from mula; 0 human/CSO translations copied);
-   76 major-drift entries are flagged and hidden in the Reader UI pending
-   recheck (docs/charaka-translation-drift-report.md). Active verbatim SARIT
+   29 retained major-drift entries are flagged and hidden in the Reader UI
+   pending re-translation/collation (47 of 76 cleared on manual recheck; see
+   docs/charaka-translation-drift-report.md). Active verbatim SARIT
    OCR notes include CS.NI.7.21, CS.NI.8.22, CS.SA.3.4 (CS.CI.13.124 cured in
    PR #39 and pruned in PR #40).
 
@@ -158,7 +159,7 @@ Question Bank (data/qbank/) — 64 Shards, 6,491 Items (All Unverified, 0 Verifi
 - Previous Year Questions (6,470 items across 61 shards: AIAPGET 2019-2025,
   UPSC RT 2024, Kerala PSC, OPSC Odisha, GPSC Gujarat, and HPSC Haryana):
   totals across all 64 shards = 6,173 draft, 125 disputed, 193 retired
-  (6,472 ai_assisted, 19 human placeholder; 525 linked to canonical shloka_refs;
+  (6,472 ai_assisted, 19 human placeholder; 556 linked to canonical shloka_refs;
   0 verified). Exam papers are NOT public domain in India and issuing bodies
   grant no open licence; included under a documented non-commercial owner risk
   decision (verbatim + attribution, takedown-ready — see docs/LICENSING.md

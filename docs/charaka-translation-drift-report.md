@@ -708,3 +708,53 @@ All `4,217` Charaka `translations.en` draft entries across `70` chapters remain 
 | 587 | `CS.SU.7.46` | `data/samhita/charaka/sutrasthana/chapter-07.json` | 60 | 60 | 0 | 0.000 | Minor drift (visible draft) |
 | 588 | `CS.SU.8.25` | `data/samhita/charaka/sutrasthana/chapter-08.json` | 393 | 393 | 0 | 0.000 | Minor drift (visible draft) |
 | 589 | `CS.SU.8.7` | `data/samhita/charaka/sutrasthana/chapter-08.json` | 45 | 45 | 0 | 0.000 | Minor drift (visible draft) |
+
+---
+
+## Manual Recheck Pass (`chore/charaka-drift-recheck-and-pyq-links`, `v3.39.0`)
+
+All `76` `major_drift` entries were individually inspected against current SARIT `sanskrit_devanagari` / `transliteration` and `d447494`. **Zero JSON translation `text` or `word_by_word` entries were deleted; `0` items marked `verified`.**
+
+| Outcome | Count | Reason |
+| --- | ---: | --- |
+| **Cleared (visible draft)** | **47** | Genuine *mūla* and `en` draft match verbatim (length delta caused strictly by appended SARIT `` `...` `` variant notes, closing rubrics, stripped chapter-title headers, or `old` prose leak fixed in `CS.CI.1.4-56`). |
+| **Retained `major_drift` (hidden in UI)** | **29** | Actual line additions/omissions, verse-boundary splits (`CS.CI.1.3-51/52/55`, `CS.NI.6.7/8`, `CS.SU.27.122/123`, `CS.SU.28.11/12`, `CS.SU.30.32/33`), variant verses appended in SARIT, or `CS.SU.19.4` 40-char prameha diff. |
+| **Total rechecked** | **76** | — |
+
+### Cleared (47 entries — `drift_status` removed, draft visible in Reader UI)
+
+`CS.CI.1.1-11`, `CS.CI.1.1-76`, `CS.CI.1.2-11`, `CS.CI.1.2-12`, `CS.CI.1.3-1`, `CS.CI.1.3-16`, `CS.CI.1.3-39`, `CS.CI.1.3-46`, `CS.CI.1.4-1`, `CS.CI.1.4-3`, `CS.CI.1.4-46`, `CS.CI.1.4-53`, `CS.CI.1.4-55`, `CS.CI.1.4-56`, `CS.CI.1.4-6`, `CS.CI.2.1-1`, `CS.CI.2.1-26`, `CS.CI.2.1-48`, `CS.CI.2.2-1`, `CS.CI.2.2-26`, `CS.CI.2.2-3`, `CS.CI.2.2-5`, `CS.CI.2.3-1`, `CS.CI.2.3-17`, `CS.CI.2.3-19`, `CS.CI.2.4-1`, `CS.CI.2.4-28`, `CS.CI.3.1`, `CS.CI.3.11`, `CS.CI.3.141`, `CS.CI.3.148`, `CS.CI.3.153`, `CS.CI.3.154`, `CS.CI.3.167`, `CS.CI.3.245`, `CS.CI.3.261`, `CS.CI.3.267`, `CS.CI.3.290`, `CS.CI.3.292`, `CS.CI.3.327`, `CS.CI.3.45`, `CS.CI.3.57`, `CS.CI.3.85`, `CS.CI.4.28`, `CS.CI.4.60`, `CS.CI.4.77`, `CS.VI.8.157`
+
+### Retained `major_drift` (29 entries — hidden in Reader UI pending re-translation/collation)
+
+| # | Verse ID | File | Specific Reason |
+| ---: | --- | --- | --- |
+| 1 | `CS.CI.1.1-12` | `data/samhita/charaka/chikitsasthana/chapter-01.json` | en draft translates leaked pre-SARIT variant note moved back to CS.CI.1.1-11. |
+| 2 | `CS.CI.1.1-36` | `data/samhita/charaka/chikitsasthana/chapter-01.json` | en draft begins with leaked "[Editorial note in the source...]" absent from SARIT CS.CI.1.1-36. |
+| 3 | `CS.CI.1.1-8` | `data/samhita/charaka/chikitsasthana/chapter-01.json` | SARIT adds second half-verse "लाभोपायो हि शस्तानां रसादीनां रसायनम्॥" missing in en draft. |
+| 4 | `CS.CI.1.3-51` | `data/samhita/charaka/chikitsasthana/chapter-01.json` | en draft includes "Its dose is considered threefold..." (moved to CS.CI.1.3-55 in SARIT). |
+| 5 | `CS.CI.1.3-52` | `data/samhita/charaka/chikitsasthana/chapter-01.json` | Major mismatch: en draft translates Gangadhara commentary note; SARIT CS.CI.1.3-52 is "पूर्वोक्तेन विधानेन लोहैश्चूर्णीकृतैः सह...". |
+| 6 | `CS.CI.1.3-55` | `data/samhita/charaka/chikitsasthana/chapter-01.json` | SARIT includes "पलमर्धपलं कर्षो मात्रा तस्य त्रिधा मता।" missing in en draft. |
+| 7 | `CS.NI.6.7` | `data/samhita/charaka/nidanasthana/chapter-06.json` | SARIT appends prose paragraph from CS.NI.6.8 ("क्षयः शोषस्यायतनमिति...") missing in en draft. |
+| 8 | `CS.NI.6.8` | `data/samhita/charaka/nidanasthana/chapter-06.json` | Structural split: en draft starts with "Now, what was stated — that kṣaya..." moved into CS.NI.6.7 in SARIT. |
+| 9 | `CS.SU.1.66` | `data/samhita/charaka/sutrasthana/chapter-01.json` | SARIT appends extra parenthesized variant verse missing in en draft. |
+| 10 | `CS.SU.13.12` | `data/samhita/charaka/sutrasthana/chapter-13.json` | SARIT appends parenthesized variant verse ("कटूष्णं तैलमैरण्डं...") missing in en draft. |
+| 11 | `CS.SU.13.90` | `data/samhita/charaka/sutrasthana/chapter-13.json` | SARIT appends parenthesized variant verse ("शौकरो वा रसः...") missing in en draft. |
+| 12 | `CS.SU.19.4` | `data/samhita/charaka/sutrasthana/chapter-19.json` | 40-char prameha enumeration omission/difference in SARIT vs d447494; retain hidden pending NSP 1941 collation. |
+| 13 | `CS.SU.22.12` | `data/samhita/charaka/sutrasthana/chapter-22.json` | en draft translates 3rd line ("कठिनं चैव यद्द्रव्यं...") absent from SARIT CS.SU.22.12. |
+| 14 | `CS.SU.22.15` | `data/samhita/charaka/sutrasthana/chapter-22.json` | SARIT adds 1st line ("प्रायशः कठिनं चैव...") missing in en draft. |
+| 15 | `CS.SU.27.122` | `data/samhita/charaka/sutrasthana/chapter-27.json` | Structural split: SARIT appends "(तद्वत् स्याद्रक्तनालस्य...)" shifted from CS.SU.27.123 (missing in en draft). |
+| 16 | `CS.SU.27.123` | `data/samhita/charaka/sutrasthana/chapter-27.json` | Structural split: en draft still includes "(Likewise [śāka] of raktanāla...)" shifted into CS.SU.27.122. |
+| 17 | `CS.SU.28.11` | `data/samhita/charaka/sutrasthana/chapter-28.json` | Structural split: en draft includes "गुदमेढ्रास्यपाकश्च..." shifted into CS.SU.28.12 in SARIT. |
+| 18 | `CS.SU.28.12` | `data/samhita/charaka/sutrasthana/chapter-28.json` | Structural split: SARIT prepends "गुदमेढ्रास्यपाकश्च..." missing in en draft. |
+| 19 | `CS.SU.30.32` | `data/samhita/charaka/sutrasthana/chapter-30.json` | Structural merge: SARIT appends entire CS.SU.30.33 text ("तन्त्रस्यास्याष्टौ स्थानानि...") missing in en draft. |
+| 20 | `CS.SU.30.33` | `data/samhita/charaka/sutrasthana/chapter-30.json` | SARIT text duplicates clause "द्वादशकमिन्द्रियाणां त्रिंशकं चिकित्सितानां"; retain hidden pending NSP 1941 collation. |
+| 21 | `CS.SU.5.11` | `data/samhita/charaka/sutrasthana/chapter-05.json` | en draft translates first half-verse ("कूर्चिकांश्च किलाटांश्च...") absent from SARIT CS.SU.5.11. |
+| 22 | `CS.SU.5.17` | `data/samhita/charaka/sutrasthana/chapter-05.json` | en draft translates 3rd line ("तस्मात् स्राव्यं निशायां...") absent from SARIT CS.SU.5.17. |
+| 23 | `CS.SU.5.40` | `data/samhita/charaka/sutrasthana/chapter-05.json` | SARIT adds 1st line ("स्नैहिकं धूमजे दोषे...") missing in en draft. |
+| 24 | `CS.SU.5.45` | `data/samhita/charaka/sutrasthana/chapter-05.json` | en draft translates 3rd line ("रोगास्तस्य प्रवर्धन्ते...") absent from SARIT CS.SU.5.45. |
+| 25 | `CS.SU.5.49` | `data/samhita/charaka/sutrasthana/chapter-05.json` | SARIT adds 1st line ("पिबेच्छिद्रं पिधायैकं...") missing in en draft. |
+| 26 | `CS.SU.5.50` | `data/samhita/charaka/sutrasthana/chapter-05.json` | en draft translates 3rd line ("बस्तिनेत्रसमद्रव्यं...") absent from SARIT CS.SU.5.50. |
+| 27 | `CS.SU.5.77` | `data/samhita/charaka/sutrasthana/chapter-05.json` | SARIT adds 1st line ("जातीकटुकपूगानां...") missing in en draft. |
+| 28 | `CS.SU.7.33` | `data/samhita/charaka/sutrasthana/chapter-07.json` | SARIT appends parenthesized variant verse ("स्वेदागमः... व्यायामलक्षणम्॥") missing in en draft. |
+| 29 | `CS.SU.7.35` | `data/samhita/charaka/sutrasthana/chapter-07.json` | SARIT appends parenthesized variant lines ("अतिव्यवायभाराध्व...") missing in en draft. |

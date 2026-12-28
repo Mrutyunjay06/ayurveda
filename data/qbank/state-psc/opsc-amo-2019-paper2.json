@@ -366,14 +366,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 30,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2019,
       "state_psc_tag": "Odisha",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.30.36"
+      ],
       "prompt": "Which chapters ate included in Aushadha Chatushka of Charaka Samhita ? रा",
       "options": [
         "Ch.Su.1-4",
@@ -401,6 +403,14 @@
           "q_no": 9,
           "kind": "official",
           "source_ref": "paper: https://opsc.gov.in/previous_question_papers/ file 161819_AMO_II.pdf (Series A; direct PDF URL not in saved OPSC pages) ; final key: https://opsc.gov.in/wp-content/uploads/2026/09/05-Dec-2019-Answer-Key-Highest-Lowest-Marks-and-Marks-Secured-by-the-candidates-in-the-Recruitment-held-for-Appoint.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.30.36",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: first four chapters listed as bheshajashraya chatushka"
         }
       ]
     },

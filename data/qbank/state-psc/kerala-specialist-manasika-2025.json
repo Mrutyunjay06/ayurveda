@@ -958,14 +958,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 20,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "MN.NI.20.17"
+      ],
       "prompt": "Unmada kale Aniyatascha is the feature of",
       "options": [
         "Vataja Unmada",
@@ -993,6 +995,14 @@
           "q_no": 23,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2025-08/71-2025%20Final%20OL.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2025-08/71-2025%20Final%20OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "MN.NI.20.17",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Unmada-kala aniyata with superhuman speech/strength = bhutottha (agantuja) unmada."
         }
       ]
     },
@@ -2258,14 +2268,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 6,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.UT.6.25"
+      ],
       "prompt": "In Astanga Hridaya, Uthama matra of Brahmi ghritam indicated in Unmada prakarana is ________",
       "options": [
         "4 palam",
@@ -2293,6 +2305,14 @@
           "q_no": 53,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2025-08/71-2025%20Final%20OL.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2025-08/71-2025%20Final%20OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.UT.6.25",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Brahmi-ghrita (named 6.26) para/uttama matra catuh-pala in unmada."
         }
       ]
     },
@@ -3887,7 +3907,7 @@
       "year": 2025,
       "state_psc_tag": "Kerala",
       "shloka_refs": [
-        "AH.SU.7.64plus2"
+        "AS.SU.9.39"
       ],
       "prompt": "According to Aṣṭāṅga Saṅgraha “unmīlitavinirbhugne parivartitatārake|Bhavatastatra nayane srute lalitapakṣmaṇī ||” is the description of?",
       "options": [
@@ -3920,10 +3940,10 @@
       ],
       "shloka_links": [
         {
-          "ref": "AH.SU.7.64plus2",
+          "ref": "AS.SU.9.39",
           "confidence": "high",
-          "method": "lexical_distinctive",
-          "basis": "distinctive mula tokens bhavatastatr, nayan, parivartitatarak, srut, unmilitavinirbhugn (score 39.6, margin 5.1, grantha named in prompt)"
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },

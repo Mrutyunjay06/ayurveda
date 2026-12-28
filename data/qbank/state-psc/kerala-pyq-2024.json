@@ -1183,14 +1183,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 10,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "MN.NI.10.1"
+      ],
       "prompt": "Hetu Chatustaya of Rajayakshma:",
       "options": [
         "Vegavarodha Kshaya Sahasa Vishamashana",
@@ -1218,6 +1220,14 @@
           "q_no": 28,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "MN.NI.10.1",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: vegarodha kshaya sahasa vishamashana hetu-chatushtaya yakshma"
         }
       ]
     },
@@ -1812,7 +1822,10 @@
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CD.AD.20.16",
+        "CS.CI.9.31"
+      ],
       "prompt": "Tar Janam Trasanam Danam Harshanam Santranam Bhayam is the chikitsa for:",
       "options": [
         "Apasmara",
@@ -1840,6 +1853,20 @@
           "q_no": 42,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CD.AD.20.16",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Exact tarjana-trasana-dana-santvana-harshana-bhaya list in Unmada adhikara."
+        },
+        {
+          "ref": "CS.CI.9.31",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },
@@ -3479,14 +3506,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 28,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.UT.28.40"
+      ],
       "prompt": "Which one of the following statement is /are correct regarding guggulupanchapala choornam? (i) Guggulupanchapala choornam is said in susruta samhita kushta chikitsa (ii) It has to be taken with honey as anupana (iii) Khadira Kashaya is mentioned as anupana in kushta (iv) It is said in the context of bhagandara prathisheda in ashtanga hridaya",
       "options": [
         "Only (i)",
@@ -3514,6 +3543,14 @@
           "q_no": 80,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.UT.28.40",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: guggulupanchapala madhu-lidha, kushta-bhagandara; bhagandara chapter"
         }
       ]
     },
@@ -3704,14 +3741,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "uttarasthana",
+      "adhyaya": 17,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.UT.17.26"
+      ],
       "prompt": "According to Acharya Vagbhata, which one of the following is Yaapya roga:",
       "options": [
         "Kuchikarnaka",
@@ -3739,6 +3778,14 @@
           "q_no": 85,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.UT.17.26",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Neighbour of candidate: among karna-rogas tantrika alone is yapya, others sadhya/asadhya."
         }
       ]
     },
@@ -3962,14 +4009,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sharirasthana",
+      "adhyaya": 3,
       "subject": "rasashastra-bhaishajya",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.SA.3.39"
+      ],
       "prompt": "Which of the following statement is/are true about Soothika paricharya? 1. Care like that of foetus 2. Kwathitha seetha thoya panam 3. Balathyla abhyangam 4. Care is like that of pregnant lady 5. Jangala mamsa rasa seva",
       "options": [
         "1, 2 and 3",
@@ -3997,6 +4046,14 @@
           "q_no": 91,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.SA.3.39",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Sutika: kvathita-shita toya pana, jangala-rasa after 12 days; bala-taila abhyanga in neighbour 3.37 - statements 2,3,5."
         }
       ]
     },
@@ -4349,14 +4406,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 1,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.UT.1.68"
+      ],
       "prompt": "Which one of the following is given as preenana modaka for bala:",
       "options": [
         "Priyala majjadi",
@@ -4384,6 +4443,14 @@
           "q_no": 100,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-02/qn-029-2024.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2024-04/MO%20AYURVEDA.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.UT.1.68",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Priyalamajja-madhuka-madhu-laja-sitopala prinana modaka for apastanya shishu"
         }
       ]
     }

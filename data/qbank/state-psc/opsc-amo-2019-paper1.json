@@ -4038,14 +4038,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "sutrasthana",
+      "adhyaya": 16,
       "subject": "agada-tantra",
       "question_type": "pyq",
       "year": 2019,
       "state_psc_tag": "Odisha",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.SU.16.6"
+      ],
       "prompt": "‘Vishaantardaha Pittanut’ is related to which i gana ? 7",
       "options": [
         "Anjanadi",
@@ -4073,6 +4075,14 @@
           "q_no": 93,
           "kind": "official",
           "source_ref": "paper: https://opsc.gov.in/previous_question_papers/ file 161819_AMO_I.pdf (Series A; direct PDF URL not in saved OPSC pages) ; final key: https://opsc.gov.in/wp-content/uploads/2026/09/05-Dec-2019-Answer-Key-Highest-Lowest-Marks-and-Marks-Secured-by-the-candidates-in-the-Recruitment-held-for-Appoint.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.SU.16.6",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Anjanadi gana verse ends vishantardaha-pittanut."
         }
       ]
     },

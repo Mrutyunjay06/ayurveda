@@ -98,14 +98,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 9,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2018,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.9.9"
+      ],
       "prompt": "Vichara and Glani are the attributes of which dravya ?",
       "options": [
         "Apya",
@@ -133,6 +135,14 @@
           "q_no": 3,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/pscnew/sites/default/files/inline-files/QP-66-18-NEW.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2019-06/066-18-rev.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.9.9",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Vayavya dravya: vichara-glani-karakam"
         }
       ]
     },

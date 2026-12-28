@@ -127,6 +127,34 @@ def main():
             assert has_hl, f"Expected temporary .source-highlight on {target_ref}"
             print(f"PASS  Browse Q-Bank lazy accordions, tabs/chips & 1-tap Open {target_ref} highlight")
 
+            # 3c) Exam Heat Map: unique linked PYQ badge, exam & multi-year filters, reset & Open <verse>
+            page.locator('.nav-item[data-nav="practice"]').click()
+            page.wait_for_selector("#exam-heatmap-section")
+            hm_badge = page.locator("#hm-unique-badge").inner_text()
+            assert "Linked PYQs (unique):" in hm_badge, f"Unexpected heat-map badge: {hm_badge!r}"
+            assert page.locator("#hm-chapter-list details.hm-row").count() >= 1
+            assert page.locator("#hm-chapter-list .hm-verse-row").count() == 0, "Collapsed heat-map rows must stay lazy"
+            page.locator('[data-hm-exam="aiapget"]').click()
+            ai_badge = page.locator("#hm-unique-badge").inner_text()
+            assert "Linked PYQs (unique): 232 / 1030" in ai_badge, f"Expected AIAPGET 232 / 1030, got {ai_badge!r}"
+            page.locator('[data-hm-year="2025"]').click()
+            page.locator('[data-hm-year="2024"]').click()
+            multi_badge = page.locator("#hm-unique-badge").inner_text()
+            assert multi_badge != ai_badge, "Multi-year toggle should narrow heat-map counts"
+            page.locator('[data-hm-year="undated"]').click()
+            page.locator("#hm-reset-filters").click()
+            assert page.locator("#hm-unique-badge").inner_text() == hm_badge, "Reset must restore full heat-map count"
+            hm_first = page.locator("#hm-chapter-list details.hm-row").first
+            hm_first.locator("summary").click()
+            hm_first.locator(".hm-verse-row").first.wait_for(state="visible")
+            hm_open = hm_first.locator("[data-jump-ref]").first
+            hm_ref = hm_open.inner_text().strip().replace("Open ", "", 1).strip()
+            hm_open.click()
+            page.wait_for_selector(f'[data-verse-id="{hm_ref}"]', timeout=20000)
+            hm_hl = page.evaluate(f"() => document.getElementById('verse-{hm_ref}')?.classList.contains('source-highlight') || false")
+            assert hm_hl, f"Expected temporary .source-highlight on heat-map jump {hm_ref}"
+            print(f"PASS  Exam Heat Map exam/multi-year/undated/reset filters & Open {hm_ref} highlight")
+
             # 3b) Rapid tab-switch race regression: slow Practice load must not overwrite You
             race_ctx = browser.new_context(service_workers="allow")
             race_ctx.route("**/*", block_external)

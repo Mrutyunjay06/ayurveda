@@ -12,6 +12,9 @@ import {
   getPrimaryShlokaRef,
   getQuestionShardMeta,
   getExamDisplayLabel,
+  computeExamHeatMap,
+  getAvailableHeatMapFacets,
+  UNDATED_YEAR_KEY,
 } from './qbank.js';
 import {
   EXAM_PRESETS,
@@ -104,6 +107,10 @@ export function getQuestionShlokaRefs(question) {
 let browseGroupBy = 'samhita';
 let browseLinkFilter = 'all';
 const QB_PAGE_SIZE = 25;
+let heatExamFilter = 'all';
+const heatYearFilter = new Set();
+let heatShownChapters = 15;
+const HM_PAGE_SIZE = 15;
 
 function sourceShlokaButtonsHtml(question, manifest, { primary = true, showEmptyFallback = false } = {}) {
   const buttons = getQuestionShlokaRefs(question)
@@ -415,6 +422,19 @@ export async function renderPracticeHub({
       <div class="qb-group-list" id="qb-group-list"></div>
     </section>
 
+    <section class="hm-section" id="exam-heatmap-section" aria-label="Exam heat map">
+      <div class="hm-head">
+        <h2 class="qb-browse-title">Exam Heat Map</h2>
+        <span class="badge accent" id="hm-unique-badge">Linked PYQs (unique)</span>
+      </div>
+      <p class="hm-note">Counts unique linked question IDs per chapter and verse (multi-link items never double-count inside a bucket). Reflects only linked PYQs — not total exam weight.</p>
+      <div class="hm-filters">
+        <div class="hm-filter-row" id="hm-exam-chips" role="group" aria-label="Filter heat map by exam"></div>
+        <div class="hm-filter-row" id="hm-year-chips" role="group" aria-label="Filter heat map by year"></div>
+      </div>
+      <div class="hm-list" id="hm-chapter-list"></div>
+    </section>
+
     <details class="info-details" style="margin-top:1.2rem;">
       <summary>
         <span>Offline question pack</span>
@@ -602,6 +622,168 @@ export async function renderPracticeHub({
   });
 
   renderBrowseGroups();
+
+  // Wire Exam Heat Map (deduplicated unique question IDs per chapter/verse; exam + multi-year filters)
+  const hmFacets = getAvailableHeatMapFacets(questions);
+  const renderHeatMap = () => {
+    const badgeEl = document.getElementById('hm-unique-badge');
+    const examRow = document.getElementById('hm-exam-chips');
+    const yearRow = document.getElementById('hm-year-chips');
+    const listEl = document.getElementById('hm-chapter-list');
+    if (!examRow || !yearRow || !listEl) return;
+
+    const hm = computeExamHeatMap(questions, {
+      exam: heatExamFilter,
+      years: heatYearFilter,
+      manifest,
+    });
+
+    if (badgeEl) {
+      badgeEl.textContent = `Linked PYQs (unique): ${hm.linkedUniqueCount} / ${hm.totalQuestions}`;
+    }
+
+    const hasActiveFilter = heatExamFilter !== 'all' || heatYearFilter.size > 0;
+    examRow.innerHTML = `
+      <span class="hm-filter-label">Exam</span>
+      <button type="button" class="hm-chip ${heatExamFilter === 'all' ? 'active' : ''}" data-hm-exam="all" aria-pressed="${heatExamFilter === 'all'}">All</button>
+      ${hmFacets.exams
+        .map(
+          (ek) => `<button type="button" class="hm-chip ${heatExamFilter === ek ? 'active' : ''}" data-hm-exam="${escapeHtml(ek)}" aria-pressed="${heatExamFilter === ek}">${escapeHtml(getExamDisplayLabel(ek))}</button>`
+        )
+        .join('')}
+      ${hasActiveFilter ? `<button type="button" class="btn ghost sm" id="hm-reset-filters" style="min-height:30px;padding:0.2rem 0.55rem;font-size:0.74rem;">Reset</button>` : ''}
+    `;
+
+    yearRow.innerHTML = `
+      <span class="hm-filter-label">Year</span>
+      ${hmFacets.years
+        .map((yk) => {
+          const active = heatYearFilter.has(yk);
+          const label = yk === UNDATED_YEAR_KEY ? 'Undated' : yk;
+          return `<button type="button" class="hm-chip ${active ? 'active' : ''}" data-hm-year="${escapeHtml(yk)}" aria-pressed="${active}">${escapeHtml(label)}</button>`;
+        })
+        .join('')}
+    `;
+
+    if (hm.chapters.length === 0) {
+      listEl.innerHTML = `<div class="empty-state" style="padding:1.1rem;"><p style="margin:0;">No linked PYQs match this exam/year filter.</p></div>`;
+    } else {
+      const maxCount = Math.max(1, hm.chapters[0].count);
+      const slice = hm.chapters.slice(0, heatShownChapters);
+      const remaining = hm.chapters.length - slice.length;
+      const chMap = new Map(slice.map((c) => [c.key, c]));
+
+      listEl.innerHTML = `
+        ${slice
+          .map((ch) => {
+            const pct = Math.max(6, Math.round((ch.count / maxCount) * 100));
+            return `<details class="hm-row" data-hm-ch-key="${escapeHtml(ch.key)}">
+              <summary class="hm-summary">
+                <span class="hm-summary-top">
+                  <span class="hm-ch-meta">
+                    <span class="shloka-ref">${escapeHtml(ch.key)}</span>
+                    <span class="hm-ch-title">${escapeHtml(ch.granthaTitle)} · ${escapeHtml(ch.sthanaTitle)}</span>
+                  </span>
+                  <span class="badge accent">${ch.count} unique</span>
+                </span>
+                <span class="hm-bar-track" aria-hidden="true"><span class="hm-bar-fill" style="width:${pct}%;"></span></span>
+              </summary>
+              <div class="hm-body" data-hm-ch-body="${escapeHtml(ch.key)}" hidden></div>
+            </details>`;
+          })
+          .join('')}
+        ${remaining > 0 ? `<button type="button" class="btn sm qb-load-more" id="hm-load-more">Show ${Math.min(HM_PAGE_SIZE, remaining)} more (${remaining} left)</button>` : ''}
+      `;
+
+      listEl.querySelectorAll('details.hm-row').forEach((det) => {
+        det.addEventListener('toggle', () => {
+          if (!det.open) return;
+          const chKey = det.dataset.hmChKey;
+          const ch = chMap.get(chKey);
+          const bodyEl = det.querySelector('[data-hm-ch-body]');
+          if (!ch || !bodyEl || !bodyEl.hidden) return;
+          const eligibleCount = filterQuestions(ch.items, { excludeAiAssisted: settings.excludeAiAssisted }).length;
+          bodyEl.hidden = false;
+          bodyEl.innerHTML = `
+            <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;">
+              <span class="mono-code">${ch.verseCount} linked verse(s) · ${ch.count} unique PYQ(s)</span>
+              <button type="button" class="btn sm primary" data-hm-practice-ch="${escapeHtml(chKey)}" ${eligibleCount === 0 ? 'disabled' : ''}>Practice chapter (${eligibleCount}) →</button>
+            </div>
+            ${ch.verses
+              .map((v) => {
+                const h = shlokaRefToHash(v.ref, manifest);
+                return `<div class="hm-verse-row">
+                  <div class="row" style="gap:0.4rem;">
+                    <span class="shloka-ref">${escapeHtml(v.ref)}</span>
+                    <span class="badge">${v.count} unique</span>
+                  </div>
+                  ${h ? `<button type="button" class="btn sm" data-jump-ref="${escapeHtml(h)}" aria-label="Open ${escapeHtml(v.ref)} — See source shloka">Open ${escapeHtml(v.ref)}</button>` : ''}
+                </div>`;
+              })
+              .join('')}
+          `;
+          bodyEl.querySelectorAll('[data-jump-ref]').forEach((b) =>
+            b.addEventListener('click', () => navigate(b.dataset.jumpRef))
+          );
+          bodyEl.querySelector('[data-hm-practice-ch]')?.addEventListener('click', () => {
+            const pool = filterQuestions(ch.items, { excludeAiAssisted: settings.excludeAiAssisted });
+            if (pool.length === 0) {
+              showToast('No eligible questions in this chapter.');
+              return;
+            }
+            startQuizSession({
+              appEl,
+              manifest,
+              settings,
+              navigate,
+              openSheet,
+              closeSheet,
+              showToast,
+              renderStatusStrip,
+              wireStatusStrip,
+              mode: 'micro',
+              preset,
+              questions: pool,
+              title: `${ch.key} (${pool.length} Qs)`,
+              timedMinutes: null,
+            });
+          });
+        });
+      });
+
+      document.getElementById('hm-load-more')?.addEventListener('click', () => {
+        heatShownChapters += HM_PAGE_SIZE;
+        renderHeatMap();
+      });
+    }
+
+    examRow.querySelectorAll('[data-hm-exam]').forEach((b) => {
+      b.addEventListener('click', () => {
+        heatExamFilter = b.dataset.hmExam;
+        heatShownChapters = HM_PAGE_SIZE;
+        renderHeatMap();
+      });
+    });
+
+    yearRow.querySelectorAll('[data-hm-year]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const yk = b.dataset.hmYear;
+        if (heatYearFilter.has(yk)) heatYearFilter.delete(yk);
+        else heatYearFilter.add(yk);
+        heatShownChapters = HM_PAGE_SIZE;
+        renderHeatMap();
+      });
+    });
+
+    document.getElementById('hm-reset-filters')?.addEventListener('click', () => {
+      heatExamFilter = 'all';
+      heatYearFilter.clear();
+      heatShownChapters = HM_PAGE_SIZE;
+      renderHeatMap();
+    });
+  };
+
+  renderHeatMap();
 
   document.getElementById('dash-continue')?.addEventListener('click', () => navigate(continueReading?.hash || '#/read/charaka/sutrasthana/1'));
   document.getElementById('dash-daily')?.addEventListener('click', () => document.getElementById('mode-sprint')?.click());

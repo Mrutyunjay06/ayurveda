@@ -4005,14 +4005,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 16,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2026,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.16.19"
+      ],
       "prompt": "Taila advised for Abhyanga in karnapali for Karnapali Vardhana by Acharya Susrutha",
       "options": [
         "Triphaladi tailam",
@@ -4040,6 +4042,14 @@
           "q_no": 92,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2026-02/14-2026%20Final%20OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.16.19",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Karnapali-vardhana abhyanga taila cooked with ashwagandha, vidarigandha, payasya etc.; 16.21 shatavari-ashwagandha udvartana."
         }
       ]
     },

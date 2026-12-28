@@ -581,14 +581,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 26,
       "subject": "swasthavritta",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.26.98"
+      ],
       "prompt": "Intake of hot water after consuming Pork meat is an example of which type of viruddha ?",
       "options": [
         "Koshta viruddha",
@@ -616,6 +618,14 @@
           "q_no": 14,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.26.98",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Parihara-viruddha defined as hot after varaha (pork) verbatim."
         }
       ]
     },
@@ -667,14 +677,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "raja-nighantu",
+      "sthana": "nighantu",
+      "adhyaya": 15,
       "subject": "swasthavritta",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "RN.VA.15.59"
+      ],
       "prompt": "Which of the following statements is/are correct about consumption of Takra preparation in Udara roga ? i. Takra with pippali and lavana is indicated for kaphodara. ii. Takra with maricha and sharkara is indicated for pittodara. iii. Takra with kana and lavana is indicated for vatodara.",
       "options": [
         "Only (ii)",
@@ -702,6 +714,14 @@
           "q_no": 16,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key_0.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2023-03/final_answer_key_0.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "RN.VA.15.59",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Vatodara takra with pippali-lavana and pittodara takra with sharkara-maricha = statements ii+iii."
         }
       ]
     },

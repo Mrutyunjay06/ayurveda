@@ -376,14 +376,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.18.27"
+      ],
       "prompt": "According to Charaka Samhitha Chikitsa Sthaana Chapter 18, Sreemath darsana lochana is seen in",
       "options": [
         "Pithaja Kasa",
@@ -411,6 +413,14 @@
           "q_no": 9,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-01/02-25%20%28Set-A%29.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-02/finalkeyforomr02_25.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.18.27",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: shrimaddarshanalocana in kshayaja-kasa passage (CI.18)"
         }
       ]
     },
@@ -720,14 +730,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 4,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.NI.4.7"
+      ],
       "prompt": "According to Charaka Samhita Chikitsa Sthana Chapter 6, which Dooshya is not involved in the Samprapti of Prameha?",
       "options": [
         "Raktha",
@@ -755,6 +767,14 @@
           "q_no": 17,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-01/02-25%20%28Set-A%29.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-02/finalkeyforomr02_25.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.NI.4.7",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Prameha dushya list: meda, mamsa, kleda, shukra, shonita, vasa, majja, lasika, rasa, oja - asthi absent (same list as CI.6.8)."
         }
       ]
     },
@@ -1891,8 +1911,8 @@
         {
           "ref": "AH.CI.11.9",
           "confidence": "high",
-          "method": "lexical_distinctive",
-          "basis": "distinctive mula tokens kalasey, ksar, silayeth, sved, tiksnosn, vaman, yavan (score 44.2, margin 14.0)"
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },
@@ -2040,14 +2060,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.CI.3.80"
+      ],
       "prompt": "Treatment of pittajwara and kshataksheena should be incorporated in the management of which of the following disease?",
       "options": [
         "Rajayakshama",
@@ -2075,6 +2097,14 @@
           "q_no": 47,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-01/02-25%20%28Set-A%29.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-02/finalkeyforomr02_25.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.CI.3.80",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: pittajvare proktam raktapitte hitam kshataksheene hitam"
         }
       ]
     },
@@ -2404,14 +2434,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 23,
       "subject": "kriya-sharira",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.23.15"
+      ],
       "prompt": "According to Ashtanga Hridaya, for doing a mridu ropana anjana in a madya dosha roga, write down the type of salaka should be used, what kind of anjana and what should the dose?",
       "options": [
         "Kalaloha, rasakriya, 2 vella",
@@ -2439,6 +2471,14 @@
           "q_no": 55,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-01/02-25%20%28Set-A%29.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-02/finalkeyforomr02_25.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.23.15",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Rasakriya vella-matra, mridu double = 2 vella; kalaloha shalaka in neighbouring 23.13"
         }
       ]
     },
@@ -2543,14 +2583,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "uttarakhanda",
+      "adhyaya": 5,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.UT.5.44"
+      ],
       "prompt": "If anuvasana vasti dravya is not eliminated after a stipulated time, which of the following measures should be adopted? I. The retained vasti dravya should be expelled using phalavarti. II. The retained vasti dravya should be expelled by administering another snehavasti. III. The retained vasti dravya should be expelled by administering tikshna vasti.",
       "options": [
         "Only I is correct",
@@ -2578,6 +2620,14 @@
           "q_no": 58,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-01/02-25%20%28Set-A%29.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-02/finalkeyforomr02_25.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.UT.5.44",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Neighbouring verse: retained sneha, tikshna phalavarti expels mala/sneha; niruha in 5.43"
         }
       ]
     },

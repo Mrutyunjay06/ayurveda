@@ -1157,14 +1157,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 11,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.11.26"
+      ],
       "prompt": "Choose the correct statement regarding kshara dagda. (i) Pipasa is a feature in athi dagda (ii) Laghava is a feature of samyak dagdha (iii) Angamarda is a feature seen in athidagda (iv) Toda is a feature seen in heena dagda",
       "options": [
         "Statement i, ii, iii and iv are correct",
@@ -1192,6 +1194,14 @@
           "q_no": 26,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.11.26",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: kshara-dagdha: samyak laghava, hina toda, ati angamarda-pipasa"
         }
       ]
     },
@@ -3529,14 +3539,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
       "subject": "shalya-tantra",
       "question_type": "pyq",
       "year": 2023,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.3.45"
+      ],
       "prompt": "Which type of bandage (bandhana) is indicated in susrutha samhitha chikitsa sthanam chapter three, for bhagna in karna?",
       "options": [
         "Samam",
@@ -3564,6 +3576,14 @@
           "q_no": 80,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2023-08/final_answer_key__medical_officer_marma.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.3.45",
+          "confidence": "medium",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Bhagna karna to be bandaged sama (even/samam) with ghrita."
         }
       ]
     },

@@ -399,14 +399,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "chikitsasthana",
+      "adhyaya": 4,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.CI.4.10"
+      ],
       "prompt": "Asantho kruthasamsudher dhommair leenam malam hareth is correct in",
       "options": [
         "Kasa",
@@ -434,6 +436,14 @@
           "q_no": 10,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-05/final_key__asst_pro.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-05/final_key__asst_pro.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.CI.4.10",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: ashantau kritasamshuddher dhumair linam malam haret, shvasa chapter"
         }
       ]
     },
@@ -1795,8 +1805,8 @@
         {
           "ref": "AH.CI.11.9",
           "confidence": "high",
-          "method": "lexical_distinctive",
-          "basis": "distinctive mula tokens kalasey, ksar, silayet, yavan (score 28.0, margin 11.5)"
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },
@@ -2106,14 +2116,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 5,
       "subject": "kayachikitsa",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.5.19"
+      ],
       "prompt": "According to Susrutha, Vishesha chikitsa of Pakshagata includes _______ thaila for abhyanga.",
       "options": [
         "Anuthailam",
@@ -2141,6 +2153,14 @@
           "q_no": 49,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-05/final_key__asst_pro.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-05/final_key__asst_pro.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.5.19",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: pakshaghata: anutailam abhyangarthe (Sushruta)"
         }
       ]
     },

@@ -2245,14 +2245,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sutrasthana",
+      "adhyaya": 16,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SU.16.4"
+      ],
       "prompt": "What does the term 'Mahasneham' denote?",
       "options": [
         "Sneha prepared using mahath pancha moola kashaya",
@@ -2280,6 +2282,14 @@
           "q_no": 52,
           "kind": "official",
           "source_ref": "paper: https://www.keralapsc.gov.in/sites/default/files/2025-04/31-2025-OL.pdf ; final key: https://www.keralapsc.gov.in/sites/default/files/2025-04/31-2025-OL.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SU.16.4",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Ghrita-taila-vasa-majja; combination of four = maha(n) sneha."
         }
       ]
     },

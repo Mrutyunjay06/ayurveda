@@ -1087,14 +1087,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
       "subject": "dravyaguna",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.25.39"
+      ],
       "prompt": "According to Acharya Charak, which dravya is 'Apathyatam' amongst 'Shukadhanya'?",
       "options": [
         "Vrihi",
@@ -1122,6 +1124,14 @@
           "q_no": 26,
           "kind": "official",
           "source_ref": "official paper: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/9919"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.25.39",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens apathyat, dravy, sukadhany (score 23.3, margin 8.6, grantha named in prompt)"
         }
       ]
     },
@@ -2807,14 +2817,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 21,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SU.21.4"
+      ],
       "prompt": "In which of the following disease Swedana is not indicated?",
       "options": [
         "Atisthaulya",
@@ -2842,6 +2854,14 @@
           "q_no": 66,
           "kind": "official",
           "source_ref": "official paper: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/9919"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SU.21.4",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) svedan and answer term(s) atisthauly"
         }
       ]
     },
@@ -2979,14 +2999,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "nidanasthana",
+      "adhyaya": 3,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.NI.3.5"
+      ],
       "prompt": "According to Sushruta Samhita \"Bastagandhitwa\" is the purvarupa of",
       "options": [
         "Mutrashmari",
@@ -3014,6 +3036,14 @@
           "q_no": 70,
           "kind": "official",
           "source_ref": "official paper: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/9919"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.NI.3.5",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens bastagandhitv, purvarup (score 16.9, margin 8.0, grantha named in prompt)"
         }
       ]
     },

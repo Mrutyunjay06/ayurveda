@@ -743,14 +743,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "bhavaprakasha",
+      "sthana": "nighantu",
+      "adhyaya": 3,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "BP.NI.3.12"
+      ],
       "prompt": "Choose the correct option and complete the following Shloka. Swade Tiktam Kashe Pitam chede Raktam Tanau Sitam | Granthikotar sanyukta shrestha uchyate ||",
       "options": [
         "Nimba",
@@ -778,6 +780,14 @@
           "q_no": 18,
           "kind": "official",
           "source_ref": "official paper + final key: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/10649 ; https://mpsc.gov.in/web/api/v1/downloadFileImage/english/11201"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "BP.NI.3.12",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Sanskrit phrase (3 contiguous words) in mula"
         }
       ]
     },
@@ -829,14 +839,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sharangadhara",
+      "sthana": "purvakhanda",
+      "adhyaya": 4,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SH.PU.4.24"
+      ],
       "prompt": "As per Sharangadhara Samhita dravya is an example of 'Pramathi' karma.",
       "options": [
         "Jatiphala",
@@ -864,6 +876,14 @@
           "q_no": 20,
           "kind": "official",
           "source_ref": "official paper + final key: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/10649 ; https://mpsc.gov.in/web/api/v1/downloadFileImage/english/11201"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SH.PU.4.24",
+          "confidence": "medium",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens dravy, pramath, vaca (score 18.6, margin 7.9, grantha named in prompt)"
         }
       ]
     },
@@ -1302,14 +1322,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "siddhayoga",
+      "sthana": "adhikara",
+      "adhyaya": 80,
       "subject": "samhita-siddhanta",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SY.AD.80.3"
+      ],
       "prompt": "समदोषाः समानिश्च समधातुमलक्रियाः । ______ स्वस्थ इत्यभिधीयते ॥ Fill in the blank with appropriate answer.",
       "options": [
         "दृढेन्द्रियविकाराणां (Dradhendrya Vikaranam)",
@@ -1337,6 +1359,14 @@
           "q_no": 31,
           "kind": "official",
           "source_ref": "official paper + final key: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/10649 ; https://mpsc.gov.in/web/api/v1/downloadFileImage/english/11201"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SY.AD.80.3",
+          "confidence": "high",
+          "method": "quoted_text",
+          "basis": "Devanagari quotation matched verbatim in mula"
         }
       ]
     },
@@ -1904,14 +1934,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
       "subject": "prasuti-tantra",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.CI.8.103"
+      ],
       "prompt": "Vyadhi adhikar of sitopaladi churna, as per Charaka Samhita is",
       "options": [
         "Jwara",
@@ -1939,6 +1971,14 @@
           "q_no": 45,
           "kind": "official",
           "source_ref": "official paper + final key: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/10649 ; https://mpsc.gov.in/web/api/v1/downloadFileImage/english/11201"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.CI.8.103",
+          "confidence": "high",
+          "method": "curated_rule",
+          "basis": "Sitopaladi churna (Charaka, Rajayakshma)"
         }
       ]
     },
@@ -2119,14 +2159,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 8,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SA.8.4"
+      ],
       "prompt": "As per Aacharya Charaka, which karma is not included under Chatushprakara Samshuddhi?",
       "options": [
         "Vamana",
@@ -2154,6 +2196,14 @@
           "q_no": 50,
           "kind": "official",
           "source_ref": "official paper + final key: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/10649 ; https://mpsc.gov.in/web/api/v1/downloadFileImage/english/11201"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SA.8.4",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) catusprakar, samsuddh and answer term(s) anuvasan"
         }
       ]
     },
@@ -2205,14 +2255,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 7,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.7.29"
+      ],
       "prompt": "Akriyayam Dhruvo Mrityu, Kriyayam Samshayo Bhavet... | Above statement is described in surgical management of which disease by Acharya Sushruta?",
       "options": [
         "Arsha",
@@ -2241,6 +2293,14 @@
           "kind": "official",
           "source_ref": "official paper + final key: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/10649 ; https://mpsc.gov.in/web/api/v1/downloadFileImage/english/11201"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.7.29",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens akriyay, dhruvo, kriyay, samsayo (score 36.2, margin 19.7, grantha named in prompt)"
+        }
       ]
     },
     {
@@ -2248,14 +2308,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "chikitsasthana",
+      "adhyaya": 15,
       "subject": "panchakarma",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.CI.15.11"
+      ],
       "prompt": "Which of the following statements is false for stana-vidradhi?",
       "options": [
         "Stana-vidradhi is not seen in small girls",
@@ -2283,6 +2345,14 @@
           "q_no": 53,
           "kind": "official",
           "source_ref": "official paper + final key: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/10649 ; https://mpsc.gov.in/web/api/v1/downloadFileImage/english/11201"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.CI.15.11",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens stan, upanah, vidradh (score 33.2, margin 8.1)"
         }
       ]
     },
@@ -2377,14 +2447,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "uttaratantra",
+      "adhyaya": 7,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.UT.7.7"
+      ],
       "prompt": "According to Sushruta, \"Suchipasham Na Pashyati\" symptom is seen in which patalgat doshdrushti?",
       "options": [
         "Pratham",
@@ -2412,6 +2484,14 @@
           "q_no": 56,
           "kind": "official",
           "source_ref": "official paper + final key: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/10649 ; https://mpsc.gov.in/web/api/v1/downloadFileImage/english/11201"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.UT.7.7",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) pasyat, sucipas and answer term(s) dvitiy"
         }
       ]
     },
@@ -2506,14 +2586,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "chikitsasthana",
+      "adhyaya": 22,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.CI.22.22"
+      ],
       "prompt": "According to Sushruta, which is Abhighataj Dantamulgat disease?",
       "options": [
         "Upakush",
@@ -2541,6 +2623,14 @@
           "q_no": 59,
           "kind": "official",
           "source_ref": "official paper + final key: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/10649 ; https://mpsc.gov.in/web/api/v1/downloadFileImage/english/11201"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.CI.22.22",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) abhighataj, dantamulg and answer term(s) dantavaidarbh"
         }
       ]
     },
@@ -2850,14 +2940,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 1,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.UT.1.59"
+      ],
       "prompt": "Which sanskara vidhi in children is described as \"Najeerne Na Malodreke Na Chatyushnepi Vardhayet |\"?",
       "options": [
         "Annaprashan",
@@ -2886,6 +2978,14 @@
           "kind": "official",
           "source_ref": "official paper + final key: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/10649 ; https://mpsc.gov.in/web/api/v1/downloadFileImage/english/11201"
         }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.UT.1.59",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens catyusnep, malodrek, vardhayet (score 26.8, margin 17.3)"
+        }
       ]
     },
     {
@@ -2893,14 +2993,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 2,
       "subject": "kaumarabhritya",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.UT.2.138"
+      ],
       "prompt": "Which of the following disease is described as \"Baddhamushtistatomuhyen Rogairbalobhibhuyate |\"?",
       "options": [
         "Apasmar",
@@ -2928,6 +3030,14 @@
           "q_no": 68,
           "kind": "official",
           "source_ref": "official paper + final key: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/10649 ; https://mpsc.gov.in/web/api/v1/downloadFileImage/english/11201"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.UT.2.138",
+          "confidence": "medium",
+          "method": "unique_cooccurrence",
+          "basis": "only verse containing both prompt term(s) baddhamustistatomuhyen, rogairbalobhibhuyat and answer term(s) ulbak"
         }
       ]
     },
@@ -2979,14 +3089,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-sangraha",
+      "sthana": "uttarasthana",
+      "adhyaya": 36,
       "subject": "shalakya-tantra",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Maharashtra",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AS.UT.36.2"
+      ],
       "prompt": "In which pediatric disease, Savarna-Snigdha-Niruja' pidikas are formed?",
       "options": [
         "Charmakila",
@@ -3014,6 +3126,14 @@
           "q_no": 70,
           "kind": "official",
           "source_ref": "official paper + final key: https://mpsc.gov.in/web/api/v1/downloadFileImage/english/10649 ; https://mpsc.gov.in/web/api/v1/downloadFileImage/english/11201"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AS.UT.36.2",
+          "confidence": "high",
+          "method": "lexical_distinctive",
+          "basis": "distinctive mula tokens ajagallik, niruj, savarn (score 22.3, margin 0.0)"
         }
       ]
     },

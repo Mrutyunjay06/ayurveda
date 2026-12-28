@@ -1504,9 +1504,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.50.2 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.50.3 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.50.2');
+  assert.equal(exp.app_version, '3.50.3');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2072,13 +2072,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.50.2) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.50.3) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.50.2');
+  assert.equal(dbMod.APP_VERSION, '3.50.3');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2315,12 +2315,12 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.50.2 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
+await test('v3.50.3 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.50.2');
+  assert.equal(pkg.version, '3.50.3');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(swSrc.includes('./assets/js/study-tools.js'), 'sw.js must precache study-tools.js');
@@ -2328,7 +2328,7 @@ await test('v3.50.2 parity: package.json, README, Android contract, a11y, COMMEN
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,401 chapters') && readme.includes('86,640'));
-  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.50.2'));
+  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.50.3'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -3469,7 +3469,7 @@ await testAsync('Exam Heat Map v3.47.2: unique-ID deduplication, exam & multi-ye
   assert.ok(practiceJs.includes('data-hm-year=') && practiceJs.includes('data-hm-exam='));
 });
 
-await testAsync('Phase 3 & 4 v3.50.2: SM-2 cloze recall masking, non-mutation & Charaka tap-a-word glosses', async () => {
+await testAsync('Phase 3 & 4 v3.50.3: SM-2 cloze recall masking, non-mutation & Charaka tap-a-word glosses', async () => {
   const {
     makeShlokaSrKey,
     buildClozeSegments,
@@ -3573,7 +3573,7 @@ await testAsync('Phase 3 & 4 v3.50.2: SM-2 cloze recall masking, non-mutation & 
   assert.ok(readingCss.includes('prefers-reduced-motion: reduce') && readingCss.includes('.cloze-seg.masked'));
 });
 
-await testAsync('Practise hub v3.50.2: daily/challenge determinism, mastery, readiness, bot, plan', async () => {
+await testAsync('Practise hub v3.50.3: daily/challenge determinism, mastery, readiness, bot, plan', async () => {
   const px = await import('../assets/js/practise-extras.js');
   const qs = Array.from({length: 60}, (_, i) => ({
     id: `Q${i}`, subject: i % 2 ? 'shalya' : 'kaya', status: i === 59 ? 'retired' : 'draft',
@@ -3611,7 +3611,7 @@ await testAsync('Practise hub v3.50.2: daily/challenge determinism, mastery, rea
   const ui = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(ui.includes('wirePractiseExtras') && ui.includes('data-qb-star-q'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.2'));
+  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.3'));
 });
 
 await testAsync('Stage 2A parity: schemas, optional relationships, AN in qbank.js, total_questions & tiers prose', async () => {
@@ -3822,10 +3822,10 @@ await testAsync('Stage 2B: AH.KS vs KS.* anchored parsing/grouping, AN sorting, 
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 
-  // 5) Live checkDocCounts passes (warnings allowed, non-blocking)
+  // 5) Live checkDocCounts passes (warnings allowed, non-blocking; stale KS claim resolved in Stage 2C)
   const liveDocs = checkDocCounts({ rootDir: ROOT });
   assert.equal(liveDocs.ok, true, liveDocs.errors.join('; '));
-  assert.ok(liveDocs.warnings.some((w) => w.includes('Kashyapa Samhita is not in the corpus')));
+  assert.ok(!liveDocs.warnings.some((w) => w.includes('Kashyapa Samhita is not in the corpus')));
 
   // 6) Workflow runs both scripts and excludes docs/audits/**
   const wf = fs.readFileSync(path.join(ROOT, '.github/workflows/validate-corpus.yml'), 'utf8');
@@ -3833,6 +3833,46 @@ await testAsync('Stage 2B: AH.KS vs KS.* anchored parsing/grouping, AN sorting, 
   assert.ok(wf.includes('node scripts/check-doc-counts.mjs'));
   assert.ok(wf.includes("'package.json'") && wf.includes("'README.md'"));
   assert.ok(!wf.includes('docs/audits'));
+});
+
+await testAsync('Stage 2C: KS/KH linker compatibility, #f-grantha, LIBRARY_GROUPS & docs/pyq-verse-linking.md', async () => {
+  // 1) scripts/link-pyq-verses.py has KS, KH, kalpasiddhi, all 22 codes, and anchored parser
+  const py = fs.readFileSync(path.join(ROOT, 'scripts/link-pyq-verses.py'), 'utf8');
+  assert.ok(py.includes("'kashyapa': 'KS'"));
+  assert.ok(py.includes("'khila': 'KH'") && py.includes("'khilasthana': 'KH'"));
+  assert.ok(py.includes("'kalpasiddhi': 'KS'") && py.includes("'kalpasiddhisthana': 'KS'"));
+  assert.ok(py.includes("(r'kashyap|kasyap', 'kashyapa')"));
+  assert.ok(py.includes('def parse_shloka_ref(ref):'));
+  assert.ok(!py.includes("if 'kasyap' in txt and not allow:"));
+  assert.ok(py.includes('INLINE_SHLOKA_REF_RE'));
+  assert.ok(py.includes("rf'^({GRAN_CODE_ALT})\\.([A-Z]{{2,3}})\\.(\\d+)\\.([A-Za-z0-9-]+)$'"));
+
+  // 2) assets/js/practice-ui.js #f-grantha dynamically includes corpus granthas incl. kashyapa
+  const practiceSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+  assert.ok(practiceSrc.includes('manifest?.granthas?.length'));
+  assert.ok(practiceSrc.includes("id: 'kashyapa'"));
+  assert.ok(practiceSrc.includes('${granthaOptions}'));
+
+  // 3) assets/js/app.js LIBRARY_GROUPS separates Other Samhitas from Brihat Trayi
+  const appSrc = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  const brihatMatch = appSrc.match(/label:\s*'Brihat Trayi',\s*ids:\s*\[([^\]]+)\]/);
+  const otherMatch = appSrc.match(/label:\s*'Other Samhitas',\s*ids:\s*\[([^\]]+)\]/);
+  assert.ok(brihatMatch && otherMatch);
+  for (const id of ['bhela', 'kashyapa', 'harita']) {
+    assert.ok(!brihatMatch[1].includes(`'${id}'`), `${id} must not be under Brihat Trayi`);
+    assert.ok(otherMatch[1].includes(`'${id}'`), `${id} must be under Other Samhitas`);
+  }
+
+  // 4) docs/pyq-verse-linking.md reflects Kashyapa on disk (76 chapters / 3,571 draft shlokas)
+  const pyqDoc = fs.readFileSync(path.join(ROOT, 'docs/pyq-verse-linking.md'), 'utf8');
+  assert.ok(!/Kashyapa Samhita is not in the corpus/i.test(pyqDoc));
+  assert.ok(pyqDoc.includes('76') && pyqDoc.includes('3,571') && pyqDoc.includes('AH.KS.*'));
+
+  // 5) check-schema-parity.mjs emits zero Stage 2C linker warnings now
+  const { checkSchemaParity } = await import('../scripts/check-schema-parity.mjs');
+  const parity = await checkSchemaParity({ rootDir: ROOT });
+  assert.equal(parity.ok, true);
+  assert.ok(!parity.warnings.some((w) => w.includes('scripts/link-pyq-verses.py')));
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

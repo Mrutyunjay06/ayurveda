@@ -144,8 +144,13 @@ landing; check the manifest still shows the expected shard/question counts
 
 ## Known limitations
 
-- Kashyapa Samhita is not in the corpus, so Kashyapa-only questions cannot
-  be linked and are left unlinked.
+- Kashyapa Samhita (`KS`) **is** present in the corpus on disk (`76` chapters /
+  `3,571` draft shlokas across `SU`, `VI`, `SA`, `IN`, `CI`, `SI`, `KA`, `KH`;
+  Nidānasthāna lost, lacunae preserved, Sanskrit Wikisource `CC BY-SA 4.0`).
+  Stage 2C adds anchored `KS` / `KH` compatibility in `scripts/link-pyq-verses.py`
+  (keeping `AH.KS.*` for Aṣṭāṅga Hṛdaya *Kalpasiddhisthāna* distinct from `KS.*`),
+  but automated relinking has **not** been executed yet; existing Kashyapa-only
+  questions remain unlinked pending human-reviewed Stage 3 linking.
 - Modern/PSM/research-methodology, author/commentator, and pure factoid
   questions often have no single source verse; they stay unlinked.
 - Parallel passages across Brihat Trayi texts mean the linked verse may be

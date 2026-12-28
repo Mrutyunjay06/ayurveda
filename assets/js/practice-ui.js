@@ -1022,6 +1022,17 @@ export async function renderPracticeHub({
 
   // 2. Topic / Sthana / Subject Drill configurator
   document.getElementById('mode-drill')?.addEventListener('click', () => {
+    const granthaOptions = (manifest?.granthas?.length
+      ? manifest.granthas
+      : [
+          { id: 'charaka', title_en: 'Charaka Samhita' },
+          { id: 'sushruta', title_en: 'Sushruta Samhita' },
+          { id: 'ashtanga-hridaya', title_en: 'Ashtanga Hridaya' },
+          { id: 'ashtanga-sangraha', title_en: 'Ashtanga Sangraha' },
+          { id: 'kashyapa', title_en: 'Kashyapa Samhita' },
+        ])
+      .map((g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.title_en)}</option>`)
+      .join('');
     openSheet(
       'Configure Topic / Subject Drill',
       `<div class="filter-grid">
@@ -1029,9 +1040,7 @@ export async function renderPracticeHub({
            <label for="f-grantha">Samhita</label>
            <select id="f-grantha" class="filter-select">
              <option value="ALL">All Samhitas</option>
-             <option value="charaka">Charaka Samhita</option>
-             <option value="sushruta">Sushruta Samhita</option>
-             <option value="ashtanga-hridaya">Ashtanga Hridaya</option>
+             ${granthaOptions}
            </select>
          </div>
          <div class="filter-field">

@@ -1508,9 +1508,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.50.7 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.50.8 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.50.7');
+  assert.equal(exp.app_version, '3.50.8');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2076,13 +2076,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.50.7) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.50.8) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.50.7');
+  assert.equal(dbMod.APP_VERSION, '3.50.8');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2319,12 +2319,12 @@ await test('Milestone 5: zero native confirm(), Wave B reader drawer tabs, and b
   assert.ok(e2eSrc.includes('dirgha') && e2eSrc.includes('getRegistrations'));
 });
 
-await test('v3.50.7 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
+await test('v3.50.8 parity: package.json, README, Android contract, a11y, COMMENTARY_CACHE & Playwright CI', async () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.50.7');
+  assert.equal(pkg.version, '3.50.8');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(swSrc.includes('./assets/js/study-tools.js'), 'sw.js must precache study-tools.js');
@@ -2332,7 +2332,7 @@ await test('v3.50.7 parity: package.json, README, Android contract, a11y, COMMEN
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,401 chapters') && readme.includes('86,640'));
-  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.50.7'));
+  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.50.8'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -3473,7 +3473,7 @@ await testAsync('Exam Heat Map v3.47.2: unique-ID deduplication, exam & multi-ye
   assert.ok(practiceJs.includes('data-hm-year=') && practiceJs.includes('data-hm-exam='));
 });
 
-await testAsync('Phase 3 & 4 v3.50.7: SM-2 cloze recall masking, non-mutation & Charaka tap-a-word glosses', async () => {
+await testAsync('Phase 3 & 4 v3.50.8: SM-2 cloze recall masking, non-mutation & Charaka tap-a-word glosses', async () => {
   const {
     makeShlokaSrKey,
     buildClozeSegments,
@@ -3577,7 +3577,7 @@ await testAsync('Phase 3 & 4 v3.50.7: SM-2 cloze recall masking, non-mutation & 
   assert.ok(readingCss.includes('prefers-reduced-motion: reduce') && readingCss.includes('.cloze-seg.masked'));
 });
 
-await testAsync('Practise hub v3.50.7: daily/challenge determinism, mastery, readiness, bot, plan', async () => {
+await testAsync('Practise hub v3.50.8: daily/challenge determinism, mastery, readiness, bot, plan', async () => {
   const px = await import('../assets/js/practise-extras.js');
   const qs = Array.from({length: 60}, (_, i) => ({
     id: `Q${i}`, subject: i % 2 ? 'shalya' : 'kaya', status: i === 59 ? 'retired' : 'draft',
@@ -3615,7 +3615,7 @@ await testAsync('Practise hub v3.50.7: daily/challenge determinism, mastery, rea
   const ui = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(ui.includes('wirePractiseExtras') && ui.includes('data-qb-star-q'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.7'));
+  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.8'));
 });
 
 await testAsync('Stage 2A parity: schemas, optional relationships, AN in qbank.js, total_questions & tiers prose', async () => {
@@ -3973,14 +3973,14 @@ await testAsync('Stage 3: Collapsible Reader Context Drawer (4 tabs, optional re
 
   // 6) SW precaches reader-drawer.js, index.html mounts aside portal, CSS honors reduced motion
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.7';"));
+  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.8';"));
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.ok(html.includes('id="reader-context-drawer"') && html.includes('aria-labelledby="ctx-drawer-title"'));
   const css = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
   assert.ok(css.includes('.reader-context-drawer') && css.includes('body.context-drawer-open'));
 });
 
-await testAsync('Stage 4 v3.50.7: Sanskrit normalisation variants, lazy shard LRU/byte-budget cache & SW parity', async () => {
+await testAsync('Stage 4 v3.50.8: Sanskrit normalisation variants, lazy shard LRU/byte-budget cache & SW parity', async () => {
   const { normalizeSanskritVariants, buildSthanaIndex, searchSthanaIndex } = await import('../assets/js/search.js');
   const { createShardSearchCache, estimateIndexBytes } = await import('../assets/js/search-cache.js');
 
@@ -4084,7 +4084,7 @@ await testAsync('Stage 4 v3.50.7: Sanskrit normalisation variants, lazy shard LR
 
   // 6) SW precache & app.js wiring parity (no eager boot-time corpus indexing)
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('./assets/js/search-cache.js') && sw.includes("const APP_VERSION = '3.50.7';"));
+  assert.ok(sw.includes('./assets/js/search-cache.js') && sw.includes("const APP_VERSION = '3.50.8';"));
   const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
   assert.ok(appJs.includes('sthanaSearchCache: createShardSearchCache('));
   assert.ok(appJs.includes('crossSearchCache: createShardSearchCache('));
@@ -4094,7 +4094,7 @@ await testAsync('Stage 4 v3.50.7: Sanskrit normalisation variants, lazy shard LR
   assert.equal(bootSection.includes('buildSthanaIndex('), false, 'boot() must never eagerly index the corpus');
 });
 
-await testAsync('v3.50.7: AH.SU.4.2 visarga/danda isolation preserves stored text, tap-a-word & cloze recall', async () => {
+await testAsync('v3.50.8: AH.SU.4.2 visarga/danda isolation preserves stored text, tap-a-word & cloze recall', async () => {
   const { renderSanskritLineHtml, isolateDandaHtml } = await import('../assets/js/reader-drawer.js');
   const { buildClozeSegments } = await import('../assets/js/study-tools.js');
 
@@ -4104,23 +4104,25 @@ await testAsync('v3.50.7: AH.SU.4.2 visarga/danda isolation preserves stored tex
   const orig = verse.sanskrit_devanagari;
   const lines = orig.split('\n');
 
-  // 1) Clickable rendering isolates trailing visarga (.skt-visarga) & dandas (.skt-danda) without mutating text or data-gloss-word
+  // 1) Clickable rendering keeps visarga unsplit inside its syllable run while isolating dandas (.skt-danda) and gluing short words (.skt-danda-group)
   const html1 = renderSanskritLineHtml(lines[0], verse.id, { clickable: true });
   const html2 = renderSanskritLineHtml(lines[1], verse.id, { clickable: true });
-  assert.ok(html1.includes('<span class="skt-danda-group"><button type="button" class="skt-word" data-gloss-word="गुल्मोदावर्तरुक्क्लमाः" data-gloss-verse="AH.SU.4.2"><span class="skt-word-stem">गुल्मोदावर्तरुक्क्लमा</span><span class="skt-visarga">ः</span></button> <span class="skt-danda">।</span></span>'));
-  assert.ok(html2.includes('<span class="skt-danda-group"><button type="button" class="skt-word" data-gloss-word="वातमूत्रशकृत्सङ्गदृष्ट्यग्निवधहृद्गदाः" data-gloss-verse="AH.SU.4.2"><span class="skt-word-stem">वातमूत्रशकृत्सङ्गदृष्ट्यग्निवधहृद्गदा</span><span class="skt-visarga">ः</span></button> <span class="skt-danda">॥</span></span>'));
+  assert.ok(html1.includes('<span class="skt-danda-group"><button type="button" class="skt-word" data-gloss-word="गुल्मोदावर्तरुक्क्लमाः" data-gloss-verse="AH.SU.4.2">गुल्मोदावर्तरुक्क्लमाः</button> <span class="skt-danda">।</span></span>'));
+  assert.ok(html2.includes('<span class="skt-danda-group"><button type="button" class="skt-word" data-gloss-word="वातमूत्रशकृत्सङ्गदृष्ट्यग्निवधहृद्गदाः" data-gloss-verse="AH.SU.4.2">वातमूत्रशकृत्सङ्गदृष्ट्यग्निवधहृद्गदाः</button> <span class="skt-danda">॥</span></span>'));
+  assert.ok(!html1.includes('skt-visarga') && !html2.includes('skt-visarga'), 'must not split visarga into .skt-visarga span');
+  assert.ok(!html1.includes('skt-word-stem') && !html2.includes('skt-word-stem'), 'must not split word stem into .skt-word-stem span');
   assert.ok(!/[\u00a0\u200c\u200d\u25cc]/.test(html1) && !/[\u00a0\u200c\u200d\u25cc]/.test(html2), 'must not inject NBSP/ZWNJ/ZWJ/dotted-circle');
   assert.equal(html1.replace(/<[^>]+>/g, ''), lines[0], 'rendered textContent must match stored line 1 byte-for-byte');
   assert.equal(html2.replace(/<[^>]+>/g, ''), lines[1], 'rendered textContent must match stored line 2 byte-for-byte');
 
   // 2) No-space danda, numbered verse double-danda, and standalone visarga safety
   const noSpaceHtml = renderSanskritLineHtml('गुल्मोदावर्तरुक्क्लमाः।', 'TEST.1');
-  assert.ok(noSpaceHtml.includes('<span class="skt-danda-group">') && noSpaceHtml.includes('<span class="skt-visarga">ः</span>') && noSpaceHtml.includes('<span class="skt-danda">।</span>'));
+  assert.ok(noSpaceHtml.includes('<span class="skt-danda-group">') && noSpaceHtml.includes('<span class="skt-danda">।</span>') && !noSpaceHtml.includes('skt-visarga'));
   const numberedHtml = isolateDandaHtml('वधहृद्गदाः ॥ २ ॥');
   assert.equal(numberedHtml.match(/class="skt-danda"/g)?.length, 2);
-  assert.equal(numberedHtml.match(/class="skt-visarga"/g)?.length, 1);
+  assert.ok(!numberedHtml.includes('skt-visarga') && !numberedHtml.includes('\u25cc'));
   const bareVisarga = renderSanskritLineHtml('ः', 'TEST.2');
-  assert.ok(!bareVisarga.includes('skt-word-stem'), 'must not split standalone visarga');
+  assert.ok(!bareVisarga.includes('skt-word-stem') && !bareVisarga.includes('skt-visarga'));
 
   // 3) Ultra-long compound (>42 chars, e.g. AS.SU.18.24) keeps .skt-danda isolated WITHOUT nowrap group overflow
   const longWord = 'अ'.repeat(55);
@@ -4134,17 +4136,14 @@ await testAsync('v3.50.7: AH.SU.4.2 visarga/danda isolation preserves stored tex
   assert.equal(cloze.segments.length, 2);
   assert.equal(verse.sanskrit_devanagari, orig);
 
-  // 5) CSS presentation, HarfBuzz shaping guard & version parity checks
+  // 5) CSS presentation, no visarga-split rules & version parity checks
   const css = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
   assert.ok(css.includes('.skt-danda-group') && css.includes('.skt-danda') && css.includes('isolation: isolate;'));
-  assert.ok(css.includes('.skt-word-stem') && css.includes('.skt-visarga'));
-  const visargaBlock = css.slice(css.indexOf('.skt-visarga {'), css.indexOf('}', css.indexOf('.skt-visarga {')) + 1);
-  assert.ok(visargaBlock.includes('display: inline;') && visargaBlock.includes('padding: 0;') && visargaBlock.includes('margin: 0;') && visargaBlock.includes('text-decoration: none;'));
-  assert.ok(!visargaBlock.includes('inline-block') && !visargaBlock.includes('unicode-bidi'), '.skt-visarga must never break Indic shaping into U+25CC');
+  assert.ok(!css.includes('.skt-visarga') && !css.includes('.skt-word-stem'), 'visarga-split CSS rules must remain removed');
   assert.ok(css.includes('margin-inline-start: 0.08em;') && css.includes('box-decoration-break: clone;'));
   assert.ok(css.includes('font-kerning: normal;') && css.includes('text-rendering: optimizeLegibility;'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.7';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.8';"));
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

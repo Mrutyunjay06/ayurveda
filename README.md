@@ -14,8 +14,8 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.3**) designe
   - **Bhela Samhita (`BH`):** 98 of 120 planned chapters · 2,819 draft shlokas (SARIT TEI `CC BY-SA 3.0`, 1977 Sastri & Sarma edition, single Thanjavur manuscript; missing chapters/lacunae flagged, never renumbered).
   - **Chakradatta (`CD`):** 78 adhikaras · 4,708 draft records (`CC BY-SA 4.0`). **Siddhayoga (`SY`):** 81 divs · 3,732 draft records (`CC BY-SA 4.0`).
   - **Rasa Ratna Samuccaya (`RR`):** 30 chapters · 3,922 draft records (ch. 1–17, 22 `CC BY-SA 3.0`; ch. 18–21, 23–30 AYURYOG licence clarification pending, takedown-ready).
-  - **Rasarnava (`RA`):** 18 patalas · 2,324 draft records (`CC BY-SA 4.0`). **Rasaratnakara (`RK`):** PARTIAL Rasayana-khanda, 8 upadeshas · 1,040 draft records (`CC BY-SA 4.0`). **Rasa Hridaya Tantra (`RH`):** 19 avabodhas · 513 draft records (`CC BY-SA 4.0`). **Kalyanakaraka (`KK`):** 26 divs (25 paricchedas + appendix) · 2,459 draft records (`CC BY-SA 4.0`).
-  - **Ayurvedasutram (`AY`):** PARTIAL — chapters 1–5 of 16 only · 460 draft sutras (SARIT TEI `CC BY-SA 3.0`, Shamasastry Mysore 1922; commentary not digitized, numbering gaps/corrupt readings flagged verbatim).
+  - **Rasarnava (`RA`):** 18 patalas · 2,324 draft records (`CC BY-SA 4.0`). **Rasaratnakara (`RK`):** 38 chapters (Rasakhanda 10, Vadakhanda 20, Rasayana-khanda 8 upadeshas; Mantra-khanda missing) · 3,790 draft records (khandas 1–3 Wikisource `CC BY-SA 4.0`; khanda 4 SARIT TEI `CC BY-SA 4.0`). **Rasa Hridaya Tantra (`RH`):** 19 avabodhas · 513 draft records (`CC BY-SA 4.0`). **Kalyanakaraka (`KK`):** 26 divs (25 paricchedas + appendix) · 2,459 draft records (`CC BY-SA 4.0`).
+  - **Ayurvedasutram (`AY`):** 16/16 chapters · 1,321 draft sutras (Shamasastry Mysore 1922; prashnas 1–5 SARIT TEI `CC BY-SA 3.0`, 6–16 Sanskrit Wikisource `CC BY-SA 4.0`; commentary not digitized, numbering gaps/corrupt readings flagged verbatim).
   - **Raja Nighantu (`RN`):** 23 vargas · 3,506 draft records (DCS CoNLL-U, CC BY 4.0 dump / CC BY 3.0 impressum flagged; edition unknown).
   - **Dhanvantari Nighantu (`DN`):** PARTIAL vargas 1,2,3,6 of 7 · 513 draft records (DCS CoNLL-U; edition unknown).
   - **Madanapala Nighantu (`MP`):** PARTIAL vargas 1,2,4 of 13 · 461 draft records (DCS CoNLL-U; edition unknown).
@@ -49,7 +49,7 @@ ayurveda/
 ├── data/
 │   ├── manifest.json                    # 1,401 chapters, 494 commentary shards, provenance, SHA-256
 │   ├── commentary/                      # Separate tika layer (494 files, 15,324 draft records, eTexts CC0 1.0)
-│   ├── qbank/                           # Q-Bank manifest, heat-map.json & 64 sharded JSONs (6,491 Qs)
+│   ├── qbank/                           # Q-Bank manifest, heat-map.json & 139 sharded JSONs (14,991 Qs)
 │   ├── schema/                          # JSON Schemas (manifest, chapter, commentary, backup, qbank, qbank-manifest)
 │   ├── templates/                       # PYQ / tika JSON & CSV authoring templates
 │   └── samhita/<grantha>/<sthana>/chapter-XX.json

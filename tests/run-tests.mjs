@@ -2351,7 +2351,7 @@ await test('v3.49.0 parity: package.json, README, Android contract, a11y, COMMEN
   const rootReports = fs.readdirSync(ROOT).filter((f) => /^CORPUS-BATCH-.*\.md$/.test(f));
   const archivedReports = fs.readdirSync(path.join(ROOT, 'docs/reports')).filter((f) => /^CORPUS-BATCH-.*\.md$/.test(f));
   assert.equal(rootReports.length, 0, 'no CORPUS-BATCH-*.md left in repo root');
-  assert.equal(archivedReports.length, 119, 'all 119 batch reports archived in docs/reports/');
+  assert.equal(archivedReports.length, 120, 'all 120 batch reports archived in docs/reports/');
 
   const e2eWf = fs.readFileSync(path.join(ROOT, '.github/workflows/playwright-e2e.yml'), 'utf8');
   assert.ok(e2eWf.includes('python3 tests/browser-e2e.py'));

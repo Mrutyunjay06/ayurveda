@@ -1,0 +1,323 @@
+/**
+ * Collapsible Reader Context Drawer (Stage 3)
+ * Pure rendering & helper module shared between desktop side panel
+ * and mobile bottom sheet views. Zero fabricated content; preserves
+ * stored sanskrit_devanagari, translations.en.word_by_word, and
+ * shloka::<id> SM-2 SR persistence with explicit draft badges.
+ */
+import { escapeHtml } from './search.js';
+import { buildClozeSegments, lookupWordGloss } from './study-tools.js';
+
+export const CONTEXT_DRAWER_TABS = Object.freeze(['commentary', 'pyqs', 'gloss', 'recall']);
+
+const TAB_LABELS = Object.freeze({
+  commentary: 'Commentary',
+  pyqs: 'Linked PYQs',
+  gloss: 'Word Gloss',
+  recall: 'Recall',
+});
+
+export function getContextTabLabel(tab) {
+  return TAB_LABELS[tab] || 'Commentary';
+}
+
+export function normalizeContextTab(tab) {
+  return CONTEXT_DRAWER_TABS.includes(tab) ? tab : 'commentary';
+}
+
+/**
+ * Optional, additive cross-text relationships projection.
+ * Returns [] when absent; defaults status to "draft" and never
+ * auto-promotes unreviewed items to "verified".
+ */
+export function normalizeRelationships(shloka) {
+  if (!Array.isArray(shloka?.relationships) || shloka.relationships.length === 0) {
+    return [];
+  }
+  return shloka.relationships
+    .filter((rel) => rel && typeof rel.target_ref === 'string' && rel.target_ref.trim())
+    .map((rel) => ({
+      type: String(rel.type || 'parallel'),
+      target_ref: rel.target_ref.trim(),
+      direction: rel.direction ? String(rel.direction) : 'bidirectional',
+      status: ['draft', 'reviewed', 'verified'].includes(rel.status) ? rel.status : 'draft',
+      basis: typeof rel.basis === 'string' && rel.basis.trim() ? rel.basis.trim() : null,
+      source_ref: typeof rel.source_ref === 'string' && rel.source_ref.trim() ? rel.source_ref.trim() : null,
+    }));
+}
+
+export function findLinkedPyqsForVerse(verseId, questions) {
+  if (!verseId || !Array.isArray(questions) || questions.length === 0) return [];
+  const seen = new Set();
+  const out = [];
+  for (const q of questions) {
+    if (!q || !Array.isArray(q.shloka_refs)) continue;
+    if (!q.shloka_refs.includes(verseId)) continue;
+    if (seen.has(q.id)) continue;
+    seen.add(q.id);
+    out.push(q);
+  }
+  return out;
+}
+
+function renderRelationshipsHtml(shloka) {
+  const rels = normalizeRelationships(shloka);
+  if (rels.length === 0) return '';
+  return `<section class="ctx-section" aria-label="Cross-text relationships">
+    <div class="ctx-section-head">
+      <span>Relationships (${rels.length})</span>
+      <span class="badge draft">optional</span>
+    </div>
+    <ul class="ctx-rel-list">
+      ${rels
+        .map(
+          (r) => `<li class="ctx-rel-item">
+            <div class="row" style="gap:0.35rem;flex-wrap:wrap;">
+              <span class="mono-code">${escapeHtml(r.type)}</span>
+              <strong class="mono-code">${escapeHtml(r.target_ref)}</strong>
+              <span class="badge ${r.status === 'verified' ? 'verified' : 'draft'}">${escapeHtml(r.status)}</span>
+            </div>
+            ${r.basis ? `<div class="ctx-meta">${escapeHtml(r.basis)}</div>` : ''}
+          </li>`
+        )
+        .join('')}
+    </ul>
+  </section>`;
+}
+
+function renderCommentaryTab({ shloka, commentaryRecords, showTransliteration }) {
+  const records = Array.isArray(commentaryRecords)
+    ? commentaryRecords.filter((r) => Array.isArray(r.verse_refs) && r.verse_refs.includes(shloka.id))
+    : [];
+  const body = records.length
+    ? records
+        .map(
+          (r) => `<article class="ctx-card">
+            <div class="ctx-card-head">
+              <strong>${escapeHtml(r.commentator)}</strong>
+              <span class="ctx-meta">${escapeHtml(r.work || '')}</span>
+              <span class="badge draft">${escapeHtml(r.verification_status || 'draft')}</span>
+              <button type="button" class="icon-btn verse-info-btn" data-ctx-tika-info="${escapeHtml(r.id)}" aria-label="Source and status for ${escapeHtml(r.commentator)} tika">ⓘ</button>
+            </div>
+            <div lang="sa" class="ctx-sanskrit">${escapeHtml(r.text_devanagari || '')}</div>
+            ${showTransliteration && r.text_iast ? `<div class="shloka-translit ctx-iast" data-iast="tika" lang="sa-Latn">${escapeHtml(r.text_iast)}</div>` : ''}
+          </article>`
+        )
+        .join('')
+    : `<p class="ctx-empty">No commentary (ṭīkā) bundled for <code>${escapeHtml(shloka.id)}</code> yet. Commentary layer remains <strong>draft</strong> and separate from <em>mūla</em> totals.</p>`;
+
+  return `${body}${renderRelationshipsHtml(shloka)}`;
+}
+
+function renderPyqsTab({ shloka, chapter, linkedPyqs, pyqStatus }) {
+  let body = '';
+  if (pyqStatus === 'loading') {
+    body = `<p class="ctx-empty">Loading linked PYQs from offline Q-Bank…</p>`;
+  } else if (pyqStatus === 'error') {
+    body = `<p class="ctx-empty">Q-Bank unavailable offline right now. Cache Q-Bank from <em>You → Offline Packs</em> or open the chapter micro-quiz below.</p>`;
+  } else if (!linkedPyqs || linkedPyqs.length === 0) {
+    body = `<p class="ctx-empty">No PYQs are currently linked directly to <code>${escapeHtml(shloka.id)}</code> (precision-first linking; unlinked does not mean unimportant).</p>`;
+  } else {
+    body = linkedPyqs
+      .map((q) => {
+        const st = q.status || 'draft';
+        const track = Array.isArray(q.exam_tracks) && q.exam_tracks.length ? q.exam_tracks.join(' / ') : '';
+        const meta = [track, q.year ? String(q.year) : 'Undated'].filter(Boolean).join(' · ');
+        return `<article class="ctx-card">
+          <div class="ctx-card-head">
+            <span class="mono-code">${escapeHtml(q.id)}</span>
+            <span class="badge draft">${escapeHtml(st)}</span>
+          </div>
+          <p class="ctx-pyq-prompt">${escapeHtml(q.prompt || '')}</p>
+          <div class="ctx-meta">${escapeHtml(meta)}</div>
+        </article>`;
+      })
+      .join('');
+  }
+
+  const quizBtn = `<div class="ctx-actions">
+    <button type="button" class="btn primary sm" data-ctx-open-quiz="${escapeHtml(shloka.id)}">Open Chapter Micro-Quiz (${escapeHtml(chapter?.title_en || `Ch. ${chapter?.adhyaya || ''}`)})</button>
+  </div>`;
+  return `${body}${quizBtn}${renderRelationshipsHtml(shloka)}`;
+}
+
+function renderGlossTab({ shloka, chapter, glossIndex, glossQuery }) {
+  const en = shloka?.translations?.en || null;
+  const wbw = Array.isArray(en?.word_by_word) ? en.word_by_word : [];
+  const driftStatus = en?.drift_status || 'none';
+  const driftNote = en?.drift_note || '';
+  const query = typeof glossQuery === 'string' ? glossQuery.trim() : '';
+
+  const driftBanner =
+    driftStatus === 'major_drift'
+      ? `<div class="ctx-drift-note" role="note">
+           <span class="badge draft">draft · major_drift</span>
+           <span>Stored translation/gloss flagged against current mūla${driftNote ? `: ${escapeHtml(driftNote)}` : ''}.</span>
+         </div>`
+      : '';
+
+  const wbwHtml = wbw.length
+    ? `<section class="ctx-section">
+         <div class="ctx-section-head">
+           <span>Verse word-by-word (${wbw.length})</span>
+           <span class="badge draft">${escapeHtml(en?.verification_status || 'draft')}</span>
+         </div>
+         <div class="gloss-list">
+           ${wbw
+             .map(
+               (w) => `<div class="gloss-item">
+                 <div class="gloss-term">${escapeHtml(w.term)}</div>
+                 <p class="gloss-def">${escapeHtml(w.gloss)}</p>
+               </div>`
+             )
+             .join('')}
+         </div>
+       </section>`
+    : `<div class="gloss-unlisted">
+         <span class="badge draft">Draft / Unlisted gloss</span>
+         <p style="margin:0.4rem 0 0;">No <code>translations.en.word_by_word</code> entries are bundled for <code>${escapeHtml(shloka.id)}</code>. Definitions are never auto-invented.</p>
+       </div>`;
+
+  let lookupHtml = '';
+  if (query) {
+    const res = lookupWordGloss(query, glossIndex, { preferredRef: shloka.id });
+    lookupHtml = res.found
+      ? `<div class="gloss-list">
+           ${res.matches
+             .map(
+               (m) => `<div class="gloss-item">
+                 <div class="gloss-term">${escapeHtml(m.term)}</div>
+                 <p class="gloss-def">${escapeHtml(m.gloss)}</p>
+                 <div class="gloss-meta">${escapeHtml(m.sourceRef)} · ${escapeHtml(m.verificationStatus || 'draft')}</div>
+               </div>`
+             )
+             .join('')}
+         </div>`
+      : `<div class="gloss-unlisted" style="margin-top:0.5rem;"><strong>Draft / Unlisted gloss</strong> for <em>${escapeHtml(query)}</em> in ${escapeHtml(chapter?.title_en || 'this chapter')}.</div>`;
+  }
+
+  return `${driftBanner}${wbwHtml}
+    <section class="ctx-section">
+      <label for="ctx-gloss-input" class="ctx-section-head" style="display:block;margin-bottom:0.35rem;">Search chapter glosses</label>
+      <div class="row" style="gap:0.4rem;">
+        <input id="ctx-gloss-input" class="input" type="search" value="${escapeHtml(query)}" placeholder="Type a Sanskrit or IAST word…" autocomplete="off" />
+        <button type="button" class="btn sm" id="btn-ctx-gloss-find">Lookup</button>
+      </div>
+      ${lookupHtml}
+    </section>`;
+}
+
+function renderRecallTab({ shloka, usePadaBreaks, recallRevealed, srRecord }) {
+  const plan = buildClozeSegments(shloka, { usePadaBreaks });
+  const textHtml =
+    plan.mode === 'lines'
+      ? `<div class="shloka-sanskrit ctx-sanskrit" lang="sa">${plan.segments
+          .map((seg) => {
+            if (!seg.masked) return `<span class="cloze-line">${escapeHtml(seg.text)}</span>`;
+            const shown = Boolean(recallRevealed);
+            return `<button type="button" class="cloze-seg cloze-line ${shown ? 'revealed' : 'masked'}" data-ctx-recall-toggle="${escapeHtml(shloka.id)}" aria-expanded="${shown}" aria-label="${shown ? 'Hide masked line' : 'Tap to reveal masked line'}">${escapeHtml(seg.text)}</button>`;
+          })
+          .join('')}</div>`
+      : `<div class="shloka-sanskrit ctx-sanskrit" lang="sa">${plan.segments
+          .map((seg) => {
+            if (!seg.masked) return `<span>${escapeHtml(seg.text)}</span>`;
+            const shown = Boolean(recallRevealed);
+            return `<button type="button" class="cloze-seg ${shown ? 'revealed' : 'masked'}" data-ctx-recall-toggle="${escapeHtml(shloka.id)}" aria-expanded="${shown}" aria-label="${shown ? 'Hide masked word' : 'Tap to reveal masked word'}">${escapeHtml(seg.text)}</button>`;
+          })
+          .join(' ')}</div>`;
+
+  const srSummary = srRecord
+    ? `<span class="mono-code">reps ${Number(srRecord.reps || 0)} · ${Number(srRecord.interval_days || 0)}d · q${Number(srRecord.last_quality || 0)}</span>`
+    : `<span class="ctx-meta">Not reviewed yet (<code>shloka::${escapeHtml(shloka.id)}</code>)</span>`;
+
+  const lastQ = srRecord ? Number(srRecord.last_quality) : null;
+  return `<div class="recall-bar" data-ctx-recall-bar="${escapeHtml(shloka.id)}">
+    <div class="recall-bar-head">
+      <span class="row" style="gap:0.4rem;">
+        <span class="badge draft">${escapeHtml(shloka.verification_status || 'draft')}</span>
+        ${srSummary}
+      </span>
+      <button type="button" class="btn sm ${recallRevealed ? '' : 'primary'}" data-ctx-recall-toggle="${escapeHtml(shloka.id)}" aria-expanded="${Boolean(recallRevealed)}">${recallRevealed ? 'Hide' : 'Reveal'}</button>
+    </div>
+    ${textHtml}
+    <div class="recall-ratings" role="group" aria-label="Context drawer recall rating">
+      <button type="button" class="btn sm ${lastQ === 2 ? 'primary' : ''}" data-ctx-sr-q="2" data-id="${escapeHtml(shloka.id)}">Wrong (2)</button>
+      <button type="button" class="btn sm ${lastQ === 3 ? 'primary' : ''}" data-ctx-sr-q="3" data-id="${escapeHtml(shloka.id)}">Guess (3)</button>
+      <button type="button" class="btn sm ${lastQ === 4 ? 'primary' : ''}" data-ctx-sr-q="4" data-id="${escapeHtml(shloka.id)}">Good (4)</button>
+      <button type="button" class="btn sm ${lastQ === 5 ? 'primary' : ''}" data-ctx-sr-q="5" data-id="${escapeHtml(shloka.id)}">Easy (5)</button>
+    </div>
+  </div>`;
+}
+
+export function renderContextDrawerInnerHtml({
+  shloka,
+  chapter = null,
+  activeTab = 'commentary',
+  commentaryRecords = [],
+  linkedPyqs = [],
+  pyqStatus = 'idle',
+  showTransliteration = false,
+  usePadaBreaks = false,
+  recallRevealed = false,
+  srRecord = null,
+  glossIndex = null,
+  glossQuery = '',
+} = {}) {
+  const tab = normalizeContextTab(activeTab);
+  if (!shloka) {
+    return `<div class="ctx-drawer-head">
+      <strong id="ctx-drawer-title">Verse Context</strong>
+      <button type="button" class="icon-btn" id="btn-ctx-close" aria-label="Close context drawer">×</button>
+    </div>
+    <div class="ctx-drawer-body"><p class="ctx-empty">Select a verse to inspect commentary, linked PYQs, word glosses, and recall.</p></div>`;
+  }
+
+  const tikaCount = Array.isArray(commentaryRecords)
+    ? commentaryRecords.filter((r) => Array.isArray(r.verse_refs) && r.verse_refs.includes(shloka.id)).length
+    : 0;
+  const pyqCount = Array.isArray(linkedPyqs) ? linkedPyqs.length : 0;
+  const wbwCount = Array.isArray(shloka?.translations?.en?.word_by_word)
+    ? shloka.translations.en.word_by_word.length
+    : 0;
+
+  const counts = {
+    commentary: tikaCount,
+    pyqs: pyqCount,
+    gloss: wbwCount,
+    recall: 0,
+  };
+
+  let panelHtml = '';
+  if (tab === 'pyqs') {
+    panelHtml = renderPyqsTab({ shloka, chapter, linkedPyqs, pyqStatus });
+  } else if (tab === 'gloss') {
+    panelHtml = renderGlossTab({ shloka, chapter, glossIndex, glossQuery });
+  } else if (tab === 'recall') {
+    panelHtml = renderRecallTab({ shloka, usePadaBreaks, recallRevealed, srRecord });
+  } else {
+    panelHtml = renderCommentaryTab({ shloka, commentaryRecords, showTransliteration });
+  }
+
+  const tabsHtml = CONTEXT_DRAWER_TABS.map((t) => {
+    const selected = t === tab;
+    const count = counts[t];
+    return `<button type="button" role="tab" class="ctx-tab ${selected ? 'active' : ''}" id="ctx-tab-${t}" data-ctx-tab="${t}" aria-selected="${selected}" aria-controls="ctx-panel-${t}">${escapeHtml(getContextTabLabel(t))}${count ? ` (${count})` : ''}</button>`;
+  }).join('');
+
+  return `<div class="ctx-drawer-grabber" aria-hidden="true"></div>
+    <div class="ctx-drawer-head">
+      <div class="row" style="gap:0.45rem;min-width:0;">
+        <strong id="ctx-drawer-title" class="mono-code" data-ctx-verse-ref="${escapeHtml(shloka.id)}">${escapeHtml(shloka.id)}</strong>
+        <span class="badge draft">${escapeHtml(shloka.verification_status || 'draft')}</span>
+      </div>
+      <button type="button" class="icon-btn" id="btn-ctx-close" aria-label="Close context drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="ctx-tablist" role="tablist" aria-label="Verse context tabs">${tabsHtml}</div>
+    <div class="ctx-drawer-body" id="ctx-panel-${tab}" role="tabpanel" aria-labelledby="ctx-tab-${tab}">
+      ${panelHtml}
+    </div>`;
+}

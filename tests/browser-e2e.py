@@ -233,6 +233,38 @@ def main():
             page.wait_for_selector('[data-verse-id="CS.SU.1.1"] .skt-word')
             print("PASS  Tap-a-Word Charaka gloss & SM-2 Shloka Recall persisted to sr_queue")
 
+            # 4a-ter) Stage 3 Collapsible Reader Context Drawer (4 tabs, draft badges, non-mutating recall, Escape close)
+            page.locator("#btn-context-drawer").click()
+            page.wait_for_selector("#reader-context-drawer:not([hidden])")
+            ctx_tabs = page.eval_on_selector_all("#reader-context-drawer [data-ctx-tab]", "els => els.map(e => e.dataset.ctxTab)")
+            assert ctx_tabs == ["commentary", "pyqs", "gloss", "recall"], f"Unexpected context drawer tabs: {ctx_tabs}"
+            assert page.locator("#reader-context-drawer .badge.draft").count() >= 1
+            page.locator('#reader-context-drawer [data-ctx-tab="pyqs"]').click()
+            page.wait_for_selector("#ctx-panel-pyqs [data-ctx-open-quiz]")
+            page.locator('#reader-context-drawer [data-ctx-tab="gloss"]').click()
+            page.wait_for_selector("#ctx-panel-gloss")
+            gloss_drawer_txt = page.locator("#ctx-panel-gloss").inner_text().lower()
+            assert "we shall expound" in gloss_drawer_txt or "draft" in gloss_drawer_txt
+            page.locator('#reader-context-drawer [data-ctx-tab="recall"]').click()
+            page.wait_for_selector("#ctx-panel-recall [data-ctx-recall-toggle]")
+            page.locator("#ctx-panel-recall [data-ctx-recall-toggle]").first.click()
+            page.wait_for_selector("#ctx-panel-recall .cloze-seg.revealed")
+            page.locator('#ctx-panel-recall [data-ctx-sr-q="5"]').click()
+            page.wait_for_function(
+                """async () => {
+                  const req = indexedDB.open('ayurveda_db');
+                  const db = await new Promise((res, rej) => { req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); });
+                  const tx = db.transaction('sr_queue', 'readonly');
+                  const row = await new Promise((res, rej) => { const r = tx.objectStore('sr_queue').get('shloka::CS.SU.1.1'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+                  db.close();
+                  return Boolean(row && row.last_quality === 5);
+                }""",
+                timeout=10000,
+            )
+            page.keyboard.press("Escape")
+            page.wait_for_selector("#reader-context-drawer[hidden]", state="attached")
+            print("PASS  Stage 3 collapsible Reader Context Drawer (4 tabs, SR persistence, Escape close)")
+
 
             # 4b) IAST toggle (AH.SU.3.1): default off = Devanagari only,
             # on shows verse + tika IAST, persists across reload/chapter

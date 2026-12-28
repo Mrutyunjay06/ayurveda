@@ -58,6 +58,12 @@ import {
   buildWordGlossIndex,
   lookupWordGloss,
 } from './study-tools.js';
+import {
+  renderContextDrawerInnerHtml,
+  findLinkedPyqsForVerse,
+  normalizeContextTab,
+} from './reader-drawer.js';
+import { loadAllQuestions } from './qbank.js';
 import { ICONS } from './ui-icons.js';
 import { registerServiceWorker, activateWaitingWorker } from './sw-register.js';
 import {
@@ -73,6 +79,8 @@ const sheetBackdrop = document.getElementById('sheet-backdrop');
 const sheetTitle = document.getElementById('sheet-title');
 const sheetBody = document.getElementById('sheet-body');
 const sheetClose = document.getElementById('sheet-close');
+const ctxDrawerEl = document.getElementById('reader-context-drawer');
+const ctxBackdropEl = document.getElementById('ctx-drawer-backdrop');
 const toastEl = document.getElementById('toast');
 const themeToggleBtn = document.getElementById('btn-theme-toggle');
 const themeIconEl = document.getElementById('theme-icon');
@@ -102,6 +110,13 @@ const state = {
   revealedClozes: new Set(), // verseId values revealed in Recall mode
   shlokaSrRatings: new Map(), // verseId -> { quality, intervalDays }
   currentGlossIndex: null,
+  contextDrawerOpen: false,
+  contextDrawerTab: 'commentary', // commentary | pyqs | gloss | recall
+  contextGlossQuery: '',
+  contextPyqCache: null,
+  contextPyqStatus: 'idle', // idle | loading | ready | error
+  contextGrantha: null,
+  contextSthana: null,
   youTab: 'saved', // saved | packs | defaults | backup
   savedTab: 'bookmarks', // bookmarks | notes | mnemonics | recents
   crossSearchFilter: 'ALL',
@@ -1143,6 +1158,176 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
   </article>`;
 }
 
+/* ---- Stage 3: Collapsible Reader Context Drawer ---- */
+function updateContextDrawerTriggers() {
+  const open = Boolean(state.contextDrawerOpen);
+  for (const id of ['btn-context-drawer', 'btn-sticky-context']) {
+    const btn = document.getElementById(id);
+    if (!btn) continue;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.classList.toggle('primary', open && id === 'btn-context-drawer');
+    btn.classList.toggle('active', open && id === 'btn-sticky-context');
+  }
+}
+
+function closeContextDrawer() {
+  state.contextDrawerOpen = false;
+  if (ctxDrawerEl) ctxDrawerEl.hidden = true;
+  if (ctxBackdropEl) ctxBackdropEl.hidden = true;
+  document.body.classList.remove('context-drawer-open');
+  updateContextDrawerTriggers();
+}
+
+async function ensureContextPyqsLoaded() {
+  if (state.contextPyqStatus === 'ready' || state.contextPyqStatus === 'loading') return;
+  state.contextPyqStatus = 'loading';
+  try {
+    const data = await loadAllQuestions();
+    state.contextPyqCache = Array.isArray(data?.questions) ? data.questions : [];
+    state.contextPyqStatus = 'ready';
+  } catch {
+    state.contextPyqCache = [];
+    state.contextPyqStatus = 'error';
+  }
+  if (state.contextDrawerOpen && state.contextDrawerTab === 'pyqs') {
+    await renderContextDrawer();
+  }
+}
+
+async function renderContextDrawer() {
+  if (!ctxDrawerEl || !state.contextDrawerOpen) {
+    closeContextDrawer();
+    return;
+  }
+  const chapter = state.currentChapter;
+  const shlokas = Array.isArray(chapter?.shlokas) ? chapter.shlokas : [];
+  const shloka = shlokas.find((s) => s.id === state.activeVerseRef) || shlokas[state.singleIndex] || shlokas[0] || null;
+  const tab = normalizeContextTab(state.contextDrawerTab);
+  state.contextDrawerTab = tab;
+
+  let srRecord = null;
+  if (shloka && tab === 'recall') {
+    try {
+      srRecord = await getOne('sr_queue', makeShlokaSrKey(shloka.id));
+    } catch {
+      srRecord = null;
+    }
+  }
+  const linkedPyqs =
+    shloka && state.contextPyqStatus === 'ready'
+      ? findLinkedPyqsForVerse(shloka.id, state.contextPyqCache)
+      : [];
+
+  ctxDrawerEl.innerHTML = renderContextDrawerInnerHtml({
+    shloka,
+    chapter,
+    activeTab: tab,
+    commentaryRecords: state.currentCommentary || [],
+    linkedPyqs,
+    pyqStatus: state.contextPyqStatus,
+    showTransliteration: Boolean(state.settings.showTransliteration),
+    usePadaBreaks: Boolean(state.settings.showPadaBreaks),
+    recallRevealed: shloka ? state.revealedClozes.has(shloka.id) : false,
+    srRecord,
+    glossIndex: state.currentGlossIndex,
+    glossQuery: state.contextGlossQuery,
+  });
+
+  ctxDrawerEl.hidden = false;
+  if (ctxBackdropEl) ctxBackdropEl.hidden = false;
+  document.body.classList.add('context-drawer-open');
+  updateContextDrawerTriggers();
+
+  // Wire drawer controls
+  ctxDrawerEl.querySelector('#btn-ctx-close')?.addEventListener('click', closeContextDrawer);
+  ctxDrawerEl.querySelectorAll('[data-ctx-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.contextDrawerTab = normalizeContextTab(btn.dataset.ctxTab);
+      if (state.contextDrawerTab === 'pyqs' && state.contextPyqStatus === 'idle') {
+        void ensureContextPyqsLoaded();
+      }
+      void renderContextDrawer();
+    });
+  });
+
+  ctxDrawerEl.querySelectorAll('[data-ctx-tika-info]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const rec = (state.currentCommentary || []).find((r) => r.id === btn.dataset.ctxTikaInfo);
+      if (rec) openTikaInfoSheet(rec);
+    });
+  });
+
+  ctxDrawerEl.querySelectorAll('[data-ctx-open-quiz]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const g = state.contextGrantha;
+      const st = state.contextSthana;
+      if (!g || !st || !chapter) return;
+      closeContextDrawer();
+      setActiveNav('practice');
+      launchChapterMicroQuiz(
+        {
+          appEl,
+          manifest: state.manifest,
+          settings: state.settings,
+          navigate,
+          openSheet,
+          closeSheet,
+          showToast,
+          renderStatusStrip,
+          wireStatusStrip,
+        },
+        g.id,
+        st.id,
+        chapter.adhyaya,
+        shlokas.map((s) => s.id)
+      );
+    });
+  });
+
+  ctxDrawerEl.querySelector('#btn-ctx-gloss-find')?.addEventListener('click', () => {
+    state.contextGlossQuery = ctxDrawerEl.querySelector('#ctx-gloss-input')?.value || '';
+    void renderContextDrawer();
+  });
+  ctxDrawerEl.querySelector('#ctx-gloss-input')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      state.contextGlossQuery = e.currentTarget.value || '';
+      void renderContextDrawer();
+    }
+  });
+
+  ctxDrawerEl.querySelectorAll('[data-ctx-recall-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const vid = btn.dataset.ctxRecallToggle;
+      if (state.revealedClozes.has(vid)) state.revealedClozes.delete(vid);
+      else state.revealedClozes.add(vid);
+      void renderContextDrawer();
+    });
+  });
+
+  ctxDrawerEl.querySelectorAll('[data-ctx-sr-q]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const vid = btn.dataset.id;
+      const quality = Number(btn.dataset.ctxSrQ);
+      const saved = await scheduleSrReview(makeShlokaSrKey(vid), quality, Date.now(), {
+        examMode: 'shloka_recall',
+        examDate: state.settings.examDate || null,
+      });
+      state.shlokaSrRatings.set(vid, { quality, intervalDays: saved.interval_days });
+      await hydrateLocalStores();
+      showToast(`Recall saved for ${vid}: next review in ${saved.interval_days} day(s).`);
+      void renderContextDrawer();
+    });
+  });
+}
+
+ctxBackdropEl?.addEventListener('click', closeContextDrawer);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && state.contextDrawerOpen && !sheetBackdrop?.classList.contains('open')) {
+    closeContextDrawer();
+  }
+});
+
 /* ---- View: Reader ---- */
 async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
   const myToken = ++activeRenderToken;
@@ -1201,6 +1386,8 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
   if (myToken !== activeRenderToken) return;
 
   state.currentChapter = chapter;
+  state.contextGrantha = grantha;
+  state.contextSthana = sthana;
   state.currentGlossIndex = buildWordGlossIndex([chapter]);
   const shlokas = chapter.shlokas || [];
 
@@ -1301,6 +1488,7 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
           <button type="button" class="btn sm ${state.settings.showTransliteration ? 'primary' : ''}" id="btn-quick-translit" aria-pressed="${Boolean(state.settings.showTransliteration)}" aria-label="IAST transliteration" title="Show or hide IAST transliteration under the Devanagari (verse and tika)">IAST: ${state.settings.showTransliteration ? 'On' : 'Off'}</button>
           <button type="button" class="btn sm ${state.settings.showPadaBreaks ? 'primary' : ''}" id="btn-quick-pada" aria-pressed="${Boolean(state.settings.showPadaBreaks)}">Pada</button>
           <button type="button" class="btn sm ${state.recallMode ? 'primary' : ''}" id="btn-recall-mode" aria-pressed="${Boolean(state.recallMode)}" title="Toggle tap-to-reveal shloka recall mode">Recall: ${state.recallMode ? 'On' : 'Off'}</button>
+          <button type="button" class="btn sm ${state.contextDrawerOpen ? 'primary' : ''}" id="btn-context-drawer" aria-controls="reader-context-drawer" aria-expanded="${Boolean(state.contextDrawerOpen)}" title="Open collapsible verse context drawer">Context</button>
         </div>
       </div>
 
@@ -1310,6 +1498,7 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
           <div class="sticky-divider"></div>
           <button type="button" class="sticky-action ${isSingle ? 'active' : ''}" id="btn-toggle-mode" aria-pressed="${isSingle}">${isSingle ? 'All verses' : 'One verse at a time'}</button>
           <button type="button" class="sticky-action ${state.settings.showTransliteration ? 'active' : ''}" id="btn-sticky-translit" aria-pressed="${Boolean(state.settings.showTransliteration)}" aria-label="IAST transliteration" title="Show or hide IAST transliteration under the Devanagari (verse and tika)">IAST: ${state.settings.showTransliteration ? 'On' : 'Off'}</button>
+          <button type="button" class="sticky-action ${state.contextDrawerOpen ? 'active' : ''}" id="btn-sticky-context" aria-controls="reader-context-drawer" aria-expanded="${Boolean(state.contextDrawerOpen)}">Context</button>
           <button type="button" class="sticky-action" id="btn-sticky-aa">Aa</button>
         </div>
       </div>
@@ -1383,6 +1572,23 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
     }
     renderReader(grantha.id, sthana.id, chapter.adhyaya, state.activeVerseRef || null);
   });
+
+  const toggleContextDrawer = () => {
+    state.contextDrawerOpen = !state.contextDrawerOpen;
+    if (state.contextDrawerOpen) {
+      if (state.contextDrawerTab === 'pyqs' && state.contextPyqStatus === 'idle') {
+        void ensureContextPyqsLoaded();
+      }
+      void renderContextDrawer();
+    } else {
+      closeContextDrawer();
+    }
+  };
+  document.getElementById('btn-context-drawer')?.addEventListener('click', toggleContextDrawer);
+  document.getElementById('btn-sticky-context')?.addEventListener('click', toggleContextDrawer);
+  if (state.contextDrawerOpen) {
+    void renderContextDrawer();
+  }
 
   appEl.querySelectorAll('[data-shloka-sr-q]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -2522,6 +2728,9 @@ async function renderRoute() {
   const seq = ++routeRenderSeq;
   cleanupPracticeTimer();
   const route = parseRoute();
+  if (route.view !== 'read' && state.contextDrawerOpen) {
+    closeContextDrawer();
+  }
   if (route.view === 'library') renderLibrary(route);
   else if (route.view === 'sthana') await renderSthana(route.granthaId, route.sthanaId);
   else if (route.view === 'read') await renderReader(route.granthaId, route.sthanaId, route.adhyaya, route.verseId);

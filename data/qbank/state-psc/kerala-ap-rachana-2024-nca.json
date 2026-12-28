@@ -2751,14 +2751,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 4,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2024,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.SA.4.31"
+      ],
       "prompt": "When in pumbeeja, beejabhagaavayava vitiates, that will leads to",
       "options": [
         "Vandhya",
@@ -2786,6 +2788,14 @@
           "q_no": 64,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2024-05/Asst.%20Prof50.24.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2024-05/Asst.%20Prof50.24.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.SA.4.31",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Purusha bija: bijabhagavayava pradosha -> putipraja janayati."
         }
       ]
     },

@@ -141,14 +141,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "ashtanga-hridaya",
+      "sthana": "sharirasthana",
+      "adhyaya": 3,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "AH.SA.3.81"
+      ],
       "prompt": "Stanya Pramanam is ___________ Anjali",
       "options": [
         "1",
@@ -176,6 +178,14 @@
           "q_no": 4,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "AH.SA.3.81",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Dvav anjali tu stanyasya exact"
         }
       ]
     },
@@ -1924,14 +1934,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 5,
       "subject": "rachana-sharira",
       "question_type": "pyq",
       "year": 2025,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "CS.VI.5.8"
+      ],
       "prompt": "The Moolasthana of Mootravaha srotas accroding to Charaka Samhita are",
       "options": [
         "Vasti and Metram",
@@ -1959,6 +1971,14 @@
           "q_no": 45,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2025-07/60-2025%20OL%20Final.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "CS.VI.5.8",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Mutravaha srotas mula vasti and vankshanau in full passage"
         }
       ]
     },

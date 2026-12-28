@@ -1524,14 +1524,16 @@
       "exam_tracks": [
         "STATE_PSC"
       ],
-      "grantha": null,
-      "sthana": null,
-      "adhyaya": null,
+      "grantha": "sushruta",
+      "sthana": "sutrasthana",
+      "adhyaya": 21,
       "subject": "roga-nidana",
       "question_type": "pyq",
       "year": 2022,
       "state_psc_tag": "Kerala",
-      "shloka_refs": [],
+      "shloka_refs": [
+        "SS.SU.21.33"
+      ],
       "prompt": "In which Kriyakala, Poorvaroopa is manifesting?",
       "options": [
         "Prasara",
@@ -1559,6 +1561,14 @@
           "q_no": 35,
           "kind": "official",
           "source_ref": "paper: https://keralapsc.gov.in/sites/default/files/2022-04/fkey.pdf ; final key: https://keralapsc.gov.in/sites/default/files/2022-04/fkey.pdf"
+        }
+      ],
+      "shloka_links": [
+        {
+          "ref": "SS.SU.21.33",
+          "confidence": "high",
+          "method": "curated_override",
+          "basis": "manually reviewed 2026-12-28: Sthanasamshraya stage: purvarupa-pradurbhava, fourth kriyakala."
         }
       ]
     },

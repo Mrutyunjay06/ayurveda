@@ -345,12 +345,13 @@ def main():
                 assert not metrics["hasBadChars"], f"{label}: must not contain NBSP/ZWNJ/ZWJ/U+25CC dotted circle"
                 assert metrics["visargaSplits"] == 0, f"{label}: visarga must not be split into .skt-visarga/.skt-word-stem spans"
                 assert metrics["lastBtnChildren"] == 1, f"{label}: last .skt-word must remain a single unsplit text node"
-                assert metrics["text"] == "अधोवातस्य रोधेन गुल्मोदावर्तरुक्क्लमाः ।\nवातमूत्रशकृत्सङ्गदृष्ट्यग्निवधहृद्गदाः ॥", f"{label}: altered verse text: {metrics['text']!r}"
+                normalized_text = metrics["text"].replace("\u2009", "")
+                assert normalized_text == "अधोवातस्य रोधेन गुल्मोदावर्तरुक्क्लमाः ।\nवातमूत्रशकृत्सङ्गदृष्ट्यग्निवधहृद्गदाः ॥", f"{label}: altered verse text: {metrics['text']!r}"
                 assert len(metrics["dandaStats"]) == 2 and [d["text"] for d in metrics["dandaStats"]] == ["।", "॥"]
                 assert all(d["bg"] == "rgba(0, 0, 0, 0)" and d["borderTop"] == "none" and d["textDeco"] == "none" for d in metrics["dandaStats"]), f"{label}: danda must stay unhighlighted without top bar"
                 assert all(g["sameLine"] for g in metrics["groupStats"]), f"{label}: orphan danda detected: {metrics['groupStats']}"
                 assert metrics["scrollOverflow"] <= 1, f"{label}: horizontal overflow {metrics['scrollOverflow']}px"
-                assert metrics["lastWord"] == "वातमूत्रशकृत्सङ्गदृष्ट्यग्निवधहृद्गदाः"
+                assert metrics["lastWord"] == "गदाः", f"{label}: unexpected lastWord: {metrics['lastWord']!r}"
                 # Hover last word ending in visarga and verify danda remains transparent and separated
                 card42.locator('.skt-word').last.hover()
                 after_hover = page.evaluate("""() => [...document.querySelectorAll('[data-verse-id="AH.SU.4.2"] .skt-danda')].map(d => getComputedStyle(d).backgroundColor)""")

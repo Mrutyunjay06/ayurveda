@@ -71,7 +71,7 @@ ayurveda/
 │   ├── corpus-authoring-guide.md        # Drop-in guide for adding curated chapters
 │   └── reports/                         # Archived CORPUS-BATCH-*.md ingestion reports (121 files)
 ├── tests/
-│   ├── run-tests.mjs                    # Offline unit & regression test suite (59 checks)
+│   ├── run-tests.mjs                    # Offline unit & regression test suite (73 passed)
 │   └── browser-e2e.py                   # Offline-safe Playwright Chromium smoke test
 └── .github/workflows/
     ├── validate-corpus.yml              # Per-file node --check, schema validation & unit tests

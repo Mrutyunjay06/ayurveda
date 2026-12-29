@@ -4188,4 +4188,79 @@ await testAsync('v3.50.13: Hind is reader default, Noto fallback kept', async ()
   assert.ok(sw.includes("const APP_VERSION = '3.50.13';"));
 });
 
+await testAsync('qbank schema v3.50.13: optional audit_flags/chapter_ref/topic/difficulty, no duplicate occurrences & dry-run parity', async () => {
+  const schema = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/schema/qbank.schema.json'), 'utf8'));
+  const qItem = schema.properties.questions.items;
+  assert.equal(qItem.additionalProperties, false, 'qbank.schema.json must keep additionalProperties: false');
+  assert.ok(!('occurrences' in qItem.properties), 'must reuse pyq_occurrences and not duplicate as occurrences');
+  assert.ok('pyq_occurrences' in qItem.properties, 'pyq_occurrences must remain defined');
+  for (const field of ['chapter_ref', 'topic', 'difficulty', 'audit_flags']) {
+    assert.ok(field in qItem.properties, `expected optional property ${field}`);
+    assert.ok(!qItem.required.includes(field), `${field} must remain optional`);
+  }
+  assert.equal(qItem.properties.audit_flags.uniqueItems, true);
+
+  const { execFileSync } = await import('node:child_process');
+  const { validateQBankShard } = await import('../scripts/validate-corpus.mjs');
+  const baseShard = {
+    schema_version: '1.0.0',
+    exam: 'upsc',
+    subject: 'dravyaguna',
+    title: 'Schema triage test',
+    source_note: 'unit test',
+    verification_status: 'draft',
+    questions: [
+      {
+        id: 'Q.UNITTEST.AUDIT.1',
+        exam_tracks: ['UPSC'],
+        grantha: 'charaka',
+        sthana: 'sutrasthana',
+        adhyaya: 1,
+        chapter_ref: 'CS.SU.1',
+        topic: 'trikatu',
+        difficulty: 'easy',
+        audit_flags: ['duplicate_candidate', 'key_conflict'],
+        subject: 'dravyaguna',
+        question_type: 'pyq',
+        shloka_refs: [],
+        prompt: 'Sample prompt?',
+        options: ['A', 'B', 'C', 'D'],
+        correct_index: 0,
+        explanation: 'Sample explanation.',
+        verification_status: 'draft',
+        status: 'draft',
+        origin: 'human',
+      },
+    ],
+  };
+  const okErrors = [];
+  validateQBankShard(baseShard, 'unit-ok', okErrors, new Map(), new Set(), new Set(['charaka/sutrasthana/1']));
+  assert.deepEqual(okErrors, [], `expected valid audit_flags shard to pass, got: ${okErrors.join('; ')}`);
+
+  // Reject duplicate audit_flags and duplicate occurrences key
+  const badShard = structuredClone(baseShard);
+  badShard.questions[0].id = 'Q.UNITTEST.AUDIT.2';
+  badShard.questions[0].audit_flags = ['repeated_option', 'repeated_option'];
+  badShard.questions[0].occurrences = [];
+  badShard.questions[0].chapter_ref = 'BAD.REF';
+  badShard.questions[0].difficulty = 'extreme';
+  const badErrors = [];
+  validateQBankShard(badShard, 'unit-bad', badErrors, new Map(), new Set(), new Set(['charaka/sutrasthana/1']));
+  assert.ok(badErrors.some((e) => e.includes('duplicate audit_flags')), 'must reject duplicate audit_flags');
+  assert.ok(badErrors.some((e) => e.includes('unexpected field "occurrences"')), 'must reject duplicate occurrences field');
+  assert.ok(badErrors.some((e) => e.includes('invalid chapter_ref')), 'must reject invalid chapter_ref');
+  assert.ok(badErrors.some((e) => e.includes('invalid difficulty')), 'must reject invalid difficulty');
+
+  const dryOut = execFileSync(process.execPath, ['scripts/qbank-dedup-dry-run.mjs'], { cwd: ROOT, encoding: 'utf8' });
+  const totals = JSON.parse(dryOut);
+  assert.equal(totals.shards, 139);
+  assert.equal(totals.questions, 14991);
+  assert.equal(totals.verified, 0);
+  assert.equal(totals.trikatuFound, 2);
+  assert.equal(totals.conflictClustersAll, 5);
+  assert.equal(totals.conflictClustersNonImage, 1);
+  assert.equal(totals.repeatedOptionRows, 8);
+  assert.equal(totals.repeatedOptionHitsKey, 3);
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

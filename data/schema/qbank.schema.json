@@ -104,6 +104,38 @@
           "source_ref": { "type": ["string", "null"] },
           "language": { "type": "string", "enum": ["en", "hi"] },
           "pyq_kind": { "type": ["string", "null"], "enum": ["official", "recalled", null] },
+          "chapter_ref": {
+            "type": ["string", "null"],
+            "pattern": "^(CS|SS|AH|AS|MN|SH|BH|KS|HA|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP|AN)\\.[A-Z]{2,3}\\.\\d+$",
+            "description": "Optional canonical chapter reference matching grantha/sthana/adhyaya (derived structurally when omitted)."
+          },
+          "topic": {
+            "type": ["string", "null"],
+            "minLength": 1,
+            "description": "Optional syllabus topic tag pending an approved taxonomy."
+          },
+          "difficulty": {
+            "type": ["string", "null"],
+            "enum": ["easy", "medium", "hard", null],
+            "description": "Optional calibrated difficulty band."
+          },
+          "audit_flags": {
+            "type": "array",
+            "uniqueItems": true,
+            "description": "Optional non-destructive triage flags for manual review (never promotes items to verified).",
+            "items": {
+              "type": "string",
+              "enum": [
+                "repeated_option",
+                "key_conflict",
+                "false_positive_ref",
+                "ocr_artifact",
+                "subject_review",
+                "image_missing",
+                "duplicate_candidate"
+              ]
+            }
+          },
           "pyq_occurrences": {
             "type": "array",
             "items": {

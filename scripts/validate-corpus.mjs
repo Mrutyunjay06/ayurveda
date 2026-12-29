@@ -59,6 +59,7 @@ const SHA256_RE = /^[a-f0-9]{64}$/;
 const STHANA_ID_RE = /^[a-z0-9-]+$/;
 const STHANA_CODE_RE = /^[A-Z]{2,3}$/;
 const CHAPTER_FILE_RE = /^chapter-\d{2,3}\.json$/;
+const CHAPTER_REF_RE = /^(CS|SS|AH|AS|MN|SH|BH|KS|HA|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP|AN)\.[A-Z]{2,3}\.\d+$/;
 const SHLOKA_ID_RE = /^(CS|SS|AH|AS|MN|SH|BH|KS|HA|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP|AN)\.[A-Z]{2,3}\.\d+\.[A-Za-z0-9-]+$/;
 const QUESTION_ID_RE = /^Q\.[A-Z0-9-]+\.[A-Z0-9.-]+$/;
 
@@ -568,11 +569,25 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
     'pyq_kind',
     'pyq_occurrences',
     'shloka_links',
+    'chapter_ref',
+    'topic',
+    'difficulty',
+    'audit_flags',
   ]);
   const Q_ORIGIN_ENUM = new Set(['human', 'ai_assisted']);
   const Q_GOV_STATUS_ENUM = new Set(['draft', 'reviewed', 'verified', 'disputed', 'retired']);
   const Q_LANG_ENUM = new Set(['en', 'hi']);
   const Q_PYQ_KIND_ENUM = new Set(['official', 'recalled']);
+  const Q_DIFFICULTY_ENUM = new Set(['easy', 'medium', 'hard']);
+  const Q_AUDIT_FLAG_ENUM = new Set([
+    'repeated_option',
+    'key_conflict',
+    'false_positive_ref',
+    'ocr_artifact',
+    'subject_review',
+    'image_missing',
+    'duplicate_candidate',
+  ]);
   const Q_OCC_ALLOWED = new Set(['exam', 'year', 'paper', 'q_no', 'kind', 'source_ref']);
 
   let verified = 0;
@@ -662,6 +677,30 @@ export function validateQBankShard(shard, context, errors, seenQuestionIds, know
     }
     if ('pyq_kind' in q && q.pyq_kind !== null && !Q_PYQ_KIND_ENUM.has(q.pyq_kind)) {
       errors.push(`${qCtx}: invalid pyq_kind "${q.pyq_kind}" (expected official | recalled | null)`);
+    }
+    if ('chapter_ref' in q && q.chapter_ref !== null && !CHAPTER_REF_RE.test(String(q.chapter_ref || ''))) {
+      errors.push(`${qCtx}: invalid chapter_ref "${q.chapter_ref}" (expected canonical <CODE>.<STHANA>.<NUM> or null)`);
+    }
+    if ('topic' in q && q.topic !== null && !isNonEmptyString(q.topic)) {
+      errors.push(`${qCtx}: topic must be null or non-empty string`);
+    }
+    if ('difficulty' in q && q.difficulty !== null && !Q_DIFFICULTY_ENUM.has(q.difficulty)) {
+      errors.push(`${qCtx}: invalid difficulty "${q.difficulty}" (expected easy | medium | hard | null)`);
+    }
+    if ('audit_flags' in q) {
+      if (!Array.isArray(q.audit_flags)) {
+        errors.push(`${qCtx}: audit_flags must be an array`);
+      } else {
+        const seenFlags = new Set();
+        for (const flag of q.audit_flags) {
+          if (!Q_AUDIT_FLAG_ENUM.has(flag)) {
+            errors.push(`${qCtx}: invalid audit_flags entry "${flag}"`);
+          } else if (seenFlags.has(flag)) {
+            errors.push(`${qCtx}: duplicate audit_flags entry "${flag}"`);
+          }
+          seenFlags.add(flag);
+        }
+      }
     }
     if ('pyq_occurrences' in q) {
       if (!Array.isArray(q.pyq_occurrences)) {

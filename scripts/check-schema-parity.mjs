@@ -191,6 +191,19 @@ export async function checkSchemaParity({ rootDir = ROOT } = {}) {
   checkEnumParity(errors, 'qbank.schema.json grantha.enum', qProps.grantha?.enum, [...manifestIds, 'modern', null]);
   checkCodeRegex(errors, 'qbank.schema.json shloka_refs pattern', qProps.shloka_refs?.items?.pattern, manifestCodes);
   checkCodeRegex(errors, 'qbank.schema.json shloka_links[].ref pattern', qProps.shloka_links?.items?.properties?.ref?.pattern, manifestCodes);
+  if (qProps.chapter_ref?.pattern) {
+    const chRefRe = new RegExp(qProps.chapter_ref.pattern);
+    const missingChCodes = manifestCodes.filter((c) => !chRefRe.test(`${c}.SU.1`));
+    if (missingChCodes.length > 0) {
+      errors.push(`qbank.schema.json chapter_ref pattern: regex does not match grantha code(s): ${missingChCodes.join(', ')}`);
+    }
+    if (!chRefRe.test('AH.KS.1')) {
+      errors.push('qbank.schema.json chapter_ref pattern: regex does not match AH.KS.1');
+    }
+    if (!chRefRe.test('KS.KH.1')) {
+      errors.push('qbank.schema.json chapter_ref pattern: regex does not match KS.KH.1');
+    }
+  }
 
   checkEnumParity(errors, 'chapter.schema.json grantha.enum', chSchema?.properties?.grantha?.enum, manifestIds);
   checkEnumParity(errors, 'chapter.schema.json grantha_code.enum', chSchema?.properties?.grantha_code?.enum, manifestCodes);

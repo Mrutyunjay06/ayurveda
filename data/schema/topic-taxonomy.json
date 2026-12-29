@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "taxonomy_version": "1.0.0",
+  "status": "draft_locked_reference",
+  "notes": "Controlled kebab-case topic vocabulary derived from docs/reports/PYQ_TOPIC_TAXONOMY_PROPOSAL.md (v3.50.13). Read-only reference — do NOT bulk-tag data/qbank/ shards without human pilot review. Note: spelling corrected from sthvara-jangama-visha to sthavara-jangama-visha.",
+  "classification_categories": [
+    {
+      "id": "direct_mula_verse",
+      "label": "Direct Mūla Verse",
+      "grantha_policy": "canonical",
+      "chapter_ref_policy": "canonical_derived",
+      "shloka_refs_policy": "required_exact_verse_ids",
+      "source_ref_policy": "official_paper_and_key"
+    },
+    {
+      "id": "chapter_or_concept_span",
+      "label": "Chapter / Concept Span",
+      "grantha_policy": "canonical",
+      "chapter_ref_policy": "canonical_derived",
+      "shloka_refs_policy": "optional_empty_if_multi_verse_or_tika_only",
+      "source_ref_policy": "official_paper_and_key_plus_tika_note"
+    },
+    {
+      "id": "classical_non_bundled_text",
+      "label": "Classical Non-Bundled Text",
+      "grantha_policy": "null_until_bundled",
+      "chapter_ref_policy": "null",
+      "shloka_refs_policy": "empty_array",
+      "source_ref_policy": "official_paper_and_key_plus_external_edition"
+    },
+    {
+      "id": "modern_medicine_psm_research",
+      "label": "Modern Medicine / PSM / Research",
+      "grantha_policy": "modern",
+      "chapter_ref_policy": "null",
+      "shloka_refs_policy": "empty_array",
+      "source_ref_policy": "official_paper_and_key"
+    },
+    {
+      "id": "gk_history_non_medical",
+      "label": "General Knowledge / History / Non-Medical",
+      "grantha_policy": "null",
+      "chapter_ref_policy": "null",
+      "shloka_refs_policy": "empty_array",
+      "source_ref_policy": "official_paper_and_key"
+    }
+  ],
+  "families": {
+    "samhita-siddhanta": [
+      "history-of-ayurveda",
+      "darshana-pramana",
+      "maulika-siddhanta",
+      "padartha-vijnana",
+      "tridosha-siddhanta",
+      "prakriti",
+      "dosha-gati-avastha",
+      "srotas",
+      "agni-ama",
+      "samhita-structure",
+      "tantrayukti"
+    ],
+    "siddhanta-darshan": [
+      "history-of-ayurveda",
+      "darshana-pramana",
+      "maulika-siddhanta",
+      "padartha-vijnana",
+      "tridosha-siddhanta",
+      "prakriti",
+      "dosha-gati-avastha",
+      "srotas",
+      "agni-ama",
+      "samhita-structure",
+      "tantrayukti"
+    ],
+    "kriya-sharira": [
+      "dosha-kriya",
+      "dhatu-kriya",
+      "mala-kriya",
+      "ojas-bala",
+      "manas-indriya",
+      "modern-physiology"
+    ],
+    "rachana-sharira": [
+      "garbha-sharira",
+      "asthi-sandhi",
+      "marma",
+      "sira-dhamani-srotas",
+      "peshi-kala",
+      "koshtha-angas",
+      "modern-anatomy"
+    ],
+    "dravyaguna": [
+      "rasa-guna-virya-vipaka",
+      "prabhava-karma",
+      "agrya-sangraha",
+      "mahakashaya-gana",
+      "nighantu-synonyms",
+      "medicinal-plants",
+      "abhava-pratinidhi",
+      "pharmacognosy"
+    ],
+    "rasashastra-bhaishajya": [
+      "parada-samskara",
+      "maharasa-uparasa-sadharana",
+      "dhatu-ratna-visha",
+      "yantra-musha-puta",
+      "bhasma-pariksha",
+      "panchavidha-kashaya",
+      "kalpana-snehapaka-asava",
+      "posology-mana",
+      "rasashala-gmp"
+    ],
+    "roga-nidana": [
+      "nidana-panchaka",
+      "shatkriyakala",
+      "jvara-nidana",
+      "prameha-nidana",
+      "pandu-kamala",
+      "kushtha-nidana",
+      "vatavyadhi-nidana",
+      "grahani-atisara",
+      "shvasa-kasa-rajayakshma",
+      "modern-pathology-micro"
+    ],
+    "vikriti-vigyan": [
+      "nidana-panchaka",
+      "shatkriyakala",
+      "jvara-nidana",
+      "prameha-nidana",
+      "pandu-kamala",
+      "kushtha-nidana",
+      "vatavyadhi-nidana",
+      "grahani-atisara",
+      "shvasa-kasa-rajayakshma",
+      "modern-pathology-micro"
+    ],
+    "kayachikitsa": [
+      "jvara-chikitsa",
+      "raktapitta-pandu",
+      "prameha-sthaulya",
+      "kushtha-visarpa",
+      "unmada-apasmara",
+      "gulma-udara-arsha",
+      "hridroga-shvasa",
+      "rasayana-vajikarana",
+      "modern-medicine"
+    ],
+    "panchakarma": [
+      "snehana",
+      "svedana",
+      "vamana",
+      "virechana",
+      "basti",
+      "nasya",
+      "raktamokshana",
+      "samsarjana-krama",
+      "vyapad-chikitsa"
+    ],
+    "shalya-tantra": [
+      "yantra-shastra",
+      "ksharakarma-agnikarma",
+      "jalauka-raktamokshana",
+      "vrana-vidradhi",
+      "bhagandara-arsha",
+      "ashmari-vriddhi",
+      "bhagna-sandhi",
+      "modern-surgery"
+    ],
+    "shalakya-tantra": [
+      "netra-roga",
+      "karna-roga",
+      "nasa-roga",
+      "mukha-danta-roga",
+      "shiras-roga",
+      "modern-ent-ophth"
+    ],
+    "prasuti-tantra": [
+      "stri-sharira-artava",
+      "garbhini-paricharya",
+      "prasava-sutika",
+      "yonivyapad",
+      "vandhyatva-pradara",
+      "modern-obgyn"
+    ],
+    "kaumarabhritya": [
+      "navajata-samskara",
+      "stanya-poshana",
+      "bala-roga",
+      "graha-roga",
+      "immunization-pediatrics"
+    ],
+    "agada-tantra": [
+      "sthavara-jangama-visha",
+      "dushivisha-garavisha",
+      "visha-chikitsa",
+      "vyavahara-ayurveda",
+      "forensic-toxicology"
+    ],
+    "swasthavritta": [
+      "dinacharya-ritucharya",
+      "vegadharana",
+      "ahara-vidhi-pathya",
+      "sadvritta-yoga",
+      "naturopathy",
+      "janapadodhvamsa"
+    ],
+    "swasthavritta-clinical": [
+      "dinacharya-ritucharya",
+      "vegadharana",
+      "ahara-vidhi-pathya",
+      "sadvritta-yoga",
+      "naturopathy",
+      "janapadodhvamsa"
+    ],
+    "modern-psm-research": [
+      "epidemiology",
+      "biostatistics",
+      "study-design",
+      "ethics-regulatory",
+      "national-health-programs",
+      "general-knowledge"
+    ],
+    "research-methodology": [
+      "epidemiology",
+      "biostatistics",
+      "study-design",
+      "ethics-regulatory",
+      "national-health-programs",
+      "general-knowledge"
+    ],
+    "sangyaharan": [
+      "anaesthesia-principles",
+      "pain-management",
+      "airway-critical-care"
+    ]
+  }
+}

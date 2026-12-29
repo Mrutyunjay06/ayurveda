@@ -1508,9 +1508,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.50.9 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.50.10 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.50.9');
+  assert.equal(exp.app_version, '3.50.10');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2076,13 +2076,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.50.9) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.50.10) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.50.9');
+  assert.equal(dbMod.APP_VERSION, '3.50.10');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2324,7 +2324,7 @@ await test('v3.50.9 parity: package.json, README, Android contract, a11y, COMMEN
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.50.9');
+  assert.equal(pkg.version, '3.50.10');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(swSrc.includes('./assets/js/study-tools.js'), 'sw.js must precache study-tools.js');
@@ -2332,7 +2332,7 @@ await test('v3.50.9 parity: package.json, README, Android contract, a11y, COMMEN
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,401 chapters') && readme.includes('86,640'));
-  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.50.9'));
+  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.50.10'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -3615,7 +3615,7 @@ await testAsync('Practise hub v3.50.9: daily/challenge determinism, mastery, rea
   const ui = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(ui.includes('wirePractiseExtras') && ui.includes('data-qb-star-q'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.9'));
+  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.10'));
 });
 
 await testAsync('Stage 2A parity: schemas, optional relationships, AN in qbank.js, total_questions & tiers prose', async () => {
@@ -3973,7 +3973,7 @@ await testAsync('Stage 3: Collapsible Reader Context Drawer (4 tabs, optional re
 
   // 6) SW precaches reader-drawer.js, index.html mounts aside portal, CSS honors reduced motion
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.9';"));
+  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.10';"));
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.ok(html.includes('id="reader-context-drawer"') && html.includes('aria-labelledby="ctx-drawer-title"'));
   const css = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
@@ -4084,7 +4084,7 @@ await testAsync('Stage 4 v3.50.9: Sanskrit normalisation variants, lazy shard LR
 
   // 6) SW precache & app.js wiring parity (no eager boot-time corpus indexing)
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('./assets/js/search-cache.js') && sw.includes("const APP_VERSION = '3.50.9';"));
+  assert.ok(sw.includes('./assets/js/search-cache.js') && sw.includes("const APP_VERSION = '3.50.10';"));
   const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
   assert.ok(appJs.includes('sthanaSearchCache: createShardSearchCache('));
   assert.ok(appJs.includes('crossSearchCache: createShardSearchCache('));
@@ -4094,7 +4094,7 @@ await testAsync('Stage 4 v3.50.9: Sanskrit normalisation variants, lazy shard LR
   assert.equal(bootSection.includes('buildSthanaIndex('), false, 'boot() must never eagerly index the corpus');
 });
 
-await testAsync('v3.50.9: AH.SU.4.2 visarga/danda isolation preserves stored text, tap-a-word & cloze recall', async () => {
+await testAsync('v3.50.10: AH.SU.4.2 visarga/danda isolation preserves stored text, tap-a-word & cloze recall', async () => {
   const { renderSanskritLineHtml, isolateDandaHtml } = await import('../assets/js/reader-drawer.js');
   const { buildClozeSegments } = await import('../assets/js/study-tools.js');
 
@@ -4143,7 +4143,35 @@ await testAsync('v3.50.9: AH.SU.4.2 visarga/danda isolation preserves stored tex
   assert.ok(css.includes('margin-inline-start: 0.08em;') && css.includes('box-decoration-break: clone;'));
   assert.ok(css.includes('font-kerning: normal;') && css.includes('text-rendering: optimizeLegibility;'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.9';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.10';"));
+});
+
+await testAsync('v3.50.10: compound thin-space display breaks shirorekha rail, stored text untouched', async () => {
+  const { spaceCompoundBoundaries, renderSanskritLineHtml } = await import('../assets/js/reader-drawer.js');
+  const ch4 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/samhita/ashtanga-hridaya/sutrasthana/chapter-04.json'), 'utf8'));
+  const verse = ch4.shlokas.find((s) => s.id === 'AH.SU.4.2');
+  const devLines = verse.sanskrit_devanagari.split('\n');
+  const iastLines = verse.transliteration.split('\n');
+  const spaced0 = spaceCompoundBoundaries(devLines[0], iastLines[0]);
+  const spaced1 = spaceCompoundBoundaries(devLines[1], iastLines[1]);
+  assert.equal(spaced0, 'अधो\u2009वातस्य रोधेन गुल्मोदावर्त\u2009रुक्\u2009क्लमाः ।');
+  assert.equal(spaced1, 'वात\u2009मूत्र\u2009शकृत्\u2009सङ्ग\u2009दृष्ट्यग्नि\u2009वध\u2009हृद्\u2009गदाः ॥');
+  // Removing display thin-spaces restores stored text exactly; visarga never split.
+  assert.equal(spaced0.replace(/\u2009/g, ''), devLines[0]);
+  assert.equal(spaced1.replace(/\u2009/g, ''), devLines[1]);
+  assert.ok(!spaced0.includes('\u25cc') && !spaced1.includes('\u25cc'));
+  const html = renderSanskritLineHtml(spaced0, verse.id, { clickable: true });
+  assert.ok(html.includes('क्लमाः</button> <span class="skt-danda">।</span>'));
+  assert.ok(!html.includes('skt-visarga'));
+  // Fallbacks: no hyphens, mismatched IAST, missing IAST all return line unchanged.
+  assert.equal(spaceCompoundBoundaries(devLines[0], 'adho vātasya rodhena'), devLines[0]);
+  assert.equal(spaceCompoundBoundaries(devLines[0], 'adho-vātasya wrong-text-here'), devLines[0]);
+  assert.equal(spaceCompoundBoundaries(devLines[0], ''), devLines[0]);
+  assert.equal(verse.sanskrit_devanagari, devLines.join('\n'));
+  const css = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
+  assert.ok(css.includes('letter-spacing: 0.03em;'));
+  const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.ok(sw.includes("const APP_VERSION = '3.50.10';"));
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

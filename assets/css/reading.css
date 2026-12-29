@@ -239,10 +239,12 @@
   overflow-wrap: break-word;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
-  /* Slight cluster tracking breaks the continuous shirorekha rail across
-     long compounds without splitting any syllable (visarga stays shaped). */
-  letter-spacing: 0.012em;
-  word-spacing: 0.06em;
+  /* Cluster tracking + display-only compound thin-spaces (reader-drawer.js)
+     break the continuous shirorekha rail across long compounds without
+     splitting any syllable (visarga stays shaped). v3.50.9 0.012em was
+     invisible on device; 0.03em is the visible step. */
+  letter-spacing: 0.03em;
+  word-spacing: 0.1em;
   font-weight: 400;
 }
 
@@ -263,8 +265,8 @@
   overflow-wrap: break-word;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
-  letter-spacing: 0.012em;
-  word-spacing: 0.06em;
+  letter-spacing: 0.03em;
+  word-spacing: 0.1em;
   font-weight: 400;
 }
 
@@ -824,8 +826,8 @@
   overflow-wrap: break-word;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
-  letter-spacing: normal;
-  word-spacing: normal;
+  letter-spacing: 0.025em;
+  word-spacing: 0.08em;
 }
 
 .ctx-iast {

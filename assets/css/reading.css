@@ -239,11 +239,11 @@
   overflow-wrap: break-word;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
-  /* Cluster tracking + display-only compound thin-spaces (reader-drawer.js)
-     break the continuous shirorekha rail across long compounds without
-     splitting any syllable (visarga stays shaped). v3.50.9 0.012em was
-     invisible on device; 0.03em is the visible step. */
-  letter-spacing: 0.03em;
+  /* Display-only compound thin-spaces (reader-drawer.js) break the
+     continuous shirorekha rail across long compounds without splitting
+     any syllable (visarga stays shaped). No letter-spacing: v3.50.9/10
+     tracking made iOS CoreText stretch the shirorekha over the visarga
+     on device, so tracking was removed in v3.50.11 (Noto kept). */
   word-spacing: 0.1em;
   font-weight: 400;
 }
@@ -265,7 +265,6 @@
   overflow-wrap: break-word;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
-  letter-spacing: 0.03em;
   word-spacing: 0.1em;
   font-weight: 400;
 }
@@ -826,7 +825,6 @@
   overflow-wrap: break-word;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
-  letter-spacing: 0.025em;
   word-spacing: 0.08em;
 }
 

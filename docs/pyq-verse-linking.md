@@ -7,13 +7,13 @@ can be identified with confidence as containing the asked fact. Unlinked
 questions are left unlinked deliberately — unlinked does **not** mean
 unimportant.
 
-## Current state (2026-12-28, on qbank 14,991 questions / 139 shards, v3.50.3)
+## Current state (2026-12-29, on deduplicated qbank 13,579 questions / 139 shards, v3.50.13)
 
-- **1,275 / 14,991 unique questions linked (8.5%)**, 1,284 links total
-  (613 high confidence, 671 medium).
-- Per exam: AIAPGET 232/1,030, BHU RET 161/3,100, State PSC 808/10,505,
+- **1,274 / 13,579 unique questions linked (9.4%)**, 1,283 links total
+  (613 high confidence, 670 medium).
+- Per exam: AIAPGET 232/1,030, BHU RET 160/1,980, State PSC 808/10,213,
   UGC NET 32/200, UPSC MO 42/156.
-- Links by method: `lexical_distinctive` 467, `unique_cooccurrence` 385,
+- Links by method: `lexical_distinctive` 466, `unique_cooccurrence` 385,
   `curated_override` 192, `quoted_text` 125, `curated_rule` 90,
   `manual_existing` 25.
 - Hottest chapters (linked questions): CS.SU.4 (28), CS.VI.8 (25), CS.SU.1 (20),
@@ -160,9 +160,9 @@ landing; check the manifest still shows the expected shard/question counts
 - Answer-key oddities in source papers do not block linking when the verse
   is genuinely the quoted/source locus; the link records the source, not an
   endorsement of the key.
-- Only ~8.5% of questions are linked (`1,275 / 14,991`). That is the honest confident subset
+- Only ~9.4% of questions are linked (`1,274 / 13,579`). That is the honest confident subset
   under the current thresholds plus manual review, not a coverage target.
-  The remaining ~91.5% are mostly questions whose fact is not in a single
+  The remaining ~90.6% are mostly questions whose fact is not in a single
   mula verse (modern/PSM, other texts such as API/Bhaishajya Ratnavali,
   author/history, multi-statement composites, or facts spread across a
   passage), plus retired/disputed items.

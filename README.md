@@ -24,7 +24,7 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.13**) design
   - **Corpus total:** **22 texts · 1,401 chapters · 86,640 draft shlokas, 0 verified** (only a human reviewer can promote status to `"verified"`).
   - **Commentary (tika) layer:** **494 files / 15,324 draft records** (`14,866` mapped, `458` unmapped, `0` verified; eTexts `CC0 1.0`, cached independently in `ayurveda-commentary-v1`): Chakrapanidatta (Ayurvedadipika) on all 120 Charaka chapters (`3,440` records), Arunadatta (Sarvangasundara) on all 120 Ashtanga Hridaya chapters (`5,797` records) + Hemadri (Ayurvedarasayana) on 49 chapters (`2,226` records), Adhamalla (Dipika, `934`) + Kashirama (Gudharthadipika, `884`) + 2 unattributed on all 32 Sharangadhara chapters (`1,820` records), Madhukosha (`1,031`, 70 chapters) + Atankadarpana (`1,010`, 69 chapters) on Madhava Nidana (`2,041` records). Separate layer, never counted in *mūla* totals. See `docs/reports/CORPUS-BATCH-102-REPORT.md`–`105-REPORT.md`.
 - **Exam Prep Engine (AIAPGET / UPSC MO / State PSC):**
-  - Shloka-linked Q-Bank (**139 shards / 14,991 questions: 0 verified, 13,476 draft, 129 disputed, 1,386 retired, 1,275 linked to `shloka_refs`** — aiapget 1,030, state-psc 10,505, upsc 156, ugc-net 200, bhu-ret 3,100; includes `data/qbank/heat-map.json`)).
+  - Shloka-linked Q-Bank (**139 shards / 13,579 questions: 0 verified, 12,452 draft, 129 disputed, 998 retired, 1,274 linked to `shloka_refs`** — aiapget 1,030, state-psc 10,213, upsc 156, ugc-net 200, bhu-ret 1,980; includes `data/qbank/heat-map.json`)).
   - Practice modes with **shuffled options** (preserving `original_correct_index` for stable SM-2 signatures), **Clear Response**, **in-app Submit / Replace / Discard confirmation sheets**, **Mistake Bank** (single lucky guess keeps mistakes active; `Wrong (2)` / `Correct guess (3)` post-answer ratings revert mastery to active), **single-event SM-2 replacement** (`replaceReviewLogQuality`), **pre-log SM-2 state preservation** on backup import/re-rating, **source-shloka linking**, and **write-before-clear** idempotent mock commits.
 - **Wave A & Wave B UI (v3.50.13):**
   - **Locked header:** `Ayurveda` / `आयुर्वेदोऽमृतानाम्` with calm `#FAF8F5` / `#121212` / `#E86A33` theming (`#B84718` light-mode AA accent text, `#1C1917` dark ink on coral buttons, `#69625B` AA muted text on `--surface`).
@@ -49,7 +49,7 @@ ayurveda/
 ├── data/
 │   ├── manifest.json                    # 1,401 chapters, 494 commentary shards, provenance, SHA-256
 │   ├── commentary/                      # Separate tika layer (494 files, 15,324 draft records, eTexts CC0 1.0)
-│   ├── qbank/                           # Q-Bank manifest, heat-map.json & 139 sharded JSONs (14,991 Qs)
+│   ├── qbank/                           # Q-Bank manifest, heat-map.json & 139 sharded JSONs (13,579 Qs)
 │   ├── schema/                          # JSON Schemas (manifest, chapter, commentary, backup, qbank, qbank-manifest)
 │   ├── templates/                       # PYQ / tika JSON & CSV authoring templates
 │   └── samhita/<grantha>/<sthana>/chapter-XX.json

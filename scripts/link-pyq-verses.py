@@ -21,6 +21,15 @@ import json, glob, re, sys, math, unicodedata, collections, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRY = '--dry-run' in sys.argv
+IGNORE_KEY = '--ignore-correct-option' in sys.argv
+BLOCKED_STATUSES = frozenset({'retired', 'disputed'})
+BLOCKED_AUDIT_FLAGS = frozenset({
+    'key_conflict',
+    'false_positive_ref',
+    'image_missing',
+    'ocr_artifact',
+    'repeated_option',
+})
 
 # ---------- normalization ----------
 def norm(s):
@@ -104,7 +113,14 @@ GRAN = [(r'carak', 'charaka'), (r'susrut|susrula', 'sushruta'),
         (r'raj nighantu|raja nighantu', 'raja-nighantu')]
 def named_granthas(prompt):
     txt = ' '.join(norm(prompt))
-    return {g for p, g in GRAN if re.search(p, txt)}, txt
+    has_as = bool(re.search(r'astanga sangraha', txt))
+    hits = set()
+    for p, g in GRAN:
+        if g == 'ashtanga-hridaya' and has_as and not re.search(r'astanga hriday|vagbhat', txt):
+            continue
+        if re.search(p, txt):
+            hits.add(g)
+    return hits, txt
 
 # ---------- curated rules ----------
 # (prompt_regex_on_normalized_text, [refs], [keywords that must occur in verse mula], basis)
@@ -214,10 +230,38 @@ RULES = [
 ]
 
 # ---------- overrides ----------
+def load_deny(raw_deny):
+    """Load deny list supporting both legacy bare qid strings and (qid, ref) pairs.
+    Accepted formats:
+      - "Q.ID"                         -> denies all auto-links for that question
+      - "Q.ID::REF"                    -> denies only (qid, ref)
+      - {"qid": "Q.ID", "ref": "REF"}  -> denies only (qid, ref)
+    """
+    deny_qids = set()
+    deny_pairs = set()
+    for entry in raw_deny or []:
+        if isinstance(entry, str):
+            if '::' in entry:
+                qid, ref = entry.split('::', 1)
+                deny_pairs.add((qid.strip(), ref.strip()))
+            else:
+                deny_qids.add(entry.strip())
+        elif isinstance(entry, dict):
+            qid = (entry.get('qid') or entry.get('id') or '').strip()
+            ref = (entry.get('ref') or '').strip()
+            if qid and ref:
+                deny_pairs.add((qid, ref))
+            elif qid:
+                deny_qids.add(qid)
+    return deny_qids, deny_pairs
+
 ov_path = os.path.join(ROOT, 'scripts/pyq-verse-link-overrides.json')
 overrides = json.load(open(ov_path)) if os.path.exists(ov_path) else {}
-DENY = set(overrides.get('deny', []))
+DENY_QIDS, DENY_PAIRS = load_deny(overrides.get('deny', []))
 FORCE = overrides.get('force', {})   # qid -> [{ref, confidence, method, basis}]
+
+def is_denied(qid, ref):
+    return qid in DENY_QIDS or (qid, ref) in DENY_PAIRS
 
 # ---------- explicit citation ----------
 STHANA_CODE = {'sutra': 'SU', 'sutrasthana': 'SU', 'nidana': 'NI', 'nidanasthana': 'NI',
@@ -333,6 +377,15 @@ def quoted_refs(q):
 # ---------- lexical ----------
 MEGA = {'CS.SU.25.40', 'CS.SU.19.4', 'CS.SU.4.8', 'CS.SU.4.15',
         'CS.VI.8.139', 'CS.SU.26.43'}
+def safe_correct_option(q):
+    if IGNORE_KEY:
+        return None
+    opts = q.get('options') or []
+    ci = q.get('correct_index')
+    if isinstance(ci, int) and 0 <= ci < len(opts):
+        return opts[ci]
+    return None
+
 def lexical(q):
     allow, txt = named_granthas(q['prompt'])
     # chapter named in prompt, e.g. "nidana sthana 15th chapter" / "sutra sthana 21"
@@ -343,7 +396,11 @@ def lexical(q):
         code = STHANA_CODE.get(m.group(1))
         chapter = {(g, code, int(m.group(2))) for g in allow}
     cand = collections.Counter(); matched = collections.defaultdict(set)
-    for text, w in [(q['prompt'], 1.0), (q['options'][q['correct_index']], 0.7)]:
+    sources = [(q['prompt'], 1.0)]
+    key_opt = safe_correct_option(q)
+    if key_opt:
+        sources.append((key_opt, 0.7))
+    for text, w in sources:
         for t in set(stem(x) for x in norm(text) if len(x) >= 4):
             if t in STOP:
                 continue
@@ -385,6 +442,9 @@ def lexical(q):
                 runners=[(verses[j]['id'], round(c, 1)) for j, c in best[1:4]])
 
 def unique_cooccurrence(q):
+    key_opt = safe_correct_option(q)
+    if not key_opt:
+        return None
     allow, txt = named_granthas(q['prompt'])
     def rare(text):
         return sorted(t for t in set(stem(x) for x in norm(text) if len(x) >= 5)
@@ -396,7 +456,7 @@ def unique_cooccurrence(q):
             if df.get(vt, 9999) <= 200:
                 out.update(inv.get(vt, []))
         return out
-    pt, at = rare(q['prompt']), rare(q['options'][q['correct_index']])
+    pt, at = rare(q['prompt']), rare(key_opt)
     if not pt or not at:
         return None
     pset = set().union(*[verses_with(t) for t in pt])
@@ -417,15 +477,33 @@ def verse_has(ref, keywords):
 files = [f for f in sorted(glob.glob(os.path.join(ROOT, 'data/qbank/**/*.json'), recursive=True))
          if 'manifest' not in f and 'heat-map' not in f]
 stats = collections.Counter(); per_exam = collections.Counter(); per_exam_total = collections.Counter()
+per_exam_elig_total = collections.Counter(); per_exam_elig_linked = collections.Counter()
+excluded_counts = collections.Counter()
 heat = {}
-total = linked = 0
+raw_total = total = linked = raw_linked = 0
 report_rows = []
+
+def is_excluded(q):
+    st = q.get('status')
+    flags = set(q.get('audit_flags') or [])
+    if st in BLOCKED_STATUSES:
+        return True, f'status:{st}'
+    hit = sorted(flags & BLOCKED_AUDIT_FLAGS)
+    if hit:
+        return True, f'flag:{hit[0]}'
+    return False, None
 
 for f in files:
     d = json.load(open(f))
     exam = d.get('exam', 'unknown')
     for q in d['questions']:
-        total += 1; per_exam_total[exam] += 1
+        raw_total += 1; per_exam_total[exam] += 1
+        excluded, excl_reason = is_excluded(q)
+        if excluded:
+            excluded_counts[excl_reason] += 1
+        else:
+            total += 1; per_exam_elig_total[exam] += 1
+
         # preserve manual links (pre-existing refs without auto metadata)
         manual = []
         for lk in q.get('shloka_links', []):
@@ -439,18 +517,22 @@ for f in files:
         links = {lk['ref']: lk for lk in manual}
 
         def add(ref, conf, method, basis):
-            if ref in by_id and ref not in links:
-                links[ref] = dict(ref=ref, confidence=conf, method=method, basis=basis)
+            if ref not in by_id or ref in links:
+                return
+            if method not in ('manual_existing', 'curated_override') and is_denied(q['id'], ref):
+                return
+            links[ref] = dict(ref=ref, confidence=conf, method=method, basis=basis)
 
         if q['id'] in FORCE:
             for lk in FORCE[q['id']]:
                 add(lk['ref'], lk.get('confidence', 'high'), 'curated_override', lk['basis'])
-        for r in explicit_refs(q):
-            add(r, 'high', 'explicit_ref', 'verse cited explicitly in prompt')
-        if q['id'] not in DENY:
+
+        # Excluded/quarantined items never enter automatic candidate generation
+        if not excluded:
+            for r in explicit_refs(q):
+                add(r, 'high', 'explicit_ref', 'verse cited explicitly in prompt')
             for r, basis in quoted_refs(q):
                 add(r, 'high', 'quoted_text', basis)
-        if True:
             if not links:
                 allow_g, txt = named_granthas(q['prompt'])
                 for pat, refs, kws, basis in RULES:
@@ -460,13 +542,13 @@ for f in files:
                         for r in refs:
                             add(r, 'high', 'curated_rule', basis)
                         break
-            if not links and q['id'] not in DENY:
+            if not links:
                 co = unique_cooccurrence(q)
                 if co:
                     add(co[0], 'medium', 'unique_cooccurrence',
                         f"only verse containing both prompt term(s) {', '.join(co[1][:4])} "
                         f"and answer term(s) {', '.join(co[2][:4])}")
-            if not links and q['id'] not in DENY:
+            if not links:
                 lx = lexical(q)
                 mega_bar = 28 if lx and lx['ref'] in MEGA else 0
                 if lx and lx['score'] >= mega_bar and (
@@ -488,9 +570,12 @@ for f in files:
                         f"distinctive mula tokens {', '.join(lx['tokens'][:8])} "
                         f"(score {lx['score']:.1f}, margin {lx['margin']:.1f}"
                         f"{', grantha named in prompt' if lx['constrained'] else ''})")
+
         link_list = [links[r] for r in sorted(links)]
         if link_list:
-            linked += 1; per_exam[exam] += 1
+            raw_linked += 1; per_exam[exam] += 1
+            if not excluded:
+                linked += 1; per_exam_elig_linked[exam] += 1
             for lk in link_list:
                 stats[lk['method']] += 1
             seen_ch = set()
@@ -511,6 +596,8 @@ for f in files:
             report_rows.append((q['id'], exam, q.get('year'), [lk['ref'] for lk in link_list],
                                 [lk['method'] for lk in link_list]))
         if not DRY:
+            if excluded:
+                continue  # Never mutate excluded/quarantined shard items automatically
             if link_list:
                 q['shloka_links'] = link_list
                 q['shloka_refs'] = [lk['ref'] for lk in link_list]
@@ -543,7 +630,7 @@ heat_doc = dict(
            'qbank shards. A question linked to verses in two chapters counts once in each. '
            'Only confident links are included; unlinked questions are not represented. '
            'See docs/pyq-verse-linking.md.'),
-    total_questions=total, linked_questions=linked,
+    total_questions=raw_total, linked_questions=raw_linked,
     linked_by_exam=dict(per_exam), total_by_exam=dict(per_exam_total),
     links_by_method=dict(stats),
     chapters=heat_list)
@@ -552,8 +639,8 @@ if not DRY:
         json.dump(heat_doc, fh, ensure_ascii=False, indent=2)
         fh.write('\n')
 
-print(f"total={total} linked={linked} ({linked/total:.1%})")
-print('per exam linked/total:', {e: f"{per_exam[e]}/{per_exam_total[e]}" for e in sorted(per_exam_total)})
+print(f"active_eligible={total} active_linked={linked} ({linked/total:.1%}) | raw_total={raw_total} raw_linked={raw_linked} ({raw_linked/raw_total:.1%}) | excluded={dict(sorted(excluded_counts.items()))}")
+print('per exam active linked/eligible:', {e: f"{per_exam_elig_linked[e]}/{per_exam_elig_total[e]}" for e in sorted(per_exam_elig_total)})
 print('methods:', dict(stats))
 print('top chapters:', [(h['chapter_ref'], h['linked_questions']) for h in heat_list[:15]])
 if DRY:

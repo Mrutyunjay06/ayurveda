@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "qbank_version": "0.1.0",
-  "generated_at": "2026-12-28T15:14:17.461Z",
+  "generated_at": "2026-12-29T19:45:08.587Z",
   "notes": "Starter Q-Bank manifest for AIAPGET, UPSC, and State PSC tracks. SHA-256 checksums and shard counts are maintained by scripts/update-manifest.mjs.",
   "shards": [
     {
@@ -21,8 +21,8 @@
       "path": "qbank/aiapget/pyq-2018.json",
       "question_count": 100,
       "verification_status": "ai_assisted",
-      "sha256": "8db03f0eecbadb391600bfdf9e1d05c2c72136f1040f26ee9b46ff36ed826934",
-      "bytes": 214554
+      "sha256": "8920d72da0440487a7f838c8cbcd0a7e35c8f7b9156aef392048d3a4a1b15c33",
+      "bytes": 214719
     },
     {
       "exam": "aiapget",
@@ -41,8 +41,8 @@
       "path": "qbank/aiapget/pyq-2020.json",
       "question_count": 120,
       "verification_status": "ai_assisted",
-      "sha256": "b90b86f69b2f595f659f04ca6effff5cae1a22f82885cf289934f887b33d74a3",
-      "bytes": 197606
+      "sha256": "97b7eeea9bd08c2231a2b1920d71d0fd04ba3366e7ebffbada26551875e5fcce",
+      "bytes": 197664
     },
     {
       "exam": "aiapget",
@@ -111,308 +111,308 @@
       "path": "qbank/bhu-ret/bhu-ret-2020-agad-tantra.json",
       "question_count": 100,
       "verification_status": "ai_assisted",
-      "sha256": "911367eddfa683082549bdcb766d3614abf56263a7234f0de1dbe70ee8d63c02",
-      "bytes": 172784
+      "sha256": "7ff9a6dde7b3b05a12e6c07d5b732b5534c24a5a8aead510b94df06db19b838d",
+      "bytes": 449377
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-dravyaguna",
       "title": "BHU RET 2020 · Dravyaguna PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-dravyaguna.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "22f43bd751e41666b3e5cac492a764eef1eb053c910236757038a140d12d5a65",
-      "bytes": 173378
+      "sha256": "c5977bf587cb38c7076a88622ceb376e9ac81230d0e62c965d8f9d3ad9f2c4df",
+      "bytes": 101038
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-kaumarbhritya-balroga",
       "title": "BHU RET 2020 · Kaumarbhritya Balroga PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-kaumarbhritya-balroga.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "6955e5e51ea2e144b9dd3b93cae041f806e0737c8dbf835e1910814523c0a6f2",
-      "bytes": 178772
+      "sha256": "143541a78c5cb8568cbad43ef7db5de505559cf114d8229ffc9af47c1fbd1f96",
+      "bytes": 105592
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-kayachikitsa",
       "title": "BHU RET 2020 · Kayachikitsa PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-kayachikitsa.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "aa5c15c33f1bb8dc678cf183a517650380a53e47b24b854c39e309685013b413",
-      "bytes": 179007
+      "sha256": "75b4b6a0d9037923189370ae964585c76a23156dda134ed250c50e0a6a4d0520",
+      "bytes": 106507
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-kriya-sharir",
       "title": "BHU RET 2020 · Kriya Sharir PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-kriya-sharir.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "9ce2b4cba21fb557d9ea3fc3c3174d1db96efc2a3444db868863f26d8c41747a",
-      "bytes": 177689
+      "sha256": "31272d029d19941c65f9faa241fdff0869990441c4871fe62374c0384b25fa77",
+      "bytes": 105287
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-panchakarma",
       "title": "BHU RET 2020 · Panchakarma PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-panchakarma.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "0ce6791d47f3ad6987859f3cdb862b7b162c42f2171c46ba7bf2f75f13ae1f62",
-      "bytes": 172683
+      "sha256": "e5bf73551cff316a0a22c2791557f6a1f3626f0b44493a3601035a575982631f",
+      "bytes": 101649
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-prasuti-tantra",
       "title": "BHU RET 2020 · Prasuti Tantra PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-prasuti-tantra.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "5308dff2271bb557e08d2135e1bde3b75001cb603e70bd7705d57e83270e0f18",
-      "bytes": 173402
+      "sha256": "e9aaa56854e783a6c606444f80265c71af6cf1d254d76dc5463582c57ecff431",
+      "bytes": 100782
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-rachana-sharir",
       "title": "BHU RET 2020 · Rachana Sharir PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-rachana-sharir.json",
-      "question_count": 100,
+      "question_count": 59,
       "verification_status": "ai_assisted",
-      "sha256": "7da0ad7856a9bda47a32d5018c00c35d497f22150eaa04f0081b59afca74541b",
-      "bytes": 174584
+      "sha256": "32f142909f33afa30f37c558f8e0e096c59f628e4856bf80466bf385c8e785a3",
+      "bytes": 100356
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-rasa-shastra-bhaishjya-kalpane",
       "title": "BHU RET 2020 · Rasa Shastra & Bhaishjya Kalpane PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-rasa-shastra-bhaishjya-kalpane.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "cd2433fdf3cf97412a5dc4c38bf6edb0526effef65a8706b50f47445d9b784cb",
-      "bytes": 180214
+      "sha256": "d87986a989ba0545930227c76278ab77cb560f19dfb86959e94fbe85ed1ad325",
+      "bytes": 106314
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-samhita-sanskrit",
       "title": "BHU RET 2020 · Samhita & Sanskrit PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-samhita-sanskrit.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "5ca32e82aa0ff1580be9b3a43e35a2d62724c71edc3883bf1d34c24518e1a133",
-      "bytes": 176763
+      "sha256": "6930c08664f099b480803775420c8acd18283f55b812511dc7a4ff289a61ec04",
+      "bytes": 103903
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-sangyaharan",
       "title": "BHU RET 2020 · Sangyaharan PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-sangyaharan.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "697ab311e1f805537b14380a4a8df80a06724a9b3b5c2cf465ef42f072c921fa",
-      "bytes": 172449
+      "sha256": "bcf54829ded3ff73dccd77417eb4af6df35965f3734ac9870d1828687a3a9164",
+      "bytes": 100029
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-shalakya-tantra",
       "title": "BHU RET 2020 · Shalakya Tantra PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-shalakya-tantra.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "e16cb4ae96e11d5de754d60f5f5d5cb0d8b935c0a36be418d5227adc91ec502e",
-      "bytes": 174465
+      "sha256": "861cae3ea21ad6c515dde3be4f5169a9fd6352fd1eb7fc490d76e65be014f8b3",
+      "bytes": 101765
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-shalya-tantra",
       "title": "BHU RET 2020 · Shalya Tantra PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-shalya-tantra.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "52cac7747e14d07951734162bf750831f8a129bc0c8623c94f5c2ed0427b4025",
-      "bytes": 173990
+      "sha256": "d6c99be95ed52e88c48e1e97e1762cc50b80aba00490bec68343ca595af02860",
+      "bytes": 104706
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-swasthavritta-yoga",
       "title": "BHU RET 2020 · Swasthavritta & Yoga PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-swasthavritta-yoga.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "84aac3be8c4a906a581574b7f60e422327a7c49121d3ff3ec2949c858bd5c47e",
-      "bytes": 181259
+      "sha256": "bade9bb7713ed3b5573993113eccf83d448e0eda775d02d36d7846b04c185fe3",
+      "bytes": 108239
     },
     {
       "exam": "bhu-ret",
       "subject": "2020-vikrit-vigyan",
       "title": "BHU RET 2020 · Vikrit Vigyan PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2020-vikrit-vigyan.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "0e5096a912150118778fbdc0d403d7b0e20c158f01fd3cf11449c3edcf2bd1ce",
-      "bytes": 178237
+      "sha256": "cdb8d236b562119858987f2111fdde28475fb4a3c819fa95b35580bb5eaa062c",
+      "bytes": 105697
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-agad-tantra",
       "title": "BHU RET 2021 · Agad Tantra PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-agad-tantra.json",
-      "question_count": 100,
+      "question_count": 99,
       "verification_status": "ai_assisted",
-      "sha256": "9247f0cd63b86d7c1ea6ef6843ded598f65fe97421f961cdf5000efbeb2cf2aa",
-      "bytes": 169689
+      "sha256": "11cdde7f4649ec4959b8facf3dd2c753329ac185c2e68b17ac8624ccea374476",
+      "bytes": 405649
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-dravyaguna",
       "title": "BHU RET 2021 · Dravyaguna PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-dravyaguna.json",
-      "question_count": 100,
+      "question_count": 61,
       "verification_status": "ai_assisted",
-      "sha256": "93f54cbfe5487713ce3e5f1178a469f9618b42af3b5be7f8d9c62182ac59143f",
-      "bytes": 170968
+      "sha256": "2b5f2c39ea4e98b0445c82c08a9720e3a11001efa02a65511b3e845952c9a6c7",
+      "bytes": 103589
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-kaumarbhritya-balroga",
       "title": "BHU RET 2021 · Kaumarbhritya Balroga PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-kaumarbhritya-balroga.json",
-      "question_count": 100,
+      "question_count": 61,
       "verification_status": "ai_assisted",
-      "sha256": "63b5498f9a91e54b0c8e4ae902e66a1a96d25b0e9d7fe0f0b335b06080bf9ebe",
-      "bytes": 173766
+      "sha256": "18200e4ef48ed03c4682e55e70175d418908cfa3a478dcaebaa63be7ff986981",
+      "bytes": 105568
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-kayachikitsa",
       "title": "BHU RET 2021 · Kayachikitsa PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-kayachikitsa.json",
-      "question_count": 100,
+      "question_count": 61,
       "verification_status": "ai_assisted",
-      "sha256": "916bf3c9a42b6790c6fd83c1615f29f9b6ce114fa9caf2808ed6fcd8886a2bd6",
-      "bytes": 173411
+      "sha256": "d932e44ca503b552b6a096decc2d34bb11d05060bd1b4363a5f05baa51f77d6d",
+      "bytes": 106324
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-kriya-sharir",
       "title": "BHU RET 2021 · Kriya Sharir PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-kriya-sharir.json",
-      "question_count": 100,
+      "question_count": 61,
       "verification_status": "ai_assisted",
-      "sha256": "637dd2e096ecadd1d88fc19a7d8d7d97980ed69d7efeae89217998840c6362ed",
-      "bytes": 176867
+      "sha256": "0b1197cc76bf8c9289ed0929d6f80f7dcb87a0058214615200788547294b53c4",
+      "bytes": 109371
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-panchakarma",
       "title": "BHU RET 2021 · Panchakarma PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-panchakarma.json",
-      "question_count": 100,
+      "question_count": 96,
       "verification_status": "ai_assisted",
-      "sha256": "d5d2b39d9f780232c1aa33c2322bcc3c4c40c8ac42091c6c10a2cd206b8fa7e5",
-      "bytes": 170174
+      "sha256": "3c8f7a11cf04d0cefdab2263af049f1df1a6d92e2aa18d4d9c7fd0dad2f128cf",
+      "bytes": 181878
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-prasuti-tantra",
       "title": "BHU RET 2021 · Prasuti Tantra PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-prasuti-tantra.json",
-      "question_count": 100,
+      "question_count": 61,
       "verification_status": "ai_assisted",
-      "sha256": "585a6f12661acd7c7ebe83d4cb4a60509fa25bf2f1280a37d54e1087ad93f435",
-      "bytes": 172577
+      "sha256": "4c578572bfaf62f95f260f6fdacc687c656b196935a70087b177a8b644786dae",
+      "bytes": 104925
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-rachana-sharir",
       "title": "BHU RET 2021 · Rachana Sharir PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-rachana-sharir.json",
-      "question_count": 100,
+      "question_count": 61,
       "verification_status": "ai_assisted",
-      "sha256": "803a0c6e65e62e02daf6b5264b12b0d1045e8e3213e3e496c77b2da13c48ac49",
-      "bytes": 172449
+      "sha256": "8588e8e87b2c1ce3f84b4d8d9efe9f7940991fe52fd9775151e0b7d905693f90",
+      "bytes": 104797
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-rasa-shastra-bhaishjya-kalpane",
       "title": "BHU RET 2021 · Rasa Shastra & Bhaishjya Kalpane PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-rasa-shastra-bhaishjya-kalpane.json",
-      "question_count": 100,
+      "question_count": 61,
       "verification_status": "ai_assisted",
-      "sha256": "a5a9ec3d8b8d873fcc42f94d6d219b0a41fe5896edd0e51090825c804f14a56b",
-      "bytes": 176404
+      "sha256": "b060674697bf9cb8a9383701b54c9864f8a42f116f61049b715a4f7b6cb94630",
+      "bytes": 107504
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-samhita-sanskrit",
       "title": "BHU RET 2021 · Samhita & Sanskrit PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-samhita-sanskrit.json",
-      "question_count": 100,
+      "question_count": 61,
       "verification_status": "ai_assisted",
-      "sha256": "3c0fbf1e4da2bcb48f28620784e8aee8e9d6477c14a72dde1f4604de3a299e3a",
-      "bytes": 175575
+      "sha256": "cdc5b68e00e43286f40d0543d3e96f9df8298cbaba5697fedca69e56bad8ac78",
+      "bytes": 107728
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-sangyaharan",
       "title": "BHU RET 2021 · Sangyaharan PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-sangyaharan.json",
-      "question_count": 100,
+      "question_count": 60,
       "verification_status": "ai_assisted",
-      "sha256": "faf39992f5199a0dd8840c5dc0b218ddbb12a711b0f57370210d3f6d759d117b",
-      "bytes": 170384
+      "sha256": "0ba54a8de961ceb27f533e1496e68d658b6c9892d8511fcaaca038bdbcb33242",
+      "bytes": 100028
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-shalakya-tantra",
       "title": "BHU RET 2021 · Shalakya Tantra PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-shalakya-tantra.json",
-      "question_count": 100,
+      "question_count": 61,
       "verification_status": "ai_assisted",
-      "sha256": "2b54f5d806d1a6a725b60a5c03f000cfe596b592321b9175a9f5b8ebe7caad20",
-      "bytes": 171570
+      "sha256": "5a2a1d8a0d1af6c592fca3047963ad58377ba59936f3d8efdeb0e7e6b606284e",
+      "bytes": 103840
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-shalya-tantra",
       "title": "BHU RET 2021 · Shalya Tantra PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-shalya-tantra.json",
-      "question_count": 100,
+      "question_count": 54,
       "verification_status": "ai_assisted",
-      "sha256": "bcba4f635d34f73e4ccad9f884af2dd3752c9f3d4931ebd08c4d54a249f1bc1e",
-      "bytes": 172955
+      "sha256": "4dd3a14aeacb16e68ce97b28e2f36e409d239597b0d9cb9acd3164706d8edccf",
+      "bytes": 93882
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-siddhanta-darshan",
       "title": "BHU RET 2021 · Siddhanta Darshan PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-siddhanta-darshan.json",
-      "question_count": 100,
+      "question_count": 61,
       "verification_status": "ai_assisted",
-      "sha256": "d01fc607f5f1dfd0f2e6f1ad3cce04f6ea474ec645738d903efadf7e69490628",
-      "bytes": 175072
+      "sha256": "7f0f106f531152962e291bb727100b418de862accf67a3111a3abbc9c4c1b9c5",
+      "bytes": 107225
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-swasthavritta-yoga",
       "title": "BHU RET 2021 · Swasthavritta & Yoga PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-swasthavritta-yoga.json",
-      "question_count": 100,
+      "question_count": 61,
       "verification_status": "ai_assisted",
-      "sha256": "895ba2d41914ea36fcb3ec68ac834371e56b91d2a8eaf6c2bd7a3c5da42c0d12",
-      "bytes": 175186
+      "sha256": "c0eea06875c19d1a8abaf263b91143cb8fbf9be51e00da67e6881ce4d4cd1501",
+      "bytes": 107144
     },
     {
       "exam": "bhu-ret",
       "subject": "2021-vikrit-vigyan",
       "title": "BHU RET 2021 · Vikrit Vigyan PYQs (Official Paper + Embedded Actual Key, Draft)",
       "path": "qbank/bhu-ret/bhu-ret-2021-vikrit-vigyan.json",
-      "question_count": 100,
+      "question_count": 61,
       "verification_status": "ai_assisted",
-      "sha256": "a802bfa9384d02a247296da9a1f91bf805697ddf5137a83bac4f4ab1d18e364e",
-      "bytes": 173942
+      "sha256": "8aa3e505e62a34ebca44e3e7c8202859e22476902045557972824754bed40c6d",
+      "bytes": 106368
     },
     {
       "exam": "state-psc",
@@ -421,8 +421,8 @@
       "path": "qbank/state-psc/appsc-lecturer-kriya-2023.json",
       "question_count": 150,
       "verification_status": "ai_assisted",
-      "sha256": "face234ff6a64b5c2d57461d55f4a6eeb9952e3ffccb4ddcf16994f10d2e5e4a",
-      "bytes": 243008
+      "sha256": "45e7d4b81e133ad24b29b6e7fd57ee96a2e4e38b542dc2b3e89a92dab3b25b29",
+      "bytes": 243232
     },
     {
       "exam": "state-psc",
@@ -431,8 +431,8 @@
       "path": "qbank/state-psc/appsc-lecturer-rachana-2023.json",
       "question_count": 150,
       "verification_status": "ai_assisted",
-      "sha256": "66df5a34777b477b83ee8833a193ebcc731ed730e08e1e6b3f37dfea178ef74a",
-      "bytes": 241944
+      "sha256": "4b38c516a0268617efb7136874a80994afc5301653dc65528b072691d0286e8a",
+      "bytes": 242597
     },
     {
       "exam": "state-psc",
@@ -441,8 +441,8 @@
       "path": "qbank/state-psc/appsc-lecturer-samhita-2023.json",
       "question_count": 150,
       "verification_status": "ai_assisted",
-      "sha256": "a7360fcd5160e17b9b02b5271ff228a2c6691658b19bc64084be6ad42fd1af11",
-      "bytes": 240428
+      "sha256": "e94edb0fa9454e2fa32caa5fb193f9a7be60f047d47832f78d5d35eb291a2bcd",
+      "bytes": 240540
     },
     {
       "exam": "state-psc",
@@ -451,8 +451,8 @@
       "path": "qbank/state-psc/appsc-mo-ayurveda-2023.json",
       "question_count": 150,
       "verification_status": "ai_assisted",
-      "sha256": "05d6a1642d4c3f491cf38d4d5b65c724108b0eec767eca6a807a88023f098b12",
-      "bytes": 285144
+      "sha256": "be0e8c2143cc9ba371e334ba482a31f3b0f78614a40f899f0b8f59e5f0064cc1",
+      "bytes": 285256
     },
     {
       "exam": "state-psc",
@@ -471,8 +471,8 @@
       "path": "qbank/state-psc/dsssb-pharmacist-ayurveda-2022.json",
       "question_count": 200,
       "verification_status": "ai_assisted",
-      "sha256": "71c89a26c5694ba5170990866fc9692bae0f2cec4ed79fd39b631225382e551c",
-      "bytes": 417551
+      "sha256": "d0afd8d8ea7bde76b23010484033ca8391a3fc15f1d028fcd462a2ecbf4c48b2",
+      "bytes": 417943
     },
     {
       "exam": "state-psc",
@@ -641,8 +641,8 @@
       "path": "qbank/state-psc/kerala-ap-rachana-2024-nca.json",
       "question_count": 100,
       "verification_status": "ai_assisted",
-      "sha256": "f84a6236990af9568e905ea7b4dc003b98cd29d3038a778610a4b00ee7c039bc",
-      "bytes": 179408
+      "sha256": "dec0a441315041e1f6c3b198e76009cf305302526a0ed46b5b5b820a5dafcdf5",
+      "bytes": 179490
     },
     {
       "exam": "state-psc",
@@ -651,8 +651,8 @@
       "path": "qbank/state-psc/kerala-ap-rachana-2025.json",
       "question_count": 100,
       "verification_status": "ai_assisted",
-      "sha256": "162acdc75d8bf6f554125b284ee384cf8a4626986e1a41b7ec8fe0865f53040c",
-      "bytes": 183397
+      "sha256": "c197966d779d2a827f24dc643f550502573754ce1033af6e47abdcc6ae8ed87b",
+      "bytes": 183455
     },
     {
       "exam": "state-psc",
@@ -721,8 +721,8 @@
       "path": "qbank/state-psc/kerala-ap-shalya-2022.json",
       "question_count": 100,
       "verification_status": "ai_assisted",
-      "sha256": "cd093da76164bec5c8d863c375e1c13e9c50fc44a5ee1625c9f4f804963e5ea3",
-      "bytes": 184646
+      "sha256": "196c08ba53e46b81ee2e2aadf5eff2a039e9a8ed41e94452d7d2ee163f2ff1cf",
+      "bytes": 184704
     },
     {
       "exam": "state-psc",
@@ -1061,18 +1061,18 @@
       "path": "qbank/state-psc/mizoram-grade3-ayurveda-paper1-2023.json",
       "question_count": 100,
       "verification_status": "ai_assisted",
-      "sha256": "ef0648c7b49797eb037123052199de691048042f62c2c27668e77abcc8514052",
-      "bytes": 155197
+      "sha256": "e788b03c48e890687f22299c8064fa06db7e7949999577e93ba3b455ecdb0a49",
+      "bytes": 155283
     },
     {
       "exam": "state-psc",
       "subject": "mizoram-grade3-ayurveda-paper2-2023",
       "title": "Mizoram Grade-III Ayurveda Paper-II 2023 PYQs (Official Paper + Final Key, Draft)",
       "path": "qbank/state-psc/mizoram-grade3-ayurveda-paper2-2023.json",
-      "question_count": 100,
+      "question_count": 99,
       "verification_status": "ai_assisted",
-      "sha256": "ac82a7cae5b459bdf0055d4f4d2bbbefeb33a556e35dd33424a9901fa29015c7",
-      "bytes": 154212
+      "sha256": "0591a3f15e926273d90fc47f7e734ca21ceacc5c6bab20fb775036c04bfc5b6e",
+      "bytes": 152716
     },
     {
       "exam": "state-psc",
@@ -1081,8 +1081,8 @@
       "path": "qbank/state-psc/mizoram-grade3-ayurveda-paper3-2023.json",
       "question_count": 100,
       "verification_status": "ai_assisted",
-      "sha256": "2d7d0382d404065206b6b1d2ae11db9d232117d4ebfb33f9dac37d0aaa4c6de8",
-      "bytes": 151435
+      "sha256": "9600e3510bab5d77bfd37105303ffa05723035833268f16ab1fc953ecda31350",
+      "bytes": 151547
     },
     {
       "exam": "state-psc",
@@ -1211,8 +1211,8 @@
       "path": "qbank/state-psc/opsc-lecturer-ayurveda-2023-paper1.json",
       "question_count": 150,
       "verification_status": "ai_assisted",
-      "sha256": "a1bd33b0ededae7f865f34043d028af4357738df99b12a111b421ea867cf2990",
-      "bytes": 296369
+      "sha256": "8d3388db0c73b37a95e4b4db2b7087b5fedc139cc1d24f795dee6478f2ebbf9e",
+      "bytes": 296537
     },
     {
       "exam": "state-psc",
@@ -1241,18 +1241,18 @@
       "path": "qbank/state-psc/rpsc-lecturer-agad-2025.json",
       "question_count": 150,
       "verification_status": "ai_assisted",
-      "sha256": "aecf745218821d77fb327f60607c960b9fbbd6b592f90a27d747a26d50acfabc",
-      "bytes": 271479
+      "sha256": "8a357bd70e3fa8242968b30888f548e0f7203e1584418c4a4774025418ef68c0",
+      "bytes": 402477
     },
     {
       "exam": "state-psc",
       "subject": "rpsc-lecturer-kaumarbhritya-2025",
       "title": "RPSC Lecturer Kaumarbhritya 2025 PYQs (Official Paper + Final Key, Draft)",
       "path": "qbank/state-psc/rpsc-lecturer-kaumarbhritya-2025.json",
-      "question_count": 150,
+      "question_count": 111,
       "verification_status": "ai_assisted",
-      "sha256": "71b34b77f155674753dea0435043dcf62710099fb615ef5bbd8a9e52a18e0118",
-      "bytes": 279616
+      "sha256": "ef39a23307b6c2f9131fa13a5319ec3547cc72faecea709ae8672416cc156999",
+      "bytes": 203946
     },
     {
       "exam": "state-psc",
@@ -1261,78 +1261,78 @@
       "path": "qbank/state-psc/rpsc-lecturer-kayachikitsa-2021.json",
       "question_count": 150,
       "verification_status": "ai_assisted",
-      "sha256": "d77af70202609e854b6bd46792538fed9f4ee19392fcd6072951357e48160d97",
-      "bytes": 292147
+      "sha256": "1235d4ef708eefd817d750a7ad5685468b4c72024bca04f4d7f5a08bf79d0e4e",
+      "bytes": 299224
     },
     {
       "exam": "state-psc",
       "subject": "rpsc-lecturer-kayachikitsa-2025",
       "title": "RPSC Lecturer Kayachikitsa 2025 PYQs (Official Paper + Final Key, Draft)",
       "path": "qbank/state-psc/rpsc-lecturer-kayachikitsa-2025.json",
-      "question_count": 150,
+      "question_count": 111,
       "verification_status": "ai_assisted",
-      "sha256": "47b34dc502996ff9c837b75bb8b80317fcb40617c7aba90d98d049dbf92a1d0e",
-      "bytes": 273805
+      "sha256": "d0e43131a70082a54cf516986c5d9de7b475e74607490e0e670c9a1484d43556",
+      "bytes": 198213
     },
     {
       "exam": "state-psc",
       "subject": "rpsc-lecturer-panchakarma-2025",
       "title": "RPSC Lecturer Panchkarma 2025 PYQs (Official Paper + Final Key, Draft)",
       "path": "qbank/state-psc/rpsc-lecturer-panchakarma-2025.json",
-      "question_count": 150,
+      "question_count": 111,
       "verification_status": "ai_assisted",
-      "sha256": "ebd21019cbfd70e7709d0520ed3f3bbdd2c3d844dab578d967cd4662e500654b",
-      "bytes": 277536
+      "sha256": "13ddecb50d77b58b2c544b123aa1d3d6e236e09f6391045a7bcdcba965ecc4e2",
+      "bytes": 202061
     },
     {
       "exam": "state-psc",
       "subject": "rpsc-lecturer-prasuti-2021",
       "title": "RPSC Rajasthan 2021 · Lecturer Ayurved (Prasuti Tantra and Stri Roga) PYQs (Official Paper + Model Key 16-02-2022, Draft)",
       "path": "qbank/state-psc/rpsc-lecturer-prasuti-2021.json",
-      "question_count": 150,
+      "question_count": 145,
       "verification_status": "ai_assisted",
-      "sha256": "70f719e73178aca81c06db012b2e925a290a8da980451fc2319ed1ff118f0a32",
-      "bytes": 296445
+      "sha256": "77932659165405c945eb7af6f905fd3655bc079aec567e73ca35114cdc72ba77",
+      "bytes": 287387
     },
     {
       "exam": "state-psc",
       "subject": "rpsc-lecturer-prasuti-2025",
       "title": "RPSC Lecturer Prasooti Tantra And Stree Roga 2025 PYQs (Official Paper + Final Key, Draft)",
       "path": "qbank/state-psc/rpsc-lecturer-prasuti-2025.json",
-      "question_count": 150,
+      "question_count": 111,
       "verification_status": "ai_assisted",
-      "sha256": "15c121fb8ac460f10327404cd0182cc147828f8b61f0776ea3b039d637d94aaa",
-      "bytes": 278260
+      "sha256": "c9e2e255c1da06e71c8db3363c814b10292e778b13b6051f9dca2f9446b1aa8c",
+      "bytes": 202161
     },
     {
       "exam": "state-psc",
       "subject": "rpsc-lecturer-rachna-2021",
       "title": "RPSC Rajasthan 2021 · Lecturer Ayurved (Rachna Sharir) PYQs (Official Paper + Model Key 16-02-2022, Draft)",
       "path": "qbank/state-psc/rpsc-lecturer-rachna-2021.json",
-      "question_count": 150,
+      "question_count": 137,
       "verification_status": "ai_assisted",
-      "sha256": "a051fc163a9335274c050c0a82dd7a1e2ac711490293e5550a2a66ed9f4c70bf",
-      "bytes": 290167
+      "sha256": "e8822d2a62668d3332f50a0088acf0ba281bf940c2725430a91b635b00c85b88",
+      "bytes": 264215
     },
     {
       "exam": "state-psc",
       "subject": "rpsc-lecturer-samhita-2025",
       "title": "RPSC Lecturer Samhita (Maulik Siddhant) 2025 PYQs (Official Paper + Final Key, Draft)",
       "path": "qbank/state-psc/rpsc-lecturer-samhita-2025.json",
-      "question_count": 150,
+      "question_count": 111,
       "verification_status": "ai_assisted",
-      "sha256": "fc4bf0a9a60f23a9fe446217db8ac38e9116f1693bddb05e2350987b0338d4b7",
-      "bytes": 286815
+      "sha256": "b21e436412c8e25a3a16b3518dbadc741072b13f24245b45247b2ff64e9202ba",
+      "bytes": 210911
     },
     {
       "exam": "state-psc",
       "subject": "rpsc-lecturer-shalakya-2025",
       "title": "RPSC Lecturer Shalakya Tantra 2025 PYQs (Official Paper + Final Key, Draft)",
       "path": "qbank/state-psc/rpsc-lecturer-shalakya-2025.json",
-      "question_count": 150,
+      "question_count": 111,
       "verification_status": "ai_assisted",
-      "sha256": "8dfdec77ad32c24537a554df9abc93821b6470ed4dd38bc6e203e382fc31d53a",
-      "bytes": 277757
+      "sha256": "1c27a546d3630b48478ed13bf545ea18f1d7cc8c61fbe19ac40579541fc87e70",
+      "bytes": 202204
     },
     {
       "exam": "state-psc",
@@ -1349,10 +1349,10 @@
       "subject": "rpsc-lecturer-swasthavritta-2025",
       "title": "RPSC Lecturer Swasthvritta 2025 PYQs (Official Paper + Final Key, Draft)",
       "path": "qbank/state-psc/rpsc-lecturer-swasthavritta-2025.json",
-      "question_count": 150,
+      "question_count": 111,
       "verification_status": "ai_assisted",
-      "sha256": "c313937440be3c93f1d1e4f9650ae7f2f67579f3e8a0e89437b51ae6ad0204d8",
-      "bytes": 280564
+      "sha256": "b760a56ef2cd1ae9cf6ab5ad1007c0635f752fed1c60b8f2bbd92ac29545b70f",
+      "bytes": 204933
     },
     {
       "exam": "ugc-net",
@@ -1395,5 +1395,5 @@
       "bytes": 8317
     }
   ],
-  "total_questions": 14991
+  "total_questions": 13579
 }

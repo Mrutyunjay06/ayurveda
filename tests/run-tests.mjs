@@ -355,7 +355,7 @@ await testAsync('all shlokas remain honestly marked draft pending print verifica
   assert.equal(res.stats.verifiedCount, 0);
   assert.equal(res.stats.draftCount, res.stats.verseCount);
   assert.equal(res.stats.qShardCount, 139);
-  assert.equal(res.stats.questionCount, 14991);
+  assert.equal(res.stats.questionCount, 13579);
 });
 
 await testAsync('Q-Bank validator catches broken shloka_refs and invalid options length', async () => {
@@ -2332,14 +2332,14 @@ await test('v3.50.9 parity: package.json, README, Android contract, a11y, COMMEN
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,401 chapters') && readme.includes('86,640'));
-  assert.ok(readme.includes('139 shards / 14,991 questions') && readme.includes('v3.50.13'));
+  assert.ok(readme.includes('139 shards / 13,579 questions') && readme.includes('v3.50.13'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
   assert.ok(contract.includes('pyq_occurrences_json') && contract.includes('"modern"'));
   assert.ok(contract.includes('original_correct_index') && contract.includes('Offline Packs'));
   assert.ok(contract.includes('pre_log_state') && contract.includes('ayurveda-commentary-v1'));
-  assert.ok(contract.includes('14,991') && contract.includes('139') && contract.includes('`22` texts'));
+  assert.ok(contract.includes('13,579') && contract.includes('139') && contract.includes('`22` texts'));
 
   const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.ok(!/<main[^>]*aria-live=/.test(indexHtml), '<main> must not carry aria-live="polite"');
@@ -2350,7 +2350,7 @@ await test('v3.50.9 parity: package.json, README, Android contract, a11y, COMMEN
   assert.ok(appJs.includes('Cakrapāṇidatta on Charaka'), 'Tika empty state lists all commentary sets');
 
   const notice = fs.readFileSync(path.join(ROOT, 'NOTICE'), 'utf8');
-  assert.ok(notice.includes('22 Texts') && notice.includes('139 Shards, 14,991 Items') && notice.includes('LICENCE CLARIFICATION PENDING'));
+  assert.ok(notice.includes('22 Texts') && notice.includes('139 Shards, 13,579 Items') && notice.includes('LICENCE CLARIFICATION PENDING'));
 
   const rootReports = fs.readdirSync(ROOT).filter((f) => /^CORPUS-BATCH-.*\.md$/.test(f));
   const archivedReports = fs.readdirSync(path.join(ROOT, 'docs/reports')).filter((f) => /^CORPUS-BATCH-.*\.md$/.test(f));
@@ -3185,7 +3185,7 @@ await test('Charaka drift flags preserve all 4,217 en translations, validate sch
   assert.ok(!ci1456.translations?.en?.drift_status, 'CS.CI.1.4-56 en matches mūla — cleared');
   assert.equal(ci1352.translations?.en?.drift_status, 'major_drift', 'CS.CI.1.3-52 real mismatch — retained hidden');
   const heat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/qbank/heat-map.json'), 'utf8'));
-  assert.equal(heat.linked_questions, 1275, `expected 1275 linked PYQs (up from 994), got ${heat.linked_questions}`);
+  assert.equal(heat.linked_questions, 1274, `expected 1274 linked PYQs (after merging duplicate SH.UT.3.16 pair), got ${heat.linked_questions}`);
 
   // Validator accepts valid drift_status and rejects invalid values
   const mkChapter = (driftStatus) => ({
@@ -3455,7 +3455,7 @@ await testAsync('Exam Heat Map v3.47.2: unique-ID deduplication, exam & multi-ye
   assert.deepEqual(facets.years, ['2025', '2024', '2023', '2022', 'undated']);
   assert.ok(facets.exams.includes('aiapget') && facets.exams.includes('upsc') && facets.exams.includes('bhu-ret'));
 
-  // Sanity check against live 139-shard / 14,991-question Q-Bank manifest on disk
+  // Sanity check against live 139-shard / 13,579-question Q-Bank manifest on disk
   const qbManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/qbank/manifest.json'), 'utf8'));
   const diskHeat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/qbank/heat-map.json'), 'utf8'));
   const allDiskQuestions = [];
@@ -3464,7 +3464,7 @@ await testAsync('Exam Heat Map v3.47.2: unique-ID deduplication, exam & multi-ye
     for (const q of d.questions || []) allDiskQuestions.push(q);
   }
   const liveHm = computeExamHeatMap(allDiskQuestions);
-  assert.equal(liveHm.totalQuestions, 14991);
+  assert.equal(liveHm.totalQuestions, 13579);
   assert.equal(liveHm.linkedUniqueCount, diskHeat.linked_questions);
 
   const practiceJs = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
@@ -3670,7 +3670,7 @@ await testAsync('Stage 2A parity: schemas, optional relationships, AN in qbank.j
   const qm = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/qbank/manifest.json'), 'utf8'));
   const sumQ = qm.shards.reduce((acc, s) => acc + s.question_count, 0);
   assert.equal(qm.total_questions, sumQ);
-  assert.equal(qm.total_questions, 14991);
+  assert.equal(qm.total_questions, 13579);
 
   // 5) data/manifest.json tiers/works prose consistency
   const dm = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manifest.json'), 'utf8'));
@@ -3747,7 +3747,7 @@ await testAsync('Stage 2B: AH.KS vs KS.* anchored parsing/grouping, AN sorting, 
   assert.equal(parity.stats.commentaryFiles, 494);
   assert.equal(parity.stats.commentaryRecords, 15324);
   assert.equal(parity.stats.qbankShards, 139);
-  assert.equal(parity.stats.qbankQuestions, 14991);
+  assert.equal(parity.stats.qbankQuestions, 13579);
   assert.ok(parity.stats.partialSthanas > 0);
   assert.ok(parity.warnings.some((w) => w.includes('kashyapa/khilasthana')));
 
@@ -4254,13 +4254,34 @@ await testAsync('qbank schema v3.50.13: optional audit_flags/chapter_ref/topic/d
   const dryOut = execFileSync(process.execPath, ['scripts/qbank-dedup-dry-run.mjs'], { cwd: ROOT, encoding: 'utf8' });
   const totals = JSON.parse(dryOut);
   assert.equal(totals.shards, 139);
-  assert.equal(totals.questions, 14991);
+  assert.equal(totals.questions, 13579);
   assert.equal(totals.verified, 0);
+  assert.equal(totals.clusters, 7, 'only the 7 quarantined clusters should remain unmerged');
   assert.equal(totals.trikatuFound, 2);
   assert.equal(totals.conflictClustersAll, 5);
   assert.equal(totals.conflictClustersNonImage, 1);
   assert.equal(totals.repeatedOptionRows, 8);
   assert.equal(totals.repeatedOptionHitsKey, 3);
+
+  // Verify applied audit_flags and absence of duplicate occurrences key across all shards
+  const qmDisk = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/qbank/manifest.json'), 'utf8'));
+  const flagCounts = {};
+  for (const sh of qmDisk.shards) {
+    const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', sh.path), 'utf8'));
+    for (const q of d.questions) {
+      assert.ok(!('occurrences' in q), `${q.id}: must not carry duplicate occurrences key`);
+      for (const f of q.audit_flags || []) flagCounts[f] = (flagCounts[f] || 0) + 1;
+    }
+  }
+  assert.deepEqual(flagCounts, {
+    duplicate_candidate: 24,
+    false_positive_ref: 22,
+    image_missing: 21,
+    key_conflict: 2,
+    ocr_artifact: 3,
+    repeated_option: 8,
+    subject_review: 1,
+  });
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

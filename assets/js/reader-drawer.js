@@ -66,6 +66,101 @@ export function isolateDandaHtml(text) {
     .join('\n');
 }
 
+/**
+ * Display-only compound spacing (v3.50.10 shirorekha fix).
+ *
+ * Long compounds render as one continuous headline rail running right up
+ * to the visarga/danda. The stored IAST already marks compound boundaries
+ * with hyphens (e.g. gulmodāvarta-ruk-klamāḥ), so we insert a thin space
+ * (U+2009) at those boundaries in the *displayed* Devanagari only.
+ * Stored sanskrit_devanagari is never mutated; copy/share still use it.
+ *
+ * Safety: spacing is applied only when the Devanagari line and the IAST
+ * line align token-for-token exactly. Any mismatch (different edition,
+ * prose, missing hyphens, unknown glyph) returns the line unchanged.
+ * A boundary is never inserted before a combining mark (vowel sign,
+ * virama, anusvara, visarga), so no syllable — visarga included — is
+ * ever split out of its shaping run (no U+25CC dotted circles).
+ */
+const DEVA_INDEP_VOWELS = { 'अ': 'a', 'आ': 'ā', 'इ': 'i', 'ई': 'ī', 'उ': 'u', 'ऊ': 'ū', 'ऋ': 'ṛ', 'ॠ': 'ṝ', 'ऌ': 'ḷ', 'ॡ': 'ḹ', 'ए': 'e', 'ऐ': 'ai', 'ओ': 'o', 'औ': 'au' };
+const DEVA_CONSONANTS = { 'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'ङ': 'ṅ', 'च': 'c', 'छ': 'ch', 'ज': 'j', 'झ': 'jh', 'ञ': 'ñ', 'ट': 'ṭ', 'ठ': 'ṭh', 'ड': 'ḍ', 'ढ': 'ḍh', 'ण': 'ṇ', 'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n', 'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm', 'य': 'y', 'र': 'r', 'ल': 'l', 'व': 'v', 'श': 'ś', 'ष': 'ṣ', 'स': 's', 'ह': 'h', 'ळ': 'ḷ' };
+const DEVA_VOWEL_SIGNS = { 'ा': 'ā', 'ि': 'i', 'ी': 'ī', 'ु': 'u', 'ू': 'ū', 'ृ': 'ṛ', 'ॄ': 'ṝ', 'ॢ': 'ḷ', 'ॣ': 'ḹ', 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au' };
+const DEVA_SIGNS = { 'ं': 'ṃ', 'ँ': 'ṃ', 'ः': 'ḥ', 'ऽ': '’' };
+const DEVA_COMBINING_RE = /[\u0900-\u0903\u093a-\u094f\u0951-\u0957\u0962\u0963]/;
+
+function devanagariTokens(line) {
+  const tokens = [];
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (DEVA_INDEP_VOWELS[ch]) { tokens.push({ tok: DEVA_INDEP_VOWELS[ch], end: i + 1 }); continue; }
+    if (ch === 'ॐ') { tokens.push({ tok: 'o', end: i + 1 }, { tok: 'ṃ', end: i + 1 }); continue; }
+    if (DEVA_CONSONANTS[ch]) {
+      const next = line[i + 1];
+      if (next === '्') { tokens.push({ tok: DEVA_CONSONANTS[ch], end: i + 2 }); i += 1; }
+      else if (DEVA_VOWEL_SIGNS[next]) {
+        tokens.push({ tok: DEVA_CONSONANTS[ch], end: i + 1 }, { tok: DEVA_VOWEL_SIGNS[next], end: i + 2 });
+        i += 1;
+      } else {
+        tokens.push({ tok: DEVA_CONSONANTS[ch], end: i + 1 }, { tok: 'a', end: i + 1 });
+      }
+      continue;
+    }
+    if (DEVA_SIGNS[ch]) { tokens.push({ tok: DEVA_SIGNS[ch], end: i + 1 }); continue; }
+    if (/[\s।॥,.;:!?()[\]{}"“”0-9०-९\-–—/]/.test(ch)) continue;
+    return null; // unknown glyph: do not guess
+  }
+  return tokens;
+}
+
+const IAST_DIGRAPHS = ['kh', 'gh', 'ch', 'jh', 'ṭh', 'ḍh', 'th', 'dh', 'ph', 'bh', 'ai', 'au'];
+const IAST_SINGLES = new Set('aāiīuūṛṝḷḹeoṅñṭḍṇśṣḥṃkgcjṭtdnpbmyrlvsh’'.split(''));
+
+function iastTokens(line) {
+  const s = String(line).replace(/ṁ/g, 'ṃ').replace(/['`]/g, '’').toLowerCase();
+  const tokens = [];
+  const boundaries = [];
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === '-') { boundaries.push(tokens.length); continue; }
+    if (/[\s।॥|,. ;:!?()[\]{}"“”0-9–—/]/.test(ch)) continue;
+    const pair = s.slice(i, i + 2);
+    if (IAST_DIGRAPHS.includes(pair)) { tokens.push(pair); i += 1; continue; }
+    if (IAST_SINGLES.has(ch)) { tokens.push(ch); continue; }
+    return null;
+  }
+  return { tokens, boundaries };
+}
+
+export function spaceCompoundBoundaries(devanagariLine, iastLine) {
+  const dev = String(devanagariLine ?? '');
+  if (!dev || !iastLine || !String(iastLine).includes('-')) return dev;
+  const devToks = devanagariTokens(dev);
+  const iast = iastTokens(iastLine);
+  if (!devToks || !iast || devToks.length !== iast.tokens.length) return dev;
+  for (let i = 0; i < devToks.length; i++) {
+    if (devToks[i].tok !== iast.tokens[i]) return dev;
+  }
+  const insertAt = [];
+  for (const b of iast.boundaries) {
+    if (b <= 0 || b >= devToks.length) continue;
+    const idx = devToks[b - 1].end;
+    if (idx <= 0 || idx >= dev.length) continue;
+    // Boundary inside one grapheme (e.g. dṛṣṭy-agni, where the IAST 'a'
+    // is the inherent vowel of य in दृष्ट्यग्नि): inserting here would
+    // visually eat that vowel (अग्नि -> ग्नि). Skip this boundary.
+    if (devToks[b] && devToks[b].end === idx) continue;
+    if (/\s/.test(dev[idx - 1]) || /\s/.test(dev[idx])) continue;
+    if (DEVA_COMBINING_RE.test(dev[idx])) continue; // never split a syllable/visarga
+    if ('।॥'.includes(dev[idx])) continue;
+    if (!insertAt.includes(idx)) insertAt.push(idx);
+  }
+  if (insertAt.length === 0) return dev;
+  insertAt.sort((a, b) => b - a);
+  let out = dev;
+  for (const idx of insertAt) out = `${out.slice(0, idx)}\u2009${out.slice(idx)}`;
+  return out;
+}
+
 const TAB_LABELS = Object.freeze({
   commentary: 'Commentary',
   pyqs: 'Linked PYQs',

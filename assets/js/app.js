@@ -68,6 +68,7 @@ import {
   normalizeContextTab,
   renderSanskritLineHtml,
   isolateDandaHtml,
+  spaceCompoundBoundaries,
 } from './reader-drawer.js';
 import { loadAllQuestions } from './qbank.js';
 import { ICONS } from './ui-icons.js';
@@ -981,8 +982,11 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
   const trLangs = Object.keys(trMap);
   const trOpen = state.expandedTranslations.has(shloka.id);
 
-  const renderClickableLine = (lineText, verseId) =>
-    renderSanskritLineHtml(lineText, verseId, { clickable: true });
+  // Display-only compound spacing breaks the continuous shirorekha rail
+  // in long compounds (stored text untouched; exact IAST alignment only).
+  const iastLines = String(shloka.transliteration || '').split(/\r?\n/);
+  const renderClickableLine = (lineText, verseId, iastLine = '') =>
+    renderSanskritLineHtml(spaceCompoundBoundaries(lineText, iastLine), verseId, { clickable: true });
 
   const isRecallRevealed = state.revealedClozes.has(shloka.id);
   const shlokaRating = state.shlokaSrRatings.get(shloka.id) || null;
@@ -1007,10 +1011,10 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
           })
           .join(' ')}</div>`
     : state.settings.showPadaBreaks && Array.isArray(shloka.pada_breaks) && shloka.pada_breaks.length > 0
-      ? `<div class="shloka-padas">${shloka.pada_breaks.map((p) => `<div class="shloka-pada" lang="sa">${renderClickableLine(p, shloka.id)}</div>`).join('')}</div>`
+      ? `<div class="shloka-padas">${shloka.pada_breaks.map((p, i) => `<div class="shloka-pada" lang="sa">${renderClickableLine(p, shloka.id, shloka.pada_breaks.length === iastLines.length ? iastLines[i] : '')}</div>`).join('')}</div>`
       : `<div class="shloka-devanagari" lang="sa">${String(shloka.sanskrit_devanagari || '')
           .split(/\r?\n/)
-          .map((line) => renderClickableLine(line, shloka.id))
+          .map((line, i, lines) => renderClickableLine(line, shloka.id, lines.length === iastLines.length ? iastLines[i] : ''))
           .join('\n')}</div>`;
 
   const recallBlock = state.recallMode

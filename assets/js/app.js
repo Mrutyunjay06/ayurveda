@@ -73,6 +73,15 @@ import {
 import { parseDravyaHash, renderDravyaRoute } from './dravya-view.js';
 import { parseAboutHash, renderAboutRoute } from './about-view.js';
 import { parseUniversityPyqHash, renderUniversityPyqRoute } from './university-pyq-view.js';
+import {
+  buildFlagIssueUrl,
+  buildFlagReportText,
+  buildShareDeepLink,
+  buildWhatsappShareText,
+  renderShareCardToCanvas,
+  renderFlagSheetHtml,
+  renderShareCardSheetHtml,
+} from './share-flag.js';
 import { loadAllQuestions } from './qbank.js';
 import { ICONS } from './ui-icons.js';
 import { registerServiceWorker, activateWaitingWorker } from './sw-register.js';
@@ -1194,8 +1203,10 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
    ${trOpen ? `<div class="verse-side"><div class="translation-panel" aria-label="${drawerTab === 'tika' ? 'Tika commentary' : drawerTab === 'linked' ? 'Linked questions' : 'Translation'}">${drawerBody}</div></div>` : ''}
 
     <div class="shloka-foot">
-      <span class="row" style="gap:0.5rem;">
+      <span class="row" style="gap:0.45rem;flex-wrap:wrap;">
         <button type="button" class="btn ghost sm" data-action="mnemonic" data-id="${escapeHtml(shloka.id)}" style="padding:0.15rem 0.45rem;font-size:0.68rem;">${mnemonic ? 'Mnemonic' : '+ Mnemonic'}</button>
+        <button type="button" class="btn ghost sm" data-action="share-card" data-id="${escapeHtml(shloka.id)}" style="padding:0.15rem 0.45rem;font-size:0.68rem;">Share card</button>
+        <button type="button" class="btn ghost sm" data-action="flag-shloka" data-id="${escapeHtml(shloka.id)}" style="padding:0.15rem 0.45rem;font-size:0.68rem;">Flag</button>
         <span>Adhyāya ${chapter.adhyaya} · v.${escapeHtml(String(shloka.verse_number))}</span>
       </span>
     </div>
@@ -1284,6 +1295,18 @@ async function renderContextDrawer() {
 
   // Wire drawer controls
   ctxDrawerEl.querySelector('#btn-ctx-close')?.addEventListener('click', closeContextDrawer);
+  ctxDrawerEl.querySelector('[data-ctx-flag-shloka]')?.addEventListener('click', () => {
+    const sh = (state.currentChapter?.shlokas || []).find((s) => s.id === shloka?.id) || shloka;
+    if (sh) {
+      openFlagSheet({
+        kind: 'shloka',
+        id: sh.id,
+        grantha: state.contextGrantha?.title_en || state.contextGrantha?.id || '',
+        chapter: `${state.contextSthana?.title_en || state.contextSthana?.id || ''} Ch. ${state.currentChapter?.adhyaya || ''}`.trim(),
+        defaultErrorType: 'ocr_typo',
+      });
+    }
+  });
   ctxDrawerEl.querySelector('[data-ctx-open-university-pyq]')?.addEventListener('click', () => {
     closeContextDrawer();
   });
@@ -1900,6 +1923,16 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
         }
       } else if (action === 'report-error') {
         openErrorReportSheet(shloka, chapter, grantha);
+      } else if (action === 'flag-shloka') {
+        openFlagSheet({
+          kind: 'shloka',
+          id: shloka.id,
+          grantha: grantha?.title_en || grantha?.id || '',
+          chapter: `${sthana?.title_en || sthana?.id || ''} Ch. ${chapter?.adhyaya || ''}`.trim(),
+          defaultErrorType: 'ocr_typo',
+        });
+      } else if (action === 'share-card') {
+        openShareCardSheet(shloka, chapter, sthana, grantha);
       } else if (action === 'add-collection') {
         openAddToCollectionSheet(shloka, chapter, grantha);
       }
@@ -2688,6 +2721,129 @@ function openErrorReportSheet(shloka, chapter, grantha) {
     downloadJsonPayload(payload, `error-report-${shloka.id}.json`);
     showToast(`Downloaded error-report-${shloka.id}.json`);
   });
+}
+
+function openFlagSheet({ kind = 'shloka', id = '', grantha = '', chapter = '', defaultErrorType = 'ocr_typo' } = {}) {
+  openSheet(
+    kind === 'qbank' ? `Flag key · ${id}` : `Flag śloka · ${id}`,
+    renderFlagSheetHtml({
+      kind,
+      id,
+      grantha,
+      chapter,
+      appVersion: APP_VERSION,
+      defaultErrorType,
+    })
+  );
+  const typeEl = document.getElementById('flag-error-type');
+  const noteEl = document.getElementById('flag-note-input');
+  const linkEl = document.getElementById('flag-open-github');
+  const copyBtn = document.getElementById('flag-copy-report');
+  const syncUrl = () => {
+    if (!linkEl) return;
+    linkEl.href = buildFlagIssueUrl({
+      kind,
+      id,
+      grantha,
+      chapter,
+      appVersion: APP_VERSION,
+      errorType: typeEl?.value || defaultErrorType,
+      note: noteEl?.value || '',
+    });
+  };
+  typeEl?.addEventListener('change', syncUrl);
+  noteEl?.addEventListener('input', syncUrl);
+  copyBtn?.addEventListener('click', async () => {
+    const txt = buildFlagReportText({
+      kind,
+      id,
+      grantha,
+      chapter,
+      appVersion: APP_VERSION,
+      errorType: typeEl?.value || defaultErrorType,
+      note: noteEl?.value || '',
+    });
+    try {
+      await navigator.clipboard.writeText(txt);
+      showToast(`Copied report for ${id}`);
+    } catch {
+      showToast('Clipboard unavailable — open GitHub Issue or select text.');
+    }
+  });
+}
+
+function openShareCardSheet(shloka, chapter, sthana, grantha) {
+  const deepLink = buildShareDeepLink({
+    granthaId: grantha?.id || '',
+    sthanaId: sthana?.id || '',
+    adhyaya: chapter?.adhyaya || '',
+    verseId: shloka?.id || '',
+  });
+  const granthaName = grantha?.title_en || grantha?.id || '';
+  const sthanaName = sthana?.title_en || sthana?.id || '';
+  const waText = buildWhatsappShareText({
+    shloka,
+    granthaName,
+    sthanaName,
+    adhyaya: chapter?.adhyaya || '',
+    deepLink,
+  });
+
+  openSheet(`Share card · ${shloka.id}`, renderShareCardSheetHtml({ shloka, deepLink }));
+  const canvas = document.getElementById('share-card-canvas');
+  if (canvas) {
+    renderShareCardToCanvas({
+      canvas,
+      shloka,
+      granthaName,
+      sthanaName,
+      adhyaya: chapter?.adhyaya || '',
+      deepLink,
+      appVersion: APP_VERSION,
+    });
+  }
+
+  document.getElementById('share-card-download')?.addEventListener('click', () => {
+    if (!canvas) return;
+    try {
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `${String(shloka.id || 'shloka').replace(/[^a-zA-Z0-9._-]/g, '_')}.png`;
+      a.click();
+      showToast(`Saved PNG card for ${shloka.id}`);
+    } catch {
+      showToast('Could not export PNG card.');
+    }
+  });
+
+  document.getElementById('share-card-copy-wa')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(waText);
+      showToast(`Copied WhatsApp text for ${shloka.id}`);
+    } catch {
+      showToast('Clipboard unavailable on this browser context.');
+    }
+  });
+
+  const nativeBtn = document.getElementById('share-card-native');
+  if (nativeBtn && canvas && typeof navigator.share === 'function' && typeof canvas.toBlob === 'function') {
+    nativeBtn.hidden = false;
+    nativeBtn.addEventListener('click', () => {
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], `${shloka.id}.png`, { type: 'image/png' });
+        try {
+          if (navigator.canShare?.({ files: [file] })) {
+            await navigator.share({ title: shloka.id, text: waText, files: [file] });
+          } else {
+            await navigator.share({ title: shloka.id, text: waText, url: deepLink });
+          }
+        } catch {
+          // User canceled share sheet — keep silent (no native dialogs).
+        }
+      }, 'image/png');
+    });
+  }
 }
 
 function openAddToCollectionSheet(shloka, chapter, grantha) {

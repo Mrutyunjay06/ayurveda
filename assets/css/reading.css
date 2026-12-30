@@ -965,6 +965,9 @@
   font-size: 0.72rem;
   color: var(--ink-secondary);
   text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
   padding: 0.25rem 0.45rem;
   border-radius: var(--radius-sm);
 }
@@ -977,6 +980,43 @@
   color: var(--ink);
   outline: 2px solid var(--accent-border);
   outline-offset: 2px;
+}
+
+.flag-sheet .field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.flag-sheet .select-input,
+.flag-sheet .textarea-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.share-canvas-wrap {
+  width: 100%;
+  max-width: 22rem;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: #FAF8F5;
+}
+
+.share-card-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .dravya-view {

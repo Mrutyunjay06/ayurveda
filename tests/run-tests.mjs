@@ -4734,4 +4734,31 @@ await testAsync('University PYQ browser UI (#university-pyq / #/university-pyq):
   assert.equal(precacheBlock.includes('data/dravya/media'), false, '/data/dravya/media/ must stay out of default precache');
 });
 
+await test('Suśruta TEI commentary importer upgrades: CC BY-SA 3.0/4.0, opt-in repo license, nested divs, diplomatic cleanup, witnesses & IAST->Deva', async () => {
+  const imp = await import('../scripts/import-commentary-tei.mjs');
+  const res = imp.runSelfTest({ rootDir: ROOT });
+  assert.equal(res.ok, true);
+  assert.equal(res.sushruta_chapters, 186);
+  assert.equal(res.sushruta_verses, 8322);
+  assert.equal(res.totals.verified, 0);
+  assert.equal(res.nested_totals.commentary_units, 2);
+  assert.equal(res.nested_totals.structural_unmapped, 1);
+  assert.equal(res.nested_totals.verified, 0);
+  assert.equal(res.license_gate_blocks_gretil_nc, true);
+  assert.equal(res.license_gate_blocks_missing, true);
+  assert.equal(res.blocks_data_writes, true);
+  assert.equal(imp.checkLicenseGate({ licenceText: 'Creative Commons Attribution-ShareAlike 3.0 Unported License.' }).allowed, true);
+  assert.equal(imp.checkLicenseGate({ licenceText: 'Creative Commons BY-SA 4.0' }).allowed, true);
+  assert.equal(imp.checkLicenseGate({ licenceText: 'Creative Commons Attribution-NonCommercial 4.0' }).allowed, false);
+  assert.equal(imp.checkLicenseGate({ licenceText: 'Creative Commons Attribution-NoDerivatives 4.0' }).allowed, false);
+  assert.equal(imp.checkLicenseGate({ licenceText: '' }).allowed, false);
+  assert.equal(imp.iastToDevanagari('athāto vedotpattiṃ vyākhyāsyāmaḥ ||'), 'अथातो वेदोत्पत्तिं व्याख्यास्यामः॥');
+  assert.equal(
+    imp.cleanDiplomaticTei('par<subst><del>i</del><add>ī</add></subst>kṣita <choice><orig>oṣa</orig><corr>oṣṭha</corr></choice> <gap quantity="2"/> <sic>tat</sic>').text,
+    'parīkṣita oṣṭha [...] tat'
+  );
+  assert.ok(imp.SUSHRUTA_COMMENTATORS.gayadasa.expected_scope.includes('Sūtrasthāna'));
+  assert.ok(imp.SUSHRUTA_COMMENTATORS.gayadasa.expected_scope.includes('Śārīrasthāna'));
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

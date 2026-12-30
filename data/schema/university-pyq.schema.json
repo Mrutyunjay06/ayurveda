@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ayurveda-corpus.local/schema/university-pyq.schema.json",
+  "title": "Ayurveda University Descriptive PYQ Paper",
+  "description": "Separate schema for university exam papers (MUHS, RGUHS, KUHS, GAU Jamnagar, etc.). Reuses canonical topic-taxonomy subject_id/topic_tags and pointer-only samhita_refs/dravya_slugs with zero duplicated shloka or competitive MCQ bodies and zero bundled PDFs.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "paper_id",
+    "university_id",
+    "course",
+    "professional_year",
+    "curriculum_scheme",
+    "subject_id",
+    "session",
+    "year",
+    "paper_no",
+    "source_url_or_ref",
+    "reuse_status",
+    "source_verification_status",
+    "transcription_status",
+    "questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "paper_id": { "type": "string", "pattern": "^UPYQ\\.[A-Z0-9-]+\\.[A-Z0-9._-]+$" },
+    "university_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "course": { "type": "string", "minLength": 1 },
+    "professional_year": { "type": "string", "minLength": 1 },
+    "curriculum_scheme": { "type": "string", "minLength": 1 },
+    "subject_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Canonical subject family key from data/schema/topic-taxonomy.json (families)."
+    },
+    "session": { "type": "string", "minLength": 1 },
+    "year": { "type": "integer", "minimum": 1950, "maximum": 2100 },
+    "paper_no": { "type": ["string", "integer"], "minLength": 1 },
+    "source_url_or_ref": { "type": ["string", "null"] },
+    "reuse_status": {
+      "type": "string",
+      "enum": ["indexed_only", "permitted_bundle", "restricted"]
+    },
+    "source_verification_status": {
+      "type": "string",
+      "enum": ["draft", "reviewed", "disputed", "verified"]
+    },
+    "transcription_status": {
+      "type": "string",
+      "enum": ["draft", "reviewed", "disputed", "verified"]
+    },
+    "total_marks": { "type": ["number", "null"], "minimum": 0 },
+    "duration_minutes": { "type": ["integer", "null"], "minimum": 1 },
+    "language": { "type": "string", "enum": ["en", "sa", "hi", "mr", "kn", "ml", "gu", "mixed"] },
+    "notes": { "type": "string" },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "q_no",
+          "section",
+          "choice_group",
+          "prompt_text",
+          "marks",
+          "question_type",
+          "source_page",
+          "topic_tags",
+          "samhita_refs",
+          "dravya_slugs"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "q_no": { "type": ["string", "integer"], "minLength": 1 },
+          "section": { "type": ["string", "null"] },
+          "choice_group": { "type": ["string", "null"] },
+          "prompt_text": { "type": "string", "minLength": 1 },
+          "marks": { "type": ["number", "null"], "minimum": 0 },
+          "question_type": {
+            "type": "string",
+            "enum": ["long_answer", "short_answer", "short_note", "objective"]
+          },
+          "source_page": { "type": ["integer", "null"], "minimum": 1 },
+          "topic_tags": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+          },
+          "samhita_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^(CS|SS|AH|AS|MN|SH|BH|KS|HA|BP|CD|SY|RR|RA|RK|RH|KK|AY|RN|DN|MP|AN)\\.[A-Z]{2,3}\\.\\d+\\.[A-Za-z0-9-]+$"
+            }
+          },
+          "dravya_slugs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

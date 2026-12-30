@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-30T00:00:00Z",
+  "status": "pilot_skeleton",
+  "default_reuse_status": "indexed_only",
+  "policy": "Separate from competitive MCQ Q-Bank (data/qbank/). Zero bundled PDFs, zero fabricated exam questions, canonical subject_id/topic_tags shared with data/schema/topic-taxonomy.json, pointer-only samhita_refs/dravya_slugs, and 0 verified items.",
+  "planned_pilots": ["muhs", "rguhs", "kuhs", "gau-jamnagar"],
+  "totals": {
+    "universities": 1,
+    "papers": 0,
+    "questions": 0,
+    "verified": 0,
+    "bundled_pdfs": 0
+  },
+  "universities": [
+    {
+      "university_id": "muhs",
+      "name": "Maharashtra University of Health Sciences (MUHS)",
+      "state": "Maharashtra",
+      "path": "universities/muhs/university.json",
+      "reuse_status": "indexed_only",
+      "paper_count": 0
+    }
+  ]
+}

@@ -4,7 +4,7 @@
    caching (never mixes old shards with a new manifest), and offline fallback.
    ========================================================================== */
 
-const APP_VERSION = '3.50.14';
+const APP_VERSION = '3.50.15';
 const SHELL_CACHE = `ayurveda-shell-v${APP_VERSION}`;
 const CORPUS_CACHE = 'ayurveda-corpus-v1';
 const COMMENTARY_CACHE = 'ayurveda-commentary-v1';
@@ -52,6 +52,7 @@ const APP_SHELL_ASSETS = [
   './assets/js/reader-drawer.js',
   './assets/js/dravya-view.js',
   './assets/js/about-view.js',
+  './assets/js/university-pyq-view.js',
   './assets/js/search-cache.js',
   './assets/icons/favicon-32.png',
   './assets/icons/apple-touch-icon.png',
@@ -237,6 +238,23 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.pathname.includes('/data/dravya/media/')) {
     // Pass media image requests straight to network unless an explicit media pack is installed.
+    return;
+  }
+
+  // 6c. University PYQ JSON index/papers: network-first (no-store) with cached fallback (no PDFs cached)
+  if (url.pathname.includes('/data/university-pyq/') && url.pathname.endsWith('.json')) {
+    event.respondWith(
+      caches.open(SHELL_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        const networkPromise = fetch(request, { cache: 'no-store' })
+          .then((res) => {
+            if (res.ok) cache.put(request, res.clone());
+            return res;
+          })
+          .catch(() => null);
+        return (await networkPromise) || cached || Response.error();
+      })
+    );
     return;
   }
 

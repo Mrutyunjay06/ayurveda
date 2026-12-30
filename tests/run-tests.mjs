@@ -1508,9 +1508,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.50.14 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.50.15 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.50.14');
+  assert.equal(exp.app_version, '3.50.15');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2076,13 +2076,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.50.14) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.50.15) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.50.14');
+  assert.equal(dbMod.APP_VERSION, '3.50.15');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2324,7 +2324,7 @@ await test('v3.50.9 parity: package.json, README, Android contract, a11y, COMMEN
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.50.14');
+  assert.equal(pkg.version, '3.50.15');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(swSrc.includes('./assets/js/study-tools.js'), 'sw.js must precache study-tools.js');
@@ -2332,7 +2332,7 @@ await test('v3.50.9 parity: package.json, README, Android contract, a11y, COMMEN
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,401 chapters') && readme.includes('86,640'));
-  assert.ok(readme.includes('139 shards / 13,579 questions') && readme.includes('v3.50.14'));
+  assert.ok(readme.includes('139 shards / 13,579 questions') && readme.includes('v3.50.15'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -3615,7 +3615,7 @@ await testAsync('Practise hub v3.50.9: daily/challenge determinism, mastery, rea
   const ui = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(ui.includes('wirePractiseExtras') && ui.includes('data-qb-star-q'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.14'));
+  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.15'));
 });
 
 await testAsync('Stage 2A parity: schemas, optional relationships, AN in qbank.js, total_questions & tiers prose', async () => {
@@ -3973,7 +3973,7 @@ await testAsync('Stage 3: Collapsible Reader Context Drawer (4 tabs, optional re
 
   // 6) SW precaches reader-drawer.js, index.html mounts aside portal, CSS honors reduced motion
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.14';"));
+  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.15';"));
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.ok(html.includes('id="reader-context-drawer"') && html.includes('aria-labelledby="ctx-drawer-title"'));
   const css = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
@@ -4084,7 +4084,7 @@ await testAsync('Stage 4 v3.50.9: Sanskrit normalisation variants, lazy shard LR
 
   // 6) SW precache & app.js wiring parity (no eager boot-time corpus indexing)
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('./assets/js/search-cache.js') && sw.includes("const APP_VERSION = '3.50.14';"));
+  assert.ok(sw.includes('./assets/js/search-cache.js') && sw.includes("const APP_VERSION = '3.50.15';"));
   const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
   assert.ok(appJs.includes('sthanaSearchCache: createShardSearchCache('));
   assert.ok(appJs.includes('crossSearchCache: createShardSearchCache('));
@@ -4143,7 +4143,7 @@ await testAsync('v3.50.13: AH.SU.4.2 visarga/danda isolation preserves stored te
   assert.ok(css.includes('margin-inline-start: 0.08em;') && css.includes('box-decoration-break: clone;'));
   assert.ok(css.includes('font-kerning: normal;') && css.includes('text-rendering: optimizeLegibility;'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.14';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.15';"));
 });
 
 await testAsync('v3.50.13: compound thin-space display breaks shirorekha rail, stored text untouched', async () => {
@@ -4171,7 +4171,7 @@ await testAsync('v3.50.13: compound thin-space display breaks shirorekha rail, s
   const css = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
   assert.ok(!css.includes('letter-spacing: 0.03em;') && !css.includes('letter-spacing: 0.025em;'), 'Devanagari tracking removed v3.50.13 (CoreText visarga rail)');
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.14';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.15';"));
 });
 
 await testAsync('v3.50.13: Hind is reader default, Noto fallback kept', async () => {
@@ -4185,7 +4185,7 @@ await testAsync('v3.50.13: Hind is reader default, Noto fallback kept', async ()
   const reading = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
   assert.ok(!reading.includes('letter-spacing: 0.03em;') && !reading.includes('letter-spacing: 0.025em;'), 'no Devanagari tracking');
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.14';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.15';"));
 });
 
 await testAsync('qbank schema v3.50.13: optional audit_flags/chapter_ref/topic/difficulty, no duplicate occurrences & dry-run parity', async () => {
@@ -4382,13 +4382,13 @@ await testAsync('About & Contact view (#about / #/about): routing, creator credi
   assert.ok(drawerHtml.includes('href="#about"') && drawerHtml.includes('data-ctx-open-about="1"'));
   assert.ok(drawerHtml.includes('href="#dravya"') && drawerHtml.includes('data-ctx-open-dravya="1"'));
 
-  // sw.js precaches about-view.js and stays aligned at APP_VERSION 3.50.14
+  // sw.js precaches about-view.js and stays aligned at APP_VERSION 3.50.15
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   assert.ok(swSrc.includes("'./assets/js/about-view.js'"));
-  assert.ok(swSrc.includes("const APP_VERSION = '3.50.14';"));
+  assert.ok(swSrc.includes("const APP_VERSION = '3.50.15';"));
 });
 
-await testAsync('Dravya mentions UI & GBIF v2/Commons snapshotter (--dry-run): 1711 candidates, flags, zero /v1/species, SW 3.50.14', async () => {
+await testAsync('Dravya mentions UI & GBIF v2/Commons snapshotter (--dry-run): 1711 candidates, flags, zero /v1/species, SW 3.50.15', async () => {
   const { execFileSync } = await import('node:child_process');
   const dv = await import('../assets/js/dravya-view.js');
 
@@ -4552,12 +4552,186 @@ await testAsync('Dravya mentions UI & GBIF v2/Commons snapshotter (--dry-run): 1
 
   // 3) SW precaches about-view.js & dravya-view.js, routes mentions manifest, excludes media from default precache
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(swSrc.includes("const APP_VERSION = '3.50.14';"));
+  assert.ok(swSrc.includes("const APP_VERSION = '3.50.15';"));
   assert.ok(swSrc.includes("url.pathname.endsWith('/data/dravya/mentions/manifest.json')"));
   const precacheBlock = swSrc.match(/APP_SHELL_ASSETS\s*=\s*\[([\s\S]*?)\];/)?.[1] || '';
   assert.ok(precacheBlock.includes("'./assets/js/about-view.js'"));
   assert.ok(precacheBlock.includes("'./assets/js/dravya-view.js'"));
   assert.equal(precacheBlock.includes('data/dravya/media'), false);
+});
+
+await testAsync('University PYQ browser UI (#university-pyq / #/university-pyq): 3 modes, filters, pilot state, reuse guardrail & SW 3.50.15', async () => {
+  const uv = await import('../assets/js/university-pyq-view.js');
+  const { validatePaperObject } = await import('../scripts/validate-university-pyq.mjs');
+
+  // 1) Hash routing
+  assert.deepEqual(uv.parseUniversityPyqHash('#university-pyq'), { view: 'university-pyq', universityId: null });
+  assert.deepEqual(uv.parseUniversityPyqHash('#/university-pyq'), { view: 'university-pyq', universityId: null });
+  assert.deepEqual(uv.parseUniversityPyqHash('#/university-pyq/muhs'), { view: 'university-pyq', universityId: 'muhs' });
+  assert.equal(uv.parseUniversityPyqHash('#/university-pyq/muhs/extra'), null);
+  assert.equal(uv.parseUniversityPyqHash('#/library'), null);
+  assert.deepEqual(uv.UNIVERSITY_PYQ_TABS, ['year-wise', 'subject-wise', 'comparison']);
+  assert.deepEqual(uv.UNIVERSITY_PYQ_QUESTION_TYPES, ['long_answer', 'short_answer', 'short_note', 'objective']);
+
+  // 2) Pointer-only Reader deep-link builder (AH.KS vs KS.SU preserved)
+  const appManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manifest.json'), 'utf8'));
+  assert.equal(uv.buildSamhitaReaderHref('CS.SU.1.1', appManifest), '#/read/charaka/sutrasthana/1/CS.SU.1.1');
+  assert.equal(uv.buildSamhitaReaderHref('AH.KS.1.2', appManifest), '#/read/ashtanga-hridaya/kalpasiddhisthana/1/AH.KS.1.2');
+  assert.equal(uv.buildSamhitaReaderHref('KS.SU.18.1', appManifest), '#/read/kashyapa/sutrasthana/18/KS.SU.18.1');
+
+  // 3) Live MUHS pilot skeleton renders honestly with 0 papers, indexed_only, 0 verified
+  const localFetch = async (url) => {
+    const clean = url.split('?')[0].replace(/^\.\//, '');
+    const full = path.join(ROOT, clean);
+    if (!fs.existsSync(full)) throw new Error(`HTTP 404 for ${url}`);
+    return JSON.parse(fs.readFileSync(full, 'utf8'));
+  };
+  const live = await uv.loadUniversityPyqData({ fetchJson: localFetch });
+  assert.equal(live.universities.length, 1);
+  assert.equal(live.universities[0].university_id, 'muhs');
+  assert.equal(live.papers.length, 0);
+
+  const pilotHtml = uv.renderUniversityPyqViewHtml({
+    ...live,
+    appManifest,
+    activeTab: 'year-wise',
+    filters: uv.createEmptyFilters(),
+    isOffline: true,
+  });
+  for (const tok of [
+    'University PYQs',
+    'Pilot Skeleton Ready — 0 Papers Bundled',
+    'MUHS',
+    'indexed_only',
+    '0 verified',
+    'offline mode',
+    'upq-tab-year-wise',
+    'upq-tab-subject-wise',
+    'upq-tab-comparison',
+    'upq-f-university',
+    'upq-f-course',
+    'upq-f-prof',
+    'upq-f-scheme',
+    'upq-f-subject',
+    'upq-f-year',
+    'upq-f-paper',
+    'upq-f-qtype',
+  ]) {
+    assert.ok(pilotHtml.includes(tok), `MUHS pilot HTML missing token: ${tok}`);
+  }
+
+  // 4) In-memory schema-valid populated papers: permitted_bundle vs indexed_only/restricted guardrail
+  const validSubjects = new Set(Object.keys(live.taxonomy.families));
+  const validTopics = new Set(Object.values(live.taxonomy.families).flat());
+  const validDravyaSlugs = new Set(['amalaki', 'haritaki', 'vibhitaki']);
+  const permittedPaper = {
+    schema_version: '1.0.0',
+    paper_id: 'UPYQ.MUHS.TEST.2024.DG.P1',
+    university_id: 'muhs',
+    course: 'BAMS',
+    professional_year: '2nd',
+    curriculum_scheme: 'NCISM-2021',
+    subject_id: 'dravyaguna',
+    session: 'Winter',
+    year: 2024,
+    paper_no: 1,
+    source_url_or_ref: 'synthetic-in-memory-unit-test-only',
+    reuse_status: 'permitted_bundle',
+    source_verification_status: 'draft',
+    transcription_status: 'draft',
+    total_marks: 15,
+    questions: [
+      {
+        q_no: '1a',
+        section: 'Section A',
+        choice_group: 'any-1-of-2',
+        prompt_text: 'SYNTHETIC_PERMITTED_PROMPT_ONLY_IN_UNIT_TEST',
+        marks: 10,
+        question_type: 'long_answer',
+        source_page: 2,
+        topic_tags: ['rasa-guna-virya-vipaka'],
+        samhita_refs: ['CS.SU.1.1'],
+        dravya_slugs: ['amalaki'],
+      },
+      {
+        q_no: '2',
+        section: 'Section B',
+        choice_group: null,
+        prompt_text: 'SYNTHETIC_SHORT_NOTE_UNIT_TEST',
+        marks: 5,
+        question_type: 'short_note',
+        source_page: 3,
+        topic_tags: ['prabhava-karma'],
+        samhita_refs: [],
+        dravya_slugs: [],
+      },
+    ],
+  };
+  const indexedPaperWithLeakedBody = {
+    ...permittedPaper,
+    paper_id: 'UPYQ.RGUHS.TEST.2023.DG.P1',
+    university_id: 'rguhs',
+    year: 2023,
+    reuse_status: 'indexed_only',
+    questions: [
+      {
+        ...permittedPaper.questions[0],
+        prompt_text: 'MUST_NEVER_BE_RENDERED_INDEXED_ONLY',
+      },
+    ],
+  };
+  assert.deepEqual(
+    validatePaperObject(permittedPaper, 'permitted-test', { validSubjects, validTopics, validDravyaSlugs }).errors,
+    []
+  );
+
+  const syntheticUnis = [
+    ...live.universities,
+    { university_id: 'rguhs', name: 'RGUHS', state: 'Karnataka', courses: ['BAMS'], curriculum_schemes: ['RS-4'], reuse_status: 'indexed_only', source_verification_status: 'draft' },
+  ];
+  const syntheticPapers = [permittedPaper, indexedPaperWithLeakedBody];
+
+  assert.equal(uv.filterUniversityQuestions(syntheticPapers, { question_type: 'long_answer' }).length, 1);
+  assert.equal(uv.filterUniversityPapers(syntheticPapers, { university: 'rguhs', question_type: 'long_answer' }).length, 0);
+  const comp = uv.computeComparisonRows(syntheticUnis, syntheticPapers);
+  const muhsRow = comp.find((r) => r.university_id === 'muhs');
+  assert.equal(muhsRow.total_marks, 15);
+  assert.equal(muhsRow.marks_by_type.long_answer, 10);
+  assert.equal(muhsRow.marks_by_type.short_note, 5);
+  assert.equal(muhsRow.verified_count, 0);
+
+  const populatedHtml = uv.renderUniversityPyqViewHtml({
+    manifest: live.manifest,
+    universities: syntheticUnis,
+    papers: syntheticPapers,
+    taxonomy: live.taxonomy,
+    appManifest,
+    activeTab: 'subject-wise',
+    filters: uv.createEmptyFilters(),
+  });
+  assert.ok(populatedHtml.includes('SYNTHETIC_PERMITTED_PROMPT_ONLY_IN_UNIT_TEST'));
+  assert.ok(!populatedHtml.includes('MUST_NEVER_BE_RENDERED_INDEXED_ONLY'), 'indexed_only question bodies must never render');
+  assert.ok(populatedHtml.includes('choice: any-1-of-2') && populatedHtml.includes('p. 2'));
+  assert.ok(populatedHtml.includes('source: draft') && populatedHtml.includes('text: draft'));
+  assert.ok(populatedHtml.includes('#/read/charaka/sutrasthana/1/CS.SU.1.1'));
+  assert.ok(populatedHtml.includes('#dravya/amalaki'));
+  assert.ok(populatedHtml.includes('Metadata indexed only'));
+
+  // 5) Context Drawer preserves exact 4 tabs and adds University PYQs footer link
+  const rd = await import('../assets/js/reader-drawer.js');
+  assert.deepEqual(rd.CONTEXT_DRAWER_TABS, ['commentary', 'pyqs', 'gloss', 'recall']);
+  const drawerHtml = rd.renderContextDrawerInnerHtml({
+    shloka: { id: 'CS.SU.1.1', sanskrit_devanagari: 'अथातः', verification_status: 'draft' },
+  });
+  assert.ok(drawerHtml.includes('href="#university-pyq"') && drawerHtml.includes('data-ctx-open-university-pyq="1"'));
+
+  // 6) SW 3.50.15 precache and route invariants
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.ok(swSrc.includes("const APP_VERSION = '3.50.15';"));
+  assert.ok(swSrc.includes("url.pathname.includes('/data/university-pyq/')"));
+  const precacheBlock = swSrc.match(/APP_SHELL_ASSETS\s*=\s*\[([\s\S]*?)\];/)?.[1] || '';
+  assert.ok(precacheBlock.includes("'./assets/js/university-pyq-view.js'"));
+  assert.equal(precacheBlock.includes('data/dravya/media'), false, '/data/dravya/media/ must stay out of default precache');
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

@@ -450,6 +450,17 @@ def main():
             assert hit_count >= 1, "Expected at least one diacritic-insensitive hit for 'dirgha'"
             print(f"PASS  Diacritic-insensitive 'dirgha' search returned {hit_count} hit(s)")
 
+            # 5b) Suśruta Gayadāsa (Nyāyacandrikā Pañjikā) live commentary renders on SS.SA.4.1
+            page.goto(f"{base_url}/#/read/sushruta/sharirasthana/4/SS.SA.4.1", wait_until="domcontentloaded")
+            page.wait_for_selector('[data-verse-id="SS.SA.4.1"]', timeout=15000)
+            sa4_card = page.locator('[data-verse-id="SS.SA.4.1"]')
+            sa4_card.locator('[data-action="drawer-tab"][data-tab="tika"]').click()
+            page.wait_for_function(
+                "() => { const el = document.querySelector('[data-verse-id=\"SS.SA.4.1\"]'); return el && el.innerText.includes('Gayadāsa') && el.innerText.includes('गर्भावक्रांति'); }",
+                timeout=10000,
+            )
+            print("PASS  Suśruta SS.SA.4.1 Tika tab renders Gayadāsa Nyāyacandrikā draft commentary")
+
             # 6) 5-tab You hub (v3.32.0 includes research) & selective sthana pack cache / remove
             page.locator('.nav-item[data-nav="settings"]').click()
             page.wait_for_selector('[data-you-tab="saved"]')

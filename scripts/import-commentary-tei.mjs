@@ -517,6 +517,175 @@ export function assertSafeOutputPath(outPath, { rootDir = ROOT_DEFAULT } = {}) {
   return { safe: true, resolved };
 }
 
+export function assertSafeLiveCommentaryPath(outDir, { rootDir = ROOT_DEFAULT } = {}) {
+  if (!outDir) {
+    return { safe: false, reason: 'Live commentary import requires an explicit --out-dir strictly inside data/commentary/.' };
+  }
+  const resolved = path.resolve(outDir);
+  const commentaryRoot = path.resolve(rootDir, 'data/commentary');
+  const rel = path.relative(commentaryRoot, resolved);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
+    return {
+      safe: false,
+      reason: `Refusing live write outside data/commentary/ (${resolved}). Live writes are restricted strictly to subdirectories under data/commentary/.`,
+    };
+  }
+  return { safe: true, resolved, rel };
+}
+
+export function canonicalizeCcLicense(rawLicence) {
+  const s = String(rawLicence || '');
+  if (/cc0/i.test(s) || /public domain/i.test(s)) return 'CC0 1.0 Universal (public domain dedication)';
+  if (/sharealike\s*3\.0/i.test(s) || /by[- ]sa\s*3\.0/i.test(s)) return 'CC BY-SA 3.0';
+  if (/sharealike\s*4\.0/i.test(s) || /by[- ]sa\s*4\.0/i.test(s)) return 'CC BY-SA 4.0';
+  if (/attribution\s*4\.0/i.test(s) || /cc[- ]by\s*4\.0/i.test(s)) return 'CC BY 4.0';
+  if (/attribution\s*3\.0/i.test(s) || /cc[- ]by\s*3\.0/i.test(s)) return 'CC BY 3.0';
+  return s.trim();
+}
+
+/**
+ * Convert one or more verified dry-run stage results into schema-strict
+ * data/schema/commentary.schema.json chapter payloads (additionalProperties: false).
+ * Merges multi-witness records for the same (sthana, adhyaya) deterministically
+ * with sequential non-colliding COM.<CODE>.SS.<ST>.<ADH>.<SEQ> IDs and preserves
+ * witness/siglum/source xml:id provenance inside source_edition and notes.
+ * Excludes mula_only files and non-Sanskrit editorial <note> records (minLength: 1).
+ */
+export function buildLiveCommentaryChapters({
+  results,
+  sourceUrl = 'https://github.com/wujastyk/sushrutaproject',
+  commitSha = '',
+  updatedAt = new Date().toISOString().slice(0, 10),
+} = {}) {
+  const grouped = new Map();
+  const skippedMulaOnly = [];
+  const excludedEditorialNotes = [];
+
+  for (const res of results) {
+    if (!res?.ok) {
+      throw new Error(`Cannot build live shards from blocked dry-run result: ${res?.blocked_reason || 'unknown error'}`);
+    }
+    if (res.file_role === 'mula_only') {
+      skippedMulaOnly.push(res.witness || res.input_file || 'mula_only');
+      continue;
+    }
+
+    const comm = res.commentator;
+    const licShort = canonicalizeCcLicense(res.license_gate?.effective_licence || '');
+    const licOrigin = res.license_gate?.license_origin || 'tei_header';
+    const repoLicSrc = res.license_gate?.repo_license_source || null;
+    const inputBase = res.input_file ? path.basename(res.input_file) : '';
+    const commitSuffix = commitSha ? ` @ ${commitSha}` : '';
+    const licClause =
+      licOrigin === 'repo_opt_in'
+        ? `${licShort} (repo-level notice in ${repoLicSrc || 'upstream index'})`
+        : `${licShort} (per-file TEI <ref type="licence">)`;
+
+    for (const ch of res.chapters || []) {
+      if (ch.status !== 'aligned_dry_run') continue;
+      const key = `${comm.commentator_id}::${ch.sthana}::${ch.adhyaya}`;
+      if (!grouped.has(key)) {
+        grouped.set(key, {
+          commentator: comm,
+          sthana: ch.sthana,
+          sthana_code: ch.sthana_code,
+          adhyaya: ch.adhyaya,
+          licences: new Set(),
+          sources: new Set(),
+          rawRecords: [],
+        });
+      }
+      const bucket = grouped.get(key);
+      bucket.licences.add(licShort);
+      const srcDesc = `${comm.work} (${comm.commentator}), wujastyk/sushrutaproject${commitSuffix}${inputBase ? `/${inputBase}` : ''} [${sourceUrl}], witness ${res.witness || 'unknown'}${res.source_siglum ? ` (siglum ${res.source_siglum})` : ''}, ${licClause}, Copyright (C) Dominik Wujastyk; IAST diplomatic transcription normalized deterministically to Devanāgarī; draft pending print verification.`;
+      bucket.sources.add(srcDesc);
+
+      for (const r of ch.records || []) {
+        if (r.structural_kind === 'note' || !String(r.text_devanagari || '').trim()) {
+          excludedEditorialNotes.push({
+            id: r.id,
+            source_xml_id: r.source_xml_id,
+            witness: r.witness,
+            reason: r.structural_kind === 'note' ? 'non-tika editorial/codicological note' : 'empty text_devanagari',
+          });
+          continue;
+        }
+        bucket.rawRecords.push({
+          ...r,
+          _licShort: licShort,
+          _sourceEdition: srcDesc,
+          _inputBase: inputBase,
+        });
+      }
+    }
+  }
+
+  const chapterFiles = [];
+  for (const bucket of [...grouped.values()].sort((a, b) => a.sthana.localeCompare(b.sthana) || a.adhyaya - b.adhyaya)) {
+    if (bucket.rawRecords.length === 0) continue;
+    const comm = bucket.commentator;
+    const records = bucket.rawRecords.map((r, idx) => {
+      const seq = idx + 1;
+      const id = `COM.${comm.code}.SS.${bucket.sthana_code}.${bucket.adhyaya}.${seq}`;
+      const provParts = [
+        `review_status: draft`,
+        `witness: ${r.witness || 'unknown'}`,
+        r.source_siglum ? `source_siglum: ${r.source_siglum}` : null,
+        r.source_xml_id ? `source_xml_id: ${r.source_xml_id}` : null,
+        `kind: ${r.structural_kind || 'commentary'}`,
+        r._inputBase ? `file: ${r._inputBase}` : null,
+      ].filter(Boolean);
+      const baseNote = String(r.notes || '').trim();
+      const notes = `${provParts.join('; ')}.${baseNote ? ` ${baseNote}` : ''}`;
+      return {
+        id,
+        verse_refs: r.verse_refs,
+        commentator: comm.commentator,
+        work: comm.work,
+        text_iast: r.text_iast,
+        text_devanagari: r.text_devanagari,
+        alignment_confidence: r.alignment_confidence,
+        source_edition: r._sourceEdition,
+        licence: r._licShort,
+        verification_status: 'draft',
+        notes,
+      };
+    });
+
+    const chPadded = String(bucket.adhyaya).padStart(2, '0');
+    const relPath = path.join(bucket.sthana, `chapter-${chPadded}.json`);
+    const doc = {
+      schema_version: '1.0.0',
+      layer: 'commentary',
+      grantha: 'sushruta',
+      grantha_code: 'SS',
+      sthana: bucket.sthana,
+      sthana_code: bucket.sthana_code,
+      adhyaya: bucket.adhyaya,
+      commentator: comm.commentator,
+      commentator_id: comm.commentator_id,
+      work: comm.work,
+      source_edition: [...bucket.sources].join(' | '),
+      licence: [...bucket.licences].sort().join(' / '),
+      verification_status: 'draft',
+      updated_at: updatedAt,
+      records,
+    };
+
+    chapterFiles.push({
+      rel_path: relPath,
+      sthana: bucket.sthana,
+      adhyaya: bucket.adhyaya,
+      record_count: records.length,
+      mapped_count: records.filter((r) => r.verse_refs.length > 0).length,
+      unmapped_count: records.filter((r) => r.verse_refs.length === 0).length,
+      doc,
+    });
+  }
+
+  return { chapterFiles, skippedMulaOnly, excludedEditorialNotes };
+}
+
 export function loadSushrutaIndex({ rootDir = ROOT_DEFAULT } = {}) {
   const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, 'data/manifest.json'), 'utf8'));
   const ss = (manifest.granthas || []).find((g) => g.id === 'sushruta');
@@ -1108,6 +1277,7 @@ export function stageCommentaryDryRun({
     generated_by: 'scripts/import-commentary-tei.mjs',
     retrieval_date: retrievalDate,
     mutated_files: [],
+    input_file: inputPath || null,
     file_role: fileRole,
     skipped_reason: fileRole === 'mula_only' ? 'mula_only_file' : null,
     witness: meta.witness,
@@ -1274,7 +1444,22 @@ export function runSelfTest({ rootDir = ROOT_DEFAULT } = {}) {
   const unsafeSamhita = assertSafeOutputPath(path.join(rootDir, 'data/samhita/sushruta/sutrasthana/chapter-01.json'), { rootDir });
   if (unsafeSamhita.safe) throw new Error('Output guard failed to block write into data/samhita/');
 
-  // 5. Verify IAST->Devanagari helper directly
+  // 5. Verify gated live-write path checks & schema-strict chapter builder
+  const liveSafe = assertSafeLiveCommentaryPath(path.join(rootDir, 'data/commentary/sushruta/gayadasa'), { rootDir });
+  if (!liveSafe.safe) throw new Error('Live path guard failed to allow data/commentary/sushruta/gayadasa');
+  const liveBadSamhita = assertSafeLiveCommentaryPath(path.join(rootDir, 'data/samhita/sushruta/sutrasthana'), { rootDir });
+  if (liveBadSamhita.safe) throw new Error('Live path guard failed to block data/samhita/');
+  const liveBadQbank = assertSafeLiveCommentaryPath(path.join(rootDir, 'data/qbank/aiapget'), { rootDir });
+  if (liveBadQbank.safe) throw new Error('Live path guard failed to block data/qbank/');
+  const liveBuilt = buildLiveCommentaryChapters({ results: [nestedRes], commitSha: 'selftest', updatedAt: '2026-12-30' });
+  if (liveBuilt.chapterFiles.length !== 1 || liveBuilt.chapterFiles[0].doc.verification_status !== 'draft') {
+    throw new Error('Live chapter builder failed draft invariant');
+  }
+  if (!/^COM\.GAY\.SS\.SA\.4\.1$/.test(liveBuilt.chapterFiles[0].doc.records[0].id)) {
+    throw new Error(`Unexpected live record ID: ${liveBuilt.chapterFiles[0].doc.records[0].id}`);
+  }
+
+  // 6. Verify IAST->Devanagari helper directly
   const devaSample = iastToDevanagari('athāto vedotpattiṃ vyākhyāsyāmaḥ ||');
   if (devaSample !== 'अथातो वेदोत्पत्तिं व्याख्यास्यामः॥') {
     throw new Error(`Unexpected IAST->Deva output: "${devaSample}"`);
@@ -1291,31 +1476,38 @@ export function runSelfTest({ rootDir = ROOT_DEFAULT } = {}) {
     license_gate_blocks_gretil_nc: !gretil.allowed && !fullNc.allowed && !fullNd.allowed,
     license_gate_blocks_missing: !missingLic.allowed,
     blocks_data_writes: !unsafePath.safe && !unsafeSamhita.safe,
+    live_gate_checks_ok: liveSafe.safe && !liveBadSamhita.safe && !liveBadQbank.safe,
   };
 }
 
 function parseCliArgs(argv) {
   const args = {
     commentator: null,
-    input: null,
+    inputs: [],
     sourceUrl: '',
+    commitSha: '',
     repoLicense: '',
     repoLicenseSource: '',
     report: null,
+    outDir: null,
     dryRun: true,
     apply: false,
+    confirmLiveImport: false,
     selfTest: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--commentator' && argv[i + 1]) args.commentator = argv[++i].toLowerCase();
-    else if (a === '--input' && argv[i + 1]) args.input = argv[++i];
+    else if (a === '--input' && argv[i + 1]) args.inputs.push(argv[++i]);
     else if (a === '--source-url' && argv[i + 1]) args.sourceUrl = argv[++i];
+    else if (a === '--commit-sha' && argv[i + 1]) args.commitSha = argv[++i];
     else if (a === '--repo-license' && argv[i + 1]) args.repoLicense = argv[++i];
     else if (a === '--repo-license-source' && argv[i + 1]) args.repoLicenseSource = argv[++i];
     else if (a === '--report' && argv[i + 1]) args.report = argv[++i];
+    else if (a === '--out-dir' && argv[i + 1]) args.outDir = argv[++i];
     else if (a === '--dry-run') args.dryRun = true;
     else if (a === '--apply' || a === '--write') args.apply = true;
+    else if (a === '--confirm-live-import') args.confirmLiveImport = true;
     else if (a === '--self-test') args.selfTest = true;
   }
   return args;
@@ -1324,25 +1516,91 @@ function parseCliArgs(argv) {
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const args = parseCliArgs(process.argv.slice(2));
-  if (args.apply) {
+  if (args.apply && !args.confirmLiveImport) {
     console.error(
-      'ERROR: Refusing write/--apply into data/commentary/ or data/samhita/. Use --dry-run (default) with optional --report /tmp/<name>.json.'
+      'ERROR: Refusing live write without explicit --confirm-live-import alongside --apply (and --out-dir strictly inside data/commentary/). Default mode is --dry-run.'
     );
     process.exit(1);
   }
   if (args.selfTest) {
     const res = runSelfTest({ rootDir: ROOT_DEFAULT });
     console.log(
-      `PASS: import-commentary-tei.mjs self-test ok (${res.sushruta_chapters} Suśruta chapters / ${res.sushruta_verses} verses, legacy sha256=${res.idempotency_sha256.slice(0, 12)}, nested sha256=${res.nested_idempotency_sha256.slice(0, 12)}, all 6 parser upgrades & license/path gates enforced).`
+      `PASS: import-commentary-tei.mjs self-test ok (${res.sushruta_chapters} Suśruta chapters / ${res.sushruta_verses} verses, legacy sha256=${res.idempotency_sha256.slice(0, 12)}, nested sha256=${res.nested_idempotency_sha256.slice(0, 12)}, all 6 parser upgrades & license/path/live-write gates enforced).`
     );
     process.exit(0);
   }
-  if (!args.commentator || !args.input) {
+  if (!args.commentator || args.inputs.length === 0) {
     console.error(
-      'Usage: node scripts/import-commentary-tei.mjs --commentator dalhana|gayadasa --input <local.xml|local.txt> [--source-url URL] [--repo-license LIC --repo-license-source FILE] [--dry-run] [--report /tmp/preview.json]\n       node scripts/import-commentary-tei.mjs --self-test'
+      'Usage: node scripts/import-commentary-tei.mjs --commentator dalhana|gayadasa --input <local.xml|local.txt> [--input ...] [--source-url URL] [--commit-sha SHA] [--repo-license LIC --repo-license-source FILE] [--dry-run] [--report /tmp/preview.json]\n' +
+        '       Live write (data/commentary/ only): add --apply --confirm-live-import --out-dir data/commentary/sushruta/<commentator>\n' +
+        '       node scripts/import-commentary-tei.mjs --self-test'
     );
     process.exit(1);
   }
+
+  const sushrutaIndex = loadSushrutaIndex({ rootDir: ROOT_DEFAULT });
+
+  if (args.apply && args.confirmLiveImport) {
+    const liveGuard = assertSafeLiveCommentaryPath(args.outDir, { rootDir: ROOT_DEFAULT });
+    if (!liveGuard.safe) {
+      console.error(`ERROR: ${liveGuard.reason}`);
+      process.exit(1);
+    }
+    const results = [];
+    for (const rawIn of args.inputs) {
+      const inputPath = path.resolve(rawIn);
+      const xml = fs.readFileSync(inputPath, 'utf8');
+      const r = stageCommentaryDryRun({
+        xml,
+        commentatorKey: args.commentator,
+        sourceUrl: args.sourceUrl,
+        inputPath,
+        repoLicense: args.repoLicense,
+        repoLicenseSource: args.repoLicenseSource,
+        sushrutaIndex,
+      });
+      if (!r.ok) {
+        console.error(`ERROR: License gate blocked ${inputPath}: ${r.blocked_reason}`);
+        process.exit(1);
+      }
+      results.push(r);
+    }
+    const { chapterFiles, skippedMulaOnly, excludedEditorialNotes } = buildLiveCommentaryChapters({
+      results,
+      sourceUrl: args.sourceUrl || 'https://github.com/wujastyk/sushrutaproject',
+      commitSha: args.commitSha,
+    });
+    let totalRecords = 0;
+    let totalMapped = 0;
+    let totalUnmapped = 0;
+    for (const cf of chapterFiles) {
+      const dest = path.join(liveGuard.resolved, cf.rel_path);
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, `${JSON.stringify(cf.doc, null, 2)}\n`, 'utf8');
+      totalRecords += cf.record_count;
+      totalMapped += cf.mapped_count;
+      totalUnmapped += cf.unmapped_count;
+      console.log(`WROTE ${path.relative(ROOT_DEFAULT, dest)} (${cf.record_count} draft records: ${cf.mapped_count} mapped, ${cf.unmapped_count} unmapped, 0 verified)`);
+    }
+    console.log(
+      `LIVE IMPORT COMPLETE: ${chapterFiles.length} file(s), ${totalRecords} records (${totalMapped} mapped, ${totalUnmapped} unmapped, 0 verified), skipped_mula_only=${skippedMulaOnly.length}, excluded_editorial_notes=${excludedEditorialNotes.length}.`
+    );
+    if (args.report) {
+      const repGuard = assertSafeOutputPath(args.report, { rootDir: ROOT_DEFAULT });
+      if (!repGuard.safe) {
+        console.error(`ERROR: ${repGuard.reason}`);
+        process.exit(1);
+      }
+      fs.mkdirSync(path.dirname(repGuard.resolved), { recursive: true });
+      fs.writeFileSync(
+        repGuard.resolved,
+        `${JSON.stringify({ mode: 'live-apply', files: chapterFiles.map((c) => ({ path: c.rel_path, record_count: c.record_count, mapped_count: c.mapped_count, unmapped_count: c.unmapped_count })), totalRecords, totalMapped, totalUnmapped, verified: 0, skippedMulaOnly, excludedEditorialNotes }, null, 2)}\n`,
+        'utf8'
+      );
+    }
+    process.exit(0);
+  }
+
   if (args.report) {
     const guard = assertSafeOutputPath(args.report, { rootDir: ROOT_DEFAULT });
     if (!guard.safe) {
@@ -1351,9 +1609,8 @@ if (isMain) {
     }
   }
 
-  const inputPath = path.resolve(args.input);
+  const inputPath = path.resolve(args.inputs[0]);
   const xml = fs.readFileSync(inputPath, 'utf8');
-  const sushrutaIndex = loadSushrutaIndex({ rootDir: ROOT_DEFAULT });
   const result = stageCommentaryDryRun({
     xml,
     commentatorKey: args.commentator,

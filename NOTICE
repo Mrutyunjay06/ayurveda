@@ -154,10 +154,11 @@ and licence notes (full matrix: docs/LICENSING.md):
     1973 printed edition upstream, edition-rights flagged.
     License: CC BY-SA 4.0 (transcription layer).
 
-Classical Commentary Layer (data/commentary/) — 494 Files, 15,324 Records (All Draft, 0 Verified)
+Classical Commentary Layer (data/commentary/) — 499 Files, 15,412 Records (All Draft, 0 Verified)
 -------------------------------------------------------------------------------------------------
-Separate layer, not counted in mula totals. Source: Sushruta Project eTexts
-TEI headers declaring CC0 1.0 Universal (public domain dedication):
+Separate layer, not counted in mula totals.
+Sources:
+(A) Sushruta Project eTexts TEI headers declaring CC0 1.0 Universal (public domain dedication):
 - Charaka Samhita: Cakrapanidatta Ayurvedadipika (120 ch, 3,440 records;
   carakasamhita-full.xml, e-Caraka NIIMH/CCRAS, Acharya 1941).
 - Ashtanga Hridaya: Arunadatta Sarvangasundara (120 ch, 5,797 records) +
@@ -169,6 +170,13 @@ TEI headers declaring CC0 1.0 Universal (public domain dedication):
 - Sharangadhara Samhita: Adhamalla Dipika (934) + Kashirama Gudharthadipika
   (884) + 2 unattributed records (32 ch, 1,820 records;
   sarngadharasamhita-full.xml, CCRAS; no print editor/year in TEI header).
+(B) The Suśruta Project repository (https://github.com/wujastyk/sushrutaproject @
+a070d02c3966c5842fb950d4e7ea23032e754c13), Copyright (C) Dominik Wujastyk 2020-2026:
+- Sushruta Samhita: Gayadāsa Nyāyacandrikā Pañjikā (5 ch: SU 1, 2, 6 and SA 1, 4;
+  88 draft records — 71 mapped, 17 unmapped; witnesses B, C, NC-prov, J).
+  Licenses: CC BY-SA 4.0 (per start-gayadasa.txt for diplomatic witness files)
+  and CC BY-SA 3.0 (per TEI header <ref type="licence"> in
+  provisional-edition_nyayacandrika_sarirasthana.txt). Attribution + ShareAlike apply.
 
 Question Bank (data/qbank/) — 139 Shards, 13,579 Items (All Unverified, 0 Verified)
 -----------------------------------------------------------------------------------

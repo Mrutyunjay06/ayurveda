@@ -10,11 +10,24 @@
     "Q.AIAPGET.2017.240::RK.RA.7.11",
     "Q.AIAPGET.2017.241::SY.AD.65.13",
     "Q.AIAPGET.2017.244::KS.KH.25.3",
+    "Q.AIAPGET.2017.244::KS.SI.4.2-1",
     "Q.AIAPGET.2017.245::KS.KA.6.80",
     "Q.AIAPGET.2017.248::KS.KH.13.20",
     "Q.AIAPGET.2017.252::KS.VI.2.9-1",
     "Q.AIAPGET.2017.254::KS.KH.13.20",
     "Q.AIAPGET.2017.255::KS.KH.13.20",
+    "Q.AIAPGET.2017.259::KS.KA.6.8",
+    "Q.AIAPGET.2017.260::KS.CI.16.9",
+    "Q.AIAPGET.2017.267::SS.SU.46.530",
+    "Q.AIAPGET.2017.269::BP.NI.2.54",
+    "Q.AIAPGET.2017.271::BH.CI.23.8",
+    "Q.AIAPGET.2017.272::AH.CI.1.144",
+    "Q.AIAPGET.2017.278::CS.SU.5.42",
+    "Q.AIAPGET.2017.288::RH.AV.17.1",
+    "Q.AIAPGET.2017.295::AH.NI.15.49",
+    "Q.AIAPGET.2018.13::CS.SU.5.42",
+    "Q.AIAPGET.2018.15::AH.CI.6.50",
+    "Q.AIAPGET.2018.17::KS.SU.28.6-22",
     "Q.AIAPGET.2019.44925616580",
     "Q.AIAPGET.2019.44925616590",
     "Q.AIAPGET.2019.44925616625",
@@ -534,6 +547,62 @@
         "ref": "AH.UT.2.23",
         "confidence": "high",
         "basis": "batch3 reviewed 2026-12-30: Ksheeralasaka described in AH Uttaratantra Balaroga."
+      }
+    ],
+    "Q.AIAPGET.2017.259": [
+      {
+        "ref": "KS.KA.6.38",
+        "confidence": "high",
+        "basis": "batch4 reviewed 2026-12-30: durdhara nama sa jneya sughora jataharini (KS.KA.6.38; competing KS.KA.6.8 denied)."
+      }
+    ],
+    "Q.AIAPGET.2017.268": [
+      {
+        "ref": "SS.SU.21.3",
+        "confidence": "high",
+        "basis": "batch4 reviewed 2026-12-30: vatapittashleshmana eva ... tristhunam ahureke (Sushruta Sutrasthana)."
+      }
+    ],
+    "Q.AIAPGET.2017.270": [
+      {
+        "ref": "AH.SU.12.13",
+        "confidence": "high",
+        "basis": "batch4 reviewed 2026-12-30: amashayashrayam pittam ranjakam rasaranjanat (Vagbhata)."
+      }
+    ],
+    "Q.AIAPGET.2017.276": [
+      {
+        "ref": "AN.VA.1.31",
+        "confidence": "high",
+        "basis": "batch4 reviewed 2026-12-30: pippali magadhi krishna ... upakulya synonym verse."
+      }
+    ],
+    "Q.AIAPGET.2017.281": [
+      {
+        "ref": "RR.AD.9.24",
+        "confidence": "high",
+        "basis": "batch4 reviewed 2026-12-30: yantram vidyadharam jneyam sthalidvitayasamputat (RRS)."
+      }
+    ],
+    "Q.AIAPGET.2017.285": [
+      {
+        "ref": "RR.AD.3.155",
+        "confidence": "high",
+        "basis": "batch4 reviewed 2026-12-30: sadalam pitavarnam ca bhaved gurjaramandale -> mriddarashringaka (RRS)."
+      }
+    ],
+    "Q.AIAPGET.2017.287": [
+      {
+        "ref": "BP.PA.2.41",
+        "confidence": "high",
+        "basis": "batch4 reviewed 2026-12-30: sthiratvam pidite mudra gandhavarnarasodbhavah (avaleha siddhi)."
+      }
+    ],
+    "Q.AIAPGET.2018.7": [
+      {
+        "ref": "CS.SU.30.44",
+        "confidence": "high",
+        "basis": "batch4 reviewed 2026-12-30: aushadha-svastha-nirdesha-kalpana-roga-yojanah chatushka enumeration."
       }
     ],
     "Q.AIAPGET.2019.44925616624": [
@@ -1917,5 +1986,5 @@
       }
     ]
   },
-  "notes": "Reviewed overrides for scripts/link-pyq-verses.py. deny: question ids where the automatic candidate was reviewed and rejected (wrong verse/chapter or fact not in the verse). force: hand-verified links against canonical mūla text (33 questions added in v3.39.0 pass, incl. 28 in AIAPGET 2021). 2026-12-28 expansion: 470 lexical/commentary candidates manually reviewed against mula, 156 accepted as force, 314 rejected added to deny. 2026-12-30 Batch 3 triage (57 reviewed: 7 direct_* + first 50 AIAPGET/UPSC MO): 14 accepted added to force (incl. 3 KS.*), 16 rejected added as (qid, ref) deny pairs (preserving all 462 legacy bare qid entries), 27 deferred; Trikatu key status logged in docs/reports/pyq-batch3-triage-log.md."
+  "notes": "Reviewed overrides for scripts/link-pyq-verses.py. deny: question ids where the automatic candidate was reviewed and rejected (wrong verse/chapter or fact not in the verse). force: hand-verified links against canonical mūla text (33 questions added in v3.39.0 pass, incl. 28 in AIAPGET 2021). 2026-12-28 expansion: 470 lexical/commentary candidates manually reviewed against mula, 156 accepted as force, 314 rejected added to deny. 2026-12-30 Batch 3 triage (57 reviewed: 7 direct_* + first 50 AIAPGET/UPSC MO): 14 accepted added to force (incl. 3 KS.*), 16 rejected added as (qid, ref) deny pairs (preserving all 462 legacy bare qid entries), 27 deferred; Trikatu key status logged in docs/reports/pyq-batch3-triage-log.md. 2026-12-30 Batch 4 triage (Part 1 quarantine + 50 AIAPGET items): 8 accepted added to force (incl. KS.KA.6.38), 13 rejected added as (qid, ref) deny pairs (incl. Q.AIAPGET.2017.244::KS.SI.4.2-1 and competing KS.KA.6.8; preserving all legacy & Batch 3 entries); 31 deferred (incl. Q.AIAPGET.2018.8 CS.SU.16.27 pending stem restoration)."
 }

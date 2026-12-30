@@ -174,5 +174,49 @@ To measure true importable coverage without modifying `scripts/import-commentary
 
 - Zero edits made to `data/samhita/`, `data/commentary/`, `data/qbank/`, `data/dravya/`, `assets/`, `sw.js`, `index.html`, or `scripts/pyq-verse-link-overrides.json`.
 - Zero downloads from GRETIL or login-gated portals.
-- `/tmp/sushrutaproject` and `/tmp/gayadasa-runs/` reside strictly outside the repository working tree.
+- `/tmp/sushrutaproject`, `/tmp/gayadasa-runs/`, and `/tmp/gayadasa-v2/` reside strictly outside the repository working tree.
 - `pyq_occurrences` untouched; `0` `"verified"` items; `APP_VERSION` remains `3.50.15`.
+
+---
+
+## 8. Post-Upgrade Dry-Run Results (`feat/sushruta-tei-parser-upgrades`)
+
+All **6** parser adjustments from Section 6 are now implemented in `scripts/import-commentary-tei.mjs` (strict `--dry-run` only; `--apply`/`--write` and writes under `data/` remain hard-refused).
+
+### 8.1 License Gate & Safety Checks Verified Live
+- `provisional-edition_nyayacandrika_sarirasthana.txt` **PASSES with zero `--repo-license` flag** (nested `<ref type="licence" target="http://creativecommons.org/licenses/by-sa/3.0/">` + full-form `"Creative Commons Attribution-ShareAlike 3.0 Unported License."`).
+- `anup-4389_nyayacandrika_sutrasthana-2.txt` (no per-file `<availability>`) is **hard-BLOCKED** without `--repo-license`, and **PASSES** with explicit opt-in `--repo-license "Creative Commons BY-SA 4.0" --repo-license-source "start-gayadasa.txt"`.
+- `node scripts/import-commentary-tei.mjs --apply` is **refused** (exit code `1`).
+
+### 8.2 Double-Pass Dry-Run Table (`/tmp/gayadasa-v2/`)
+
+| File | Role | Witness / Siglum | License Origin | Records (comm / struct) | Mapped / Unmapped | Unique Verses | *Mūla* Skipped | Verified | Idempotency SHA-256 (12) | File SHA-256 (12, identical x2) |
+| --- | --- | :---: | :---: | :---: | :---: | ---: | ---: | ---: | :---: | :---: |
+| `anup-4389_nyayacandrika_sutrasthana-1.txt` | `untagged_commentary_draft` | `B` / `B1-1` | `repo_opt_in` | `16` (`0 / 16`) | `0 / 16` | 0 | 0 | 0 | `57f6751d68ca` | `1352d9a93f32` |
+| `anup-4389_nyayacandrika_sutrasthana-2.txt` | `commentary` | `B` / `B1-2` | `repo_opt_in` | `8` (`8 / 0`) | `8 / 0` | 8 | 0 | 0 | `10a46af2aa41` | `8125eda95f99` |
+| `anup-4389_nyayacandrika_sutrasthana-6.txt` | `commentary` | `B` / `C1.6` | `repo_opt_in` | `19` (`18 / 1`) | `18 / 1` | 18 | 0 | 0 | `3a8aff672bda` | `14a718f2e8e6` |
+| `cul-add-2491_nyayacandrika_sarirasthana-1.txt` | `commentary` | `C` / `C31` | `repo_opt_in` | `3` (`2 / 1`) | `2 / 1` | 2 | 0 | 0 | `40d505defb07` | `67c27ed974db` |
+| `cul-add-2491_nyayacandrika_sarirasthana-4.txt` | `commentary` | `C` / `C3.4` | `repo_opt_in` | `39` (`39 / 0`) | `39 / 0` | 83 | 0 | 0 | `19b4dec0239a` | `86f39b687360` |
+| `provisional-edition_nyayacandrika_sarirasthana.txt` | `commentary` | `NC-prov` / `NC` | `tei_header` | `3` (`3 / 0`) | `3 / 0` | 2 *(overlap)* | 0 | 0 | `6d3513aa70d9` | `bbcab9478f1c` |
+| `rori-bikaner-5157_kalpasthana-1.txt` | `mula_only` | `BR` / `BR` | `repo_opt_in` | `0` (`0 / 0`) | `0 / 0` | 0 | 63 *(+3 empty)* | 0 | `9fb370c450e5` | `22ffa2258444` |
+| `rori-jaipur-6838_nyayacandrika_sarirasthana-4.txt` | `mixed_mula_and_commentary` | `J` / `J` | `repo_opt_in` | `1` (`1 / 0`) | `1 / 0` | 19 *(overlap)* | 23 | 0 | `3d4f5e2d64f6` | `87bd675d754e` |
+| `nyayacandrika_sutrasthana.txt` *(root dup)* | `commentary` | `B` / `B` | `repo_opt_in` | `8` (`8 / 0`) | `8 / 0` | 8 *(dup SU 2)* | 0 | 0 | `f1a2dc01a9db` | `8ad22eb9efe0` |
+
+### 8.3 Reconciliation vs. Initial `xml:id` Regex Count (`85 / 140` -> `71 / 111` Non-Empty)
+- **Exact accounting:** `71` non-empty commentary units + `14` **empty self-closing `<l xml:id="..."/>` placeholders** = **`85`** `xml:id`s from Section 5:
+  - `anup-4389_nyayacandrika_sutrasthana-6.txt`: `3` empty placeholders (`G.1.6.17`, `G.1.6.18`, `G.1.6.21-36` — the empty range accounts for 16 IDs, yielding `18` real commentary units / `18` unique `SU 6` verses).
+  - `cul-add-2491_nyayacandrika_sarirasthana-4.txt`: `11` empty placeholders (`NC.3.4.9`, `NC.3.4.11`, `NC.3.4.47`–`NC.3.4.55`, yielding `39` real commentary units / `83` unique `SA 4` verses).
+  - `rori-bikaner-5157_kalpasthana-1.txt`: `3` empty self-closing *mūla* placeholders (`SS.5.1.9`, `SS.5.1.10`, `SS.5.1.11`) alongside `63` skipped non-empty *mūla* lines.
+- **Total across `gayadasa/` (excluding root duplicate):**
+  - **`71`** mapped non-empty commentary units (`8 + 18 + 2 + 39 + 3 + 1`, with `3` `NC-prov` and `1` `J` overlapping `C`)
+  - **`18`** unmapped structural draft records (`16` untagged `SU 1` lines + `G.1.6.38.trailer` + `G.3.1.1.note` English editorial note with `text_devanagari: ""`)
+  - **`89`** total staged draft records (`0` `"verified"`)
+  - **`111`** unique Suśruta *mūla* verses covered (`SU: 26`, `SA: 85`, `NI/CI/KA/UT: 0`)
+  - **`86`** *mūla* blocks skipped (`63` in `BR` + `23` in `J`)
+
+### 8.4 Spot-Checked Diplomatic Cleanup & Deterministic Devanāgarī
+- `COM.GAY.SS.SA.4.C.NC.3.4.1a` (`<subst><del>ka</del><add>va</add></subst>`, `<mod><del>na</del><add>nā</add></mod>`):
+  - IAST: `garbhāvakrāṃtiśārīrānaṃtaraṃ garbhavyākaraṇasyocitatvāt| vyākaraṇaṃ vivaraṇaṃ| tat śukraśoṇitaṃ garbhāśayagataṃ prāṇināṃ garbhaḥ||`
+  - DEVA: `गर्भावक्रांतिशारीरानंतरं गर्भव्याकरणस्योचितत्वात्। व्याकरणं विवरणं। तत् शुक्रशोणितं गर्भाशयगतं प्राणिनां गर्भः॥`
+- `COM.GAY.SS.SA.4.NC-prov.NC.3.4.1a`: standalone `<sic>tat</sic>` retained verbatim; `<anchor/>` removed cleanly with zero stray spaces.
+

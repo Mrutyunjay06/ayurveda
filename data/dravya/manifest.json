@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "scripts/build-dravya-manifest.mjs",
+  "notes": "Dravya foundation manifest (Triphala pilot). Images are excluded from default SW precache; mentions remain sharded placeholders.",
+  "totals": {
+    "entities": 3,
+    "sources": 5,
+    "media_items": 0,
+    "mentions_shards": 0,
+    "draft": 3,
+    "reviewed": 0,
+    "disputed": 0,
+    "verified": 0
+  },
+  "files": {
+    "sources": "sources.json",
+    "index": "index.json",
+    "aliases": "aliases.json",
+    "media_manifest": "media/manifest.json",
+    "mentions_manifest": "mentions/manifest.json"
+  },
+  "shards": [
+    {
+      "id": "DR.AMALAKI",
+      "slug": "amalaki",
+      "path": "shards/amalaki.json",
+      "sha256": "386ce05d196d1bed7313b3bf1fd7e411a2ff4ad64b0d44521e88320e20348131",
+      "bytes": 1051,
+      "review_status": "draft",
+      "record_kind": "dravya_seed",
+      "property_count": 0,
+      "reference_count": 0,
+      "pyq_count": 0
+    },
+    {
+      "id": "DR.HARITAKI",
+      "slug": "haritaki",
+      "path": "shards/haritaki.json",
+      "sha256": "b5e05132984d17ea5af55109a372d3cc61008e932ce576dee67bd8b596e89ec5",
+      "bytes": 1058,
+      "review_status": "draft",
+      "record_kind": "dravya_seed",
+      "property_count": 0,
+      "reference_count": 0,
+      "pyq_count": 0
+    },
+    {
+      "id": "DR.VIBHITAKI",
+      "slug": "vibhitaki",
+      "path": "shards/vibhitaki.json",
+      "sha256": "0d61ae65f6048aa0d077359bdd982824e4e87068f75f0bafecc86ce1e57fac9e",
+      "bytes": 1065,
+      "review_status": "draft",
+      "record_kind": "dravya_seed",
+      "property_count": 0,
+      "reference_count": 0,
+      "pyq_count": 0
+    }
+  ]
+}

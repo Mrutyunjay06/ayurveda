@@ -943,3 +943,242 @@
   }
 }
 
+/* ---- Dravya Foundation (#dravya & Context Drawer entry) ---- */
+.ctx-drawer-foot {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.ctx-dravya-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  padding: 0.25rem 0.45rem;
+  border-radius: var(--radius-sm);
+}
+
+.ctx-dravya-link:hover,
+.ctx-dravya-link:focus-visible {
+  background: var(--surface-alt, var(--surface));
+  color: var(--ink);
+}
+
+.dravya-view {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0.9rem 1rem 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.dravya-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dravya-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.dravya-title {
+  margin: 0;
+  font-family: var(--font-shloka);
+  font-size: 1.55rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.dravya-iast {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+}
+
+.dravya-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.dravya-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dravya-list-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.dravya-list-card:hover,
+.dravya-list-card:focus-visible {
+  border-color: var(--accent-border);
+}
+
+.dravya-list-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.dravya-deva {
+  font-family: var(--font-shloka);
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.dravya-section {
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dravya-section-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.dravya-subblock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dravya-kv-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+}
+
+.dravya-prop-grid {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dravya-prop-row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--hairline);
+  align-items: baseline;
+}
+
+.dravya-prop-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.dravya-prop-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+
+.dravya-prop-row dd {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.dravya-source-pill {
+  display: inline-block;
+  padding: 0.08rem 0.35rem;
+  border-radius: 4px;
+  border: 1px solid var(--hairline);
+  font-size: 0.68rem;
+  color: var(--ink-secondary);
+}
+
+.dravya-media-card {
+  margin: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.dravya-thumb {
+  display: block;
+  width: 100%;
+  max-height: 16rem;
+  object-fit: cover;
+}
+
+.dravya-media-caption {
+  padding: 0.45rem 0.7rem;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.dravya-media-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px dashed var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.dravya-media-fallback-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.dravya-media-fallback-copy strong {
+  color: var(--ink);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 480px) {
+  .dravya-prop-row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+

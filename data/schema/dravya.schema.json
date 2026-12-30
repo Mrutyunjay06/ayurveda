@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ayurveda-corpus.local/schema/dravya.schema.json",
+  "title": "Ayurveda Dravya Entity Shard",
+  "description": "Structured Dravya record separating identity, names, sourced botanical assertions, per-property dravya_guna entries, independent review status, and canonical verse/PYQ pointers (zero duplicated shloka or question bodies).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "identity",
+    "names",
+    "botanical_identifications",
+    "dravya_guna",
+    "review",
+    "references",
+    "pyq_ids"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "identity": {
+      "type": "object",
+      "required": [
+        "id",
+        "slug",
+        "canonical_name_sa_deva",
+        "canonical_name_iast",
+        "common_name_en",
+        "entity_type",
+        "record_kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^DR\\.[A-Z0-9-]+$" },
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "canonical_name_sa_deva": { "type": "string", "minLength": 1 },
+        "canonical_name_iast": { "type": "string", "minLength": 1 },
+        "common_name_en": { "type": ["string", "null"] },
+        "entity_type": {
+          "type": "string",
+          "enum": ["plant", "mineral", "metal", "animal", "formulation_ingredient", "other"]
+        },
+        "record_kind": {
+          "type": "string",
+          "enum": ["dravya_seed", "dravya_entry"]
+        }
+      }
+    },
+    "names": {
+      "type": "object",
+      "required": [
+        "sanskrit_synonyms",
+        "regional_names",
+        "english_names",
+        "pharmacological_synonyms"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sanskrit_synonyms": { "$ref": "#/$defs/sourcedNameList" },
+        "regional_names": { "$ref": "#/$defs/sourcedNameList" },
+        "english_names": { "$ref": "#/$defs/sourcedNameList" },
+        "pharmacological_synonyms": { "$ref": "#/$defs/sourcedNameList" }
+      }
+    },
+    "botanical_identifications": {
+      "type": "array",
+      "description": "Sourced botanical identification assertions — never hardcoded taxonomic equivalence.",
+      "items": {
+        "type": "object",
+        "required": ["latin_name", "source_ids", "review"],
+        "additionalProperties": false,
+        "properties": {
+          "latin_name": { "type": "string", "minLength": 1 },
+          "authority": { "type": ["string", "null"] },
+          "family": { "type": ["string", "null"] },
+          "part_basis": { "type": ["string", "null"] },
+          "rank": { "type": ["string", "null"], "enum": ["primary", "alternative", "historical", "disputed", null] },
+          "source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/sourceId" }
+          },
+          "verse_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/shlokaRef" }
+          },
+          "review": { "$ref": "#/$defs/reviewState" },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "dravya_guna": {
+      "type": "object",
+      "required": [
+        "rasa",
+        "dominant_rasa",
+        "guna",
+        "virya",
+        "vipaka",
+        "karma",
+        "prayojya_anga"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rasa": { "$ref": "#/$defs/propertyAssertionList" },
+        "dominant_rasa": { "$ref": "#/$defs/propertyAssertionList" },
+        "guna": { "$ref": "#/$defs/propertyAssertionList" },
+        "virya": { "$ref": "#/$defs/propertyAssertionList" },
+        "vipaka": { "$ref": "#/$defs/propertyAssertionList" },
+        "karma": { "$ref": "#/$defs/propertyAssertionList" },
+        "prayojya_anga": { "$ref": "#/$defs/propertyAssertionList" }
+      }
+    },
+    "review": { "$ref": "#/$defs/reviewState" },
+    "references": {
+      "type": "array",
+      "description": "Canonical corpus verse pointers only (zero duplicated shloka text).",
+      "items": {
+        "type": "object",
+        "required": ["ref"],
+        "additionalProperties": false,
+        "properties": {
+          "ref": { "$ref": "#/$defs/shlokaRef" },
+          "role": {
+            "type": "string",
+            "enum": ["primary", "parallel", "commentary", "mention", "other"]
+          },
+          "source_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/sourceId" }
+          },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "pyq_ids": {
+      "type": "array",
+      "description": "Canonical Q-Bank question ID pointers only (zero duplicated prompts/options).",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^Q\\.[A-Z0-9-]+\\.[A-Z0-9.-]+$" }
+    },
+    "media_ref": { "type": ["string", "null"] },
+    "taxonomy_ref": { "type": ["string", "null"] },
+    "notes": { "type": ["string", "null"] }
+  },
+  "$defs": {
+    "sourceId": {
+      "type": "string",
+      "pattern": "^SRC\\.[A-Z0-9._-]+$"
+    },
+    "shlokaRef": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}\\.[A-Z0-9]{2}\\.[0-9]+\\.[0-9]+(-[0-9]+)?$"
+    },
+    "reviewState": {
+      "type": "object",
+      "required": ["status", "reviewer", "reviewed_at", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "string", "enum": ["draft", "reviewed", "disputed", "verified"] },
+        "reviewer": { "type": ["string", "null"] },
+        "reviewed_at": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "sourcedNameList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["value", "source_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "value": { "type": "string", "minLength": 1 },
+          "script": { "type": ["string", "null"] },
+          "language": { "type": ["string", "null"] },
+          "source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/sourceId" }
+          },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "propertyAssertionList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["value", "source_ids", "verse_refs", "review"],
+        "additionalProperties": false,
+        "properties": {
+          "value": { "type": "string", "minLength": 1 },
+          "qualifier": { "type": ["string", "null"] },
+          "scope_note": { "type": ["string", "null"] },
+          "source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/sourceId" }
+          },
+          "verse_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/shlokaRef" }
+          },
+          "review": { "$ref": "#/$defs/reviewState" }
+        }
+      }
+    }
+  }
+}

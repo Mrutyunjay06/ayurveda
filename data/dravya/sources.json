@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-30T00:00:00Z",
+  "notes": "Reusable source registry for Dravya shards, taxonomy records, and media attributions. Entries match docs/LICENSING.md or are marked explicitly as pending citation placeholders.",
+  "sources": [
+    {
+      "id": "SRC.SARIT.CS.CCBYSA3",
+      "publisher_or_author": "SARIT (Search and Retrieval of Indic Texts)",
+      "title_edition": "Carakasamhita (carakasamhita.xml, based on Y. T. Acharya NSP 1941 ed.)",
+      "year": 2018,
+      "monograph_page_chapter_ref": "data/samhita/charaka/ (120 chapters)",
+      "source_type": "internal_corpus",
+      "licence_attribution": "PD mula + CC BY-SA 3.0 (SARIT TEI)",
+      "url_or_doi": "https://github.com/sarit/SARIT-corpus",
+      "retrieval_date": null,
+      "redistribution_allowed": true,
+      "notes": "Bundled locally in data/samhita/charaka/ as draft (0 verified)."
+    },
+    {
+      "id": "SRC.SARIT.SS.CCBYSA3",
+      "publisher_or_author": "SARIT (Yamashita & Muroya)",
+      "title_edition": "Susrutasamhita (susrutasamhita.xml, Acharya NSP 1931/1938 ed.)",
+      "year": 2018,
+      "monograph_page_chapter_ref": "data/samhita/sushruta/ (186 chapters)",
+      "source_type": "internal_corpus",
+      "licence_attribution": "PD mula + CC BY-SA 3.0 (SARIT TEI)",
+      "url_or_doi": "https://github.com/sarit/SARIT-corpus",
+      "retrieval_date": null,
+      "redistribution_allowed": true,
+      "notes": "Bundled locally in data/samhita/sushruta/ as draft (0 verified)."
+    },
+    {
+      "id": "SRC.SARIT.AH.CCBYSA3",
+      "publisher_or_author": "SARIT (Das & Emmerick)",
+      "title_edition": "Astangahrdayasamhita (astangahrdayasamhita.xml)",
+      "year": 2018,
+      "monograph_page_chapter_ref": "data/samhita/ashtanga-hridaya/ (120 chapters)",
+      "source_type": "internal_corpus",
+      "licence_attribution": "PD mula + CC BY-SA 3.0 (SARIT TEI)",
+      "url_or_doi": "https://github.com/sarit/SARIT-corpus",
+      "retrieval_date": null,
+      "redistribution_allowed": true,
+      "notes": "Cross-checked against Sushruta Project eTexts CC0 Kunte et al. 1939; bundled as draft (0 verified)."
+    },
+    {
+      "id": "SRC.WIKISOURCE.BP.CCBYSA4",
+      "publisher_or_author": "Sanskrit Wikisource contributors",
+      "title_edition": "Bhavaprakasha Nighantu (ed. Brahmashankar Mishra, 1969)",
+      "year": 1969,
+      "monograph_page_chapter_ref": "data/samhita/bhavaprakasha/ (24 vargas, Nighantu only)",
+      "source_type": "internal_corpus",
+      "licence_attribution": "CC BY-SA 4.0 (Sanskrit Wikisource; no scan backing)",
+      "url_or_doi": "https://sa.wikisource.org",
+      "retrieval_date": null,
+      "redistribution_allowed": true,
+      "notes": "Bundled locally in data/samhita/bhavaprakasha/ as draft (0 verified)."
+    },
+    {
+      "id": "SRC.API.PENDING",
+      "publisher_or_author": "Pharmacopoeia Commission for Indian Medicine & Homoeopathy / Ministry of AYUSH (pending citation)",
+      "title_edition": "Ayurvedic Pharmacopoeia of India (edition/volume/monograph pending)",
+      "year": null,
+      "monograph_page_chapter_ref": "pending monograph/page ref",
+      "source_type": "pharmacopoeia",
+      "licence_attribution": "Rights/redistribution check pending — do not copy monograph prose",
+      "url_or_doi": null,
+      "retrieval_date": null,
+      "redistribution_allowed": false,
+      "notes": "Placeholder only; attach exact edition, volume, monograph number, page, and retrieval_date before citing any property value."
+    }
+  ]
+}

@@ -470,5 +470,8 @@ export function renderContextDrawerInnerHtml({
     <div class="ctx-tablist" role="tablist" aria-label="Verse context tabs">${tabsHtml}</div>
     <div class="ctx-drawer-body" id="ctx-panel-${tab}" role="tabpanel" aria-labelledby="ctx-tab-${tab}">
       ${panelHtml}
+    </div>
+    <div class="ctx-drawer-foot">
+      <a class="ctx-dravya-link" href="#dravya" data-ctx-open-dravya="1">Dravya Index <span class="badge draft">pilot</span></a>
     </div>`;
 }

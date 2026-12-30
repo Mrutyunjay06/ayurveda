@@ -265,6 +265,24 @@ def main():
             page.wait_for_selector("#reader-context-drawer[hidden]", state="attached")
             print("PASS  Stage 3 collapsible Reader Context Drawer (4 tabs, SR persistence, Escape close)")
 
+            # 4a-quater) Dravya foundation (#dravya index & #dravya/amalaki detail, zero external requests, history preserved)
+            page.locator("#btn-context-drawer").click()
+            page.wait_for_selector('[data-ctx-open-dravya="1"]')
+            page.locator('[data-ctx-open-dravya="1"]').click()
+            page.wait_for_selector(".dravya-list-card")
+            assert page.locator(".dravya-list-card").count() == 3
+            page.locator('a[href="#dravya/amalaki"]').click()
+            page.wait_for_selector(".dravya-prop-grid")
+            assert "आमलकी" in page.locator(".dravya-title").inner_text()
+            assert "Text-first mode" in page.locator(".dravya-media-fallback").inner_text()
+            page.locator('[data-dravya-media-pack="amalaki"]').click()
+            page.wait_for_function("() => document.querySelector('#toast')?.textContent.includes('media pack')")
+            page.go_back(wait_until="domcontentloaded")
+            page.wait_for_selector(".dravya-list-card")
+            page.go_back(wait_until="domcontentloaded")
+            page.wait_for_selector('[data-verse-id="CS.SU.1.1"]')
+            print("PASS  Dravya foundation (#dravya, #dravya/amalaki, text-first fallback, history back)")
+
 
             # 4b) IAST toggle (AH.SU.3.1): default off = Devanagari only,
             # on shows verse + tika IAST, persists across reload/chapter

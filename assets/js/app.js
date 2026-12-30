@@ -70,6 +70,7 @@ import {
   isolateDandaHtml,
   spaceCompoundBoundaries,
 } from './reader-drawer.js';
+import { parseDravyaHash, renderDravyaRoute } from './dravya-view.js';
 import { loadAllQuestions } from './qbank.js';
 import { ICONS } from './ui-icons.js';
 import { registerServiceWorker, activateWaitingWorker } from './sw-register.js';
@@ -200,6 +201,8 @@ function navigate(hash) {
 }
 
 function parseRoute() {
+  const dravyaRoute = parseDravyaHash(window.location.hash);
+  if (dravyaRoute) return dravyaRoute;
   const raw = (window.location.hash || '#/library').replace(/^#\/?/, '');
   const parts = raw.split('/').filter(Boolean);
   if (parts.length === 0 || parts[0] === 'library') return { view: 'library' };
@@ -1275,6 +1278,9 @@ async function renderContextDrawer() {
 
   // Wire drawer controls
   ctxDrawerEl.querySelector('#btn-ctx-close')?.addEventListener('click', closeContextDrawer);
+  ctxDrawerEl.querySelector('[data-ctx-open-dravya]')?.addEventListener('click', () => {
+    closeContextDrawer();
+  });
   ctxDrawerEl.querySelectorAll('[data-ctx-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.contextDrawerTab = normalizeContextTab(btn.dataset.ctxTab);
@@ -2793,6 +2799,18 @@ async function renderRoute() {
             meta: state.recents[0].title_en || 'Resume study',
           }
         : { hash: '#/read/charaka/sutrasthana/1', id: 'CS.SU.1', meta: 'Begin Sutrasthana Ch. 1' },
+    });
+  } else if (route.view === 'dravya') {
+    setActiveNav('library');
+    await renderDravyaRoute({
+      appEl,
+      slug: route.slug,
+      navigate,
+      showToast,
+      renderStatusStrip,
+      wireStatusStrip,
+      isOffline: state.isOffline,
+      isActive: () => seq === routeRenderSeq && parseRoute().view === 'dravya',
     });
   } else if (route.view === 'bookmarks') await renderSaved();
   else if (route.view === 'notes') await renderNotes();

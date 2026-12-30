@@ -1,8 +1,408 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-30T00:00:00Z",
-  "status": "placeholder",
+  "generated_by": "scripts/build-dravya-index.mjs",
+  "status": "candidates_pending_review",
+  "review_status": "pending",
   "auto_linked": false,
-  "policy": "Sharded mentions layout only — do not create a monolithic mentions.json and do not mutate data/samhita/ or data/commentary/ automatically. Populate per-grantha or per-dravya mention shards only after human review.",
-  "shards": []
+  "policy": "Candidate mentions only — strictly unlinked (auto_linked=false, review_status=\"pending\"). No monolithic mentions.json; zero mutations to data/samhita/, data/commentary/, data/qbank/, or data/dravya/shards/. Short homograph \"amla/अम्ल\" (sour taste) is intentionally excluded.",
+  "totals": {
+    "shards": 23,
+    "corpus_mentions": 1560,
+    "qbank_mentions": 151,
+    "total_mentions": 1711,
+    "ambiguous_mentions": 1539,
+    "mismatches": 0,
+    "by_slug": {
+      "amalaki": 993,
+      "haritaki": 578,
+      "vibhitaki": 140
+    }
+  },
+  "scanned_zero_hit_granthas": [],
+  "mismatches_report": "mismatches.json",
+  "shards": [
+    {
+      "id": "samhita:ashtanga-hridaya",
+      "kind": "samhita",
+      "grantha": "ashtanga-hridaya",
+      "path": "samhita-ashtanga-hridaya.json",
+      "sha256": "b0056b0230f9c3f95a07a58065ca2687806653b25fd9cffd29c7eb7b1f9f6e59",
+      "bytes": 50859,
+      "mention_count": 106,
+      "ambiguous_count": 100,
+      "by_slug": {
+        "amalaki": 70,
+        "haritaki": 33,
+        "vibhitaki": 3
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:ashtanga-nighantu",
+      "kind": "samhita",
+      "grantha": "ashtanga-nighantu",
+      "path": "samhita-ashtanga-nighantu.json",
+      "sha256": "d299ec62eb62eb4eeff9649b7751ce38ac92dd762b921797dc9b469cacae8696",
+      "bytes": 3278,
+      "mention_count": 6,
+      "ambiguous_count": 6,
+      "by_slug": {
+        "amalaki": 4,
+        "haritaki": 1,
+        "vibhitaki": 1
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:ashtanga-sangraha",
+      "kind": "samhita",
+      "grantha": "ashtanga-sangraha",
+      "path": "samhita-ashtanga-sangraha.json",
+      "sha256": "c885c512c1b16d182df9276b6c1bbab77ed43b9f0b3c94c1709be69fcd6d8bfe",
+      "bytes": 127926,
+      "mention_count": 257,
+      "ambiguous_count": 239,
+      "by_slug": {
+        "amalaki": 169,
+        "haritaki": 67,
+        "vibhitaki": 21
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:ayurvedasutram",
+      "kind": "samhita",
+      "grantha": "ayurvedasutram",
+      "path": "samhita-ayurvedasutram.json",
+      "sha256": "1f30cf1cf5859e89407737778db2afad2385c187dd361154a1096d9cb7087805",
+      "bytes": 3309,
+      "mention_count": 6,
+      "ambiguous_count": 6,
+      "by_slug": {
+        "amalaki": 2,
+        "vibhitaki": 4
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:bhavaprakasha",
+      "kind": "samhita",
+      "grantha": "bhavaprakasha",
+      "path": "samhita-bhavaprakasha.json",
+      "sha256": "daf00350b3aa54f918bea9e5daca9328dc2c9e4dd43b08a074267ef94219171e",
+      "bytes": 67198,
+      "mention_count": 141,
+      "ambiguous_count": 118,
+      "by_slug": {
+        "amalaki": 75,
+        "haritaki": 52,
+        "vibhitaki": 14
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:bhela",
+      "kind": "samhita",
+      "grantha": "bhela",
+      "path": "samhita-bhela.json",
+      "sha256": "7f2949614395ef21ab64283200a2c192d010e22c11b4cfb73161875914ede076",
+      "bytes": 25423,
+      "mention_count": 54,
+      "ambiguous_count": 42,
+      "by_slug": {
+        "amalaki": 23,
+        "haritaki": 24,
+        "vibhitaki": 7
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:chakradatta",
+      "kind": "samhita",
+      "grantha": "chakradatta",
+      "path": "samhita-chakradatta.json",
+      "sha256": "f6a666789fb6e20d335117647990f424929f0c4af8875cc34e704bc6fbe4c457",
+      "bytes": 68370,
+      "mention_count": 145,
+      "ambiguous_count": 127,
+      "by_slug": {
+        "amalaki": 82,
+        "haritaki": 56,
+        "vibhitaki": 7
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:charaka",
+      "kind": "samhita",
+      "grantha": "charaka",
+      "path": "samhita-charaka.json",
+      "sha256": "7d998d3e7074be9da0363ec7f968fd5cc116f9095b41e90014aac1e93f20ed18",
+      "bytes": 120685,
+      "mention_count": 244,
+      "ambiguous_count": 236,
+      "by_slug": {
+        "amalaki": 171,
+        "haritaki": 50,
+        "vibhitaki": 23
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:dhanvantari-nighantu",
+      "kind": "samhita",
+      "grantha": "dhanvantari-nighantu",
+      "path": "samhita-dhanvantari-nighantu.json",
+      "sha256": "9daf23000409818331ac74a9c8f8e309e89c6192318a2144c6a6881f1877556a",
+      "bytes": 5510,
+      "mention_count": 11,
+      "ambiguous_count": 9,
+      "by_slug": {
+        "amalaki": 6,
+        "haritaki": 3,
+        "vibhitaki": 2
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:harita",
+      "kind": "samhita",
+      "grantha": "harita",
+      "path": "samhita-harita.json",
+      "sha256": "c5e453c8ed3580bb21733a2d34c1bcc7b2e2d036a35a72d924240e1255dbdc20",
+      "bytes": 39180,
+      "mention_count": 84,
+      "ambiguous_count": 66,
+      "by_slug": {
+        "amalaki": 40,
+        "haritaki": 38,
+        "vibhitaki": 6
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:kalyanakaraka",
+      "kind": "samhita",
+      "grantha": "kalyanakaraka",
+      "path": "samhita-kalyanakaraka.json",
+      "sha256": "b69a5e7fc4c4df41e0afd3ec988f4435bb7511e5a4a0d9c90d67826f80851e31",
+      "bytes": 28312,
+      "mention_count": 57,
+      "ambiguous_count": 56,
+      "by_slug": {
+        "amalaki": 41,
+        "haritaki": 14,
+        "vibhitaki": 2
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:kashyapa",
+      "kind": "samhita",
+      "grantha": "kashyapa",
+      "path": "samhita-kashyapa.json",
+      "sha256": "6df2afd91dd2476b1faaf9861fe0857c20933b0ab7798ee4f6594db153058e80",
+      "bytes": 24396,
+      "mention_count": 50,
+      "ambiguous_count": 47,
+      "by_slug": {
+        "amalaki": 30,
+        "haritaki": 19,
+        "vibhitaki": 1
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:madanapala-nighantu",
+      "kind": "samhita",
+      "grantha": "madanapala-nighantu",
+      "path": "samhita-madanapala-nighantu.json",
+      "sha256": "7c7aa87002154c1e70e5f3bd81b15593708ff3458982b4a203dc6ec2a1b0a79f",
+      "bytes": 6524,
+      "mention_count": 14,
+      "ambiguous_count": 8,
+      "by_slug": {
+        "amalaki": 5,
+        "haritaki": 7,
+        "vibhitaki": 2
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:madhava-nidana",
+      "kind": "samhita",
+      "grantha": "madhava-nidana",
+      "path": "samhita-madhava-nidana.json",
+      "sha256": "5f2fc774a155f5f246452d1c432293b756abcbecc74266b846688866c7b88582",
+      "bytes": 1779,
+      "mention_count": 3,
+      "ambiguous_count": 3,
+      "by_slug": {
+        "amalaki": 3
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:raja-nighantu",
+      "kind": "samhita",
+      "grantha": "raja-nighantu",
+      "path": "samhita-raja-nighantu.json",
+      "sha256": "8170003ccef8c5ddb1595c4c943d175873700064233b66327d0810c84bb945c3",
+      "bytes": 14465,
+      "mention_count": 31,
+      "ambiguous_count": 22,
+      "by_slug": {
+        "amalaki": 14,
+        "haritaki": 13,
+        "vibhitaki": 4
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:rasa-hridaya-tantra",
+      "kind": "samhita",
+      "grantha": "rasa-hridaya-tantra",
+      "path": "samhita-rasa-hridaya-tantra.json",
+      "sha256": "a81cd1397826ba4efab7059c20bb612945e77d41693df0037b12ab4200f8bf12",
+      "bytes": 802,
+      "mention_count": 1,
+      "ambiguous_count": 1,
+      "by_slug": {
+        "vibhitaki": 1
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:rasa-ratna-samuccaya",
+      "kind": "samhita",
+      "grantha": "rasa-ratna-samuccaya",
+      "path": "samhita-rasa-ratna-samuccaya.json",
+      "sha256": "4b21ac9d51942c889fc6759943cf16d34591c7a6f286e171c500ad05fa11f244",
+      "bytes": 17869,
+      "mention_count": 36,
+      "ambiguous_count": 33,
+      "by_slug": {
+        "amalaki": 18,
+        "haritaki": 16,
+        "vibhitaki": 2
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:rasaratnakara",
+      "kind": "samhita",
+      "grantha": "rasaratnakara",
+      "path": "samhita-rasaratnakara.json",
+      "sha256": "c2e200f28688b5caa7818d95c21b941b06168ab200b963c079a24ca91740f22b",
+      "bytes": 1648,
+      "mention_count": 3,
+      "ambiguous_count": 2,
+      "by_slug": {
+        "amalaki": 1,
+        "haritaki": 2
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:rasarnava",
+      "kind": "samhita",
+      "grantha": "rasarnava",
+      "path": "samhita-rasarnava.json",
+      "sha256": "fb3499699e65609c0bea0fbae45862ac8a6782d0e31de8107c1f867b08735abc",
+      "bytes": 7023,
+      "mention_count": 14,
+      "ambiguous_count": 14,
+      "by_slug": {
+        "amalaki": 11,
+        "vibhitaki": 3
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:sharangadhara",
+      "kind": "samhita",
+      "grantha": "sharangadhara",
+      "path": "samhita-sharangadhara.json",
+      "sha256": "66868e8c1a86212456ce74ec5c6cc0d44eff5b2bcf135693ea450de11dfc8fad",
+      "bytes": 18907,
+      "mention_count": 40,
+      "ambiguous_count": 28,
+      "by_slug": {
+        "amalaki": 17,
+        "haritaki": 19,
+        "vibhitaki": 4
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:siddhayoga",
+      "kind": "samhita",
+      "grantha": "siddhayoga",
+      "path": "samhita-siddhayoga.json",
+      "sha256": "57589803633ad18d4afabeff70ce098df27fbbe8e3a8c04881eb739e85dfc0f6",
+      "bytes": 51366,
+      "mention_count": 110,
+      "ambiguous_count": 91,
+      "by_slug": {
+        "amalaki": 57,
+        "haritaki": 47,
+        "vibhitaki": 6
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "samhita:sushruta",
+      "kind": "samhita",
+      "grantha": "sushruta",
+      "path": "samhita-sushruta.json",
+      "sha256": "7b9f580c5fe35e45fc76786b4bd62144f630ae1e0d3535485d80dff15d514d84",
+      "bytes": 73112,
+      "mention_count": 147,
+      "ambiguous_count": 136,
+      "by_slug": {
+        "amalaki": 92,
+        "haritaki": 41,
+        "vibhitaki": 14
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "id": "qbank",
+      "kind": "qbank",
+      "path": "qbank.json",
+      "sha256": "a96548652c753ce4032f6e71d678ccfafb880beaa72d0e1c1f2c8c5704b80ac0",
+      "bytes": 73922,
+      "mention_count": 151,
+      "ambiguous_count": 149,
+      "by_slug": {
+        "amalaki": 62,
+        "haritaki": 76,
+        "vibhitaki": 13
+      },
+      "review_status": "pending",
+      "auto_linked": false
+    }
+  ]
 }

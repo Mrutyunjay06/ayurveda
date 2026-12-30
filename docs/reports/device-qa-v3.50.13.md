@@ -2,6 +2,8 @@
 
 Copy-paste checklist for manual QA on **physical Android (Chrome / installed PWA)** and **iOS (Safari + Home Screen PWA)** against `https://mrutyunjay06.github.io/ayurveda/` (`APP_VERSION` = `3.50.13`).
 
+> **QA Status Update (2026-12-30):** **Track A real-device QA (`v3.50.13`) reported as PASSED** by the repository owner (no runtime app code changes made). Per-device hardware/OS metadata and platform-specific sign-off checkboxes below remain unmarked until individual device logs are recorded.
+
 ---
 
 ## Test Metadata (fill in per device)

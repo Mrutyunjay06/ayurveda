@@ -345,8 +345,8 @@ function renderYearWisePanelHtml(papers, universities, filters, appManifest) {
     if (papers.length === 0) {
       const uniNames = universities.map((u) => `${u.name || u.university_id.toUpperCase()} (${(u.courses || []).join(', ') || 'BAMS'})`).join(', ');
       return `<div class="upq-empty-state" role="status">
-        <h3>Pilot Skeleton Ready — 0 Papers Bundled</h3>
-        <p class="upq-copy">Current index registers <strong>${escapeHtml(uniNames || 'MUHS BAMS')}</strong> as an empty <code>indexed_only</code> pilot stub (<code>0</code> papers, <code>0</code> questions, <code>0</code> verified). Zero exam questions or unlicensed PDFs are fabricated or bundled.</p>
+        <h3>No papers bundled yet</h3>
+        <p class="upq-copy">Current index registers <strong>${escapeHtml(uniNames || 'MUHS BAMS')}</strong> as <code>indexed_only</code> (<code>0</code> papers, <code>0</code> questions, <code>0</code> verified). Zero exam questions or unlicensed PDFs are fabricated or bundled.</p>
         <p class="ctx-meta">Hierarchy when populated: University → Course → Prof Year → Year/Session → Subject → Paper.</p>
       </div>`;
     }

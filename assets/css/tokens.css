@@ -19,6 +19,16 @@
   --accent-soft: rgba(232, 106, 51, 0.11);
   --accent-border: rgba(232, 106, 51, 0.32);
 
+  /* Quiet Category Tints (You hub pills, AA contrast on light paper) */
+  --cat-explore-bg: rgba(63, 106, 75, 0.11);
+  --cat-explore-fg: #2E563A;
+  --cat-exams-bg: var(--accent-soft);
+  --cat-exams-fg: var(--accent-text);
+  --cat-tools-bg: rgba(87, 82, 76, 0.10);
+  --cat-tools-fg: #4B4640;
+  --cat-info-bg: rgba(92, 86, 74, 0.11);
+  --cat-info-fg: #4F493E;
+
   --hairline: rgba(28, 25, 23, 0.09);
   --hairline-strong: rgba(28, 25, 23, 0.16);
   --shadow-soft: 0 8px 30px rgba(28, 25, 23, 0.06);
@@ -69,6 +79,16 @@
   --accent-soft: rgba(232, 106, 51, 0.16);
   --accent-border: rgba(232, 106, 51, 0.42);
 
+  /* Quiet Category Tints (dark surfaces) */
+  --cat-explore-bg: rgba(132, 184, 144, 0.16);
+  --cat-explore-fg: #9DD0A8;
+  --cat-exams-bg: var(--accent-soft);
+  --cat-exams-fg: #F19165;
+  --cat-tools-bg: rgba(236, 234, 230, 0.10);
+  --cat-tools-fg: #CFCAC3;
+  --cat-info-bg: rgba(196, 186, 166, 0.13);
+  --cat-info-fg: #CEC5B4;
+
   --hairline: rgba(236, 234, 230, 0.10);
   --hairline-strong: rgba(236, 234, 230, 0.18);
   --shadow-soft: 0 10px 36px rgba(0, 0, 0, 0.45);
@@ -86,9 +106,18 @@
     --ink-secondary: #B8B2AA;
     --ink-muted: #8E8880;
     --accent: #E86A33;
-  --accent-text: #E86A33;
+    --accent-text: #E86A33;
     --accent-soft: rgba(232, 106, 51, 0.16);
     --accent-border: rgba(232, 106, 51, 0.42);
+
+    --cat-explore-bg: rgba(132, 184, 144, 0.16);
+    --cat-explore-fg: #9DD0A8;
+    --cat-exams-bg: var(--accent-soft);
+    --cat-exams-fg: #F19165;
+    --cat-tools-bg: rgba(236, 234, 230, 0.10);
+    --cat-tools-fg: #CFCAC3;
+    --cat-info-bg: rgba(196, 186, 166, 0.13);
+    --cat-info-fg: #CEC5B4;
 
     --hairline: rgba(236, 234, 230, 0.10);
     --hairline-strong: rgba(236, 234, 230, 0.18);

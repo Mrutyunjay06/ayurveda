@@ -73,6 +73,7 @@ import {
 import { parseDravyaHash, renderDravyaRoute } from './dravya-view.js';
 import { parseAboutHash, renderAboutRoute } from './about-view.js';
 import { parseUniversityPyqHash, renderUniversityPyqRoute } from './university-pyq-view.js';
+import { renderYouHubHeaderHtml, renderYouHubGridHtml } from './you-hub.js';
 import {
   buildFlagIssueUrl,
   buildFlagReportText,
@@ -108,6 +109,7 @@ const brandHomeBtn = document.getElementById('brand-home');
 
 const state = {
   manifest: null,
+  universityPyqManifest: null,
   settings: { ...DEFAULT_SETTINGS },
   selectedGranthaId: 'charaka',
   bookmarks: new Map(),
@@ -309,11 +311,13 @@ function formatSearchCacheSummary(cache) {
 
 /* ---- Research panels (You → Research; kept off Library surfaces) ---- */
 function renderResearchPanels() {
+  const colCount = state.researchCollections.length;
+  const cachedCount = state.cachedChapters.size;
   return `
-    <details class="info-details" id="cross-search-panel" aria-label="Cross-Samhita search">
-      <summary>Cross-Samhita Search (${state.cachedChapters.size} cached ch)</summary>
+    <details class="info-details" id="cross-search-panel" aria-label="Search texts">
+      <summary>Search texts</summary>
       <div class="info-details-body">
-        <p style="margin:0 0 0.4rem;font-size:0.8rem;color:var(--ink-muted);">Searches cached chapters lazily per sthana shard without eagerly indexing the full corpus.</p>
+        <p style="margin:0 0 0.4rem;font-size:0.82rem;color:var(--ink-muted);">Searches chapters you have opened or cached offline · <strong>${cachedCount}</strong> chapter${cachedCount === 1 ? '' : 's'} cached.</p>
         <p id="cross-search-cache-status" style="margin:0 0 0.55rem;font-size:0.74rem;font-family:var(--font-mono);color:var(--ink-muted);">${escapeHtml(formatSearchCacheSummary(state.crossSearchCache))}</p>
         <div class="row" style="gap:0.35rem;flex-wrap:wrap;margin-bottom:0.55rem;" role="group" aria-label="Filter by Samhita">
           ${[{ id: 'ALL', label: 'All' }, ...state.manifest.granthas.map((g) => ({ id: g.id, label: g.code }))]
@@ -322,22 +326,22 @@ function renderResearchPanels() {
         </div>
         <div class="search-bar" style="margin:0 0 0.55rem;">
           ${ICONS.search}
-          <input type="search" id="cross-samhita-search" class="search-input" placeholder="Search across cached chapters (ref, Devanagari, or IAST)…" autocomplete="off" spellcheck="false" aria-label="Cross-Samhita search" />
+          <input type="search" id="cross-samhita-search" class="search-input" placeholder="Search opened chapters (ref, Devanagari, or IAST)…" autocomplete="off" spellcheck="false" aria-label="Search opened chapters" />
         </div>
         <div id="cross-search-results" class="search-results" hidden></div>
       </div>
     </details>
 
-    <details class="info-details" style="margin-top:0.85rem;" aria-label="Research layer">
-      <summary>Research Layer · Collections (${state.researchCollections.length})</summary>
+    <details class="info-details" id="research-collections-panel" style="margin-top:0.85rem;" aria-label="Collections">
+      <summary>Collections</summary>
       <div class="info-details-body" style="display:grid;gap:0.65rem;">
-        <div style="border:1px solid var(--hairline);border-radius:10px;padding:0.65rem 0.85rem;background:var(--bg);">
-          <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.3rem;">
-            <strong style="font-family:var(--font-serif);font-size:0.94rem;">Saved Research Collections</strong>
-            <span class="badge accent">Local-first</span>
+        <div style="border:1px solid var(--hairline);border-radius:10px;padding:0.75rem 0.9rem;background:var(--bg);">
+          <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.35rem;">
+            <strong style="font-family:var(--font-serif);font-size:0.94rem;">Saved Collections</strong>
+            <span class="badge accent">${colCount} saved</span>
           </div>
           ${
-            state.researchCollections.length > 0
+            colCount > 0
               ? state.researchCollections
                   .map(
                     (col) => `<div class="row-between" style="padding:0.35rem 0;border-top:1px solid var(--hairline);gap:0.5rem;flex-wrap:wrap;">
@@ -346,49 +350,45 @@ function renderResearchPanels() {
                     </div>`
                   )
                   .join('')
-              : `<p style="margin:0;font-size:0.8rem;color:var(--ink-muted);">No saved research collections yet. Tap the ⓘ on any verse → <strong>+ Collection</strong>.</p>`
+              : `<p style="margin:0;font-size:0.82rem;color:var(--ink-muted);">No saved collections yet. Tap the ⓘ icon on any verse → <strong>+ Collection</strong>.</p>`
           }
         </div>
         ${RESEARCH_LAYER_PLACEHOLDERS.map((pl) => {
           const comCount = (state.manifest.commentaries || []).reduce((a, c) => a + (c.record_count || 0), 0);
           const isCom = pl.id === 'commentaries' && comCount > 0;
           const comByCommentator = {};
-          for (const c of state.manifest.commentaries || []) {
-            const k = `${c.commentator} (${c.work}) on ${c.grantha_code}`;
-            comByCommentator[k] = comByCommentator[k] || { records: 0, chapters: 0 };
-            comByCommentator[k].records += c.record_count || 0;
-            comByCommentator[k].chapters += 1;
+          if (isCom) {
+            for (const c of state.manifest.commentaries || []) {
+              const k = `${c.commentator} (${c.work}) on ${c.grantha_code}`;
+              comByCommentator[k] = comByCommentator[k] || { records: 0, chapters: 0 };
+              comByCommentator[k].records += c.record_count || 0;
+              comByCommentator[k].chapters += 1;
+            }
           }
+          const badgeLabel = isCom ? 'Draft · bundled' : pl.status === 'active' ? 'Available' : 'Draft';
           const detail = isCom
-            ? `${comCount} commentary records bundled (draft): ${Object.entries(comByCommentator).map(([k, v]) => `${k} — ${v.records} records / ${v.chapters} chapters`).join('; ')}. Open a verse drawer → Tika tab.`
+            ? `${comCount.toLocaleString('en-US')} commentary records bundled separately from mūla counts. Open any verse drawer → Tika tab.`
             : pl.detail;
-          return `<div style="border:1px solid var(--hairline);border-radius:10px;padding:0.65rem 0.85rem;background:var(--bg);">
+          const breakdownHtml = isCom
+            ? `<details style="margin-top:0.45rem;">
+                <summary style="cursor:pointer;font-size:0.76rem;color:var(--ink-muted);">View by commentator (${Object.keys(comByCommentator).length})</summary>
+                <p style="margin:0.35rem 0 0;font-size:0.76rem;color:var(--ink-muted);line-height:1.5;">${Object.entries(comByCommentator)
+                  .map(([k, v]) => `${escapeHtml(k)} — ${v.records} records / ${v.chapters} ch`)
+                  .join('; ')}.</p>
+              </details>`
+            : '';
+          return `<div style="border:1px solid var(--hairline);border-radius:10px;padding:0.75rem 0.9rem;background:var(--bg);">
             <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.2rem;">
               <strong style="font-family:var(--font-serif);font-size:0.94rem;">${escapeHtml(pl.title)}</strong>
-              <span class="badge ${isCom ? 'accent' : 'draft'}">${isCom ? 'Bundled (draft)' : 'Planned'}</span>
+              <span class="badge ${isCom ? 'accent' : 'draft'}">${badgeLabel}</span>
             </div>
             <p style="margin:0;font-size:0.8rem;color:var(--ink-muted);line-height:1.45;">${escapeHtml(detail)}</p>
+            ${breakdownHtml}
           </div>`;
         }).join('')}
-        <p style="margin:0;font-size:0.74rem;color:var(--ink-muted);">Schema spec: <code>docs/research-layer-schema.md</code> · No fabricated commentaries or glossary entries.</p>
+        <p style="margin:0;font-size:0.74rem;color:var(--ink-muted);">Local-first draft notes · zero fabricated commentaries or glossary entries.</p>
       </div>
-    </details>
-    ${
-      Array.isArray(state.manifest.tiers) && state.manifest.tiers.length > 0
-        ? `<details class="info-details" style="margin-top:0.85rem;" aria-label="About and planned texts">
-             <summary>About &amp; planned texts</summary>
-             <div class="info-details-body"><div style="display:grid;gap:0.6rem;">
-               ${state.manifest.tiers.map((tier) => `<div style="border:1px solid var(--hairline);border-radius:10px;padding:0.65rem 0.85rem;background:var(--bg);">
-                  <div class="row-between" style="flex-wrap:wrap;gap:0.4rem;margin-bottom:0.25rem;">
-                    <strong style="font-family:var(--font-serif);font-size:0.94rem;">${escapeHtml(tier.label)}</strong>
-                    <span class="badge ${tier.status === 'active' ? 'accent' : 'draft'}">${tier.status === 'active' ? 'Active' : 'Planned'}</span>
-                  </div>
-                  <div style="font-size:0.8rem;color:var(--ink-secondary);line-height:1.5;">${tier.works.map((w) => w.status === 'optional' ? `${escapeHtml(w.title_en)} <em>(optional)</em>` : escapeHtml(w.title_en)).join(' · ')}</div>
-                </div>`).join('')}
-             </div></div>
-           </details>`
-        : ''
-    }`;
+    </details>`;
 }
 
 function wireResearchPanels() {
@@ -2321,11 +2321,20 @@ async function renderSettings() {
     `;
   }
 
+  if (!state.universityPyqManifest) {
+    try {
+      const res = await fetch('./data/university-pyq/manifest.json', { cache: 'no-cache' });
+      if (res.ok) state.universityPyqManifest = await res.json();
+    } catch {
+      // Offline or unavailable: keep fallback subtitle without flashing 0
+    }
+  }
+
   appEl.innerHTML = `
     ${renderStatusStrip()}
     <section class="library-hero">
-      <p class="eyebrow">Local Only · Zero Cloud</p>
-      <h1 class="page-title">You</h1>
+      ${renderYouHubHeaderHtml()}
+      ${renderYouHubGridHtml({ upqManifest: state.universityPyqManifest })}
       <div class="you-tabs" role="tablist" aria-label="You sections">
         <button type="button" class="pill-tab ${youTab === 'saved' ? 'active' : ''}" data-you-tab="saved">Saved Study</button>
         <button type="button" class="pill-tab ${youTab === 'packs' ? 'active' : ''}" data-you-tab="packs">Offline Packs</button>
@@ -2339,6 +2348,33 @@ async function renderSettings() {
 
   wireStatusStrip();
   if (youTab === 'research') wireResearchPanels();
+
+  appEl.querySelectorAll('[data-you-action]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const action = b.dataset.youAction;
+      if (action === 'search') {
+        state.youTab = 'research';
+        await renderSettings();
+        const panel = document.getElementById('cross-search-panel');
+        if (panel) {
+          panel.open = true;
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        document.getElementById('cross-samhita-search')?.focus();
+      } else if (action === 'collections') {
+        state.youTab = 'research';
+        await renderSettings();
+        const panel = document.getElementById('research-collections-panel');
+        if (panel) {
+          panel.open = true;
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      } else if (action === 'backup') {
+        state.youTab = 'backup';
+        await renderSettings();
+      }
+    })
+  );
 
   appEl.querySelectorAll('[data-you-tab]').forEach((b) =>
     b.addEventListener('click', () => {

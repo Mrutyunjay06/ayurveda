@@ -8,6 +8,7 @@
  * - Preserves browser history for back/forward navigation.
  */
 import { escapeHtml } from './search.js';
+import { APP_VERSION } from './db.js';
 
 export const ABOUT_CONFIG = Object.freeze({
   appName: 'Ayurveda',
@@ -115,6 +116,7 @@ export function renderAboutHtml({
             : ''
         }
         <div class="about-kv-row"><dt>Verified items</dt><dd><span class="badge draft">${verifiedCount} verified</span></dd></div>
+        <div class="about-kv-row"><dt>App version</dt><dd><code>v${escapeHtml(APP_VERSION)}</code></dd></div>
       </dl>`
     : `<p class="about-copy">Current corpus posture: <strong>${verifiedCount} verified</strong> items — all bundled texts, commentaries, Dravya pilot records, and Q-Bank questions remain <code>draft</code> pending peer/faculty review.</p>`;
 

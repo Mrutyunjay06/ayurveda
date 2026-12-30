@@ -47,10 +47,12 @@ import {
   loadActiveMockSession,
   clearActiveMockSession,
   isActiveRecord,
+  APP_VERSION,
 } from './db.js';
 import { escapeHtml } from './search.js';
 import { ICONS } from './ui-icons.js';
 import { practiseExtrasHtml, wirePractiseExtras } from './practise-extras.js';
+import { buildFlagIssueUrl, buildFlagReportText, renderFlagSheetHtml } from './share-flag.js';
 
 const MODE_LABELS = {
   micro: 'Chapter Micro-Quiz',
@@ -1681,6 +1683,7 @@ async function startQuizSession(ctx) {
                    <div class="ref-pill-list">
                      ${sourceShlokaButtonsHtml(q, ctx.manifest, { showEmptyFallback: true })}
                      <button type="button" class="btn ghost sm" id="btn-q-mnem">${mnem ? 'Edit Mnemonic' : '+ Mnemonic'}</button>
+                     <button type="button" class="btn ghost sm" id="btn-q-flag">Flag key</button>
                    </div>
                    <div class="sr-rating-row">
                      <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-muted);">How sure were you?</span>
@@ -1858,6 +1861,57 @@ async function startQuizSession(ctx) {
           all.forEach((m) => mnemonicsMap.set(m.id, m));
           renderCurrent();
         },
+      });
+    });
+
+    document.getElementById('btn-q-flag')?.addEventListener('click', () => {
+      const granthaLabel = q.exam_track || q.grantha_id || 'Q-Bank';
+      const chapterLabel = q.paper_id || q.subject || '';
+      openSheet(
+        `Flag key · ${q.id}`,
+        renderFlagSheetHtml({
+          kind: 'qbank',
+          id: q.id,
+          grantha: granthaLabel,
+          chapter: chapterLabel,
+          appVersion: APP_VERSION,
+          defaultErrorType: 'qbank_key',
+        })
+      );
+      const typeEl = document.getElementById('flag-error-type');
+      const noteEl = document.getElementById('flag-note-input');
+      const linkEl = document.getElementById('flag-open-github');
+      const copyBtn = document.getElementById('flag-copy-report');
+      const syncUrl = () => {
+        if (!linkEl) return;
+        linkEl.href = buildFlagIssueUrl({
+          kind: 'qbank',
+          id: q.id,
+          grantha: granthaLabel,
+          chapter: chapterLabel,
+          appVersion: APP_VERSION,
+          errorType: typeEl?.value || 'qbank_key',
+          note: noteEl?.value || '',
+        });
+      };
+      typeEl?.addEventListener('change', syncUrl);
+      noteEl?.addEventListener('input', syncUrl);
+      copyBtn?.addEventListener('click', async () => {
+        const txt = buildFlagReportText({
+          kind: 'qbank',
+          id: q.id,
+          grantha: granthaLabel,
+          chapter: chapterLabel,
+          appVersion: APP_VERSION,
+          errorType: typeEl?.value || 'qbank_key',
+          note: noteEl?.value || '',
+        });
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast(`Copied report for ${q.id}`);
+        } catch {
+          showToast('Clipboard unavailable — open GitHub Issue or select text.');
+        }
       });
     });
 

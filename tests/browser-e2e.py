@@ -461,6 +461,24 @@ def main():
             )
             print("PASS  Suśruta SS.SA.4.1 Tika tab renders Gayadāsa Nyāyacandrikā draft commentary")
 
+            # 5c) Reader Adoption: Share card (canvas) + Flag śloka (offline-safe GitHub Issue pre-fill)
+            sa4_card.locator('[data-action="share-card"]').click()
+            page.wait_for_selector("#share-card-canvas", timeout=10000)
+            assert page.locator("#share-card-download").is_visible()
+            assert page.locator("#share-card-copy-wa").is_visible()
+            canvas_dims = page.eval_on_selector("#share-card-canvas", "c => ({ w: c.width, h: c.height })")
+            assert canvas_dims == {"w": 1080, "h": 1350}, f"Unexpected share canvas dims: {canvas_dims}"
+            page.locator("#sheet-close").click()
+
+            sa4_card.locator('[data-action="flag-shloka"]').click()
+            page.wait_for_selector("#flag-open-github", timeout=10000)
+            flag_href = page.get_attribute("#flag-open-github", "href")
+            assert flag_href and "github.com/Mrutyunjay06/ayurveda/issues/new" in flag_href
+            assert "SS.SA.4.1" in flag_href and "3.50.17" in flag_href
+            assert page.locator("#flag-copy-report").is_visible()
+            page.locator("#sheet-close").click()
+            print("PASS  Reader Share card (1080x1350 canvas) and Flag śloka sheet (GitHub Issue pre-fill + Copy report)")
+
             # 6) 5-tab You hub (v3.32.0 includes research) & selective sthana pack cache / remove
             page.locator('.nav-item[data-nav="settings"]').click()
             page.wait_for_selector('[data-you-tab="saved"]')

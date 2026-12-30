@@ -472,6 +472,7 @@ export function renderContextDrawerInnerHtml({
       ${panelHtml}
     </div>
     <div class="ctx-drawer-foot">
+      <button type="button" class="ctx-foot-link" data-ctx-flag-shloka="${escapeHtml(shloka.id)}">Flag śloka</button>
       <a class="ctx-foot-link" href="#university-pyq" data-ctx-open-university-pyq="1">University PYQs</a>
       <a class="ctx-foot-link" href="#about" data-ctx-open-about="1">About &amp; Contact</a>
       <a class="ctx-dravya-link" href="#dravya" data-ctx-open-dravya="1">Dravya Index <span class="badge draft">pilot</span></a>

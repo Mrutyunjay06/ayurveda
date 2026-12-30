@@ -24,7 +24,7 @@ const GRANTHA_IAST = {
   rasaratnakara: 'Rasaratnākara (Rasāyanakhaṇḍa)',
   'rasa-hridaya-tantra': 'Rasahṛdayatantra',
   kalyanakaraka: 'Kalyāṇakāraka',
-  ayurvedasutram: 'Āyurvedasūtram (PARTIAL, chapters 1–5 of 16)',
+  ayurvedasutram: 'Āyurvedasūtram',
   'raja-nighantu': 'Rājanighaṇṭu',
   'dhanvantari-nighantu': 'Dhanvantarinighaṇṭu (PARTIAL, vargas 1,2,3,6 of 7)',
   'madanapala-nighantu': 'Madanapālanighaṇṭu (PARTIAL, vargas 1,2,4 of 13)',
@@ -133,13 +133,13 @@ export const RESEARCH_LAYER_PLACEHOLDERS = [
   {
     id: 'commentaries',
     title: 'Commentaries & Variants',
-    status: 'planned',
-    detail: 'Commentary layer bundled: Cakrapāṇidatta on all 120 Caraka chapters + Aruṇadatta on all 120 Aṣṭāṅgahṛdaya chapters + Hemādri on 49 (see manifest count). Target: Ḍalhaṇa & pāṭhabheda notes.',
+    status: 'active',
+    detail: 'Commentary layer bundled separately from mūla counts. Open any verse drawer → Tika tab.',
   },
   {
     id: 'glossary',
     title: 'Dravya & Term Glossary',
-    status: 'planned',
-    detail: '0 glossary entries bundled yet (target schema: Sanskrit term, botanical/clinical tag, linked shloka_refs, source citation).',
+    status: 'draft',
+    detail: 'Pilot entries live in Dravya Index (draft, source-traceable, zero fabricated properties).',
   },
 ];

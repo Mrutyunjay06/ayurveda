@@ -476,7 +476,7 @@ def main():
             page.wait_for_selector("#flag-open-github", timeout=10000)
             flag_href = page.get_attribute("#flag-open-github", "href")
             assert flag_href and "github.com/Mrutyunjay06/ayurveda/issues/new" in flag_href
-            assert "SS.SA.4.1" in flag_href and "3.50.24" in flag_href
+            assert "SS.SA.4.1" in flag_href and "3.50.25" in flag_href
             assert page.locator("#flag-copy-report").is_visible()
             page.locator("#sheet-close").click()
             print("PASS  Reader Share card (1080x1350 canvas) and Flag śloka sheet (GitHub Issue pre-fill + Copy report)")
@@ -492,9 +492,40 @@ def main():
             )
             print("PASS  Suśruta SS.NI.1.1 Tika tab renders Gayadāsa Nyāyacandrikā NI.1 pilot draft commentary")
 
-            # 6) 5-tab You hub (v3.32.0 includes research) & selective sthana pack cache / remove
+            # 6) Decluttered You hub (6 tiles + 5-tab panel) & selective sthana pack cache / remove
             page.locator('.nav-item[data-nav="settings"]').click()
             page.wait_for_selector('[data-you-tab="saved"]')
+            page.wait_for_selector('.you-hub-grid .hub-tile')
+            assert page.locator('.you-hub-grid .hub-tile').count() == 6, "Expected 6 You hub tiles"
+            assert "9 universities · 1,854 papers" in page.locator('[data-you-tile="university-pyq"]').inner_text()
+            assert "3.50.25" not in page.locator('[data-you-tile="about"]').inner_text()
+            assert "about & planned texts" not in page.locator("main#app").inner_text().lower()
+
+            # Check horizontal overflow across 4 viewports on You hub
+            for vw, vh in ((360, 800), (390, 844), (768, 1024), (1280, 800)):
+                page.set_viewport_size({"width": vw, "height": vh})
+                page.wait_for_timeout(120)
+                ov = page.evaluate("() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })")
+                assert ov["sw"] <= ov["cw"], f"You hub horizontal overflow at {vw}x{vh}: {ov}"
+            page.set_viewport_size({"width": 1280, "height": 720})
+
+            # Click You -> About & Sources, Dravya Index, University PYQs and verify history.back()
+            page.locator('[data-you-tile="about"]').click()
+            page.wait_for_selector(".about-view #about-heading")
+            assert "v3.50.25" in page.locator(".about-view").inner_text()
+            page.go_back(wait_until="domcontentloaded")
+            page.wait_for_selector('.you-hub-grid .hub-tile')
+
+            page.locator('[data-you-tile="dravya"]').click()
+            page.wait_for_selector(".dravya-list-card")
+            page.go_back(wait_until="domcontentloaded")
+            page.wait_for_selector('.you-hub-grid .hub-tile')
+
+            page.locator('[data-you-tile="university-pyq"]').click()
+            page.wait_for_selector(".upq-view #upq-heading")
+            page.go_back(wait_until="domcontentloaded")
+            page.wait_for_selector('.you-hub-grid .hub-tile')
+
             you_tabs = page.eval_on_selector_all("[data-you-tab]", "els => els.map(e => e.dataset.youTab)")
             assert you_tabs == ["saved", "packs", "defaults", "research", "backup"], f"Unexpected You tabs: {you_tabs}"
 
@@ -511,7 +542,7 @@ def main():
                 "() => { const b = document.querySelector('[data-pack-remove=\"charaka::nidanasthana\"]'); return b && b.disabled; }",
                 timeout=10000,
             )
-            print("PASS  5-tab You hub & selective charaka::nidanasthana pack cache/remove")
+            print("PASS  Decluttered You hub (6 tiles, 4-viewport fit, tile nav/back) & 5-tab selective pack cache/remove")
 
             # 7) In-app Wipe Local Study Data confirmation sheet (no native confirm dialog)
             page.locator('[data-you-tab="backup"]').click()

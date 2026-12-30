@@ -50,7 +50,7 @@ const PAPER_REQUIRED = [
 
 const PAPER_ALLOWED = new Set([
   ...PAPER_REQUIRED,
-  'total_marks',
+  'qp_code','paper_title','exam_date','source_kind','licence_basis','total_marks',
   'duration_minutes',
   'language',
   'notes',
@@ -69,7 +69,7 @@ const Q_REQUIRED = [
   'dravya_slugs',
 ];
 
-const Q_ALLOWED = new Set([...Q_REQUIRED, 'notes']);
+const Q_ALLOWED = new Set([...Q_REQUIRED, 'notes','prompt_text_i18n','options']);
 
 function walkFiles(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -150,7 +150,7 @@ export function validatePaperObject(paper, label, { validSubjects, validTopics, 
     }
     for (const k of Object.keys(q)) {
       if (!Q_ALLOWED.has(k)) errors.push(`${qLabel}: unexpected field "${k}" (additionalProperties=false)`);
-      if (k === 'sanskrit_devanagari' || k === 'text_devanagari' || k === 'options') {
+      if (k === 'sanskrit_devanagari' || k === 'text_devanagari' || k === 'mcq_options') {
         errors.push(`${qLabel}: forbidden duplicated body/MCQ field "${k}"`);
       }
     }

@@ -1,5 +1,20 @@
 {
   "deny": [
+    "Q.AIAPGET.2017.201::KS.SI.7.3",
+    "Q.AIAPGET.2017.209::CS.SU.5.42",
+    "Q.AIAPGET.2017.211::KS.SI.4.2-1",
+    "Q.AIAPGET.2017.218::KS.SI.4.2-1",
+    "Q.AIAPGET.2017.226::KS.SI.4.2-1",
+    "Q.AIAPGET.2017.235::BP.NI.4.153",
+    "Q.AIAPGET.2017.237::AH.NI.4.16",
+    "Q.AIAPGET.2017.240::RK.RA.7.11",
+    "Q.AIAPGET.2017.241::SY.AD.65.13",
+    "Q.AIAPGET.2017.244::KS.KH.25.3",
+    "Q.AIAPGET.2017.245::KS.KA.6.80",
+    "Q.AIAPGET.2017.248::KS.KH.13.20",
+    "Q.AIAPGET.2017.252::KS.VI.2.9-1",
+    "Q.AIAPGET.2017.254::KS.KH.13.20",
+    "Q.AIAPGET.2017.255::KS.KH.13.20",
     "Q.AIAPGET.2019.44925616580",
     "Q.AIAPGET.2019.44925616590",
     "Q.AIAPGET.2019.44925616625",
@@ -99,6 +114,7 @@
     "Q.AIAPGET.2025.4085",
     "Q.AIAPGET.2025.4100",
     "Q.AIAPGET.2025.4102",
+    "Q.AIAPGET.2025.4102::AH.UT.25.49",
     "Q.AIAPGET.2025.4108",
     "Q.GPSC.MOAYURVED.2025.101",
     "Q.GPSC.MOAYURVED.2025.123",
@@ -464,6 +480,62 @@
     "Q.UPSC.2024.99"
   ],
   "force": {
+    "Q.AIAPGET.2017.207": [
+      {
+        "ref": "CS.CI.24.148",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: Anutarsha described in Charaka Madatyaya chikitsa (trishyate madyam alpalpam)."
+      }
+    ],
+    "Q.AIAPGET.2017.224": [
+      {
+        "ref": "SS.UT.6.29",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: Sirotpata defined in Sushruta Uttaratantra (Shuklagata roga section context)."
+      }
+    ],
+    "Q.AIAPGET.2017.230": [
+      {
+        "ref": "AS.SU.31.13",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: Doshaghna mukhalepa thickness (chaturbhaga/tribhaga/ardhangula) in AS Sutrasthana."
+      }
+    ],
+    "Q.AIAPGET.2017.232": [
+      {
+        "ref": "SS.SU.22.9",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: pakvashayad asadhyastu pulakodaka-sannibhah discharge."
+      }
+    ],
+    "Q.AIAPGET.2017.233": [
+      {
+        "ref": "BP.MA.50.9",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: asadhya bhagandara: tridoshottha and kshataja."
+      }
+    ],
+    "Q.AIAPGET.2017.236": [
+      {
+        "ref": "SS.SU.16.10",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: Vyayojima listed among 15 karnabandha shapes."
+      }
+    ],
+    "Q.AIAPGET.2017.239": [
+      {
+        "ref": "SS.UT.59.3",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: Eight types of mutropaghata enumerated in Sushruta Uttaratantra."
+      }
+    ],
+    "Q.AIAPGET.2017.249": [
+      {
+        "ref": "AH.UT.2.23",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: Ksheeralasaka described in AH Uttaratantra Balaroga."
+      }
+    ],
     "Q.AIAPGET.2019.44925616624": [
       {
         "ref": "BP.NI.2.74",
@@ -780,6 +852,27 @@
         "basis": "manually reviewed 2026-12-28: All four: rakta-sira-shaithilya, mamsa-dhamani-shaithilya, meda-sandhi-shunyata, majja-asthi-shunyata."
       }
     ],
+    "Q.AIAPGET.2023.479548520": [
+      {
+        "ref": "CS.NI.1.20",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: Jvara samprapti sequence (amashaya -> rasadhatu -> srotas obstruction -> agni -> ushma)."
+      }
+    ],
+    "Q.AIAPGET.2023.479548526": [
+      {
+        "ref": "MN.NI.35.20",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: hrin-nabhi-madhye parivriddhim eti = Baddhaguda udara lakshana."
+      }
+    ],
+    "Q.AIAPGET.2023.479548548": [
+      {
+        "ref": "KS.SU.18.0-36",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: verbatim Kashyapa quote pangumukashrutijada yujyante cashu karmabhih."
+      }
+    ],
     "Q.AIAPGET.2023.479548566": [
       {
         "ref": "CS.SI.6.8",
@@ -862,6 +955,20 @@
         "ref": "SH.MA.9.174",
         "confidence": "medium",
         "basis": "manually reviewed 2026-12-28: bilva taila: ajaksira + nira (jala), gomutra in 9.173"
+      }
+    ],
+    "Q.AIAPGET.2025.4037": [
+      {
+        "ref": "BP.MA.6.13",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: verbatim quote anatmavantah pashuvad bhunjate ye'pramanatah -> Ajirna."
+      }
+    ],
+    "Q.AIAPGET.2025.4055": [
+      {
+        "ref": "KS.KA.2.97",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: verbatim Kashyapa quote klibabandhyativriddhanamapi viryaprajapradam."
       }
     ],
     "Q.AIAPGET.2025.4073": [
@@ -1788,6 +1895,13 @@
         "basis": "manually reviewed 2026-12-28: vishkambha mudhagarbha shastra-darana arhatah"
       }
     ],
+    "Q.UPSC.2024.23": [
+      {
+        "ref": "KS.SU.25.34",
+        "confidence": "high",
+        "basis": "batch3 reviewed 2026-12-30: verbatim Kashyapa quote nabhyam samantatah shothah svetaksinakhavakrata -> Panduroga."
+      }
+    ],
     "Q.UPSC.2024.72": [
       {
         "ref": "SS.UT.1.30",
@@ -1803,5 +1917,5 @@
       }
     ]
   },
-  "notes": "Reviewed overrides for scripts/link-pyq-verses.py. deny: question ids where the automatic candidate was reviewed and rejected (wrong verse/chapter or fact not in the verse). force: hand-verified links against canonical mūla text (33 questions added in v3.39.0 pass, incl. 28 in AIAPGET 2021). 2026-12-28 expansion: 470 lexical/commentary candidates manually reviewed against mula, 156 accepted as force, 314 rejected added to deny."
+  "notes": "Reviewed overrides for scripts/link-pyq-verses.py. deny: question ids where the automatic candidate was reviewed and rejected (wrong verse/chapter or fact not in the verse). force: hand-verified links against canonical mūla text (33 questions added in v3.39.0 pass, incl. 28 in AIAPGET 2021). 2026-12-28 expansion: 470 lexical/commentary candidates manually reviewed against mula, 156 accepted as force, 314 rejected added to deny. 2026-12-30 Batch 3 triage (57 reviewed: 7 direct_* + first 50 AIAPGET/UPSC MO): 14 accepted added to force (incl. 3 KS.*), 16 rejected added as (qid, ref) deny pairs (preserving all 462 legacy bare qid entries), 27 deferred; Trikatu key status logged in docs/reports/pyq-batch3-triage-log.md."
 }

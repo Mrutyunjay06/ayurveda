@@ -1,13 +1,18 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "updated_at": "2026-12-30T00:00:00Z",
-  "status": "pilot_skeleton",
+  "status": "metadata_index",
   "default_reuse_status": "indexed_only",
-  "policy": "Separate from competitive MCQ Q-Bank (data/qbank/). Zero bundled PDFs, zero fabricated exam questions, canonical subject_id/topic_tags shared with data/schema/topic-taxonomy.json, pointer-only samhita_refs/dravya_slugs, and 0 verified items.",
-  "planned_pilots": ["muhs", "rguhs", "kuhs", "gau-jamnagar"],
+  "policy": "Metadata index only. Zero bundled PDFs, zero verbatim questions, 0 verified. MUHS aggregator leads flagged unverified.",
+  "planned_pilots": [
+    "muhs",
+    "kuhs",
+    "gau-jamnagar",
+    "rguhs"
+  ],
   "totals": {
-    "universities": 1,
-    "papers": 0,
+    "universities": 3,
+    "papers": 193,
     "questions": 0,
     "verified": 0,
     "bundled_pdfs": 0
@@ -19,7 +24,23 @@
       "state": "Maharashtra",
       "path": "universities/muhs/university.json",
       "reuse_status": "indexed_only",
-      "paper_count": 0
+      "paper_count": 25
+    },
+    {
+      "university_id": "kuhs",
+      "name": "Kerala University of Health Sciences (KUHS)",
+      "state": "Kerala",
+      "path": "universities/kuhs/university.json",
+      "reuse_status": "indexed_only",
+      "paper_count": 25
+    },
+    {
+      "university_id": "gau-jamnagar",
+      "name": "Gujarat Ayurved University (GAU)",
+      "state": "Gujarat",
+      "path": "universities/gau-jamnagar/university.json",
+      "reuse_status": "indexed_only",
+      "paper_count": 143
     }
   ]
 }

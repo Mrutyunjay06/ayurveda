@@ -4284,4 +4284,41 @@ await testAsync('qbank schema v3.50.13: optional audit_flags/chapter_ref/topic/d
   });
 });
 
+await testAsync('Dravya foundation: schema/manifest check, Triphala pilot seeds, dravya-view.js & SW image exclusion', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const out = execFileSync(process.execPath, [path.join(ROOT, 'scripts/build-dravya-manifest.mjs'), '--check'], {
+    encoding: 'utf8',
+  });
+  assert.ok(out.includes('PASS: Dravya check valid (3 entities: 0 verified, 3 draft'));
+
+  const dv = await import('../assets/js/dravya-view.js');
+  assert.deepEqual(dv.parseDravyaHash('#dravya'), { view: 'dravya', slug: null });
+  assert.deepEqual(dv.parseDravyaHash('#dravya/amalaki'), { view: 'dravya', slug: 'amalaki' });
+  assert.deepEqual(dv.parseDravyaHash('#/dravya/haritaki'), { view: 'dravya', slug: 'haritaki' });
+  assert.equal(dv.parseDravyaHash('#/read/charaka/sutrasthana/1'), null);
+
+  const amalaki = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/dravya/shards/amalaki.json'), 'utf8'));
+  const offlineHtml = dv.renderDravyaMediaSlotHtml({ entity: amalaki, mediaItem: null, isOffline: true });
+  assert.ok(offlineHtml.includes('Text-first mode') && !offlineHtml.includes('<img '));
+
+  const onlineHtml = dv.renderDravyaMediaSlotHtml({
+    entity: amalaki,
+    mediaItem: { url: 'https://example.org/amalaki.jpg', attribution: 'Test Author', licence: 'CC BY 4.0', alt: 'Amalaki fruit' },
+    isOffline: false,
+  });
+  assert.ok(onlineHtml.includes('<img ') && onlineHtml.includes('Test Author') && onlineHtml.includes('CC BY 4.0'));
+
+  const rd = await import('../assets/js/reader-drawer.js');
+  assert.deepEqual(rd.CONTEXT_DRAWER_TABS, ['commentary', 'pyqs', 'gloss', 'recall']);
+  const drawerHtml = rd.renderContextDrawerInnerHtml({ shloka: { id: 'CS.SU.1.1', sanskrit_devanagari: 'अथातः', verification_status: 'draft' } });
+  assert.ok(drawerHtml.includes('href="#dravya"') && drawerHtml.includes('data-ctx-open-dravya="1"'));
+
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.ok(swSrc.includes("'./assets/js/dravya-view.js'"));
+  assert.ok(swSrc.includes("const DRAVYA_CACHE = 'ayurveda-dravya-v1'"));
+  assert.ok(swSrc.includes("url.pathname.includes('/data/dravya/media/')"));
+  const precacheBlock = swSrc.match(/APP_SHELL_ASSETS\s*=\s*\[([\s\S]*?)\];/)?.[1] || '';
+  assert.equal(precacheBlock.includes('data/dravya/media'), false, 'images/media must stay out of default precache');
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

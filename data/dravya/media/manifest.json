@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-30T00:00:00Z",
+  "policy": {
+    "default_precache": false,
+    "optional_media_pack": true,
+    "offline_fallback": "text_first",
+    "notes": "Images are intentionally excluded from default Service Worker precache (sw.js). Only attributed, license-verified thumbnail URLs or optional user-fetched media packs may appear in items[]."
+  },
+  "items": []
+}

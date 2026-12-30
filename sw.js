@@ -9,10 +9,11 @@ const SHELL_CACHE = `ayurveda-shell-v${APP_VERSION}`;
 const CORPUS_CACHE = 'ayurveda-corpus-v1';
 const COMMENTARY_CACHE = 'ayurveda-commentary-v1';
 const QBANK_CACHE = 'ayurveda-qbank-v1';
+const DRAVYA_CACHE = 'ayurveda-dravya-v1';
 const FONT_CACHE = 'ayurveda-fonts-v1';
 
 // Strict allowlist regex so sibling apps on a shared GitHub Pages origin are never touched
-const OWN_CACHE_RE = /^ayurveda-(shell|corpus|commentary|qbank|fonts)-v/;
+const OWN_CACHE_RE = /^ayurveda-(shell|corpus|commentary|qbank|dravya|fonts)-v/;
 
 const APP_SHELL_ASSETS = [
   './',
@@ -49,6 +50,7 @@ const APP_SHELL_ASSETS = [
   './assets/js/research.js',
   './assets/js/study-tools.js',
   './assets/js/reader-drawer.js',
+  './assets/js/dravya-view.js',
   './assets/js/search-cache.js',
   './assets/icons/favicon-32.png',
   './assets/icons/apple-touch-icon.png',
@@ -86,6 +88,7 @@ self.addEventListener('activate', (event) => {
               key !== CORPUS_CACHE &&
               key !== COMMENTARY_CACHE &&
               key !== QBANK_CACHE &&
+              key !== DRAVYA_CACHE &&
               key !== FONT_CACHE
             );
           })
@@ -204,6 +207,31 @@ self.addEventListener('fetch', (event) => {
   // 6. Q-Bank shard JSONs: strict ?sha=-keyed immutable cache-first
   if (url.pathname.includes('/data/qbank/')) {
     event.respondWith(matchAndFetchVersioned(QBANK_CACHE, request));
+    return;
+  }
+
+  // 6b. Dravya JSON shards: strict ?sha=-keyed cache-first (images never auto-cached)
+  if (url.pathname.includes('/data/dravya/') && url.pathname.endsWith('.json')) {
+    if (url.pathname.endsWith('/data/dravya/manifest.json') || url.pathname.endsWith('/data/dravya/index.json')) {
+      event.respondWith(
+        caches.open(DRAVYA_CACHE).then(async (cache) => {
+          const cached = await cache.match(request);
+          const networkPromise = fetch(request, { cache: 'no-store' })
+            .then((res) => {
+              if (res.ok) cache.put(request, res.clone());
+              return res;
+            })
+            .catch(() => null);
+          return (await networkPromise) || cached || Response.error();
+        })
+      );
+      return;
+    }
+    event.respondWith(matchAndFetchVersioned(DRAVYA_CACHE, request));
+    return;
+  }
+  if (url.pathname.includes('/data/dravya/media/')) {
+    // Pass media image requests straight to network unless an explicit media pack is installed.
     return;
   }
 

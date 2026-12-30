@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "scripts/build-dravya-index.mjs",
+  "kind": "samhita",
+  "grantha": "madhava-nidana",
+  "auto_linked": false,
+  "review_status": "pending",
+  "mention_count": 3,
+  "ambiguous_count": 3,
+  "by_slug": {
+    "amalaki": 3
+  },
+  "mentions": [
+    {
+      "slug": "amalaki",
+      "ref": "MN.NI.38.8",
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 38,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakapramanaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "MN.NI.41.4",
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 41,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "आमलक्",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "MN.NI.56.49",
+      "grantha": "madhava-nidana",
+      "sthana": "nidanasthana",
+      "adhyaya": 56,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "आमलका",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    }
+  ]
+}

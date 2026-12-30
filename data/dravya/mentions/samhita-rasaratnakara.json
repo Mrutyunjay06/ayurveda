@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "scripts/build-dravya-index.mjs",
+  "kind": "samhita",
+  "grantha": "rasaratnakara",
+  "auto_linked": false,
+  "review_status": "pending",
+  "mention_count": 3,
+  "ambiguous_count": 2,
+  "by_slug": {
+    "amalaki": 1,
+    "haritaki": 2
+  },
+  "mentions": [
+    {
+      "slug": "haritaki",
+      "ref": "RK.RA.3.30",
+      "grantha": "rasaratnakara",
+      "sthana": "rasakhanda",
+      "adhyaya": 3,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "exact_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [],
+      "ambiguous": false,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "RK.RA.3.37",
+      "grantha": "rasaratnakara",
+      "sthana": "rasakhanda",
+      "adhyaya": 3,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "RK.UP.5.64",
+      "grantha": "rasaratnakara",
+      "sthana": "upadesha",
+      "adhyaya": 5,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakacurnam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    }
+  ]
+}

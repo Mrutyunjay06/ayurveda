@@ -1,0 +1,4406 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "scripts/build-dravya-index.mjs",
+  "kind": "samhita",
+  "grantha": "charaka",
+  "auto_linked": false,
+  "review_status": "pending",
+  "mention_count": 244,
+  "ambiguous_count": 236,
+  "by_slug": {
+    "amalaki": 171,
+    "haritaki": 50,
+    "vibhitaki": 23
+  },
+  "mentions": [
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-1",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakiyam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-25",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalake",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.1.1-25",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.1.1-29",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "exact_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [],
+      "ambiguous": false,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.1.1-34",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "exact_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [],
+      "ambiguous": false,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-36",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakisvapi",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.1.1-36",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतक्",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-37",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.1.1-37",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-41",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.1.1-41",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-46",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakani",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.1.1-46",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-58",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-63",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaki",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-65",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-66",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakamuddhrtya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-75",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaharitakinamamalakabibhitakanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.1.1-75",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.CI.1.1-75",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतका",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-76",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakabibhitakapancapancamulaniryuhe",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.1.1-76",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतक्",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.CI.1.1-76",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-77",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakabibhitakaharidrasthira",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.1.1-77",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतक्",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.CI.1.1-77",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.1-81",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakiye",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.2-10",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.2-4",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "आमलका",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.2-6",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaghrtam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.2-7",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "आमलक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.2-8",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "आमलक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.3-10",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakivanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.3-12",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalake",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.3-14",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakarasayanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.3-17",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.3-3",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakanamuddhrtasthnam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.CI.1.3-3",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.3-41",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakani",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.CI.1.3-41",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतके",
+      "ambiguity_flags": [
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.3-6",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakayasam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.1.4-19",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakacurnanamadhakam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.10.31",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 10,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakirasat",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.11.37",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 11,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakim",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.11.66",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 11,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.CI.11.72",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 11,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतका",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.12.21",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 12,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "exact_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [],
+      "ambiguous": false,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.12.22",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 12,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.12.52",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 12,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.CI.12.71",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 12,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतका",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.13.152",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 13,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.14.119",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.14.138",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.14.138",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.14.148",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.14.148",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.14.153",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakayoscaiva",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.14.158",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasyaikam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.14.202",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.14.67",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "exact_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [],
+      "ambiguous": false,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.14.9",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 14,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "haritakamardakavasasiraspadaparyusitaputisitasamkirnannabhyavaharanmandakatikrantamadyapanadvyapannagurusalilapanadatisnehapanadasamsodhanadbastikarmavibhramadavyayamadavyavayaddivasvapnat",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.15.120",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 15,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalake",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.15.142",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 15,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.15.152",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 15,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.CI.15.160",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 15,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतका",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.16.115",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakirasah",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.16.135",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.16.58",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.16.58",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.16.68",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 16,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "exact_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [],
+      "ambiguous": false,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.17.102",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 17,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakibhargiguducinagarambubhih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.17.123",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 17,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakyela",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.17.129",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 17,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.17.130",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 17,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakim",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.17.132",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 17,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaktakarasena",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.17.142",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 17,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaki",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.18.101",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakyrddhijivakaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.18.115",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "exact_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [],
+      "ambiguous": false,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.18.120",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaki",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.18.127",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakibhargirasnagoksurakaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.18.136",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakadrasah",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.18.168",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.18.169",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.18.178",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakimrddhim",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.18.184",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakah",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.18.40",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakim",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.18.58",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.18.62",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.CI.18.92",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतकै",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.18.94",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 18,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.2.1-28",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 2,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakeksunam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.21.109",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakanvitah",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.21.111",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.21.112",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakanvitan",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.CI.21.124",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.CI.21.125",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.21.54",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakosiramustanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.CI.21.56",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.21.61",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.21.67",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 21,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.22.36",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 22,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakairghrtaranalayutaisca",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.24.139",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 24,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakanvitam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.24.140",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 24,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakakharjuraparusakarasena",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.24.171",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 24,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.24.18",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 24,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "haritakaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.24.183",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 24,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakapesinam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.26.170",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 26,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakirsuksmailasatipauskaraih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.26.22",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 26,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.26.233",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 26,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतक्",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.26.277",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 26,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakirasah",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.26.279",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 26,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakascaiva",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.26.53",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 26,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakirasena",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.26.83",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 26,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.26.87",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 26,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaki",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.26.99",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 26,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakyah",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.27.28",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 27,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतक्",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.27.30",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 27,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "exact_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [],
+      "ambiguous": false,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.27.32",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 27,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.28.156",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 28,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaksmim",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.28.159",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 28,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakimedasatapuspardhijivakaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.28.243",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 28,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakiyoktamekadasasitasatam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.28.45",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 28,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaksanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.29.153",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 29,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakim",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.29.58",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 29,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakidvikakolisatavari",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.29.93",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 29,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakyrddhipadmakaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.29.98",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 29,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "आमलक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.29.99",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 29,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaksotapadmabijakaserukam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.3.184",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.3.186",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakanagaraih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.3.188",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.3.202",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.3.207",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakamustani",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.3.219",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaki",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.3.220",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakabilvani",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.3.225",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakim",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.3.230",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.3.24",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakulo",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.3.267",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaparnasaksavakaphanijjhakabhustrnasrngaverapippalisarsapasvagandharasna",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.3.307",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 3,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "exact_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [],
+      "ambiguous": false,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.30.117",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 30,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "आमलका",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.30.149",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 30,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakiyam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.30.259",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 30,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.30.78",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 30,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakipatrasrotojamadhukotpalaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.4.109",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 4,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaranam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.4.35",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 4,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakairvidvanamlartham",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.4.57",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 4,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakani",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.4.79",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 4,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakodakanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.5.119",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 5,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakivirajivanticandanotpalaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.5.120",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 5,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.5.122",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 5,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakeksunam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.5.124",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 5,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.5.133",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 5,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.5.158",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 5,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.5.160",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 5,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.6.26",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 6,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakiphalanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.CI.6.27",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 6,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.6.30",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 6,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakabhayanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.6.36",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 6,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.6.48",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 6,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaprayogan",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.7.47",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 7,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaksya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.7.80",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 7,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakvathascapyesa",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.8.101",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.8.108",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakyah",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.8.112",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakim",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.8.137",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.8.56",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaksanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.8.67",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakopetam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.CI.8.70",
+      "grantha": "charaka",
+      "sthana": "chikitsasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.1.12",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaka",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.1.14",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaka",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.KA.1.16",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.KA.1.16",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतकै",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.1.25",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaka",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.1.8",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakiva",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.10.11",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 10,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.10.20",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 10,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.KA.11.11",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 11,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.12.12",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 12,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakirase",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.KA.12.15",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 12,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.KA.12.27",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 12,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतक्",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.12.60",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 12,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaksya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.7.46",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 7,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakabhayah",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.7.65",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 7,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakirase",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.7.67",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 7,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.8.10",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakasya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.8.17",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakirase",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.KA.9.6",
+      "grantha": "charaka",
+      "sthana": "kalpasthana",
+      "adhyaya": 9,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.NI.2.4",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 2,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaparnasaksavakaphanijjhakopadamsam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.NI.3.10",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 3,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "haritakatiprananayadanupaudakagramyamamsatibhaksanat",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.NI.3.8",
+      "grantha": "charaka",
+      "sthana": "nidanasthana",
+      "adhyaya": 3,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "haritakaphalamlanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SA.1.155",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 1,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaksanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.SA.8.29",
+      "grantha": "charaka",
+      "sthana": "sharirasthana",
+      "adhyaya": 8,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SI.11.34",
+      "grantha": "charaka",
+      "sthana": "siddhisthana",
+      "adhyaya": 11,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakat",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.SI.12.16",
+      "grantha": "charaka",
+      "sthana": "siddhisthana",
+      "adhyaya": 12,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SI.12.19",
+      "grantha": "charaka",
+      "sthana": "siddhisthana",
+      "adhyaya": 12,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakadraksakharjuranam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.SU.13.10",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.SU.13.92",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतक्",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.13.93",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 13,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakayusabhyam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.15.7",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 15,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakabibhitakani",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.SU.15.7",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 15,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतका",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.SU.18.6",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 18,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "haritakamadyamandakavirudhanavasukasamidhanyanupaudakapisitopayoganmrtpankalostabhaksanallavanatibhaksanadgarbhasapidanadamagarbhaprapatanat",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.2.26",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 2,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaniryuhe",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.2.31",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 2,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.21.23",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 21,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakacurnam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.21.26",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 21,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaih",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.23.38",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 23,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakairyukto",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.25.40",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "आमलकं",
+      "ambiguity_flags": [
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.SU.25.40",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "exact_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.25.49",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 25,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakamrgalindikajambavakapitthakuvalabadarakarkandhupilupriyalapanasanyagrodhasvatthaplaksakapitanodumbarajamodasrngatakasankhiniphalasavah",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.26.49",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 26,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.26.50",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 26,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.26.84",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 26,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakanyevamprakarani",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.27.146",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 27,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.27.147",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 27,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalake",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.SU.27.148",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 27,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.27.4",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 27,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakat",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.30.56",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 30,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakiyam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.4.11",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaharidraruskarasaptaparnaragvadhakaraviravidangajatipravala",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.4.13",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakabibhitakakuvalabadarakarkandhupiluniti",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.SU.4.13",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.4.16",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakapippaliduralabhasrngikantakarikavrscirapunarnavatamalakya",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.SU.4.16",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 4,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतका",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.5.12",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 5,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalake",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.5.95",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 5,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaksmighnam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.5.96",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 5,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaksmighram",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.5.98",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 5,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaksmikalinasanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.7.33",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 7,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaksanam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.SU.7.61",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 7,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakairvina",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.SU.8.20",
+      "grantha": "charaka",
+      "sthana": "sutrasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "haritakasuskasakaphalabhaksyebhyah",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.VI.2.7",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 2,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaksmyavahamasitesca",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.VI.6.12",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 6,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaksanaviparitalaksanastu",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.VI.7.17",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 7,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "आमलक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.VI.7.21",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 7,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaparnasaksavakaphanijjhakabakulakutajasuvarnaksirisvarasanamanyatamasmin",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.VI.7.21",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 7,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.VI.7.21",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 7,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.VI.8.136",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaharitakibibhitakavrscirapunarnavavidarigandhadikasayaisca",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "haritaki",
+      "ref": "CS.VI.8.136",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "हरीतकी",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only",
+        "multi_entity_in_record"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.VI.8.136",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "multi_entity_in_record",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.VI.8.137",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaksanartham",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.VI.8.139",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalaki",
+      "ambiguity_flags": [
+        "compound_substring",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.VI.8.140",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakananditakasitakatintindikadantasathairavatakakosamradhanvananam",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.VI.8.142",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaparnasaksavakaphanijjhakaksaramutrapittaniti",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "vibhitaki",
+      "ref": "CS.VI.8.144",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
+      "match_field": "sanskrit_devanagari",
+      "match_kind": "inflection_or_sandhi_deva",
+      "matched_form": "बिभीतक",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only",
+        "orthographic_v_b_variant"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    },
+    {
+      "slug": "amalaki",
+      "ref": "CS.VI.8.151",
+      "grantha": "charaka",
+      "sthana": "vimanasthana",
+      "adhyaya": 8,
+      "match_field": "transliteration",
+      "match_kind": "inflection_or_sandhi_iast",
+      "matched_form": "amalakaparnasaksavakaphanijjhakaharidrasrngaveramulakalasunatarkarisarsapapatrani",
+      "ambiguity_flags": [
+        "compound_substring",
+        "gender_stem_variant",
+        "inflection_only"
+      ],
+      "ambiguous": true,
+      "review_status": "pending",
+      "auto_linked": false
+    }
+  ]
+}

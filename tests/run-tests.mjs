@@ -1508,9 +1508,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.50.13 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.50.14 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.50.13');
+  assert.equal(exp.app_version, '3.50.14');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2076,13 +2076,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.50.13) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.50.14) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.50.13');
+  assert.equal(dbMod.APP_VERSION, '3.50.14');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2324,7 +2324,7 @@ await test('v3.50.9 parity: package.json, README, Android contract, a11y, COMMEN
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.50.13');
+  assert.equal(pkg.version, '3.50.14');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(swSrc.includes('./assets/js/study-tools.js'), 'sw.js must precache study-tools.js');
@@ -2332,7 +2332,7 @@ await test('v3.50.9 parity: package.json, README, Android contract, a11y, COMMEN
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,401 chapters') && readme.includes('86,640'));
-  assert.ok(readme.includes('139 shards / 13,579 questions') && readme.includes('v3.50.13'));
+  assert.ok(readme.includes('139 shards / 13,579 questions') && readme.includes('v3.50.14'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -3615,7 +3615,7 @@ await testAsync('Practise hub v3.50.9: daily/challenge determinism, mastery, rea
   const ui = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(ui.includes('wirePractiseExtras') && ui.includes('data-qb-star-q'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.13'));
+  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.14'));
 });
 
 await testAsync('Stage 2A parity: schemas, optional relationships, AN in qbank.js, total_questions & tiers prose', async () => {
@@ -3973,7 +3973,7 @@ await testAsync('Stage 3: Collapsible Reader Context Drawer (4 tabs, optional re
 
   // 6) SW precaches reader-drawer.js, index.html mounts aside portal, CSS honors reduced motion
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.13';"));
+  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.14';"));
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.ok(html.includes('id="reader-context-drawer"') && html.includes('aria-labelledby="ctx-drawer-title"'));
   const css = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
@@ -4084,7 +4084,7 @@ await testAsync('Stage 4 v3.50.9: Sanskrit normalisation variants, lazy shard LR
 
   // 6) SW precache & app.js wiring parity (no eager boot-time corpus indexing)
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('./assets/js/search-cache.js') && sw.includes("const APP_VERSION = '3.50.13';"));
+  assert.ok(sw.includes('./assets/js/search-cache.js') && sw.includes("const APP_VERSION = '3.50.14';"));
   const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
   assert.ok(appJs.includes('sthanaSearchCache: createShardSearchCache('));
   assert.ok(appJs.includes('crossSearchCache: createShardSearchCache('));
@@ -4143,7 +4143,7 @@ await testAsync('v3.50.13: AH.SU.4.2 visarga/danda isolation preserves stored te
   assert.ok(css.includes('margin-inline-start: 0.08em;') && css.includes('box-decoration-break: clone;'));
   assert.ok(css.includes('font-kerning: normal;') && css.includes('text-rendering: optimizeLegibility;'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.13';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.14';"));
 });
 
 await testAsync('v3.50.13: compound thin-space display breaks shirorekha rail, stored text untouched', async () => {
@@ -4171,7 +4171,7 @@ await testAsync('v3.50.13: compound thin-space display breaks shirorekha rail, s
   const css = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
   assert.ok(!css.includes('letter-spacing: 0.03em;') && !css.includes('letter-spacing: 0.025em;'), 'Devanagari tracking removed v3.50.13 (CoreText visarga rail)');
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.13';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.14';"));
 });
 
 await testAsync('v3.50.13: Hind is reader default, Noto fallback kept', async () => {
@@ -4185,7 +4185,7 @@ await testAsync('v3.50.13: Hind is reader default, Noto fallback kept', async ()
   const reading = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
   assert.ok(!reading.includes('letter-spacing: 0.03em;') && !reading.includes('letter-spacing: 0.025em;'), 'no Devanagari tracking');
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.13';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.14';"));
 });
 
 await testAsync('qbank schema v3.50.13: optional audit_flags/chapter_ref/topic/difficulty, no duplicate occurrences & dry-run parity', async () => {
@@ -4382,10 +4382,182 @@ await testAsync('About & Contact view (#about / #/about): routing, creator credi
   assert.ok(drawerHtml.includes('href="#about"') && drawerHtml.includes('data-ctx-open-about="1"'));
   assert.ok(drawerHtml.includes('href="#dravya"') && drawerHtml.includes('data-ctx-open-dravya="1"'));
 
-  // sw.js precaches about-view.js while keeping APP_VERSION at 3.50.13
+  // sw.js precaches about-view.js and stays aligned at APP_VERSION 3.50.14
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   assert.ok(swSrc.includes("'./assets/js/about-view.js'"));
-  assert.ok(swSrc.includes("const APP_VERSION = '3.50.13';"));
+  assert.ok(swSrc.includes("const APP_VERSION = '3.50.14';"));
+});
+
+await testAsync('Dravya mentions UI & GBIF v2/Commons snapshotter (--dry-run): 1711 candidates, flags, zero /v1/species, SW 3.50.14', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const dv = await import('../assets/js/dravya-view.js');
+
+  // 1) Load real candidate mentions via manifest (1,711 total across 23 shards)
+  const localFetch = async (url) => {
+    const clean = url.split('?')[0].replace(/^\.\//, '');
+    const full = path.join(ROOT, clean);
+    if (!fs.existsSync(full)) throw new Error(`HTTP 404 for ${url}`);
+    return JSON.parse(fs.readFileSync(full, 'utf8'));
+  };
+  assert.equal(fs.existsSync(path.join(ROOT, 'data/dravya/mentions/mentions.json')), false, 'no monolithic mentions.json');
+
+  const amalakiLoaded = await dv.loadCandidateMentionsForSlug('amalaki', { fetchJson: localFetch });
+  const haritakiLoaded = await dv.loadCandidateMentionsForSlug('haritaki', { fetchJson: localFetch });
+  const vibhitakiLoaded = await dv.loadCandidateMentionsForSlug('vibhitaki', { fetchJson: localFetch });
+  assert.equal(amalakiLoaded.samhitaMentions.length + amalakiLoaded.qbankMentions.length, 993);
+  assert.equal(haritakiLoaded.samhitaMentions.length + haritakiLoaded.qbankMentions.length, 578);
+  assert.equal(vibhitakiLoaded.samhitaMentions.length + vibhitakiLoaded.qbankMentions.length, 140);
+  assert.equal(amalakiLoaded.unavailableShards.length, 0);
+
+  // Verify deep-links, zero copied shloka/question bodies, pending/not auto-linked badges, and all 6 flags
+  const amalakiSample = amalakiLoaded.samhitaMentions[0];
+  assert.equal(
+    dv.buildVerseReaderHref(amalakiSample),
+    `#/read/${encodeURIComponent(amalakiSample.grantha)}/${encodeURIComponent(amalakiSample.sthana)}/${encodeURIComponent(String(amalakiSample.adhyaya))}/${encodeURIComponent(amalakiSample.ref)}`
+  );
+  assert.ok(!('sanskrit_devanagari' in amalakiSample) && !('prompt' in amalakiLoaded.qbankMentions[0]));
+
+  const amalakiEntity = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/dravya/shards/amalaki.json'), 'utf8'));
+  const detailHtml = dv.renderDravyaDetailHtml({
+    entity: amalakiEntity,
+    mentionsData: amalakiLoaded,
+    mentionFilter: 'all',
+    mentionFlag: 'all',
+  });
+  for (const tok of ['pending', 'not auto-linked', 'Candidate Mentions (993)', '#/read/charaka/', 'Q-Bank PYQ Candidates']) {
+    assert.ok(detailHtml.includes(tok), `Dravya detail HTML missing token: ${tok}`);
+  }
+  const allFlagsHtml = dv.renderAmbiguityFlagsHtml(dv.KNOWN_AMBIGUITY_FLAGS);
+  for (const f of [
+    'compound_substring',
+    'gender_stem_variant',
+    'orthographic_v_b_variant',
+    'ascii_folded_variant',
+    'inflection_only',
+    'multi_entity_in_record',
+  ]) {
+    assert.ok(allFlagsHtml.includes(f), `Missing ambiguity flag pill: ${f}`);
+  }
+
+  // Exact vs ambiguous filtering
+  const exactOnly = dv.filterCandidateMentions(amalakiLoaded.samhitaMentions, { filter: 'exact' });
+  const ambigOnly = dv.filterCandidateMentions(amalakiLoaded.samhitaMentions, { filter: 'ambiguous' });
+  assert.equal(exactOnly.length + ambigOnly.length, amalakiLoaded.samhitaMentions.length);
+  const flagGroups = dv.groupMentionsByGrantha(amalakiLoaded.samhitaMentions, { flag: 'compound_substring' });
+  assert.ok(flagGroups.length >= 1 && flagGroups[0].items.every((m) => m.ambiguity_flags.includes('compound_substring')));
+
+  // Offline error fallback keeps view honest and intact
+  const offlineErrHtml = dv.renderCandidateMentionsSectionHtml({ slug: 'amalaki', loadError: 'offline_uncached' });
+  assert.ok(offlineErrHtml.includes('unavailable offline') && offlineErrHtml.includes('not auto-linked'));
+
+  // 2) Build-time external snapshotter uses GBIF v2 Taxon API (never /v1/species/)
+  const extSrc = fs.readFileSync(path.join(ROOT, 'scripts/fetch-dravya-external.mjs'), 'utf8');
+  assert.ok(!/api\.gbif\.org\/v1\/species/i.test(extSrc), 'must never call deprecated /v1/species/');
+  const ext = await import('../scripts/fetch-dravya-external.mjs');
+  const gbifUrl = ext.buildGbifSearchUrl('Phyllanthus emblica');
+  assert.ok(gbifUrl.startsWith('https://api.gbif.org/v2/taxon/search/7ddf754f-d193-4cc9-b351-99906754a03b'));
+  assert.ok(!gbifUrl.includes('/v1/species/'));
+
+  const calledUrls = [];
+  const mockFetch = async (url) => {
+    calledUrls.push(url);
+    if (url.includes('/v2/taxon/search/')) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          results: [
+            {
+              taxonID: '4H3LM',
+              scientificName: 'Phyllanthus emblica',
+              scientificNameAuthorship: 'L.',
+              taxonRank: 'SPECIES',
+              datasetKey: ext.COL_XR_DATASET_KEY,
+              acceptedNameUsageID: '39G5G',
+              taxonomicStatus: 'SYNONYM',
+              classification: [{ taxonRank: 'FAMILY', scientificName: 'Phyllanthaceae' }],
+            },
+          ],
+        }),
+      };
+    }
+    if (url.includes('/v2/taxon/') && url.endsWith('/39G5G')) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          taxonID: '39G5G',
+          scientificName: 'Emblica officinalis',
+          scientificNameAuthorship: 'Gaertn.',
+          taxonRank: 'SPECIES',
+          taxonomicStatus: 'ACCEPTED',
+          datasetKey: ext.COL_XR_DATASET_KEY,
+        }),
+      };
+    }
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        query: {
+          pages: {
+            1: {
+              pageid: 1,
+              title: 'File:Test_Amalaki.jpg',
+              imageinfo: [
+                {
+                  mime: 'image/jpeg',
+                  width: 800,
+                  height: 600,
+                  url: 'https://upload.wikimedia.org/test.jpg',
+                  thumburl: 'https://upload.wikimedia.org/thumb.jpg',
+                  extmetadata: {
+                    LicenseShortName: { value: 'CC BY-SA 4.0' },
+                    LicenseUrl: { value: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+                    Artist: { value: '<a href="https://commons.wikimedia.org/wiki/User:Test">Test Author</a>' },
+                  },
+                },
+              ],
+            },
+          },
+        },
+      }),
+    };
+  };
+  const snap = await ext.runSnapshot({ dryRun: true, slugs: ['amalaki'], fetchFn: mockFetch, now: new Date('2026-12-30T11:00:00Z') });
+  assert.deepEqual(snap.mutated_files, []);
+  assert.equal(snap.entities.length, 1);
+  assert.equal(snap.entities[0].gbif.accepted_scientific_name, 'Emblica officinalis');
+  assert.equal(snap.entities[0].gbif.family, 'Phyllanthaceae');
+  assert.equal(snap.entities[0].gbif.review.status, 'draft');
+  assert.equal(snap.entities[0].gbif.retrieval_date, '2026-12-30');
+  assert.equal(snap.entities[0].commons.items[0].author, 'Test Author');
+  assert.equal(snap.entities[0].commons.items[0].licence_short, 'CC BY-SA 4.0');
+  assert.equal(snap.entities[0].commons.items[0].default_precache, false);
+  assert.ok(calledUrls.every((u) => !u.includes('/v1/species/')));
+
+  // Commons error payload handled cleanly without throwing
+  const errNorm = ext.normalizeCommonsMedia({ error: { code: 'cirrussearch-too-busy-error', info: 'busy' } }, { slug: 'amalaki' });
+  assert.equal(errNorm.status, 'error');
+  assert.equal(errNorm.error_code, 'cirrussearch-too-busy-error');
+
+  // --apply refuses silent bulk overwrite
+  let applyFailed = false;
+  try {
+    execFileSync(process.execPath, [path.join(ROOT, 'scripts/fetch-dravya-external.mjs'), '--apply'], { stdio: 'pipe' });
+  } catch {
+    applyFailed = true;
+  }
+  assert.equal(applyFailed, true, '--apply must refuse silent bulk overwrite');
+
+  // 3) SW precaches about-view.js & dravya-view.js, routes mentions manifest, excludes media from default precache
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.ok(swSrc.includes("const APP_VERSION = '3.50.14';"));
+  assert.ok(swSrc.includes("url.pathname.endsWith('/data/dravya/mentions/manifest.json')"));
+  const precacheBlock = swSrc.match(/APP_SHELL_ASSETS\s*=\s*\[([\s\S]*?)\];/)?.[1] || '';
+  assert.ok(precacheBlock.includes("'./assets/js/about-view.js'"));
+  assert.ok(precacheBlock.includes("'./assets/js/dravya-view.js'"));
+  assert.equal(precacheBlock.includes('data/dravya/media'), false);
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

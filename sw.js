@@ -4,7 +4,7 @@
    caching (never mixes old shards with a new manifest), and offline fallback.
    ========================================================================== */
 
-const APP_VERSION = '3.50.13';
+const APP_VERSION = '3.50.14';
 const SHELL_CACHE = `ayurveda-shell-v${APP_VERSION}`;
 const CORPUS_CACHE = 'ayurveda-corpus-v1';
 const COMMENTARY_CACHE = 'ayurveda-commentary-v1';
@@ -213,7 +213,11 @@ self.addEventListener('fetch', (event) => {
 
   // 6b. Dravya JSON shards: strict ?sha=-keyed cache-first (images never auto-cached)
   if (url.pathname.includes('/data/dravya/') && url.pathname.endsWith('.json')) {
-    if (url.pathname.endsWith('/data/dravya/manifest.json') || url.pathname.endsWith('/data/dravya/index.json')) {
+    if (
+      url.pathname.endsWith('/data/dravya/manifest.json') ||
+      url.pathname.endsWith('/data/dravya/index.json') ||
+      url.pathname.endsWith('/data/dravya/mentions/manifest.json')
+    ) {
       event.respondWith(
         caches.open(DRAVYA_CACHE).then(async (cache) => {
           const cached = await cache.match(request);

@@ -324,6 +324,28 @@ def main():
             page.wait_for_selector('[data-verse-id="CS.SU.1.1"]')
             print("PASS  About & Contact (#about, #/about, drawer link, placeholder mailto, GitHub Issues, history back)")
 
+            # 4a-sexies) Offline-first University PYQs (#university-pyq, 3 tabs, filters, MUHS pilot, history back)
+            page.locator("#btn-context-drawer").click()
+            page.wait_for_selector('[data-ctx-open-university-pyq="1"]')
+            page.locator('[data-ctx-open-university-pyq="1"]').click()
+            page.wait_for_selector(".upq-view #upq-heading")
+            assert page.locator(".upq-view [data-upq-tab]").count() == 3
+            assert page.locator(".upq-view [data-upq-filter]").count() == 8
+            year_text = page.locator("#upq-panel-year-wise").inner_text()
+            assert "0 Papers Bundled" in year_text and "MUHS" in year_text and "indexed_only" in year_text and "0 verified" in year_text
+            page.locator("#upq-tab-subject-wise").click()
+            page.wait_for_selector("#upq-panel-subject-wise:not([hidden])")
+            page.select_option("#upq-f-subject", "dravyaguna")
+            assert page.locator("#upq-f-subject").input_value() == "dravyaguna"
+            page.locator("#upq-tab-comparison").click()
+            page.wait_for_selector("#upq-panel-comparison:not([hidden]) .upq-table")
+            assert "MUHS" in page.locator("#upq-panel-comparison").inner_text()
+            page.locator("#btn-upq-reset").click()
+            assert page.locator("#upq-f-subject").input_value() == ""
+            page.go_back(wait_until="domcontentloaded")
+            page.wait_for_selector('[data-verse-id="CS.SU.1.1"]')
+            print("PASS  University PYQs (#university-pyq, 3 tabs, 8 filters, MUHS pilot, history back)")
+
 
             # 4b) IAST toggle (AH.SU.3.1): default off = Devanagari only,
             # on shows verse + tika IAST, persists across reload/chapter

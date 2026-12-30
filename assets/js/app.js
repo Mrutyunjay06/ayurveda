@@ -72,6 +72,7 @@ import {
 } from './reader-drawer.js';
 import { parseDravyaHash, renderDravyaRoute } from './dravya-view.js';
 import { parseAboutHash, renderAboutRoute } from './about-view.js';
+import { parseUniversityPyqHash, renderUniversityPyqRoute } from './university-pyq-view.js';
 import { loadAllQuestions } from './qbank.js';
 import { ICONS } from './ui-icons.js';
 import { registerServiceWorker, activateWaitingWorker } from './sw-register.js';
@@ -206,6 +207,8 @@ function parseRoute() {
   if (dravyaRoute) return dravyaRoute;
   const aboutRoute = parseAboutHash(window.location.hash);
   if (aboutRoute) return aboutRoute;
+  const universityPyqRoute = parseUniversityPyqHash(window.location.hash);
+  if (universityPyqRoute) return universityPyqRoute;
   const raw = (window.location.hash || '#/library').replace(/^#\/?/, '');
   const parts = raw.split('/').filter(Boolean);
   if (parts.length === 0 || parts[0] === 'library') return { view: 'library' };
@@ -1281,6 +1284,9 @@ async function renderContextDrawer() {
 
   // Wire drawer controls
   ctxDrawerEl.querySelector('#btn-ctx-close')?.addEventListener('click', closeContextDrawer);
+  ctxDrawerEl.querySelector('[data-ctx-open-university-pyq]')?.addEventListener('click', () => {
+    closeContextDrawer();
+  });
   ctxDrawerEl.querySelector('[data-ctx-open-about]')?.addEventListener('click', () => {
     closeContextDrawer();
   });
@@ -2829,6 +2835,18 @@ async function renderRoute() {
       qbankManifest: state.qbankManifest || null,
       isOffline: state.isOffline,
       isActive: () => seq === routeRenderSeq && parseRoute().view === 'about',
+    });
+  } else if (route.view === 'university-pyq') {
+    setActiveNav('practice');
+    await renderUniversityPyqRoute({
+      appEl,
+      universityId: route.universityId,
+      navigate,
+      renderStatusStrip,
+      wireStatusStrip,
+      appManifest: state.manifest,
+      isOffline: state.isOffline,
+      isActive: () => seq === routeRenderSeq && parseRoute().view === 'university-pyq',
     });
   } else if (route.view === 'bookmarks') await renderSaved();
   else if (route.view === 'notes') await renderNotes();

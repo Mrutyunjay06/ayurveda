@@ -472,6 +472,7 @@ export function renderContextDrawerInnerHtml({
       ${panelHtml}
     </div>
     <div class="ctx-drawer-foot">
+      <a class="ctx-foot-link" href="#about" data-ctx-open-about="1">About &amp; Contact</a>
       <a class="ctx-dravya-link" href="#dravya" data-ctx-open-dravya="1">Dravya Index <span class="badge draft">pilot</span></a>
     </div>`;
 }

@@ -71,6 +71,7 @@ import {
   spaceCompoundBoundaries,
 } from './reader-drawer.js';
 import { parseDravyaHash, renderDravyaRoute } from './dravya-view.js';
+import { parseAboutHash, renderAboutRoute } from './about-view.js';
 import { loadAllQuestions } from './qbank.js';
 import { ICONS } from './ui-icons.js';
 import { registerServiceWorker, activateWaitingWorker } from './sw-register.js';
@@ -203,6 +204,8 @@ function navigate(hash) {
 function parseRoute() {
   const dravyaRoute = parseDravyaHash(window.location.hash);
   if (dravyaRoute) return dravyaRoute;
+  const aboutRoute = parseAboutHash(window.location.hash);
+  if (aboutRoute) return aboutRoute;
   const raw = (window.location.hash || '#/library').replace(/^#\/?/, '');
   const parts = raw.split('/').filter(Boolean);
   if (parts.length === 0 || parts[0] === 'library') return { view: 'library' };
@@ -1278,6 +1281,9 @@ async function renderContextDrawer() {
 
   // Wire drawer controls
   ctxDrawerEl.querySelector('#btn-ctx-close')?.addEventListener('click', closeContextDrawer);
+  ctxDrawerEl.querySelector('[data-ctx-open-about]')?.addEventListener('click', () => {
+    closeContextDrawer();
+  });
   ctxDrawerEl.querySelector('[data-ctx-open-dravya]')?.addEventListener('click', () => {
     closeContextDrawer();
   });
@@ -2811,6 +2817,18 @@ async function renderRoute() {
       wireStatusStrip,
       isOffline: state.isOffline,
       isActive: () => seq === routeRenderSeq && parseRoute().view === 'dravya',
+    });
+  } else if (route.view === 'about') {
+    setActiveNav('settings');
+    renderAboutRoute({
+      appEl,
+      navigate,
+      renderStatusStrip,
+      wireStatusStrip,
+      manifest: state.manifest,
+      qbankManifest: state.qbankManifest || null,
+      isOffline: state.isOffline,
+      isActive: () => seq === routeRenderSeq && parseRoute().view === 'about',
     });
   } else if (route.view === 'bookmarks') await renderSaved();
   else if (route.view === 'notes') await renderNotes();

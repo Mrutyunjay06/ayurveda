@@ -51,6 +51,7 @@ const APP_SHELL_ASSETS = [
   './assets/js/study-tools.js',
   './assets/js/reader-drawer.js',
   './assets/js/dravya-view.js',
+  './assets/js/about-view.js',
   './assets/js/search-cache.js',
   './assets/icons/favicon-32.png',
   './assets/icons/apple-touch-icon.png',

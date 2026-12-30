@@ -1,9 +1,9 @@
 {
  "schema_version": "1.1.0",
  "updated_at": "2026-12-30T00:00:00Z",
- "status": "verbatim_scaled",
+ "status": "verbatim_pg_ocr",
  "default_reuse_status": "indexed_only",
- "policy": "Metadata index (1843 papers) plus verbatim MUHS BAMS theory: 91 papers, 1311 questions, permitted_bundle, attribution to MUHS, takedown-ready, draft, 0 verified, zero bundled PDFs, no solved answers. MS/MD verbatim pending OCR of scanned PDFs.",
+ "policy": "Metadata index (1854 papers) plus verbatim MUHS theory: 91 BAMS papers/1311 Q + 31 MS/MD OCR papers/438 Q, permitted_bundle, attribution to MUHS, takedown-ready, draft, 0 verified, zero bundled PDFs, no solved answers.",
  "planned_pilots": [
   "muhs",
   "kuhs",
@@ -12,8 +12,8 @@
  ],
  "totals": {
   "universities": 9,
-  "papers": 1843,
-  "questions": 1311,
+  "papers": 1854,
+  "questions": 1749,
   "verified": 0,
   "bundled_pdfs": 0
  },
@@ -24,7 +24,7 @@
    "state": "Maharashtra",
    "path": "universities/muhs/university.json",
    "reuse_status": "indexed_only",
-   "paper_count": 870
+   "paper_count": 881
   },
   {
    "university_id": "kuhs",

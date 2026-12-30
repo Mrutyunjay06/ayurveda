@@ -283,6 +283,28 @@ def main():
             page.wait_for_selector('[data-verse-id="CS.SU.1.1"]')
             print("PASS  Dravya foundation (#dravya, #dravya/amalaki, text-first fallback, history back)")
 
+            # 4a-quinquies) Offline-first About & Contact (#about and #/about, drawer link, history back, 0 external requests)
+            page.locator("#btn-context-drawer").click()
+            page.wait_for_selector('[data-ctx-open-about="1"]')
+            page.locator('[data-ctx-open-about="1"]').click()
+            page.wait_for_selector(".about-view #about-heading")
+            about_text = page.locator(".about-view").inner_text()
+            assert "Dr. Lakshmikant Khakre" in about_text
+            assert "BAMS, MS Shalyatantra" in about_text
+            assert "GAC Nanded" in about_text
+            assert "placeholder" in about_text.lower()
+            assert "0 verified" in about_text
+            assert page.locator('.about-view a[href^="mailto:"]').count() == 1
+            assert page.locator('.about-view a[href="https://github.com/Mrutyunjay06/ayurveda/issues"]').count() == 1
+            page.go_back(wait_until="domcontentloaded")
+            page.wait_for_selector('[data-verse-id="CS.SU.1.1"]')
+            page.goto(f"{base_url}/#/about", wait_until="domcontentloaded")
+            page.wait_for_selector(".about-view #about-heading")
+            assert page.locator('.about-view a[href="https://github.com/Mrutyunjay06/ayurveda/issues"]').count() == 1
+            page.go_back(wait_until="domcontentloaded")
+            page.wait_for_selector('[data-verse-id="CS.SU.1.1"]')
+            print("PASS  About & Contact (#about, #/about, drawer link, placeholder mailto, GitHub Issues, history back)")
+
 
             # 4b) IAST toggle (AH.SU.3.1): default off = Devanagari only,
             # on shows verse + tika IAST, persists across reload/chapter

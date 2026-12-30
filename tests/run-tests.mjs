@@ -4321,4 +4321,71 @@ await testAsync('Dravya foundation: schema/manifest check, Triphala pilot seeds,
   assert.equal(precacheBlock.includes('data/dravya/media'), false, 'images/media must stay out of default precache');
 });
 
+await testAsync('About & Contact view (#about / #/about): routing, creator credit, placeholder mailto, privacy guardrails & SW precache', async () => {
+  const av = await import('../assets/js/about-view.js');
+  assert.deepEqual(av.parseAboutHash('#about'), { view: 'about' });
+  assert.deepEqual(av.parseAboutHash('#/about'), { view: 'about' });
+  assert.deepEqual(av.parseAboutHash('#/about/'), { view: 'about' });
+  assert.equal(av.parseAboutHash('#about/extra'), null);
+  assert.equal(av.parseAboutHash('#/library'), null);
+
+  const defaultEmail = av.getContactEmailInfo();
+  assert.equal(defaultEmail.isPlaceholder, true);
+  assert.ok(defaultEmail.email.includes('@example.org'));
+
+  const customEmail = av.getContactEmailInfo({ ...av.ABOUT_CONFIG, contactEmail: 'hello@ayurveda.example' });
+  assert.deepEqual(customEmail, { email: 'hello@ayurveda.example', isPlaceholder: false });
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manifest.json'), 'utf8'));
+  const qbankManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/qbank/manifest.json'), 'utf8'));
+  const html = av.renderAboutHtml({ manifest, qbankManifest, isOffline: true });
+  for (const token of [
+    'About Us',
+    'Dr. Lakshmikant Khakre',
+    'BAMS, MS Shalyatantra',
+    'GAC Nanded',
+    'mailto:project-contact%40example.org',
+    'placeholder',
+    'https://github.com/Mrutyunjay06/ayurveda/issues',
+    'GitHub Issues',
+    'Scholars &amp; Faculty',
+    '0 verified',
+    'currently offline',
+    '1,401',
+    '86,640',
+    '13,579',
+  ]) {
+    assert.ok(html.includes(token), `#about HTML missing expected token: ${token}`);
+  }
+
+  // Zero trackers, external images, phone numbers, or personal gmail exposure
+  assert.ok(!/<script|<img|google-analytics|gtag|googletagmanager|plausible/i.test(html), '#about must not include trackers or external images');
+  assert.ok(!/gmail\.com/i.test(html), '#about must not expose private email');
+  assert.ok(!/\+91[\s-]?\d{5,}|\b\d{10}\b/.test(html), '#about must not expose phone numbers');
+
+  // Configured public email clears placeholder label
+  const configuredHtml = av.renderAboutHtml({
+    manifest: null,
+    isOffline: false,
+    config: { ...av.ABOUT_CONFIG, contactEmail: 'team@ayurveda.example' },
+  });
+  assert.ok(configuredHtml.includes('mailto:team%40ayurveda.example'));
+  assert.ok(!configuredHtml.includes('>placeholder<'));
+  assert.ok(configuredHtml.includes('0 verified'));
+
+  // Context Drawer keeps exact 4 tabs and adds About & Contact footer link
+  const rd = await import('../assets/js/reader-drawer.js');
+  assert.deepEqual(rd.CONTEXT_DRAWER_TABS, ['commentary', 'pyqs', 'gloss', 'recall']);
+  const drawerHtml = rd.renderContextDrawerInnerHtml({
+    shloka: { id: 'CS.SU.1.1', sanskrit_devanagari: 'अथातः', verification_status: 'draft' },
+  });
+  assert.ok(drawerHtml.includes('href="#about"') && drawerHtml.includes('data-ctx-open-about="1"'));
+  assert.ok(drawerHtml.includes('href="#dravya"') && drawerHtml.includes('data-ctx-open-dravya="1"'));
+
+  // sw.js precaches about-view.js while keeping APP_VERSION at 3.50.13
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.ok(swSrc.includes("'./assets/js/about-view.js'"));
+  assert.ok(swSrc.includes("const APP_VERSION = '3.50.13';"));
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

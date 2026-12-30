@@ -476,10 +476,21 @@ def main():
             page.wait_for_selector("#flag-open-github", timeout=10000)
             flag_href = page.get_attribute("#flag-open-github", "href")
             assert flag_href and "github.com/Mrutyunjay06/ayurveda/issues/new" in flag_href
-            assert "SS.SA.4.1" in flag_href and "3.50.23" in flag_href
+            assert "SS.SA.4.1" in flag_href and "3.50.24" in flag_href
             assert page.locator("#flag-copy-report").is_visible()
             page.locator("#sheet-close").click()
             print("PASS  Reader Share card (1080x1350 canvas) and Flag śloka sheet (GitHub Issue pre-fill + Copy report)")
+
+            # 5d) Suśruta NI.1 Gayadāsa pilot (Public Domain dli.ministry.30779) renders on SS.NI.1.1
+            page.goto(f"{base_url}/#/read/sushruta/nidanasthana/1/SS.NI.1.1", wait_until="domcontentloaded")
+            page.wait_for_selector('[data-verse-id="SS.NI.1.1"]', timeout=15000)
+            ni1_card = page.locator('[data-verse-id="SS.NI.1.1"]')
+            ni1_card.locator('[data-action="drawer-tab"][data-tab="tika"]').click()
+            page.wait_for_function(
+                "() => { const el = document.querySelector('[data-verse-id=\"SS.NI.1.1\"]'); return el && el.innerText.includes('Gayadāsa') && el.innerText.includes('हेतुलिङ्गौषधज्ञानबीजभूतं'); }",
+                timeout=10000,
+            )
+            print("PASS  Suśruta SS.NI.1.1 Tika tab renders Gayadāsa Nyāyacandrikā NI.1 pilot draft commentary")
 
             # 6) 5-tab You hub (v3.32.0 includes research) & selective sthana pack cache / remove
             page.locator('.nav-item[data-nav="settings"]').click()

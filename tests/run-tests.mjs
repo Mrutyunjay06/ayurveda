@@ -1508,9 +1508,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.50.23 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.50.24 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.50.23');
+  assert.equal(exp.app_version, '3.50.24');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2076,13 +2076,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.50.23) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.50.24) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.50.23');
+  assert.equal(dbMod.APP_VERSION, '3.50.24');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2324,7 +2324,7 @@ await test('v3.50.9 parity: package.json, README, Android contract, a11y, COMMEN
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.50.23');
+  assert.equal(pkg.version, '3.50.24');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(swSrc.includes('./assets/js/study-tools.js'), 'sw.js must precache study-tools.js');
@@ -2332,7 +2332,7 @@ await test('v3.50.9 parity: package.json, README, Android contract, a11y, COMMEN
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,401 chapters') && readme.includes('86,640'));
-  assert.ok(readme.includes('139 shards / 13,579 questions') && readme.includes('v3.50.23'));
+  assert.ok(readme.includes('139 shards / 13,579 questions') && readme.includes('v3.50.24'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -2924,7 +2924,13 @@ await test('Commentary layer: Chakrapani all CS chapters + Arunadatta all AH cha
     const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', meta.path), 'utf8'));
     assert.equal(doc.layer, 'commentary');
     if (meta.grantha === 'sushruta' && meta.commentator_id === 'gayadasa') {
-      assert.ok(/CC BY-SA (?:3|4)\.0/.test(doc.licence), `Expected CC BY-SA 3.0/4.0 for ${meta.path}, got "${doc.licence}"`);
+      if (meta.sthana === 'nidanasthana') {
+        assert.equal(doc.licence, 'Public Domain', `Expected Public Domain for ${meta.path}, got "${doc.licence}"`);
+        assert.ok(String(doc.source_edition || '').includes('archive.org:dli.ministry.30779'), `Expected dli.ministry.30779 provenance in ${meta.path}`);
+        assert.ok(doc.records.every((r) => r.licence === 'Public Domain' && String(r.source_edition || '').includes('archive.org:dli.ministry.30779')));
+      } else {
+        assert.ok(/CC BY-SA (?:3|4)\.0/.test(doc.licence), `Expected CC BY-SA 3.0/4.0 for ${meta.path}, got "${doc.licence}"`);
+      }
     } else {
       assert.ok(doc.licence.includes('CC0'));
     }
@@ -3619,7 +3625,7 @@ await testAsync('Practise hub v3.50.9: daily/challenge determinism, mastery, rea
   const ui = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(ui.includes('wirePractiseExtras') && ui.includes('data-qb-star-q'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.23'));
+  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.24'));
 });
 
 await testAsync('Stage 2A parity: schemas, optional relationships, AN in qbank.js, total_questions & tiers prose', async () => {
@@ -3748,8 +3754,8 @@ await testAsync('Stage 2B: AH.KS vs KS.* anchored parsing/grouping, AN sorting, 
   assert.equal(parity.stats.chapters, 1401);
   assert.equal(parity.stats.shlokas, 86640);
   assert.equal(parity.stats.verifiedShlokas, 0);
-  assert.equal(parity.stats.commentaryFiles, 499);
-  assert.equal(parity.stats.commentaryRecords, 15412);
+  assert.equal(parity.stats.commentaryFiles, 500);
+  assert.equal(parity.stats.commentaryRecords, 15459);
   assert.equal(parity.stats.qbankShards, 139);
   assert.equal(parity.stats.qbankQuestions, 13579);
   assert.ok(parity.stats.partialSthanas > 0);
@@ -3977,7 +3983,7 @@ await testAsync('Stage 3: Collapsible Reader Context Drawer (4 tabs, optional re
 
   // 6) SW precaches reader-drawer.js, index.html mounts aside portal, CSS honors reduced motion
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.23';"));
+  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.24';"));
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.ok(html.includes('id="reader-context-drawer"') && html.includes('aria-labelledby="ctx-drawer-title"'));
   const css = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
@@ -4088,7 +4094,7 @@ await testAsync('Stage 4 v3.50.9: Sanskrit normalisation variants, lazy shard LR
 
   // 6) SW precache & app.js wiring parity (no eager boot-time corpus indexing)
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('./assets/js/search-cache.js') && sw.includes("const APP_VERSION = '3.50.23';"));
+  assert.ok(sw.includes('./assets/js/search-cache.js') && sw.includes("const APP_VERSION = '3.50.24';"));
   const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
   assert.ok(appJs.includes('sthanaSearchCache: createShardSearchCache('));
   assert.ok(appJs.includes('crossSearchCache: createShardSearchCache('));
@@ -4147,7 +4153,7 @@ await testAsync('v3.50.13: AH.SU.4.2 visarga/danda isolation preserves stored te
   assert.ok(css.includes('margin-inline-start: 0.08em;') && css.includes('box-decoration-break: clone;'));
   assert.ok(css.includes('font-kerning: normal;') && css.includes('text-rendering: optimizeLegibility;'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.23';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.24';"));
 });
 
 await testAsync('v3.50.13: compound thin-space display breaks shirorekha rail, stored text untouched', async () => {
@@ -4175,7 +4181,7 @@ await testAsync('v3.50.13: compound thin-space display breaks shirorekha rail, s
   const css = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
   assert.ok(!css.includes('letter-spacing: 0.03em;') && !css.includes('letter-spacing: 0.025em;'), 'Devanagari tracking removed v3.50.13 (CoreText visarga rail)');
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.23';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.24';"));
 });
 
 await testAsync('v3.50.13: Hind is reader default, Noto fallback kept', async () => {
@@ -4189,7 +4195,7 @@ await testAsync('v3.50.13: Hind is reader default, Noto fallback kept', async ()
   const reading = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
   assert.ok(!reading.includes('letter-spacing: 0.03em;') && !reading.includes('letter-spacing: 0.025em;'), 'no Devanagari tracking');
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.23';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.24';"));
 });
 
 await testAsync('qbank schema v3.50.13: optional audit_flags/chapter_ref/topic/difficulty, no duplicate occurrences & dry-run parity', async () => {
@@ -4386,13 +4392,13 @@ await testAsync('About & Contact view (#about / #/about): routing, creator credi
   assert.ok(drawerHtml.includes('href="#about"') && drawerHtml.includes('data-ctx-open-about="1"'));
   assert.ok(drawerHtml.includes('href="#dravya"') && drawerHtml.includes('data-ctx-open-dravya="1"'));
 
-  // sw.js precaches about-view.js and stays aligned at APP_VERSION 3.50.23
+  // sw.js precaches about-view.js and stays aligned at APP_VERSION 3.50.24
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   assert.ok(swSrc.includes("'./assets/js/about-view.js'"));
-  assert.ok(swSrc.includes("const APP_VERSION = '3.50.23';"));
+  assert.ok(swSrc.includes("const APP_VERSION = '3.50.24';"));
 });
 
-await testAsync('Dravya mentions UI & GBIF v2/Commons snapshotter (--dry-run): 1711 candidates, flags, zero /v1/species, SW 3.50.23', async () => {
+await testAsync('Dravya mentions UI & GBIF v2/Commons snapshotter (--dry-run): 1711 candidates, flags, zero /v1/species, SW 3.50.24', async () => {
   const { execFileSync } = await import('node:child_process');
   const dv = await import('../assets/js/dravya-view.js');
 
@@ -4556,7 +4562,7 @@ await testAsync('Dravya mentions UI & GBIF v2/Commons snapshotter (--dry-run): 1
 
   // 3) SW precaches about-view.js & dravya-view.js, routes mentions manifest, excludes media from default precache
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(swSrc.includes("const APP_VERSION = '3.50.23';"));
+  assert.ok(swSrc.includes("const APP_VERSION = '3.50.24';"));
   assert.ok(swSrc.includes("url.pathname.endsWith('/data/dravya/mentions/manifest.json')"));
   const precacheBlock = swSrc.match(/APP_SHELL_ASSETS\s*=\s*\[([\s\S]*?)\];/)?.[1] || '';
   assert.ok(precacheBlock.includes("'./assets/js/about-view.js'"));
@@ -4564,7 +4570,7 @@ await testAsync('Dravya mentions UI & GBIF v2/Commons snapshotter (--dry-run): 1
   assert.equal(precacheBlock.includes('data/dravya/media'), false);
 });
 
-await testAsync('University PYQ browser UI (#university-pyq / #/university-pyq): 3 modes, filters, pilot state, reuse guardrail & SW 3.50.23', async () => {
+await testAsync('University PYQ browser UI (#university-pyq / #/university-pyq): 3 modes, filters, pilot state, reuse guardrail & SW 3.50.24', async () => {
   const uv = await import('../assets/js/university-pyq-view.js');
   const { validatePaperObject } = await import('../scripts/validate-university-pyq.mjs');
 
@@ -4735,9 +4741,9 @@ await testAsync('University PYQ browser UI (#university-pyq / #/university-pyq):
   });
   assert.ok(drawerHtml.includes('href="#university-pyq"') && drawerHtml.includes('data-ctx-open-university-pyq="1"'));
 
-  // 6) SW 3.50.23 precache and route invariants
+  // 6) SW 3.50.24 precache and route invariants
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(swSrc.includes("const APP_VERSION = '3.50.23';"));
+  assert.ok(swSrc.includes("const APP_VERSION = '3.50.24';"));
   assert.ok(swSrc.includes("url.pathname.includes('/data/university-pyq/')"));
   const precacheBlock = swSrc.match(/APP_SHELL_ASSETS\s*=\s*\[([\s\S]*?)\];/)?.[1] || '';
   assert.ok(precacheBlock.includes("'./assets/js/university-pyq-view.js'"));
@@ -4772,14 +4778,23 @@ await test('Suśruta TEI commentary importer upgrades: CC BY-SA 3.0/4.0, opt-in 
 
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manifest.json'), 'utf8'));
   const gayadasaMetas = (manifest.commentaries || []).filter((c) => c.grantha === 'sushruta' && c.commentator_id === 'gayadasa');
-  assert.equal(gayadasaMetas.length, 5);
-  assert.equal(gayadasaMetas.reduce((s, c) => s + c.record_count, 0), 88);
-  assert.equal(gayadasaMetas.reduce((s, c) => s + c.mapped_count, 0), 71);
-  assert.equal(gayadasaMetas.reduce((s, c) => s + c.unmapped_count, 0), 17);
+  assert.equal(gayadasaMetas.length, 6);
+  assert.equal(gayadasaMetas.reduce((s, c) => s + c.record_count, 0), 135);
+  assert.equal(gayadasaMetas.reduce((s, c) => s + c.mapped_count, 0), 117);
+  assert.equal(gayadasaMetas.reduce((s, c) => s + c.unmapped_count, 0), 18);
   assert.ok(gayadasaMetas.every((c) => c.verification_status === 'draft'));
+  const ni01Meta = gayadasaMetas.find((c) => c.sthana_code === 'NI' && c.adhyaya === 1);
+  assert.ok(ni01Meta, 'SS.NI.1 Gayadāsa pilot must be registered in data/manifest.json');
+  assert.equal(ni01Meta.record_count, 47);
+  assert.equal(ni01Meta.mapped_count, 46);
+  assert.equal(ni01Meta.unmapped_count, 1);
+  const ni01Doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', ni01Meta.path), 'utf8'));
+  assert.equal(ni01Doc.licence, 'Public Domain');
+  assert.ok(ni01Doc.source_edition.includes('archive.org:dli.ministry.30779'));
+  assert.equal(ni01Doc.records.every((r) => r.verification_status === 'draft'), true);
 });
 
-await test('Reader adoption v3.50.23: Flag Issue URL builder, WhatsApp share text, 4-tab Context Drawer & SW precache', async () => {
+await test('Reader adoption v3.50.24: Flag Issue URL builder, WhatsApp share text, 4-tab Context Drawer & SW precache', async () => {
   const sf = await import('../assets/js/share-flag.js');
   const rd = await import('../assets/js/reader-drawer.js');
 
@@ -4789,7 +4804,7 @@ await test('Reader adoption v3.50.23: Flag Issue URL builder, WhatsApp share tex
     id: 'SS.SA.4.1',
     grantha: 'Suśruta Saṃhitā',
     chapter: 'Śārīrasthāna Ch. 4',
-    appVersion: '3.50.23',
+    appVersion: '3.50.24',
     errorType: 'commentary_alignment',
     note: 'Check half-verse split & print ed.',
   });
@@ -4800,7 +4815,7 @@ await test('Reader adoption v3.50.23: Flag Issue URL builder, WhatsApp share tex
   assert.equal(parsed.searchParams.get('labels'), 'commentary');
   const body = parsed.searchParams.get('body');
   assert.ok(body.includes('Canonical ID: SS.SA.4.1'));
-  assert.ok(body.includes('App version: v3.50.23'));
+  assert.ok(body.includes('App version: v3.50.24'));
   assert.ok(body.includes('Status: draft (unverified)'));
   assert.ok(!/@gmail\.com|phone|address/i.test(body), 'Flag URL must not contain personal contact info');
 
@@ -4811,7 +4826,7 @@ await test('Reader adoption v3.50.23: Flag Issue URL builder, WhatsApp share tex
       id: 'Q.AIAPGET.2021.1',
       grantha: 'aiapget',
       chapter: 'pyq-2021',
-      appVersion: '3.50.23',
+      appVersion: '3.50.24',
     })
   );
   assert.equal(qUrl.searchParams.get('labels'), 'qbank-key');
@@ -4837,7 +4852,7 @@ await test('Reader adoption v3.50.23: Flag Issue URL builder, WhatsApp share tex
   assert.ok(waText.includes(deepLink));
 
   // 3) Sheet HTML templates render offline controls without native dialogs
-  const flagHtml = sf.renderFlagSheetHtml({ kind: 'shloka', id: 'SS.SA.4.1', appVersion: '3.50.23' });
+  const flagHtml = sf.renderFlagSheetHtml({ kind: 'shloka', id: 'SS.SA.4.1', appVersion: '3.50.24' });
   assert.ok(flagHtml.includes('id="flag-open-github"') && flagHtml.includes('id="flag-copy-report"'));
   const shareHtml = sf.renderShareCardSheetHtml({ shloka: { id: 'SS.SA.4.1' }, deepLink });
   assert.ok(shareHtml.includes('id="share-card-canvas"') && shareHtml.includes('id="share-card-download"') && shareHtml.includes('id="share-card-copy-wa"'));
@@ -4849,9 +4864,9 @@ await test('Reader adoption v3.50.23: Flag Issue URL builder, WhatsApp share tex
   });
   assert.ok(drawerHtml.includes('data-ctx-flag-shloka="SS.SA.4.1"'));
 
-  // 5) SW v3.50.23 precaches share-flag.js and excludes /data/dravya/media/
+  // 5) SW v3.50.24 precaches share-flag.js and excludes /data/dravya/media/
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(swSrc.includes("const APP_VERSION = '3.50.23';"));
+  assert.ok(swSrc.includes("const APP_VERSION = '3.50.24';"));
   const precacheBlock = swSrc.match(/APP_SHELL_ASSETS\s*=\s*\[([\s\S]*?)\];/)?.[1] || '';
   assert.ok(precacheBlock.includes("'./assets/js/share-flag.js'"));
   assert.equal(precacheBlock.includes('data/dravya/media'), false);

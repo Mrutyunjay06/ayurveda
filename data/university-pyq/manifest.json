@@ -1,94 +1,94 @@
 {
-  "schema_version": "1.1.0",
-  "updated_at": "2026-12-30T00:00:00Z",
-  "status": "verbatim_pilot",
-  "default_reuse_status": "indexed_only",
-  "policy": "Metadata index (1,840 papers) plus verbatim pilot: 12 MUHS BAMS final-year papers, 204 questions, permitted_bundle, attribution to MUHS, takedown-ready, draft, 0 verified, zero bundled PDFs, no solved answers.",
-  "planned_pilots": [
-    "muhs",
-    "kuhs",
-    "gau-jamnagar",
-    "rguhs"
-  ],
-  "totals": {
-    "universities": 9,
-    "papers": 1840,
-    "questions": 204,
-    "verified": 0,
-    "bundled_pdfs": 0
+ "schema_version": "1.1.0",
+ "updated_at": "2026-12-30T00:00:00Z",
+ "status": "verbatim_scaled",
+ "default_reuse_status": "indexed_only",
+ "policy": "Metadata index (1843 papers) plus verbatim MUHS BAMS theory: 91 papers, 1311 questions, permitted_bundle, attribution to MUHS, takedown-ready, draft, 0 verified, zero bundled PDFs, no solved answers. MS/MD verbatim pending OCR of scanned PDFs.",
+ "planned_pilots": [
+  "muhs",
+  "kuhs",
+  "gau-jamnagar",
+  "rguhs"
+ ],
+ "totals": {
+  "universities": 9,
+  "papers": 1843,
+  "questions": 1311,
+  "verified": 0,
+  "bundled_pdfs": 0
+ },
+ "universities": [
+  {
+   "university_id": "muhs",
+   "name": "Maharashtra University of Health Sciences (MUHS)",
+   "state": "Maharashtra",
+   "path": "universities/muhs/university.json",
+   "reuse_status": "indexed_only",
+   "paper_count": 870
   },
-  "universities": [
-    {
-      "university_id": "muhs",
-      "name": "Maharashtra University of Health Sciences (MUHS)",
-      "state": "Maharashtra",
-      "path": "universities/muhs/university.json",
-      "reuse_status": "indexed_only",
-      "paper_count": 867
-    },
-    {
-      "university_id": "kuhs",
-      "name": "Kerala University of Health Sciences (KUHS)",
-      "state": "Kerala",
-      "path": "universities/kuhs/university.json",
-      "reuse_status": "indexed_only",
-      "paper_count": 92
-    },
-    {
-      "university_id": "gau-jamnagar",
-      "name": "Gujarat Ayurved University (GAU)",
-      "state": "Gujarat",
-      "path": "universities/gau-jamnagar/university.json",
-      "reuse_status": "indexed_only",
-      "paper_count": 150
-    },
-    {
-      "university_id": "rguhs",
-      "name": "Rajiv Gandhi University of Health Sciences (RGUHS)",
-      "state": "Karnataka",
-      "path": "universities/rguhs/university.json",
-      "reuse_status": "indexed_only",
-      "paper_count": 648
-    },
-    {
-      "university_id": "knruhs",
-      "name": "Kaloji Narayana Rao University of Health Sciences (KNRUHS)",
-      "state": "Telangana",
-      "path": "universities/knruhs/university.json",
-      "reuse_status": "indexed_only",
-      "paper_count": 63
-    },
-    {
-      "university_id": "mpmsu",
-      "name": "Madhya Pradesh Medical Science University (MPMSU)",
-      "state": "Madhya Pradesh",
-      "path": "universities/mpmsu/university.json",
-      "reuse_status": "indexed_only",
-      "paper_count": 7
-    },
-    {
-      "university_id": "uttarakhand-ayurved",
-      "name": "Uttarakhand Ayurved University (UAU)",
-      "state": "Uttarakhand",
-      "path": "universities/uttarakhand-ayurved/university.json",
-      "reuse_status": "indexed_only",
-      "paper_count": 7
-    },
-    {
-      "university_id": "dsrrau",
-      "name": "Dr. Sarvepalli Radhakrishnan Rajasthan Ayurved University (DSRRAU)",
-      "state": "Rajasthan",
-      "path": "universities/dsrrau/university.json",
-      "reuse_status": "indexed_only",
-      "paper_count": 3
-    },
-    {
-      "university_id": "wbuhs",
-      "name": "West Bengal University of Health Sciences (WBUHS)",
-      "state": "West Bengal",
-      "path": "universities/wbuhs/university.json",
-      "reuse_status": "indexed_only",
-      "paper_count": 3
-    }
-  ]
+  {
+   "university_id": "kuhs",
+   "name": "Kerala University of Health Sciences (KUHS)",
+   "state": "Kerala",
+   "path": "universities/kuhs/university.json",
+   "reuse_status": "indexed_only",
+   "paper_count": 92
+  },
+  {
+   "university_id": "gau-jamnagar",
+   "name": "Gujarat Ayurved University (GAU)",
+   "state": "Gujarat",
+   "path": "universities/gau-jamnagar/university.json",
+   "reuse_status": "indexed_only",
+   "paper_count": 150
+  },
+  {
+   "university_id": "rguhs",
+   "name": "Rajiv Gandhi University of Health Sciences (RGUHS)",
+   "state": "Karnataka",
+   "path": "universities/rguhs/university.json",
+   "reuse_status": "indexed_only",
+   "paper_count": 648
+  },
+  {
+   "university_id": "knruhs",
+   "name": "Kaloji Narayana Rao University of Health Sciences (KNRUHS)",
+   "state": "Telangana",
+   "path": "universities/knruhs/university.json",
+   "reuse_status": "indexed_only",
+   "paper_count": 63
+  },
+  {
+   "university_id": "mpmsu",
+   "name": "Madhya Pradesh Medical Science University (MPMSU)",
+   "state": "Madhya Pradesh",
+   "path": "universities/mpmsu/university.json",
+   "reuse_status": "indexed_only",
+   "paper_count": 7
+  },
+  {
+   "university_id": "uttarakhand-ayurved",
+   "name": "Uttarakhand Ayurved University (UAU)",
+   "state": "Uttarakhand",
+   "path": "universities/uttarakhand-ayurved/university.json",
+   "reuse_status": "indexed_only",
+   "paper_count": 7
+  },
+  {
+   "university_id": "dsrrau",
+   "name": "Dr. Sarvepalli Radhakrishnan Rajasthan Ayurved University (DSRRAU)",
+   "state": "Rajasthan",
+   "path": "universities/dsrrau/university.json",
+   "reuse_status": "indexed_only",
+   "paper_count": 3
+  },
+  {
+   "university_id": "wbuhs",
+   "name": "West Bengal University of Health Sciences (WBUHS)",
+   "state": "West Bengal",
+   "path": "universities/wbuhs/university.json",
+   "reuse_status": "indexed_only",
+   "paper_count": 3
+  }
+ ]
 }

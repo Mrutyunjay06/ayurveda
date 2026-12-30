@@ -1508,9 +1508,9 @@ await test('v2.7.1: locked Ayurveda/आयुर्वेदोऽमृता�
   assert.equal(noopRes.skipped, true);
   assert.equal((await dbMod.getOne('bookmarks', 'CS.SU.2.15'))?.excerpt, 'pañcakarmāṇi');
 
-  // 4) exportBackup stamps aligned app_version 3.50.15 (>= 2.4.0)
+  // 4) exportBackup stamps aligned app_version 3.50.16 (>= 2.4.0)
   const exp = await dbMod.exportBackup();
-  assert.equal(exp.app_version, '3.50.15');
+  assert.equal(exp.app_version, '3.50.16');
 });
 
 await test('v3.2.0 PYQ schema v2: nullable/modern grantha, pyq_occurrences[], and disputed/retired default exclusion', async () => {
@@ -2076,13 +2076,13 @@ await test('Milestone 2: replaceReviewLogQuality updates review_log in place wit
   assert.equal(sr.reps, 1);
 });
 
-await test('Milestone 2: APP_VERSION aligned (3.50.15) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
+await test('Milestone 2: APP_VERSION aligned (3.50.16) and Clear Response + Submit confirm wired in practice-ui.js', async () => {
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swMatch = swSrc.match(/const APP_VERSION = '([^']+)';/);
   assert.ok(swMatch, 'sw.js must define APP_VERSION');
   assert.equal(dbMod.APP_VERSION, swMatch[1], 'db.js APP_VERSION must match sw.js APP_VERSION');
-  assert.equal(dbMod.APP_VERSION, '3.50.15');
+  assert.equal(dbMod.APP_VERSION, '3.50.16');
 
   const pSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(pSrc.includes('id="btn-clear-opt"'), 'practice-ui should render Clear Response button');
@@ -2324,7 +2324,7 @@ await test('v3.50.9 parity: package.json, README, Android contract, a11y, COMMEN
   const dbMod = await import('../assets/js/db.js');
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const swVersion = swSrc.match(/const APP_VERSION = '([^']+)';/)?.[1];
-  assert.equal(pkg.version, '3.50.15');
+  assert.equal(pkg.version, '3.50.16');
   assert.equal(pkg.version, dbMod.APP_VERSION);
   assert.equal(pkg.version, swVersion);
   assert.ok(swSrc.includes('./assets/js/study-tools.js'), 'sw.js must precache study-tools.js');
@@ -2332,7 +2332,7 @@ await test('v3.50.9 parity: package.json, README, Android contract, a11y, COMMEN
 
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('1,401 chapters') && readme.includes('86,640'));
-  assert.ok(readme.includes('139 shards / 13,579 questions') && readme.includes('v3.50.15'));
+  assert.ok(readme.includes('139 shards / 13,579 questions') && readme.includes('v3.50.16'));
   assert.ok(readme.includes('browser-e2e.py') && readme.includes('Wave B'));
 
   const contract = fs.readFileSync(path.join(ROOT, 'docs/android-corpus-contract.md'), 'utf8');
@@ -2923,7 +2923,11 @@ await test('Commentary layer: Chakrapani all CS chapters + Arunadatta all AH cha
   for (const meta of manifest.commentaries) {
     const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', meta.path), 'utf8'));
     assert.equal(doc.layer, 'commentary');
-    assert.ok(doc.licence.includes('CC0'));
+    if (meta.grantha === 'sushruta' && meta.commentator_id === 'gayadasa') {
+      assert.ok(/CC BY-SA (?:3|4)\.0/.test(doc.licence), `Expected CC BY-SA 3.0/4.0 for ${meta.path}, got "${doc.licence}"`);
+    } else {
+      assert.ok(doc.licence.includes('CC0'));
+    }
     assert.equal(doc.records.length, meta.record_count);
     assert.ok(doc.records.every((r) => r.verification_status === 'draft'));
     if (meta.grantha_code === 'AH' && meta.sthana_code === 'SU' && meta.adhyaya === 1) {
@@ -3615,7 +3619,7 @@ await testAsync('Practise hub v3.50.9: daily/challenge determinism, mastery, rea
   const ui = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
   assert.ok(ui.includes('wirePractiseExtras') && ui.includes('data-qb-star-q'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.15'));
+  assert.ok(sw.includes('practise-extras.js') && sw.includes('3.50.16'));
 });
 
 await testAsync('Stage 2A parity: schemas, optional relationships, AN in qbank.js, total_questions & tiers prose', async () => {
@@ -3744,8 +3748,8 @@ await testAsync('Stage 2B: AH.KS vs KS.* anchored parsing/grouping, AN sorting, 
   assert.equal(parity.stats.chapters, 1401);
   assert.equal(parity.stats.shlokas, 86640);
   assert.equal(parity.stats.verifiedShlokas, 0);
-  assert.equal(parity.stats.commentaryFiles, 494);
-  assert.equal(parity.stats.commentaryRecords, 15324);
+  assert.equal(parity.stats.commentaryFiles, 499);
+  assert.equal(parity.stats.commentaryRecords, 15412);
   assert.equal(parity.stats.qbankShards, 139);
   assert.equal(parity.stats.qbankQuestions, 13579);
   assert.ok(parity.stats.partialSthanas > 0);
@@ -3973,7 +3977,7 @@ await testAsync('Stage 3: Collapsible Reader Context Drawer (4 tabs, optional re
 
   // 6) SW precaches reader-drawer.js, index.html mounts aside portal, CSS honors reduced motion
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.15';"));
+  assert.ok(sw.includes('./assets/js/reader-drawer.js') && sw.includes("const APP_VERSION = '3.50.16';"));
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.ok(html.includes('id="reader-context-drawer"') && html.includes('aria-labelledby="ctx-drawer-title"'));
   const css = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
@@ -4084,7 +4088,7 @@ await testAsync('Stage 4 v3.50.9: Sanskrit normalisation variants, lazy shard LR
 
   // 6) SW precache & app.js wiring parity (no eager boot-time corpus indexing)
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('./assets/js/search-cache.js') && sw.includes("const APP_VERSION = '3.50.15';"));
+  assert.ok(sw.includes('./assets/js/search-cache.js') && sw.includes("const APP_VERSION = '3.50.16';"));
   const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
   assert.ok(appJs.includes('sthanaSearchCache: createShardSearchCache('));
   assert.ok(appJs.includes('crossSearchCache: createShardSearchCache('));
@@ -4143,7 +4147,7 @@ await testAsync('v3.50.13: AH.SU.4.2 visarga/danda isolation preserves stored te
   assert.ok(css.includes('margin-inline-start: 0.08em;') && css.includes('box-decoration-break: clone;'));
   assert.ok(css.includes('font-kerning: normal;') && css.includes('text-rendering: optimizeLegibility;'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.15';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.16';"));
 });
 
 await testAsync('v3.50.13: compound thin-space display breaks shirorekha rail, stored text untouched', async () => {
@@ -4171,7 +4175,7 @@ await testAsync('v3.50.13: compound thin-space display breaks shirorekha rail, s
   const css = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
   assert.ok(!css.includes('letter-spacing: 0.03em;') && !css.includes('letter-spacing: 0.025em;'), 'Devanagari tracking removed v3.50.13 (CoreText visarga rail)');
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.15';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.16';"));
 });
 
 await testAsync('v3.50.13: Hind is reader default, Noto fallback kept', async () => {
@@ -4185,7 +4189,7 @@ await testAsync('v3.50.13: Hind is reader default, Noto fallback kept', async ()
   const reading = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
   assert.ok(!reading.includes('letter-spacing: 0.03em;') && !reading.includes('letter-spacing: 0.025em;'), 'no Devanagari tracking');
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes("const APP_VERSION = '3.50.15';"));
+  assert.ok(sw.includes("const APP_VERSION = '3.50.16';"));
 });
 
 await testAsync('qbank schema v3.50.13: optional audit_flags/chapter_ref/topic/difficulty, no duplicate occurrences & dry-run parity', async () => {
@@ -4382,13 +4386,13 @@ await testAsync('About & Contact view (#about / #/about): routing, creator credi
   assert.ok(drawerHtml.includes('href="#about"') && drawerHtml.includes('data-ctx-open-about="1"'));
   assert.ok(drawerHtml.includes('href="#dravya"') && drawerHtml.includes('data-ctx-open-dravya="1"'));
 
-  // sw.js precaches about-view.js and stays aligned at APP_VERSION 3.50.15
+  // sw.js precaches about-view.js and stays aligned at APP_VERSION 3.50.16
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   assert.ok(swSrc.includes("'./assets/js/about-view.js'"));
-  assert.ok(swSrc.includes("const APP_VERSION = '3.50.15';"));
+  assert.ok(swSrc.includes("const APP_VERSION = '3.50.16';"));
 });
 
-await testAsync('Dravya mentions UI & GBIF v2/Commons snapshotter (--dry-run): 1711 candidates, flags, zero /v1/species, SW 3.50.15', async () => {
+await testAsync('Dravya mentions UI & GBIF v2/Commons snapshotter (--dry-run): 1711 candidates, flags, zero /v1/species, SW 3.50.16', async () => {
   const { execFileSync } = await import('node:child_process');
   const dv = await import('../assets/js/dravya-view.js');
 
@@ -4552,7 +4556,7 @@ await testAsync('Dravya mentions UI & GBIF v2/Commons snapshotter (--dry-run): 1
 
   // 3) SW precaches about-view.js & dravya-view.js, routes mentions manifest, excludes media from default precache
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(swSrc.includes("const APP_VERSION = '3.50.15';"));
+  assert.ok(swSrc.includes("const APP_VERSION = '3.50.16';"));
   assert.ok(swSrc.includes("url.pathname.endsWith('/data/dravya/mentions/manifest.json')"));
   const precacheBlock = swSrc.match(/APP_SHELL_ASSETS\s*=\s*\[([\s\S]*?)\];/)?.[1] || '';
   assert.ok(precacheBlock.includes("'./assets/js/about-view.js'"));
@@ -4560,7 +4564,7 @@ await testAsync('Dravya mentions UI & GBIF v2/Commons snapshotter (--dry-run): 1
   assert.equal(precacheBlock.includes('data/dravya/media'), false);
 });
 
-await testAsync('University PYQ browser UI (#university-pyq / #/university-pyq): 3 modes, filters, pilot state, reuse guardrail & SW 3.50.15', async () => {
+await testAsync('University PYQ browser UI (#university-pyq / #/university-pyq): 3 modes, filters, pilot state, reuse guardrail & SW 3.50.16', async () => {
   const uv = await import('../assets/js/university-pyq-view.js');
   const { validatePaperObject } = await import('../scripts/validate-university-pyq.mjs');
 
@@ -4725,9 +4729,9 @@ await testAsync('University PYQ browser UI (#university-pyq / #/university-pyq):
   });
   assert.ok(drawerHtml.includes('href="#university-pyq"') && drawerHtml.includes('data-ctx-open-university-pyq="1"'));
 
-  // 6) SW 3.50.15 precache and route invariants
+  // 6) SW 3.50.16 precache and route invariants
   const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(swSrc.includes("const APP_VERSION = '3.50.15';"));
+  assert.ok(swSrc.includes("const APP_VERSION = '3.50.16';"));
   assert.ok(swSrc.includes("url.pathname.includes('/data/university-pyq/')"));
   const precacheBlock = swSrc.match(/APP_SHELL_ASSETS\s*=\s*\[([\s\S]*?)\];/)?.[1] || '';
   assert.ok(precacheBlock.includes("'./assets/js/university-pyq-view.js'"));
@@ -4759,6 +4763,14 @@ await test('Suśruta TEI commentary importer upgrades: CC BY-SA 3.0/4.0, opt-in 
   );
   assert.ok(imp.SUSHRUTA_COMMENTATORS.gayadasa.expected_scope.includes('Sūtrasthāna'));
   assert.ok(imp.SUSHRUTA_COMMENTATORS.gayadasa.expected_scope.includes('Śārīrasthāna'));
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manifest.json'), 'utf8'));
+  const gayadasaMetas = (manifest.commentaries || []).filter((c) => c.grantha === 'sushruta' && c.commentator_id === 'gayadasa');
+  assert.equal(gayadasaMetas.length, 5);
+  assert.equal(gayadasaMetas.reduce((s, c) => s + c.record_count, 0), 88);
+  assert.equal(gayadasaMetas.reduce((s, c) => s + c.mapped_count, 0), 71);
+  assert.equal(gayadasaMetas.reduce((s, c) => s + c.unmapped_count, 0), 17);
+  assert.ok(gayadasaMetas.every((c) => c.verification_status === 'draft'));
 });
 
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

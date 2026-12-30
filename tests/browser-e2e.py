@@ -331,8 +331,10 @@ def main():
             page.wait_for_selector(".upq-view #upq-heading")
             assert page.locator(".upq-view [data-upq-tab]").count() == 3
             assert page.locator(".upq-view [data-upq-filter]").count() == 8
+            upq_text = page.locator(".upq-view").inner_text()
             year_text = page.locator("#upq-panel-year-wise").inner_text()
-            assert "0 Papers Bundled" in year_text and "MUHS" in year_text and "indexed_only" in year_text and "0 verified" in year_text
+            assert "MUHS" in upq_text and "0 verified" in upq_text and "1854" in upq_text
+            assert "indexed_only" in year_text
             page.locator("#upq-tab-subject-wise").click()
             page.wait_for_selector("#upq-panel-subject-wise:not([hidden])")
             page.select_option("#upq-f-subject", "dravyaguna")
@@ -474,7 +476,7 @@ def main():
             page.wait_for_selector("#flag-open-github", timeout=10000)
             flag_href = page.get_attribute("#flag-open-github", "href")
             assert flag_href and "github.com/Mrutyunjay06/ayurveda/issues/new" in flag_href
-            assert "SS.SA.4.1" in flag_href and "3.50.17" in flag_href
+            assert "SS.SA.4.1" in flag_href and "3.50.23" in flag_href
             assert page.locator("#flag-copy-report").is_visible()
             page.locator("#sheet-close").click()
             print("PASS  Reader Share card (1080x1350 canvas) and Flag śloka sheet (GitHub Issue pre-fill + Copy report)")

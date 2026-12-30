@@ -544,10 +544,15 @@ export async function loadUniversityPyqData({ fetchJson = fetchJsonSafe } = {}) 
     }
   }
 
-  const paperSettled = await Promise.allSettled(paperRefs.map((url) => fetchJson(url)));
-  const papers = paperSettled
-    .filter((r) => r.status === 'fulfilled' && r.value)
-    .map((r) => r.value);
+  const papers = [];
+  const concurrency = 16;
+  for (let start = 0; start < paperRefs.length; start += concurrency) {
+    const batch = paperRefs.slice(start, start + concurrency);
+    const settled = await Promise.allSettled(batch.map((url) => fetchJson(url)));
+    for (const r of settled) {
+      if (r.status === 'fulfilled' && r.value) papers.push(r.value);
+    }
+  }
 
   return { manifest, universities, papers, taxonomy };
 }

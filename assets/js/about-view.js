@@ -11,17 +11,15 @@ import { escapeHtml } from './search.js';
 import { APP_VERSION } from './db.js';
 
 export const ABOUT_CONFIG = Object.freeze({
-  appName: 'Ayurveda',
+  appName: 'Project Ayurveda',
   appTagline: 'आयुर्वेदोऽमृतानाम्',
   creatorName: 'Dr. Lakshmikant Khakre',
   creatorCredentials: 'BAMS, MS Shalyatantra',
-  creatorInstitution: 'GAC Nanded',
   /**
-   * Dedicated public project email (leave null until provisioned).
-   * Never place personal/private phone numbers, street addresses, or
-   * unapproved private emails here.
+   * Dedicated public project email (non-personal project inbox).
+   * Never place personal/private phone numbers or street addresses here.
    */
-  contactEmail: null,
+  contactEmail: 'contact.projectayurveda@gmail.com',
   contactEmailPlaceholder: 'project-contact@example.org',
   githubIssuesUrl: 'https://github.com/Mrutyunjay06/ayurveda/issues',
   githubRepoUrl: 'https://github.com/Mrutyunjay06/ayurveda',
@@ -147,7 +145,6 @@ export function renderAboutHtml({
       <dl class="about-kv-grid">
         <div class="about-kv-row"><dt>Name</dt><dd><strong>${escapeHtml(config.creatorName)}</strong></dd></div>
         <div class="about-kv-row"><dt>Credentials</dt><dd>${escapeHtml(config.creatorCredentials)}</dd></div>
-        <div class="about-kv-row"><dt>Institution</dt><dd>${escapeHtml(config.creatorInstitution)}</dd></div>
       </dl>
     </section>
 
@@ -161,12 +158,12 @@ export function renderAboutHtml({
             ${
               emailInfo.isPlaceholder
                 ? `<span class="badge draft">placeholder</span><span class="ctx-meta">Dedicated public email not configured yet; update <code>ABOUT_CONFIG.contactEmail</code> in <code>assets/js/about-view.js</code> before publishing.</span>`
-                : ''
+                : `<span class="ctx-meta">Official inbox for feedback, scholar collaboration, and attribution/takedown inquiries.</span>`
             }
           </div>
         </li>
         <li>
-          <span class="about-link-label">Typo &amp; answer-key reports</span>
+          <span class="about-link-label">Typo &amp; answer-key reports (backup)</span>
           <div class="about-link-value">
             <a class="about-link" href="${escapeHtml(config.githubIssuesUrl)}" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
             <span class="ctx-meta">Report shloka typos, OCR artifacts, verse-link mismatches, or disputed answer keys.</span>
@@ -174,7 +171,7 @@ export function renderAboutHtml({
         </li>
       </ul>
       <p class="about-copy about-collab-note">
-        <strong>Scholars &amp; Faculty:</strong> Classical Sanskrit scholars, Ayurveda faculty, and PG/PhD reviewers interested in auditing <em>mūla</em> readings, <em>ṭīkā</em> alignments, Dravya-Guṇa citations, or PYQ keys are warmly invited to collaborate via GitHub Issues or project email once configured.
+        <strong>Scholars &amp; Faculty:</strong> Classical Sanskrit scholars, Ayurveda faculty, and PG/PhD reviewers interested in auditing <em>mūla</em> readings, <em>ṭīkā</em> alignments, Dravya-Guṇa citations, or PYQ keys are warmly invited to collaborate via project email or GitHub Issues.
       </p>
     </section>
 

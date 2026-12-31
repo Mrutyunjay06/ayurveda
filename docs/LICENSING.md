@@ -1,9 +1,12 @@
-# Licensing & Provenance (`Ayurveda` PWA)
+# Licensing & Provenance (`Project Ayurveda`)
 
 > **Non-legal notice:** This document is a factual inventory of code, font,
 > corpus, and starter Q-Bank license declarations in this repository. It is
 > not legal advice. Resolve flagged provenance items with qualified review
 > before public commercial redistribution.
+
+**Project contact & takedown inquiries:** `contact.projectayurveda@gmail.com`
+(backup: [GitHub Issues](https://github.com/Mrutyunjay06/ayurveda/issues)).
 
 This repository uses **split licensing** so application code is never
 conflated with bundled fonts, classical Sanskrit *mūla* transcriptions,

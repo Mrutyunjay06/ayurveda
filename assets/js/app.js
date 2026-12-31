@@ -350,7 +350,7 @@ function renderResearchPanels() {
                     </div>`
                   )
                   .join('')
-              : `<p style="margin:0;font-size:0.82rem;color:var(--ink-muted);">No saved collections yet. Tap the ⓘ icon on any verse → <strong>+ Collection</strong>.</p>`
+              : `<p style="margin:0;font-size:0.82rem;color:var(--ink-muted);">No saved collections yet. Tap the ⋯ button on any verse → <strong>+ Collection</strong>.</p>`
           }
         </div>
         ${RESEARCH_LAYER_PLACEHOLDERS.map((pl) => {
@@ -723,7 +723,7 @@ function renderLibrary(route) {
       </div>
       <div id="home-search-results" class="search-results" hidden></div>
       ${continueHtml}
-      <h1 class="page-title home-title">Ayurveda</h1>
+      <h1 class="page-title home-title">Project Ayurveda</h1>
       <p class="brand-tagline" lang="sa">आयुर्वेदोऽमृतानाम्</p>
       <div class="grantha-switcher" role="tablist" aria-label="Select Samhita">
         ${tabsHtml}
@@ -736,7 +736,7 @@ function renderLibrary(route) {
         <h2>${escapeHtml(formatIastTitle(activeGrantha.title_en))}</h2>
         <p class="grantha-author">${escapeHtml(activeGrantha.author)}</p>
       </div>
-      <button type="button" class="btn ghost sm" id="btn-about-grantha" aria-label="About this text: edition, licence and provenance"><span class="info-sign" aria-hidden="true">ⓘ</span> About this text</button>
+      <button type="button" class="btn ghost sm" id="btn-about-grantha" aria-label="About this text: edition, licence and provenance"><span class="info-sign" aria-hidden="true">${ICONS.more}</span> About this text</button>
     </section>
 
     <section class="sthana-grid" aria-label="Sthanas">
@@ -1079,7 +1079,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
           return `<div>
             <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.35rem;">
               <span style="font-size:0.72rem;letter-spacing:0.04em;color:var(--ink-muted);">${escapeHtml(lang.toUpperCase())}</span>
-              <button type="button" class="icon-btn verse-info-btn" data-action="tr-info" data-id="${escapeHtml(shloka.id)}" data-lang="${escapeHtml(lang)}" aria-label="Source and status for ${escapeHtml(lang.toUpperCase())} translation">ⓘ</button>
+              <button type="button" class="icon-btn verse-info-btn" data-action="tr-info" data-id="${escapeHtml(shloka.id)}" data-lang="${escapeHtml(lang)}" aria-label="Details, source and status for ${escapeHtml(lang.toUpperCase())} translation">${ICONS.more}</button>
             </div>
             ${
               hiddenForDrift
@@ -1137,7 +1137,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
             <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;margin-bottom:0.35rem;">
               <strong style="font-family:var(--font-serif);">${escapeHtml(r.commentator)}</strong>
               <span style="color:var(--ink-muted);font-size:0.8rem;">${escapeHtml(r.work)}</span>
-              <button type="button" class="icon-btn verse-info-btn" data-action="tika-info" data-id="${escapeHtml(shloka.id)}" data-tika="${escapeHtml(r.id)}" aria-label="Source and status for ${escapeHtml(r.commentator)} tika">ⓘ</button>
+              <button type="button" class="icon-btn verse-info-btn" data-action="tika-info" data-id="${escapeHtml(shloka.id)}" data-tika="${escapeHtml(r.id)}" aria-label="Details, source and status for ${escapeHtml(r.commentator)} tika">${ICONS.more}</button>
             </div>
             <div lang="sa" style="line-height:1.75;">${escapeHtml(r.text_devanagari)}</div>
             ${state.settings.showTransliteration && r.text_iast ? `<div class="shloka-translit" data-iast="tika" lang="sa-Latn" style="margin-top:0.4rem;">${escapeHtml(r.text_iast)}</div>` : ''}
@@ -1180,7 +1180,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
         <button type="button" class="icon-btn ${note ? 'active' : ''}" data-action="note" data-id="${escapeHtml(shloka.id)}" aria-label="Study note">
           ${ICONS.note}
         </button>
-        <button type="button" class="icon-btn verse-info-btn" data-action="verse-info" data-id="${escapeHtml(shloka.id)}" aria-label="Source and edition for ${escapeHtml(shloka.id)}">ⓘ</button>
+        <button type="button" class="icon-btn verse-info-btn" data-action="verse-info" data-id="${escapeHtml(shloka.id)}" aria-label="Verse details, source and actions for ${escapeHtml(shloka.id)}">${ICONS.more}</button>
         <button type="button" class="icon-btn" data-action="copy" data-id="${escapeHtml(shloka.id)}" aria-label="Copy shloka">
           ${ICONS.copy}
         </button>

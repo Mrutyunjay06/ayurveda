@@ -11,7 +11,7 @@ import { escapeHtml } from './search.js';
 import { APP_VERSION } from './db.js';
 
 export const ABOUT_CONFIG = Object.freeze({
-  appName: 'Project Ayurveda',
+  appName: 'Ayurveda',
   appTagline: 'आयुर्वेदोऽमृतानाम्',
   creatorName: 'Dr. Lakshmikant Khakre',
   creatorCredentials: 'BAMS, MS Shalyatantra',

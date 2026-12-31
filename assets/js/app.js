@@ -723,7 +723,7 @@ function renderLibrary(route) {
       </div>
       <div id="home-search-results" class="search-results" hidden></div>
       ${continueHtml}
-      <h1 class="page-title home-title">Project Ayurveda</h1>
+      <h1 class="page-title home-title">Ayurveda</h1>
       <p class="brand-tagline" lang="sa">आयुर्वेदोऽमृतानाम्</p>
       <div class="grantha-switcher" role="tablist" aria-label="Select Samhita">
         ${tabsHtml}

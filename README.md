@@ -1,6 +1,6 @@
-# Project Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
+# Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
 
-A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.26**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
+A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.27**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
 
 ## Core Philosophy ("Original Text First" + Tiered Corpus)
 - **Tier 1 — `brihat_trayi` (`active` — 576 chapters / 34,973 draft shlokas):**
@@ -26,8 +26,8 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.26**) design
 - **Exam Prep Engine (AIAPGET / UPSC MO / State PSC):**
   - Shloka-linked Q-Bank (**139 shards / 13,579 questions: 0 verified, 12,452 draft, 129 disputed, 998 retired, 1,274 linked to `shloka_refs`** — aiapget 1,030, state-psc 10,213, upsc 156, ugc-net 200, bhu-ret 1,980; includes `data/qbank/heat-map.json`)).
   - Practice modes with **shuffled options** (preserving `original_correct_index` for stable SM-2 signatures), **Clear Response**, **in-app Submit / Replace / Discard confirmation sheets**, **Mistake Bank** (single lucky guess keeps mistakes active; `Wrong (2)` / `Correct guess (3)` post-answer ratings revert mastery to active), **single-event SM-2 replacement** (`replaceReviewLogQuality`), **pre-log SM-2 state preservation** on backup import/re-rating, **source-shloka linking**, and **write-before-clear** idempotent mock commits.
-- **Wave A & Wave B UI (v3.50.26):**
-  - **Locked header:** `Project Ayurveda` / `आयुर्वेदोऽमृतानाम्` with calm `#FAF8F5` / `#121212` / `#E86A33` theming (`#B84718` light-mode AA accent text, `#1C1917` dark ink on coral buttons, `#69625B` AA muted text on `--surface`).
+- **Wave A & Wave B UI (v3.50.27):**
+  - **Locked header:** `Ayurveda` / `आयुर्वेदोऽमृतानाम्` with calm `#FAF8F5` / `#121212` / `#E86A33` theming (`#B84718` light-mode AA accent text, `#1C1917` dark ink on coral buttons, `#69625B` AA muted text on `--surface`).
   - **Locally bundled fonts:** Variable WOFF2 **Lora**, **JetBrains Mono**, **Noto Serif Devanagari**, and **Noto Sans Devanagari** (+ SIL OFL 1.1 texts) served from `./assets/fonts/` — zero external requests.
   - **3-tab primary navigation (side menu on `>= 1024px` desktop):** `Library` (home search, Continue reading, collapsed book groups, **⋯ About this text** sheet per grantha), `Practice` (with **Study-next strip**: `Continue Reading`, `Daily Set`, `Weak / Revision Queue`), and consolidated **5-tab `You` hub** (`Saved Study`, `Offline Packs` with selective per-*sthana* cache/remove and exact MB from `manifest.json`, `Defaults`, `Research` with cross-Samhita search + research collections, and `Backup & Data`).
   - **Compact Reader + persistent IAST toggle + desktop split-pane:** Devanagari-only by default with persistent `IAST: On/Off` toolbar/sticky toggle; always-visible **Translation** (`29` retained `major_drift` Charaka EN drafts hidden pending recheck without deleting JSON), **Tika**, and **Linked questions** buttons opening a side-by-side pane on desktop (`>= 1024px`); source/edition/provenance lives behind the verse **⋯** sheet.
@@ -39,7 +39,7 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.26**) design
 ayurveda/
 ├── index.html                           # iOS-hardened PWA shell (3-tab nav, local fonts, safe-area)
 ├── manifest.webmanifest                 # Standalone manifest (relative ./ paths for GitHub Pages)
-├── sw.js                                # Versioned Service Worker (APP_VERSION 3.50.26, separate corpus/commentary/qbank ?sha= caches)
+├── sw.js                                # Versioned Service Worker (APP_VERSION 3.50.27, separate corpus/commentary/qbank ?sha= caches)
 ├── offline.html                         # Editorial offline fallback page (AA contrast)
 ├── assets/
 │   ├── css/{fonts,tokens,app,reading,practice}.css
@@ -61,7 +61,7 @@ ayurveda/
 │   ├── import-qbank.mjs                 # Q-Bank CSV/JSON importer & validator
 │   ├── link-pyq-verses.py               # PYQ → canonical shloka_refs linker + heat map generator
 │   ├── stage-to-draft.mjs               # Staging-only normalization pipeline (forces draft)
-│   └── generate-icons.py                # Zero-dependency anti-aliased PNG icon generator
+│   └── generate-icons.py                # Promo artwork renderer (app icons are static files)
 ├── docs/
 │   ├── LICENSING.md                     # Split licensing matrix, RRS/DCS flags & PYQ owner decision
 │   ├── android-corpus-contract.md       # Kotlin Room/SQLite mapping, PYQ v2 & v3.50.9 parity notes

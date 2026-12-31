@@ -35,7 +35,7 @@ Test on a physical iPhone (iOS Safari) served over **HTTPS** (e.g. GitHub Pages)
 
 - [ ] **Manifest & Icon**:
   - Open the deployed HTTPS URL in Safari → Share → **Add to Home Screen**.
-  - Verify the home-screen icon uses the opaque warm-paper (`#FAF8F5`) `apple-touch-icon.png` (no black background or awkward cropping).
+  - Verify the home-screen icon uses the opaque warm-ivory (`#F8F5EA`) `apple-touch-icon.png` (no black background or awkward cropping).
   - Verify title reads **Ayurveda** and opens in `standalone` mode (no Safari address bar).
 - [ ] **Notch / Dynamic Island & Home Indicator**:
   - Confirm top header clears the Dynamic Island / notch via `env(safe-area-inset-top)`.

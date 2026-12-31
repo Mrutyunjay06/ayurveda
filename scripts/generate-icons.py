@@ -1,19 +1,9 @@
 #!/usr/bin/env python3
 """
-Deterministic, zero-dependency PNG icon generator for Ayurveda PWA.
+Zero-dependency PNG renderer for the promo asset (assets/promo/icon-3d.svg).
 
-Renders the flat mortar-pestle + leaf icon directly from
-assets/icons/icon.svg (the single source of truth) and the promo asset
-from assets/promo/icon-3d.svg. The previous leaf-on-paper emblem is gone:
-this script contains no copy of it and cannot restore it — edit the SVGs
-and re-run `npm run icons` instead.
-
-Pure Python stdlib: a small SVG subset renderer (rect/path/ellipse,
-linear+radial gradients, nested translate/scale transforms, stroke
-ribbons, feDropShadow/feGaussianBlur approximations) with supersampling,
-emitting opaque square RGB PNGs (devices apply their own masking).
-The maskable icon keeps the background filling the whole canvas and
-scales the artwork to 85% about the centre.
+The app icons in assets/icons/ are supplied as a static PNG/ICO set and are
+not generated here.
 """
 import math
 import os
@@ -23,9 +13,7 @@ import xml.etree.ElementTree as ET
 import zlib
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
-FLAT_SVG = os.path.join(ROOT, 'assets', 'icons', 'icon.svg')
 PROMO_SVG = os.path.join(ROOT, 'assets', 'promo', 'icon-3d.svg')
-MASKABLE_ARTWORK_SCALE = 0.85
 
 
 # ---------------------------------------------------------------- colours
@@ -497,21 +485,8 @@ def write_png(path, rows):
 
 
 def main():
-    icons_dir = os.path.join(ROOT, 'assets', 'icons')
     promo_dir = os.path.join(ROOT, 'assets', 'promo')
-    os.makedirs(icons_dir, exist_ok=True)
     os.makedirs(promo_dir, exist_ok=True)
-    specs = [
-        ('favicon-32.png', 32, 1.0),
-        ('apple-touch-icon.png', 180, 1.0),
-        ('icon-192.png', 192, 1.0),
-        ('icon-512.png', 512, 1.0),
-        ('icon-512-maskable.png', 512, MASKABLE_ARTWORK_SCALE),
-    ]
-    for name, sz, artwork_scale in specs:
-        write_png(os.path.join(icons_dir, name),
-                  render(FLAT_SVG, sz, artwork_scale=artwork_scale))
-        print(f'Generated assets/icons/{name} ({sz}x{sz}, artwork_scale={artwork_scale})')
     # Promo only: deliberately NOT in manifest.webmanifest or sw.js precache.
     write_png(os.path.join(promo_dir, 'icon-3d-1024.png'), render(PROMO_SVG, 1024))
     print('Generated assets/promo/icon-3d-1024.png (1024x1024)')

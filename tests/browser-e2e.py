@@ -66,7 +66,7 @@ def main():
             # 1) Cold load & Service Worker registration (document.readyState === 'complete')
             page.goto(base_url, wait_until="load")
             page.wait_for_selector("h1.page-title")
-            assert page.locator("h1.page-title").inner_text().strip() == "Project Ayurveda"
+            assert page.locator("h1.page-title").inner_text().strip() == "Ayurveda"
             assert "आयुर्वेदोऽमृतानाम्" in page.locator(".brand-tagline").inner_text()
             ready_state = page.evaluate("document.readyState")
             assert ready_state == "complete", f"Expected readyState complete, got {ready_state}"
@@ -478,7 +478,7 @@ def main():
             page.wait_for_selector("#flag-open-github", timeout=10000)
             flag_href = page.get_attribute("#flag-open-github", "href")
             assert flag_href and "github.com/Mrutyunjay06/ayurveda/issues/new" in flag_href
-            assert "SS.SA.4.1" in flag_href and "3.50.26" in flag_href
+            assert "SS.SA.4.1" in flag_href and "3.50.27" in flag_href
             assert page.locator("#flag-copy-report").is_visible()
             page.locator("#sheet-close").click()
             print("PASS  Reader Share card (1080x1350 canvas) and Flag śloka sheet (GitHub Issue pre-fill + Copy report)")
@@ -500,7 +500,7 @@ def main():
             page.wait_for_selector('.you-hub-grid .hub-tile')
             assert page.locator('.you-hub-grid .hub-tile').count() == 6, "Expected 6 You hub tiles"
             assert "9 universities · 1,854 papers" in page.locator('[data-you-tile="university-pyq"]').inner_text()
-            assert "3.50.26" not in page.locator('[data-you-tile="about"]').inner_text()
+            assert "3.50.27" not in page.locator('[data-you-tile="about"]').inner_text()
             assert "about & planned texts" not in page.locator("main#app").inner_text().lower()
 
             # Check horizontal overflow across 4 viewports on You hub
@@ -514,7 +514,7 @@ def main():
             # Click You -> About & Sources, Dravya Index, University PYQs and verify history.back()
             page.locator('[data-you-tile="about"]').click()
             page.wait_for_selector(".about-view #about-heading")
-            assert "v3.50.26" in page.locator(".about-view").inner_text()
+            assert "v3.50.27" in page.locator(".about-view").inner_text()
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector('.you-hub-grid .hub-tile')
 

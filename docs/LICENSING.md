@@ -1,4 +1,4 @@
-# Licensing & Provenance (`Project Ayurveda`)
+# Licensing & Provenance (`Ayurveda`)
 
 > **Non-legal notice:** This document is a factual inventory of code, font,
 > corpus, and starter Q-Bank license declarations in this repository. It is

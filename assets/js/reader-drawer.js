@@ -7,6 +7,7 @@
  */
 import { escapeHtml } from './search.js';
 import { buildClozeSegments, lookupWordGloss, tokenizeSanskritLine } from './study-tools.js';
+import { ICONS } from './ui-icons.js';
 
 export const CONTEXT_DRAWER_TABS = Object.freeze(['commentary', 'pyqs', 'gloss', 'recall']);
 
@@ -248,7 +249,7 @@ function renderCommentaryTab({ shloka, commentaryRecords, showTransliteration })
               <strong>${escapeHtml(r.commentator)}</strong>
               <span class="ctx-meta">${escapeHtml(r.work || '')}</span>
               <span class="badge draft">${escapeHtml(r.verification_status || 'draft')}</span>
-              <button type="button" class="icon-btn verse-info-btn" data-ctx-tika-info="${escapeHtml(r.id)}" aria-label="Source and status for ${escapeHtml(r.commentator)} tika">ⓘ</button>
+              <button type="button" class="icon-btn verse-info-btn" data-ctx-tika-info="${escapeHtml(r.id)}" aria-label="Details, source and status for ${escapeHtml(r.commentator)} tika">${ICONS.more}</button>
             </div>
             <div lang="sa" class="ctx-sanskrit">${isolateDandaHtml(r.text_devanagari || '')}</div>
             ${showTransliteration && r.text_iast ? `<div class="shloka-translit ctx-iast" data-iast="tika" lang="sa-Latn">${escapeHtml(r.text_iast)}</div>` : ''}

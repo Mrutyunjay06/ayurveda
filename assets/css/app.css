@@ -106,10 +106,12 @@ a {
 }
 
 .brand-mark {
-  width: 24px;
-  height: 24px;
+  display: block;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
   border-radius: 22%;
+  object-fit: cover;
 }
 
 .brand-title {

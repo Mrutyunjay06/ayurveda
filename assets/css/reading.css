@@ -245,16 +245,33 @@
   gap: 0.2rem;
 }
 
-/* Canonical Devanagari Text */
+/* Canonical Devanagari Text — Tiro Devanagari Sanskrit with proper Vedic/Devanagari mark positioning */
+[lang="sa"] {
+  font-family: var(--font-deva-sanskrit);
+  letter-spacing: 0;
+  line-height: var(--shloka-line-height, 1.85);
+  font-feature-settings: "mark" 1, "mkmk" 1;
+  font-synthesis: none;
+}
+
+[data-deva-font="sans"] [lang="sa"],
+[data-deva-font="sans"] .shloka-devanagari,
+[data-deva-font="sans"] .shloka-pada {
+  font-family: var(--font-deva-sans);
+}
+
 .shloka-devanagari {
-  font-family: var(--font-shloka);
+  font-family: var(--font-deva-sanskrit);
   font-size: var(--shloka-size);
-  line-height: var(--shloka-line-height);
+  line-height: var(--shloka-line-height, 1.85);
+  letter-spacing: 0;
   color: var(--ink);
   white-space: pre-line;
   margin: 0 0 0.85rem;
   overflow-wrap: break-word;
   font-kerning: normal;
+  font-feature-settings: "mark" 1, "mkmk" 1;
+  font-synthesis: none;
   text-rendering: optimizeLegibility;
   /* Display-only compound thin-spaces (reader-drawer.js) break the
      continuous shirorekha rail across long compounds without splitting
@@ -275,12 +292,15 @@
 }
 
 .shloka-pada {
-  font-family: var(--font-shloka);
+  font-family: var(--font-deva-sanskrit);
   font-size: calc(var(--shloka-size) * 0.92);
-  line-height: calc(var(--shloka-line-height) * 0.92);
+  line-height: calc(var(--shloka-line-height, 1.85) * 0.92);
+  letter-spacing: 0;
   color: var(--ink);
   overflow-wrap: break-word;
   font-kerning: normal;
+  font-feature-settings: "mark" 1, "mkmk" 1;
+  font-synthesis: none;
   text-rendering: optimizeLegibility;
   word-spacing: 0.1em;
   font-weight: 400;

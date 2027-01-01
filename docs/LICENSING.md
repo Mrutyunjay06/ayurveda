@@ -19,6 +19,7 @@ AI-generated draft translations, or starter Question Bank items.
 | `index.html`, `offline.html`, `sw.js`, `manifest.webmanifest`, `assets/js/`, `assets/css/`, `assets/icons/`, `scripts/`, `tests/`, `.github/` | **MIT** | Covered by root [`LICENSE`](../LICENSE). |
 | `assets/fonts/lora-*.woff2` | **SIL OFL 1.1** | Full text: [`assets/fonts/licenses/Lora-OFL.txt`](../assets/fonts/licenses/Lora-OFL.txt). |
 | `assets/fonts/jetbrains-mono-*.woff2` | **SIL OFL 1.1** | Full text: [`assets/fonts/licenses/JetBrainsMono-OFL.txt`](../assets/fonts/licenses/JetBrainsMono-OFL.txt). |
+| `assets/fonts/tiro-devanagari-sanskrit-*.woff2` | **SIL OFL 1.1** | Copyright 2020 The Indigo Project Authors (`@fontsource/tiro-devanagari-sanskrit` 6.0.2). Full text: [`assets/fonts/licenses/TiroDevanagariSanskrit-OFL.txt`](../assets/fonts/licenses/TiroDevanagariSanskrit-OFL.txt). |
 | `data/samhita/sushruta/` (186 ch, 8,322 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `susrutasamhita.xml` (Yamashita & Muroya, Acharya NSP 1931/1938). **Draft** (0 verified). |
 | `data/samhita/ashtanga-hridaya/` (120 ch, 7,726 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `astangahrdayasamhita.xml` (Das & Emmerick), cross-checked vs. Sushruta Project eTexts `astangahrdaya-mula.xml` (**CC0**, Kunte et al. 1939). **Draft** (0 verified). |
 | `data/samhita/ashtanga-sangraha/` (150 ch, 9,385 shlokas) | **PD *mūla* + CC BY-SA 3.0** | SARIT TEI `astangasangraha.xml` (Copyright 2014–2018 SARIT). **Draft** (0 verified). |

@@ -41,6 +41,8 @@ import { classifySrTarget } from './fsrs-scheduler.js';
 import {
   buildSthanaIndex,
   searchSthanaIndex,
+  loadGranthaSearchIndex,
+  searchGranthaMiniSearch,
   escapeHtml,
   highlightMatch,
 } from './search.js';
@@ -3144,6 +3146,8 @@ function renderToday() {
 /* ---- View: Search (Dedicated Offline Devanagari / IAST / ASCII Search) ---- */
 function renderSearch() {
   setActiveNav('search');
+  const granthas = state.manifest?.granthas || [];
+  const defaultId = granthas.some((g) => g.id === state.selectedGranthaId) ? state.selectedGranthaId : (granthas[0]?.id || 'charaka');
   appEl.innerHTML = `
     ${renderStatusStrip()}
     <section class="library-hero">
@@ -3155,6 +3159,20 @@ function renderSearch() {
       </div>
       <div id="home-search-results" class="search-results" hidden></div>
     </section>
+    <section class="library-hero" style="padding-top:0.75rem;" aria-label="Full-corpus text search">
+      <div class="row-between" style="flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
+        <h2 style="font-family:var(--font-serif);font-size:1.1rem;margin:0;">Full-Text Search</h2>
+        <select id="ms-grantha-select" class="filter-select" aria-label="Select text to search">
+          ${granthas.map((g) => `<option value="${escapeHtml(g.id)}" ${g.id === defaultId ? 'selected' : ''}>${escapeHtml(formatIastTitle(g.title_en))}</option>`).join('')}
+        </select>
+      </div>
+      <div class="search-bar" style="margin:0 0 0.55rem;">
+        ${ICONS.search}
+        <input type="search" id="ms-search-input" class="search-input" placeholder="Search entire selected text (Devanagari, IAST, or ASCII)…" autocomplete="off" spellcheck="false" aria-label="Search full selected text" />
+      </div>
+      <p id="ms-search-status" style="margin:0 0 0.45rem;font-size:0.74rem;font-family:var(--font-mono);color:var(--ink-muted);">Per-text MiniSearch index loads on demand (offline-ready, low memory).</p>
+      <div id="ms-search-results" class="search-results" hidden></div>
+    </section>
     <section style="margin-top:0.5rem;">
       ${renderResearchPanels()}
     </section>
@@ -3162,8 +3180,54 @@ function renderSearch() {
   wireStatusStrip();
   wireHomeSearch();
   wireResearchPanels();
-  const crossPanel = document.getElementById('cross-search-panel');
-  if (crossPanel) crossPanel.open = true;
+
+  const msSelect = document.getElementById('ms-grantha-select');
+  const msInput = document.getElementById('ms-search-input');
+  const msResults = document.getElementById('ms-search-results');
+  const msStatus = document.getElementById('ms-search-status');
+  let msSeq = 0;
+  let msTimer = null;
+  const runMiniSearch = async () => {
+    if (!msInput || !msResults || !msSelect) return;
+    const seq = ++msSeq;
+    const q = msInput.value.trim();
+    if (!q) {
+      msResults.hidden = true;
+      msResults.innerHTML = '';
+      if (msStatus) msStatus.textContent = 'Per-text MiniSearch index loads on demand (offline-ready, low memory).';
+      return;
+    }
+    const gId = msSelect.value;
+    msResults.hidden = false;
+    if (msStatus) msStatus.textContent = `Loading ${gId} search index…`;
+    try {
+      const idxEntry = await loadGranthaSearchIndex(gId);
+      if (seq !== msSeq) return;
+      if (!idxEntry) {
+        msResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>No index available for ${escapeHtml(gId)}.</p></div>`;
+        return;
+      }
+      const hits = searchGranthaMiniSearch(idxEntry, q, { limit: 30 });
+      if (msStatus) msStatus.textContent = `${hits.length} match(es) across ${idxEntry.meta.docs.toLocaleString('en-US')} shlokas (${(idxEntry.meta.bytes / 1024).toFixed(0)} KB index).`;
+      if (hits.length === 0) {
+        msResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>No matches found in ${escapeHtml(gId)}.</p></div>`;
+        return;
+      }
+      msResults.innerHTML = hits
+        .map((h) => `<button type="button" class="search-hit" data-ms-jump="#/read/${escapeHtml(h.grantha)}/${escapeHtml(h.sthana)}/${h.adhyaya}/${encodeURIComponent(h.id)}">
+          <div class="row-between" style="width:100%;"><span class="shloka-ref">${escapeHtml(h.id)}</span><span class="badge">${escapeHtml(h.sthana)}</span></div>
+          <div style="font-family:var(--font-shloka);font-size:0.94rem;margin-top:0.2rem;">${highlightMatch(h.devanagari, q)}</div>
+        </button>`)
+        .join('');
+      msResults.querySelectorAll('[data-ms-jump]').forEach((b) => b.addEventListener('click', () => navigate(b.dataset.msJump)));
+    } catch (err) {
+      if (seq !== msSeq) return;
+      if (msStatus) msStatus.textContent = `Index unavailable offline until cached (${err.message}).`;
+      msResults.innerHTML = `<div class="empty-state" style="padding:1rem;"><p>Could not load ${escapeHtml(gId)} index. Use opened chapters search below when offline.</p></div>`;
+    }
+  };
+  msSelect?.addEventListener('change', () => { clearTimeout(msTimer); void runMiniSearch(); });
+  msInput?.addEventListener('input', () => { clearTimeout(msTimer); msTimer = setTimeout(() => void runMiniSearch(), 180); });
 }
 
 /* ---- Boot ---- */

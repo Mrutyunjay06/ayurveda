@@ -236,6 +236,8 @@ function parseRoute() {
       verseId: parts[4] ? decodeURIComponent(parts[4]) : null,
     };
   }
+  if (parts[0] === 'today') return { view: 'today' };
+  if (parts[0] === 'search') return { view: 'search' };
   if (parts[0] === 'practice') return { view: 'practice' };
   if (parts[0] === 'bookmarks') return { view: 'bookmarks' };
   if (parts[0] === 'notes') return { view: 'notes' };
@@ -247,6 +249,11 @@ function setActiveNav(key) {
   document.querySelectorAll('.nav-item').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.nav === key);
   });
+  const youBtn = document.getElementById('btn-open-you');
+  if (youBtn) {
+    youBtn.classList.toggle('active', key === 'settings');
+    youBtn.setAttribute('aria-current', key === 'settings' ? 'page' : 'false');
+  }
 }
 
 function renderStatusStrip() {
@@ -688,7 +695,6 @@ function renderLibrary(route) {
         </div>
         <h3 class="sthana-title">${escapeHtml(formatIastTitle(st.title_en))}</h3>
         <p class="sthana-deva">${escapeHtml(st.title_sanskrit)}</p>
-        <p class="sthana-desc">${escapeHtml(st.description || '')}</p>
         <div class="sthana-foot">
           <span>${st.chapter_count} adhyāyas</span>
           <span>${
@@ -1574,7 +1580,6 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
           <div class="sticky-divider"></div>
           <button type="button" class="sticky-action ${isSingle ? 'active' : ''}" id="btn-toggle-mode" aria-pressed="${isSingle}">${isSingle ? 'All verses' : 'One verse at a time'}</button>
           <button type="button" class="sticky-action ${state.settings.showTransliteration ? 'active' : ''}" id="btn-sticky-translit" aria-pressed="${Boolean(state.settings.showTransliteration)}" aria-label="IAST transliteration" title="Show or hide IAST transliteration under the Devanagari (verse and tika)">IAST: ${state.settings.showTransliteration ? 'On' : 'Off'}</button>
-          <button type="button" class="sticky-action ${state.contextDrawerOpen ? 'active' : ''}" id="btn-sticky-context" aria-controls="reader-context-drawer" aria-expanded="${Boolean(state.contextDrawerOpen)}">Context</button>
         </div>
       </div>
 
@@ -3038,12 +3043,89 @@ async function renderRoute() {
       isOffline: state.isOffline,
       isActive: () => seq === routeRenderSeq && parseRoute().view === 'university-pyq',
     });
+  } else if (route.view === 'today') {
+    renderToday();
+  } else if (route.view === 'search') {
+    renderSearch();
   } else if (route.view === 'bookmarks') await renderSaved();
   else if (route.view === 'notes') await renderNotes();
   else if (route.view === 'settings') await renderSettings();
   if (seq === routeRenderSeq) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
+}
+
+/* ---- View: Today (Daily Study Snapshot) ---- */
+function renderToday() {
+  setActiveNav('today');
+  const recent = state.recents[0];
+  const continueHash = recent
+    ? `#/read/${recent.grantha}/${recent.sthana}/${recent.adhyaya}/${encodeURIComponent(recent.id)}`
+    : '#/read/charaka/sutrasthana/1';
+  const continueRef = recent ? recent.id : 'CS.SU.1';
+  const continueMeta = recent ? (recent.title_en || 'Resume reading') : 'Caraka Saṃhitā · Sūtrasthāna 1';
+  appEl.innerHTML = `
+    ${renderStatusStrip()}
+    <section class="library-hero">
+      <p class="eyebrow">TODAY</p>
+      <h1 class="page-title">Daily Study</h1>
+      <div class="status-strip" style="margin-top:0.85rem;">
+        <span><strong>${state.streakDays}</strong> day streak · <strong>${state.todayAttemptCount}</strong> solved today · <strong>${state.srDueCount}</strong> due · <strong>${state.mistakesActiveCount}</strong> mistakes</span>
+      </div>
+      <div class="mode-grid" style="margin-top:1rem;">
+        <button type="button" class="mode-card" id="today-continue">
+          <span class="mono-code">READ</span>
+          <h3>${escapeHtml(continueRef)}</h3>
+          <p>${escapeHtml(continueMeta)}</p>
+        </button>
+        <button type="button" class="mode-card" id="today-practice">
+          <span class="mono-code">PRACTICE</span>
+          <h3>Quick 10 &amp; Daily</h3>
+          <p>Mixed PYQs, revision queue, and mistakes.</p>
+        </button>
+        <button type="button" class="mode-card" id="today-search">
+          <span class="mono-code">SEARCH</span>
+          <h3>Find a śloka</h3>
+          <p>Devanagari, IAST, ASCII, or ref (offline).</p>
+        </button>
+        <button type="button" class="mode-card" id="today-you">
+          <span class="mono-code">YOU</span>
+          <h3>Packs &amp; Data</h3>
+          <p>Saved verses, offline packs, backup.</p>
+        </button>
+      </div>
+    </section>
+  `;
+  wireStatusStrip();
+  document.getElementById('today-continue')?.addEventListener('click', () => navigate(continueHash));
+  document.getElementById('today-practice')?.addEventListener('click', () => navigate('#/practice'));
+  document.getElementById('today-search')?.addEventListener('click', () => navigate('#/search'));
+  document.getElementById('today-you')?.addEventListener('click', () => navigate('#/settings'));
+}
+
+/* ---- View: Search (Dedicated Offline Devanagari / IAST / ASCII Search) ---- */
+function renderSearch() {
+  setActiveNav('search');
+  appEl.innerHTML = `
+    ${renderStatusStrip()}
+    <section class="library-hero">
+      <p class="eyebrow">OFFLINE SEARCH</p>
+      <h1 class="page-title">Search</h1>
+      <div class="search-bar home-search">
+        ${ICONS.search}
+        <input type="search" id="home-search" class="search-input" placeholder="Book, chapter, or verse ref (CS.SU.1.41)…" autocomplete="off" spellcheck="false" aria-label="Search books, chapters, or verse reference" />
+      </div>
+      <div id="home-search-results" class="search-results" hidden></div>
+    </section>
+    <section style="margin-top:0.5rem;">
+      ${renderResearchPanels()}
+    </section>
+  `;
+  wireStatusStrip();
+  wireHomeSearch();
+  wireResearchPanels();
+  const crossPanel = document.getElementById('cross-search-panel');
+  if (crossPanel) crossPanel.open = true;
 }
 
 /* ---- Boot ---- */
@@ -3077,6 +3159,7 @@ async function boot() {
   // Top bar & bottom nav listeners
   brandHomeBtn.addEventListener('click', () => navigate('#/library'));
   typoBtn.addEventListener('click', openTypographySheet);
+  document.getElementById('btn-open-you')?.addEventListener('click', () => navigate('#/settings'));
   themeToggleBtn.addEventListener('click', async () => {
     const isDark =
       state.settings.theme === 'dark' ||

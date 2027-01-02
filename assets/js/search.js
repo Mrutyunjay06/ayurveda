@@ -2,8 +2,9 @@
  * Lightweight Client-Side Search Index per Loaded Sthana
  * Supports canonical verse refs (CS.SU.1.41), Devanagari substring matching
  * (including Sanskrit sandhi leading-vowel → matra matching, e.g. आयुर्वेदः matching यत्रोक्तमायुर्वेदः),
- * and optional IAST transliteration matching. Zero external dependencies.
+ * and offline IAST/ASCII transliteration matching via vendored MIT Sanscript.
  */
+import Sanscript from './vendor/sanscript.js';
 
 const DEVA_LEADING_VOWEL_TO_MATRA = new Map([
   ['आ', 'ा'],
@@ -111,23 +112,44 @@ function devanagariToIastSimple(input) {
   return out.replace(/\s+/g, ' ').trim();
 }
 
+function devanagariToIast(input) {
+  const s = String(input || '').normalize('NFC');
+  try {
+    return Sanscript.t(s, 'devanagari', 'iast').replace(/[।॥]/g, ' ').replace(/\s+/g, ' ').trim();
+  } catch {
+    return devanagariToIastSimple(s);
+  }
+}
+
+function translitToDevanagari(input, { hasDiacritics = false } = {}) {
+  const s = String(input || '').normalize('NFC').trim();
+  if (!s || /[\u0900-\u097F]/.test(s)) return '';
+  try {
+    const out = Sanscript.t(s, hasDiacritics ? 'iast' : 'itrans', 'devanagari');
+    return /[\u0900-\u097F]/.test(out) ? normalizeQuery(out) : '';
+  } catch {
+    return '';
+  }
+}
+
 /**
  * Sanskrit-aware normalisation producing Devanagari, sandhi-relaxed, IAST,
  * stripped-diacritic ASCII, and tokenised search variants without mutating
- * source text. Self-contained so search.js stays acyclic with study-tools.js.
+ * source text. Powered by vendored MIT @indic-transliteration/sanscript.
  */
 export function normalizeSanskritVariants(str) {
   const raw = String(str ?? '');
   const normalized = normalizeQuery(raw);
   const hasDevanagari = /[\u0900-\u097F]/.test(normalized);
   const folded = foldDiacritics(normalized);
-  const devanagari = hasDevanagari ? normalized : '';
-  const sandhi = hasDevanagari ? sandhiVariant(normalized) : null;
-  const iast = hasDevanagari ? normalizeQuery(devanagariToIastSimple(normalized)) : normalized;
+  const hasDiacritics = normalized !== folded;
+  const devanagari = hasDevanagari ? normalized : translitToDevanagari(normalized, { hasDiacritics });
+  const sandhi = hasDevanagari ? sandhiVariant(normalized) : (devanagari ? sandhiVariant(devanagari) : null);
+  const iast = hasDevanagari ? normalizeQuery(devanagariToIast(normalized)) : normalized;
   const iastFolded = foldDiacritics(iast);
   const sibilantFolded = iastFolded.includes('sh') ? iastFolded.replace(/sh/g, 's') : '';
   const variants = Array.from(
-    new Set([normalized, folded, sandhi, iast, iastFolded, sibilantFolded].filter(Boolean))
+    new Set([normalized, folded, devanagari, sandhi, iast, iastFolded, sibilantFolded].filter(Boolean))
   );
   const tokens = Array.from(
     new Set(
@@ -149,7 +171,7 @@ export function normalizeSanskritVariants(str) {
     variants,
     tokens,
     hasDevanagari,
-    hasDiacritics: normalized !== folded,
+    hasDiacritics,
   };
 }
 
@@ -192,6 +214,7 @@ export function searchSthanaIndex(index, rawQuery, { limit = 40 } = {}) {
   const q = qv.normalized;
   if (!q) return [];
   const qFolded = qv.folded;
+  const qDeva = !qv.hasDevanagari ? qv.devanagari : '';
   const qSandhi = qv.sandhi;
   const qIastFolded = qv.hasDevanagari ? qv.iastFolded : '';
   const qSibilant = qv.sibilantFolded;
@@ -203,6 +226,7 @@ export function searchSthanaIndex(index, rawQuery, { limit = 40 } = {}) {
     else if (item.idNorm.startsWith(q) || item.idFolded.startsWith(qFolded)) score = 80;
     else if (item.idNorm.includes(q) || item.idFolded.includes(qFolded)) score = 60;
     else if (item.devNorm.includes(q)) score = 50;
+    else if (qDeva && item.devNorm.includes(qDeva)) score = 47;
     else if (qSandhi && item.devNorm.includes(qSandhi)) score = 45;
     else if (item.translitNorm.includes(q)) score = 38;
     else if (qFolded && item.translitFolded.includes(qFolded)) score = 35;

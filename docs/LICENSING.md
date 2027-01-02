@@ -17,6 +17,7 @@ AI-generated draft translations, or starter Question Bank items.
 | Path / Asset | License / Status | Notes |
 |---|---|---|
 | `index.html`, `offline.html`, `sw.js`, `manifest.webmanifest`, `assets/js/`, `assets/css/`, `assets/icons/`, `scripts/`, `tests/`, `.github/` | **MIT** | Covered by root [`LICENSE`](../LICENSE). |
+| `assets/js/vendor/sanscript.js` | **MIT** | Vendored `@indic-transliteration/sanscript@1.3.10` (pure JS, zero WASM/network) for offline Devanagari/IAST/ASCII search. License: [`assets/js/vendor/sanscript.LICENSE`](../assets/js/vendor/sanscript.LICENSE). |
 | `assets/fonts/lora-*.woff2` | **SIL OFL 1.1** | Full text: [`assets/fonts/licenses/Lora-OFL.txt`](../assets/fonts/licenses/Lora-OFL.txt). |
 | `assets/fonts/jetbrains-mono-*.woff2` | **SIL OFL 1.1** | Full text: [`assets/fonts/licenses/JetBrainsMono-OFL.txt`](../assets/fonts/licenses/JetBrainsMono-OFL.txt). |
 | `assets/fonts/noto-sans-devanagari-*.woff2`, `assets/fonts/noto-serif-devanagari-*.woff2` | **SIL OFL 1.1** | Copyright 2014–2023 The Noto Project Authors (`Noto Sans Devanagari` default reader font). Full text: [`assets/fonts/licenses/NotoDevanagari-OFL.txt`](../assets/fonts/licenses/NotoDevanagari-OFL.txt). |

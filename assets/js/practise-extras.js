@@ -163,15 +163,13 @@ export function practiseExtrasHtml({ questions, attempts, mistakes, qBookmarks, 
     <div class="qb-browse-head"><h2 class="qb-browse-title">Today &amp; More</h2>
       <span class="mono-code">${escapeHtml(day)} · on this device only</span></div>
     <div class="mode-grid">
-      ${card('px-daily', '07', 'Daily Challenge', `Same 10 questions all day, verse-linked first.${sotd ? ` Verse of the day: ${escapeHtml(sotd.ref)}.` : ''}`, `${daily.length} questions`)}
+      ${card('px-daily', '07', 'Daily Challenge · Quick 10', `Same 10 questions all day, plus Challenge a Friend & Bot Battle.${sotd ? ` Verse: ${escapeHtml(sotd.ref)}.` : ''}`, `${daily.length} questions`)}
       ${card('px-highyield', '08', 'High-Yield Chapters', top.length ? `Most-asked in past papers: ${top.map((c) => escapeHtml(c.key)).join(', ')}.` : 'Chapters past papers ask most.', 'Heat-map picks')}
       ${card('px-papers', '09', 'Previous Papers, Timed', 'Pick an exam and year, sit the whole paper against the clock.', 'Exam + year')}
       ${card('px-flash', '10', 'Flashcards', 'Your mistakes and saved questions as flip cards.', `${mistakes.length + qBookmarks.length} cards`)}
       ${card('px-bookmarks', '11', 'Saved Questions', 'Questions you starred while browsing, ready to retry.', `${qBookmarks.length} saved`)}
       ${card('px-mastery', '12', 'Mastery &amp; Syllabus', 'Accuracy and coverage by subject, from your own attempts.', ready.accuracyPct === null ? 'No attempts yet' : `${ready.accuracyPct}% accuracy`)}
-      ${card('px-challenge', '13', 'Challenge a Friend', 'Share a link — they get the exact same 10 questions. No account needed.', 'Copy link')}
-      ${card('px-bot', '14', 'Bot Battle', '10 questions against a local bot score. Beat the target.', '10 questions')}
-      ${card('px-plan', '15', 'Readiness &amp; Plan', `Readiness ${ready.score}/100 (${escapeHtml(ready.label)}).${plan.daysLeft !== null ? ` ${plan.daysLeft} days to your exam date.` : ''} Suggested ${plan.dailyTarget} questions a day.`, 'See plan')}
+      ${card('px-plan', '13', 'Readiness &amp; Plan', `Readiness ${ready.score}/100 (${escapeHtml(ready.label)}).${plan.daysLeft !== null ? ` ${plan.daysLeft} days to your exam date.` : ''} Suggested ${plan.dailyTarget} questions a day.`, 'See plan')}
     </div>
   </section>`;
 }
@@ -186,18 +184,42 @@ export function wirePractiseExtras(ctx) {
   };
   const day = localDayKey();
 
+  const startFriendChallenge = async () => {
+    const seed = makeChallengeSeed();
+    const url = `${location.origin}${location.pathname}#/practice/challenge/${seed}`;
+    try { await navigator.clipboard.writeText(url); showToast('Challenge link copied — same 10 questions for whoever opens it.'); }
+    catch { openSheet('Challenge a Friend', `<p>Copy this link:</p><p class="mono-code" style="word-break:break-all;">${escapeHtml(url)}</p>`); return; }
+    start(challengeQuestions(questions, seed, 10), 'Friend Challenge (10 Qs)', 10, 'sprint');
+  };
+
+  const openBotBattle = () => {
+    const seed = `${day}:${attempts.length}`;
+    const target = botTarget(seed, 10);
+    openSheet('Bot Battle', `
+      <p style="margin-top:0;">10 questions, 10 minutes. The bot scores <strong>${target}/10</strong> today. Beat it.</p>
+      <button type="button" class="btn primary" id="px-bot-start" style="width:100%;">Start battle</button>`);
+    document.getElementById('px-bot-start')?.addEventListener('click', () =>
+      start(challengeQuestions(questions, `bot-${seed}`, 10), `Bot Battle · beat ${target}/10`, 10, 'sprint'));
+  };
+
   document.getElementById('px-daily')?.addEventListener('click', () => {
     const sotd = shlokaOfDay(questions, day);
-    openSheet('Daily Challenge', `
+    openSheet('Daily Challenge · Quick 10', `
       <p style="margin-top:0;">10 questions, same set all day (${escapeHtml(day)}), verse-linked first.</p>
-      ${sotd ? `<p>Verse of the day: <strong>${escapeHtml(sotd.ref)}</strong></p>
-      <div class="row" style="gap:0.5rem;flex-wrap:wrap;">
-        <button type="button" class="btn sm" id="px-sotd-open">Read ${escapeHtml(sotd.ref)}</button>
-        <button type="button" class="btn primary" id="px-daily-start">Start 10</button></div>`
-      : '<button type="button" class="btn primary" id="px-daily-start">Start 10</button>'}`);
+      ${sotd ? `<p>Verse of the day: <strong>${escapeHtml(sotd.ref)}</strong></p>` : ''}
+      <div class="row" style="gap:0.5rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+        ${sotd ? `<button type="button" class="btn sm" id="px-sotd-open">Read ${escapeHtml(sotd.ref)}</button>` : ''}
+        <button type="button" class="btn primary" id="px-daily-start">Start 10</button>
+      </div>
+      <div style="border-top:1px solid var(--hairline);padding-top:0.75rem;display:grid;gap:0.5rem;">
+        <button type="button" class="btn sm" id="px-challenge" style="justify-content:space-between;"><span>Challenge a Friend</span><span class="mono-code">Copy link</span></button>
+        <button type="button" class="btn sm" id="px-bot" style="justify-content:space-between;"><span>Bot Battle</span><span class="mono-code">10 Qs</span></button>
+      </div>`);
     document.getElementById('px-daily-start')?.addEventListener('click', () =>
       start(dailyChallenge(questions, day, 10), `Daily Challenge · ${day}`, 10, 'sprint'));
     document.getElementById('px-sotd-open')?.addEventListener('click', () => { closeSheet(); jumpToRef?.(sotd.ref); });
+    document.getElementById('px-challenge')?.addEventListener('click', startFriendChallenge);
+    document.getElementById('px-bot')?.addEventListener('click', openBotBattle);
   });
 
   document.getElementById('px-highyield')?.addEventListener('click', () => {
@@ -275,24 +297,6 @@ export function wirePractiseExtras(ctx) {
         <span>${escapeHtml(r.subject)}</span>
         <span class="mono-code">${r.accuracyPct === null ? '—' : `${r.accuracyPct}%`} · ${r.attempted}/${r.total} covered</span>
       </div>`).join('') || '<p>No data yet.</p>');
-  });
-
-  document.getElementById('px-challenge')?.addEventListener('click', async () => {
-    const seed = makeChallengeSeed();
-    const url = `${location.origin}${location.pathname}#/practice/challenge/${seed}`;
-    try { await navigator.clipboard.writeText(url); showToast('Challenge link copied — same 10 questions for whoever opens it.'); }
-    catch { openSheet('Challenge a Friend', `<p>Copy this link:</p><p class="mono-code" style="word-break:break-all;">${escapeHtml(url)}</p>`); return; }
-    start(challengeQuestions(questions, seed, 10), 'Friend Challenge (10 Qs)', 10, 'sprint');
-  });
-
-  document.getElementById('px-bot')?.addEventListener('click', () => {
-    const seed = `${day}:${attempts.length}`;
-    const target = botTarget(seed, 10);
-    openSheet('Bot Battle', `
-      <p style="margin-top:0;">10 questions, 10 minutes. The bot scores <strong>${target}/10</strong> today. Beat it.</p>
-      <button type="button" class="btn primary" id="px-bot-start" style="width:100%;">Start battle</button>`);
-    document.getElementById('px-bot-start')?.addEventListener('click', () =>
-      start(challengeQuestions(questions, `bot-${seed}`, 10), `Bot Battle · beat ${target}/10`, 10, 'sprint'));
   });
 
   document.getElementById('px-plan')?.addEventListener('click', () => {

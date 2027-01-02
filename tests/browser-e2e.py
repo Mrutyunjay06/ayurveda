@@ -78,12 +78,13 @@ def main():
             sw_count = page.evaluate("async () => (await navigator.serviceWorker.getRegistrations()).length")
             print(f"PASS  SW registered with readyState={ready_state} (registrations={sw_count})")
 
-            # 2) 3-tab primary nav (Library, Practice, You)
+            # 2) 4-tab primary nav (Today, Read, Practice, Search) + You in topbar
             nav_keys = page.eval_on_selector_all(".nav-item", "els => els.map(e => e.dataset.nav)")
             nav_labels = page.eval_on_selector_all(".nav-item span", "els => els.map(e => e.textContent.trim())")
-            assert nav_keys == ["library", "practice", "settings"], f"Unexpected nav keys: {nav_keys}"
-            assert nav_labels == ["Library", "Practice", "You"], f"Unexpected nav labels: {nav_labels}"
-            print("PASS  3-tab bottom nav (Library, Practice, You)")
+            assert nav_keys == ["today", "library", "practice", "search"], f"Unexpected nav keys: {nav_keys}"
+            assert nav_labels == ["Today", "Read", "Practice", "Search"], f"Unexpected nav labels: {nav_labels}"
+            assert page.locator("#btn-open-you").is_visible(), "You button must be visible in topbar"
+            print("PASS  4-tab bottom nav (Today, Read, Practice, Search) + topbar You")
 
             # 3) Library is grouped texts only; click Practice tab directly and verify mount
             body_text = page.locator("main#app").inner_text().upper()
@@ -174,7 +175,7 @@ def main():
             race_page.wait_for_selector('.nav-item[data-nav="practice"]')
             race_page.locator('.nav-item[data-nav="practice"]').click()
             race_page.wait_for_timeout(120)
-            race_page.locator('.nav-item[data-nav="settings"]').click()
+            race_page.locator('#btn-open-you').click()
             race_page.wait_for_selector('[data-you-tab="saved"]')
             race_page.wait_for_timeout(1500)
             assert race_page.url.endswith("#/settings"), f"Expected #/settings after rapid switch, got {race_page.url}"
@@ -480,7 +481,7 @@ def main():
             page.wait_for_selector("#flag-open-github", timeout=10000)
             flag_href = page.get_attribute("#flag-open-github", "href")
             assert flag_href and "github.com/Mrutyunjay06/ayurveda/issues/new" in flag_href
-            assert "SS.SA.4.1" in flag_href and "3.50.30" in flag_href
+            assert "SS.SA.4.1" in flag_href and "3.50.31" in flag_href
             assert page.locator("#flag-copy-report").is_visible()
             page.locator("#sheet-close").click()
             print("PASS  Reader Share card (1080x1350 canvas) and Flag śloka sheet (GitHub Issue pre-fill + Copy report)")
@@ -497,12 +498,12 @@ def main():
             print("PASS  Suśruta SS.NI.1.1 Tika tab renders Gayadāsa Nyāyacandrikā NI.1 pilot draft commentary")
 
             # 6) Decluttered You hub (6 tiles + 5-tab panel) & selective sthana pack cache / remove
-            page.locator('.nav-item[data-nav="settings"]').click()
+            page.locator('#btn-open-you').click()
             page.wait_for_selector('[data-you-tab="saved"]')
             page.wait_for_selector('.you-hub-grid .hub-tile')
             assert page.locator('.you-hub-grid .hub-tile').count() == 6, "Expected 6 You hub tiles"
             assert "9 universities · 1,854 papers" in page.locator('[data-you-tile="university-pyq"]').inner_text()
-            assert "3.50.30" not in page.locator('[data-you-tile="about"]').inner_text()
+            assert "3.50.31" not in page.locator('[data-you-tile="about"]').inner_text()
             assert "about & planned texts" not in page.locator("main#app").inner_text().lower()
 
             # Check horizontal overflow across 4 viewports on You hub
@@ -516,7 +517,7 @@ def main():
             # Click You -> About & Sources, Dravya Index, University PYQs and verify history.back()
             page.locator('[data-you-tile="about"]').click()
             page.wait_for_selector(".about-view #about-heading")
-            assert "v3.50.30" in page.locator(".about-view").inner_text()
+            assert "v3.50.31" in page.locator(".about-view").inner_text()
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector('.you-hub-grid .hub-tile')
 

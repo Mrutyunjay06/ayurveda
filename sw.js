@@ -4,7 +4,7 @@
    caching (never mixes old shards with a new manifest), and offline fallback.
    ========================================================================== */
 
-const APP_VERSION = '3.50.30';
+const APP_VERSION = '3.50.31';
 const SHELL_CACHE = `ayurveda-shell-v${APP_VERSION}`;
 const CORPUS_CACHE = 'ayurveda-corpus-v1';
 const COMMENTARY_CACHE = 'ayurveda-commentary-v1';
@@ -45,6 +45,7 @@ const APP_SHELL_ASSETS = [
   './assets/js/corpus.js',
   './assets/js/db.js',
   './assets/js/search.js',
+  './assets/js/vendor/sanscript.js',
   './assets/js/ui-icons.js',
   './assets/js/sw-register.js',
   './assets/js/exam-engine.js',

@@ -74,6 +74,7 @@ import {
   spaceCompoundBoundaries,
 } from './reader-drawer.js';
 import { parseDravyaHash, renderDravyaRoute } from './dravya-view.js';
+import { parseDravyaCatalogHash, renderDravyaCatalogRoute } from './dravya-catalog.js';
 import { parseAboutHash, renderAboutRoute } from './about-view.js';
 import { parseUniversityPyqHash, renderUniversityPyqRoute } from './university-pyq-view.js';
 import { renderYouHubHeaderHtml, renderYouHubGridHtml } from './you-hub.js';
@@ -225,6 +226,8 @@ function navigate(hash) {
 }
 
 function parseRoute() {
+  const dravyaCatalogRoute = parseDravyaCatalogHash(window.location.hash);
+  if (dravyaCatalogRoute) return dravyaCatalogRoute;
   const dravyaRoute = parseDravyaHash(window.location.hash);
   if (dravyaRoute) return dravyaRoute;
   const aboutRoute = parseAboutHash(window.location.hash);
@@ -744,6 +747,9 @@ function renderLibrary(route) {
       <p class="brand-tagline" lang="sa">आयुर्वेदोऽमृतानाम्</p>
       <div class="grantha-switcher" role="tablist" aria-label="Select Samhita">
         ${tabsHtml}
+      </div>
+      <div style="margin-top:0.65rem;">
+        <a href="#/dravya-catalog" class="btn sm" id="btn-open-dravya-catalog">Dravya Explorer (360)</a>
       </div>
     </section>
 
@@ -3046,6 +3052,16 @@ async function renderRoute() {
             meta: state.recents[0].title_en || 'Resume study',
           }
         : { hash: '#/read/charaka/sutrasthana/1', id: 'CS.SU.1', meta: 'Begin Sutrasthana Ch. 1' },
+    });
+  } else if (route.view === 'dravya-catalog') {
+    setActiveNav('library');
+    await renderDravyaCatalogRoute({
+      appEl,
+      navigate,
+      openSheet,
+      renderStatusStrip,
+      wireStatusStrip,
+      isActive: () => seq === routeRenderSeq && parseRoute().view === 'dravya-catalog',
     });
   } else if (route.view === 'dravya') {
     setActiveNav('library');

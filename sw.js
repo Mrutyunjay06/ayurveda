@@ -4,7 +4,7 @@
    caching (never mixes old shards with a new manifest), and offline fallback.
    ========================================================================== */
 
-const APP_VERSION = '3.50.34';
+const APP_VERSION = '3.50.35';
 const SHELL_CACHE = `ayurveda-shell-v${APP_VERSION}`;
 const CORPUS_CACHE = 'ayurveda-corpus-v1';
 const COMMENTARY_CACHE = 'ayurveda-commentary-v1';
@@ -42,6 +42,7 @@ const APP_SHELL_ASSETS = [
   './assets/fonts/tiro-devanagari-sanskrit-latin-ext.woff2',
   './assets/fonts/tiro-devanagari-sanskrit-extra.woff2',
   './assets/data/sanskrit-glossary.json',
+  './assets/data/dravya-catalog.json',
   './assets/data/search/manifest.json',
   './assets/js/app.js',
   './assets/js/corpus.js',
@@ -61,6 +62,7 @@ const APP_SHELL_ASSETS = [
   './assets/js/study-tools.js',
   './assets/js/reader-drawer.js',
   './assets/js/dravya-view.js',
+  './assets/js/dravya-catalog.js',
   './assets/js/about-view.js',
   './assets/js/university-pyq-view.js',
   './assets/js/you-hub.js',

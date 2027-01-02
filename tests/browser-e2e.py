@@ -266,42 +266,20 @@ def main():
             page.wait_for_selector("#reader-context-drawer[hidden]", state="attached")
             print("PASS  Stage 3 collapsible Reader Context Drawer (4 tabs, SR persistence, Escape close)")
 
-            # 4a-quater) Dravya foundation + candidate mentions (#dravya, #dravya/amalaki, filters, deep-link, history back)
+            # 4a-quater) Dravya Explorer entry point from the Reader Context Drawer
             page.locator("#btn-context-drawer").click()
             page.wait_for_selector('[data-ctx-open-dravya="1"]')
             page.locator('[data-ctx-open-dravya="1"]').click()
-            page.wait_for_selector(".dravya-list-card")
-            assert page.locator(".dravya-list-card").count() == 3
-            assert "1,711 pending candidate mentions" in page.locator(".dravya-subtitle").inner_text()
-            page.locator('a[href="#dravya/amalaki"]').click()
-            page.wait_for_selector(".dravya-mentions-section .dravya-mention-group")
-            assert "आमलकी" in page.locator(".dravya-title").inner_text()
-            assert "Text-first mode" in page.locator(".dravya-media-fallback").inner_text()
-            mentions_text = page.locator(".dravya-mentions-section").inner_text().lower()
-            assert "pending" in mentions_text and "not auto-linked" in mentions_text
-            assert "993" in page.locator(".dravya-mentions-section .dravya-section-title").inner_text()
-            # Filter Exact vs All
-            page.locator('[data-mention-filter="exact"]').click()
-            assert page.locator('[data-mention-filter="exact"]').get_attribute("aria-pressed") == "true"
-            page.locator('[data-mention-filter="all"]').click()
-            # Expand Charaka group and verify ambiguity flags + deep-link into Reader
-            charaka_group = page.locator('[data-mention-grantha="charaka"]')
-            charaka_group.locator("summary").click()
-            charaka_group.locator(".dravya-ref-link").first.wait_for(state="visible")
-            assert charaka_group.locator(".dravya-flag-pill").count() >= 1
-            first_href = charaka_group.locator(".dravya-ref-link").first.get_attribute("href")
-            assert first_href and first_href.startswith("#/read/charaka/")
-            charaka_group.locator(".dravya-ref-link").first.click()
-            page.wait_for_selector(".shloka-card", timeout=15000)
+            page.wait_for_selector(".dravya-catalog-card")
+            assert "360 herbs offline" in page.locator("main#app").inner_text()
+            page.locator(".dravya-catalog-card").first.click()
+            page.wait_for_selector(".dravya-detail")
+            assert "draft · unverified" in page.locator(".dravya-detail").inner_text()
             page.go_back(wait_until="domcontentloaded")
-            page.wait_for_selector(".dravya-mentions-section .dravya-mention-group")
-            page.locator('[data-dravya-media-pack="amalaki"]').click()
-            page.wait_for_function("() => document.querySelector('#toast')?.textContent.includes('media pack')")
-            page.go_back(wait_until="domcontentloaded")
-            page.wait_for_selector(".dravya-list-card")
+            page.wait_for_selector(".dravya-catalog-card")
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector('[data-verse-id="CS.SU.1.1"]')
-            print("PASS  Dravya foundation & mentions (#dravya, #dravya/amalaki, pending/flags/filter, deep-link, history back)")
+            print("PASS  Reader Context Drawer opens the 360-herb Dravya Explorer and detail view")
 
             # 4a-quinquies) Offline-first About & Contact (#about and #/about, drawer link, history back, 0 external requests)
             page.locator("#btn-context-drawer").click()
@@ -481,7 +459,7 @@ def main():
             page.wait_for_selector("#flag-open-github", timeout=10000)
             flag_href = page.get_attribute("#flag-open-github", "href")
             assert flag_href and "github.com/Mrutyunjay06/ayurveda/issues/new" in flag_href
-            assert "SS.SA.4.1" in flag_href and "3.50.35" in flag_href
+            assert "SS.SA.4.1" in flag_href and "3.50.36" in flag_href
             assert page.locator("#flag-copy-report").is_visible()
             page.locator("#sheet-close").click()
             print("PASS  Reader Share card (1080x1350 canvas) and Flag śloka sheet (GitHub Issue pre-fill + Copy report)")
@@ -503,7 +481,7 @@ def main():
             page.wait_for_selector('.you-hub-grid .hub-tile')
             assert page.locator('.you-hub-grid .hub-tile').count() == 6, "Expected 6 You hub tiles"
             assert "9 universities · 1,854 papers" in page.locator('[data-you-tile="university-pyq"]').inner_text()
-            assert "3.50.35" not in page.locator('[data-you-tile="about"]').inner_text()
+            assert "3.50.36" not in page.locator('[data-you-tile="about"]').inner_text()
             assert "about & planned texts" not in page.locator("main#app").inner_text().lower()
 
             # Check horizontal overflow across 4 viewports on You hub
@@ -514,15 +492,22 @@ def main():
                 assert ov["sw"] <= ov["cw"], f"You hub horizontal overflow at {vw}x{vh}: {ov}"
             page.set_viewport_size({"width": 1280, "height": 720})
 
-            # Click You -> About & Sources, Dravya Index, University PYQs and verify history.back()
+            # Click You -> About & Sources, Dravya Explorer, University PYQs and verify history.back()
             page.locator('[data-you-tile="about"]').click()
             page.wait_for_selector(".about-view #about-heading")
-            assert "v3.50.35" in page.locator(".about-view").inner_text()
+            assert "v3.50.36" in page.locator(".about-view").inner_text()
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector('.you-hub-grid .hub-tile')
 
             page.locator('[data-you-tile="dravya"]').click()
-            page.wait_for_selector(".dravya-list-card")
+            page.wait_for_selector(".dravya-catalog-card")
+            page.locator(".dravya-catalog-card").first.click()
+            page.wait_for_selector(".dravya-detail")
+            detail_text = page.locator(".dravya-detail").inner_text()
+            assert "Prabhāva" in detail_text and "draft · unverified" in detail_text
+            assert "Sanskrit names / synonyms" in detail_text and "Doṣa (aggravates)" in detail_text
+            page.go_back(wait_until="domcontentloaded")
+            page.wait_for_selector(".dravya-catalog-card")
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector('.you-hub-grid .hub-tile')
 

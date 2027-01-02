@@ -367,7 +367,7 @@ export function renderDravyaDirectoryHtml({ index = null, manifest = null, menti
               candidateCount !== null
                 ? ` · ${candidateCount.toLocaleString('en-US')} pending candidates (not auto-linked)`
                 : '';
-            return `<a class="dravya-list-card" href="#dravya/${escapeHtml(e.slug)}">
+            return `<a class="dravya-list-card" href="#/dravya-catalog/${escapeHtml(e.slug)}">
               <div class="dravya-list-card-head">
                 <div>
                   <div class="dravya-deva" lang="sa">${escapeHtml(e.canonical_name_sa_deva)}</div>
@@ -501,7 +501,7 @@ export function renderDravyaDetailHtml({
   return `<article class="dravya-view" aria-label="${escapeHtml(idn.canonical_name_iast)} Dravya record">
     <div class="dravya-topbar">
       <button type="button" class="btn sm" data-dravya-back="1">Back</button>
-      <a class="btn sm" href="#dravya">All Dravyas</a>
+      <a class="btn sm" href="#/dravya-catalog">Dravya Explorer</a>
     </div>
     <header class="dravya-header">
       <div class="dravya-list-card-head">
@@ -644,7 +644,7 @@ export async function renderDravyaRoute({
     const entry = (index.entities || []).find((e) => e.slug === slug);
     if (!entry) {
       const bodyHtml = `<section class="dravya-view">
-        <div class="dravya-topbar"><button type="button" class="btn sm" data-dravya-back="1">Back</button><a class="btn sm" href="#dravya">All Dravyas</a></div>
+        <div class="dravya-topbar"><button type="button" class="btn sm" data-dravya-back="1">Back</button><a class="btn sm" href="#/dravya-catalog">Dravya Explorer</a></div>
         <p class="ctx-empty">Dravya slug <code>${escapeHtml(slug)}</code> is not in the pilot index.</p>
       </section>`;
       appEl.innerHTML = `${renderStatusStrip ? renderStatusStrip() : ''}${bodyHtml}`;

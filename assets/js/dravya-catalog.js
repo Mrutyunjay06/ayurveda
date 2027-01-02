@@ -2,7 +2,7 @@
  * Offline 360-Herb Dravya Catalog Explorer & Compare 2 Dravyas (#/dravya-catalog)
  * Additive CC BY 4.0 draft catalog (sciencewithsaucee-sudo/herb-database v2.0).
  * Zero external fetches at runtime; zero edits to data/dravya/ pilot shards.
- * Raw source `prabhav` is normalized to `karma_actions` and labeled "Actions / Karma (draft)".
+ * Raw source `prabhav` is normalized to `karma_actions` and shown as draft Prabhāva.
  */
 import { escapeHtml } from './search.js';
 
@@ -13,7 +13,13 @@ export const DOSHA_FILTERS = Object.freeze(['Vata', 'Pitta', 'Kapha', 'Tridosha'
 export function parseDravyaCatalogHash(hash) {
   const raw = String(hash || '').replace(/^#\/?/, '');
   const parts = raw.split('/').filter(Boolean);
-  if (parts[0] === 'dravya-catalog') return { view: 'dravya-catalog' };
+  if (parts[0] === 'dravya-catalog') {
+    let slug = parts[1] || null;
+    if (slug) {
+      try { slug = decodeURIComponent(slug); } catch { /* retain invalid input for the not-found state */ }
+    }
+    return { view: 'dravya-catalog', slug };
+  }
   return null;
 }
 
@@ -91,7 +97,7 @@ export function renderDravyaCompareHtml(herbA, herbB) {
     ],
     ['Doṣa (Aggravates)', fmtList(herbA.aggravate), fmtList(herbB.aggravate)],
     ['Part Used', fmtList(herbA.part_used), fmtList(herbB.part_used)],
-    ['Actions / Karma (draft)', fmtList(herbA.karma_actions), fmtList(herbB.karma_actions)],
+    ['Prabhāva (draft)', fmtList(herbA.karma_actions), fmtList(herbB.karma_actions)],
   ];
   return `
     <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.65rem;">
@@ -120,8 +126,51 @@ export function renderDravyaCompareHtml(herbA, herbB) {
         </tbody>
       </table>
     </div>
-    <p style="margin:0.65rem 0 0;font-size:0.74rem;color:var(--ink-muted);">Note: "Actions / Karma (draft)" maps raw source <code>prabhav</code> values; classical Prabhāva is not claimed without print-edition citation.</p>
+    <p style="margin:0.65rem 0 0;font-size:0.74rem;color:var(--ink-muted);">Prabhāva is the source field label for these draft values; they have not been independently verified against a print edition.</p>
   `;
+}
+
+export function renderDravyaDetailHtml(herb) {
+  if (!herb) {
+    return `<section class="dravya-detail"><p class="ctx-empty">This Dravya record is not in the offline catalog. <a href="#/dravya-catalog">Return to the Dravya Explorer</a></p></section>`;
+  }
+  const propertyRows = [
+    ['Rasa', fmtList(herb.rasa)],
+    ['Guṇa', fmtList(herb.guna)],
+    ['Vīrya', fmtList(herb.virya)],
+    ['Vipāka', fmtList(herb.vipaka)],
+    ['Prabhāva', fmtList(herb.karma_actions)],
+    ['Doṣa (pacifies)', herb.tridosha ? 'Tridoṣa (Vāta · Pitta · Kapha)' : fmtList(herb.pacify)],
+    ['Doṣa (aggravates)', fmtList(herb.aggravate)],
+    ['Part used', fmtList(herb.part_used)],
+  ];
+  return `<article class="dravya-detail" aria-label="${escapeHtml(herb.name)} Dravya details">
+    <header class="dravya-detail-header">
+      <div class="row-between" style="gap:0.65rem;flex-wrap:wrap;">
+        <a class="btn sm" href="#/dravya-catalog">← Dravya Explorer</a>
+        <span class="badge draft">draft · unverified</span>
+      </div>
+      <p class="eyebrow">SINGLE-DRAVYA RECORD</p>
+      <h1 class="page-title">${escapeHtml(herb.name)}</h1>
+      <p class="dravya-detail-botanical">${escapeHtml(herb.botanical_name || '—')}${herb.family ? ` · ${escapeHtml(herb.family)}` : ''}</p>
+    </header>
+    <section class="dravya-detail-section" aria-label="Names and identification">
+      <h2>Names &amp; identification</h2>
+      <dl class="dravya-detail-grid">
+        <div><dt>Common name</dt><dd>${escapeHtml(herb.english_name || herb.name || '—')}</dd></div>
+        <div><dt>Sanskrit names / synonyms</dt><dd>${escapeHtml(fmtList(herb.sanskrit_synonyms))}</dd></div>
+        <div><dt>Botanical name</dt><dd>${escapeHtml(herb.botanical_name || '—')}</dd></div>
+        <div><dt>Family</dt><dd>${escapeHtml(herb.family || '—')}</dd></div>
+      </dl>
+    </section>
+    <section class="dravya-detail-section" aria-label="Dravya properties">
+      <h2>Dravya-guṇa profile</h2>
+      <dl class="dravya-detail-grid">
+        ${propertyRows.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}
+      </dl>
+      <p class="dravya-detail-note">Prabhāva is the label used for the source <code>prabhav</code> field. All properties remain draft and unverified.</p>
+    </section>
+  </article>`;
 }
 
 let catalogCache = null;
@@ -143,6 +192,7 @@ async function loadCatalog() {
 
 export async function renderDravyaCatalogRoute({
   appEl,
+  slug = null,
   navigate,
   openSheet,
   renderStatusStrip,
@@ -164,6 +214,13 @@ export async function renderDravyaCatalogRoute({
   const entries = Array.isArray(doc?.entries) ? doc.entries : [];
   const bySlug = new Map(entries.map((e) => [e.slug, e]));
 
+  if (slug) {
+    const herb = bySlug.get(slug) || entries.find((entry) => entry.linked_dravya_slug === slug);
+    appEl.innerHTML = `${renderStatusStrip()}<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/library">Read</a><span>/</span><a href="#/dravya-catalog">Dravya Explorer</a><span>/</span><span>${escapeHtml(herb?.name || 'Record not found')}</span></nav>${renderDravyaDetailHtml(herb)}`;
+    wireStatusStrip();
+    return;
+  }
+
   const renderView = () => {
     const filtered = filterDravyaCatalog(entries, viewState);
     const chip = (kind, val, activeVal) =>
@@ -181,7 +238,7 @@ export async function renderDravyaCatalogRoute({
       <section class="library-hero" style="padding-bottom:0.9rem;">
         <p class="eyebrow">DRAVYA CATALOG · DRAFT · CC BY 4.0</p>
         <h1 class="page-title">Dravya Explorer</h1>
-        <p style="margin:0 0 0.75rem;font-size:0.84rem;color:var(--ink-muted);">${entries.length} herbs offline (0 verified) · <a href="#dravya" style="text-decoration:underline;">3 pilot shards with mentions</a></p>
+        <p style="margin:0 0 0.75rem;font-size:0.84rem;color:var(--ink-muted);">${entries.length} herbs offline · all records draft and unverified.</p>
         <div class="search-bar" style="margin:0 0 0.65rem;">
           <input type="search" id="dc-search" class="search-input" style="padding-left:0.9rem;" value="${escapeHtml(viewState.query)}" placeholder="Search herb, botanical name, or synonym…" autocomplete="off" spellcheck="false" aria-label="Search Dravya catalog" />
         </div>
@@ -217,14 +274,13 @@ export async function renderDravyaCatalogRoute({
               .slice(0, 120)
               .map((h) => {
                 const picked = viewState.compare.includes(h.slug);
-                return `<article class="shloka-card" style="padding:0.95rem 1.05rem;">
+                return `<article class="shloka-card dravya-catalog-card" style="padding:0.95rem 1.05rem;" data-dc-detail="${escapeHtml(h.slug)}" tabindex="0" role="link" aria-label="Open ${escapeHtml(h.name)} Dravya details">
                   <div class="row-between" style="gap:0.5rem;flex-wrap:wrap;">
                     <div>
                       <strong style="font-family:var(--font-serif);font-size:1.02rem;">${escapeHtml(h.name)}</strong>
                       <span style="display:block;font-style:italic;font-size:0.82rem;color:var(--ink-secondary);">${escapeHtml(h.botanical_name)}${h.family ? ` · ${escapeHtml(h.family)}` : ''}</span>
                     </div>
                     <div class="row" style="gap:0.35rem;">
-                      ${h.linked_dravya_slug ? `<a class="btn sm" href="#dravya/${encodeURIComponent(h.linked_dravya_slug)}">Pilot Mentions</a>` : ''}
                       <button type="button" class="btn sm ${picked ? 'primary' : ''}" data-dc-compare="${escapeHtml(h.slug)}" aria-pressed="${picked}">${picked ? 'Selected' : 'Compare'}</button>
                     </div>
                   </div>
@@ -234,7 +290,8 @@ export async function renderDravyaCatalogRoute({
                     ${h.vipaka ? `<span class="badge">Vipāka: ${escapeHtml(h.vipaka)}</span>` : ''}
                     <span class="badge draft">draft</span>
                   </div>
-                  ${h.karma_actions.length ? `<p style="margin:0.45rem 0 0;font-size:0.8rem;color:var(--ink-secondary);"><strong>Actions / Karma (draft):</strong> ${escapeHtml(h.karma_actions.join(', '))}</p>` : ''}
+                  ${h.karma_actions.length ? `<p style="margin:0.45rem 0 0;font-size:0.8rem;color:var(--ink-secondary);"><strong>Prabhāva (draft):</strong> ${escapeHtml(h.karma_actions.join(', '))}</p>` : ''}
+                  <span class="dravya-card-cue">View details →</span>
                 </article>`;
               })
               .join('')}
@@ -244,6 +301,19 @@ export async function renderDravyaCatalogRoute({
 
     wireStatusStrip();
     appEl.querySelectorAll('[data-dc-nav]').forEach((b) => b.addEventListener('click', () => navigate(b.dataset.dcNav)));
+    appEl.querySelectorAll('[data-dc-detail]').forEach((card) => {
+      const openDetails = () => navigate(`#/dravya-catalog/${encodeURIComponent(card.dataset.dcDetail)}`);
+      card.addEventListener('click', (event) => {
+        if (event.target.closest('a, button')) return;
+        openDetails();
+      });
+      card.addEventListener('keydown', (event) => {
+        if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          openDetails();
+        }
+      });
+    });
     appEl.querySelector('#dc-search')?.addEventListener('input', (e) => {
       viewState.query = e.target.value;
       renderView();

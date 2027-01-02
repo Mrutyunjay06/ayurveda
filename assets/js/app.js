@@ -742,14 +742,16 @@ function renderLibrary(route) {
         <input type="search" id="home-search" class="search-input" placeholder="Search books, chapters, or a verse ref (CS.SU.1.41)…" autocomplete="off" spellcheck="false" aria-label="Search books, chapters, or verse reference" />
       </div>
       <div id="home-search-results" class="search-results" hidden></div>
+      <a href="#/dravya-catalog" class="dravya-quick-card">
+        <span class="mono-code">REFERENCE · 360 HERBS</span>
+        <strong>Dravya Explorer</strong>
+        <span>Browse draft materia medica offline →</span>
+      </a>
       ${continueHtml}
       <h1 class="page-title home-title">Ayurveda</h1>
       <p class="brand-tagline" lang="sa">आयुर्वेदोऽमृतानाम्</p>
       <div class="grantha-switcher" role="tablist" aria-label="Select Samhita">
         ${tabsHtml}
-      </div>
-      <div style="margin-top:0.65rem;">
-        <a href="#/dravya-catalog" class="btn sm" id="btn-open-dravya-catalog">Dravya Explorer (360)</a>
       </div>
     </section>
 
@@ -3057,6 +3059,7 @@ async function renderRoute() {
     setActiveNav('library');
     await renderDravyaCatalogRoute({
       appEl,
+      slug: route.slug,
       navigate,
       openSheet,
       renderStatusStrip,
@@ -3128,6 +3131,11 @@ function renderToday() {
       <div class="status-strip" style="margin-top:0.85rem;">
         <span><strong>${state.streakDays}</strong> day streak · <strong>${state.todayAttemptCount}</strong> solved today · <strong>${state.srDueCount}</strong> FSRS-6 due (${state.srDueByType.shloka} śloka · ${state.srDueByType.dravya} dravya · ${state.srDueByType.pyq} PYQ) · <strong>${state.mistakesActiveCount}</strong> mistakes</span>
       </div>
+      <a href="#/dravya-catalog" class="dravya-quick-card today-dravya-card">
+        <span class="mono-code">REFERENCE · 360 HERBS</span>
+        <strong>Dravya Explorer</strong>
+        <span>Browse draft materia medica offline →</span>
+      </a>
       <div class="mode-grid" style="margin-top:1rem;">
         <button type="button" class="mode-card" id="today-continue">
           <span class="mono-code">READ</span>

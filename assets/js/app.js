@@ -743,7 +743,7 @@ function renderLibrary(route) {
       </div>
       <div id="home-search-results" class="search-results" hidden></div>
       <a href="#/dravya-catalog" class="dravya-quick-card">
-        <span class="mono-code">REFERENCE · 360 HERBS</span>
+        <span class="mono-code">OFFLINE · DRAFT CATALOG</span>
         <strong>Dravya Explorer</strong>
         <span>Browse draft materia medica offline →</span>
       </a>
@@ -3132,7 +3132,7 @@ function renderToday() {
         <span><strong>${state.streakDays}</strong> day streak · <strong>${state.todayAttemptCount}</strong> solved today · <strong>${state.srDueCount}</strong> FSRS-6 due (${state.srDueByType.shloka} śloka · ${state.srDueByType.dravya} dravya · ${state.srDueByType.pyq} PYQ) · <strong>${state.mistakesActiveCount}</strong> mistakes</span>
       </div>
       <a href="#/dravya-catalog" class="dravya-quick-card today-dravya-card">
-        <span class="mono-code">REFERENCE · 360 HERBS</span>
+        <span class="mono-code">OFFLINE · DRAFT CATALOG</span>
         <strong>Dravya Explorer</strong>
         <span>Browse draft materia medica offline →</span>
       </a>

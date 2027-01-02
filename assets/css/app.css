@@ -1349,6 +1349,21 @@ input[type="range"] {
 .dravya-catalog-card { cursor: pointer; }
 .dravya-catalog-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .dravya-card-cue { display: block; margin-top: 0.55rem; color: var(--accent-text); font-size: 0.78rem; }
+details.dravya-afi-formulations, details.dravya-afi-ambiguities {
+  padding: 0.85rem 1rem; border: 1px solid var(--hairline); border-radius: var(--radius-lg);
+  background: var(--surface-elevated);
+}
+.dravya-afi-formulations > summary, .dravya-afi-ambiguities > summary {
+  cursor: pointer; color: var(--accent-text); font-weight: 600;
+}
+.dravya-afi-formulations-content { padding-top: 0.65rem; }
+.dravya-afi-formulations-list, .dravya-afi-formulations-list ul, .dravya-afi-ambiguities ul {
+  display: grid; gap: 0.55rem; margin: 0.45rem 0 0; padding-left: 1.2rem;
+}
+.dravya-afi-citation, .dravya-afi-classical {
+  display: block; margin-top: 0.25rem; color: var(--ink-muted); font-size: 0.76rem;
+}
+.dravya-afi-error { color: var(--danger, #a12622); }
 @media (max-width: 600px) {
   .dravya-detail-grid { grid-template-columns: 1fr; }
 }

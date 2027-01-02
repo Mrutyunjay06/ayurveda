@@ -1,6 +1,6 @@
 /**
- * Offline 360-Herb Dravya Catalog Explorer & Compare 2 Dravyas (#/dravya-catalog)
- * Additive CC BY 4.0 draft catalog (sciencewithsaucee-sudo/herb-database v2.0).
+ * Offline Dravya Catalog Explorer & Compare 2 Dravyas (#/dravya-catalog)
+ * Additive CC BY 4.0 draft catalog from the herb database and Age Ayurveda Nighantu.
  * Zero external fetches at runtime; zero edits to data/dravya/ pilot shards.
  * Raw source `prabhav` is normalized to `karma_actions` and shown as draft Prabhāva.
  */
@@ -28,7 +28,7 @@ function norm(s) {
 }
 
 /**
- * Pure offline filter for the 360-herb Dravya catalog (Node-testable).
+ * Pure offline filter for the Dravya catalog (Node-testable).
  * Supports text query (name/botanical/english/synonyms) plus Rasa, Virya, and Dosha (pacifies).
  */
 export function filterDravyaCatalog(entries, { query = '', rasa = '', virya = '', dosha = '' } = {}) {
@@ -47,6 +47,7 @@ export function filterDravyaCatalog(entries, { query = '', rasa = '', virya = ''
         e.english_name,
         e.family,
         ...(Array.isArray(e.sanskrit_synonyms) ? e.sanskrit_synonyms : []),
+        ...(Array.isArray(e.afi_crosswalk_synonyms) ? e.afi_crosswalk_synonyms : []),
       ]
         .join(' ')
         .toLowerCase();
@@ -79,6 +80,10 @@ function fmtList(val) {
   return '—';
 }
 
+function prabhavaValue(herb) {
+  return fmtList(herb.prabhava?.length ? herb.prabhava : herb.karma_actions);
+}
+
 export function renderDravyaCompareHtml(herbA, herbB) {
   if (!herbA || !herbB) {
     return `<p style="margin:0;color:var(--ink-muted);font-size:0.86rem;">Select any 2 herbs to compare side by side.</p>`;
@@ -97,7 +102,7 @@ export function renderDravyaCompareHtml(herbA, herbB) {
     ],
     ['Doṣa (Aggravates)', fmtList(herbA.aggravate), fmtList(herbB.aggravate)],
     ['Part Used', fmtList(herbA.part_used), fmtList(herbB.part_used)],
-    ['Prabhāva (draft)', fmtList(herbA.karma_actions), fmtList(herbB.karma_actions)],
+    ['Prabhāva (draft)', prabhavaValue(herbA), prabhavaValue(herbB)],
   ];
   return `
     <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.65rem;">
@@ -126,7 +131,7 @@ export function renderDravyaCompareHtml(herbA, herbB) {
         </tbody>
       </table>
     </div>
-    <p style="margin:0.65rem 0 0;font-size:0.74rem;color:var(--ink-muted);">Prabhāva is the source field label for these draft values; they have not been independently verified against a print edition.</p>
+    <p style="margin:0.65rem 0 0;font-size:0.74rem;color:var(--ink-muted);">Prabhāva values are source-derived drafts and have not been independently verified against a print edition.</p>
   `;
 }
 
@@ -139,11 +144,24 @@ export function renderDravyaDetailHtml(herb) {
     ['Guṇa', fmtList(herb.guna)],
     ['Vīrya', fmtList(herb.virya)],
     ['Vipāka', fmtList(herb.vipaka)],
-    ['Prabhāva', fmtList(herb.karma_actions)],
+    ['Prabhāva', prabhavaValue(herb)],
     ['Doṣa (pacifies)', herb.tridosha ? 'Tridoṣa (Vāta · Pitta · Kapha)' : fmtList(herb.pacify)],
     ['Doṣa (aggravates)', fmtList(herb.aggravate)],
     ['Part used', fmtList(herb.part_used)],
   ];
+  const doses = Array.isArray(herb.dose) ? herb.dose : [];
+  if (doses.length) {
+    propertyRows.push([
+      'Dose',
+      doses.map((dose) => {
+        if (typeof dose === 'string') return dose;
+        const part = dose.part ? `${dose.part}: ` : '';
+        return `${part}${dose.text || ''}${dose.source ? ` (${dose.source})` : ''}`;
+      }).join('; '),
+    ]);
+  }
+  const afiIds = Array.isArray(herb.afi_formulations) ? herb.afi_formulations : [];
+  const ambiguousNames = Array.isArray(herb.ambiguous_sanskrit_names) ? herb.ambiguous_sanskrit_names : [];
   return `<article class="dravya-detail" aria-label="${escapeHtml(herb.name)} Dravya details">
     <header class="dravya-detail-header">
       <div class="row-between" style="gap:0.65rem;flex-wrap:wrap;">
@@ -162,18 +180,25 @@ export function renderDravyaDetailHtml(herb) {
         <div><dt>Botanical name</dt><dd>${escapeHtml(herb.botanical_name || '—')}</dd></div>
         <div><dt>Family</dt><dd>${escapeHtml(herb.family || '—')}</dd></div>
       </dl>
+      ${ambiguousNames.length ? `<p class="dravya-detail-note">Ambiguous AFI name(s), not used for automatic matching: ${ambiguousNames.map((item) => escapeHtml(item.name)).join(', ')}.</p>` : ''}
     </section>
     <section class="dravya-detail-section" aria-label="Dravya properties">
       <h2>Dravya-guṇa profile</h2>
       <dl class="dravya-detail-grid">
         ${propertyRows.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}
       </dl>
-      <p class="dravya-detail-note">Prabhāva is the label used for the source <code>prabhav</code> field. All properties remain draft and unverified.</p>
+      <p class="dravya-detail-note">Prabhāva values are source-derived drafts and remain unverified.</p>
+      ${doses.length ? '<p class="dravya-detail-note">Dose is reproduced from the cited source and is not prescribing advice.</p>' : ''}
     </section>
+    <details class="dravya-afi-formulations" data-afi-formulations data-herb-slug="${escapeHtml(herb.slug)}">
+      <summary>Used in ${afiIds.length} AFI Formulations</summary>
+      <div class="dravya-afi-formulations-content" data-afi-formulations-content aria-live="polite"><p>Open to load formulation details.</p></div>
+    </details>
   </article>`;
 }
 
 let catalogCache = null;
+let afiFormulationsPromise = null;
 const viewState = {
   query: '',
   rasa: '',
@@ -188,6 +213,39 @@ async function loadCatalog() {
   if (!res.ok) throw new Error(`Failed to load Dravya catalog (HTTP ${res.status})`);
   catalogCache = await res.json();
   return catalogCache;
+}
+
+async function loadAfiFormulations() {
+  if (!afiFormulationsPromise) {
+    afiFormulationsPromise = fetch('./assets/data/afi-formulations.json')
+      .then((response) => {
+        if (!response.ok) throw new Error(`Failed to load AFI formulations (HTTP ${response.status})`);
+        return response.json();
+      })
+      .catch((error) => {
+        afiFormulationsPromise = null;
+        throw error;
+      });
+  }
+  return afiFormulationsPromise;
+}
+
+function renderAfiFormulationsHtml(formulations) {
+  if (!formulations.length) return '<p>No matching AFI formulations.</p>';
+  return `<ul class="dravya-afi-formulations-list">${formulations.map((formulation) => `
+    <li>
+      <strong>${escapeHtml(formulation.name)}</strong>
+      <span class="dravya-afi-citation">AFI Part ${escapeHtml(formulation.afi_part)} · ${escapeHtml(formulation.entry_number)}</span>
+      <p class="dravya-afi-classical">Classical source: ${escapeHtml(formulation.classical_citation)}</p>
+      <ul>${formulation.ingredients.map((ingredient) => {
+        const label = `${ingredient.name}${ingredient.part ? ` (${ingredient.part})` : ''}${ingredient.quantity ? ` · ${ingredient.quantity}` : ''}`;
+        const text = escapeHtml(label);
+        const linkedName = ingredient.herb_slug
+          ? `<a href="#/dravya-catalog/${encodeURIComponent(ingredient.herb_slug)}">${text}</a>`
+          : text;
+        return `<li>${linkedName}${ingredient.illegible ? ' <span class="badge draft">illegible in source</span>' : ''}${ingredient.source_note ? `<span class="dravya-afi-citation">${escapeHtml(ingredient.source_note)}</span>` : ''}</li>`;
+      }).join('')}</ul>
+    </li>`).join('')}</ul>`;
 }
 
 export async function renderDravyaCatalogRoute({
@@ -218,6 +276,29 @@ export async function renderDravyaCatalogRoute({
     const herb = bySlug.get(slug) || entries.find((entry) => entry.linked_dravya_slug === slug);
     appEl.innerHTML = `${renderStatusStrip()}<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/library">Read</a><span>/</span><a href="#/dravya-catalog">Dravya Explorer</a><span>/</span><span>${escapeHtml(herb?.name || 'Record not found')}</span></nav>${renderDravyaDetailHtml(herb)}`;
     wireStatusStrip();
+    const afiDetails = appEl.querySelector('[data-afi-formulations]');
+    afiDetails?.addEventListener('toggle', async () => {
+      if (!afiDetails.open) return;
+      const content = afiDetails.querySelector('[data-afi-formulations-content]');
+      if (!content || content.dataset.loaded) return;
+      const ids = new Set(herb?.afi_formulations || []);
+      if (!ids.size) {
+        content.innerHTML = renderAfiFormulationsHtml([]);
+        content.dataset.loaded = 'true';
+        return;
+      }
+      content.innerHTML = '<p>Loading AFI formulations…</p>';
+      try {
+        const doc = await loadAfiFormulations();
+        if (!appEl.contains(afiDetails)) return;
+        const related = (doc.formulations || []).filter((item) => ids.has(item.id));
+        content.innerHTML = renderAfiFormulationsHtml(related);
+        content.dataset.loaded = 'true';
+      } catch (error) {
+        if (!appEl.contains(afiDetails)) return;
+        content.innerHTML = `<p class="dravya-afi-error">AFI formulations unavailable: ${escapeHtml(error.message)}</p>`;
+      }
+    });
     return;
   }
 
@@ -238,7 +319,8 @@ export async function renderDravyaCatalogRoute({
       <section class="library-hero" style="padding-bottom:0.9rem;">
         <p class="eyebrow">DRAVYA CATALOG · DRAFT · CC BY 4.0</p>
         <h1 class="page-title">Dravya Explorer</h1>
-        <p style="margin:0 0 0.75rem;font-size:0.84rem;color:var(--ink-muted);">${entries.length} herbs offline · all records draft and unverified.</p>
+        <p style="margin:0 0 0.75rem;font-size:0.84rem;color:var(--ink-muted);"><span data-dravya-count="${entries.length}">${entries.length}</span> herbs offline · all records draft and unverified.</p>
+        ${(doc.ambiguous_sanskrit_names || []).length ? `<details class="dravya-afi-ambiguities"><summary>${doc.ambiguous_sanskrit_names.length} ambiguous AFI names excluded from automatic matching</summary><ul>${doc.ambiguous_sanskrit_names.map((item) => `<li>${escapeHtml(item.name)}</li>`).join('')}</ul></details>` : ''}
         <div class="search-bar" style="margin:0 0 0.65rem;">
           <input type="search" id="dc-search" class="search-input" style="padding-left:0.9rem;" value="${escapeHtml(viewState.query)}" placeholder="Search herb, botanical name, or synonym…" autocomplete="off" spellcheck="false" aria-label="Search Dravya catalog" />
         </div>

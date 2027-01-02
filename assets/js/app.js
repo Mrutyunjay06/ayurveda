@@ -75,6 +75,7 @@ import {
 } from './reader-drawer.js';
 import { parseDravyaHash, renderDravyaRoute } from './dravya-view.js';
 import { parseDravyaCatalogHash, renderDravyaCatalogRoute } from './dravya-catalog.js';
+import { parseBhashaBenchHash, renderBhashaBenchRoute } from './bhashabench-view.js';
 import { parseAboutHash, renderAboutRoute } from './about-view.js';
 import { parseUniversityPyqHash, renderUniversityPyqRoute } from './university-pyq-view.js';
 import { renderYouHubHeaderHtml, renderYouHubGridHtml } from './you-hub.js';
@@ -226,6 +227,8 @@ function navigate(hash) {
 }
 
 function parseRoute() {
+  const bbRoute = parseBhashaBenchHash(window.location.hash);
+  if (bbRoute) return bbRoute;
   const dravyaCatalogRoute = parseDravyaCatalogHash(window.location.hash);
   if (dravyaCatalogRoute) return dravyaCatalogRoute;
   const dravyaRoute = parseDravyaHash(window.location.hash);
@@ -3054,6 +3057,16 @@ async function renderRoute() {
             meta: state.recents[0].title_en || 'Resume study',
           }
         : { hash: '#/read/charaka/sutrasthana/1', id: 'CS.SU.1', meta: 'Begin Sutrasthana Ch. 1' },
+    });
+  } else if (route.view === 'bhashabench') {
+    setActiveNav('practice');
+    await renderBhashaBenchRoute({
+      appEl,
+      navigate,
+      renderStatusStrip,
+      wireStatusStrip,
+      showToast,
+      isActive: () => seq === routeRenderSeq && parseRoute().view === 'bhashabench',
     });
   } else if (route.view === 'dravya-catalog') {
     setActiveNav('library');

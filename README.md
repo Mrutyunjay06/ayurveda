@@ -1,12 +1,12 @@
 # Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
 
-A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.39**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
+A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.40**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
 
 ## Core Philosophy ("Original Text First" + Tiered Corpus)
 - **Tier 1 — `brihat_trayi` (`active` — 576 chapters / 34,973 draft shlokas):**
   - **Charaka Samhita (`CS`):** 120 chapters · 9,540 shlokas (`4,217` AI-generated draft English translations with word-by-word glosses across `SU`, `NI`, `VI`, `SA`, `IN`, `CI.1–4`; `29` retained `major_drift` hidden in Reader UI pending re-translation/collation after `47` of `76` cleared on manual recheck per [`docs/charaka-translation-drift-report.md`](docs/charaka-translation-drift-report.md))
   - **Sushruta Samhita (`SS`):** 186 chapters · 8,322 shlokas (SARIT TEI `CC BY-SA 3.0`)
-  - **Ashtanga Hridaya (`AH`):** 120 chapters · 7,726 shlokas (SARIT TEI `CC BY-SA 3.0`; legacy `AH.SU.1.1` demo translation removed when full chapter landed)
+  - **Ashtanga Hridaya (`AH`):** 120 chapters · 7,726 shlokas (SARIT TEI `CC BY-SA 3.0`; legacy `AH.SU.1.1` demo translation removed when full chapter landed; Hindi pilot `AH.SU.1` 50/50 verses `translations.hi`, Gemini Neon draft from mula, Bob proofread, draft, 0 verified; 119 chapters remain)
   - **Ashtanga Sangraha (`AS`):** 150 chapters · 9,385 shlokas (SARIT TEI `CC BY-SA 3.0`)
   - **Tier 1 status:** All **34,973** Brihat Trayi shlokas remain `"draft"` pending manual print-edition checks.
 - **Tier 2 — `laghu_trayi` (`active` for Madhava Nidana, Sharangadhara & Bhavaprakasha):** **Madhava Nidana (`MN`):** 70 chapters · 1,579 draft records (Sushruta Project eTexts TEI mula `CC0 1.0`, NIIMH/CCRAS digitization of Acharya 1955 edition; no sthana division, filed under pseudo-sthana `nidanasthana/NI`; ch. 70 is the visayanukramanika index). **Sharangadhara Samhita (`SH`):** 32 chapters · 2,430 draft records (Sushruta Project eTexts TEI mula `CC0 1.0`, CCRAS digitization, no print editor/year in TEI header; 3 khandas Purva 7 / Madhyama 12 / Uttara 13, per-khanda adhyaya numbering). **Bhavaprakasha (`BP`):** 109 chapter files · 10,204 draft records — Purva prakarana 1–5, Nighantu 24 varga (deduped), Paribhasha 7, Madhya adhikara 1–71, Uttara 72–73 (Sanskrit Wikisource `CC BY-SA 4.0`, 1969 Brahmashankar Mishra edition transcription, no scan backing, edition-rights flagged).
@@ -27,7 +27,7 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.39**) design
   - Shloka-linked Q-Bank (**139 shards / 13,579 questions: 0 verified, 12,452 draft, 129 disputed, 998 retired, 1,274 linked to `shloka_refs`** — aiapget 1,030, state-psc 10,213, upsc 156, ugc-net 200, bhu-ret 1,980; includes `data/qbank/heat-map.json`)).
   - Practice modes with **shuffled options** (preserving `original_correct_index` for stable SM-2 signatures), **Clear Response**, **in-app Submit / Replace / Discard confirmation sheets**, **Mistake Bank** (single lucky guess keeps mistakes active; `Wrong (2)` / `Correct guess (3)` post-answer ratings revert mastery to active), **single-event SM-2 replacement** (`replaceReviewLogQuality`), **pre-log SM-2 state preservation** on backup import/re-rating, **source-shloka linking**, and **write-before-clear** idempotent mock commits.
 - **Dravya Explorer:** offline search/filter across 500 draft herbs, single-herb property details with source doses and lazy AFI-formulation cross-links, and side-by-side comparison; all entries remain unverified.
-- **Wave A & Wave B UI (v3.50.39):**
+- **Wave A & Wave B UI (v3.50.40):**
   - **Locked header:** `Ayurveda` / `आयुर्वेदोऽमृतानाम्` with calm `#FAF8F5` / `#121212` / `#E86A33` theming (`#B84718` light-mode AA accent text, `#1C1917` dark ink on coral buttons, `#69625B` AA muted text on `--surface`).
   - **Locally bundled fonts:** Variable WOFF2 **Lora**, **JetBrains Mono**, **Noto Serif Devanagari**, and **Noto Sans Devanagari** (+ SIL OFL 1.1 texts) served from `./assets/fonts/` — zero external requests.
   - **3-tab primary navigation (side menu on `>= 1024px` desktop):** `Library` (home search, Continue reading, collapsed book groups, **⋯ About this text** sheet per grantha), `Practice` (with **Study-next strip**: `Continue Reading`, `Daily Set`, `Weak / Revision Queue`), and consolidated **5-tab `You` hub** (`Saved Study`, `Offline Packs` with selective per-*sthana* cache/remove and exact MB from `manifest.json`, `Defaults`, `Research` with cross-Samhita search + research collections, and `Backup & Data`).
@@ -40,7 +40,7 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.39**) design
 ayurveda/
 ├── index.html                           # iOS-hardened PWA shell (3-tab nav, local fonts, safe-area)
 ├── manifest.webmanifest                 # Standalone manifest (relative ./ paths for GitHub Pages)
-├── sw.js                                # Versioned Service Worker (APP_VERSION 3.50.39, separate corpus/commentary/qbank ?sha= caches)
+├── sw.js                                # Versioned Service Worker (APP_VERSION 3.50.40, separate corpus/commentary/qbank ?sha= caches)
 ├── offline.html                         # Editorial offline fallback page (AA contrast)
 ├── assets/
 │   ├── css/{fonts,tokens,app,reading,practice}.css

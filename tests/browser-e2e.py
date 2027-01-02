@@ -500,12 +500,35 @@ def main():
             page.wait_for_selector('.you-hub-grid .hub-tile')
 
             page.locator('[data-you-tile="dravya"]').click()
+            page.wait_for_function("() => window.location.hash === '#/dravya-catalog'")
             page.wait_for_selector(".dravya-catalog-card")
             page.locator(".dravya-catalog-card").first.click()
             page.wait_for_selector(".dravya-detail")
+            detail_route = page.evaluate("window.location.hash")
+            assert detail_route.startswith("#/dravya-catalog/"), f"Unexpected Dravya detail route: {detail_route}"
             detail_text = page.locator(".dravya-detail").inner_text()
-            assert "Prabhāva" in detail_text and "draft · unverified" in detail_text
-            assert "Sanskrit names / synonyms" in detail_text and "Doṣa (aggravates)" in detail_text
+            detail_labels = {
+                label.strip()
+                for label in page.locator(".dravya-detail dt").all_text_contents()
+            }
+            expected_detail_labels = {
+                "Common name",
+                "Sanskrit names / synonyms",
+                "Botanical name",
+                "Family",
+                "Rasa",
+                "Guṇa",
+                "Vīrya",
+                "Vipāka",
+                "Prabhāva",
+                "Doṣa (pacifies)",
+                "Doṣa (aggravates)",
+                "Part used",
+            }
+            assert expected_detail_labels.issubset(detail_labels), (
+                f"Missing Dravya detail labels: {expected_detail_labels - detail_labels}"
+            )
+            assert "draft · unverified" in detail_text
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector(".dravya-catalog-card")
             page.go_back(wait_until="domcontentloaded")

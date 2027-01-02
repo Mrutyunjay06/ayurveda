@@ -15,6 +15,7 @@ html {
   color: var(--ink);
   font-family: var(--font-sans);
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--safe-top) + 1rem);
   overscroll-behavior-y: none;
 }
 
@@ -1405,28 +1406,100 @@ details.grantha-group[open] summary::after { content: '−'; }
 .grantha-group-count { text-transform: none; letter-spacing: 0; }
 details.grantha-group .grantha-group-pills { padding: 0.45rem 0 0.35rem; }
 
-/* ---- Desktop (>=1024px): side menu instead of bottom bar ---- */
-@media (min-width: 1024px) {
-  body { padding-bottom: 2rem; padding-left: 13.5rem; }
-  .topbar { margin-left: -13.5rem; padding-left: calc(13.5rem + max(1rem, var(--safe-left))); }
-  .topbar-inner, .app-main { max-width: 72rem; }
+/* ---- Tablet & Desktop (>=768px): centered top-bar nav (no left sidebar) ---- */
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 2.5rem;
+    padding-left: 0;
+  }
+  .topbar {
+    margin-left: 0;
+    padding-left: max(1rem, var(--safe-left));
+    padding-right: max(1rem, var(--safe-right));
+  }
+  .topbar-inner,
+  .app-main {
+    max-width: 68rem;
+  }
   .bottom-nav {
-    top: 0; bottom: 0; right: auto; width: 13.5rem;
-    border-top: none; border-right: 1px solid var(--hairline);
-    padding: calc(var(--safe-top) + 4.5rem) 0.85rem 1.25rem;
+    top: 0;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: auto;
+    height: calc(var(--header-height) + var(--safe-top));
+    padding: var(--safe-top) 0 0;
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    z-index: 41;
+    display: flex;
+    align-items: center;
   }
   .bottom-nav-inner {
-    max-width: none; height: auto; display: flex; flex-direction: column; gap: 0.35rem;
+    max-width: none;
+    height: var(--header-height);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem;
   }
   .nav-item {
-    flex-direction: row; justify-content: flex-start; gap: 0.65rem;
-    padding: 0.7rem 0.85rem; border-radius: var(--radius-md);
-    font-size: 0.92rem; text-align: left;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.42rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.86rem;
+    font-weight: 500;
+    white-space: nowrap;
   }
-  .nav-item:hover { background: var(--surface); color: var(--ink); }
-  .nav-item.active { background: var(--accent-soft); }
-  .toast { bottom: 1.5rem; left: calc(50% + 6.75rem); }
-  .sthana-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .nav-item svg {
+    width: 16px;
+    height: 16px;
+  }
+  .nav-item:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .nav-item.active {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .toast {
+    bottom: 1.5rem;
+    left: 50%;
+  }
+  .sthana-grid {
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  }
+}
+
+/* Ensure breadcrumbs clear the sticky header on iOS Safari / iPadOS */
+.breadcrumb {
+  scroll-margin-top: calc(var(--header-height) + var(--safe-top) + 1rem);
+  padding-top: 0.15rem;
+}
+
+/* Unified Card System across Today, Read, Dravya & Practice */
+.mode-card,
+.sthana-card,
+.hub-tile,
+.dravya-quick-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hairline);
+  background: var(--surface-elevated);
+  transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.mode-card:hover,
+.sthana-card:hover,
+.hub-tile:hover,
+.dravya-quick-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-soft);
 }
 
 /* ---- Practice Browse Question Bank (Lazy Accordions & Filter Chips) ---- */

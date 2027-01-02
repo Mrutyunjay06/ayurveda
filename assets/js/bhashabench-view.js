@@ -121,14 +121,10 @@ export async function renderBhashaBenchRoute({
         <span>BhashaBench-Ayur Drills</span>
       </nav>
       <section class="library-hero" style="padding-bottom:0.85rem;">
-        <div class="row" style="gap:0.4rem;flex-wrap:wrap;margin-bottom:0.35rem;">
-          <span class="badge draft">BhashaBench-Ayur · Draft</span>
-          <span class="badge">CC BY 4.0</span>
-          <span class="badge">Practice-only (isolated)</span>
-        </div>
+        <p class="eyebrow">PRACTICE DRILLS</p>
         <h1 class="page-title">BhashaBench-Ayur Drills</h1>
         <p style="margin:0 0 0.7rem;font-size:0.82rem;color:var(--ink-muted);">
-          ${manifest.total_questions.toLocaleString('en-US')} draft items (${manifest.languages.en?.kept?.toLocaleString('en-US') || 0} EN · ${manifest.languages.hi?.kept?.toLocaleString('en-US') || 0} HI) · 0 verified · separate <code>bb::</code> FSRS-6 progress.
+          ${manifest.total_questions.toLocaleString('en-US')} practice questions (${manifest.languages.en?.kept?.toLocaleString('en-US') || 0} EN · ${manifest.languages.hi?.kept?.toLocaleString('en-US') || 0} HI) · progress saved locally.
         </p>
         <div style="display:grid;gap:0.5rem;">
           <div class="row bb-filter-row" style="gap:0.35rem;flex-wrap:wrap;align-items:center;" role="group" aria-label="Language">

@@ -707,11 +707,11 @@ export async function saveMnemonic({ targetType, targetId, body, comparativeNote
 /* ---- Settings ---- */
 export const DEFAULT_SETTINGS = {
   theme: 'system',          // system | light | dark
-  devaFont: 'serif',        // serif | sans
-  shlokaSize: 1.48,         // rem
-  lineHeight: 1.9,
+  devaFont: 'sans',         // serif | sans
+  shlokaSize: 1.15,         // rem
+  lineHeight: 1.45,
   showTransliteration: false,
-  showPadaBreaks: false,
+  showPadaBreaks: true,
   showPhase2Grantha: false,
   readerMode: 'scroll',     // scroll | single
   examTrack: 'AIAPGET',     // AIAPGET | UPSC | STATE_PSC
@@ -810,7 +810,7 @@ function pickNewerRecord(existing, incoming, { tombstoneWinsTie = true } = {}) {
 
 const LWW_TOMBSTONE_STORES = new Set(['bookmarks', 'notes', 'mnemonics', 'review_log']);
 
-export const APP_VERSION = '3.50.31';
+export const APP_VERSION = '3.50.32';
 
 /**
  * Compare two dotted numeric semver strings (e.g. "2.3.9" vs "2.4.0").

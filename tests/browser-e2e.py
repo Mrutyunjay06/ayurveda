@@ -397,7 +397,7 @@ def main():
                 card42.wait_for(state="visible")
                 metrics = page.evaluate("""() => {
                   const card = document.querySelector('[data-verse-id="AH.SU.4.2"]');
-                  const dev = card.querySelector('.shloka-devanagari');
+                  const dev = card.querySelector('.shloka-devanagari, .shloka-padas');
                   const dandas = [...dev.querySelectorAll('.skt-danda')];
                   const visargaSplits = dev.querySelectorAll('.skt-visarga, .skt-word-stem').length;
                   const groups = [...dev.querySelectorAll('.skt-danda-group')];
@@ -420,7 +420,7 @@ def main():
                     };
                   });
                   return {
-                    text: dev.textContent,
+                    text: dev.classList.contains('shloka-padas') ? [...dev.querySelectorAll('.shloka-pada')].map((p) => p.textContent).join('\\n') : dev.textContent,
                     scrollOverflow: dev.scrollWidth - dev.clientWidth,
                     dandaStats,
                     visargaSplits,
@@ -481,7 +481,7 @@ def main():
             page.wait_for_selector("#flag-open-github", timeout=10000)
             flag_href = page.get_attribute("#flag-open-github", "href")
             assert flag_href and "github.com/Mrutyunjay06/ayurveda/issues/new" in flag_href
-            assert "SS.SA.4.1" in flag_href and "3.50.31" in flag_href
+            assert "SS.SA.4.1" in flag_href and "3.50.32" in flag_href
             assert page.locator("#flag-copy-report").is_visible()
             page.locator("#sheet-close").click()
             print("PASS  Reader Share card (1080x1350 canvas) and Flag śloka sheet (GitHub Issue pre-fill + Copy report)")
@@ -503,7 +503,7 @@ def main():
             page.wait_for_selector('.you-hub-grid .hub-tile')
             assert page.locator('.you-hub-grid .hub-tile').count() == 6, "Expected 6 You hub tiles"
             assert "9 universities · 1,854 papers" in page.locator('[data-you-tile="university-pyq"]').inner_text()
-            assert "3.50.31" not in page.locator('[data-you-tile="about"]').inner_text()
+            assert "3.50.32" not in page.locator('[data-you-tile="about"]').inner_text()
             assert "about & planned texts" not in page.locator("main#app").inner_text().lower()
 
             # Check horizontal overflow across 4 viewports on You hub
@@ -517,7 +517,7 @@ def main():
             # Click You -> About & Sources, Dravya Index, University PYQs and verify history.back()
             page.locator('[data-you-tile="about"]').click()
             page.wait_for_selector(".about-view #about-heading")
-            assert "v3.50.31" in page.locator(".about-view").inner_text()
+            assert "v3.50.32" in page.locator(".about-view").inner_text()
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector('.you-hub-grid .hub-tile')
 

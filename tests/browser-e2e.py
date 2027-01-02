@@ -702,7 +702,7 @@ def main():
               return { lang: el.lang, family: style.fontFamily, lineHeight: style.lineHeight, letterSpacing: style.letterSpacing, wordSpacing: style.wordSpacing };
             }""")
             assert synonym_box["lang"] == "sa" and synonym_box["family"].startswith('"Kohinoor Devanagari", "Noto Sans Devanagari"'), f"Unexpected Dravya CoreText stack: {synonym_box}"
-            assert synonym_box["letterSpacing"] in ("0px", "normal") and synonym_box["wordSpacing"] == "normal"
+            assert synonym_box["letterSpacing"] in ("0px", "normal") and synonym_box["wordSpacing"] in ("0px", "normal"), f"Dravya synonyms must not add spacing: {synonym_box}"
             page.evaluate("() => document.documentElement.setAttribute('data-deva-font', 'serif')")
             serif_preference_stack = page.locator(".dravya-sanskrit-synonyms").evaluate("el => getComputedStyle(el).fontFamily")
             assert serif_preference_stack.startswith('"Kohinoor Devanagari", "Noto Sans Devanagari"'), f"Dravya synonym stack should keep CoreText-safe sans font: {serif_preference_stack}"
@@ -720,7 +720,7 @@ def main():
               return { family: style.fontFamily, lineHeight: style.lineHeight, letterSpacing: style.letterSpacing, wordSpacing: style.wordSpacing };
             }""")
             assert hindi_style["family"].startswith('"Kohinoor Devanagari", "Noto Sans Devanagari"'), f"Unexpected Hindi CoreText stack: {hindi_style}"
-            assert hindi_style["letterSpacing"] in ("0px", "normal") and hindi_style["wordSpacing"] == "normal"
+            assert hindi_style["letterSpacing"] in ("0px", "normal") and hindi_style["wordSpacing"] in ("0px", "normal"), f"Hindi text must not add spacing: {hindi_style}"
             answer_box = page.locator(".bb-answer-option").first.bounding_box()
             assert answer_box and answer_box["height"] >= 44, f"BhashaBench answer tap target too small: {answer_box}"
             for width in (390, 430):

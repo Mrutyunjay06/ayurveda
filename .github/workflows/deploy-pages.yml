@@ -31,16 +31,6 @@ jobs:
           node scripts/validate-corpus.mjs
           node tests/run-tests.mjs
 
-  deploy:
-    needs: verify
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
       - name: Prepare static Pages artifact
         run: |
           mkdir -p _site
@@ -51,14 +41,25 @@ jobs:
           test ! -e _site/staging
           ! find _site/data -type f \( -iname '*.pdf' -o -iname '*.xml' \) | grep -q .
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
-
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages
           path: _site
+          retention-days: 7
+
+  deploy:
+    needs: verify
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages

@@ -1,6 +1,6 @@
 # Ayurveda — Samhita Reader & Exam Prep Engine (PWA)
 
-A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.38**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
+A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.39**) designed for **iOS Safari Add-to-Home-Screen** and **GitHub Pages**, backed by a shared, repo-first chapterwise Sanskrit corpus and Q-Bank ready for a parallel **Android (Kotlin + Jetpack Compose + Room)** app.
 
 ## Core Philosophy ("Original Text First" + Tiered Corpus)
 - **Tier 1 — `brihat_trayi` (`active` — 576 chapters / 34,973 draft shlokas):**
@@ -13,13 +13,13 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.38**) design
 - **Tier 3 — `other_samhita` (12 texts bundled as draft):**
   - **Bhela Samhita (`BH`):** 98 of 120 planned chapters · 2,819 draft shlokas (SARIT TEI `CC BY-SA 3.0`, 1977 Sastri & Sarma edition, single Thanjavur manuscript; missing chapters/lacunae flagged, never renumbered).
   - **Chakradatta (`CD`):** 78 adhikaras · 4,708 draft records (`CC BY-SA 4.0`). **Siddhayoga (`SY`):** 81 divs · 3,732 draft records (`CC BY-SA 4.0`).
-  - **Rasa Ratna Samuccaya (`RR`):** 30 chapters · 3,922 draft records (ch. 1–17, 22 `CC BY-SA 3.0`; ch. 18–21, 23–30 AYURYOG licence clarification pending, takedown-ready).
+  - **Rasa Ratna Samuccaya (`RR`):** 30 chapters · 3,922 draft records (ch. 1–17, 22 `CC BY-SA 3.0`; ch. 18–21, 23–30 AYURYOG `CC BY-SA 4.0` cleared 2026-12-29, ERC grant 639363).
   - **Rasarnava (`RA`):** 18 patalas · 2,324 draft records (`CC BY-SA 4.0`). **Rasaratnakara (`RK`):** 38 chapters (Rasakhanda 10, Vadakhanda 20, Rasayana-khanda 8 upadeshas; Mantra-khanda missing) · 3,790 draft records (khandas 1–3 Wikisource `CC BY-SA 4.0`; khanda 4 SARIT TEI `CC BY-SA 4.0`). **Rasa Hridaya Tantra (`RH`):** 19 avabodhas · 513 draft records (`CC BY-SA 4.0`). **Kalyanakaraka (`KK`):** 26 divs (25 paricchedas + appendix) · 2,459 draft records (`CC BY-SA 4.0`).
   - **Ayurvedasutram (`AY`):** 16/16 chapters · 1,321 draft sutras (Shamasastry Mysore 1922; prashnas 1–5 SARIT TEI `CC BY-SA 3.0`, 6–16 Sanskrit Wikisource `CC BY-SA 4.0`; commentary not digitized, numbering gaps/corrupt readings flagged verbatim).
   - **Raja Nighantu (`RN`):** 23 vargas · 3,506 draft records (DCS CoNLL-U, CC BY 4.0 dump / CC BY 3.0 impressum flagged; edition unknown).
   - **Dhanvantari Nighantu (`DN`):** PARTIAL vargas 1,2,3,6 of 7 · 513 draft records (DCS CoNLL-U; edition unknown).
   - **Madanapala Nighantu (`MP`):** PARTIAL vargas 1,2,4 of 13 · 461 draft records (DCS CoNLL-U; edition unknown).
-  - **Harita Samhita (`HA`):** 103/103 chapters · 3,407 draft records (Sanskrit Wikisource `CC BY-SA 4.0`, edition unstated, no scan backing; Tritiya triplicated in source, first copy only).
+  - **Harita Samhita (`HA`):** 103/103 chapters · 3,407 draft records (Sanskrit Wikisource `CC BY-SA 4.0`, edition unstated, no scan backing; Tritiya triplicated in source, first copy only). Hindi pilot: `HA.PR.1` 36/36 verses `translations.hi` from 1895 Bombay bhasha-tika (IA `b30094951`, Public Domain Mark), draft, 0 verified; 102 chapters remain.
   - **Kashyapa Samhita (`KS`):** fragmentary, 76 chapter files · 3,571 draft records (Sanskrit Wikisource `CC BY-SA 4.0`, edition unstated; Nidana lost, lacunae preserved).
   - **Corpus total:** **22 texts · 1,401 chapters · 86,640 draft shlokas, 0 verified** (only a human reviewer can promote status to `"verified"`).
   - **Commentary (tika) layer:** **500 files / 15,459 draft records** (`14,983` mapped, `476` unmapped, `0` verified; eTexts `CC0 1.0` + Suśruta Gayadāsa `CC BY-SA 3.0 / 4.0` + `Public Domain` scan `dli.ministry.30779`, cached independently in `ayurveda-commentary-v1`): Chakrapanidatta (Ayurvedadipika) on all 120 Charaka chapters (`3,440` records), Arunadatta (Sarvangasundara) on all 120 Ashtanga Hridaya chapters (`5,797` records) + Hemadri (Ayurvedarasayana) on 49 chapters (`2,226` records), Adhamalla (Dipika, `934`) + Kashirama (Gudharthadipika, `884`) + 2 unattributed on all 32 Sharangadhara chapters (`1,820` records), Madhukosha (`1,031`, 70 chapters) + Atankadarpana (`1,010`, 69 chapters) on Madhava Nidana (`2,041` records), and **Gayadāsa (*Nyāyacandrikā Pañjikā*) on 6 Sushruta chapters (`SU 1, 2, 6`, `SA 1, 4`, `NI 1`: `135` records — `117` mapped, `18` unmapped)**. Separate layer, not counted in *mūla* totals. See `docs/reports/CORPUS-BATCH-102-REPORT.md`–`105-REPORT.md` and `docs/reports/sushruta-gayadasa-dryrun-report.md`.
@@ -27,7 +27,7 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.38**) design
   - Shloka-linked Q-Bank (**139 shards / 13,579 questions: 0 verified, 12,452 draft, 129 disputed, 998 retired, 1,274 linked to `shloka_refs`** — aiapget 1,030, state-psc 10,213, upsc 156, ugc-net 200, bhu-ret 1,980; includes `data/qbank/heat-map.json`)).
   - Practice modes with **shuffled options** (preserving `original_correct_index` for stable SM-2 signatures), **Clear Response**, **in-app Submit / Replace / Discard confirmation sheets**, **Mistake Bank** (single lucky guess keeps mistakes active; `Wrong (2)` / `Correct guess (3)` post-answer ratings revert mastery to active), **single-event SM-2 replacement** (`replaceReviewLogQuality`), **pre-log SM-2 state preservation** on backup import/re-rating, **source-shloka linking**, and **write-before-clear** idempotent mock commits.
 - **Dravya Explorer:** offline search/filter across 500 draft herbs, single-herb property details with source doses and lazy AFI-formulation cross-links, and side-by-side comparison; all entries remain unverified.
-- **Wave A & Wave B UI (v3.50.38):**
+- **Wave A & Wave B UI (v3.50.39):**
   - **Locked header:** `Ayurveda` / `आयुर्वेदोऽमृतानाम्` with calm `#FAF8F5` / `#121212` / `#E86A33` theming (`#B84718` light-mode AA accent text, `#1C1917` dark ink on coral buttons, `#69625B` AA muted text on `--surface`).
   - **Locally bundled fonts:** Variable WOFF2 **Lora**, **JetBrains Mono**, **Noto Serif Devanagari**, and **Noto Sans Devanagari** (+ SIL OFL 1.1 texts) served from `./assets/fonts/` — zero external requests.
   - **3-tab primary navigation (side menu on `>= 1024px` desktop):** `Library` (home search, Continue reading, collapsed book groups, **⋯ About this text** sheet per grantha), `Practice` (with **Study-next strip**: `Continue Reading`, `Daily Set`, `Weak / Revision Queue`), and consolidated **5-tab `You` hub** (`Saved Study`, `Offline Packs` with selective per-*sthana* cache/remove and exact MB from `manifest.json`, `Defaults`, `Research` with cross-Samhita search + research collections, and `Backup & Data`).
@@ -40,7 +40,7 @@ A zero-login, ad-free, offline-capable Progressive Web App (**v3.50.38**) design
 ayurveda/
 ├── index.html                           # iOS-hardened PWA shell (3-tab nav, local fonts, safe-area)
 ├── manifest.webmanifest                 # Standalone manifest (relative ./ paths for GitHub Pages)
-├── sw.js                                # Versioned Service Worker (APP_VERSION 3.50.38, separate corpus/commentary/qbank ?sha= caches)
+├── sw.js                                # Versioned Service Worker (APP_VERSION 3.50.39, separate corpus/commentary/qbank ?sha= caches)
 ├── offline.html                         # Editorial offline fallback page (AA contrast)
 ├── assets/
 │   ├── css/{fonts,tokens,app,reading,practice}.css

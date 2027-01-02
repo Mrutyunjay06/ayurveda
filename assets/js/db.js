@@ -14,6 +14,7 @@ import {
   computeAnswerKeySig,
   rebuildSrQueueFromReviewLog,
 } from './exam-engine.js';
+import { computeNextFsrs } from './fsrs-scheduler.js';
 
 export const DB_NAME = 'ayurveda_db';
 export const LEGACY_DB_NAME = 'ayurveda_study_db';
@@ -566,7 +567,9 @@ export async function scheduleSrReview(questionId, quality, nowMs = Date.now(), 
     });
   }
   const prev = await getOne('sr_queue', questionId);
-  const next = computeNextSm2(prev, quality, nowMs, options);
+  const next = options.scheduler === 'sm2'
+    ? computeNextSm2(prev, quality, nowMs, options)
+    : computeNextFsrs(prev, quality, nowMs, options);
   return putOne('sr_queue', {
     question_id: questionId,
     ...next,
@@ -810,7 +813,7 @@ function pickNewerRecord(existing, incoming, { tombstoneWinsTie = true } = {}) {
 
 const LWW_TOMBSTONE_STORES = new Set(['bookmarks', 'notes', 'mnemonics', 'review_log']);
 
-export const APP_VERSION = '3.50.32';
+export const APP_VERSION = '3.50.33';
 
 /**
  * Compare two dotted numeric semver strings (e.g. "2.3.9" vs "2.4.0").

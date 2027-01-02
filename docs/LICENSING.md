@@ -18,6 +18,8 @@ AI-generated draft translations, or starter Question Bank items.
 |---|---|---|
 | `index.html`, `offline.html`, `sw.js`, `manifest.webmanifest`, `assets/js/`, `assets/css/`, `assets/icons/`, `scripts/`, `tests/`, `.github/` | **MIT** | Covered by root [`LICENSE`](../LICENSE). |
 | `assets/js/vendor/sanscript.js` | **MIT** | Vendored `@indic-transliteration/sanscript@1.3.10` (pure JS, zero WASM/network) for offline Devanagari/IAST/ASCII search. License: [`assets/js/vendor/sanscript.LICENSE`](../assets/js/vendor/sanscript.LICENSE). |
+| `assets/js/vendor/ts-fsrs.js` | **MIT** | Vendored `ts-fsrs@5.2.3` (`FSRS-6.0`, pure JS, zero WASM/binding) for local spaced repetition scheduling. License: [`assets/js/vendor/ts-fsrs.LICENSE`](../assets/js/vendor/ts-fsrs.LICENSE). |
+| `assets/data/sanskrit-glossary.json` | **Public Domain (MW 1899) + MIT (optional Vidyut 0.4.0)** | Additive pilot sidecar built by `scripts/build-sanskrit-glossary.py` (no GPL `csl-json` scripts copied). **Draft** (0 verified). |
 | `assets/fonts/lora-*.woff2` | **SIL OFL 1.1** | Full text: [`assets/fonts/licenses/Lora-OFL.txt`](../assets/fonts/licenses/Lora-OFL.txt). |
 | `assets/fonts/jetbrains-mono-*.woff2` | **SIL OFL 1.1** | Full text: [`assets/fonts/licenses/JetBrainsMono-OFL.txt`](../assets/fonts/licenses/JetBrainsMono-OFL.txt). |
 | `assets/fonts/noto-sans-devanagari-*.woff2`, `assets/fonts/noto-serif-devanagari-*.woff2` | **SIL OFL 1.1** | Copyright 2014–2023 The Noto Project Authors (`Noto Sans Devanagari` default reader font). Full text: [`assets/fonts/licenses/NotoDevanagari-OFL.txt`](../assets/fonts/licenses/NotoDevanagari-OFL.txt). |

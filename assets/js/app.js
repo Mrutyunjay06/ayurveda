@@ -37,6 +37,7 @@ import {
   DEFAULT_SETTINGS,
 } from './db.js';
 import { computeDailyStreak } from './exam-engine.js';
+import { classifySrTarget } from './fsrs-scheduler.js';
 import {
   buildSthanaIndex,
   searchSthanaIndex,
@@ -144,6 +145,8 @@ const state = {
   researchCollections: [],
   mistakesActiveCount: 0,
   srDueCount: 0,
+  srDueByType: { shloka: 0, dravya: 0, pyq: 0 },
+  sanskritGlossary: null,
   todayAttemptCount: 0,
   streakDays: 0,
   updateWorker: null,
@@ -202,6 +205,12 @@ async function hydrateLocalStores() {
   state.researchCollections = Array.isArray(colRow?.value) ? colRow.value : [];
   state.mistakesActiveCount = mistakes.filter((m) => m.status === 'active').length;
   state.srDueCount = dueSr.length;
+  const dueByType = { shloka: 0, dravya: 0, pyq: 0 };
+  for (const item of dueSr) {
+    const bucket = classifySrTarget(item.question_id);
+    dueByType[bucket] = (dueByType[bucket] || 0) + 1;
+  }
+  state.srDueByType = dueByType;
   const streak = computeDailyStreak(attempts);
   state.todayAttemptCount = streak.todayCount;
   state.streakDays = streak.streakDays;
@@ -1685,11 +1694,38 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
   });
 
   appEl.querySelectorAll('.skt-word').forEach((wordBtn) => {
-    wordBtn.addEventListener('click', () => {
+    wordBtn.addEventListener('click', async () => {
       const word = wordBtn.dataset.glossWord;
       const verseId = wordBtn.dataset.glossVerse;
+      if (!state.sanskritGlossary) {
+        try {
+          const gRes = await fetch('./assets/data/sanskrit-glossary.json');
+          if (gRes.ok) {
+            const gDoc = await gRes.json();
+            state.sanskritGlossary = gDoc?.entries && typeof gDoc.entries === 'object' ? gDoc.entries : {};
+          } else {
+            state.sanskritGlossary = {};
+          }
+        } catch {
+          state.sanskritGlossary = {};
+        }
+      }
       const res = lookupWordGloss(word, state.currentGlossIndex, { preferredRef: verseId });
-      const title = res.queryWord || 'Word Gloss';
+      const cleanWord = String(word || '').replace(/[।॥,.;:!?()[\]{}"“”'’\u2009]/g, '').trim();
+      const mwEntry = state.sanskritGlossary?.[cleanWord] || null;
+      const mwHtml = mwEntry
+        ? `<div class="gloss-item" style="margin-top:0.65rem;border-top:1px solid var(--hairline);padding-top:0.6rem;">
+             <div class="row" style="gap:0.4rem;flex-wrap:wrap;margin-bottom:0.25rem;">
+               <span class="gloss-term" style="margin:0;">${escapeHtml(cleanWord)}</span>
+               <span class="badge draft">automated draft · MW 1899</span>
+             </div>
+             ${mwEntry.iast ? `<div style="font-family:var(--font-serif);font-style:italic;font-size:0.84rem;color:var(--ink-secondary);margin-bottom:0.2rem;">${escapeHtml(mwEntry.iast)}</div>` : ''}
+             <p class="gloss-def">${escapeHtml(mwEntry.gloss)}</p>
+             ${Array.isArray(mwEntry.padaccheda) && mwEntry.padaccheda.length ? `<div class="gloss-meta">Padaccheda: ${escapeHtml(mwEntry.padaccheda.join(' + '))}</div>` : ''}
+             <div class="gloss-meta">${escapeHtml(mwEntry.source || 'MW-1899 (public domain)')} · ${escapeHtml(mwEntry.verification_status || 'draft')}</div>
+           </div>`
+        : '';
+      const title = res.queryWord || cleanWord || 'Word Gloss';
       const body = res.found
         ? `<div class="row" style="gap:0.4rem;flex-wrap:wrap;margin-bottom:0.35rem;">
              <span class="badge draft">draft</span>
@@ -1706,15 +1742,17 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
                  </div>`
                )
                .join('')}
-           </div>`
-        : `<div class="row" style="gap:0.4rem;flex-wrap:wrap;margin-bottom:0.35rem;">
-             <span class="badge draft">Draft / Unlisted gloss</span>
-             ${res.queryIast ? `<span style="font-family:var(--font-serif);font-style:italic;color:var(--ink-secondary);">${escapeHtml(res.queryIast)}</span>` : ''}
-           </div>
-           <div class="gloss-unlisted">
-             <strong>Draft / Unlisted gloss</strong><br/>
-             No Charaka <code>word_by_word</code> entry matches <em>${escapeHtml(res.queryWord)}</em> in the loaded chapter (${escapeHtml(chapter.title_en || `Adhyāya ${chapter.adhyaya}`)}). Definitions are never auto-invented.
-           </div>`;
+           </div>${mwHtml}`
+        : mwEntry
+          ? `${mwHtml}`
+          : `<div class="row" style="gap:0.4rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+               <span class="badge draft">Draft / Unlisted gloss</span>
+               ${res.queryIast ? `<span style="font-family:var(--font-serif);font-style:italic;color:var(--ink-secondary);">${escapeHtml(res.queryIast)}</span>` : ''}
+             </div>
+             <div class="gloss-unlisted">
+               <strong>Draft / Unlisted gloss</strong><br/>
+               No Charaka <code>word_by_word</code> or offline glossary entry matches <em>${escapeHtml(res.queryWord)}</em> in the loaded chapter (${escapeHtml(chapter.title_en || `Adhyāya ${chapter.adhyaya}`)}). Definitions are never auto-invented.
+             </div>`;
       openSheet(title, body);
     });
   });
@@ -3070,7 +3108,7 @@ function renderToday() {
       <p class="eyebrow">TODAY</p>
       <h1 class="page-title">Daily Study</h1>
       <div class="status-strip" style="margin-top:0.85rem;">
-        <span><strong>${state.streakDays}</strong> day streak · <strong>${state.todayAttemptCount}</strong> solved today · <strong>${state.srDueCount}</strong> due · <strong>${state.mistakesActiveCount}</strong> mistakes</span>
+        <span><strong>${state.streakDays}</strong> day streak · <strong>${state.todayAttemptCount}</strong> solved today · <strong>${state.srDueCount}</strong> FSRS-6 due (${state.srDueByType.shloka} śloka · ${state.srDueByType.dravya} dravya · ${state.srDueByType.pyq} PYQ) · <strong>${state.mistakesActiveCount}</strong> mistakes</span>
       </div>
       <div class="mode-grid" style="margin-top:1rem;">
         <button type="button" class="mode-card" id="today-continue">

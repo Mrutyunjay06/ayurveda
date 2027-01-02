@@ -24,10 +24,18 @@ Vendored Libraries (MIT License)
   Copyright (c) Open Spaced Repetition contributors.
   License: assets/js/vendor/ts-fsrs.LICENSE
 
+- minisearch 7.3.0 (assets/js/vendor/minisearch.js)
+  Pure-JS full-text search engine for per-text offline indices (zero WASM).
+  Copyright (c) Luca Ongaro and contributors.
+  License: assets/js/vendor/minisearch.LICENSE
+
 - Sanskrit Glossary sidecar (assets/data/sanskrit-glossary.json)
-  Automated draft pilot derived from Monier-Williams Sanskrit-English Dictionary (1899,
-  public domain) with optional build-time padaccheda via ambuda-org/vidyut 0.4.0 (MIT).
+  Corpus-filtered automated draft derived from Monier-Williams Sanskrit-English
+  Dictionary (1899, public domain; Cologne Digital Sanskrit Dictionaries csl-orig
+  v02/mw/mw.txt digitisation licensed under CC BY-SA 4.0) with build-time
+  padaccheda/lemmatisation via ambuda-org/vidyut 0.4.0 (MIT).
   All entries remain verification_status: "draft" (0 verified).
+  No GPL csl-json conversion scripts are included or copied.
 
 Bundled Fonts (SIL Open Font License 1.1)
 -----------------------------------------

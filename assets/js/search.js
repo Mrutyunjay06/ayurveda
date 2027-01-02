@@ -5,6 +5,7 @@
  * and offline IAST/ASCII transliteration matching via vendored MIT Sanscript.
  */
 import Sanscript from './vendor/sanscript.js';
+import MiniSearch from './vendor/minisearch.js';
 
 const DEVA_LEADING_VOWEL_TO_MATRA = new Map([
   ['आ', 'ा'],
@@ -332,3 +333,86 @@ export function highlightMatch(text, rawQuery) {
   if (cursor < raw.length) out += escapeHtml(raw.slice(cursor));
   return out;
 }
+
+/* ---- Per-text MiniSearch Offline Index (lazy, LRU-bounded) ---- */
+const MAX_MINISEARCH_SHARDS = 4;
+const miniSearchCache = new Map(); // granthaId -> { ms, docs }
+let searchManifestCache = null;
+
+function createMiniSearchOptions() {
+  return {
+    fields: ['t'],
+    storeFields: ['s', 'a', 'd'],
+    tokenize: (text) =>
+      String(text || '')
+        .split(/[\s।॥,.;:!?()[\]{}"“”'’|/\\-]+/)
+        .filter((tok) => tok.length >= 2),
+    processTerm: (term) => foldDiacritics(term),
+  };
+}
+
+export async function loadSearchIndexManifest({ fetchFn = globalThis.fetch } = {}) {
+  if (searchManifestCache) return searchManifestCache;
+  const res = await fetchFn('./assets/data/search/manifest.json');
+  if (!res.ok) throw new Error(`Failed to load search manifest (HTTP ${res.status})`);
+  searchManifestCache = await res.json();
+  return searchManifestCache;
+}
+
+export async function loadGranthaSearchIndex(granthaId, { fetchFn = globalThis.fetch } = {}) {
+  const key = String(granthaId || '').trim();
+  if (!key) return null;
+  if (miniSearchCache.has(key)) {
+    const hit = miniSearchCache.get(key);
+    miniSearchCache.delete(key);
+    miniSearchCache.set(key, hit);
+    return hit;
+  }
+  const manifest = await loadSearchIndexManifest({ fetchFn });
+  const meta = (manifest?.indices || []).find((i) => i.id === key);
+  if (!meta) return null;
+  const res = await fetchFn(`./${meta.path}`);
+  if (!res.ok) throw new Error(`Failed to load search index for ${key} (HTTP ${res.status})`);
+  const json = await res.json();
+  const ms = MiniSearch.loadJS(json, createMiniSearchOptions());
+  const entry = { id: key, meta, ms };
+  miniSearchCache.set(key, entry);
+  while (miniSearchCache.size > MAX_MINISEARCH_SHARDS) {
+    const oldest = miniSearchCache.keys().next().value;
+    miniSearchCache.delete(oldest);
+  }
+  return entry;
+}
+
+export function searchGranthaMiniSearch(indexEntry, rawQuery, { limit = 30 } = {}) {
+  if (!indexEntry?.ms) return [];
+  const qv = normalizeSanskritVariants(rawQuery);
+  if (!qv.normalized) return [];
+  const queries = Array.from(
+    new Set([qv.iastFolded, qv.folded, qv.sibilantFolded].filter(Boolean))
+  );
+  const seen = new Map();
+  for (const q of queries) {
+    const hits = indexEntry.ms.search(q, { prefix: true });
+    for (const h of hits) {
+      const prev = seen.get(h.id);
+      if (!prev || h.score > prev.score) {
+        seen.set(h.id, {
+          id: h.id,
+          grantha: indexEntry.id,
+          sthana: h.s,
+          adhyaya: h.a,
+          devanagari: h.d || '',
+          score: h.score,
+        });
+      }
+    }
+  }
+  return [...seen.values()].sort((a, b) => b.score - a.score || a.adhyaya - b.adhyaya).slice(0, limit);
+}
+
+export function clearMiniSearchCache() {
+  miniSearchCache.clear();
+  searchManifestCache = null;
+}
+

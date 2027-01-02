@@ -89,18 +89,16 @@ export const APPROVED_SOURCE_RULES = [
     test: (s) => /^SARIT\b/i.test(s) && /\bCC[\s-]BY[\s-]SA[\s-]4\.0\b/i.test(s),
   },
   {
-    // Narrow, owner-approved exception (2026-12-27): RRS AYURYOG chapters
-    // 18-21,23-30 only. TEI header CC BY-SA 3.0 wording covers Hellwig
-    // ch.1-17,22; AYURYOG digitisation licence clarification emailed to
-    // SARIT 2026-12-27, imported pending reply, takedown-ready. Source
-    // strings must carry that exact pending-clarification wording.
-    id: 'sarit_ayuryog_rrs_pending',
-    label: 'SARIT/AYURYOG RRS ch.18-21,23-30 (licence clarification pending)',
+    // RRS AYURYOG chapters 18-21,23-30: AYURYOG files cleared CC BY-SA 4.0
+    // by Prof. Dagmar Wujastyk (AYURYOG PI) 2026-12-29, referencing ERC
+    // grant 639363 AYURYOG. Source strings must carry that clearance.
+    id: 'sarit_ayuryog_rrs_cc_by_sa_4',
+    label: 'SARIT/AYURYOG RRS ch.18-21,23-30 (CC BY-SA 4.0, ERC 639363)',
     test: (s) =>
       /^SARIT\/AYURYOG\b/i.test(s) &&
       /rasa ratna samuccaya/i.test(s) &&
-      /licence clarification pending/i.test(s) &&
-      /takedown-ready/i.test(s),
+      /CC[\s-]BY[\s-]SA[\s-]4\.0/i.test(s) &&
+      /639363/i.test(s),
   },
   {
     id: 'sushruta_project_cc0',
@@ -165,7 +163,7 @@ export function checkSourceAllowance(sourceText, { relPath = null, allowLegacyDr
     if ((rule.id === 'sarit_cc_by_sa_3' || rule.id === 'sarit_cc_by_sa_4') && rule.test(s)) {
       return { ok: true, legacy: false, rule: rule.id };
     }
-    if ((rule.id === 'sushruta_project_cc0' || rule.id === 'wikisource_cc_by_sa_4' || rule.id === 'sarit_ayuryog_rrs_pending' || rule.id === 'dcs_cc_by_flagged') && rule.test(s)) {
+    if ((rule.id === 'sushruta_project_cc0' || rule.id === 'wikisource_cc_by_sa_4' || rule.id === 'sarit_ayuryog_rrs_cc_by_sa_4' || rule.id === 'dcs_cc_by_flagged') && rule.test(s)) {
       return { ok: true, legacy: false, rule: rule.id };
     }
   }

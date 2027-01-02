@@ -637,7 +637,69 @@ function wireHomeSearch() {
   });
 }
 
-/* ---- View: Library (grouped texts only) ---- */
+/* ---- Helper: derive bundled commentaries per grantha from manifest metadata ---- */
+function getCommentariesByGrantha(manifest) {
+  const byGrantha = new Map();
+  for (const item of manifest?.commentaries || []) {
+    if (!item || !item.grantha || item.commentator_id === 'unattributed') continue;
+    if (!byGrantha.has(item.grantha)) byGrantha.set(item.grantha, new Map());
+    const works = byGrantha.get(item.grantha);
+    const key = item.commentator_id || `${item.work}|${item.commentator}`;
+    if (!works.has(key)) {
+      const work = String(item.work || '').trim();
+      const commentator = String(item.commentator || '').trim();
+      works.set(key, {
+        work,
+        commentator,
+        chapters: 0,
+      });
+    }
+    works.get(key).chapters += 1;
+  }
+  return byGrantha;
+}
+
+let dravyaIndexCountsPromise = null;
+function formatDravyaIndexMeta(counts) {
+  if (counts && counts.herbs > 0) {
+    return counts.formulations > 0
+      ? `${counts.herbs} herbs · ${counts.formulations} classical formulations`
+      : `${counts.herbs} herbs · searchable offline`;
+  }
+  return 'Single herbs & classical formulations';
+}
+
+function hydrateDravyaIndexMeta() {
+  if (!dravyaIndexCountsPromise) {
+    dravyaIndexCountsPromise = fetch('./assets/data/dravya-catalog.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((cat) => {
+        if (!cat) return null;
+        const entries = Array.isArray(cat.entries) ? cat.entries : [];
+        const uniqueAfi = new Set();
+        for (const e of entries) {
+          if (Array.isArray(e.afi_formulations)) {
+            for (const id of e.afi_formulations) uniqueAfi.add(id);
+          }
+        }
+        return {
+          herbs: cat.total_entries || entries.length,
+          formulations: uniqueAfi.size || cat.source_counts?.afi_formulations || 0,
+        };
+      })
+      .catch(() => null);
+  }
+  dravyaIndexCountsPromise.then((counts) => {
+    if (!counts || !counts.herbs) return;
+    state.dravyaCounts = counts;
+    const text = formatDravyaIndexMeta(counts);
+    document.querySelectorAll('[data-dravya-index-meta]').forEach((el) => {
+      el.textContent = text;
+    });
+  });
+}
+
+/* ---- View: Library (grouped texts with live commentary metadata & Dravya Index) ---- */
 function renderLibrary(route) {
   setActiveNav('library');
   if (route.granthaId) state.selectedGranthaId = route.granthaId;
@@ -646,15 +708,11 @@ function renderLibrary(route) {
   let activeGrantha = granthas.find((g) => g.id === state.selectedGranthaId) || granthas[0];
   state.selectedGranthaId = activeGrantha.id;
 
-
   // Library display grouping (manifest `phase` stays internal data, never shown).
   const LIBRARY_GROUPS = [
-    { label: 'Brihat Trayi', ids: ['charaka', 'sushruta', 'ashtanga-hridaya', 'ashtanga-sangraha'] },
-    { label: 'Laghu Trayi', ids: ['madhava-nidana', 'sharangadhara', 'bhavaprakasha'] },
-    { label: 'Other Samhitas', ids: ['bhela', 'kashyapa', 'harita'] },
-    { label: 'Rasashastra', ids: ['rasa-ratna-samuccaya', 'rasarnava', 'rasaratnakara', 'rasa-hridaya-tantra'] },
-    { label: 'Nighantus', ids: ['raja-nighantu', 'dhanvantari-nighantu', 'madanapala-nighantu', 'ashtanga-nighantu'] },
-    { label: 'Chikitsa & Other', ids: ['chakradatta', 'siddhayoga', 'kalyanakaraka', 'ayurvedasutram'] },
+    { label: 'Bṛhattrayī', ids: ['charaka', 'sushruta', 'ashtanga-hridaya'] },
+    { label: 'Laghutrayī', ids: ['madhava-nidana', 'sharangadhara', 'bhavaprakasha'] },
+    { label: 'Nighaṇṭus', ids: ['raja-nighantu', 'dhanvantari-nighantu', 'madanapala-nighantu', 'ashtanga-nighantu'] },
   ];
   const DISPLAY_NAMES = {
     siddhayoga: 'Siddhayoga',
@@ -665,29 +723,43 @@ function renderLibrary(route) {
     'ashtanga-nighantu': 'Ashtanga Nighantu',
     bhavaprakasha: 'Bhavaprakasha',
   };
-  // Works bundled only in part; detail stays in the grantha description inside.
   const PARTIAL_IDS = PARTIAL_GRANTHA_IDS;
-  const pillHtml = (g) => {
+  const commentaryMap = getCommentariesByGrantha(state.manifest);
+
+  const bookCardHtml = (g) => {
     const isActive = g.id === activeGrantha.id;
-    const shortName = DISPLAY_NAMES[g.id] || g.title_en.replace(' Samhita', '');
-    return `<button type="button" class="pill-tab ${isActive ? 'active' : ''}" data-grantha="${escapeHtml(g.id)}">
-        <span>${escapeHtml(shortName)}</span>
+    const shortName = DISPLAY_NAMES[g.id] || formatIastTitle(g.title_en.replace(' Samhita', ' Saṃhitā'));
+    const worksMap = commentaryMap.get(g.id);
+    const tikaSummary = worksMap && worksMap.size > 0
+      ? [...worksMap.values()]
+          .map((w) => (w.work && w.commentator ? `${escapeHtml(w.work)} (${escapeHtml(w.commentator)})` : escapeHtml(w.work || w.commentator)))
+          .join(' · ')
+      : '';
+    return `<button type="button" class="book-card ${isActive ? 'active' : ''}" data-grantha="${escapeHtml(g.id)}" aria-pressed="${isActive}">
+      <div class="book-card-top">
+        <span class="mono-code">${escapeHtml(g.code)}</span>
         ${PARTIAL_IDS.has(g.id) ? `<span class="partial-tag">partial</span>` : ''}
-      </button>`;
+      </div>
+      <span class="book-card-title">${escapeHtml(shortName)}</span>
+      ${tikaSummary ? `<span class="book-card-tika"><strong>Ṭīkā:</strong> ${tikaSummary}</span>` : ''}
+    </button>`;
   };
+
   const groupedIds = new Set(LIBRARY_GROUPS.flatMap((grp) => grp.ids));
-  const tabsHtml = [
+  const otherTexts = granthas.filter((g) => !groupedIds.has(g.id));
+  const groups = [
     ...LIBRARY_GROUPS.map((grp) => ({
       label: grp.label,
       items: grp.ids.map((id) => granthas.find((g) => g.id === id)).filter(Boolean),
     })),
-    { label: 'Other', items: granthas.filter((g) => !groupedIds.has(g.id)) },
-  ]
-    .filter((grp) => grp.items.length > 0)
+    ...(otherTexts.length > 0 ? [{ label: 'Other Texts', items: otherTexts }] : []),
+  ].filter((grp) => grp.items.length > 0);
+
+  const tabsHtml = groups
     .map(
       (grp) => `<details class="grantha-group" ${grp.items.some((g) => g.id === activeGrantha.id) ? 'open' : ''}>
         <summary class="grantha-group-label">${escapeHtml(grp.label)} <span class="grantha-group-count">${grp.items.length} book${grp.items.length === 1 ? '' : 's'}</span></summary>
-        <div class="grantha-group-pills">${grp.items.map(pillHtml).join('')}</div>
+        <div class="book-card-grid">${grp.items.map(bookCardHtml).join('')}</div>
       </details>`
     )
     .join('');
@@ -735,11 +807,7 @@ function renderLibrary(route) {
          <span class="continue-ref">${escapeHtml(recent.id)}</span>
          <span class="continue-meta">${escapeHtml(recent.title_en || 'Resume where you left off')}${recent.excerpt ? ` · ${escapeHtml(recent.excerpt)}` : ''}</span>
        </button>`
-    : `<button type="button" class="continue-card" id="home-continue">
-         <span class="continue-label">Start reading</span>
-         <span class="continue-ref">CS.SU.1</span>
-         <span class="continue-meta">Charaka Samhita · Sutrasthana, Chapter 1</span>
-       </button>`;
+    : '';
 
   appEl.innerHTML = `
     ${renderStatusStrip()}
@@ -749,17 +817,27 @@ function renderLibrary(route) {
         <input type="search" id="home-search" class="search-input" placeholder="Search books, chapters, or a verse ref (CS.SU.1.41)…" autocomplete="off" spellcheck="false" aria-label="Search books, chapters, or verse reference" />
       </div>
       <div id="home-search-results" class="search-results" hidden></div>
-      <a href="#/dravya-catalog" class="dravya-quick-card">
-        <span class="mono-code">OFFLINE · DRAFT CATALOG</span>
-        <strong>Dravya Explorer</strong>
-        <span>Browse draft materia medica offline →</span>
-      </a>
       ${continueHtml}
-      <h1 class="page-title home-title">Ayurveda</h1>
-      <p class="brand-tagline" lang="sa">आयुर्वेदोऽमृतानाम्</p>
+    </section>
+
+    <section class="library-pillar" aria-label="Saṁhitās and Nighaṇṭus">
+      <div class="library-pillar-head">
+        <h1 class="library-pillar-title">Saṁhitās &amp; Nighaṇṭus</h1>
+      </div>
       <div class="grantha-switcher" role="tablist" aria-label="Select Samhita">
         ${tabsHtml}
       </div>
+    </section>
+
+    <section class="library-pillar" aria-label="Dravya Index">
+      <div class="library-pillar-head">
+        <h2 class="library-pillar-title">Dravya Index</h2>
+      </div>
+      <a href="#/dravya-catalog" class="dravya-quick-card dravya-index-card">
+        <span class="mono-code">MATERIA MEDICA</span>
+        <strong>Dravya Explorer</strong>
+        <span data-dravya-index-meta>${escapeHtml(formatDravyaIndexMeta(state.dravyaCounts))}</span>
+      </a>
     </section>
 
     <section class="grantha-meta">
@@ -774,8 +852,9 @@ function renderLibrary(route) {
     <section class="sthana-grid" aria-label="Sthanas">
       ${sthanaCardsHtml}
     </section>
-
   `;
+
+  hydrateDravyaIndexMeta();
 
   wireStatusStrip();
   document.getElementById('home-continue')?.addEventListener('click', () => {
@@ -3131,6 +3210,9 @@ function renderToday() {
   const dueBreakdown = state.srDueCount > 0
     ? ` (${state.srDueByType.shloka} śloka · ${state.srDueByType.dravya} dravya · ${state.srDueByType.pyq} PYQ)`
     : '';
+  const practiceMeta = state.srDueCount > 0
+    ? `Quick 10 · ${state.srDueCount} due for review`
+    : 'Quick 10 & due review';
   appEl.innerHTML = `
     ${renderStatusStrip()}
     <section class="library-hero">
@@ -3139,40 +3221,29 @@ function renderToday() {
       <div class="status-strip" style="margin-top:0.85rem;">
         <span><strong>${state.streakDays}</strong> day streak · <strong>${state.todayAttemptCount}</strong> solved today · <strong>${state.srDueCount}</strong> due today${dueBreakdown} · <strong>${state.mistakesActiveCount}</strong> mistakes</span>
       </div>
-      <a href="#/dravya-catalog" class="dravya-quick-card today-dravya-card">
-        <span class="mono-code">MATERIA MEDICA</span>
-        <strong>Dravya Explorer</strong>
-        <span>Search 500 single herbs &amp; compare properties →</span>
-      </a>
-      <div class="mode-grid" style="margin-top:1rem;">
+      <div class="today-grid">
         <button type="button" class="mode-card" id="today-continue">
-          <span class="mono-code">READ</span>
+          <span class="mono-code">CONTINUE READING</span>
           <h3>${escapeHtml(continueRef)}</h3>
           <p>${escapeHtml(continueMeta)}</p>
         </button>
         <button type="button" class="mode-card" id="today-practice">
-          <span class="mono-code">PRACTICE</span>
-          <h3>Quick 10 &amp; Daily</h3>
-          <p>Mixed PYQs, revision queue, and mistakes.</p>
+          <span class="mono-code">DAILY PRACTICE</span>
+          <h3>Quick 10 &amp; Review</h3>
+          <p>${escapeHtml(practiceMeta)}</p>
         </button>
-        <button type="button" class="mode-card" id="today-search">
-          <span class="mono-code">SEARCH</span>
-          <h3>Find a śloka</h3>
-          <p>Devanagari, IAST, ASCII, or ref (offline).</p>
-        </button>
-        <button type="button" class="mode-card" id="today-you">
-          <span class="mono-code">YOU</span>
-          <h3>Packs &amp; Data</h3>
-          <p>Saved verses, offline packs, backup.</p>
-        </button>
+        <a href="#/dravya-catalog" class="mode-card" id="today-dravya">
+          <span class="mono-code">DRAVYA INDEX</span>
+          <h3>Dravya Explorer</h3>
+          <p data-dravya-index-meta>${escapeHtml(formatDravyaIndexMeta(state.dravyaCounts))}</p>
+        </a>
       </div>
     </section>
   `;
+  hydrateDravyaIndexMeta();
   wireStatusStrip();
   document.getElementById('today-continue')?.addEventListener('click', () => navigate(continueHash));
   document.getElementById('today-practice')?.addEventListener('click', () => navigate('#/practice'));
-  document.getElementById('today-search')?.addEventListener('click', () => navigate('#/search'));
-  document.getElementById('today-you')?.addEventListener('click', () => navigate('#/settings'));
 }
 
 /* ---- View: Search (Dedicated Offline Devanagari / IAST / ASCII Search) ---- */

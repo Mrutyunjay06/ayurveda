@@ -361,54 +361,90 @@ export async function renderPracticeHub({
       </div>
     </details>
 
-    <section class="mode-grid" aria-label="Practice modes">
-      <button type="button" class="mode-card" id="mode-micro">
-        <span class="mono-code">01</span>
-        <h3>Chapter Quiz</h3>
-        <p>Short quizzes linked directly to chapters you read.</p>
-        <span class="mode-cta">Choose chapter →</span>
-      </button>
+    <section class="practice-section" aria-labelledby="sec-upq-title">
+      <div class="practice-section-head">
+        <h2 class="practice-section-title" id="sec-upq-title">University Exams (UG &amp; PG)</h2>
+        <p class="practice-section-sub" data-upq-practice-summary>BAMS (UG) &amp; MD/MS (PG) previous-year papers</p>
+      </div>
+      <div class="mode-grid">
+        <a class="mode-card" id="mode-upq-university" href="#/university-pyq">
+          <span class="mono-code">UNIVERSITY-WISE</span>
+          <h3>Browse by University</h3>
+          <p>Official university question papers organized by board and curriculum scheme.</p>
+          <span class="badge accent" data-upq-uni-badge>Open papers →</span>
+        </a>
+        <a class="mode-card" id="mode-upq-year" href="#/university-pyq">
+          <span class="mono-code">YEAR &amp; PROF-WISE</span>
+          <h3>Browse by Year &amp; Subject</h3>
+          <p>Find BAMS (UG) and MD/MS (PG) papers by professional year, subject, and session.</p>
+          <span class="badge accent" data-upq-paper-badge>Filter papers →</span>
+        </a>
+      </div>
+    </section>
 
-      <button type="button" class="mode-card" id="mode-drill">
-        <span class="mono-code">02</span>
-        <h3>Topic Drill</h3>
-        <p>Practice by treatise, subject, or review status.</p>
-        <span class="badge accent">Configure →</span>
-      </button>
+    <section class="practice-section" aria-labelledby="sec-comp-title">
+      <div class="practice-section-head">
+        <h2 class="practice-section-title" id="sec-comp-title">Competitive Exams</h2>
+        <p class="practice-section-sub">AIAPGET, UPSC &amp; State PSC entrance prep · answer keys included</p>
+      </div>
+      <div class="mode-grid" aria-label="Competitive exam practice modes">
+        <button type="button" class="mode-card" id="mode-pyq">
+          <span class="mono-code">PYQ</span>
+          <h3>AIAPGET &amp; Entrance PYQs</h3>
+          <p>Filter past questions by exam track and year (${years.length ? `${years[years.length - 1]}–${years[0]}` : 'curated set'}). Answer keys included.</p>
+          <span class="badge accent">${questions.filter((q) => q.question_type === 'pyq' || q.year).length} items →</span>
+        </button>
 
-      <button type="button" class="mode-card" id="mode-pyq">
-        <span class="mono-code">03</span>
-        <h3>Past Papers</h3>
-        <p>Filter questions by exam track and year (${years.length ? `${years[years.length - 1]}–${years[0]}` : 'draft set'}).</p>
-        <span class="badge accent">${questions.filter((q) => q.question_type === 'pyq' || q.year).length} items →</span>
-      </button>
+        <button type="button" class="mode-card" id="mode-mock">
+          <span class="mono-code">MOCK</span>
+          <h3>Timed Mock</h3>
+          <p>Full timed exam simulation with review palette.</p>
+          <span class="badge accent">${formatMarks(preset.correctMarks)} / ${formatMarks(preset.wrongMarks)} →</span>
+        </button>
 
-      <button type="button" class="mode-card" id="mode-sprint">
-        <span class="mono-code">04</span>
-        <h3>Daily Sprint</h3>
-        <p>Quick 20–50 question session to build your streak.</p>
-        <span class="badge accent">${streak.todayCount} today →</span>
-      </button>
+        <button type="button" class="mode-card" id="mode-micro">
+          <span class="mono-code">CHAPTER</span>
+          <h3>Chapter Quiz</h3>
+          <p>Short quizzes linked directly to chapters you read.</p>
+          <span class="mode-cta">Choose chapter →</span>
+        </button>
 
-      <button type="button" class="mode-card" id="mode-mock">
-        <span class="mono-code">05</span>
-        <h3>Timed Mock</h3>
-        <p>Full timed exam simulation with review palette.</p>
-        <span class="badge accent">${formatMarks(preset.correctMarks)} / ${formatMarks(preset.wrongMarks)} →</span>
-      </button>
+        <button type="button" class="mode-card" id="mode-drill">
+          <span class="mono-code">TOPIC</span>
+          <h3>Topic Drill</h3>
+          <p>Practice by treatise, subject, or review status.</p>
+          <span class="badge accent">Configure →</span>
+        </button>
+      </div>
+    </section>
 
-      <button type="button" class="mode-card" id="mode-revision">
-        <span class="mono-code">06</span>
-        <h3>Review &amp; Mistakes</h3>
-        <p>Revisit missed questions and items due for review.</p>
-        <span class="badge ${dueSr.length + activeMistakes.length > 0 ? 'accent' : ''}">${activeMistakes.length} mistakes · ${dueSr.length} due →</span>
-      </button>
-      <a class="mode-card" id="mode-bhashabench" href="#/bhashabench">
-        <span class="mono-code">07</span>
-        <h3>BhashaBench-Ayur Drills</h3>
-        <p>English &amp; Hindi practice questions by subject and difficulty.</p>
-        <span class="badge accent">Start drills →</span>
-      </a>
+    <section class="practice-section" aria-labelledby="sec-daily-title">
+      <div class="practice-section-head">
+        <h2 class="practice-section-title" id="sec-daily-title">Daily Drills &amp; Revision</h2>
+        <p class="practice-section-sub">Build consistency with short sessions and spaced review</p>
+      </div>
+      <div class="mode-grid" aria-label="Daily drill and revision modes">
+        <button type="button" class="mode-card" id="mode-sprint">
+          <span class="mono-code">DAILY</span>
+          <h3>Quick 10 &amp; Daily Sprint</h3>
+          <p>Short focused session to keep your daily streak going.</p>
+          <span class="badge accent">${streak.todayCount} today →</span>
+        </button>
+
+        <a class="mode-card" id="mode-bhashabench" href="#/bhashabench">
+          <span class="mono-code">EN / HI</span>
+          <h3>BhashaBench-Ayur Drills</h3>
+          <p>English &amp; Hindi subject practice by topic and difficulty.</p>
+          <span class="badge accent">Start drills →</span>
+        </a>
+
+        <button type="button" class="mode-card" id="mode-revision">
+          <span class="mono-code">REVISION</span>
+          <h3>Due for Review &amp; Mistakes</h3>
+          <p>Revisit missed questions and items scheduled for review.</p>
+          <span class="badge ${dueSr.length + activeMistakes.length > 0 ? 'accent' : ''}">${activeMistakes.length} mistakes · ${dueSr.length} due →</span>
+        </button>
+      </div>
     </section>
 
     ${practiseExtrasHtml({ questions, attempts, mistakes: activeMistakes, qBookmarks: settings.qBookmarks || [], streak, heatChapters: computeExamHeatMap(questions, { manifest }).chapters, examDate: settings.examDate })}
@@ -1106,6 +1142,25 @@ export async function renderPracticeHub({
       });
     });
   });
+
+  // Hydrate dynamic University PYQ manifest counts into the UG/PG section cards.
+  fetch('./data/university-pyq/manifest.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((upq) => {
+      if (!isActive() || !upq?.totals) return;
+      const u = Number(upq.totals.universities || 0);
+      const p = Number(upq.totals.papers || 0);
+      const q = Number(upq.totals.questions || 0);
+      const summary = appEl.querySelector('[data-upq-practice-summary]');
+      if (summary && u && p) {
+        summary.textContent = `BAMS (UG) & MD/MS (PG) · ${u} universities · ${p.toLocaleString()} papers${q ? ` · ${q.toLocaleString()} questions` : ''}`;
+      }
+      const uniBadge = appEl.querySelector('[data-upq-uni-badge]');
+      if (uniBadge && u) uniBadge.textContent = `${u} universities →`;
+      const paperBadge = appEl.querySelector('[data-upq-paper-badge]');
+      if (paperBadge && p) paperBadge.textContent = `${p.toLocaleString()} papers →`;
+    })
+    .catch(() => {});
 
   // 3. PYQ Sets
   document.getElementById('mode-pyq')?.addEventListener('click', () => {

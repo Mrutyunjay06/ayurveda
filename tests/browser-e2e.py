@@ -72,9 +72,8 @@ def main():
 
             # 1) Cold load & Service Worker registration (document.readyState === 'complete')
             page.goto(base_url, wait_until="load")
-            page.wait_for_selector("h1.page-title")
-            assert page.locator("h1.page-title").inner_text().strip() == "Ayurveda"
-            assert "आयुर्वेदोऽमृतानाम्" in page.locator(".brand-tagline").inner_text()
+            page.wait_for_selector(".library-pillar-title")
+            assert page.locator(".home-title").count() == 0, "Redundant mid-page Ayurveda hero must be removed"
             ready_state = page.evaluate("document.readyState")
             assert ready_state == "complete", f"Expected readyState complete, got {ready_state}"
 
@@ -93,19 +92,36 @@ def main():
             assert page.locator("#btn-open-you").is_visible(), "You button must be visible in topbar"
             print("PASS  4-tab bottom nav (Today, Read, Practice, Search) + topbar You")
 
-            # 3) Library is grouped texts only; click Practice tab directly and verify mount
-            body_text = page.locator("main#app").inner_text().upper()
-            assert "CONTINUE READING" not in body_text, "Library must not carry dashboard cards"
-            assert "BRIHAT TRAYI" in body_text, "Library grouping missing"
+            # 3) Redesigned Read: Bṛhattrayī / Laghutrayī / Nighaṇṭus / Other Texts + live commentary metadata + Dravya Index
+            read_text = page.locator("main#app").inner_text().upper()
+            for grp_label in ("Bṛhattrayī", "Laghutrayī", "Nighaṇṭus", "Other Texts"):
+                assert grp_label.upper() in read_text, f"Missing Read group: {grp_label}"
+            cs_card = page.locator('.book-card[data-grantha="charaka"]').inner_text()
+            ss_card = page.locator('.book-card[data-grantha="sushruta"]').inner_text()
+            ah_card = page.locator('.book-card[data-grantha="ashtanga-hridaya"]').inner_text()
+            assert "Āyurvedadīpikā" in cs_card, f"Missing Chakrapani commentary on Charaka card: {cs_card}"
+            assert "Nyāyacandrikā" in ss_card, f"Missing Gayadasa commentary on Sushruta card: {ss_card}"
+            assert "Dalhaṇa" not in ss_card, "Unbundled Dalhana must not be listed on Sushruta card"
+            assert "Sarvāṅgasundarā" in ah_card and "Āyurvedarasāyana" in ah_card, f"Missing AH commentaries: {ah_card}"
+            page.wait_for_function("() => document.querySelector('[data-dravya-index-meta]')?.textContent?.includes('500 herbs')", timeout=10000)
+            # Verify Today is streamlined (no duplicate Search / You cards)
+            page.locator('.nav-item[data-nav="today"]').click()
+            page.wait_for_selector("#today-continue")
+            assert page.locator("#today-practice").is_visible() and page.locator("#today-dravya").is_visible()
+            assert page.locator("#today-search").count() == 0 and page.locator("#today-you").count() == 0
+            # Verify Practice has 3 student-friendly sections with live UPQ counts & honest answer-key copy
             page.locator('.nav-item[data-nav="practice"]').click()
             page.wait_for_selector("#dash-continue", timeout=25000)
             body_text = page.locator("main#app").inner_text().upper()
-            for label in ("Continue Reading", "Daily Set", "Weak / Revision Queue"):
-                assert label.upper() in body_text, f"Missing study-next card: {label}"
-            for mode_id in ("#mode-micro", "#mode-drill", "#mode-pyq", "#mode-sprint", "#mode-mock", "#mode-revision"):
+            for label in ("University Exams (UG & PG)", "Competitive Exams", "Daily Drills & Revision"):
+                assert label.upper() in body_text, f"Missing Practice section: {label}"
+            assert "AIAPGET & ENTRANCE PYQS" in body_text
+            assert "OFFICIAL ANSWER KEY" not in body_text, "Must not overclaim Official Answer Key where unattested"
+            page.wait_for_function("() => document.querySelector('[data-upq-uni-badge]')?.textContent?.includes('9 universities')", timeout=10000)
+            for mode_id in ("#mode-upq-university", "#mode-upq-year", "#mode-micro", "#mode-drill", "#mode-pyq", "#mode-sprint", "#mode-mock", "#mode-revision", "#mode-bhashabench"):
                 assert page.locator(mode_id).is_visible(), f"Missing Practice mode card: {mode_id}"
             assert "not cached offline" not in body_text.lower(), "Expected Q-Bank shards to load online"
-            print("PASS  Library texts-only; Practice tab click mounts study-next strip & all 6 modes")
+            print("PASS  Redesigned Read (book cards + commentaries + Dravya Index), streamlined Today & 3-section Practice")
 
             # 3a) Practice Browse Question Bank: lazy accordions, tabs, chips & 1-tap Open <verse> jump
             page.wait_for_selector("#qb-browse-section")
@@ -498,7 +514,7 @@ def main():
             page.wait_for_selector("#flag-open-github", timeout=10000)
             flag_href = page.get_attribute("#flag-open-github", "href")
             assert flag_href and "github.com/Mrutyunjay06/ayurveda/issues/new" in flag_href
-            assert "SS.SA.4.1" in flag_href and "3.50.41" in flag_href
+            assert "SS.SA.4.1" in flag_href and "3.50.42" in flag_href
             assert page.locator("#flag-copy-report").is_visible()
             page.locator("#sheet-close").click()
             print("PASS  Reader Share card (1080x1350 canvas) and Flag śloka sheet (GitHub Issue pre-fill + Copy report)")
@@ -520,7 +536,7 @@ def main():
             page.wait_for_selector('.you-hub-grid .hub-tile')
             assert page.locator('.you-hub-grid .hub-tile').count() == 6, "Expected 6 You hub tiles"
             assert "9 universities · 1,854 papers" in page.locator('[data-you-tile="university-pyq"]').inner_text()
-            assert "3.50.41" not in page.locator('[data-you-tile="about"]').inner_text()
+            assert "3.50.42" not in page.locator('[data-you-tile="about"]').inner_text()
             assert "about & planned texts" not in page.locator("main#app").inner_text().lower()
 
             # Check horizontal overflow across 4 viewports on You hub
@@ -534,7 +550,7 @@ def main():
             # Click You -> About & Sources, Dravya Explorer, University PYQs and verify history.back()
             page.locator('[data-you-tile="about"]').click()
             page.wait_for_selector(".about-view #about-heading")
-            assert "v3.50.41" in page.locator(".about-view").inner_text()
+            assert "v3.50.42" in page.locator(".about-view").inner_text()
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector('.you-hub-grid .hub-tile')
 

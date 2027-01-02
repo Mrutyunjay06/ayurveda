@@ -33,6 +33,7 @@ def main():
     console_errors = []
     external_requests = []
     native_dialogs = []
+    afi_formulation_requests = []
 
     try:
         with sync_playwright() as p:
@@ -52,6 +53,12 @@ def main():
             page.set_default_timeout(15000)
 
             page.on("pageerror", lambda err: page_errors.append(str(err)))
+            page.on(
+                "request",
+                lambda request: afi_formulation_requests.append(request.url)
+                if request.url.endswith("/assets/data/afi-formulations.json")
+                else None,
+            )
             page.on("dialog", lambda dlg: (native_dialogs.append(dlg.message), dlg.dismiss()))
             page.on(
                 "console",
@@ -271,7 +278,30 @@ def main():
             page.wait_for_selector('[data-ctx-open-dravya="1"]')
             page.locator('[data-ctx-open-dravya="1"]').click()
             page.wait_for_selector(".dravya-catalog-card")
-            assert "360 herbs offline" in page.locator("main#app").inner_text()
+            catalog_count = int(page.locator("[data-dravya-count]").get_attribute("data-dravya-count"))
+            assert catalog_count >= 490, f"Expected expanded catalog, got {catalog_count} herbs"
+            assert f"{catalog_count} herbs offline" in page.locator("main#app").inner_text()
+            catalog_meta = page.evaluate("""async () => {
+              const response = await fetch('./assets/data/dravya-catalog.json');
+              const doc = await response.json();
+              return {
+                total: doc.total_entries,
+                verified: doc.verified_count,
+                statuses: doc.entries.map((entry) => entry.verification_status),
+                additionalSources: doc.additional_sources,
+                ambiguousNames: doc.ambiguous_sanskrit_names,
+              };
+            }""")
+            assert catalog_meta["total"] == catalog_count
+            assert catalog_meta["verified"] == 0 and all(status == "draft" for status in catalog_meta["statuses"])
+            assert any(
+                source["name"] == "Jairaj1234-dancer/nighantu"
+                and source["license"] == "CC BY 4.0"
+                and source["doi"] == "10.5281/zenodo.22805684"
+                for source in catalog_meta["additionalSources"]
+            )
+            assert len(catalog_meta["ambiguousNames"]) == 19
+            assert not afi_formulation_requests, "AFI formulation data must remain lazy-loaded"
             page.locator(".dravya-catalog-card").first.click()
             page.wait_for_selector(".dravya-detail")
             assert "draft · unverified" in page.locator(".dravya-detail").inner_text()
@@ -279,7 +309,7 @@ def main():
             page.wait_for_selector(".dravya-catalog-card")
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector('[data-verse-id="CS.SU.1.1"]')
-            print("PASS  Reader Context Drawer opens the 360-herb Dravya Explorer and detail view")
+            print("PASS  Reader Context Drawer opens the expanded Dravya Explorer and detail view")
 
             # 4a-quinquies) Offline-first About & Contact (#about and #/about, drawer link, history back, 0 external requests)
             page.locator("#btn-context-drawer").click()
@@ -459,7 +489,7 @@ def main():
             page.wait_for_selector("#flag-open-github", timeout=10000)
             flag_href = page.get_attribute("#flag-open-github", "href")
             assert flag_href and "github.com/Mrutyunjay06/ayurveda/issues/new" in flag_href
-            assert "SS.SA.4.1" in flag_href and "3.50.36" in flag_href
+            assert "SS.SA.4.1" in flag_href and "3.50.37" in flag_href
             assert page.locator("#flag-copy-report").is_visible()
             page.locator("#sheet-close").click()
             print("PASS  Reader Share card (1080x1350 canvas) and Flag śloka sheet (GitHub Issue pre-fill + Copy report)")
@@ -481,7 +511,7 @@ def main():
             page.wait_for_selector('.you-hub-grid .hub-tile')
             assert page.locator('.you-hub-grid .hub-tile').count() == 6, "Expected 6 You hub tiles"
             assert "9 universities · 1,854 papers" in page.locator('[data-you-tile="university-pyq"]').inner_text()
-            assert "3.50.36" not in page.locator('[data-you-tile="about"]').inner_text()
+            assert "3.50.37" not in page.locator('[data-you-tile="about"]').inner_text()
             assert "about & planned texts" not in page.locator("main#app").inner_text().lower()
 
             # Check horizontal overflow across 4 viewports on You hub
@@ -495,14 +525,30 @@ def main():
             # Click You -> About & Sources, Dravya Explorer, University PYQs and verify history.back()
             page.locator('[data-you-tile="about"]').click()
             page.wait_for_selector(".about-view #about-heading")
-            assert "v3.50.36" in page.locator(".about-view").inner_text()
+            assert "v3.50.37" in page.locator(".about-view").inner_text()
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector('.you-hub-grid .hub-tile')
 
             page.locator('[data-you-tile="dravya"]').click()
             page.wait_for_function("() => window.location.hash === '#/dravya-catalog'")
             page.wait_for_selector(".dravya-catalog-card")
-            page.locator(".dravya-catalog-card").first.click()
+            synonym_probe = page.evaluate("""async () => {
+              const doc = await (await fetch('./assets/data/dravya-catalog.json')).json();
+              const entry = doc.entries.find((item) => item.afi_crosswalk_synonyms?.length);
+              return entry && { slug: entry.slug, synonym: entry.afi_crosswalk_synonyms[0] };
+            }""")
+            assert synonym_probe, "Expected resolved AFI crosswalk synonyms"
+            page.locator("#dc-search").fill(synonym_probe["synonym"])
+            page.wait_for_selector(f'.dravya-catalog-card[data-dc-detail="{synonym_probe["slug"]}"]')
+            page.locator("#dc-search").fill("")
+            page.wait_for_selector(".dravya-catalog-card")
+            selected_herb = page.evaluate("""async () => {
+              const doc = await (await fetch('./assets/data/dravya-catalog.json')).json();
+              const entry = doc.entries.slice(0, 120).find((item) => item.dose?.length && item.afi_formulations?.length);
+              return entry && { slug: entry.slug, formulations: entry.afi_formulations.length };
+            }""")
+            assert selected_herb, "Expected a Dravya with both a source dose and AFI formulation links"
+            page.locator(f'.dravya-catalog-card[data-dc-detail="{selected_herb["slug"]}"]').click()
             page.wait_for_selector(".dravya-detail")
             detail_route = page.evaluate("window.location.hash")
             assert detail_route.startswith("#/dravya-catalog/"), f"Unexpected Dravya detail route: {detail_route}"
@@ -521,6 +567,7 @@ def main():
                 "Vīrya",
                 "Vipāka",
                 "Prabhāva",
+                "Dose",
                 "Doṣa (pacifies)",
                 "Doṣa (aggravates)",
                 "Part used",
@@ -529,6 +576,21 @@ def main():
                 f"Missing Dravya detail labels: {expected_detail_labels - detail_labels}"
             )
             assert "draft · unverified" in detail_text
+            afi_details = page.locator("[data-afi-formulations]")
+            assert f"Used in {selected_herb['formulations']} AFI Formulations" in afi_details.inner_text()
+            assert not afi_formulation_requests, "AFI formulations must not load before the disclosure opens"
+            afi_details.locator("summary").click()
+            page.wait_for_function(
+                "() => document.querySelector('[data-afi-formulations-content]')?.dataset.loaded === 'true'"
+            )
+            assert afi_formulation_requests, "Opening AFI Formulations should load its data on demand"
+            afi_content = page.locator("[data-afi-formulations-content]").inner_text()
+            assert "Classical source:" in afi_content and "AFI Part" in afi_content
+            afi_count = page.evaluate("""async () => {
+              const doc = await (await fetch('./assets/data/afi-formulations.json')).json();
+              return doc.count;
+            }""")
+            assert afi_count == 109
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector(".dravya-catalog-card")
             page.go_back(wait_until="domcontentloaded")

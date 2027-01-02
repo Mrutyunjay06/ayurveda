@@ -245,25 +245,25 @@
   gap: 0.2rem;
 }
 
-/* Canonical Devanagari Text — Tiro Devanagari Sanskrit with proper Vedic/Devanagari mark positioning */
+/* Canonical Devanagari Text — Noto Sans Devanagari default (Tiro optional via serif override) */
 [lang="sa"] {
-  font-family: var(--font-deva-sanskrit);
+  font-family: var(--font-deva-sans);
   letter-spacing: 0;
   line-height: var(--shloka-line-height, 1.85);
   font-feature-settings: "mark" 1, "mkmk" 1;
   font-synthesis: none;
 }
 
-[data-deva-font="sans"] [lang="sa"],
-[data-deva-font="sans"] .shloka-devanagari,
-[data-deva-font="sans"] .shloka-pada,
-[data-deva-font="sans"] .tika-text,
-[data-deva-font="sans"] .ctx-sanskrit {
-  font-family: var(--font-deva-sans);
+[data-deva-font="serif"] [lang="sa"],
+[data-deva-font="serif"] .shloka-devanagari,
+[data-deva-font="serif"] .shloka-pada,
+[data-deva-font="serif"] .tika-text,
+[data-deva-font="serif"] .ctx-sanskrit {
+  font-family: var(--font-deva-sanskrit);
 }
 
 .shloka-devanagari {
-  font-family: var(--font-deva-sanskrit);
+  font-family: var(--font-deva-sans);
   font-size: var(--shloka-size);
   line-height: var(--shloka-line-height, 1.85);
   letter-spacing: 0;
@@ -295,7 +295,7 @@
 }
 
 .shloka-pada {
-  font-family: var(--font-deva-sanskrit);
+  font-family: var(--font-deva-sans);
   font-size: calc(var(--shloka-size) * 0.92);
   line-height: calc(var(--shloka-line-height, 1.85) * 0.92);
   letter-spacing: 0;
@@ -311,11 +311,11 @@
 }
 
 .tika-text {
-  font-family: var(--font-deva-sanskrit);
-  font-size: 1rem;
+  font-family: var(--font-deva-sans);
+  font-size: 0.94rem;
   line-height: var(--shloka-line-height, 1.85);
   letter-spacing: 0;
-  word-spacing: 0.14em;
+  word-spacing: 0.16em;
   color: var(--ink);
   overflow-wrap: break-word;
   text-wrap: pretty;
@@ -324,6 +324,7 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   font-weight: 400;
+  margin-bottom: 0.55rem;
 }
 
 .shloka-translit {
@@ -889,7 +890,7 @@
 }
 
 .ctx-sanskrit {
-  font-family: var(--font-deva-sanskrit);
+  font-family: var(--font-deva-sans);
   font-size: 0.94rem;
   line-height: var(--shloka-line-height, 1.85);
   letter-spacing: 0;

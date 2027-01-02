@@ -7,7 +7,7 @@
  * - Zero external network requests during normal rendering.
  * - Never renders verbatim question bodies for indexed_only or restricted papers.
  * - Reuses canonical subject_id/topic_tags from data/schema/topic-taxonomy.json
- *   and pointer-only deep-links (#/read/... and #dravya/<slug>).
+ *   and pointer-only deep-links (#/read/... and #/dravya-catalog/<slug>).
  * - Preserves browser history for back/forward navigation.
  */
 import { escapeHtml } from './search.js';
@@ -275,7 +275,7 @@ function renderQuestionCardHtml(q, paper, appManifest) {
     .join(' ');
 
   const dravyaLinks = (Array.isArray(q.dravya_slugs) ? q.dravya_slugs : [])
-    .map((slug) => `<a class="mono-code upq-ref-link" href="#dravya/${escapeHtml(encodeURIComponent(slug))}">dravya:${escapeHtml(slug)}</a>`)
+    .map((slug) => `<a class="mono-code upq-ref-link" href="#/dravya-catalog/${escapeHtml(encodeURIComponent(slug))}">dravya:${escapeHtml(slug)}</a>`)
     .join(' ');
 
   const topicPills = (Array.isArray(q.topic_tags) ? q.topic_tags : [])

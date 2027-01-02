@@ -182,7 +182,7 @@ export function renderAboutHtml({
         Every bundled shloka, translation, commentary shard, Dravya pilot entry, and Q-Bank item carries <code>draft</code> status (<code>${verifiedCount}</code> <code>"verified"</code> items) until reviewed against authoritative critical editions. Unlisted glosses and unsourced properties are left blank rather than fabricated.
       </p>
       <div class="about-actions">
-        <a class="btn sm" href="#dravya">Dravya Index</a>
+        <a class="btn sm" href="#/dravya-catalog">Dravya Explorer</a>
         <a class="btn sm" href="#/library">Library</a>
       </div>
     </section>

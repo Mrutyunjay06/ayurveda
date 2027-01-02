@@ -140,6 +140,6 @@ export const RESEARCH_LAYER_PLACEHOLDERS = [
     id: 'glossary',
     title: 'Dravya & Term Glossary',
     status: 'draft',
-    detail: 'Pilot entries live in Dravya Index (draft, source-traceable, zero fabricated properties).',
+    detail: 'Pilot entries remain draft and source-traceable; no properties are fabricated.',
   },
 ];

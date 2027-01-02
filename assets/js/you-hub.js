@@ -42,9 +42,9 @@ export function buildYouHubTiles({ upqManifest = null } = {}) {
       id: 'dravya',
       category: 'Explore',
       categoryKey: 'explore',
-      title: 'Dravya Index',
-      subtitle: 'Materia medica',
-      href: '#dravya',
+      title: 'Dravya Explorer',
+      subtitle: '360 herbs · draft',
+      href: '#/dravya-catalog',
       dataAttr: 'data-you-tile="dravya"',
     },
     {

@@ -2350,7 +2350,7 @@ await test('v3.50.9 parity: package.json, README, Android contract, a11y, COMMEN
   assert.ok(appJs.includes('Cakrapāṇidatta on Charaka'), 'Tika empty state lists all commentary sets');
 
   const notice = fs.readFileSync(path.join(ROOT, 'NOTICE'), 'utf8');
-  assert.ok(notice.includes('22 Texts') && notice.includes('139 Shards, 13,579 Items') && notice.includes('LICENCE CLARIFICATION PENDING'));
+  assert.ok(notice.includes('22 Texts') && notice.includes('139 Shards, 13,579 Items') && notice.includes('CC BY-SA 4.0, cleared by Prof. Dagmar Wujastyk') && notice.includes('ERC grant 639363'));
 
   const rootReports = fs.readdirSync(ROOT).filter((f) => /^CORPUS-BATCH-.*\.md$/.test(f));
   const archivedReports = fs.readdirSync(path.join(ROOT, 'docs/reports')).filter((f) => /^CORPUS-BATCH-.*\.md$/.test(f));

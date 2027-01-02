@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "generated_by": "scripts/build-bhashabench.py",
+  "source": {
+    "name": "bharatgenai/BhashaBench-Ayur",
+    "url": "https://huggingface.co/datasets/bharatgenai/BhashaBench-Ayur",
+    "license": "CC BY 4.0",
+    "note": "Practice-only drills isolated from data/qbank/, PYQ manifests, and verse-link overrides."
+  },
+  "verification_status": "draft",
+  "verified_count": 0,
+  "total_questions": 14957,
+  "total_shards": 32,
+  "total_bytes": 4242742,
+  "languages": {
+    "en": {
+      "raw": 9348,
+      "kept": 9343,
+      "dropped": 5,
+      "drop_reasons": {
+        "spreadsheet_or_incomplete_artifact": 5
+      }
+    },
+    "hi": {
+      "raw": 5615,
+      "kept": 5614,
+      "dropped": 1,
+      "drop_reasons": {
+        "spreadsheet_or_incomplete_artifact": 1
+      }
+    }
+  },
+  "levels": {
+    "Easy": 7943,
+    "Hard": 702,
+    "Medium": 6312
+  },
+  "domains": [
+    {
+      "slug": "administration-ayush-miscellaneous",
+      "label": "Administration, AYUSH & Miscellaneous"
+    },
+    {
+      "slug": "agad-tantra-forensic-medicine",
+      "label": "Agad Tantra & Forensic Medicine"
+    },
+    {
+      "slug": "ayurvedic-literature-history",
+      "label": "Ayurvedic Literature & History"
+    },
+    {
+      "slug": "dravyaguna-bhaishajya",
+      "label": "Dravyaguna & Bhaishajya"
+    },
+    {
+      "slug": "kaumarbhritya-pediatrics",
+      "label": "Kaumarbhritya & Pediatrics"
+    },
+    {
+      "slug": "kayachikitsa-general-medicine-internal-medicine-in-ayurveda",
+      "label": "Kayachikitsa (General Medicine & Internal Medicine in Ayurveda)"
+    },
+    {
+      "slug": "panchakarma-rasayana",
+      "label": "Panchakarma & Rasayana"
+    },
+    {
+      "slug": "research-statistics",
+      "label": "Research & Statistics"
+    },
+    {
+      "slug": "roga-vigyana-diagnostics-pathology",
+      "label": "Roga Vigyana (Diagnostics & Pathology)"
+    },
+    {
+      "slug": "samhita-siddhanta-fundamentals",
+      "label": "Samhita & Siddhanta (Fundamentals)"
+    },
+    {
+      "slug": "shalakya-tantra-ent-eye-dentistry",
+      "label": "Shalakya Tantra (ENT, Eye, Dentistry)"
+    },
+    {
+      "slug": "shalya-tantra-surgery",
+      "label": "Shalya Tantra (Surgery)"
+    },
+    {
+      "slug": "sharir-anatomy-physiology",
+      "label": "Sharir (Anatomy & Physiology)"
+    },
+    {
+      "slug": "stri-roga-prasuti-tantra-gynecology-obstetrics",
+      "label": "Stri Roga & Prasuti Tantra (Gynecology & Obstetrics)"
+    },
+    {
+      "slug": "swasthavritta-public-health",
+      "label": "Swasthavritta & Public Health"
+    },
+    {
+      "slug": "yoga-psychology",
+      "label": "Yoga & Psychology"
+    }
+  ],
+  "shards": [
+    {
+      "language": "en",
+      "subject_slug": "administration-ayush-miscellaneous",
+      "subject_domain": "Administration, AYUSH & Miscellaneous",
+      "path": "assets/data/bhashabench/en/administration-ayush-miscellaneous.json",
+      "count": 68,
+      "bytes": 20001,
+      "sha256": "17636e591237ddaf6ae6f5a0a4021063ab399c76ec5940709f03d729a8d169dd",
+      "levels": {
+        "Easy": 44,
+        "Hard": 4,
+        "Medium": 20
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "agad-tantra-forensic-medicine",
+      "subject_domain": "Agad Tantra & Forensic Medicine",
+      "path": "assets/data/bhashabench/en/agad-tantra-forensic-medicine.json",
+      "count": 357,
+      "bytes": 87223,
+      "sha256": "327d36a71bfc2dda5825ac9b534dcf61d0a853eea40ace4a2205d94a6ef43231",
+      "levels": {
+        "Easy": 139,
+        "Hard": 43,
+        "Medium": 175
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "ayurvedic-literature-history",
+      "subject_domain": "Ayurvedic Literature & History",
+      "path": "assets/data/bhashabench/en/ayurvedic-literature-history.json",
+      "count": 100,
+      "bytes": 21911,
+      "sha256": "5e20b6a8e7bc83572f7dcc9102c8f91646f30123cededea9f7259c71b0307cae",
+      "levels": {
+        "Easy": 84,
+        "Hard": 3,
+        "Medium": 13
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "dravyaguna-bhaishajya",
+      "subject_domain": "Dravyaguna & Bhaishajya",
+      "path": "assets/data/bhashabench/en/dravyaguna-bhaishajya.json",
+      "count": 1882,
+      "bytes": 418809,
+      "sha256": "6acb2046ff59c85242889dd07308132b2d70ef43cdb76b068f17ae4e94c33dcb",
+      "levels": {
+        "Easy": 1007,
+        "Hard": 68,
+        "Medium": 807
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "kaumarbhritya-pediatrics",
+      "subject_domain": "Kaumarbhritya & Pediatrics",
+      "path": "assets/data/bhashabench/en/kaumarbhritya-pediatrics.json",
+      "count": 481,
+      "bytes": 110046,
+      "sha256": "8d44ce7dc826e5aba1781881c721340fb42edb014d7ccf2bcc066d8a32d7b3ee",
+      "levels": {
+        "Easy": 282,
+        "Hard": 17,
+        "Medium": 182
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "kayachikitsa-general-medicine-internal-medicine-in-ayurveda",
+      "subject_domain": "Kayachikitsa (General Medicine & Internal Medicine in Ayurveda)",
+      "path": "assets/data/bhashabench/en/kayachikitsa-general-medicine-internal-medicine-in-ayurveda.json",
+      "count": 1934,
+      "bytes": 452030,
+      "sha256": "6a7b01c8b1fe94fb31250935890bb26da92fa0c5614e47de7506b0444cfdc573",
+      "levels": {
+        "Easy": 953,
+        "Hard": 88,
+        "Medium": 893
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "panchakarma-rasayana",
+      "subject_domain": "Panchakarma & Rasayana",
+      "path": "assets/data/bhashabench/en/panchakarma-rasayana.json",
+      "count": 841,
+      "bytes": 185664,
+      "sha256": "d21a592ac1e5d6b419a739168dbb679c6a5a3f49a462e92397ffbb534b37c800",
+      "levels": {
+        "Easy": 343,
+        "Hard": 22,
+        "Medium": 476
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "research-statistics",
+      "subject_domain": "Research & Statistics",
+      "path": "assets/data/bhashabench/en/research-statistics.json",
+      "count": 149,
+      "bytes": 38135,
+      "sha256": "33fa2349eb433a3f970c12d30b8039f304af74a945db0d06bad298935a1cb573",
+      "levels": {
+        "Easy": 126,
+        "Medium": 23
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "roga-vigyana-diagnostics-pathology",
+      "subject_domain": "Roga Vigyana (Diagnostics & Pathology)",
+      "path": "assets/data/bhashabench/en/roga-vigyana-diagnostics-pathology.json",
+      "count": 59,
+      "bytes": 15365,
+      "sha256": "12858491a7d11bf1b96fac8c33f84a0a065f491672d7e991fac02e4c3493ec83",
+      "levels": {
+        "Easy": 49,
+        "Medium": 10
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "samhita-siddhanta-fundamentals",
+      "subject_domain": "Samhita & Siddhanta (Fundamentals)",
+      "path": "assets/data/bhashabench/en/samhita-siddhanta-fundamentals.json",
+      "count": 878,
+      "bytes": 218547,
+      "sha256": "099123dfd5143d085148654fd9cdaf71b3c14ed060ea8693a5fe4a547ca7527e",
+      "levels": {
+        "Easy": 441,
+        "Hard": 41,
+        "Medium": 396
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "shalakya-tantra-ent-eye-dentistry",
+      "subject_domain": "Shalakya Tantra (ENT, Eye, Dentistry)",
+      "path": "assets/data/bhashabench/en/shalakya-tantra-ent-eye-dentistry.json",
+      "count": 454,
+      "bytes": 103075,
+      "sha256": "f43d23aec96e3b30c76a5616bfe4b4a06ec8db33b88f40b22643d63253f2a1e3",
+      "levels": {
+        "Easy": 247,
+        "Hard": 26,
+        "Medium": 181
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "shalya-tantra-surgery",
+      "subject_domain": "Shalya Tantra (Surgery)",
+      "path": "assets/data/bhashabench/en/shalya-tantra-surgery.json",
+      "count": 316,
+      "bytes": 85659,
+      "sha256": "8c2dc681f4fd0bdffb78bf077013fd23d8163f650de5cf25b91d2e3d221888d9",
+      "levels": {
+        "Easy": 153,
+        "Hard": 23,
+        "Medium": 140
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "sharir-anatomy-physiology",
+      "subject_domain": "Sharir (Anatomy & Physiology)",
+      "path": "assets/data/bhashabench/en/sharir-anatomy-physiology.json",
+      "count": 871,
+      "bytes": 193267,
+      "sha256": "5e394dc91be0d592a552ebd54b9ff86853d6ad4611437c43d9b73b21c1e846cd",
+      "levels": {
+        "Easy": 657,
+        "Hard": 9,
+        "Medium": 205
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "stri-roga-prasuti-tantra-gynecology-obstetrics",
+      "subject_domain": "Stri Roga & Prasuti Tantra (Gynecology & Obstetrics)",
+      "path": "assets/data/bhashabench/en/stri-roga-prasuti-tantra-gynecology-obstetrics.json",
+      "count": 518,
+      "bytes": 129589,
+      "sha256": "516e668e25f78033f7d4f3a237a8531028f709a65416830ea19512f9b88d426b",
+      "levels": {
+        "Easy": 261,
+        "Hard": 21,
+        "Medium": 236
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "swasthavritta-public-health",
+      "subject_domain": "Swasthavritta & Public Health",
+      "path": "assets/data/bhashabench/en/swasthavritta-public-health.json",
+      "count": 311,
+      "bytes": 84234,
+      "sha256": "e3a443db686057f14c136c14c93d4b1c36412dc1efe4f245e8e72d362cb4d807",
+      "levels": {
+        "Easy": 208,
+        "Hard": 3,
+        "Medium": 100
+      }
+    },
+    {
+      "language": "en",
+      "subject_slug": "yoga-psychology",
+      "subject_domain": "Yoga & Psychology",
+      "path": "assets/data/bhashabench/en/yoga-psychology.json",
+      "count": 124,
+      "bytes": 28662,
+      "sha256": "8523560416dd7f2f3c5a128b73a9e7857177ae9b6542eadc07de5498e7b58581",
+      "levels": {
+        "Easy": 88,
+        "Hard": 2,
+        "Medium": 34
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "administration-ayush-miscellaneous",
+      "subject_domain": "Administration, AYUSH & Miscellaneous",
+      "path": "assets/data/bhashabench/hi/administration-ayush-miscellaneous.json",
+      "count": 51,
+      "bytes": 32487,
+      "sha256": "41067e1f163f0bf20e1781f5cbd1e20d2aa091ef2abe08dc43c9c7e42ca48d8e",
+      "levels": {
+        "Easy": 32,
+        "Hard": 4,
+        "Medium": 15
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "agad-tantra-forensic-medicine",
+      "subject_domain": "Agad Tantra & Forensic Medicine",
+      "path": "assets/data/bhashabench/hi/agad-tantra-forensic-medicine.json",
+      "count": 230,
+      "bytes": 91869,
+      "sha256": "196f501d5ae4ffa594f628398bb0442c4a575e5fdc01ec812d186c7d04cad5e4",
+      "levels": {
+        "Easy": 83,
+        "Hard": 33,
+        "Medium": 114
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "ayurvedic-literature-history",
+      "subject_domain": "Ayurvedic Literature & History",
+      "path": "assets/data/bhashabench/hi/ayurvedic-literature-history.json",
+      "count": 104,
+      "bytes": 30428,
+      "sha256": "c823b479d83f6d9601ed1359e70f490163364e0adfff3058c5d93f79ec2de412",
+      "levels": {
+        "Easy": 75,
+        "Hard": 9,
+        "Medium": 20
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "dravyaguna-bhaishajya",
+      "subject_domain": "Dravyaguna & Bhaishajya",
+      "path": "assets/data/bhashabench/hi/dravyaguna-bhaishajya.json",
+      "count": 1090,
+      "bytes": 385767,
+      "sha256": "70785a1c0c5b22af30158c8b4ae7493d037c6e28c28a75560256cb33bf88bf57",
+      "levels": {
+        "Easy": 522,
+        "Hard": 78,
+        "Medium": 490
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "kaumarbhritya-pediatrics",
+      "subject_domain": "Kaumarbhritya & Pediatrics",
+      "path": "assets/data/bhashabench/hi/kaumarbhritya-pediatrics.json",
+      "count": 233,
+      "bytes": 88132,
+      "sha256": "035ebd7e933195aa40410a7f21b8b256426993ed3ed6d5b076cc5b2be223fb8d",
+      "levels": {
+        "Easy": 133,
+        "Hard": 15,
+        "Medium": 85
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "kayachikitsa-general-medicine-internal-medicine-in-ayurveda",
+      "subject_domain": "Kayachikitsa (General Medicine & Internal Medicine in Ayurveda)",
+      "path": "assets/data/bhashabench/hi/kayachikitsa-general-medicine-internal-medicine-in-ayurveda.json",
+      "count": 1200,
+      "bytes": 424387,
+      "sha256": "c7b8a9542a9131f5cfa1a2bbcbe1fe07a5408a0e34b8bf7caf420f1d9a56a433",
+      "levels": {
+        "Easy": 527,
+        "Hard": 61,
+        "Medium": 612
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "panchakarma-rasayana",
+      "subject_domain": "Panchakarma & Rasayana",
+      "path": "assets/data/bhashabench/hi/panchakarma-rasayana.json",
+      "count": 467,
+      "bytes": 156929,
+      "sha256": "21036141c9c74e50c58cd761be65261bf2cda802e8274d4067dae88f36d43de5",
+      "levels": {
+        "Easy": 218,
+        "Hard": 13,
+        "Medium": 236
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "research-statistics",
+      "subject_domain": "Research & Statistics",
+      "path": "assets/data/bhashabench/hi/research-statistics.json",
+      "count": 61,
+      "bytes": 28875,
+      "sha256": "5654432998d9d80e91afdbf8ac5bdb110c61e9b0f0d60c361f59fcd4c0301fb0",
+      "levels": {
+        "Easy": 49,
+        "Medium": 12
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "roga-vigyana-diagnostics-pathology",
+      "subject_domain": "Roga Vigyana (Diagnostics & Pathology)",
+      "path": "assets/data/bhashabench/hi/roga-vigyana-diagnostics-pathology.json",
+      "count": 21,
+      "bytes": 10723,
+      "sha256": "06198c52b3ed5559ec64fa28d050c3ce6277e379b4babc2570ea44ef1fb192fc",
+      "levels": {
+        "Easy": 13,
+        "Hard": 1,
+        "Medium": 7
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "samhita-siddhanta-fundamentals",
+      "subject_domain": "Samhita & Siddhanta (Fundamentals)",
+      "path": "assets/data/bhashabench/hi/samhita-siddhanta-fundamentals.json",
+      "count": 660,
+      "bytes": 243066,
+      "sha256": "49779138660480b2af82db4da69e5dd573251c54380e9f4f30a4ffa2646e7e56",
+      "levels": {
+        "Easy": 321,
+        "Hard": 57,
+        "Medium": 282
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "shalakya-tantra-ent-eye-dentistry",
+      "subject_domain": "Shalakya Tantra (ENT, Eye, Dentistry)",
+      "path": "assets/data/bhashabench/hi/shalakya-tantra-ent-eye-dentistry.json",
+      "count": 280,
+      "bytes": 99117,
+      "sha256": "ac158d8838639a5765b71555b7c21a1bbaa07f4a8e620ea8c1c9c1a13e60590e",
+      "levels": {
+        "Easy": 169,
+        "Hard": 10,
+        "Medium": 101
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "shalya-tantra-surgery",
+      "subject_domain": "Shalya Tantra (Surgery)",
+      "path": "assets/data/bhashabench/hi/shalya-tantra-surgery.json",
+      "count": 207,
+      "bytes": 80064,
+      "sha256": "4f2102e1393e935d5f2effbd8054c4ea6ebea96ff8380440e2db85976b28616c",
+      "levels": {
+        "Easy": 88,
+        "Hard": 12,
+        "Medium": 107
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "sharir-anatomy-physiology",
+      "subject_domain": "Sharir (Anatomy & Physiology)",
+      "path": "assets/data/bhashabench/hi/sharir-anatomy-physiology.json",
+      "count": 475,
+      "bytes": 164403,
+      "sha256": "de55f900857bb397289fff565c6834e09ae634312715be90a844c1acfbcc2557",
+      "levels": {
+        "Easy": 343,
+        "Hard": 7,
+        "Medium": 125
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "stri-roga-prasuti-tantra-gynecology-obstetrics",
+      "subject_domain": "Stri Roga & Prasuti Tantra (Gynecology & Obstetrics)",
+      "path": "assets/data/bhashabench/hi/stri-roga-prasuti-tantra-gynecology-obstetrics.json",
+      "count": 329,
+      "bytes": 127406,
+      "sha256": "7136d6d438d1164927a75dcfc6225ae1040a58b4be787a6976893152f5e42ee9",
+      "levels": {
+        "Easy": 140,
+        "Hard": 28,
+        "Medium": 161
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "swasthavritta-public-health",
+      "subject_domain": "Swasthavritta & Public Health",
+      "path": "assets/data/bhashabench/hi/swasthavritta-public-health.json",
+      "count": 142,
+      "bytes": 65899,
+      "sha256": "112fdef7987bc48f9d58fd8de486ad991d71226ed389ee6ad07a6b9feabd9c35",
+      "levels": {
+        "Easy": 106,
+        "Hard": 2,
+        "Medium": 34
+      }
+    },
+    {
+      "language": "hi",
+      "subject_slug": "yoga-psychology",
+      "subject_domain": "Yoga & Psychology",
+      "path": "assets/data/bhashabench/hi/yoga-psychology.json",
+      "count": 64,
+      "bytes": 20973,
+      "sha256": "d085dc9d54da3d9acf2fd0a3575d40c05198aa12506ebce6719f39875eea0d3e",
+      "levels": {
+        "Easy": 42,
+        "Hard": 2,
+        "Medium": 20
+      }
+    }
+  ]
+}

@@ -403,6 +403,12 @@ export async function renderPracticeHub({
         <p>Revisit missed questions and items due for review.</p>
         <span class="badge ${dueSr.length + activeMistakes.length > 0 ? 'accent' : ''}">${activeMistakes.length} mistakes · ${dueSr.length} due →</span>
       </button>
+      <a class="mode-card" id="mode-bhashabench" href="#/bhashabench">
+        <span class="mono-code">BB · CC BY 4.0</span>
+        <h3>BhashaBench-Ayur Drills</h3>
+        <p>English &amp; Hindi practice drills (isolated from main Q-Bank).</p>
+        <span class="badge draft">BhashaBench-Ayur · Draft →</span>
+      </a>
     </section>
 
     ${practiseExtrasHtml({ questions, attempts, mistakes: activeMistakes, qBookmarks: settings.qBookmarks || [], streak, heatChapters: computeExamHeatMap(questions, { manifest }).chapters, examDate: settings.examDate })}

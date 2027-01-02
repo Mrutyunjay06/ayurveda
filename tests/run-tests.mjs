@@ -5321,4 +5321,68 @@ await test('Dravya Catalog (500 herbs, 109 AFI formulations) v3.50.38: draft sta
   }
 });
 
+await test('BhashaBench-Ayur Drills (CC BY 4.0) v3.50.38: schema, 0 verified, 0 artifacts, isolation, SW manifest-only precache & attribution', async () => {
+  const {
+    parseBhashaBenchHash,
+    filterBhashaBenchQuestions,
+    makeBhashaBenchFsrsKey,
+  } = await import('../assets/js/bhashabench-view.js');
+
+  assert.deepEqual(parseBhashaBenchHash('#/bhashabench'), { view: 'bhashabench' });
+  assert.equal(parseBhashaBenchHash('#/practice'), null);
+  assert.equal(makeBhashaBenchFsrsKey('abc'), 'bb::abc');
+  assert.equal(makeBhashaBenchFsrsKey('bb::en::abc'), 'bb::en::abc');
+
+  const manifestPath = path.join(ROOT, 'assets/data/bhashabench/manifest.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  assert.equal(manifest.verification_status, 'draft');
+  assert.equal(manifest.verified_count, 0);
+  assert.equal(manifest.source.license, 'CC BY 4.0');
+  assert.equal(manifest.total_shards, 32);
+  assert.ok(manifest.total_questions > 14000);
+
+  const badMarkers = ['#ERROR!', '#NAME?', '[INCOMPLETE]'];
+  let counted = 0;
+  for (const sh of manifest.shards) {
+    const full = path.join(ROOT, sh.path);
+    const raw = fs.readFileSync(full, 'utf8');
+    const up = raw.toUpperCase();
+    for (const m of badMarkers) {
+      assert.equal(up.includes(m), false, `Artifact ${m} found in ${sh.path}`);
+    }
+    const doc = JSON.parse(raw);
+    assert.equal(doc.verification_status, 'draft');
+    assert.equal(doc.verified_count, 0);
+    assert.equal(doc.questions.length, sh.count);
+    for (const q of doc.questions) {
+      assert.ok(q.id.startsWith('bb::'), `BhashaBench ID must use bb:: namespace: ${q.id}`);
+      assert.ok(Array.isArray(q.o) && q.o.length === 4 && q.o.every((x) => x.trim()));
+      assert.ok([0, 1, 2, 3].includes(q.a));
+    }
+    counted += sh.count;
+  }
+  assert.equal(counted, manifest.total_questions);
+
+  const sampleShard = JSON.parse(fs.readFileSync(path.join(ROOT, manifest.shards[0].path), 'utf8'));
+  assert.equal(filterBhashaBenchQuestions(sampleShard.questions, { level: 'All' }).length, sampleShard.questions.length);
+  const easyOnly = filterBhashaBenchQuestions(sampleShard.questions, { level: 'Easy' });
+  assert.ok(easyOnly.every((q) => q.l === 'Easy'));
+
+  // Only manifest.json is precached; individual shards load lazily on demand
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  const precacheBlock = swSrc.match(/APP_SHELL_ASSETS\s*=\s*\[([\s\S]*?)\];/)?.[1] || '';
+  assert.ok(precacheBlock.includes("'./assets/data/bhashabench/manifest.json'"));
+  assert.ok(precacheBlock.includes("'./assets/js/bhashabench-view.js'"));
+  assert.equal(/assets\/data\/bhashabench\/(en|hi)\//.test(precacheBlock), false, 'BhashaBench shards must NOT be precached');
+  assert.equal(precacheBlock.includes('data/dravya/media'), false);
+
+  // CC BY 4.0 attribution & Practice-only isolation from data/qbank/
+  const noticeSrc = fs.readFileSync(path.join(ROOT, 'NOTICE'), 'utf8');
+  const licensingSrc = fs.readFileSync(path.join(ROOT, 'docs/LICENSING.md'), 'utf8');
+  assert.ok(noticeSrc.includes('bharatgenai/BhashaBench-Ayur') && noticeSrc.includes('CC BY 4.0'));
+  assert.ok(licensingSrc.includes('bharatgenai/BhashaBench-Ayur') && licensingSrc.includes('CC BY 4.0'));
+  const practiceSrc = fs.readFileSync(path.join(ROOT, 'assets/js/practice-ui.js'), 'utf8');
+  assert.ok(practiceSrc.includes('BhashaBench-Ayur Drills') && practiceSrc.includes('#/bhashabench'));
+});
+
 console.log(`\nCompleted: ${passed} passed${process.exitCode ? ' (with failures)' : ''}.`);

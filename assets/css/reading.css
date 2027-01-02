@@ -254,12 +254,24 @@
   font-synthesis: none;
 }
 
+[lang="hi"] {
+  font-family: var(--font-deva-sans);
+  letter-spacing: 0;
+  word-spacing: normal;
+  line-height: var(--shloka-line-height, 1.45);
+  font-synthesis: none;
+}
+
 [data-deva-font="serif"] [lang="sa"],
 [data-deva-font="serif"] .shloka-devanagari,
 [data-deva-font="serif"] .shloka-pada,
 [data-deva-font="serif"] .tika-text,
 [data-deva-font="serif"] .ctx-sanskrit {
   font-family: var(--font-deva-sanskrit);
+}
+
+[data-deva-font="serif"] .dravya-sanskrit-synonyms {
+  font-family: var(--font-deva-sans);
 }
 
 .shloka-devanagari {

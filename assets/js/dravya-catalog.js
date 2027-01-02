@@ -176,7 +176,7 @@ export function renderDravyaDetailHtml(herb) {
       <h2>Names &amp; identification</h2>
       <dl class="dravya-detail-grid">
         <div><dt>Common name</dt><dd>${escapeHtml(herb.english_name || herb.name || '—')}</dd></div>
-        <div><dt>Sanskrit names / synonyms</dt><dd>${escapeHtml(fmtList(herb.sanskrit_synonyms))}</dd></div>
+        <div><dt>Sanskrit names / synonyms</dt><dd lang="sa" class="dravya-sanskrit-synonyms">${escapeHtml(fmtList(herb.sanskrit_synonyms))}</dd></div>
         <div><dt>Botanical name</dt><dd>${escapeHtml(herb.botanical_name || '—')}</dd></div>
         <div><dt>Family</dt><dd>${escapeHtml(herb.family || '—')}</dd></div>
       </dl>
@@ -277,8 +277,7 @@ export async function renderDravyaCatalogRoute({
     appEl.innerHTML = `${renderStatusStrip()}<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/library">Read</a><span>/</span><a href="#/dravya-catalog">Dravya Explorer</a><span>/</span><span>${escapeHtml(herb?.name || 'Record not found')}</span></nav>${renderDravyaDetailHtml(herb)}`;
     wireStatusStrip();
     const afiDetails = appEl.querySelector('[data-afi-formulations]');
-    afiDetails?.addEventListener('toggle', async () => {
-      if (!afiDetails.open) return;
+    const loadRelatedFormulations = async () => {
       const content = afiDetails.querySelector('[data-afi-formulations-content]');
       if (!content || content.dataset.loaded) return;
       const ids = new Set(herb?.afi_formulations || []);
@@ -294,10 +293,14 @@ export async function renderDravyaCatalogRoute({
         const related = (doc.formulations || []).filter((item) => ids.has(item.id));
         content.innerHTML = renderAfiFormulationsHtml(related);
         content.dataset.loaded = 'true';
-      } catch (error) {
+      } catch {
         if (!appEl.contains(afiDetails)) return;
-        content.innerHTML = `<p class="dravya-afi-error">AFI formulations unavailable: ${escapeHtml(error.message)}</p>`;
+        content.innerHTML = `<div class="dravya-afi-error" role="status"><p>Connect once to cache this shard for offline study</p><button type="button" class="btn sm" data-afi-retry>Retry</button></div>`;
+        content.querySelector('[data-afi-retry]')?.addEventListener('click', () => { void loadRelatedFormulations(); });
       }
+    };
+    afiDetails?.addEventListener('toggle', () => {
+      if (afiDetails.open) void loadRelatedFormulations();
     });
     return;
   }

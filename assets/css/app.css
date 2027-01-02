@@ -1345,6 +1345,7 @@ input[type="range"] {
 .dravya-detail-grid > div { min-width: 0; padding: 0.7rem; border: 1px solid var(--hairline); border-radius: var(--radius-md); }
 .dravya-detail-grid dt { color: var(--ink-muted); font: 0.68rem var(--font-mono); text-transform: uppercase; }
 .dravya-detail-grid dd { margin: 0.3rem 0 0; line-height: 1.5; overflow-wrap: anywhere; }
+.dravya-detail-grid dd.dravya-sanskrit-synonyms { overflow-wrap: break-word; word-break: normal; }
 .dravya-detail-note { margin: 0.75rem 0 0; color: var(--ink-muted); font-size: 0.76rem; line-height: 1.5; }
 .dravya-catalog-card { cursor: pointer; }
 .dravya-catalog-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -1363,7 +1364,32 @@ details.dravya-afi-formulations, details.dravya-afi-ambiguities {
 .dravya-afi-citation, .dravya-afi-classical {
   display: block; margin-top: 0.25rem; color: var(--ink-muted); font-size: 0.76rem;
 }
-.dravya-afi-error { color: var(--danger, #a12622); }
+.dravya-afi-error { color: var(--ink-secondary); }
+.dravya-afi-error p { margin: 0 0 0.5rem; }
+.dravya-detail-header .btn,
+.breadcrumb button,
+.dravya-afi-formulations > summary,
+.dravya-afi-error .btn,
+#dc-clear,
+#dc-clear-compare,
+#dc-open-compare,
+[data-dc-rasa],
+[data-dc-virya],
+[data-dc-dosha],
+[data-dc-compare] {
+  min-height: 44px;
+}
+.dravya-afi-formulations > summary { display: flex; align-items: center; }
+.dravya-afi-formulations > summary::-webkit-details-marker { display: none; }
+.bhashabench-view { min-width: 0; }
+.bhashabench-view .library-hero,
+.bhashabench-view .shloka-card,
+.bhashabench-view .bb-offline-state { min-width: 0; }
+.bhashabench-view .btn,
+.bhashabench-view .filter-select { min-height: 44px; }
+.bhashabench-view .bb-answer-option { width: 100%; }
+.bhashabench-view .bb-offline-state p { line-height: 1.5; }
+.sheet-header button { min-width: 44px; min-height: 44px; }
 @media (max-width: 600px) {
   .dravya-detail-grid { grid-template-columns: 1fr; }
 }

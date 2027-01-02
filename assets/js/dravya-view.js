@@ -1,7 +1,7 @@
 /**
  * Dravya Foundation View (#dravya and #dravya/<slug>)
  *
- * Text-first, offline-safe view for pilot Dravya shards and per-grantha
+ * Legacy text-first, offline-safe view for Dravya shards and per-grantha
  * candidate mention shards referenced by data/dravya/mentions/manifest.json.
  * - Online thumbnail slot with explicit attribution/licence (never precached).
  * - Offline text-first fallback + optional media-pack hook (no external calls).
@@ -393,7 +393,7 @@ export function renderDravyaDirectoryHtml({ index = null, manifest = null, menti
     </div>
     <header class="dravya-header">
       <h1 class="dravya-title">Dravya Foundation</h1>
-      <p class="dravya-subtitle">Triphala pilot entities (${Number(entities.length)} draft shards, ${Number(totals.sources || 0)} registered sources, ${Number(totals.media_items || 0)} media items). Text-first offline${isOffline ? ' (currently offline)' : ''}; zero fabricated properties.${escapeHtml(mentionsSummary)}</p>
+      <p class="dravya-subtitle">Legacy Dravya reference entities (${Number(entities.length)} draft shards, ${Number(totals.sources || 0)} registered sources, ${Number(totals.media_items || 0)} media items). Text-first offline${isOffline ? ' (currently offline)' : ''}; zero fabricated properties.${escapeHtml(mentionsSummary)}</p>
     </header>
     <div class="dravya-list">${cards}</div>
   </section>`;

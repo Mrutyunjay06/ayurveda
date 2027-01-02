@@ -4294,7 +4294,7 @@ await testAsync('qbank schema v3.50.13: optional audit_flags/chapter_ref/topic/d
   });
 });
 
-await testAsync('Dravya foundation: schema/manifest check, Triphala pilot seeds, dravya-view.js & SW image exclusion', async () => {
+await testAsync('Legacy Dravya compatibility: protected shard schema, parser & SW image exclusion', async () => {
   const { execFileSync } = await import('node:child_process');
   const out = execFileSync(process.execPath, [path.join(ROOT, 'scripts/build-dravya-manifest.mjs'), '--check'], {
     encoding: 'utf8',
@@ -5277,6 +5277,7 @@ await test('Dravya Catalog (500 herbs, 109 AFI formulations) v3.50.40: draft sta
   assert.ok(linkedDetailHtml.includes(`Used in ${linkedEntry.afi_formulations.length} AFI Formulations`));
   assert.ok(linkedDetailHtml.includes('data-afi-formulations'));
   assert.ok(detailHtml.includes('not prescribing advice'));
+  assert.ok(detailHtml.includes('lang="sa" class="dravya-sanskrit-synonyms"'));
   assert.ok(renderDravyaDetailHtml(prabhavaEntry).includes(prabhavaEntry.prabhava[0] || prabhavaEntry.karma_actions[0]));
   assert.ok(renderDravyaDetailHtml(null).includes('not in the offline catalog'));
 
@@ -5294,6 +5295,9 @@ await test('Dravya Catalog (500 herbs, 109 AFI formulations) v3.50.40: draft sta
   assert.equal(hub.buildYouHubTiles().find((tile) => tile.id === 'dravya').href, '#/dravya-catalog');
   assert.ok(!hub.buildYouHubTiles().find((tile) => tile.id === 'dravya').subtitle.includes('360'));
   const appSrc = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appSrc.includes("return { view: 'dravya-catalog', slug: dravyaRoute.slug }"));
+  assert.ok(appSrc.includes("window.history.replaceState(null, '', catalogHash)"));
+  assert.ok(!appSrc.includes('renderDravyaRoute('), 'legacy Dravya hashes must render the consolidated catalog');
   assert.equal((appSrc.match(/class="dravya-quick-card/g) || []).length, 2, 'Today and Read must surface Dravya Explorer');
   assert.ok(!appSrc.includes('360 HERBS'));
   assert.ok(fs.readFileSync(path.join(ROOT, 'assets/js/dravya-catalog.js'), 'utf8').includes('${entries.length}'));
@@ -5310,6 +5314,17 @@ await test('Dravya Catalog (500 herbs, 109 AFI formulations) v3.50.40: draft sta
   assert.equal(precacheBlock.includes('afi-formulations.json'), false, 'AFI formulations must be cached on demand, not precached');
   assert.ok(swSrc.includes('shellCache.put(request, res.clone())'), 'unlisted local assets should be cached on demand');
   assert.equal(precacheBlock.includes('data/dravya/media'), false);
+  const appCss = fs.readFileSync(path.join(ROOT, 'assets/css/app.css'), 'utf8');
+  for (const selector of ['[data-dc-rasa]', '[data-dc-virya]', '[data-dc-dosha]', '[data-dc-compare]', '.dravya-afi-formulations > summary']) {
+    assert.ok(appCss.includes(selector) && appCss.includes('min-height: 44px'), `Mobile Dravya tap target missing for ${selector}`);
+  }
+  assert.ok(appCss.includes('.dravya-sanskrit-synonyms { overflow-wrap: break-word; word-break: normal; }'));
+  assert.ok(appCss.includes('.dravya-afi-error { color: var(--ink-secondary); }'));
+  const readingCss = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
+  assert.ok(readingCss.includes('[data-deva-font="serif"] .dravya-sanskrit-synonyms {\n  font-family: var(--font-deva-sans);'));
+  const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('content="#F8F5EA"') && indexHtml.includes('content="#121212"'));
+  assert.ok(!fs.readFileSync(path.join(ROOT, 'assets/js/dravya-view.js'), 'utf8').includes('Triphala pilot entities'));
   const noticeSrc = fs.readFileSync(path.join(ROOT, 'NOTICE'), 'utf8');
   const licensingSrc = fs.readFileSync(path.join(ROOT, 'docs/LICENSING.md'), 'utf8');
   assert.ok(noticeSrc.includes('sciencewithsaucee-sudo/herb-database') && noticeSrc.includes('CC BY 4.0'));
@@ -5375,6 +5390,15 @@ await test('BhashaBench-Ayur Drills (CC BY 4.0) v3.50.40: schema, 0 verified, 0 
   assert.ok(precacheBlock.includes("'./assets/js/bhashabench-view.js'"));
   assert.equal(/assets\/data\/bhashabench\/(en|hi)\//.test(precacheBlock), false, 'BhashaBench shards must NOT be precached');
   assert.equal(precacheBlock.includes('data/dravya/media'), false);
+  const bbSrc = fs.readFileSync(path.join(ROOT, 'assets/js/bhashabench-view.js'), 'utf8');
+  assert.ok(bbSrc.includes('Connect once to cache this shard for offline study'));
+  assert.ok(bbSrc.includes('data-bb-retry') && bbSrc.includes('data-bb-retry-manifest'));
+  assert.ok(bbSrc.includes('class="bhashabench-view"') && bbSrc.includes('class="btn bb-answer-option'));
+  const appCss = fs.readFileSync(path.join(ROOT, 'assets/css/app.css'), 'utf8');
+  assert.ok(appCss.includes('.bhashabench-view .btn,\n.bhashabench-view .filter-select { min-height: 44px; }'));
+  const readingCss = fs.readFileSync(path.join(ROOT, 'assets/css/reading.css'), 'utf8');
+  assert.ok(readingCss.includes('[lang="hi"] {\n  font-family: var(--font-deva-sans);'));
+  assert.ok(readingCss.includes('word-spacing: normal;') && readingCss.includes('letter-spacing: 0;'));
 
   // CC BY 4.0 attribution & Practice-only isolation from data/qbank/
   const noticeSrc = fs.readFileSync(path.join(ROOT, 'NOTICE'), 'utf8');

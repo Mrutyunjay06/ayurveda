@@ -256,7 +256,9 @@
 
 [data-deva-font="sans"] [lang="sa"],
 [data-deva-font="sans"] .shloka-devanagari,
-[data-deva-font="sans"] .shloka-pada {
+[data-deva-font="sans"] .shloka-pada,
+[data-deva-font="sans"] .tika-text,
+[data-deva-font="sans"] .ctx-sanskrit {
   font-family: var(--font-deva-sans);
 }
 
@@ -269,6 +271,7 @@
   white-space: pre-line;
   margin: 0 0 0.85rem;
   overflow-wrap: break-word;
+  text-wrap: pretty;
   font-kerning: normal;
   font-feature-settings: "mark" 1, "mkmk" 1;
   font-synthesis: none;
@@ -298,11 +301,28 @@
   letter-spacing: 0;
   color: var(--ink);
   overflow-wrap: break-word;
+  text-wrap: balance;
   font-kerning: normal;
   font-feature-settings: "mark" 1, "mkmk" 1;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   word-spacing: 0.1em;
+  font-weight: 400;
+}
+
+.tika-text {
+  font-family: var(--font-deva-sanskrit);
+  font-size: 1rem;
+  line-height: var(--shloka-line-height, 1.85);
+  letter-spacing: 0;
+  word-spacing: 0.14em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  font-kerning: normal;
+  font-feature-settings: "mark" 1, "mkmk" 1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
   font-weight: 400;
 }
 
@@ -373,13 +393,14 @@
 }
 
 .translation-panel {
-  margin-top: 0.6rem;
-  padding: 0.85rem 0.95rem;
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  font-size: 0.88rem;
-  line-height: 1.6;
+  margin-top: 0.65rem;
+  padding: 0.75rem 0 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.9rem;
+  line-height: 1.65;
 }
 
 .translation-panel .tr-source {
@@ -846,23 +867,40 @@
   background: var(--surface);
 }
 
+@media (max-width: 640px) {
+  .ctx-card {
+    padding: 0.65rem 0;
+    border: none;
+    border-bottom: 1px solid var(--hairline);
+    border-radius: 0;
+    background: transparent;
+  }
+  .ctx-card:last-child {
+    border-bottom: none;
+  }
+}
+
 .ctx-card-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem 0.45rem;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
 }
 
 .ctx-sanskrit {
-  font-family: var(--font-shloka);
-  font-size: 0.98rem;
-  line-height: 1.7;
+  font-family: var(--font-deva-sanskrit);
+  font-size: 0.94rem;
+  line-height: var(--shloka-line-height, 1.85);
+  letter-spacing: 0;
+  word-spacing: 0.16em;
   color: var(--ink);
   overflow-wrap: break-word;
+  text-wrap: pretty;
   font-kerning: normal;
+  font-feature-settings: "mark" 1, "mkmk" 1;
+  font-synthesis: none;
   text-rendering: optimizeLegibility;
-  word-spacing: 0.08em;
 }
 
 .ctx-iast {

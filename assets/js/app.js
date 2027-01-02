@@ -1139,7 +1139,7 @@ function renderShlokaCard(shloka, chapter, { isFocused = false } = {}) {
               <span style="color:var(--ink-muted);font-size:0.8rem;">${escapeHtml(r.work)}</span>
               <button type="button" class="icon-btn verse-info-btn" data-action="tika-info" data-id="${escapeHtml(shloka.id)}" data-tika="${escapeHtml(r.id)}" aria-label="Details, source and status for ${escapeHtml(r.commentator)} tika">${ICONS.more}</button>
             </div>
-            <div lang="sa" style="line-height:1.75;">${escapeHtml(r.text_devanagari)}</div>
+            <div class="tika-text" lang="sa">${escapeHtml(r.text_devanagari)}</div>
             ${state.settings.showTransliteration && r.text_iast ? `<div class="shloka-translit" data-iast="tika" lang="sa-Latn" style="margin-top:0.4rem;">${escapeHtml(r.text_iast)}</div>` : ''}
           </div>`
         )
@@ -1575,7 +1575,6 @@ async function renderReader(granthaId, sthanaId, adhyaya, focusVerseId = null) {
           <button type="button" class="sticky-action ${isSingle ? 'active' : ''}" id="btn-toggle-mode" aria-pressed="${isSingle}">${isSingle ? 'All verses' : 'One verse at a time'}</button>
           <button type="button" class="sticky-action ${state.settings.showTransliteration ? 'active' : ''}" id="btn-sticky-translit" aria-pressed="${Boolean(state.settings.showTransliteration)}" aria-label="IAST transliteration" title="Show or hide IAST transliteration under the Devanagari (verse and tika)">IAST: ${state.settings.showTransliteration ? 'On' : 'Off'}</button>
           <button type="button" class="sticky-action ${state.contextDrawerOpen ? 'active' : ''}" id="btn-sticky-context" aria-controls="reader-context-drawer" aria-expanded="${Boolean(state.contextDrawerOpen)}">Context</button>
-          <button type="button" class="sticky-action" id="btn-sticky-aa">Aa</button>
         </div>
       </div>
 
@@ -1617,7 +1616,6 @@ function wireReaderInteractions(grantha, sthana, chapter, shlokas, focusVerseId)
     })
   );
 
-  document.getElementById('btn-sticky-aa')?.addEventListener('click', openTypographySheet);
   document.getElementById('btn-toggle-mode')?.addEventListener('click', async () => {
     const next = state.settings.readerMode === 'single' ? 'scroll' : 'single';
     state.settings.readerMode = next;

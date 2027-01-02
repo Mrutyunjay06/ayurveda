@@ -299,11 +299,12 @@
 
 /* High-yield hooks chip list inside Reader */
 .hy-hooks {
-  margin: 0.5rem 0 0.7rem;
-  padding: 0.65rem 0.85rem;
-  border-radius: var(--radius-md);
+  margin: 0.55rem 0 0.75rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: var(--surface);
-  border: 1px solid var(--hairline);
+  border: none;
+  border-left: 2px solid var(--accent-border);
   font-size: 0.8rem;
   line-height: 1.5;
   color: var(--ink-secondary);

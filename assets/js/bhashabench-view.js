@@ -82,8 +82,11 @@ export async function renderBhashaBenchRoute({
     manifest = await loadManifest();
   } catch (err) {
     if (!isActive()) return;
-    appEl.innerHTML = `${renderStatusStrip()}<div class="empty-state"><h3>BhashaBench-Ayur unavailable</h3><p>${escapeHtml(err.message)}</p></div>`;
+    appEl.innerHTML = `${renderStatusStrip()}<div class="empty-state bb-offline-state" role="status"><h3>BhashaBench-Ayur unavailable</h3><p>Connect once to cache this shard for offline study</p><button type="button" class="btn" data-bb-retry-manifest>Retry</button></div>`;
     wireStatusStrip();
+    appEl.querySelector('[data-bb-retry-manifest]')?.addEventListener('click', () => {
+      void renderBhashaBenchRoute({ appEl, navigate, renderStatusStrip, wireStatusStrip, showToast, isActive });
+    });
     return;
   }
   if (!isActive()) return;
@@ -110,9 +113,10 @@ export async function renderBhashaBenchRoute({
     const langAttr = uiState.lang === 'hi' ? ' lang="hi"' : '';
 
     appEl.innerHTML = `
+      <div class="bhashabench-view">
       ${renderStatusStrip()}
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <button type="button" data-bb-nav="#/practice">Practice</button>
+        <button type="button" class="btn sm" data-bb-nav="#/practice">Practice</button>
         <span>/</span>
         <span>BhashaBench-Ayur Drills</span>
       </nav>
@@ -127,7 +131,7 @@ export async function renderBhashaBenchRoute({
           ${manifest.total_questions.toLocaleString('en-US')} draft items (${manifest.languages.en?.kept?.toLocaleString('en-US') || 0} EN · ${manifest.languages.hi?.kept?.toLocaleString('en-US') || 0} HI) · 0 verified · separate <code>bb::</code> FSRS-6 progress.
         </p>
         <div style="display:grid;gap:0.5rem;">
-          <div class="row" style="gap:0.35rem;flex-wrap:wrap;align-items:center;" role="group" aria-label="Language">
+          <div class="row bb-filter-row" style="gap:0.35rem;flex-wrap:wrap;align-items:center;" role="group" aria-label="Language">
             <span class="mono-code" style="min-width:64px;">Language</span>
             ${BHASHABENCH_LANGS.map(([code, label]) => `<button type="button" class="btn sm ${uiState.lang === code ? 'primary' : ''}" data-bb-lang="${code}" aria-pressed="${uiState.lang === code}">${label}</button>`).join('')}
           </div>
@@ -137,7 +141,7 @@ export async function renderBhashaBenchRoute({
               ${domains.map((d) => `<option value="${escapeHtml(d.slug)}" ${d.slug === uiState.domain ? 'selected' : ''}>${escapeHtml(d.label)}</option>`).join('')}
             </select>
           </div>
-          <div class="row" style="gap:0.35rem;flex-wrap:wrap;align-items:center;" role="group" aria-label="Difficulty">
+          <div class="row bb-filter-row" style="gap:0.35rem;flex-wrap:wrap;align-items:center;" role="group" aria-label="Difficulty">
             <span class="mono-code" style="min-width:64px;">Level</span>
             ${BHASHABENCH_LEVELS.map((lv) => `<button type="button" class="btn sm ${uiState.level === lv ? 'primary' : ''}" data-bb-level="${lv}" aria-pressed="${uiState.level === lv}">${lv}</button>`).join('')}
           </div>
@@ -145,7 +149,7 @@ export async function renderBhashaBenchRoute({
       </section>
 
       ${loadErr
-        ? `<div class="empty-state"><h3>Shard unavailable offline</h3><p>${escapeHtml(loadErr.message)}</p></div>`
+        ? `<div class="empty-state bb-offline-state" role="status"><h3>Subject shard unavailable</h3><p>Connect once to cache this shard for offline study</p><button type="button" class="btn" data-bb-retry>Retry</button></div>`
         : !item
           ? `<div class="empty-state"><p>No questions match this filter combination.</p></div>`
           : `<article class="shloka-card" style="margin-top:0.5rem;">
@@ -164,7 +168,7 @@ export async function renderBhashaBenchRoute({
                    const isWrong = uiState.revealed && isSel && idx !== item.a;
                    const cls = isRight ? 'primary' : isWrong ? 'ghost' : isSel ? 'primary' : '';
                    const border = isRight ? 'border-color:#2E7D32;' : isWrong ? 'border-color:#C62828;' : '';
-                   return `<button type="button" class="btn ${cls}" style="justify-content:flex-start;text-align:left;white-space:normal;padding:0.6rem 0.8rem;${border}" data-bb-opt="${idx}" aria-pressed="${isSel}">
+                   return `<button type="button" class="btn bb-answer-option ${cls}" style="justify-content:flex-start;text-align:left;white-space:normal;padding:0.6rem 0.8rem;${border}" data-bb-opt="${idx}" aria-pressed="${isSel}">
                      <span class="mono-code" style="margin-right:0.55rem;">${OPT_LETTERS[idx]}</span>
                      <span${langAttr}>${escapeHtml(opt)}</span>
                    </button>`;
@@ -187,10 +191,12 @@ export async function renderBhashaBenchRoute({
                </div>
                ${uiState.ratedMsg ? `<p style="margin:0.55rem 0 0;font-size:0.78rem;color:var(--ink-muted);">${escapeHtml(uiState.ratedMsg)}</p>` : ''}
              </article>`}
+      </div>
     `;
 
     wireStatusStrip();
     appEl.querySelectorAll('[data-bb-nav]').forEach((b) => b.addEventListener('click', () => navigate(b.dataset.bbNav)));
+    appEl.querySelector('[data-bb-retry]')?.addEventListener('click', () => { void renderScreen(); });
     appEl.querySelectorAll('[data-bb-lang]').forEach((b) => b.addEventListener('click', () => {
       uiState.lang = b.dataset.bbLang;
       uiState.index = 0; uiState.selected = null; uiState.revealed = false; uiState.ratedMsg = '';

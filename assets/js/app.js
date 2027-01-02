@@ -73,7 +73,7 @@ import {
   isolateDandaHtml,
   spaceCompoundBoundaries,
 } from './reader-drawer.js';
-import { parseDravyaHash, renderDravyaRoute } from './dravya-view.js';
+import { parseDravyaHash } from './dravya-view.js';
 import { parseDravyaCatalogHash, renderDravyaCatalogRoute } from './dravya-catalog.js';
 import { parseBhashaBenchHash, renderBhashaBenchRoute } from './bhashabench-view.js';
 import { parseAboutHash, renderAboutRoute } from './about-view.js';
@@ -232,7 +232,11 @@ function parseRoute() {
   const dravyaCatalogRoute = parseDravyaCatalogHash(window.location.hash);
   if (dravyaCatalogRoute) return dravyaCatalogRoute;
   const dravyaRoute = parseDravyaHash(window.location.hash);
-  if (dravyaRoute) return dravyaRoute;
+  if (dravyaRoute) {
+    const catalogHash = `#/dravya-catalog${dravyaRoute.slug ? `/${encodeURIComponent(dravyaRoute.slug)}` : ''}`;
+    if (window.location.hash !== catalogHash) window.history.replaceState(null, '', catalogHash);
+    return { view: 'dravya-catalog', slug: dravyaRoute.slug };
+  }
   const aboutRoute = parseAboutHash(window.location.hash);
   if (aboutRoute) return aboutRoute;
   const universityPyqRoute = parseUniversityPyqHash(window.location.hash);
@@ -3078,18 +3082,6 @@ async function renderRoute() {
       renderStatusStrip,
       wireStatusStrip,
       isActive: () => seq === routeRenderSeq && parseRoute().view === 'dravya-catalog',
-    });
-  } else if (route.view === 'dravya') {
-    setActiveNav('library');
-    await renderDravyaRoute({
-      appEl,
-      slug: route.slug,
-      navigate,
-      showToast,
-      renderStatusStrip,
-      wireStatusStrip,
-      isOffline: state.isOffline,
-      isActive: () => seq === routeRenderSeq && parseRoute().view === 'dravya',
     });
   } else if (route.view === 'about') {
     setActiveNav('settings');

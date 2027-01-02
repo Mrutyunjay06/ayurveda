@@ -489,7 +489,7 @@ def main():
             page.wait_for_selector("#flag-open-github", timeout=10000)
             flag_href = page.get_attribute("#flag-open-github", "href")
             assert flag_href and "github.com/Mrutyunjay06/ayurveda/issues/new" in flag_href
-            assert "SS.SA.4.1" in flag_href and "3.50.39" in flag_href
+            assert "SS.SA.4.1" in flag_href and "3.50.40" in flag_href
             assert page.locator("#flag-copy-report").is_visible()
             page.locator("#sheet-close").click()
             print("PASS  Reader Share card (1080x1350 canvas) and Flag śloka sheet (GitHub Issue pre-fill + Copy report)")
@@ -511,7 +511,7 @@ def main():
             page.wait_for_selector('.you-hub-grid .hub-tile')
             assert page.locator('.you-hub-grid .hub-tile').count() == 6, "Expected 6 You hub tiles"
             assert "9 universities · 1,854 papers" in page.locator('[data-you-tile="university-pyq"]').inner_text()
-            assert "3.50.39" not in page.locator('[data-you-tile="about"]').inner_text()
+            assert "3.50.40" not in page.locator('[data-you-tile="about"]').inner_text()
             assert "about & planned texts" not in page.locator("main#app").inner_text().lower()
 
             # Check horizontal overflow across 4 viewports on You hub
@@ -525,7 +525,7 @@ def main():
             # Click You -> About & Sources, Dravya Explorer, University PYQs and verify history.back()
             page.locator('[data-you-tile="about"]').click()
             page.wait_for_selector(".about-view #about-heading")
-            assert "v3.50.39" in page.locator(".about-view").inner_text()
+            assert "v3.50.40" in page.locator(".about-view").inner_text()
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector('.you-hub-grid .hub-tile')
 
@@ -637,6 +637,148 @@ def main():
             page.locator('[data-bb-opt="0"]').click()
             page.wait_for_selector('[data-bb-rate="4"]', timeout=5000)
             print("PASS  BhashaBench-Ayur Drills (#/bhashabench, EN/HI switch, draft badge, answer reveal)")
+
+            # 9) Mobile Dravya/Compare/AFI and BhashaBench fit at iPhone widths in both themes
+            page.set_viewport_size({"width": 390, "height": 844})
+            page.emulate_media(color_scheme="light")
+            page.goto(f"{base_url}/#/dravya/amalaki", wait_until="domcontentloaded")
+            page.wait_for_selector(".dravya-detail")
+            assert page.evaluate("window.location.hash") == "#/dravya-catalog/amalaki", "Legacy Dravya links must canonicalize to the consolidated detail route"
+            page.goto(f"{base_url}/#/dravya-catalog", wait_until="domcontentloaded")
+            page.wait_for_selector(".dravya-catalog-card")
+
+            def assert_mobile_fit(label, width):
+                metrics = page.evaluate("""() => {
+                  const nav = document.querySelector('.bottom-nav');
+                  const main = document.querySelector('.app-main');
+                  return {
+                    viewport: document.documentElement.clientWidth,
+                    document: document.documentElement.scrollWidth,
+                    navTop: nav?.getBoundingClientRect().top ?? 0,
+                    mainBottom: main?.getBoundingClientRect().bottom ?? 0,
+                  };
+                }""")
+                assert metrics["document"] <= metrics["viewport"], f"{label} horizontal overflow at {width}px: {metrics}"
+                page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
+                page.wait_for_timeout(80)
+                metrics = page.evaluate("""() => ({
+                  navTop: document.querySelector('.bottom-nav')?.getBoundingClientRect().top ?? 0,
+                  mainBottom: document.querySelector('.app-main')?.getBoundingClientRect().bottom ?? 0,
+                })""")
+                assert metrics["mainBottom"] <= metrics["navTop"] + 1, f"{label} content underlaps bottom nav: {metrics}"
+
+            for width in (390, 430):
+                page.set_viewport_size({"width": width, "height": 844})
+                for theme in ("light", "dark"):
+                    page.emulate_media(color_scheme=theme)
+                    page.evaluate("() => window.scrollTo(0, 0)")
+                    assert_mobile_fit(f"Dravya catalog ({theme})", width)
+                    chip_box = page.locator("[data-dc-rasa]").first.bounding_box()
+                    assert chip_box and chip_box["height"] >= 44, f"Rasa filter is a small tap target: {chip_box}"
+
+            page.set_viewport_size({"width": 390, "height": 844})
+            page.emulate_media(color_scheme="light")
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.locator(".dravya-catalog-card").nth(0).locator("[data-dc-compare]").click()
+            page.locator(".dravya-catalog-card").nth(1).locator("[data-dc-compare]").click()
+            page.locator("#dc-open-compare").click()
+            page.wait_for_selector(".sheet-backdrop.open")
+            assert "Compare 2 Dravyas" in page.locator("#sheet-title").inner_text()
+            close_box = page.locator("#sheet-close").bounding_box()
+            assert close_box and close_box["height"] >= 44 and close_box["width"] >= 44, f"Compare sheet close target too small: {close_box}"
+            assert_mobile_fit("Compare sheet", 390)
+            page.locator("#sheet-close").click()
+            page.wait_for_selector(".sheet-backdrop:not(.open)")
+
+            mobile_herb = page.evaluate("""async () => {
+              const doc = await (await fetch('./assets/data/dravya-catalog.json')).json();
+              return doc.entries.find((entry) => entry.sanskrit_synonyms?.length && entry.afi_formulations?.length)?.slug;
+            }""")
+            assert mobile_herb, "Expected a Dravya with Sanskrit synonyms and AFI links"
+            page.evaluate("(slug) => { window.location.hash = `#/dravya-catalog/${encodeURIComponent(slug)}`; }", mobile_herb)
+            page.wait_for_selector(".dravya-detail")
+            synonym_box = page.locator(".dravya-sanskrit-synonyms").evaluate("""el => {
+              const style = getComputedStyle(el);
+              return { lang: el.lang, family: style.fontFamily, lineHeight: style.lineHeight, letterSpacing: style.letterSpacing, wordSpacing: style.wordSpacing };
+            }""")
+            assert synonym_box["lang"] == "sa" and synonym_box["family"].startswith('"Kohinoor Devanagari", "Noto Sans Devanagari"'), f"Unexpected Dravya CoreText stack: {synonym_box}"
+            assert synonym_box["letterSpacing"] in ("0px", "normal") and synonym_box["wordSpacing"] == "normal"
+            page.evaluate("() => document.documentElement.setAttribute('data-deva-font', 'serif')")
+            serif_preference_stack = page.locator(".dravya-sanskrit-synonyms").evaluate("el => getComputedStyle(el).fontFamily")
+            assert serif_preference_stack.startswith('"Kohinoor Devanagari", "Noto Sans Devanagari"'), f"Dravya synonym stack should keep CoreText-safe sans font: {serif_preference_stack}"
+            page.evaluate("() => document.documentElement.setAttribute('data-deva-font', 'sans')")
+            page.locator("[data-afi-formulations] summary").click()
+            page.wait_for_function("() => document.querySelector('[data-afi-formulations-content]')?.dataset.loaded === 'true'")
+            assert_mobile_fit("Dravya detail with AFI open", 390)
+
+            page.evaluate("() => { window.location.hash = '#/bhashabench'; }")
+            page.wait_for_selector('[data-bb-opt="0"]')
+            page.locator('[data-bb-lang="hi"]').click()
+            page.wait_for_selector('[data-bb-opt="0"] [lang="hi"]')
+            hindi_style = page.locator('[data-bb-opt="0"] [lang="hi"]').first.evaluate("""el => {
+              const style = getComputedStyle(el);
+              return { family: style.fontFamily, lineHeight: style.lineHeight, letterSpacing: style.letterSpacing, wordSpacing: style.wordSpacing };
+            }""")
+            assert hindi_style["family"].startswith('"Kohinoor Devanagari", "Noto Sans Devanagari"'), f"Unexpected Hindi CoreText stack: {hindi_style}"
+            assert hindi_style["letterSpacing"] in ("0px", "normal") and hindi_style["wordSpacing"] == "normal"
+            answer_box = page.locator(".bb-answer-option").first.bounding_box()
+            assert answer_box and answer_box["height"] >= 44, f"BhashaBench answer tap target too small: {answer_box}"
+            for width in (390, 430):
+                page.set_viewport_size({"width": width, "height": 844})
+                for theme in ("light", "dark"):
+                    page.emulate_media(color_scheme=theme)
+                    page.evaluate("() => window.scrollTo(0, 0)")
+                    assert_mobile_fit(f"BhashaBench ({theme})", width)
+            print("PASS  Mobile 390/430 fit, Compare/AFI sheets, 44px targets, safe-area nav & Devanagari CoreText")
+
+            # 10) Uncached local shards show inline retry guidance and recover when retried
+            offline_ctx = browser.new_context(service_workers="block", viewport={"width": 390, "height": 844})
+            offline_ctx.route("**/*", block_external)
+            offline_page = offline_ctx.new_page()
+            offline_page.set_default_timeout(15000)
+            offline_page.on("pageerror", lambda err: page_errors.append(f"offline: {err}"))
+            shard_attempts = {"count": 0}
+
+            def fail_first_bhasha_shard(route):
+                if route.request.url.endswith("/assets/data/bhashabench/manifest.json"):
+                    route.continue_()
+                else:
+                    shard_attempts["count"] += 1
+                    route.abort() if shard_attempts["count"] == 1 else route.continue_()
+
+            offline_page.route("**/assets/data/bhashabench/**", fail_first_bhasha_shard)
+            offline_page.goto(f"{base_url}/#/bhashabench", wait_until="domcontentloaded")
+            offline_page.wait_for_selector("[data-bb-retry]")
+            assert "Connect once to cache this shard for offline study" in offline_page.locator(".bb-offline-state").inner_text()
+            assert "Failed to load shard" not in offline_page.locator(".bb-offline-state").inner_text()
+            offline_page.locator("[data-bb-retry]").click()
+            offline_page.wait_for_selector("[data-bb-opt='0']")
+            assert shard_attempts["count"] == 2, f"Retry did not refetch BhashaBench shard: {shard_attempts}"
+
+            offline_page.goto(f"{base_url}/#/dravya-catalog", wait_until="domcontentloaded")
+            offline_page.wait_for_selector(".dravya-catalog-card")
+            afi_slug = offline_page.evaluate("""async () => {
+              const doc = await (await fetch('./assets/data/dravya-catalog.json')).json();
+              return doc.entries.find((entry) => entry.afi_formulations?.length)?.slug;
+            }""")
+            assert afi_slug, "Expected a Dravya linked to AFI formulations"
+            offline_page.evaluate("(slug) => { window.location.hash = `#/dravya-catalog/${encodeURIComponent(slug)}`; }", afi_slug)
+            offline_page.wait_for_selector(".dravya-detail")
+            afi_attempts = {"count": 0}
+
+            def fail_first_afi_request(route):
+                afi_attempts["count"] += 1
+                route.abort() if afi_attempts["count"] == 1 else route.continue_()
+
+            offline_page.route("**/assets/data/afi-formulations.json", fail_first_afi_request)
+            offline_page.locator("[data-afi-formulations] summary").click()
+            offline_page.wait_for_selector("[data-afi-retry]")
+            assert "Connect once to cache this shard for offline study" in offline_page.locator("[data-afi-formulations-content]").inner_text()
+            offline_page.locator("[data-afi-retry]").click()
+            offline_page.wait_for_function("() => document.querySelector('[data-afi-formulations-content]')?.dataset.loaded === 'true'")
+            assert afi_attempts["count"] == 2, f"Retry did not refetch AFI formulations: {afi_attempts}"
+            offline_ctx.close()
+            print("PASS  Uncached BhashaBench and AFI shards show inline offline guidance and Retry successfully")
 
             browser.close()
     finally:

@@ -105,10 +105,6 @@ export function renderDravyaCompareHtml(herbA, herbB) {
     ['Prabhāva (draft)', prabhavaValue(herbA), prabhavaValue(herbB)],
   ];
   return `
-    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.65rem;">
-      <span class="badge draft">draft · unverified</span>
-      <span class="badge">CC BY 4.0 · herb-database v2.0</span>
-    </div>
     <div style="overflow-x:auto;">
       <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
         <thead>
@@ -161,12 +157,10 @@ export function renderDravyaDetailHtml(herb) {
     ]);
   }
   const afiIds = Array.isArray(herb.afi_formulations) ? herb.afi_formulations : [];
-  const ambiguousNames = Array.isArray(herb.ambiguous_sanskrit_names) ? herb.ambiguous_sanskrit_names : [];
   return `<article class="dravya-detail" aria-label="${escapeHtml(herb.name)} Dravya details">
     <header class="dravya-detail-header">
       <div class="row-between" style="gap:0.65rem;flex-wrap:wrap;">
         <a class="btn sm" href="#/dravya-catalog">← Dravya Explorer</a>
-        <span class="badge draft">draft · unverified</span>
       </div>
       <p class="eyebrow">SINGLE-DRAVYA RECORD</p>
       <h1 class="page-title">${escapeHtml(herb.name)}</h1>
@@ -180,14 +174,12 @@ export function renderDravyaDetailHtml(herb) {
         <div><dt>Botanical name</dt><dd>${escapeHtml(herb.botanical_name || '—')}</dd></div>
         <div><dt>Family</dt><dd>${escapeHtml(herb.family || '—')}</dd></div>
       </dl>
-      ${ambiguousNames.length ? `<p class="dravya-detail-note">Ambiguous AFI name(s), not used for automatic matching: ${ambiguousNames.map((item) => escapeHtml(item.name)).join(', ')}.</p>` : ''}
     </section>
     <section class="dravya-detail-section" aria-label="Dravya properties">
       <h2>Dravya-guṇa profile</h2>
       <dl class="dravya-detail-grid">
         ${propertyRows.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}
       </dl>
-      <p class="dravya-detail-note">Prabhāva values are source-derived drafts and remain unverified.</p>
       ${doses.length ? '<p class="dravya-detail-note">Dose is reproduced from the cited source and is not prescribing advice.</p>' : ''}
     </section>
     <details class="dravya-afi-formulations" data-afi-formulations data-herb-slug="${escapeHtml(herb.slug)}">
@@ -320,10 +312,9 @@ export async function renderDravyaCatalogRoute({
         <span>Dravya Explorer</span>
       </nav>
       <section class="library-hero" style="padding-bottom:0.9rem;">
-        <p class="eyebrow">DRAVYA CATALOG · DRAFT · CC BY 4.0</p>
+        <p class="eyebrow">MATERIA MEDICA</p>
         <h1 class="page-title">Dravya Explorer</h1>
-        <p style="margin:0 0 0.75rem;font-size:0.84rem;color:var(--ink-muted);"><span data-dravya-count="${entries.length}">${entries.length}</span> herbs offline · all records draft and unverified.</p>
-        ${(doc.ambiguous_sanskrit_names || []).length ? `<details class="dravya-afi-ambiguities"><summary>${doc.ambiguous_sanskrit_names.length} ambiguous AFI names excluded from automatic matching</summary><ul>${doc.ambiguous_sanskrit_names.map((item) => `<li>${escapeHtml(item.name)}</li>`).join('')}</ul></details>` : ''}
+        <p style="margin:0 0 0.75rem;font-size:0.84rem;color:var(--ink-muted);"><span data-dravya-count="${entries.length}">${entries.length}</span> herbs · searchable offline</p>
         <div class="search-bar" style="margin:0 0 0.65rem;">
           <input type="search" id="dc-search" class="search-input" style="padding-left:0.9rem;" value="${escapeHtml(viewState.query)}" placeholder="Search herb, botanical name, or synonym…" autocomplete="off" spellcheck="false" aria-label="Search Dravya catalog" />
         </div>

@@ -3128,18 +3128,21 @@ function renderToday() {
     : '#/read/charaka/sutrasthana/1';
   const continueRef = recent ? recent.id : 'CS.SU.1';
   const continueMeta = recent ? (recent.title_en || 'Resume reading') : 'Caraka Saṃhitā · Sūtrasthāna 1';
+  const dueBreakdown = state.srDueCount > 0
+    ? ` (${state.srDueByType.shloka} śloka · ${state.srDueByType.dravya} dravya · ${state.srDueByType.pyq} PYQ)`
+    : '';
   appEl.innerHTML = `
     ${renderStatusStrip()}
     <section class="library-hero">
       <p class="eyebrow">TODAY</p>
       <h1 class="page-title">Daily Study</h1>
       <div class="status-strip" style="margin-top:0.85rem;">
-        <span><strong>${state.streakDays}</strong> day streak · <strong>${state.todayAttemptCount}</strong> solved today · <strong>${state.srDueCount}</strong> FSRS-6 due (${state.srDueByType.shloka} śloka · ${state.srDueByType.dravya} dravya · ${state.srDueByType.pyq} PYQ) · <strong>${state.mistakesActiveCount}</strong> mistakes</span>
+        <span><strong>${state.streakDays}</strong> day streak · <strong>${state.todayAttemptCount}</strong> solved today · <strong>${state.srDueCount}</strong> due today${dueBreakdown} · <strong>${state.mistakesActiveCount}</strong> mistakes</span>
       </div>
       <a href="#/dravya-catalog" class="dravya-quick-card today-dravya-card">
-        <span class="mono-code">OFFLINE · DRAFT CATALOG</span>
+        <span class="mono-code">MATERIA MEDICA</span>
         <strong>Dravya Explorer</strong>
-        <span>Browse draft materia medica offline →</span>
+        <span>Search 500 single herbs &amp; compare properties →</span>
       </a>
       <div class="mode-grid" style="margin-top:1rem;">
         <button type="button" class="mode-card" id="today-continue">
@@ -3180,7 +3183,7 @@ function renderSearch() {
   appEl.innerHTML = `
     ${renderStatusStrip()}
     <section class="library-hero">
-      <p class="eyebrow">OFFLINE SEARCH</p>
+      <p class="eyebrow">SEARCH</p>
       <h1 class="page-title">Search</h1>
       <div class="search-bar home-search">
         ${ICONS.search}

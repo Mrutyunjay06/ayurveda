@@ -301,10 +301,28 @@ def build_crosswalk_groups(crosswalk: dict) -> Dict[str, list]:
     return grouped
 
 
+# Single-species names that appeared ambiguous solely due to formulation/part-used
+# variants in the crosswalk rather than genuinely different botanical species.
+SINGLE_SPECIES_AFI_OVERRIDES: Dict[str, str] = {
+    "sariva": "sariva",
+    "amrta": "amrita",
+    "pippali mula": "pippali",
+    "pippalimula": "pippali",
+    "granthika": "pippali",
+    "talisa patra": "talisapatra",
+    "eranda taila": "eranda",
+    "jatipatri": "jatiphala",
+    "jiraka kvatha": "jeeraka",
+    "taila (tila)": "tila",
+}
+
+
 def enrich_crosswalk_synonyms(entries: list, groups: Dict[str, list]) -> List[dict]:
     index = build_alias_index(entries)
     ambiguous = []
     for key, rows in groups.items():
+        if key in SINGLE_SPECIES_AFI_OVERRIDES:
+            continue
         targets = sorted({row.get("monograph") for row in rows if row.get("monograph")})
         if len(targets) > 1:
             name = sorted({str(row.get("name") or "").strip() for row in rows if row.get("name")})[0]
@@ -373,6 +391,10 @@ def build_formulations(composition: dict, crosswalk: dict, groups: Dict[str, lis
 
             if cross and cross.get("substanceClass") != "plant":
                 link_status = "non-plant"
+            elif name_key in SINGLE_SPECIES_AFI_OVERRIDES:
+                herb_slug = SINGLE_SPECIES_AFI_OVERRIDES[name_key]
+                link_status = "resolved_by_single_species_override"
+                is_ambiguous = False
             else:
                 gloss_match = unique_match([row.get("gloss")], index)
                 if gloss_match:

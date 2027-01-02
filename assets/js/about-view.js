@@ -176,14 +176,28 @@ export function renderAboutHtml({
     </section>
 
     <section class="about-section">
-      <h2 class="about-section-title">Corpus Status</h2>
+      <h2 class="about-section-title">Corpus Status &amp; Licences</h2>
       ${statusMetricsHtml}
       <p class="about-copy">
-        Every bundled shloka, translation, commentary shard, Dravya pilot entry, and Q-Bank item carries <code>draft</code> status (<code>${verifiedCount}</code> <code>"verified"</code> items) until reviewed against authoritative critical editions. Unlisted glosses and unsourced properties are left blank rather than fabricated.
+        Every bundled shloka, translation, commentary shard, Dravya entry, and practice item carries <code>draft</code> status (<code>${verifiedCount}</code> <code>"verified"</code> items) until reviewed against authoritative critical editions. Unlisted glosses and unsourced properties are left blank rather than fabricated.
       </p>
+      <ul class="about-links-list" aria-label="CC BY 4.0 attributions">
+        <li>
+          <span class="about-link-label">Dravya Catalog &amp; AFI Formulations (CC BY 4.0)</span>
+          <span class="ctx-meta"><code>sciencewithsaucee-sudo/herb-database</code> v2.0 and Age Ayurveda Nighantu (<code>Jairaj1234-dancer/nighantu</code>, Zenodo DOI <code>10.5281/zenodo.22805684</code>).</span>
+        </li>
+        <li>
+          <span class="about-link-label">BhashaBench-Ayur Practice Drills (CC BY 4.0)</span>
+          <span class="ctx-meta"><code>bharatgenai/BhashaBench-Ayur</code> (English &amp; Hindi practice-only drills, isolated from the main Q-Bank).</span>
+        </li>
+        <li>
+          <span class="about-link-label">Sanskrit Glossary (PD + CC BY-SA 4.0)</span>
+          <span class="ctx-meta">Monier-Williams (1899) via Cologne <code>csl-orig</code> with build-time <code>ambuda-org/vidyut</code> (MIT) segmentation.</span>
+        </li>
+      </ul>
       <div class="about-actions">
         <a class="btn sm" href="#/dravya-catalog">Dravya Explorer</a>
-        <a class="btn sm" href="#/library">Library</a>
+        <a class="btn sm" href="#/library">Read</a>
       </div>
     </section>
   </article>`;

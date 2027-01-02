@@ -280,7 +280,7 @@ def main():
             page.wait_for_selector(".dravya-catalog-card")
             catalog_count = int(page.locator("[data-dravya-count]").get_attribute("data-dravya-count"))
             assert catalog_count >= 490, f"Expected expanded catalog, got {catalog_count} herbs"
-            assert f"{catalog_count} herbs offline" in page.locator("main#app").inner_text()
+            assert f"{catalog_count} herbs · searchable offline" in page.locator("main#app").inner_text()
             catalog_meta = page.evaluate("""async () => {
               const response = await fetch('./assets/data/dravya-catalog.json');
               const doc = await response.json();
@@ -300,11 +300,20 @@ def main():
                 and source["doi"] == "10.5281/zenodo.22805684"
                 for source in catalog_meta["additionalSources"]
             )
-            assert len(catalog_meta["ambiguousNames"]) == 19
+            assert len(catalog_meta["ambiguousNames"]) == 10
+            assert page.locator(".dravya-afi-ambiguities").count() == 0, "Ambiguous AFI warning box must be removed from UI"
+            # Verify breadcrumb sits cleanly below the sticky topbar
+            bc_clear = page.evaluate("""() => {
+              const header = document.querySelector('.topbar');
+              const bc = document.querySelector('.breadcrumb');
+              if (!header || !bc) return { ok: true };
+              return { ok: bc.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 1, bcTop: bc.getBoundingClientRect().top, hBottom: header.getBoundingClientRect().bottom };
+            }""")
+            assert bc_clear["ok"], f"Breadcrumb clipped behind topbar: {bc_clear}"
             assert not afi_formulation_requests, "AFI formulation data must remain lazy-loaded"
             page.locator(".dravya-catalog-card").first.click()
             page.wait_for_selector(".dravya-detail")
-            assert "draft · unverified" in page.locator(".dravya-detail").inner_text()
+            assert "draft · unverified" not in page.locator(".dravya-detail").inner_text()
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector(".dravya-catalog-card")
             page.go_back(wait_until="domcontentloaded")
@@ -489,7 +498,7 @@ def main():
             page.wait_for_selector("#flag-open-github", timeout=10000)
             flag_href = page.get_attribute("#flag-open-github", "href")
             assert flag_href and "github.com/Mrutyunjay06/ayurveda/issues/new" in flag_href
-            assert "SS.SA.4.1" in flag_href and "3.50.40" in flag_href
+            assert "SS.SA.4.1" in flag_href and "3.50.41" in flag_href
             assert page.locator("#flag-copy-report").is_visible()
             page.locator("#sheet-close").click()
             print("PASS  Reader Share card (1080x1350 canvas) and Flag śloka sheet (GitHub Issue pre-fill + Copy report)")
@@ -511,7 +520,7 @@ def main():
             page.wait_for_selector('.you-hub-grid .hub-tile')
             assert page.locator('.you-hub-grid .hub-tile').count() == 6, "Expected 6 You hub tiles"
             assert "9 universities · 1,854 papers" in page.locator('[data-you-tile="university-pyq"]').inner_text()
-            assert "3.50.40" not in page.locator('[data-you-tile="about"]').inner_text()
+            assert "3.50.41" not in page.locator('[data-you-tile="about"]').inner_text()
             assert "about & planned texts" not in page.locator("main#app").inner_text().lower()
 
             # Check horizontal overflow across 4 viewports on You hub
@@ -525,7 +534,7 @@ def main():
             # Click You -> About & Sources, Dravya Explorer, University PYQs and verify history.back()
             page.locator('[data-you-tile="about"]').click()
             page.wait_for_selector(".about-view #about-heading")
-            assert "v3.50.40" in page.locator(".about-view").inner_text()
+            assert "v3.50.41" in page.locator(".about-view").inner_text()
             page.go_back(wait_until="domcontentloaded")
             page.wait_for_selector('.you-hub-grid .hub-tile')
 
@@ -575,7 +584,7 @@ def main():
             assert expected_detail_labels.issubset(detail_labels), (
                 f"Missing Dravya detail labels: {expected_detail_labels - detail_labels}"
             )
-            assert "draft · unverified" in detail_text
+            assert "draft · unverified" not in detail_text
             afi_details = page.locator("[data-afi-formulations]")
             assert f"Used in {selected_herb['formulations']} AFI Formulations" in afi_details.inner_text()
             assert not afi_formulation_requests, "AFI formulations must not load before the disclosure opens"
@@ -627,16 +636,41 @@ def main():
             page.locator("#btn-wipe-cancel").click()
             print("PASS  In-app Wipe confirmation sheet opens without native confirm()")
 
-            # 8) BhashaBench-Ayur Drills (#/bhashabench): lazy shard load, filters, draft badge
+            # 8) BhashaBench-Ayur Drills (#/bhashabench): lazy shard load, filters, clean student copy
             page.evaluate("() => { window.location.hash = '#/bhashabench'; }")
             page.wait_for_selector('[data-bb-opt="0"]', timeout=15000)
             bb_text = page.locator("main#app").inner_text()
-            assert "BhashaBench-Ayur · Draft" in bb_text, "Missing BhashaBench-Ayur · Draft badge"
+            assert "BhashaBench-Ayur · Draft" not in bb_text, "Draft badge must be stripped from drill card"
+            assert "CC BY 4.0" not in bb_text, "License badge must live in About/NOTICE/LICENSING"
             page.locator('[data-bb-lang="hi"]').click()
             page.wait_for_selector('[data-bb-opt="0"]', timeout=15000)
             page.locator('[data-bb-opt="0"]').click()
             page.wait_for_selector('[data-bb-rate="4"]', timeout=5000)
-            print("PASS  BhashaBench-Ayur Drills (#/bhashabench, EN/HI switch, draft badge, answer reveal)")
+            print("PASS  BhashaBench-Ayur Drills (#/bhashabench, EN/HI switch, clean copy, answer reveal)")
+
+            # 8b) Desktop/iPad (>= 1024px): no left sidebar, 4 nav items centered inside top header band
+            page.set_viewport_size({"width": 1024, "height": 768})
+            page.evaluate("() => { window.location.hash = '#/today'; }")
+            page.wait_for_selector(".topbar")
+            desktop_nav = page.evaluate("""() => {
+              const header = document.querySelector('.topbar');
+              const nav = document.querySelector('.bottom-nav');
+              const items = Array.from(document.querySelectorAll('.bottom-nav .nav-item'));
+              const hRect = header.getBoundingClientRect();
+              const nRect = nav.getBoundingClientRect();
+              const padLeft = parseFloat(getComputedStyle(document.body).paddingLeft) || 0;
+              return {
+                count: items.length,
+                padLeft,
+                inHeaderBand: nRect.top >= hRect.top - 2 && nRect.bottom <= hRect.bottom + 2,
+                hTop: hRect.top, hBottom: hRect.bottom, nTop: nRect.top, nBottom: nRect.bottom,
+                nLeft: nRect.left, nRight: nRect.right,
+              };
+            }""")
+            assert desktop_nav["count"] == 4, f"Expected 4 nav items, got {desktop_nav}"
+            assert desktop_nav["padLeft"] == 0, f"Expected no left sidebar padding at 1024px, got {desktop_nav}"
+            assert desktop_nav["inHeaderBand"], f"Nav items must sit inside top header band at 1024px: {desktop_nav}"
+            print("PASS  Desktop >= 1024px centered top-bar nav (no left sidebar, 4 items in header band)")
 
             # 9) Mobile Dravya/Compare/AFI and BhashaBench fit at iPhone widths in both themes
             page.set_viewport_size({"width": 390, "height": 844})
